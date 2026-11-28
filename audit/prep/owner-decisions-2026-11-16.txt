@@ -423,3 +423,4 @@ D72 (2026-11-28, PM ruling; PM read the log Codex could not). CI 46159179415 on 
 4. Run ReviewedCurriculumSourceGuardTest, AcceptanceBoundaryTest, ReleaseSourceDigestTest, DeviceAcceptancePackageTest plus the T18de set; candidate.json sourceDigest last.
 Standing: both tests join the standard local set, and editing any Kotlin file under app/src/main that contains Cyrillic triggers this check (D70 table).
 Note for the interim PM: the GitHub job log is readable at repos/<repo>/actions/jobs/<job id>/logs; if that returns 403, retry later and run the standard set locally rather than pushing blind.
+D73 (2026-11-28). Cursor handover plan: audit/prep/cursor-handoff.md (roles, FOR CURSOR label rule, guard suite before every push, full local suite once before block close-out, Cursor reads CI logs itself, T-CUR-0 preflight first). Codex writes a state snapshot on the first continue on/after 2026-11-29 and then acts as PM only.
