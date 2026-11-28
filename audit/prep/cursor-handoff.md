@@ -1,4 +1,4 @@
-# Cursor builder handoff (from 2026-11-29)
+# Cursor builder handoff (from 2026-11-30)
 
 Read with builder-handoff.md, interim-pm-authority.md, interim-pm-log.md and owner-decisions-2026-11-16.txt (all on owner/prep-reports). Those govern; this file adds the Cursor-specific procedure that prevents the Block 5 failure patterns.
 

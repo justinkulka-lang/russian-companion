@@ -5,7 +5,7 @@ Read this whole file before any work. It replaces nothing in MASTER_AUTHORITY v2
 ## Roles
 - Owner: Justin. Relays prompts and reports; does not code.
 - PM: Claude (claude.ai). Writes every task prompt and records decisions (D-numbers). The builder does only what a PM prompt says.
-- Builder: Codex until 2026-11-29, then Cursor. Same rules for both.
+- Builder: Codex until 2026-11-30, then Cursor. Same rules for both.
 - Reviewer at block close-out: never the builder of that block.
 
 ## Repo state
