@@ -50,7 +50,7 @@ internal object Phase2Sources {
     const val NAME_FORM_REVISION = "154915954"
     const val RETIRED_NAME_FORM_SYNTHESIS_HASH = "3441b6389e6d686cae944787bb7459e2d6ef7581d7deb06b582293c46daee1bb"
     val NAME_FORM = Admission(
-        recordId = "lichnoe-imya:\u0412 \u0441\u043b\u043e\u0432\u043e\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0438 \u0443\u043c\u0435\u043d\u044c\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0438 \u043b\u0430\u0441\u043a\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0444\u043e\u0440\u043c \u0438\u043c\u0451\u043d \u0443\u0447\u0430\u0441\u0442\u0432\u0443\u044e\u0442 \u0440\u0430\u0437\u043d\u043e\u043e\u0431\u0440\u0430\u0437\u043d",
+        recordId = "lichnoe-imya:lines-284-286",
         sourceHash = "c1f43fe3614ab1d4e16ee53f8bdd1a0bb94c7181dee6077954d84e523f0d8f10",
         unitNumber = 25,
         objectiveId = "obj-u25-documented-name-form",

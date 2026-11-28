@@ -1728,18 +1728,54 @@ internal object V2Validator {
         return errors
     }
 
-    // T18e (D64, D65): exact classifications on L:284–286, scoped to the documented-name objective.
+    // T18de (D72): use pack provenance IDs and hashes for the exact L:284–286 applications.
     private val NAME_FORM_APPLICATIONS = mapOf(
-        "\u041c\u0430\u0440\u044e\u043d\u044f" to ("\u043e\u0442 \u043f\u043e\u043b\u043d\u043e\u0439 \u0444\u043e\u0440\u043c\u044b \u0438\u043c\u0435\u043d\u0438" to setOf("\u043e\u0442 \u043a\u0440\u0430\u0442\u043a\u043e\u0439 \u0444\u043e\u0440\u043c\u044b", "\u043e\u0442\u0442\u0435\u043d\u043e\u043a \u043f\u0440\u0435\u043d\u0435\u0431\u0440\u0435\u0436\u0435\u043d\u0438\u044f")),
-        "\u041c\u0430\u0448\u0435\u043d\u044c\u043a\u0430" to ("\u043e\u0442 \u043a\u0440\u0430\u0442\u043a\u043e\u0439 \u0444\u043e\u0440\u043c\u044b" to setOf("\u043e\u0442 \u043f\u043e\u043b\u043d\u043e\u0439 \u0444\u043e\u0440\u043c\u044b \u0438\u043c\u0435\u043d\u0438", "\u043e\u0442\u0442\u0435\u043d\u043e\u043a \u043f\u0440\u0435\u043d\u0435\u0431\u0440\u0435\u0436\u0435\u043d\u0438\u044f")),
-        "\u0421\u0430\u0448\u043a\u0430" to ("\u043e\u0442\u0442\u0435\u043d\u043e\u043a \u043f\u0440\u0435\u043d\u0435\u0431\u0440\u0435\u0436\u0435\u043d\u0438\u044f" to setOf("\u043e\u0442 \u043f\u043e\u043b\u043d\u043e\u0439 \u0444\u043e\u0440\u043c\u044b \u0438\u043c\u0435\u043d\u0438", "\u043e\u0442 \u043a\u0440\u0430\u0442\u043a\u043e\u0439 \u0444\u043e\u0440\u043c\u044b")),
-        "\u041c\u0430\u0440\u0443\u0441\u044f" to ("\u041c\u0430\u0440\u0438\u044f" to setOf("\u041c\u0430\u0448\u0430", "\u041c\u0430\u043d\u044f")),
+        "u25-g-name-form-1" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-1",
+            "prov-t18e-u25-l284-documented-name-form-2",
+            "prov-t18e-u25-l284-documented-name-form-3",
+            "prov-t18e-u25-l284-documented-name-form-4",
+        ),
+        "u25-i-name-form-1" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-5",
+            "prov-t18e-u25-l284-documented-name-form-3",
+            "prov-t18e-u25-l284-documented-name-form-2",
+            "prov-t18e-u25-l284-documented-name-form-4",
+        ),
+        "u25-i-name-form-2" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-6",
+            "prov-t18e-u25-l284-documented-name-form-4",
+            "prov-t18e-u25-l284-documented-name-form-2",
+            "prov-t18e-u25-l284-documented-name-form-3",
+        ),
+        "u25-i-name-form-base" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-7",
+            "prov-t18e-u25-l284-documented-name-form-8",
+            "prov-t18e-u25-l284-documented-name-form-9",
+            "prov-t18e-u25-l284-documented-name-form-10",
+        ),
     )
-    private val NAME_FORM_ITEMS = mapOf(
-        "\u041c\u0430\u0440\u044e\u043d\u044f" to "u25-g-name-form-1",
-        "\u041c\u0430\u0448\u0435\u043d\u044c\u043a\u0430" to "u25-i-name-form-1",
-        "\u0421\u0430\u0448\u043a\u0430" to "u25-i-name-form-2",
-        "\u041c\u0430\u0440\u0443\u0441\u044f" to "u25-i-name-form-base",
+    private val NAME_FORM_RECORD_HASHES = mapOf(
+        "prov-t18e-u25-l284-documented-name-form-1" to
+            "4e4a45295cd16814eadc8812b8cb9badf0124df16ba4297b77d4e55115827e69",
+        "prov-t18e-u25-l284-documented-name-form-2" to
+            "ca85832d84a3944ac3dc0e67c20eb9f82c2e53b97d38a7d0978d8e2beba4b030",
+        "prov-t18e-u25-l284-documented-name-form-3" to
+            "cfde91a2a26d9c43413197677350b089f80f25d6c4c1df19df357e870d9d9707",
+        "prov-t18e-u25-l284-documented-name-form-4" to
+            "72ebc52ab53aa482509f866e61d51b42c89c3541f0370a2ecfb1f740d625af27",
+        "prov-t18e-u25-l284-documented-name-form-5" to
+            "65060267386b8efcfecc82efb6044357d337457acaf2c06a8a68c0631db42d6b",
+        "prov-t18e-u25-l284-documented-name-form-6" to
+            "09ebad1273e0075f96936963ac412598522de640917bd2d4593e1b8231eb7976",
+        "prov-t18e-u25-l284-documented-name-form-7" to
+            "5f50aa8d71ab09288085d64f1d9a884bf49c97bfdc89df71eee00259d1cb57dc",
+        "prov-t18e-u25-l284-documented-name-form-8" to
+            "e70124977db3d82b7a94a929a755d2ae06eea74ee17296c4807347749be5665f",
+        "prov-t18e-u25-l284-documented-name-form-9" to
+            "193d463c68a1ec9b2f47d85e6035daebe8b5403bd5f0d818223e4655bbd20445",
+        "prov-t18e-u25-l284-documented-name-form-10" to
+            "5cc3772e463ef695605f0eb2ab9ac003f234ae83e99e0dedae9b4cbe3da33045",
     )
 
     private fun documentedNameFormCoherenceErrors(
@@ -1747,22 +1783,26 @@ internal object V2Validator {
         id: String,
         assessed: List<V2CheckItem>,
     ): List<String> = buildList {
-        NAME_FORM_APPLICATIONS.forEach { (cue, application) ->
-            val (key, alternatives) = application
-            val item = assessed.firstOrNull { it.id == NAME_FORM_ITEMS.getValue(cue) }
-            val answer = item?.answer
-            val participants = item?.assessment?.relationParticipantIds.orEmpty().mapNotNull { recordId ->
-                pack.provenanceRecords.firstOrNull { it.itemId == recordId }
+        NAME_FORM_APPLICATIONS.forEach { (itemId, expectedIds) ->
+            val item = assessed.firstOrNull { it.id == itemId }
+            val records = expectedIds.map { expected ->
+                pack.provenanceRecords.firstOrNull { it.itemId == expected }
             }
-            if (item == null || item.promptLetter != cue || answer != key ||
-                participants.size != alternatives.size + 2 ||
-                participants.map { it.shippedText } != listOf(cue, key) + item.options.filter { it != key } ||
-                statedApplication(participants.first(), participants[1], participants.drop(2)) != "STATED_APPLICATION" ||
+            val cue = records[0]?.shippedText
+            val key = records[1]?.shippedText
+            val alternatives = records.drop(2).mapNotNull { it?.shippedText }.toSet()
+            val participants = item?.assessment?.relationParticipantIds.orEmpty()
+            if (item == null || cue == null || key == null ||
+                item.promptLetter != cue || item.answer != key ||
+                item.assessment?.relationKind != "STATED_APPLICATION" ||
+                participants.size != expectedIds.size ||
+                participants.take(2) != expectedIds.take(2) ||
+                participants.drop(2).toSet() != expectedIds.drop(2).toSet() ||
                 structureValid(pack, item).isNotEmpty()
             ) {
-                add("Source capability $id conflicting governed descriptions for $cue")
+                add("Source capability $id conflicting governed descriptions for ${cue ?: itemId}")
             }
-            if (item != null && answer != null && !item.feedback.contains(answer)) {
+            if (item != null && !item.feedback.contains(item.answer)) {
                 add("Source capability $id feedback does not agree with the keyed answer")
             }
             if (item != null && item.options.withIndex().any { (index, option) ->
@@ -3547,18 +3587,23 @@ internal object V2Validator {
         distractors: List<V2ProvenanceRecord>,
     ): String? {
         val admission = Phase2Sources.NAME_FORM
-        val table = if (cue.objectiveId == admission.objectiveId &&
+        if (cue.objectiveId == admission.objectiveId &&
             cue.unitNumber == admission.unitNumber && cue.sourceId == Phase2Sources.NAME_FORM_SOURCE &&
             cue.sourceRevision == Phase2Sources.NAME_FORM_REVISION && cue.sourceRecordId == admission.recordId &&
             cue.sourceHash == admission.sourceHash
         ) {
-            if ((listOf(answer) + distractors).any { it.objectiveId != admission.objectiveId || it.unitNumber != admission.unitNumber }) {
-                return ""
-            }
-            NAME_FORM_APPLICATIONS
-        } else {
-            STATED_APPLICATIONS[cue.originalSourceText] ?: return null
+            val expected = NAME_FORM_APPLICATIONS.values.firstOrNull { it[0] == cue.itemId } ?: return ""
+            if (answer.itemId != expected[1] || distractors.isEmpty() ||
+                distractors.any { it.itemId !in expected.drop(2) }
+            ) return ""
+            return if ((listOf(cue, answer) + distractors).all {
+                    it.objectiveId == admission.objectiveId && it.unitNumber == admission.unitNumber &&
+                        sameFrozenSpan(cue, it) && displayedInFrozen(it) &&
+                        sha256(it.shippedText) == NAME_FORM_RECORD_HASHES[it.itemId]
+                }
+            ) "STATED_APPLICATION" else ""
         }
+        val table = STATED_APPLICATIONS[cue.originalSourceText] ?: return null
         val spec = table[cue.shippedText] ?: return ""
         val keyed = spec.first
         val allowed = spec.second
