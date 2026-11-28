@@ -35,7 +35,7 @@ Read this whole file before any work. It replaces nothing in MASTER_AUTHORITY v2
 Every changed test expectation gets a comment old -> new with the task id and decision.
 
 ## Test and CI rules
-- Locally run ONLY ./gradlew testDebugUnitTest --quiet --tests <Class> for classes you changed or whose pins moved, plus FrozenSourceBindingTest, ContentChecksTest, TypedKeyCitationTest, ReleaseSourceDigestTest, DeviceAcceptancePackageTest, PhraseAuditTest, ReviewCopyTest, ProductOwnerAcceptanceBoundaryTest. Never the full suite. No verbose Gradle output.
+- Locally run ONLY ./gradlew testDebugUnitTest --quiet --tests <Class> for classes you changed or whose pins moved, plus FrozenSourceBindingTest, ContentChecksTest, TypedKeyCitationTest, ReleaseSourceDigestTest, DeviceAcceptancePackageTest, PhraseAuditTest, ReviewCopyTest, ProductOwnerAcceptanceBoundaryTest, ReviewedCurriculumSourceGuardTest, AcceptanceBoundaryTest. Never the full suite. No verbose Gradle output.
 - GitHub CI (about 3 hours) runs the full suite on every push to the PR. A newer push cancels the older run; the later run then covers both.
 - Before pushing: search app/src/test (only) for every item, record, example, session and objective id you retired, renamed or changed, and run every class that mentions one (D66).
 - If docs/audio/audio-manifest.csv was regenerated: update owner-result manifestId locators (D52a), regenerate the affected audit/listen-check/blockN.html sheets (generateListenCheckSheet -PlistenCheckBlock=N), and run AudioVerificationBindingTest and OwnerResultsBindByClipTest (D66).

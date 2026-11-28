@@ -50,6 +50,7 @@ Situation -> decision
 - A claim with no frozen evidence -> REMOVE it (or turn it into a plain exercise instruction).
 - Validator/pin needs changing for one named objective to match a retirement or re-citation -> allowed; record the guard-hash change.
 - Mirror/pin file out of date (content-checks.json, review-copy.json, typed TSV, digests, candidate.json, listen-check locators) -> regenerate.
+- You edited a Kotlin file under app/src/main that contains Cyrillic -> remove any new Cyrillic literal (reference pack ids instead), refresh that file's ReviewedCurriculumSourceGuard registry entry, and run ReviewedCurriculumSourceGuardTest and AcceptanceBoundaryTest before pushing (D72).
 - Infrastructure failure (download, 403, runner, environment) -> retry once later; not a strike.
 - Same failure survives two fix attempts -> park that task: push the work to wip/<task>, log exactly what fails and why, and move to the next task in the work order that does not depend on it. If nothing independent remains, stop the session and write the hand-back report.
 
