@@ -10,6 +10,7 @@ class ReviewedCurriculumSourceGuardTest {
     @Test fun exactComparisonFilesKeepAllLiteralBindingsAndPendingResearchStatus() {
         val pack = ReviewedCurriculumSourceGuard.pack()
         val entries = ReviewedCurriculumSourceGuard.entries
+        // T18de (D72): 6 -> 6 reviewed files, 193 -> 193 bindings, and 30 -> 30 item references.
         assertEquals(6, entries.size)
         val currentBindings = entries.flatMap { it["bindings"]!!.jsonArray }.map { it.jsonObject }
         assertEquals(193, currentBindings.size)

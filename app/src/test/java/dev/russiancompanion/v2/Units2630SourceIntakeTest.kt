@@ -89,7 +89,8 @@ class Units2630SourceIntakeTest {
         // T18e (D64): c06c6112 -> 1e8eeed3 after the Unit 25 update.
         // T18e (D64): 1e8eeed3 -> 5ab08492 after the verification fix.
         // T18de (D67, D71): 5ab08492 -> 72586cf0 for the verified content update.
-        25 to "72586cf011e1a2d429b716093cf30846948a36abac6be845b727fca4aac41e07", // T16c-n2: attribution notice / binder text (was c8a946d6...)
+        // T18de (D72): 72586cf0 -> 4d126cd9 for the updated Unit 25 record identity.
+        25 to "4d126cd99df928d4b9190c24345666b5a7456d6ec0a4eac45e4bc9dfdee0dafd", // T16c-n2: attribution notice / binder text (was c8a946d6...)
     )
 
     private val preservedMappingDigests = mapOf(

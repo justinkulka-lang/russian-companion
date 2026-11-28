@@ -85,7 +85,8 @@ class Units610SourceIntakeTest {
         // T18e (D64): b72dd319 -> 19fbe297 after binding the Unit 25 content commit.
         // T18e (D64): 19fbe297 -> 66a56763 after the verification fix.
         // T18de (D67, D71): 66a56763 -> 7221a600 for the verified content update.
-        assertEquals("7221a60032c19389fc3fa5feefbb9a4cf49881183da8a36d7b14aca781f9793b", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // T18de (D72): 7221a600 -> 911553dd for the updated Unit 25 record identity.
+        assertEquals("911553dde443318a4aac17aa5898694a4dd3b2a42e5d29922e2e6873741f3932", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(

@@ -133,7 +133,7 @@
     },
     {
       "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
-      "sha256": "d87892b19aff888de01c2d2e27a046db0824ba55cd7b0f9b7db78b8dace74a15",
+      "sha256": "7d9b89a13add07b2678f0ae21167fdff7f692a2b42ad7e53d1a7f4eb521eb06a",
       "purpose": "Exact existing comparison/policy-reference implementation; no rendering or Russian construction introduced",
       "bindings": [
         {
@@ -3577,6 +3577,17 @@
       "additionalExistingItemReferences": [],
       "allExistingBindingsUnchanged": true,
       "scope": "D57a and D58b: Unit 23 no longer ships the completion objective or its synthesis admission exception. The source and assessment guards still apply when the objective is present.",
+      "semanticAcceptance": false,
+      "rightsAcceptance": false
+    },
+    {
+      "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
+      "task": "T18de (D72)",
+      "previousRecordedSha256": "d87892b19aff888de01c2d2e27a046db0824ba55cd7b0f9b7db78b8dace74a15",
+      "sha256": "7d9b89a13add07b2678f0ae21167fdff7f692a2b42ad7e53d1a7f4eb521eb06a",
+      "additionalExistingItemReferences": [],
+      "allExistingBindingsUnchanged": true,
+      "scope": "The Unit 25 application guard refers to ASCII provenance IDs and exact shipped-text hashes. Existing Cyrillic bindings stay unchanged.",
       "semanticAcceptance": false,
       "rightsAcceptance": false
     }
