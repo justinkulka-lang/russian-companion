@@ -58,7 +58,10 @@ class Phase3BoundedClaimsTest {
         assertFalse(V2Validator.authorityVarianceApplies(26))
         assertFalse(V2Validator.activatedAuthorityVariance(26))
         Phase3Sources.ADMISSIONS.forEach { admission ->
-            val records = pack.provenanceRecords.filter { it.sourceRecordId == admission.recordId }
+            // T19a (D75a): old read phase3:postal-address on the live pack. The live claim is the
+            // Wikibooks notation; the six-component synthesis stays on the planted fixture.
+            val subject = if (admission.claim == "postal-address") Unit26PostalFixture.plant(pack) else pack
+            val records = subject.provenanceRecords.filter { it.sourceRecordId == admission.recordId }
             assertTrue(records.isNotEmpty())
             records.forEach { record ->
                 val synthesis = record.synthesis!!
@@ -74,7 +77,7 @@ class Phase3BoundedClaimsTest {
                 assertTrue(synthesis.applications.isNotEmpty())
                 assertEquals(REVIEW, record.reviewStatus)
             }
-            val checks = pack.items.filter { it.objectiveId == admission.objectiveId && it.assessment?.independent == true }
+            val checks = subject.items.filter { it.objectiveId == admission.objectiveId && it.assessment?.independent == true }
             assertTrue(checks.map { it.assessment!!.testedFeature }.containsAll(ContentAuditCapabilityPins.all.firstOrNull { it.claim == admission.claim }?.features ?: admission.independentFeatures))
             checks.forEach { item ->
                 assertEquals("STATED_APPLICATION", item.assessment!!.relationKind)
@@ -95,8 +98,10 @@ class Phase3BoundedClaimsTest {
 
     @Test
     fun identitySpanAndRelabelMutationsStayClosed() {
-        val pack = pack()
+        val livePack = pack()
         Phase3Sources.ADMISSIONS.forEach { admission ->
+            // T19a (D75a): postal identity mutations use the planted six-component fixture.
+            val pack = if (admission.claim == "postal-address") Unit26PostalFixture.plant(livePack) else livePack
             val live = pack.sourceCapabilities.single { it.supportedClaim == admission.claim }
             listOf(
                 live.copy(id = "cap-phase3-source", sourceId = "src-openrussian-50e210c4"),
@@ -154,7 +159,13 @@ class Phase3BoundedClaimsTest {
                 provenanceRecords = pack.provenanceRecords.map { it.copy(reviewStatus = "APPROVED") },
                 admissions = pack.admissions.copy(penguinProseAssets = 3, generatedRussianWords = 2),
             )
-            assertFalse(unresolved(stamped, admission.unitNumber).contains(admission.claim))
+            // T19a (D75a): old expected an approved review to clear postal-address. The retired
+            // six-component model stays unresolved after that stamp.
+            if (admission.claim == "postal-address") {
+                assertTrue(unresolved(stamped, admission.unitNumber).contains(admission.claim))
+            } else {
+                assertFalse(unresolved(stamped, admission.unitNumber).contains(admission.claim))
+            }
             val removed = pack.copy(sourceCapabilities = pack.sourceCapabilities.filter { it.id != live.id })
             val stampedRemoved = removed.copy(
                 provenanceRecords = removed.provenanceRecords.map { it.copy(reviewStatus = "APPROVED") },
