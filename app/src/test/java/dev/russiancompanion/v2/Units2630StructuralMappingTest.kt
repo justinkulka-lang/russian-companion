@@ -394,7 +394,13 @@ class Units2630StructuralMappingTest {
         val cornellReference = "https://russian.cornell.edu/russian.web/courses/121/Leed_Less_9-12.pdf"
         val upuReference = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rusEn.pdf"
         assertFalse(curriculum.replace(cornellReference, "").replace(upuReference, "").contains(".pdf"))
-        assertTrue(pack.provenanceRecords.filter { it.originalSourceText.contains(upuReference) }.all {
+        // T19a (D75a): the UPU bibliography moved from live synthesis into the postal fixture.
+        assertTrue(pack.provenanceRecords.none { it.originalSourceText.contains(upuReference) })
+        val historicalBibliography = Unit26PostalFixture.plant(pack).provenanceRecords.filter {
+            it.originalSourceText.contains(upuReference)
+        }
+        assertTrue(historicalBibliography.isNotEmpty())
+        assertTrue(historicalBibliography.all {
             it.itemId.startsWith("prov-ca-u26-postal-") && it.unitNumber == 26 &&
                 it.objectiveId == "obj-u26-postal-address" && it.sourceId == "src-content-audit-research"
         })

@@ -204,8 +204,10 @@ class Phase3BoundedClaimsTest {
     @Test
     fun duplicateChecksMissingChainAndLayoutRecallDoNotClearTheClaim() {
         val pack = pack()
-        val duplicated = pack.copy(items = pack.items.map { item ->
-            if (item.id == "u26-i-postal-2") item.copy(prompt = pack.items.first { it.id == "u26-i-postal-1" }.prompt) else item
+        // T19a (D75a): duplicate full-model checks use the planted six-component fixture.
+        val legacy = Unit26PostalFixture.plant(pack)
+        val duplicated = legacy.copy(items = legacy.items.map { item ->
+            if (item.id == "u26-i-postal-2") item.copy(prompt = legacy.items.first { it.id == "u26-i-postal-1" }.prompt) else item
         })
         val duplicateErrors = errors(duplicated)
         assertTrue(duplicateErrors, duplicateErrors.contains("duplicate assessment checks do not clear postal-address"))

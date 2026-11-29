@@ -91,6 +91,8 @@ class Units2630SourceIntakeTest {
         // T18de (D67, D71): 5ab08492 -> 72586cf0 for the verified content update.
         // T18de (D72): 72586cf0 -> 4d126cd9 for the updated Unit 25 record identity.
         25 to "4d126cd99df928d4b9190c24345666b5a7456d6ec0a4eac45e4bc9dfdee0dafd", // T16c-n2: attribution notice / binder text (was c8a946d6...)
+        // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
+        26 to "98467ebead8de348601abd52b8dacde5a4bb7d337f83526b27f7738d0c27bade",
     )
 
     private val preservedMappingDigests = mapOf(
@@ -543,7 +545,13 @@ class Units2630SourceIntakeTest {
         val cornellReference = "https://russian.cornell.edu/russian.web/courses/121/Leed_Less_9-12.pdf"
         val upuReference = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rusEn.pdf"
         assertFalse(curriculum.replace(cornellReference, "").replace(upuReference, "").contains(".pdf"))
-        assertTrue(pack.provenanceRecords.filter { it.originalSourceText.contains(upuReference) }.all {
+        // T19a (D75a): the UPU bibliography moved from live synthesis into the postal fixture.
+        assertTrue(pack.provenanceRecords.none { it.originalSourceText.contains(upuReference) })
+        val historicalBibliography = Unit26PostalFixture.plant(pack).provenanceRecords.filter {
+            it.originalSourceText.contains(upuReference)
+        }
+        assertTrue(historicalBibliography.isNotEmpty())
+        assertTrue(historicalBibliography.all {
             it.itemId.startsWith("prov-ca-u26-postal-") && it.unitNumber == 26 &&
                 it.objectiveId == "obj-u26-postal-address" && it.sourceId == "src-content-audit-research"
         })

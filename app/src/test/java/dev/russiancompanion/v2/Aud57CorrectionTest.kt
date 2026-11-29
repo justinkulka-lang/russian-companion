@@ -2,6 +2,8 @@ package dev.russiancompanion.v2
 
 import dev.russiancompanion.v2.curriculum.ContentAuditCapabilityPins
 import dev.russiancompanion.v2.curriculum.Phase3Sources
+import dev.russiancompanion.v2.curriculum.correctedCapabilityDefects
+import dev.russiancompanion.v2.curriculum.Unit26PostalNotation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2SourceCapability
@@ -20,7 +22,7 @@ import java.security.MessageDigest
  */
 class Aud57CorrectionTest {
     @Test
-    fun governedEntryAndCompleteAddressResolve() {
+    fun governedEntryAndFrozenAddressNotationResolve() {
         val pack = pack()
         assertTrue(errors(pack), errors(pack).isEmpty())
         assertFalse(unresolved(pack, 26).contains("postal-address"))
@@ -29,12 +31,20 @@ class Aud57CorrectionTest {
         assertFalse(unresolved(pack, 27).contains("participle-comprehension"))
         assertFalse(unresolved(pack, 29).contains("bookish-register"))
         assertFalse(unresolved(pack, 29).contains("bookish-reading"))
-        val postal = pack.sourceCapabilities.single { it.supportedClaim == "postal-address" }
+        // T19a (D75a): live complete model -> frozen notation. Historical assertions use the planted model.
+        val livePostal = pack.sourceCapabilities.single { it.supportedClaim == "postal-address" }
+        assertTrue(Unit26PostalNotation.matches(livePostal))
+        assertTrue(pack.items.none { it.id == "u26-i-postal-6" || it.id == "u26-i-postal-11" ||
+            it.assessment?.testedFeature == "COMPLETE_GOVERNED_ADDRESS" })
+        val history = Unit26PostalFixture.plant(pack)
+        val postal = history.sourceCapabilities.single { it.supportedClaim == "postal-address" }
+        assertTrue(correctedCapabilityDefects(history, postal).isEmpty())
+        assertTrue(errors(history).contains("six-component postal model retired by D75a"))
         val dictionary = pack.sourceCapabilities.single { it.supportedClaim == "dictionary-use" }
         assertEquals(ContentAuditCapabilityPins.all.single { it.claim == "postal-address" }.hash, postal.sourceHash)
         assertTrue(postal.exactSpan.contains("not a universal international rule"))
         assertTrue(postal.exactSpan.contains("not declare every shorter domestic address invalid"))
-        assertTrue(pack.items.single { it.id == "u26-i-postal-5" }.prompt.contains("supplied full model"))
+        assertTrue(history.items.single { it.id == "u26-i-postal-5" }.prompt.contains("supplied full model"))
         assertTrue(postal.exactSpan.contains("Headword").not())
         assertTrue(dictionary.exactSpan.contains("Headword стол"))
         assertTrue(dictionary.exactSpan.contains("Part of speech noun"))
@@ -44,7 +54,7 @@ class Aud57CorrectionTest {
         assertTrue(dictionary.exactSpan.contains("Headword стоять"))
         assertTrue(dictionary.exactSpan.contains("Part of speech verb"))
         assertTrue(dictionary.exactSpan.contains("Sense remaining upright on a base"))
-        val complete = pack.items.single { it.id == "u26-i-postal-11" }
+        val complete = history.items.single { it.id == "u26-i-postal-11" }
         assertEquals("COMPLETE_GOVERNED_ADDRESS", complete.assessment!!.testedFeature)
         assertTrue(complete.answer.contains("locality"))
         assertTrue(complete.answer.contains("region"))
@@ -156,7 +166,7 @@ class Aud57CorrectionTest {
     @Test
     fun incompleteAddressCannotMasqueradeAsTheGovernedFormat() {
         val planted = pointAnswer(
-            pack(),
+            legacyPostalPack(),
             "u26-i-postal-11",
             "recipient, premises, city, and postcode alone are not the complete order",
         )
@@ -168,7 +178,7 @@ class Aud57CorrectionTest {
     @Test
     fun optionalComponentsAreNotUniversallyMandatory() {
         val planted = pointAnswer(
-            pack(),
+            legacyPostalPack(),
             "u26-i-postal-9",
             "every home-delivery address must include a post-office box",
         )
@@ -198,11 +208,12 @@ class Aud57CorrectionTest {
         assertTrue(errors(correspondencePack), errors(correspondencePack).contains("correspondence-work evidence does not clear postal-address"))
         assertTrue(unresolved(correspondencePack, 26).contains("postal-address"))
 
-        val greeting = onlyChecks(pack, "obj-u26-postal-address", listOf("u26-i-postal-4"))
+        val history = Unit26PostalFixture.plant(pack)
+        val greeting = onlyChecks(history, "obj-u26-postal-address", listOf("u26-i-postal-4"))
         assertTrue(errors(greeting), errors(greeting).contains("corrected intake is missing its exact guided and independent contextual postal applications"))
         assertTrue(unresolved(greeting, 26).contains("postal-address"))
 
-        val sample = retargetCue(pack, "u26-i-postal-11", "Анна Петрова", "COMPLETE_GOVERNED_ADDRESS")
+        val sample = retargetCue(history, "u26-i-postal-11", "Анна Петрова", "COMPLETE_GOVERNED_ADDRESS")
         assertTrue(errors(sample), errors(sample).contains("corrected intake is missing its exact guided and independent contextual postal applications"))
         assertTrue(unresolved(sample, 26).contains("postal-address"))
     }
@@ -210,7 +221,7 @@ class Aud57CorrectionTest {
     @Test
     fun componentRecognitionAndWrongOrderCannotClearPostalAddress() {
         val components = onlyChecks(
-            pack(),
+            legacyPostalPack(),
             "obj-u26-postal-address",
             listOf("u26-i-postal-1", "u26-i-postal-2", "u26-i-postal-3", "u26-i-postal-4"),
         )
@@ -218,13 +229,16 @@ class Aud57CorrectionTest {
         assertTrue(unresolved(components, 26).contains("postal-address"))
 
         val wrongOrder = pointAnswer(
-            pack(),
+            legacyPostalPack(),
             "u26-i-postal-11",
             "postcode, then country, then recipient, then premises, then locality, then region",
         )
         assertTrue(errors(wrongOrder), errors(wrongOrder).contains("corrected intake is missing its exact guided and independent contextual postal applications"))
         assertTrue(unresolved(wrongOrder, 26).contains("postal-address"))
     }
+
+    // T19a (D75a): the six-component mutations run against the original postal model.
+    private fun legacyPostalPack() = Unit26PostalFixture.plant(pack())
 
     private fun pointAnswer(pack: V2CurriculumPack, itemId: String, newAnswer: String): V2CurriculumPack {
         val item = pack.items.first { it.id == itemId }
