@@ -92,7 +92,8 @@ class Units2630SourceIntakeTest {
         // T18de (D72): 72586cf0 -> 4d126cd9 for the updated Unit 25 record identity.
         25 to "4d126cd99df928d4b9190c24345666b5a7456d6ec0a4eac45e4bc9dfdee0dafd", // T16c-n2: attribution notice / binder text (was c8a946d6...)
         // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
-        26 to "98467ebead8de348601abd52b8dacde5a4bb7d337f83526b27f7738d0c27bade",
+        // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
+        26 to "eeca1f158b3a9d5f26942e5ad3b4edb4b754b694fed25f39ab77844c0e164c1c",
     )
 
     private val preservedMappingDigests = mapOf(
