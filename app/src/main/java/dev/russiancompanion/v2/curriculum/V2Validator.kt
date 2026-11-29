@@ -1263,7 +1263,13 @@ internal object V2Validator {
      */
     private fun capabilityDefects(pack: V2CurriculumPack, capability: V2SourceCapability): List<String> {
         if (capability.sourceId == ContentAuditSources.SOURCE_ID) {
-            return correctedCapabilityDefects(pack, capability)
+            val defects = correctedCapabilityDefects(pack, capability)
+            if (capability.unitNumber == 26 && capability.objectiveId == Unit26PostalNotation.OBJECTIVE &&
+                capability.supportedClaim == Unit26PostalNotation.CLAIM
+            ) {
+                return defects + "Source capability ${capability.id} six-component postal model retired by D75a"
+            }
+            return defects
         }
         val errors = mutableListOf<String>()
         if (capability.supportedClaim == "letter-writing" && capability.exactSpan == RemainingSources.LETTER_SPAN) {
@@ -1319,7 +1325,7 @@ internal object V2Validator {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         val phase3 = Phase3Sources.admission(capability.supportedClaim)
-        if (phase3 != null && !Phase3Sources.matches(capability)) {
+        if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability)) {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         errors += phase3CrossClaimErrors(capability)
@@ -1446,10 +1452,10 @@ internal object V2Validator {
         ) {
             errors += "Source capability ${capability.id} field-label recall does not clear dictionary-use"
         }
-        if (capability.supportedClaim == "postal-address" &&
-            !hasCompletePostalOrganization(pack, capability, spanHost)
+        if (capability.supportedClaim == Unit26PostalNotation.CLAIM &&
+            (!Unit26PostalNotation.matches(capability) || !Unit26PostalNotation.hasCheckChain(pack))
         ) {
-            errors += "Source capability ${capability.id} incomplete address order does not clear postal-address"
+            errors += "Source capability ${capability.id} lacks the frozen three-line postal applications (D75a)"
         }
         if (capability.supportedClaim == "participle-stress" && capability.exactSpan == RemainingSources.PARTICIPLE_HOST_SPAN) {
             val joined = pack.provenanceRecords
@@ -1904,7 +1910,7 @@ internal object V2Validator {
      * or a bounded example does not become the missing rule or reading.
      */
     private fun lateClaimContentErrors(capability: V2SourceCapability): List<String> {
-        if (Phase3Sources.matches(capability)) return emptyList()
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability)) return emptyList()
         val span = capability.exactSpan
         val id = capability.id
         return when (capability.supportedClaim) {
@@ -2110,7 +2116,7 @@ internal object V2Validator {
     }
 
     private fun admittedLateSource(capability: V2SourceCapability): Boolean {
-        if (Phase3Sources.matches(capability)) return true
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability)) return true
         val key = listOf(
             capability.sourceId,
             capability.sourceRevision,
@@ -2537,62 +2543,6 @@ internal object V2Validator {
         val owner = owners.single()
         if (owner.sense !in answer) return false
         return entries.none { other -> other.sense != owner.sense && other.sense in answer }
-    }
-
-    /**
-     * Home delivery is the full governed organization.
-     * Recipient, premises, locality, and postcode without the applicable region
-     * and the country are not that organization. A post-office box and an
-     * apartment are conditional.
-     */
-    private fun hasCompletePostalOrganization(
-        pack: V2CurriculumPack,
-        capability: V2SourceCapability,
-        spanHost: V2ProvenanceRecord,
-    ): Boolean {
-        val span = capability.exactSpan
-        if (!span.contains("are not the complete order")) return false
-        val checks = applicationChecks(pack, capability, spanHost)
-        val complete = checks.filter { item ->
-            val assessment = item.assessment
-            assessment != null &&
-                assessment.testedFeature == "COMPLETE_GOVERNED_ADDRESS" &&
-                assessment.relationKind == "STATED_APPLICATION"
-        }
-        if (complete.size != 1) return false
-        val item = complete.single()
-        val cue = item.promptLetter.orEmpty()
-        val answer = item.answer
-        if (cue.length < 40 || !Regex("\\d{6}").containsMatchIn(cue)) return false
-        if (cue !in span || answer !in span) return false
-        if (answer == "recipient then premises then city then postcode") return false
-        if (!postalOrderComplete(answer)) return false
-        if (checks.none { it.answer.contains("post-office box") && it.answer.contains("not required") }) return false
-        if (checks.none {
-                it.answer.contains("federal city") &&
-                    it.answer.contains("oblast") &&
-                    it.answer.contains("does not add")
-            }
-        ) return false
-        if (checks.none { it.answer.contains("apartment") && it.answer.contains("omitted") }) return false
-        if (checks.any {
-                it.answer.contains("must include a post-office box") ||
-                    it.answer.contains("must invent an apartment") ||
-                    it.answer.contains("must add an oblast")
-            }
-        ) return false
-        return true
-    }
-
-    private fun postalOrderComplete(answer: String): Boolean {
-        val markers = listOf("recipient", "premises", "locality", "region", "country", "postcode")
-        var at = -1
-        markers.forEach { marker ->
-            val found = answer.indexOf(marker, at + 1)
-            if (found < 0) return false
-            at = found
-        }
-        return true
     }
 
     private fun validateSubstantiveContent(pack: V2CurriculumPack, unit: V2Unit, errors: MutableList<String>) {
@@ -3586,6 +3536,9 @@ internal object V2Validator {
         answer: V2ProvenanceRecord,
         distractors: List<V2ProvenanceRecord>,
     ): String? {
+        if (cue.objectiveId == Unit26PostalNotation.OBJECTIVE && cue.synthesis == null) {
+            return if (Unit26PostalNotation.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
+        }
         val admission = Phase2Sources.NAME_FORM
         if (cue.objectiveId == admission.objectiveId &&
             cue.unitNumber == admission.unitNumber && cue.sourceId == Phase2Sources.NAME_FORM_SOURCE &&
