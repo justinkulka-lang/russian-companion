@@ -47,8 +47,13 @@ class Unit26PostalInstructionTest {
         assertTrue(Unit26PostalNotation.matches(capability))
         assertTrue(Unit26PostalNotation.hasCheckChain(live))
         assertFalse(live.items.any { it.id in setOf("u26-i-postal-6", "u26-i-postal-11") })
-        assertTrue(live.provenanceRecords.filter { it.objectiveId == capability.objectiveId }
-            .all { it.synthesis == null && it.sourceId == capability.sourceId })
+        // T19a: old required every postal record to be a frozen Wikibooks row. English coverage rows stay
+        // content-audit; the notation rows stay frozen.
+        val notation = live.provenanceRecords.filter { it.objectiveId == capability.objectiveId && it.synthesis == null }
+        assertTrue(notation.isNotEmpty())
+        assertTrue(notation.all { it.sourceId == capability.sourceId })
+        assertTrue(live.provenanceRecords.filter { it.objectiveId == capability.objectiveId && it.synthesis != null }
+            .all { it.sourceRecordId.startsWith("ca-coverage:") })
         val validation = V2Validator.validate(live)
         assertTrue(validation.errors.joinToString("\n"), validation.ok)
         assertFalse(V2Validator.unresolvedRequiredSourceCapabilities(live, 26).any { it.claim == capability.supportedClaim })

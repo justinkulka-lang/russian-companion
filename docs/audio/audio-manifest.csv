@@ -802,7 +802,7 @@ A26-003,P3,26,26,WORD,кое-какие,NEEDS_RECORDING,,,course text has no str
 A26-004,P3,26,26,WORD,куда-нибудь,NEEDS_RECORDING,,,course text has no stress mark,"example,item,reference,teaching"
 A26-005,P3,26,"26,30",WORD,Москва,NEEDS_RECORDING,,,course text has no stress mark,"example,item,reference,teaching"
 A26-006,P3,26,"26,30",WORD,Петрова,NEEDS_RECORDING,,,course text has no stress mark,"example,item,reference,teaching"
-A26-007,P3,26,26,PHRASE,Борису Иванову,NEEDS_RECORDING,,,course text has no stress mark,"item,teaching"
+A26-007,P3,26,26,PHRASE,Борису Иванову,NEEDS_RECORDING,,,course text has no stress mark,"item,reference,teaching"
 A26-008,P3,26,26,PHRASE,В ко́мнату вбежа́л ма́льчик,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A26-009,P3,26,26,PHRASE,Ма́льчик вбежа́л в ко́мнату,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A26-010,P3,26,26,PHRASE,С уважением,NEEDS_RECORDING,,,course text has no stress mark,"example,item,reference,teaching"
