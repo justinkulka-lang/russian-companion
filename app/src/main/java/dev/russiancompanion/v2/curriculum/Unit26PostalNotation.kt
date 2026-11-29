@@ -35,7 +35,7 @@ internal object Unit26PostalNotation {
         "recipient" to "d816a915c580d34ab50c608d05b5bc918ea43cc86f88ed16e5e42e9a0e986939",
         "locality" to "bdd91e7d923d79fc07ae002c0fe410f1b535e21a190c20b55f8040aca8f0d71a",
         "premises" to "6ab165b5dc85fb947c0d7d7aa9bb430e151cb5bea41bae7a80f284e1995a523e",
-        "city" to "eb63f79a229771cda0cdbb8e2f893003664faac42a98b0e2710e2d01e2dd6056e",
+        "city" to "eb63f79a229771cda0cdbb8e2f893003664faac42a98b0e2710e2d01e2dd6056",
         "name-part" to "fd550dbc777f379f1f15000cb1eedf9b2970d51e91f092d6790399d356c9b8ed",
         "premises-part" to "bcc4e8e53ec0c90b3e69712c6391d69ec53419110826a9b0870a8f9dd7c1d148",
         "postcode" to "3917b16f91f8abe8a418263d64b07cbda7a63d233c1a8fc172ec34b64e9e7a6a",
