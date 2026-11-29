@@ -133,7 +133,7 @@
     },
     {
       "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
-      "sha256": "7d9b89a13add07b2678f0ae21167fdff7f692a2b42ad7e53d1a7f4eb521eb06a",
+      "sha256": "bcf7a8f0d45dba8ec5ba7c4385b025c1a4d52528aaf212b0f7982bad54e232cf",
       "purpose": "Exact existing comparison/policy-reference implementation; no rendering or Russian construction introduced",
       "bindings": [
         {
@@ -3588,6 +3588,17 @@
       "additionalExistingItemReferences": [],
       "allExistingBindingsUnchanged": true,
       "scope": "The Unit 25 application guard refers to ASCII provenance IDs and exact shipped-text hashes. Existing Cyrillic bindings stay unchanged.",
+      "semanticAcceptance": false,
+      "rightsAcceptance": false
+    },
+    {
+      "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
+      "task": "T19a (D75a, D72)",
+      "previousRecordedSha256": "7d9b89a13add07b2678f0ae21167fdff7f692a2b42ad7e53d1a7f4eb521eb06a",
+      "sha256": "bcf7a8f0d45dba8ec5ba7c4385b025c1a4d52528aaf212b0f7982bad54e232cf",
+      "additionalExistingItemReferences": [],
+      "allExistingBindingsUnchanged": true,
+      "scope": "The Unit 26 postal scope uses verified frozen notation records. Existing Cyrillic bindings remain in the registry.",
       "semanticAcceptance": false,
       "rightsAcceptance": false
     }

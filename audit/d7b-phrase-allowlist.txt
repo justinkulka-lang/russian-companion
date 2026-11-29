@@ -1,15 +1,3 @@
-26 | ex-u26-postal-1.display | Анна Петрова | UNATTESTED
-26 | ex-u26-postal-1.display | Республика Татарстан | UNATTESTED
-26 | u26-i-postal-1.promptLetter | Анна Петрова | UNATTESTED
-26 | u26-i-postal-11.promptLetter | Анна Петрова | UNATTESTED
-26 | u26-i-postal-11.promptLetter | Республика Татарстан | UNATTESTED
-26 | u26-i-postal-6.promptLetter | Республика Татарстан | UNATTESTED
-26 | u26-postal-remediate.body | Анна Петрова | UNATTESTED
-26 | u26-postal-remediate.body | Республика Татарстан | UNATTESTED
-26 | u26-postal-teach-1.body | Анна Петрова | UNATTESTED
-26 | u26-postal-teach-1.body | Республика Татарстан | UNATTESTED
-26 | u26-postal-teach-2.body | Анна Петрова | UNATTESTED
-26 | u26-postal-teach-2.body | Республика Татарстан | UNATTESTED
 27 | ex-u27-comp-1.display | лежит на столе | UNATTESTED
 27 | ex-u27-comp-1.display | написанное Анной | UNATTESTED
 27 | ex-u27-comp-2.display | Анна убрала прочитанное письмо | UNATTESTED
