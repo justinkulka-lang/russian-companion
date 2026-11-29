@@ -39,3 +39,6 @@ Codex issues it first. It confirms JDK/Android SDK/Gradle run, gh is authenticat
 
 ## Report format
 (1) modified files, (2) concise summary with test pass/fail counts for the guard suite, (3) unresolved edge cases — under 40 lines.
+
+## Block 6 authority (D76, 2026-11-29)
+For T19 (Block 6, Units 26-30) Cursor applies the D70 decision table in interim-pm-authority.md (including D71, D72, D75b rows) itself, without asking, and records each decision as C1, C2, … in audit/prep/cursor-log.md on owner/prep-reports, one entry per unit (commits, guard-suite result, decisions with reasons, anything parked). The hard limits in that table still apply: park and log, never decide them. Units never wait on each other; a parked unit is skipped and the next started.
