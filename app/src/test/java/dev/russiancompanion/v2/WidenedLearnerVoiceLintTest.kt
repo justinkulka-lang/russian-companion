@@ -280,7 +280,8 @@ class WidenedLearnerVoiceLintTest {
         // T18c-2 (D57d): Units 1–22 -> Units 1–23.
         // T18d (D62): Units 1–23 -> Units 1–24.
         // T18e (D64): Units 1–24 -> Units 1–25.
-        assertTrue(shown.none { it.rule == "LEARNER_PROVENANCE_NARRATION" && (it.unit ?: 0) in 1..25 }) // T18b: 1..21 -> 1..22; T18a-2: 1..20 -> 1..21; T16: was 1..10; T16b: 1..11 -> 1..12; T16c: 1..12 -> 1..13; T16d: 1..13 -> 1..14; T16e: 1..14 -> 1..15; T17a: 1..15 -> 1..16; T17b: 1..16 -> 1..17; T17c: 1..17 -> 1..18; T17d: 1..18 -> 1..19; T17e: 1..19 -> 1..20
+        // T19a: Units 1–25 -> Units 1–26.
+        assertTrue(shown.none { it.rule == "LEARNER_PROVENANCE_NARRATION" && (it.unit ?: 0) in 1..26 }) // T18b: 1..21 -> 1..22; T18a-2: 1..20 -> 1..21; T16: was 1..10; T16b: 1..11 -> 1..12; T16c: 1..12 -> 1..13; T16d: 1..13 -> 1..14; T16e: 1..14 -> 1..15; T17a: 1..15 -> 1..16; T17b: 1..16 -> 1..17; T17c: 1..17 -> 1..18; T17d: 1..18 -> 1..19; T17e: 1..19 -> 1..20
     }
 
     @Test fun exemptNoticesAndPlainTeachingAreNotCaught() {
@@ -380,7 +381,8 @@ class WidenedLearnerVoiceLintTest {
         // T18c-2 (D57d): Units 1–22 -> Units 1–23 blocking.
         // T18d (D62): Units 1–23 -> Units 1–24 blocking.
         // T18e (D64): Units 1–24 -> Units 1–25 blocking.
-        val hits = V2DesignDiagnostics.audit(current).signals.filter { it.rule in rules && (it.unit ?: 0) in 1..25 }
+        // T19a: Units 1–25 -> Units 1–26 blocking.
+        val hits = V2DesignDiagnostics.audit(current).signals.filter { it.rule in rules && (it.unit ?: 0) in 1..26 }
         assertTrue(hits.joinToString("\n") { "${it.unit} ${it.rule} ${it.entityIds} ${it.field}" }, hits.isEmpty())
     }
 
@@ -393,9 +395,10 @@ class WidenedLearnerVoiceLintTest {
         // T18c-2 (D57d): Units 23–30 -> Units 24–30 advisory.
         // T18d (D62): Units 24–30 -> Units 25–30 advisory.
         // T18e (D64): Units 25–30 -> Units 26–30 advisory.
-        val counts = (26..30).associateWith { unit -> rules.associateWith { rule -> signals.count { it.unit == unit && it.rule == rule } } }
-        println("T15f advisory widened A2-26 hits, Units 26-30: $counts")
-        assertEquals((26..30).toSet(), counts.keys)
+        // T19a: Units 26–30 -> Units 27–30 advisory.
+        val counts = (27..30).associateWith { unit -> rules.associateWith { rule -> signals.count { it.unit == unit && it.rule == rule } } }
+        println("T15f advisory widened A2-26 hits, Units 27-30: $counts")
+        assertEquals((27..30).toSet(), counts.keys)
     }
 
     @Test fun companionAndBookDirectionsKeepOneNoticeAndNoApprovalLanguage() {

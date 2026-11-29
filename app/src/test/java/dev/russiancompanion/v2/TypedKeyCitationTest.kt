@@ -42,8 +42,9 @@ class TypedKeyCitationTest {
         // T18c-2 (D57e, D56f): 233 -> 243 typed items and 237 -> 247 frozen citation rows.
         // T18d (D62): 243 -> 251 typed items and 247 -> 255 citation rows.
         // T18e (D64): 251 -> 258 typed items and 255 -> 262 citation rows.
-        assertEquals(258, typed.size)
-        assertEquals(262, rows.size)
+        // T19a: 258 -> 268 typed items and 262 -> 272 citation rows (Unit 26's ten typed checks).
+        assertEquals(268, typed.size)
+        assertEquals(272, rows.size)
         assertEquals(pinned, rows)
         typed.forEach { assertEquals(it.id, emptyList<String>(), V2Validator.typedKeyCitationErrors(pack, it)) }
         assertTrue(V2Validator.validate(pack).errors.joinToString("\n"), V2Validator.validate(pack).ok)

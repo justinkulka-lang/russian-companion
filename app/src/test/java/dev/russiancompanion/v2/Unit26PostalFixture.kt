@@ -19,7 +19,11 @@ internal object Unit26PostalFixture {
         val unit = pack.unit(26)!!
         val withLegacy = unit.copy(
             objectives = unit.objectives.map { if (it.id == objective) oldUnit.objectives.single() else it },
-            sessions = unit.sessions.filterNot { it.id == "u26-s-postal-checks" }.map { if (it.id == oldUnit.sessions.single().id) oldUnit.sessions.single() else it },
+            // T19a: postal checks now sit in u26-s-checks with the other unit checks.
+            sessions = unit.sessions.filterNot { it.id == "u26-s-postal-checks" }.map { session ->
+                val replaced = if (session.id == oldUnit.sessions.single().id) oldUnit.sessions.single() else session
+                if (replaced.id == "u26-s-checks") replaced.copy(steps = replaced.steps.filter { step -> step.itemIds.none { "postal" in it } }) else replaced
+            },
         )
         return pack.copy(
             units = pack.units.map { if (it.number == 26) withLegacy else it },

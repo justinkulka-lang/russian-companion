@@ -7,7 +7,8 @@ class Unit26WrittenInstructionTest {
     @Test fun letterCaseTeachingSeparatesRecipientContextFromPluralShape() {
         val text=completeLesson("vy-capital",3)
         assertTrue(text.contains("Minuscule means a lowercase letter"))
-        assertTrue(text.contains("capital initial alone does not establish the number of addressees"))
+        // T19a: old -> new. "does not establish" is assessment commentary.
+        assertTrue(text.contains("capital initial alone does not show how many people are addressed"))
         assertTrue(text.contains("Lowercase outside this convention is not automatically rude"))
         assertTrue(text.contains("Capitalization cannot be heard in speech"))
         assertTrue(text.contains("sentence-initial capital"))
@@ -16,8 +17,9 @@ class Unit26WrittenInstructionTest {
         val text=completeLesson("address-notation",3)
         assertTrue(text.contains("кв. identifies the apartment"))
         assertTrue(text.contains("д. identifies the building"))
-        assertTrue(text.contains("first mark ул. identifies the street"))
-        assertTrue(text.contains("prescribe a universal postal order"))
+        // T19a: old -> new. "first mark" was a position prompt; the universal-order claim had no frozen witness.
+        assertTrue(text.contains("ул. identifies the street"))
+        assertTrue(text.contains("An apartment number appears only when the premises has one."))
         assertEquals(3,pack().unit(26)!!.sessions.single { it.id=="u26-s-address-notation" }.steps.single { it.kind=="REMEDIATE" }.exampleIds.size)
     }
     @Test fun correspondenceTeachingDistinguishesEnclosureClosingAndProductionLimits() {
