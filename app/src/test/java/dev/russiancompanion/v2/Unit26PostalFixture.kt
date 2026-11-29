@@ -3,6 +3,7 @@ package dev.russiancompanion.v2
 import dev.russiancompanion.v2.curriculum.Unit26PostalNotation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.curriculum.unit
 import java.util.zip.GZIPInputStream
 
 /** The old Unit 26 postal records from 99cac438a, for D75a mutation tests. */
