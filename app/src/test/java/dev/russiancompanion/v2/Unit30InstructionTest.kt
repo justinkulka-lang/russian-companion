@@ -39,9 +39,9 @@ class Unit30InstructionTest {
     }
     @Test fun pendingInstructionAndProductionValidationRemainValid() {
         val p=pack();        // T19e (D78a): stale prov-ca-u30-instruction-* whose shipped text no longer ships were
-        // retired; new English is covered by prov-ca-t19e-*. Old 76 -> remaining instruction hosts.
+        // retired; new English is covered by prov-ca-t19e-*. Old 76 -> 48 after T19e rebuild; 48 -> 47 after one more stale instruction host retirement.
         val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
-        assertEquals(48,records.size);records.forEach { assertContentAuditResearch(it) }
+        assertEquals(47,records.size);records.forEach { assertContentAuditResearch(it) }
         assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19e-") && it.unitNumber == 30 })
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok)
     }
