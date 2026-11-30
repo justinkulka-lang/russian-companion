@@ -133,7 +133,7 @@
     },
     {
       "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
-      "sha256": "bcf7a8f0d45dba8ec5ba7c4385b025c1a4d52528aaf212b0f7982bad54e232cf",
+      "sha256": "91ad0b5f93790b9fb31abd4441f04c37c21ff1775f195a004580a37bfa30bd9f",
       "purpose": "Exact existing comparison/policy-reference implementation; no rendering or Russian construction introduced",
       "bindings": [
         {
@@ -3601,6 +3601,18 @@
       "scope": "The Unit 26 postal scope uses verified frozen notation records. Existing Cyrillic bindings remain in the registry.",
       "semanticAcceptance": false,
       "rightsAcceptance": false
+    },
+    {
+      "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
+      "task": "T19c (D77c, D72)",
+      "previousRecordedSha256": "bcf7a8f0d45dba8ec5ba7c4385b025c1a4d52528aaf212b0f7982bad54e232cf",
+      "sha256": "91ad0b5f93790b9fb31abd4441f04c37c21ff1775f195a004580a37bfa30bd9f",
+      "additionalExistingItemReferences": [],
+      "allExistingBindingsUnchanged": true,
+      "scope": "Unit 28 timing claims require relative timing on frozen R14 episodes. Existing Cyrillic bindings stay unchanged.",
+      "semanticAcceptance": false,
+      "rightsAcceptance": false
     }
-  ]
+  ],
+  "history": []
 }

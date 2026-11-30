@@ -1190,6 +1190,20 @@
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u28-timing-native-perfective-aspect",
         "textMatch": "CONTAINS"
+      },
+      {
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "id": "prov-u28-timing-native-perfective-future-clause",
+        "textMatch": "CONTAINS"
       }
     ],
     "objectives": [
@@ -1236,15 +1250,15 @@
       },
       {
         "id": "u28-i-imperfective-adverb-1",
-        "prompt": "читая письмо, он улыбался",
+        "prompt": "устав писать ложился на диван и отдыхал читая",
         "answer": "simultaneous with the main predicate",
         "independent": true,
         "requireContext": false
       },
       {
         "id": "u28-i-imperfective-adverb-2",
-        "prompt": "читая письмо, он улыбался",
-        "answer": "the reader and the person smiling are the same person",
+        "prompt": "устав писать ложился на диван и отдыхал читая",
+        "answer": "the reader and the resting person are the same person",
         "independent": true,
         "requireContext": false
       },
@@ -1263,15 +1277,15 @@
       },
       {
         "id": "u28-i-perfective-adverb-1",
-        "prompt": "написав письмо, она отправит его завтра",
+        "prompt": "примете, выслушав его",
         "answer": "anterior to a future main action",
         "independent": true,
         "requireContext": false
       },
       {
         "id": "u28-i-perfective-adverb-2",
-        "prompt": "написав письмо, она отправит его завтра",
-        "answer": "the writer and sender are the same person",
+        "prompt": "примете, выслушав его",
+        "answer": "the same addressee hears and may accept",
         "independent": true,
         "requireContext": false
       }

@@ -16,7 +16,11 @@ VECHERA = ROOT / "catalog/sources/units-26-30/wikisource/vechera-5336197.txt"
 SOURCE = "src-ruwikisource-vechera-5336197"
 REVISION = "5336197"
 LICENSE = "Public domain"
-LICENSE_URL = "https://creativecommons.org/publicdomain/mark/1.0/"
+LICENSE_URL = "https://ru.wikisource.org/w/index.php?title=Викитека:Авторские_права&oldid=5723825"
+# Filled from an existing vechera timing record at runtime.
+NATIVE_ATTR = None
+NATIVE_SHARE = None
+NATIVE_RECORD_TYPE = "example"
 URL = "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197"
 
 TIMING_HASH = "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16"
@@ -30,6 +34,9 @@ items = {i["id"]: i for i in doc["items"]}
 records = doc["provenanceRecords"]
 timing_host = next(r for r in records if r.get("sourceHash") == TIMING_HASH and r.get("originalSourceText"))
 timing_span = timing_host["originalSourceText"]
+NATIVE_ATTR = timing_host["attribution"]
+NATIVE_SHARE = timing_host["shareAlikeTreatment"]
+NATIVE_RECORD_TYPE = timing_host.get("recordType", "example")
 assert hashlib.sha256(timing_span.encode()).hexdigest() == TIMING_HASH
 future_span = next(line for line in VECHERA.read_text().splitlines() if "выслушав его" in line)
 assert hashlib.sha256(future_span.encode()).hexdigest() == FUTURE_HASH
@@ -108,9 +115,8 @@ def upsert_record(item_id: str, objective: str, shipped: str, span: str, record_
         "itemId": item_id,
         "unitNumber": 28,
         "objectiveId": objective,
-        "recordType": "SOURCE_SELECTION",
+        "recordType": NATIVE_RECORD_TYPE,
         "sourceId": SOURCE,
-        "sourceUrl": URL,
         "sourceRevision": REVISION,
         "sourceRecordId": record_id,
         "shippedText": shipped,
@@ -118,8 +124,8 @@ def upsert_record(item_id: str, objective: str, shipped: str, span: str, record_
         "transformation": "selection",
         "licenseId": LICENSE,
         "licenseUrl": LICENSE_URL,
-        "attribution": "Wikisource: Вечера у княгини Старобельской (Чернышевский)",
-        "shareAlikeTreatment": "N/A public domain",
+        "attribution": NATIVE_ATTR,
+        "shareAlikeTreatment": NATIVE_SHARE,
         "sourceHash": source_hash,
         "contentHash": sha256(shipped),
         "reviewStatus": "IMPLEMENTED_PENDING_FINAL_AUDIT",
@@ -200,11 +206,9 @@ def set_cap(cap_id, objective, claim, span, record_id, source_hash):
                     "supportedClaim": claim,
                     "sourceId": SOURCE,
                     "sourceRevision": REVISION,
-                    "sourceUrl": URL,
                     "sourceRecordId": record_id,
                     "sourceHash": source_hash,
                     "exactSpan": span,
-                    "licenseId": LICENSE,
                 }
             )
             return
@@ -418,7 +422,6 @@ future_sources = [
         "objectiveId": "obj-u28-perfective-adverb",
         "sourceId": SOURCE,
         "sourceRevision": REVISION,
-        "sourceUrl": URL,
         "sourceRecordId": FUTURE_RECORD,
         "sourceHash": FUTURE_HASH,
         "shippedText": INDEP_PERF,
