@@ -33,4 +33,24 @@ A2-23 on the parked pack: 20 checked, 17 required, 9 typed (53%). Checks sit in 
 - C14. Live stress capability is the frozen headword page `src-enwiktionary-napisannyj-74228228`, hash `1ca7b59a1c3e355791a1a45565f75fe11b8b10f68f43fb963d895ecb5d4c776f`. Same-word stress contrast stays on any capability that is not `Unit27LiveClaims.stress`. Historical probes are in `app/src/test/resources/unit27-historical-probes.json.gz`.
 - C15. Live reading capability is the frozen Ivan sentence on `src-wikipedia-russian-grammar-1369617627`, hash `f288190c655d646940a9a13c574a58a82126707650cd44444d715b13b00db220`. The book line is the frozen participle page. Anna, the table, and the putting-away sentence are not in the live cards.
 - C16. Distinct attested headwords are a stated application only when the cue transformation is `t19b attested selection`. The reading checks are a stated application only on `obj-u27-comprehension` when the cue, answer, and distractors share the frozen span. Both are D75b narrowings, one claim each.
-- C17. PARKED. Learner-voice cleanup of the teaching cards is blocked. Those cards are copied into content-audit shipped text, and that shipped text must remain inside its research note (`V2Validator` content-audit identity). Replacing governance words in the cards makes the shipped text leave the note and validation fails. The same validate failure survived that fix. Wording, fact rows still in the cards, reference lint, binder/tutor final copy, pins, and the guard suite are not done. Units 28–30 not started.
+- C17. PARKED. Learner-voice cleanup of the teaching cards is blocked. Those cards are copied into content-audit shipped text, and that shipped text must remain inside its research note (`V2Validator` content-audit identity). Replacing governance words in the cards makes the shipped text leave the note and validation fails. The same validate failure survived that fix. Wording, fact rows still in the cards, reference lint, binder/tutor final copy, pins, and the guard suite are not done.
+
+## T19c Unit 28 — 2026-11-29 — PARKED
+
+No commit. The PR branch stays at `318f3ae5`. Nothing was pushed to `wip/t19c`. Guard suite not run. The unattested timing sentences are still in the live cards.
+
+- C18. PARKED. Both timing capabilities fail the one tense guard at `V2Validator.kt` (an isolated adverbial example does not state the present-versus-past relationship). That guard covers `imperfective-verbal-adverb` and `perfective-verbal-adverb` together. An R14 rebuild of both objectives fails it. Exempting both would loosen one guard for two named objectives, which the brief forbids, so the exemption was not written. Rehashing the content-audit pins to disguise the R14 sentences is also forbidden. Leaving the capabilities on the content-audit spans means the teaching cards cannot be edited: the step body has to stay inside the span, and the shipped text has to stay inside the research note.
+
+## T19d Unit 29 — 2026-11-29 — PARKED
+
+Head of the parked work is `f4c5ddbd` on `wip/t19d` (not pushed to `cursor/block6-units-26-30`). The PR branch stays at `318f3ae5`. The two missing files were not frozen. The twenty native punctuation records stay unbound.
+
+Commits on `wip/t19d`: `345e8671` (content), `a1bf0ef6` (pins), `f4c5ddbd` (letter id). A2-23 on that pack: 25 checked, 25 required, 9 typed (36%). The nine keys are frozen forms already witnessed in the pack. Register and reading were not rebound.
+
+- C19. PARKED. The four punctuation checks that depend on the unfrozen Obosoblenie and Boltraffio files were removed from the objective, and nine typed forms were added. The first test run failed because the new examples omitted `letterId`. That was the one fix (`f4c5ddbd`). The retest was still red: 71 tests, 6 failed. `validate()` reports that `u29-st-check-recall` has checks without remediation and that `obj-u29-form-recall` has no grammatical-distinction check and no independent feature-valid check. The pronoun context record is also not a single record, so the rewritten regression does not hold. Guard suite not green. Bookish-register and bookish-reading stay on the phase-3 chain. Rebinding both is two objectives on the admission rules, and dropping either required capability does not complete the unit.
+
+## T19e Unit 30 — 2026-11-29 — PARKED
+
+No commit. The PR branch stays at `318f3ae5`. Nothing was pushed to `wip/t19e`. Guard suite not run.
+
+- C20. PARKED. Dictionary-use stays the required phase-3 capability. The short licensed glosses fail the sense-length rule, and the two label-only checks (`POS_LABEL_INSUFFICIENT`, `FORMS_ROW_INSUFFICIENT`) must be redesigned rather than deleted. That is one named objective. The unit also has 98 governance hits in teaching cards that are content-audit shipped text. Editing those cards in place is the Unit 27 failure, which already survived one fix and is not to be retried. A replacement scaffold is rejected when the card contains a grammar term. The unit cannot reach the standard without that edit. No curriculum change was written.
