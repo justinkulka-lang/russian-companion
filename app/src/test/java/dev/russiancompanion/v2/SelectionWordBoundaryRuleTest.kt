@@ -104,10 +104,11 @@ class SelectionWordBoundaryRuleTest {
         // T18de (D71): 3022 -> 3026 frozen selections; four Unit 24 contrast participants.
         // T19a (D75a): 3026 -> 3028 selections (six archived, eight added). Historical subset 2837 -> 2831.
         // T19b (D78a): 3028 -> 3069 selections (Unit 27 attested-selection records). Historical subset 2831 -> 2872.
-        // T19b selection-boundary fix: 3069 -> 3055 and 2872 -> 2858 after 14 learner-English option rows left selection
-        // (formatting gloss shape); the six stress cues stay t19b attested selection as whole-word frozen cuts.
-        assertEquals(3055, selections.size)
-        assertEquals(2858, selections.count { !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
+        // T19b selection-boundary fix: 3069 -> 3054 and 2872 -> 2857 after 14 learner-English option rows left
+        // selection (formatting gloss) and the English rule-cue/limit trio moved to content-audit labels;
+        // five stress cues stay t19b attested selection as whole-word frozen cuts.
+        assertEquals(3054, selections.size)
+        assertEquals(2857, selections.count { !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&
             // T18e (D64): exclude the new Unit 25 selections from the historical subset.
