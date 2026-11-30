@@ -46,7 +46,8 @@ class UnitTestAndBinderTest {
             // T18d (D62): Units 1–23 -> Units 1–24 have a unit test plan.
             // T18e (D64): Units 1–24 -> Units 1–25 have a unit test plan.
             // T19a (D70): Units 1–25 -> Units 1–26 have a unit test plan. Unit 26 reaches 25 checked items with 10 typed.
-            if (unit.number <= 26) { assertNotNull(unitTestPlan(p, unit)); assertNull(unitTestUnavailableReason(p, unit)) }
+            // T19b (D77b): Units 1–26 -> Units 1–27 have a unit test plan. Unit 27 reaches 20 checked items with 9 typed.
+            if (unit.number <= 27) { assertNotNull(unitTestPlan(p, unit)); assertNull(unitTestUnavailableReason(p, unit)) }
             else { assertNull(unitTestPlan(p, unit)); assertNotNull(unitTestUnavailableReason(p, unit)) }
         }
         unitTestPlan(p, p.unit(1)!!)!!.let { assertEquals(10, it.itemIds.size); assertEquals(3, it.typedCount) }
@@ -100,6 +101,9 @@ class UnitTestAndBinderTest {
         // T19a (D70): Unit 26 without a plan -> 20 items, ten typed.
         unitTestPlan(p, p.unit(26)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(10, it.typedCount) }
         assertNull(unitTestUnavailableReason(p, p.unit(26)!!))
+        // T19b (D77b): Unit 27 without a plan -> 20 items, nine typed.
+        unitTestPlan(p, p.unit(27)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(9, it.typedCount) }
+        assertNull(unitTestUnavailableReason(p, p.unit(27)!!))
         val few = p.copy(units = p.units.map { if (it.number != 2) it else it.copy(objectives = it.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds.take(2)) }) })
         assertTrue(unitTestUnavailableReason(few, few.unit(2)!!)!!.contains("at least 10 are needed"))
         assertTrue(courseworkDefects(p).isEmpty())
