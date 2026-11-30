@@ -54,7 +54,8 @@ class OptionPresentationTest {
             p.items.drop(597).take(4).map { it.id }.toSet())
         // T17f expectation change: 558 -> 557. u17-i-age-2, which led with its answer, is a typed check with no options (CC028,
         // D50c/D50f); the item count is unchanged.
-        assertEquals(546, p.items.count { it.options.firstOrNull() == it.answer })
+        // T19d: 546 -> 542 after four Unit 29 punctuation items left the corpus.
+        assertEquals(542, p.items.count { it.options.firstOrNull() == it.answer })
         val routes = p.units.flatMap { it.sessions }.flatMap { it.steps }
             .flatMap { step -> step.itemIds.map { p.item(it)!! to step.id } }
         for ((name, displays) in listOf(

@@ -43,8 +43,7 @@ internal object Phase3Sources {
     )
     val STRESS = Admission(
         recordId = "phase3:participle-stress",
-        sourceHash = "1ca7b59a1c3e355791a1a45565f75fe11b8b10f68f43fb963d895ecb5d4c776f", // T19d: align with Unit27LiveClaims / live pack (T19b)
-
+        sourceHash = "e4dad2bc4f594d302dce65ba8a62029020023ef247c0984eb98378b6784f53a7",
         unitNumber = 27,
         objectiveId = "obj-u27-stress",
         claim = "participle-stress",
