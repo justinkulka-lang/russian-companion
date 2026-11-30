@@ -277,11 +277,11 @@ internal const val UNIT14_PLURAL_POSSESSION_REVIEW_CURRICULUM_COMMIT = "d72afd12
 // T15-n1 corrects Unit 5 stress provenance; this is the genuine content ancestor.
 internal const val UNIT5_T15N1_CURRICULUM_COMMIT = "792344b957ad174cebc1e9907411d344df3de0d1"
 
-internal const val UNITS_1_30_T19C_CURRICULUM_COMMIT = "95527e6cec6c03c908a82bbc1414173dd6457a04"
+internal const val UNITS_1_30_T19C_CURRICULUM_COMMIT = "cf06337fdd8c7ad1ab021cb59af23d77d7bfd974"
 
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
-    // T19c (D77c, D78a): a3164282 -> 95527e6c after the Unit 28 refit and rationale fix.
+    // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     if (unitNumber in 1..30) UNITS_1_30_T19C_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T19A_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T18DE_CURRICULUM_COMMIT

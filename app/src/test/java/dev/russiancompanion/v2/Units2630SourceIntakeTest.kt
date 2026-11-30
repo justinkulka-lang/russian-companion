@@ -98,7 +98,7 @@ class Units2630SourceIntakeTest {
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         27 to "b6640a02fb730196c0b877668750473b9ed5fab2b0bf1045f375c12f9cfcdfb0",
         // T19c (D77c, D78a): unpinned -> frozen timing applications and taught form recall.
-        28 to "addb160429fceba1b1c4679a11e884babcf103861ed30af20121a210068e3dcd",
+        28 to "d5eddf1ddd28dd9e6f8c22df14d4c3a828312b8a04a1d252f822405eca743266",
     )
 
     private val preservedMappingDigests = mapOf(
