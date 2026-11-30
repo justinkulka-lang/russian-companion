@@ -94,6 +94,8 @@ class Units2630SourceIntakeTest {
         // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
         // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
         26 to "eeca1f158b3a9d5f26942e5ad3b4edb4b754b694fed25f39ab77844c0e164c1c",
+        // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
+        27 to "529c9669968a9f012dabdf8c8542938f40fc83f730afb2c2f353b27760a768f1",
     )
 
     private val preservedMappingDigests = mapOf(
