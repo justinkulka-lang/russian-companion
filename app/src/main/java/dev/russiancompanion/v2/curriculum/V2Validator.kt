@@ -3549,6 +3549,30 @@ internal object V2Validator {
         if (cue.objectiveId == Unit26PostalNotation.OBJECTIVE && cue.synthesis == null) {
             return if (Unit26PostalNotation.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
         }
+        // T19b (D75b): the live stress checks recognize distinct attested headwords.
+        // The cue transformation is the marker. Same-word stress contrast stays on the historical capability.
+        if (cue.transformation == "t19b attested selection" && cue.synthesis == null) {
+            val attested = hasCyrillic(answer.shippedText) &&
+                distractors.isNotEmpty() &&
+                distractors.all { hasCyrillic(it.shippedText) } &&
+                verifiedFrozen(answer) && displayedInFrozen(answer) &&
+                distractors.all { verifiedFrozen(it) && displayedInFrozen(it) } &&
+                answer.shippedText !in distractors.map { it.shippedText }
+            val limit = answer.shippedText == "no stress rule is stated beyond these four" &&
+                distractors.all { !hasCyrillic(it.shippedText) }
+            return if (attested || limit) "STATED_APPLICATION" else ""
+        }
+        // T19b (D75b): the live reading checks use the frozen Ivan sentence and the book line.
+        if (cue.objectiveId == "obj-u27-comprehension" && cue.synthesis == null &&
+            hasCyrillic(cue.shippedText) && verifiedFrozen(cue) && displayedInFrozen(cue) &&
+            !hasCyrillic(answer.shippedText) &&
+            distractors.isNotEmpty() &&
+            distractors.all { !hasCyrillic(it.shippedText) } &&
+            sameFrozenSpan(cue, answer) &&
+            distractors.all { sameFrozenSpan(cue, it) }
+        ) {
+            return "STATED_APPLICATION"
+        }
         val admission = Phase2Sources.NAME_FORM
         if (cue.objectiveId == admission.objectiveId &&
             cue.unitNumber == admission.unitNumber && cue.sourceId == Phase2Sources.NAME_FORM_SOURCE &&
