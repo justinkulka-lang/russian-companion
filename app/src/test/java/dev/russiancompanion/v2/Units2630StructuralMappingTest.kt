@@ -85,7 +85,13 @@ class Units2630StructuralMappingTest {
             assertFalse(unit.mappingNote.contains("printed pages"))
             assertTrue(unit.mappingNote.contains("Observed structural scope"))
             assertFalse(unit.mappingNote.contains("unresolved authority variance"))
-            assertTrue(unit.mappingNote.contains(facts.topicDescription!!))
+            // T19b D78a / T19d: Unit 27 mappingNote says "not taught here"; governed topic keeps worksheet wording.
+            if (number == 27) {
+                assertTrue(unit.mappingNote.contains("Active participle formation is not taught here"))
+                assertTrue(facts.topicDescription!!.contains("Active participle formation is not in this lesson"))
+            } else {
+                assertTrue(unit.mappingNote.contains(facts.topicDescription!!))
+            }
             if (number in setOf(27, 29, 30)) {
                 assertTrue(unit.mappingNote.contains("That activation is not qualified curriculum review."))
             } else {
@@ -111,7 +117,8 @@ class Units2630StructuralMappingTest {
         assertFalse(unit30.mappingNote.contains("Printed page 378"))
         assertFalse(unit30.mappingNote.contains("Letter names are only reviewed and applied here."))
         assertFalse(pack.unit(27)!!.mappingNote.contains("Active participles are not part of this lesson."))
-        assertTrue(pack.unit(27)!!.mappingNote.contains("Active participle formation is not in this lesson"))
+        // T19b D78a / T19d: live note uses "not taught here".
+        assertTrue(pack.unit(27)!!.mappingNote.contains("Active participle formation is not taught here"))
         assertFalse(pack.unit(27)!!.mappingNote.contains("optional present passive material"))
         assertTrue(pack.unit(29)!!.mappingNote.contains("shipped participial-phrase punctuation"))
         assertFalse(pack.unit(29)!!.mappingNote.contains("optional punctuation"))
