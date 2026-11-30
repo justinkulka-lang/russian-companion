@@ -54,3 +54,27 @@ Commits on `wip/t19d`: `345e8671` (content), `a1bf0ef6` (pins), `f4c5ddbd` (lett
 No commit. The PR branch stays at `318f3ae5`. Nothing was pushed to `wip/t19e`. Guard suite not run.
 
 - C20. PARKED. Dictionary-use stays the required phase-3 capability. The short licensed glosses fail the sense-length rule, and the two label-only checks (`POS_LABEL_INSUFFICIENT`, `FORMS_ROW_INSUFFICIENT`) must be redesigned rather than deleted. That is one named objective. The unit also has 98 governance hits in teaching cards that are content-audit shipped text. Editing those cards in place is the Unit 27 failure, which already survived one fix and is not to be retried. A replacement scaffold is rejected when the card contains a grammar term. The unit cannot reach the standard without that edit. No curriculum change was written.
+
+## T19 D77 continuation — 2026-11-30
+
+PR tip `cursor/block6-units-26-30` remains `9baeb954` (D77a only). PR #68 stays draft; not merged; T-VAL-1 / T14-A / T-AUDIO-2 not started.
+
+### D77a — DONE
+Commits: `b4e3fcbf`, merge `9baeb954`. Guard suite green (260 tests, 0 failed, 1 skipped). CI Aud53 failures retargeted to assessed Unit 26 letter-writing items; greeting-recognition guard kept.
+
+### D77b Unit 27 — still PARKED
+`wip/t19b` @ `faf1dc52` (earlier voice/allowlist work). After one D77b voice rewrite, validate still fails with `English linguistic claim has no admitted source record` on leftover pack phrases (passive-discussion / we-subject / infinitive). C14–C17 stand; C17 voice park not cleared.
+
+### D77c Unit 28 — PARKED after fix attempt
+`wip/t19c` @ `39b53146`.
+- C21. D77c bounded change: absolute tense wording guard replaced with relative-timing requirement for `imperfective-verbal-adverb` and `perfective-verbal-adverb` only; planted absolute-tense fixture kept in `BatchBUnits2125Test`.
+- C22. Live claims rebound to R14 timing paragraph (`f5a8d1c8…`) and future-acceptance line (`a9d6f925…`); unattested `читая письмо` / `написав письмо` removed from live learner fields; phrase allowlist 104→79. Guard suite after fix cycle: 142 tests, 25 failed, 1 skipped. Exact remaining assertions include: `Unit28IndependentIdentityTest` JsonDecodingException (span no longer ends with applications JSON); `ContentChecksTest` `unit28-timing`; A2-23 still 6 checked / 0 typed (needs typed additions).
+
+### D77d Unit 29 — PARKED after fix attempt
+`wip/t19d` @ `6dc31e47` (merged D77a tip `9baeb954`). Linked `u29-st-rem-recall` to typed checks; scrubbed Anna learner strings toward R11 `Пообедав` pair; retired `u29-i-reading-3`. C19 feature-valid / pronoun-context / phase-3 register-reading admission risks remain; guard not green.
+
+### D77e Unit 30 — PARKED
+No new commit. C20 stands (sense-length glosses; dictionary checks 4–5; 98 governance hits on content-audit cards).
+
+### D77f full suite
+Not completed locally under the 90-minute timeout in this session; rely on CI after a green guard on the PR tip (still D77a-only).
