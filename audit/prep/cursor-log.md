@@ -78,3 +78,17 @@ No new commit. C20 stands (sense-length glosses; dictionary checks 4–5; 98 gov
 
 ### D77f full suite
 Not completed locally under the 90-minute timeout in this session; rely on CI after a green guard on the PR tip (still D77a-only).
+
+## T19b Unit 27 — 2026-11-30 — DONE-pending-CI (selection-boundary)
+
+PR tip `cursor/block6-units-26-30` = `237d43d9` (fast-forward from `9baeb954`). `wip/t19b` matches. PR #68 stays draft; not merged; Units 28–30 not started.
+
+A2-23: 20 checked, 9 typed. Local GUARD SUITE green on `ab9d35ac` / tip `237d43d9`: 244 tests, 1 skipped, 0 failed (includes SelectionWordBoundaryRuleTest, all Unit27*Test, ContentAuditCorrectionTest).
+
+Selection-boundary fix commits: `de52aa05`, `85501dd7`; pins `2b3d3817`, `ebd353bf`, `ab9d35ac`; queue `237d43d9`.
+
+- C23. Fourteen learner-English comprehension/limit option rows were not whole-word cuts of their frozen lines. Retyped to `formatting` (Unit 22 English-gloss non-selection shape) while keeping the frozen-span identity so C16 reading `sameFrozenSpan` stays satisfied.
+- C24. Five stress cues kept transformation `t19b attested selection` (C16). Prompt letters retargeted to whole-word frozen infinitives/forms (`оставля́ть`, `обсужда́ть`, `написа́ть`, `прочита́ть`). English cue-label wording remains on existing content-audit label rows (Unit 24 shape).
+- C25. `u27-i-stress-4` must keep an English rule cue (`cueLanguage=rule`). Cue + both English limit options moved to shared `content-audit research synthesis` labels with one stated application. Distinct-attested-headword narrowing (C16) remains on the other stress checks.
+- C26. Selection counts: 3069→3054 (historical 2872→2857). Curriculum pin `ecbd2a72`→`85501dd7`. Unit 27 content digest `529c9669`→`b6640a02…`. Unit 3 review package digest `def1b231`→`d70ecb6b…`. Release `sourceDigest` `7761730b`→`0b9f7381…`.
+- C17. Still parked (learner-voice teaching-card cleanup / content-audit identity). Not cleared by this task.
