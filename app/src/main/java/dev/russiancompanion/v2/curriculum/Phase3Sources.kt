@@ -97,7 +97,7 @@ internal object Phase3Sources {
     )
     val DICTIONARY = Admission(
         recordId = "phase3:dictionary-use",
-        sourceHash = "1397ada3251af5126a282747cba1de0c739cea29496c0173f3cadd1e7a4c5c8d",
+        sourceHash = "23dc7926389c85cc2279ee18e97c95d83f63d45ab60e88e33c4547ded30597f9",
         unitNumber = 30,
         objectiveId = "obj-u30-dictionary",
         claim = "dictionary-use",

@@ -2068,7 +2068,15 @@
         "gating": true,
         "checkItemIds": [
           "u30-i-native-name-b",
-          "u30-i-native-name-v"
+          "u30-i-native-name-v",
+          "u30-i-type-0",
+          "u30-i-type-1",
+          "u30-i-type-2",
+          "u30-i-type-3",
+          "u30-i-type-4",
+          "u30-i-type-5",
+          "u30-i-type-6",
+          "u30-i-type-7"
         ],
         "requiredGuidedItemIds": [
           "u30-g-native-name-a"
@@ -2093,6 +2101,70 @@
         "objectiveId": "obj-u30-letter-names",
         "independent": false,
         "testedFeature": "LETTER_NAME"
+      },
+      {
+        "id": "u30-i-type-0",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-1",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-2",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-3",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-4",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-5",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-6",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-7",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
       }
     ]
   },
@@ -2136,7 +2208,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "USSR",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-ussr-en",
         "textMatch": "CONTAINS"
@@ -2150,7 +2222,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "USA",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-usa-en",
         "textMatch": "CONTAINS"
@@ -2164,7 +2236,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "masculine",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-masculine-flag",
         "textMatch": "CONTAINS"
@@ -2178,7 +2250,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "plural",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-plural-flag",
         "textMatch": "CONTAINS"
@@ -2192,7 +2264,7 @@
         "sourceRecordId": "grammar-native:=== Indeclinable nouns ===\nSome nouns (such as borrowings from other language",
         "sourceHash": "782228a7d5e2e45a791dd0e185c6e0e23a6b430f5af014d75e0972bde2ecab89",
         "shippedText": "not modified when they change number and case",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-indeclinable-flag",
         "textMatch": "CONTAINS"
