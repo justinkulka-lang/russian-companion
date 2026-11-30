@@ -97,6 +97,8 @@ class Units2630SourceIntakeTest {
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         27 to "b6640a02fb730196c0b877668750473b9ed5fab2b0bf1045f375c12f9cfcdfb0",
+        // T19c (D77c, D78a): unpinned -> frozen timing applications and taught form recall.
+        28 to "a338abc68afa0a6b3679aab1aec0d2d9a3a07d25aa6de1988fd4de61b5b1aa95",
     )
 
     private val preservedMappingDigests = mapOf(

@@ -2298,9 +2298,13 @@ internal object V2Validator {
                 verifiedFrozen(spanHost) && V2ContentChecks.matches(pack, objective.id, objective)
         }
         if (Unit28LiveClaims.matches(capability)) {
+            val guided = objective.practiceStepIds.flatMap { pack.step(it)?.second?.itemIds.orEmpty() }.mapNotNull(pack::item)
             return V2ContentChecks.matches(pack, "unit28-timing") &&
+                guided.size == 1 && guided.all(Unit28LiveClaims::assessedFeatureMatches) &&
+                objective.checkItemIds.size == 2 &&
                 objective.checkItemIds.mapNotNull(pack::item).all { item ->
-                    item.assessment?.independent == true && structureValid(pack, item).isEmpty() &&
+                    item.assessment?.independent == true && Unit28LiveClaims.assessedFeatureMatches(item) &&
+                        structureValid(pack, item).isEmpty() &&
                         item.assessment.relationParticipantIds.all { id ->
                             pack.provenanceRecords.singleOrNull { it.itemId == id }?.let {
                                 sameFrozenSpan(it, spanHost) && it.objectiveId == objective.id && it.unitNumber == unit.number

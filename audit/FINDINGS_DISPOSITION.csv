@@ -172,3 +172,10 @@ CC029,Unit 26 learner voice,FIXED,T19a,,2026-11-29,"Replaced evidence and assess
 WC011,Unit 26 companion directions,FIXED,T19a,,2026-11-29,"Added binder-u26-address-letters and tutor-u26-address-letters. The tutor names full postal-address conventions from the book."
 A2-28,Unit 26 cumulative review,FIXED,T19a,,2026-11-29,"Unit26CumulativeReviewPolicy and Unit26CumulativeReviewTest keep the assigned anchors. The live required-check count is 25, including ten typed checks."
 D75b,Unit 29 unfrozen punctuation checks,OWNER_ACCEPTED,T19d,Product Owner,2026-11-30,"u29-i-punctuation-after/pronoun/cause/terminal depend on unfrozen Obosoblenie and Boltraffio pages; retired pending S1 freeze (D75b/D77d)."
+A2-23,Unit 28 checked items,FIXED,T19c,,2026-11-30,"20 required checks, including 14 typed (70%). Six closed checks retained. The typed checks follow form teaching in a separate session."
+A2-24,Unit 28 recall and interpretation,FIXED,T19c,,2026-11-30,Moved required items to end-of-unit check sessions and removed explicit answer coaching. The typed check session shows English cues and keeps answers for feedback.
+A2-26,Unit 28 learner text,FIXED,T19c,,2026-11-30,Replaced governance and source narration with learner instructions and frozen-evidence explanations. D78a retires stale content-audit wording and adds exact coverage.
+A2-28,Unit 28 cumulative review,BOUNDED_SCOPE,T19c,,2026-11-30,"Existing Unit 28 due-review gate and earlier-unit anchors remain active. CumulativeReviewA228Test exercises size, skill diversity and repeat limits."
+CC036,Unit 28 binary required checks,BOUNDED_SCOPE,T19c,,2026-11-30,All six required closed checks offer three options. The 14 typed checks have no options. There are no required binary checks to itemize.
+WC011,Unit 28 coursework,FIXED,T19c,,2026-11-30,Unit-specific binder and optional tutor tasks use the frozen rest and proposal examples.
+IA016,Unit 28 independent timing applications,FIXED,T19c,,2026-11-30,D77c binds the six timing applications to the frozen R14 episodes and R11 relative timing evidence. The past guided clause and future independent clause preserve anteriority and shared-subject checks.

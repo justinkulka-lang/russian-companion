@@ -50,13 +50,20 @@ internal object Unit28LiveClaims {
 
     val objectives = setOf(IMPERFECTIVE_OBJECTIVE, PERFECTIVE_OBJECTIVE)
 
-    private data class Application(val cueId: String, val recordId: String, val textHashes: List<String>)
+    private data class Application(
+        val cueId: String,
+        val recordId: String,
+        val feature: String,
+        val independent: Boolean,
+        val textHashes: List<String>,
+    )
 
     // R14 line 47 binds overlap, the reader's identity, and the earlier circumstance.
     // R14 line 1139 binds hearing before a future acceptance and the addressee as the actor of both.
     private val applications = listOf(
         Application(
             "prov-t19c-u28-g-imperfective-adverb-0-cue", TIMING_RECORD,
+            "IMPERFECTIVE_ADVERB_SIMULTANEOUS", false,
             listOf(
                 "0e8aed1a193faba14c8402c0a9c0e3eb3d5492d0114f89c4fe0bf88dcbbe8043",
                 "19250809f28305bf6b4a953b2c8b62fb9a25476eb72390662c186da3d01c68b3",
@@ -66,6 +73,7 @@ internal object Unit28LiveClaims {
         ),
         Application(
             "prov-t19c-u28-i-imperfective-adverb-1-cue", TIMING_RECORD,
+            "IMPERFECTIVE_ADVERB_SIMULTANEOUS", true,
             listOf(
                 "a64fa15f8a677aae23af70c0069322ceda1dfdda85eb8d1df6277767426c14f4",
                 "15eda855d78e949d639f2fe623a2584f3984fdcdeef55bcfd1fb7e6bec2d6b90",
@@ -75,6 +83,7 @@ internal object Unit28LiveClaims {
         ),
         Application(
             "prov-t19c-u28-i-imperfective-adverb-2-cue", TIMING_RECORD,
+            "VERBAL_ADVERB_SHARED_SUBJECT", true,
             listOf(
                 "a64fa15f8a677aae23af70c0069322ceda1dfdda85eb8d1df6277767426c14f4",
                 "f7ca8a9ee552994a51551184f750d1589e00e91a5ad303b03f3e744b6fcf41ec",
@@ -84,6 +93,7 @@ internal object Unit28LiveClaims {
         ),
         Application(
             "prov-t19c-u28-g-perfective-adverb-0-cue", TIMING_RECORD,
+            "PERFECTIVE_ADVERB_ANTERIOR", false,
             listOf(
                 "0144dd9e65cc85b506fec9e0a88c9ab6fc00d933aa21fd5b413977d6161cd316",
                 "55dae7ecef14a0b2929ac0c477d6cab9ef3e235cdc66ac193debaf115301fd72",
@@ -93,6 +103,7 @@ internal object Unit28LiveClaims {
         ),
         Application(
             "prov-t19c-u28-i-perfective-adverb-1-cue", FUTURE_RECORD,
+            "PERFECTIVE_ADVERB_ANTERIOR", true,
             listOf(
                 "26cb47e5085dadad3b582f3b2b8fea4c91e1313baa63d25d2a4b016b3eaf626d",
                 "08884ee594a55eba27002ef566af4bc0da4a1de9afaf1795e6ca486e9f6fa9f4",
@@ -102,6 +113,7 @@ internal object Unit28LiveClaims {
         ),
         Application(
             "prov-t19c-u28-i-perfective-adverb-2-cue", FUTURE_RECORD,
+            "VERBAL_ADVERB_SHARED_SUBJECT", true,
             listOf(
                 "26cb47e5085dadad3b582f3b2b8fea4c91e1313baa63d25d2a4b016b3eaf626d",
                 "13c61895b002d223c517ab593aab106464109c66991936f2be42c45e011d305a",
@@ -110,6 +122,12 @@ internal object Unit28LiveClaims {
             ),
         ),
     ).associateBy { it.cueId }
+
+    fun assessedFeatureMatches(item: V2CheckItem): Boolean {
+        val assessment = item.assessment ?: return false
+        val application = applications[assessment.relationParticipantIds.firstOrNull()] ?: return false
+        return assessment.testedFeature == application.feature && assessment.independent == application.independent
+    }
 
     fun statedApplication(cue: V2ProvenanceRecord, answer: V2ProvenanceRecord, distractors: List<V2ProvenanceRecord>): Boolean {
         val application = applications[cue.itemId] ?: return false
