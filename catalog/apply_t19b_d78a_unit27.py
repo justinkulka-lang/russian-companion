@@ -172,9 +172,7 @@ def main() -> None:
                 "we leave is not the gloss kept here.",
                 "to discuss is not the gloss kept here.",
             ],
-            "why": (
-                "being discussed is the gloss kept with the shown form."
-            ),
+            "why": "being discussed or able to be discussed is the gloss kept with the shown form.",
             "diff": [
                 "",
                 "we leave is not that gloss.",
@@ -191,7 +189,7 @@ def main() -> None:
                 "being discussed is not the parenthetical kept here.",
                 "to leave is not the parenthetical kept here.",
             ],
-            "why": "we leave is the parenthetical kept with the shown form.",
+            "why": "Keep the parenthetical (we leave) – that label matches the shown form.",
             "diff": [
                 "",
                 "being discussed is not that parenthetical.",
@@ -208,7 +206,7 @@ def main() -> None:
                 "we leave is not the parenthetical kept here.",
                 "being discussed is not the parenthetical kept here.",
             ],
-            "why": "to leave is the parenthetical kept with the shown form.",
+            "why": "Keep the parenthetical (to leave) – that label matches the shown form.",
             "diff": [
                 "",
                 "we leave is not that parenthetical.",
