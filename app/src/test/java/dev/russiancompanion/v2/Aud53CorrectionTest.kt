@@ -46,14 +46,20 @@ class Aud53CorrectionTest {
                 .map { it.assessment?.testedFeature }
                 .toSet(),
         )
+        // T19a typed greeting/respected keys share the letter-writing objective without assessment.
+        // Guard the assessed letter-convention features only (D70 / D77a).
         assertEquals(
             setOf("LETTER_ORGANIZATION", "LETTER_ADDRESS_LIMIT", "LETTER_STRUCTURE"),
             pack.items.filter { it.objectiveId == "obj-u26-letter-writing" }
-                .map { it.assessment?.testedFeature }
+                .mapNotNull { it.assessment?.testedFeature }
                 .toSet(),
         )
-        assertTrue(pack.items.filter { it.objectiveId == "obj-u17-clock-productive" || it.objectiveId == "obj-u26-letter-writing" }
-            .all { it.assessment?.relationKind == "STATED_APPLICATION" })
+        assertTrue(
+            pack.items.filter {
+                (it.objectiveId == "obj-u17-clock-productive" || it.objectiveId == "obj-u26-letter-writing") &&
+                    it.assessment != null
+            }.all { it.assessment?.relationKind == "STATED_APPLICATION" },
+        )
         assertFalse(unresolved(pack, 17).contains("productive-clock-time"))
         assertFalse(unresolved(pack, 24).contains("negation-scope"))
         assertFalse(unresolved(pack, 26).contains("letter-writing"))
@@ -300,10 +306,15 @@ class Aud53CorrectionTest {
     @Test
     fun greetingRecognitionCannotClearLetterWriting() {
         val pack = pack()
-        val recalled = retarget(
-            pack,
-            pack.items.filter { it.objectiveId == "obj-u26-letter-writing" }.map { it.id }.toSet(),
-        ) { item ->
+        // Retarget only assessed letter-writing checks; typed keys on the same objective
+        // have no assessment and must not NPE the guard (D77a). Greeting recognition
+        // still must not clear letter-writing.
+        val assessedIds = pack.items
+            .filter { it.objectiveId == "obj-u26-letter-writing" && it.assessment != null }
+            .map { it.id }
+            .toSet()
+        assertTrue("live Unit 26 must keep assessed letter-writing checks", assessedIds.isNotEmpty())
+        val recalled = retarget(pack, assessedIds) { item ->
             item.copy(assessment = item.assessment!!.copy(testedFeature = "GREETING_RECOGNITION"))
         }
         val found = errors(recalled)
