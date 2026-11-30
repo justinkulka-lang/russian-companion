@@ -29,7 +29,7 @@ class Unit27RemainingInstructionTest {
         assertTrue(text.contains("not itself a participle"))
         assertTrue(text.contains("does not by itself name a we subject"))
         // T19b (D75b): old "does not establish" / "retained accents". The live card names the limit without those phrases.
-        assertTrue(text.contains("does not name every verb that permits a present passive"))
+        assertTrue(text.contains("does not name every infinitive that permits a present passive"))
         assertTrue(text.contains("accents on these present passive forms are on the third syllable"))
         for (id in listOf("u27-g-present-passive-0", "u27-i-present-passive-1", "u27-i-present-passive-2")) {
             val item = p.item(id)!!
@@ -73,7 +73,7 @@ class Unit27RemainingInstructionTest {
         val cap = p.sourceCapabilities.single { it.id == "cap-obj-u27-comprehension" }
         assertEquals("src-wikipedia-russian-grammar-1369617627", cap.sourceId)
         assertFalse(cap.sourceRecordId.startsWith("phase3:"))
-        val root = if (File("app").isDirectory) File("app") else File("..")
+        val root = if (File("src/test/resources").isDirectory) File(".") else File("app")
         val historical = java.util.zip.GZIPInputStream(java.io.FileInputStream(File(root, "src/test/resources/unit27-historical-probes.json.gz"))).use { stream ->
             stream.readBytes().toString(Charsets.UTF_8)
         }
