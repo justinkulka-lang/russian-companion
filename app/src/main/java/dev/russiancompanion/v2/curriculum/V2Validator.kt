@@ -2298,11 +2298,12 @@ internal object V2Validator {
                 verifiedFrozen(spanHost) && V2ContentChecks.matches(pack, objective.id, objective)
         }
         if (Unit28LiveClaims.matches(capability)) {
+            val checks = objective.checkItemIds.mapNotNull(pack::item)
             val guided = objective.practiceStepIds.flatMap { pack.step(it)?.second?.itemIds.orEmpty() }.mapNotNull(pack::item)
             return V2ContentChecks.matches(pack, "unit28-timing") &&
                 guided.size == 1 && guided.all(Unit28LiveClaims::assessedFeatureMatches) &&
-                objective.checkItemIds.size == 2 &&
-                objective.checkItemIds.mapNotNull(pack::item).all { item ->
+                checks.size == 2 && checks.mapNotNull { it.assessment?.testedFeature }.toSet().size == 2 &&
+                checks.all { item ->
                     item.assessment?.independent == true && Unit28LiveClaims.assessedFeatureMatches(item) &&
                         structureValid(pack, item).isEmpty() &&
                         item.assessment.relationParticipantIds.all { id ->
