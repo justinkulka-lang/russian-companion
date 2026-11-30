@@ -107,8 +107,8 @@ class SelectionWordBoundaryRuleTest {
         // T19b selection-boundary fix: 3069 -> 3054 and 2872 -> 2857 after 14 learner-English option rows left
         // selection (formatting gloss) and the English rule-cue/limit trio moved to content-audit labels;
         // five stress cues stay t19b attested selection as whole-word frozen cuts.
-        assertEquals(3054, selections.size)
-        assertEquals(2857, selections.count { !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
+        assertEquals(3069, selections.size) // T19d: 3054 -> 3069 (fifteen Unit 29 selection copies/forms)
+        assertEquals(2872, selections.count // T19d: 2857 -> 2872 (fifteen Unit 29 selection records) { !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&
             // T18e (D64): exclude the new Unit 25 selections from the historical subset.

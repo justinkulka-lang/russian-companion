@@ -10,33 +10,6 @@
 28 | u28-st-rem-perfective-adverb.body | она отправит его завтра | UNATTESTED
 28 | u28-st-teach-perfective-adverb-2.body | написав письмо | UNATTESTED
 28 | u28-st-teach-perfective-adverb-2.body | она отправит его завтра | UNATTESTED
-29 | ex-u29-reading-1.display | Анна пошла на почту и отправила его | UNATTESTED
-29 | ex-u29-reading-1.display | Закончив письмо | UNATTESTED
-29 | ex-u29-reading-2.display | отправила его | UNATTESTED
-29 | ex-u29-register-1.display | Анна пошла на почту | UNATTESTED
-29 | ex-u29-register-1.display | Закончив письмо | UNATTESTED
-29 | ex-u29-register-2.display | Анна закончила письмо и пошла на почту | UNATTESTED
-29 | u29-i-reading-1.promptLetter | Закончив письмо | UNATTESTED
-29 | u29-i-reading-2.promptLetter | пошла на почту | UNATTESTED
-29 | u29-i-reading-3.promptLetter | отправила его | UNATTESTED
-29 | u29-i-register-1.promptLetter | Анна пошла на почту | UNATTESTED
-29 | u29-i-register-1.promptLetter | Закончив письмо | UNATTESTED
-29 | u29-i-register-2.promptLetter | Анна закончила письмо и пошла на почту | UNATTESTED
-29 | u29-i-register-3.promptLetter | Написанное письмо лежит на столе | UNATTESTED
-29 | u29-reading-remediate.body | Анна пошла на почту и отправила его | UNATTESTED
-29 | u29-reading-remediate.body | Закончив письмо | UNATTESTED
-29 | u29-reading-remediate.body | отправила его | UNATTESTED
-29 | u29-reading-teach-1.body | Анна пошла на почту и отправила его | UNATTESTED
-29 | u29-reading-teach-1.body | Закончив письмо | UNATTESTED
-29 | u29-reading-teach-2.body | отправила его | UNATTESTED
-29 | u29-register-remediate.body | Анна закончила письмо и пошла на почту | UNATTESTED
-29 | u29-register-remediate.body | Анна пошла на почту | UNATTESTED
-29 | u29-register-remediate.body | Закончив письмо | UNATTESTED
-29 | u29-register-remediate.body | Написанное письмо лежит на столе | UNATTESTED
-29 | u29-register-teach-1.body | Анна закончила письмо и пошла на почту | UNATTESTED
-29 | u29-register-teach-1.body | Анна пошла на почту | UNATTESTED
-29 | u29-register-teach-1.body | Закончив письмо | UNATTESTED
-29 | u29-register-teach-2.body | Написанное письмо лежит на столе | UNATTESTED
 30 | ex-u30-dictionary-1.display | Книга лежит на столе | UNATTESTED
 30 | u30-dictionary-remediate.body | Книга лежит на столе | UNATTESTED
 30 | u30-dictionary-teach-1.body | Книга лежит на столе | UNATTESTED
@@ -54,11 +27,4 @@
 28 | u28-st-teach-imperfective-adverb-1.body | читая письмо, он улыбался | COMPOSED
 28 | u28-st-teach-imperfective-adverb-2.body | читая письмо, он улыбался | COMPOSED
 28 | u28-st-teach-perfective-adverb-2.body | написав письмо, она отправит его завтра | COMPOSED
-29 | ex-u29-reading-1.display | Закончив письмо, Анна пошла на почту и отправила его | COMPOSED
-29 | ex-u29-register-1.display | Закончив письмо, Анна пошла на почту | COMPOSED
-29 | u29-i-register-1.promptLetter | Закончив письмо, Анна пошла на почту | COMPOSED
-29 | u29-reading-remediate.body | Закончив письмо, Анна пошла на почту и отправила его | COMPOSED
-29 | u29-reading-teach-1.body | Закончив письмо, Анна пошла на почту и отправила его | COMPOSED
-29 | u29-register-remediate.body | Закончив письмо, Анна пошла на почту | COMPOSED
-29 | u29-register-teach-1.body | Закончив письмо, Анна пошла на почту | COMPOSED
 30 | u30-i-dictionary-4.promptLetter | сущ | UNATTESTED
