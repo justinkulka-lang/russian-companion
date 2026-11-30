@@ -89,7 +89,8 @@ class Units610SourceIntakeTest {
         // T19a (D75a): 911553dd -> db0dbbac after the curriculum source pin moved.
         // T19a standard: db0dbbac -> fb65bf9e after the curriculum pin moved to 806322e7.
         // T19a standard: fb65bf9e -> 9ae9cbfd after the curriculum pin moved to dbdc5d56.
-        assertEquals("9ae9cbfd177327c4b9cf319c795821cbae53b8cd2404aa377c7530720d10db93", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // T19b (D78a): 9ae9cbfd -> def1b231 after the curriculum pin moved to ecbd2a72.
+        assertEquals("def1b2311e0d3c9d055b7fd520d59ed956123d43db207bc6f002bbdce5e8bcf2", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(
