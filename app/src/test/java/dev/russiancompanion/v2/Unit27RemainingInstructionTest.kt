@@ -60,7 +60,7 @@ class Unit27RemainingInstructionTest {
     @Test fun pendingInstructionHasBoundProvenanceAndTheProductionValidatorAcceptsIt() {
         val p = pack()
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u27-remaining-") }
-        assertEquals(73, records.size)
+        assertEquals(13, records.size) // T19b D78a: retired unused research-note CA rows whose shipped text left the pack; old -> new 73 -> 13
         records.forEach { assertContentAuditResearch(it) }
         val result = V2Validator.validate(p)
         assertTrue(result.errors.joinToString("\n"), result.ok)

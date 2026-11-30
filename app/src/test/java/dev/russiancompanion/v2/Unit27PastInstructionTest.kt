@@ -18,7 +18,7 @@ class Unit27PastInstructionTest {
         val p=pack();for(id in listOf("u27-g-passive-0","u27-i-passive-1","u27-i-passive-2")) { val i=p.item(id)!!;assertEquals("Which English action meaning fits the shown past passive form?",i.prompt);assertTrue(i.feedback.contains(i.answer));if(i.assessment!!.independent)assertTrue(V2Validator.featureValid(p,i)) }
         val i=p.item("u27-i-passive-1")!!;val recalled=i.copy(prompt="Which admitted English label is written beside this shown form?");assertFalse(V2Validator.featureValid(p.copy(items=p.items.map { if(it.id==i.id)recalled else it }),recalled))
         val u=p.unit(27)!!;assertFalse(u.objectives.single { it.id=="obj-u27-present-passive" }.gating);assertEquals(listOf("u27-i-stress-2","u27-i-stress-3","u27-i-stress-4"),u.objectives.single { it.id=="obj-u27-stress" }.checkItemIds)
-        val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u27-past-") };assertEquals(42,records.size);records.forEach { assertContentAuditResearch(it) };assertEquals("DEVELOPMENT",u.installState);assertTrue(V2Validator.validate(p).errors.joinToString("\n"),V2Validator.validate(p).ok)
+        val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u27-past-") };assertEquals(28,records.size)/* T19b D78a: old -> new 42 -> 28 after retiring unused CA rows */;records.forEach { assertContentAuditResearch(it) };assertEquals("DEVELOPMENT",u.installState);assertTrue(V2Validator.validate(p).errors.joinToString("\n"),V2Validator.validate(p).ok)
     }
     private fun completeLesson(slug:String,count:Int):String {
         val p=pack();val s=p.unit(27)!!.sessions.single { it.id=="u27-s-$slug" };val t=s.steps.takeWhile { it.kind!="GUIDED" }.filter { it.kind=="TEACH" };assertEquals(count,t.size)
