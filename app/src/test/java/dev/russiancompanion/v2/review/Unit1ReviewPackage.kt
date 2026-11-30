@@ -137,7 +137,8 @@ internal const val UNITS_1_30_T18DE_D72_CURRICULUM_COMMIT = "043160ff738510faca6
 // T19a (D75a): 043160ff -> c379e81f for the Unit 26 postal scope.
 // T19a standard: c379e81f -> 806322e7 after the Unit 26 check-session content.
 // T19a standard: 806322e7 -> dbdc5d56 after the explanation and closing-gloss repair.
-internal const val UNITS_1_30_T19A_CURRICULUM_COMMIT = "dbdc5d56ee88c9f33955059a660dfa4e74e90ef1"
+// T19b (D78a): dbdc5d56 -> ecbd2a72 after Unit 27 claim removal and content-audit rewrite.
+internal const val UNITS_1_30_T19A_CURRICULUM_COMMIT = "ecbd2a7217305499ab72d862f4b275ee3117c8f5"
 
 // T15a Unit 6 (A2-23/24/26): Unit 6 binds here; earlier pins stay historical.
 internal const val UNIT6_T15A_CURRICULUM_COMMIT = "454c1d94c0ba61cb3713269de6c3a49421786128"
