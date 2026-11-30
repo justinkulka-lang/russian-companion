@@ -580,7 +580,7 @@ def attach_typed_letter_names(pack: dict) -> list[str]:
                 "body": "Type each Russian letter name. Stress marks are optional when you type.",
                 "itemIds": item_ids[:],
                 "exampleIds": [],
-                "remediationStepIds": [rem_id],
+                "remediationStepId": rem_id,
             })
             if "u30-st-check-typed" not in (objective.get("practiceStepIds") or []):
                 # Keep practice as guided; typed lives in checkItemIds only.
