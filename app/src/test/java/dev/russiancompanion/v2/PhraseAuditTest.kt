@@ -145,7 +145,8 @@ class PhraseAuditTest {
         // D18b: equal to an allowlisted text of the same unit, or a whole-word substring of one.
         assertTrue(PhraseAllowlist.exempts(28, "написав письмо"))
         assertTrue(PhraseAllowlist.exempts(28, "написав"))
-        assertTrue(PhraseAllowlist.exempts(29, "Закончив"))
+        // T19d: Unit 29 Anna rows left the allowlist; Закончив is no longer exempt there.
+        assertFalse(PhraseAllowlist.exempts(29, "Закончив"))
         assertFalse(PhraseAllowlist.exempts(28, "писав"))
         assertFalse(PhraseAllowlist.exempts(27, "написав"))
         assertFalse(PhraseAllowlist.exempts(28, "написав", emptyList()))

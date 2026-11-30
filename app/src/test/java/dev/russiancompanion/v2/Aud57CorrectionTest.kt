@@ -59,8 +59,10 @@ class Aud57CorrectionTest {
         assertTrue(complete.answer.contains("locality"))
         assertTrue(complete.answer.contains("region"))
         assertTrue(complete.answer.contains("country"))
-        assertEquals(Phase3Sources.STRESS.sourceHash, pack.sourceCapabilities.single { it.supportedClaim == "participle-stress" }.sourceHash)
-        assertEquals(ContentAuditCapabilityPins.all.single { it.claim == "participle-comprehension" }.hash,
+        // T19b/T19d: live Unit 27 stress/comprehension are frozen headword + Ivan sentence, not phase3 synthesis.
+        assertEquals("1ca7b59a1c3e355791a1a45565f75fe11b8b10f68f43fb963d895ecb5d4c776f",
+            pack.sourceCapabilities.single { it.supportedClaim == "participle-stress" }.sourceHash)
+        assertEquals("f288190c655d646940a9a13c574a58a82126707650cd44444d715b13b00db220",
             pack.sourceCapabilities.single { it.supportedClaim == "participle-comprehension" }.sourceHash)
         assertEquals(Phase3Sources.REGISTER.sourceHash, pack.sourceCapabilities.single { it.supportedClaim == "bookish-register" }.sourceHash)
         assertEquals(Phase3Sources.READING.sourceHash, pack.sourceCapabilities.single { it.supportedClaim == "bookish-reading" }.sourceHash)
