@@ -74,7 +74,8 @@ class PhraseAuditTest {
         // T18c-1 (D57a, D58b, D58c): 147 -> 133 phrase failures after removing the 14 retired fields.
         // T18d (D62): 133 -> 115 detected phrase failures after the Unit 24 removals.
         // T19a (D75a): 115 -> 103 detected phrase failures after the Unit 26 postal removals.
-        assertEquals(103, failures.size)
+        // T19b (D77b): 103 -> 63 after Unit 27 allowlist shrink.
+        assertEquals(63, failures.size)
         assertTrue(fields.map { it.unit }.toSet().containsAll((1..30).toSet()))
     }
 
