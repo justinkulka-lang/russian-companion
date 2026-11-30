@@ -89,6 +89,8 @@ class Unit28InstructionTest {
         assertEquals(14, summary.typedRequiredChecks)
         val unitSignals = signals.filter { it.unit == unit.number && it.rule.startsWith("A2_24_") }
         assertTrue(unitSignals.toString(), unitSignals.isEmpty())
+        val lint = V2DesignDiagnostics.audit(p).signals.filter { it.unit == unit.number && it.rule.startsWith("LEARNER_") }
+        assertTrue(lint.toString(), lint.isEmpty())
 
         val session = unit.sessions.single { it.id == "u28-s-recall-checks" }
         val taught = p.step("u28-st-teach-recall")!!.second.body

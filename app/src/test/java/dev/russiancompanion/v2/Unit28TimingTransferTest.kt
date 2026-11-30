@@ -77,7 +77,7 @@ class Unit28TimingTransferTest {
     }
     @Test fun coherentNativeHashForgeryCannotChangeSourceContext() {
         val p=pack();val id="prov-u28-timing-native-perfective-clause"
-        val rs=p.provenanceRecords.map{r->if(r.itemId!=id)r else {val span=r.originalSourceText.replace("устав писать", "отдыхал читая");r.copy(originalSourceText=span,sourceHash=sha(span),shippedText="отдыхал читая",contentHash=sha("отдыхал читая"))}}
+        val rs=p.provenanceRecords.map{r->if(r.itemId!=id)r else {val span=r.originalSourceText.substringAfter(r.shippedText);r.copy(originalSourceText=span,sourceHash=sha(span))}}
         val v=V2Validator.validate(p.copy(provenanceRecords=rs));assertFalse(v.ok);assertTrue(v.errors.joinToString("\n"),v.errors.any{it.contains("frozen distinct guided timing")})
     }
     @Test fun coordinatedGuidedKeyAndApplicationCannotReverseAnteriority() {

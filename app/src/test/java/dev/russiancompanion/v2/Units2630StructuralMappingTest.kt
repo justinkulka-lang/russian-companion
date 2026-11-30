@@ -98,7 +98,9 @@ class Units2630StructuralMappingTest {
             } else if (number != 27) {
                 assertFalse(unit.mappingNote.contains("activated"))
             }
-            assertTrue(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
+            // T19c (D77c, A2-26): Unit 28 pending status moves out of learner text.
+            if (number == 28) assertFalse(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
+            else assertTrue(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
             assertFalse(unit.mappingNote.contains("APPROVED"))
             assertFalse(unit.mappingNote.contains("ISBN"))
             assertEquals(range, "${facts.printedPageStart}-${facts.printedPageEnd}")
