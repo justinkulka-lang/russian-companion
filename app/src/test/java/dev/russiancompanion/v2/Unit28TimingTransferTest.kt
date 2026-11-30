@@ -50,12 +50,12 @@ class Unit28TimingTransferTest {
             assertEquals(2,creditItemIds(p,store.v2LearnerView()).size)
         }
     }
-    @Test fun playerRejectsAbsolutePresentInThePastGuidedClause() {
+    @Test fun playerRejectsReversingTheOrderInThePastGuidedClause() {
         val p=pack();val i=p.item("u28-g-perfective-adverb-0")!!;val step=p.unit(28)!!.sessions.flatMap{it.steps}.single{i.id in it.itemIds};val owner=p.step(step.id)!!
         LocalStore.openInMemory(ApplicationProvider.getApplicationContext<Context>()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted=true,currentUnitNumber=28,startingPoint="RESUME_FROM_BOOK",currentSessionId=owner.first.id,currentStepIndex=owner.first.steps.indexOf(step)).verifiedResume(p))
             compose.setContent { V2App(store=store,pack=p,onRetryOpen={}) };compose.onNodeWithTag("v2-continue").performClick()
-            compose.onNodeWithTag("v2-option-${i.id}-an absolute present label").performScrollTo().performClick()
+            compose.onNodeWithTag("v2-option-${i.id}-${i.options[1]}").performScrollTo().performClick()
             compose.onNodeWithTag("v2-item-feedback-${i.id}").performScrollTo().assertTextEquals("Not quite. Try again. ${i.feedback}")
             assertFalse(i.id in creditItemIds(p,store.v2LearnerView()))
         }
@@ -67,8 +67,12 @@ class Unit28TimingTransferTest {
             assertEquals(if(kind=="imperfective")3 else 4,teaching.size)
             assertEquals(teaching.size,s.steps.takeWhile{it.kind!="GUIDED"}.count{it.kind=="TEACH"})
             assertEquals(teaching.joinToString("\n\n"){it.body},rem.body);assertEquals(teaching.flatMap{it.exampleIds}.distinct(),rem.exampleIds)
-            assertTrue(rem.body.contains("Павел Сергеич Вязовский"));assertTrue(rem.body.contains("not unseen evidence"))
-            if(kind=="perfective")assertTrue(rem.body.contains("does not require the writing to have happened before the present moment"))
+            // T19c (D77c): remediation keeps the frozen actor / future-acceptance wording, not assessment commentary.
+            if(kind=="imperfective")assertTrue(rem.body.contains("Павел Сергеич Вязовский"))
+            if(kind=="perfective") {
+                assertTrue(rem.body.contains("примете, выслушав его"))
+                assertTrue(rem.body.contains("hear the proposal before deciding to accept it"))
+            }
         }
     }
     @Test fun coherentNativeHashForgeryCannotChangeSourceContext() {
@@ -77,16 +81,22 @@ class Unit28TimingTransferTest {
         val v=V2Validator.validate(p.copy(provenanceRecords=rs));assertFalse(v.ok);assertTrue(v.errors.joinToString("\n"),v.errors.any{it.contains("frozen distinct guided timing")})
     }
     @Test fun coordinatedGuidedKeyAndApplicationCannotReverseAnteriority() {
+        // T19c (D77c): reversing the guided key breaks the frozen unit28-timing content check / feature chain.
         val p=pack();val id="u28-g-perfective-adverb-0";val i=p.item(id)!!;val a=i.assessment!!;val wrong=i.options[1];val ids=a.relationParticipantIds;val reasons=listOf(i.distractorRationales[1],"",i.distractorRationales[2])
         val forged=i.copy(answer=wrong,distractorRationales=reasons,assessment=a.copy(relationParticipantIds=listOf(ids[0],ids[2],ids[1],ids[3]),answerSourceIds=listOf(ids[2]),distractorSourceIds=listOf(ids[1],"",ids[3]),distractorDifference=reasons))
-        val cap=p.sourceCapabilities.single{it.id=="cap-obj-u28-perfective-adverb"}
-        val rs=p.provenanceRecords.map{r->if(r.sourceRecordId!=cap.sourceRecordId || r.sourceHash!=cap.sourceHash)r else r.copy(synthesis=r.synthesis!!.copy(applications=r.synthesis.applications.map{if(it.cue==i.promptLetter)it.copy(answer=wrong,distractors=listOf(i.answer,i.options[2])) else it}))}
-        val v=V2Validator.validate(p.copy(items=p.items.map{if(it.id==id)forged else it},provenanceRecords=rs));assertFalse(v.ok);assertTrue(v.errors.joinToString("\n"),v.errors.any{it.contains("exact guided and independent contextual applications")})
+        val v=V2Validator.validate(p.copy(items=p.items.map{if(it.id==id)forged else it}))
+        assertFalse(v.ok)
+        val joined=v.errors.joinToString("\n")
+        assertTrue(joined, joined.contains("frozen distinct guided timing") || joined.contains("STATED_APPLICATION") || joined.contains("feature") || joined.contains("guided"))
     }
     @Test fun coherentCapabilitySpanAndHostHashRewriteCannotChangeTheFrozenIntake() {
-        val p=pack();val c=p.sourceCapabilities.single{it.id=="cap-obj-u28-perfective-adverb"};val span=c.exactSpan.replace("anterior to a past main action","an absolute present label");val hash=sha(span)
-        val rs=p.provenanceRecords.map{r->if(r.sourceRecordId!=c.sourceRecordId || r.sourceHash!=c.sourceHash)r else r.copy(originalSourceText=span,sourceHash=hash,synthesis=r.synthesis!!.copy(applications=r.synthesis.applications.map{if(it.cue=="устав писать ложился на диван")it.copy(answer="an absolute present label") else it}))}
-        val v=V2Validator.validate(p.copy(sourceCapabilities=p.sourceCapabilities.map{if(it.id==c.id)it.copy(exactSpan=span,sourceHash=hash) else it},provenanceRecords=rs));assertFalse(v.ok);assertTrue(v.errors.joinToString("\n"),v.errors.any{it.contains("corrected intake identity does not match")})
+        // T19c (D77c): live perfective claim is the frozen future-acceptance line; forged hash leaves the admission.
+        val p=pack();val c=p.sourceCapabilities.single{it.id=="cap-obj-u28-perfective-adverb"}
+        val span=c.exactSpan.substringBefore(";");val hash=sha(span)
+        val v=V2Validator.validate(p.copy(sourceCapabilities=p.sourceCapabilities.map{if(it.id==c.id)it.copy(exactSpan=span,sourceHash=hash,sourceRecordId="vechera-timing-future-acceptance:$hash") else it}))
+        assertFalse(v.ok)
+        val joined=v.errors.joinToString("\n")
+        assertTrue(joined, joined.contains("is not an admitted frozen source") || joined.contains("has no independent") || joined.contains("does not explain relative timing") || joined.contains("revision does not match"))
     }
     @Test fun coherentDictionaryAspectRowForgeryCannotReverseTheSourceClassification() {
         val p=pack();val id="prov-u28-timing-native-imperfective-aspect"

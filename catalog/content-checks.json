@@ -1190,6 +1190,104 @@
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u28-timing-native-perfective-aspect",
         "textMatch": "CONTAINS"
+      },
+      {
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "id": "prov-u28-timing-native-perfective-future-clause",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-g-imperfective-adverb-0-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "отдыхал читая",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-imperfective-adverb-1-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "устав писать ложился на диван и отдыхал читая",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-imperfective-adverb-2-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "устав писать ложился на диван и отдыхал читая",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-g-perfective-adverb-0-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "устав писать ложился на диван",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-perfective-adverb-1-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-perfective-adverb-2-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
       }
     ],
     "objectives": [
@@ -1224,56 +1322,106 @@
       {
         "id": "u28-g-imperfective-adverb-0",
         "prompt": "отдыхал читая",
-        "answer": "simultaneous with the main predicate",
+        "answer": "Reading happens during the rest.",
         "options": [
-          "simultaneous with the main predicate",
-          "an absolute present label",
-          "a different subject from the main verb"
+          "Reading happens during the rest.",
+          "The person reads before resting.",
+          "The person starts reading after resting."
         ],
         "testedFeature": "IMPERFECTIVE_ADVERB_SIMULTANEOUS",
         "independent": false,
-        "requireContext": false
+        "requireContext": false,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "promptSourceId": "prov-t19c-u28-g-imperfective-adverb-0-cue"
       },
       {
         "id": "u28-i-imperfective-adverb-1",
-        "prompt": "читая письмо, он улыбался",
-        "answer": "simultaneous with the main predicate",
+        "prompt": "устав писать ложился на диван и отдыхал читая",
+        "answer": "He reads while he rests.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "He reads while he rests.",
+          "He reads before lying down.",
+          "He starts reading after his rest."
+        ],
+        "testedFeature": "IMPERFECTIVE_ADVERB_SIMULTANEOUS",
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-imperfective-adverb-1-cue",
+        "differentPromptItemId": "u28-g-imperfective-adverb-0"
       },
       {
         "id": "u28-i-imperfective-adverb-2",
-        "prompt": "читая письмо, он улыбался",
-        "answer": "the reader and the person smiling are the same person",
+        "prompt": "устав писать ложился на диван и отдыхал читая",
+        "answer": "The person resting also reads.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "The person resting also reads.",
+          "Someone else does the reading.",
+          "Someone else does the resting."
+        ],
+        "testedFeature": "VERBAL_ADVERB_SHARED_SUBJECT",
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-imperfective-adverb-2-cue",
+        "differentPromptItemId": "u28-g-imperfective-adverb-0"
       },
       {
         "id": "u28-g-perfective-adverb-0",
         "prompt": "устав писать ложился на диван",
-        "answer": "anterior to a past main action",
+        "answer": "He tires of writing before lying down.",
         "options": [
-          "anterior to a past main action",
-          "an absolute present label",
-          "a different subject from the main verb"
+          "He tires of writing before lying down.",
+          "He lies down before tiring of writing.",
+          "He tires of writing while lying down."
         ],
         "testedFeature": "PERFECTIVE_ADVERB_ANTERIOR",
         "independent": false,
-        "requireContext": false
+        "requireContext": false,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "promptSourceId": "prov-t19c-u28-g-perfective-adverb-0-cue"
       },
       {
         "id": "u28-i-perfective-adverb-1",
-        "prompt": "написав письмо, она отправит его завтра",
-        "answer": "anterior to a future main action",
+        "prompt": "примете, выслушав его",
+        "answer": "Hearing comes before the future acceptance.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "Hearing comes before the future acceptance.",
+          "Acceptance comes before the hearing.",
+          "Hearing and accepting happen together."
+        ],
+        "testedFeature": "PERFECTIVE_ADVERB_ANTERIOR",
+        "objectiveId": "obj-u28-perfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-perfective-adverb-1-cue",
+        "differentPromptItemId": "u28-g-perfective-adverb-0"
       },
       {
         "id": "u28-i-perfective-adverb-2",
-        "prompt": "написав письмо, она отправит его завтра",
-        "answer": "the writer and sender are the same person",
+        "prompt": "примете, выслушав его",
+        "answer": "The addressee does both.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "The addressee does both.",
+          "The speaker hears and the addressee accepts.",
+          "The addressee hears and the speaker accepts."
+        ],
+        "testedFeature": "VERBAL_ADVERB_SHARED_SUBJECT",
+        "objectiveId": "obj-u28-perfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-perfective-adverb-2-cue",
+        "differentPromptItemId": "u28-g-perfective-adverb-0"
+      }
+    ],
+    "rights": [
+      {
+        "sourceId": "src-openrussian-50e210c4",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "license": "Public domain"
       }
     ]
   },

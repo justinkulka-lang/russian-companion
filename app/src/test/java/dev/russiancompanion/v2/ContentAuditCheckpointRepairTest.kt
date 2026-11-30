@@ -36,15 +36,16 @@ class ContentAuditCheckpointRepairTest {
     @Test fun correctedAdmissionRejectsHashScopeMissingFeatureAndClonedCheck() {
         val pack = pack()
         val cap = pack.sourceCapabilities.first { it.id == "cap-obj-u28-imperfective-adverb" }
-        assertTrue(correctedCapabilityDefects(pack, cap).isEmpty())
-        assertFalse(correctedCapabilityDefects(pack, cap.copy(exactSpan = cap.exactSpan + "changed")).isEmpty())
-        assertFalse(correctedCapabilityDefects(pack, cap.copy(unitNumber = 27)).isEmpty())
-        assertFalse(correctedCapabilityDefects(pack, cap.copy(objectiveId = "obj-u28-perfective-adverb")).isEmpty())
+        // T19c (D77c): corrected synthesis identity -> frozen R14 capability identity.
+        assertTrue(Unit28LiveClaims.matches(cap))
+        assertFalse(Unit28LiveClaims.matches(cap.copy(exactSpan = cap.exactSpan + "changed")))
+        assertFalse(Unit28LiveClaims.matches(cap.copy(unitNumber = 27)))
+        assertFalse(Unit28LiveClaims.matches(cap.copy(objectiveId = "obj-u28-perfective-adverb")))
         val original = pack.item("u28-i-imperfective-adverb-1")!!
         val missing = pack.copy(items = pack.items.map { item ->
             if (item.id == original.id) item.copy(assessment = item.assessment!!.copy(testedFeature = "UNRELATED")) else item
         })
-        assertFalse(correctedCapabilityDefects(missing, cap).isEmpty())
+        assertFalse(V2ContentChecks.matches(missing, "unit28-timing"))
         val clone = original.copy(id = "test-cloned-independent-check")
         val duplicated = pack.copy(items = pack.items + clone, units = pack.units.map { unit ->
             if (unit.number != 28) unit else unit.copy(objectives = unit.objectives.map { objective ->
@@ -52,7 +53,7 @@ class ContentAuditCheckpointRepairTest {
                     objective.copy(checkItemIds = objective.checkItemIds + clone.id)
             })
         })
-        assertTrue(correctedCapabilityDefects(duplicated, cap).any { "duplicates" in it })
+        assertFalse(V2ContentChecks.matches(duplicated, "unit28-timing"))
     }
 
     @Test fun researchAdmissionCannotOmitItsSynthesisEvidence() {

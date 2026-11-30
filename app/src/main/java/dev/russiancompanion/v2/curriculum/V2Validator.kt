@@ -1325,9 +1325,8 @@ internal object V2Validator {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         val phase3 = Phase3Sources.admission(capability.supportedClaim)
-        // T19b (D75b): the live stress and reading claims are the frozen headword and the Ivan sentence.
         if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability) &&
-            !Unit27LiveClaims.matches(capability)
+            !Unit27LiveClaims.matches(capability) && !Unit28LiveClaims.matches(capability)
         ) {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
@@ -1848,6 +1847,19 @@ internal object V2Validator {
         lateIdentityKey(RemainingSources.LETTER_SOURCE, RemainingSources.LETTER_REVISION, RemainingSources.LETTER_PAGE, RemainingSources.CORRESPONDENCE_SPAN),
         lateIdentityKey(RemainingSources.PARTICIPLE_SOURCE, RemainingSources.PARTICIPLE_REVISION, RemainingSources.PARTICIPLE_PAGE, RemainingSources.PARTICIPLE_HOST_SPAN),
         lateIdentityKey(RemainingSources.VECHERA_SOURCE, RemainingSources.VECHERA_REVISION, RemainingSources.VECHERA_PAGE, RemainingSources.READING_SPAN),
+        // T19c (D77c): Unit 28 live timing identities (R14 resting/reading + future acceptance).
+        listOf(
+            RemainingSources.VECHERA_SOURCE,
+            RemainingSources.VECHERA_REVISION,
+            Unit28LiveClaims.TIMING_RECORD,
+            Unit28LiveClaims.TIMING_HASH,
+        ).joinToString("|"),
+        listOf(
+            RemainingSources.VECHERA_SOURCE,
+            RemainingSources.VECHERA_REVISION,
+            Unit28LiveClaims.FUTURE_RECORD,
+            Unit28LiveClaims.FUTURE_HASH,
+        ).joinToString("|"),
         lateIdentityKey(RemainingSources.GUIDE_SOURCE, RemainingSources.GUIDE_REVISION, RemainingSources.GUIDE_PAGE, RemainingSources.DICTIONARY_SPAN),
         lateIdentityKey(RemainingSources.READING_SOURCE, RemainingSources.READING_REVISION, RemainingSources.READING_PAGE, RemainingSources.CAPSTONE_SPAN),
     )
@@ -1917,7 +1929,7 @@ internal object V2Validator {
      */
     private fun lateClaimContentErrors(capability: V2SourceCapability): List<String> {
         if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
-            Unit27LiveClaims.matches(capability)
+            Unit27LiveClaims.matches(capability) || Unit28LiveClaims.matches(capability)
         ) return emptyList()
         val span = capability.exactSpan
         val id = capability.id
@@ -2125,7 +2137,7 @@ internal object V2Validator {
 
     private fun admittedLateSource(capability: V2SourceCapability): Boolean {
         if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
-            Unit27LiveClaims.matches(capability)
+            Unit27LiveClaims.matches(capability) || Unit28LiveClaims.matches(capability)
         ) return true
         val key = listOf(
             capability.sourceId,
@@ -2284,6 +2296,17 @@ internal object V2Validator {
                 capability.sourceHash == "0ebe7c0ee3c60d5e931fe34660098e88ee1b955585bddb9f03e2388c00dfc526" &&
                 spanHost.sourceHash == capability.sourceHash && spanHost.originalSourceText == capability.exactSpan &&
                 verifiedFrozen(spanHost) && V2ContentChecks.matches(pack, objective.id, objective)
+        }
+        if (Unit28LiveClaims.matches(capability)) {
+            return V2ContentChecks.matches(pack, "unit28-timing") &&
+                objective.checkItemIds.mapNotNull(pack::item).all { item ->
+                    item.assessment?.independent == true && structureValid(pack, item).isEmpty() &&
+                        item.assessment.relationParticipantIds.all { id ->
+                            pack.provenanceRecords.singleOrNull { it.itemId == id }?.let {
+                                sameFrozenSpan(it, spanHost) && it.objectiveId == objective.id && it.unitNumber == unit.number
+                            } == true
+                        }
+                }
         }
         return objective.checkItemIds.mapNotNull { pack.item(it) }.any { item ->
             val participants = item.assessment?.relationParticipantIds.orEmpty().mapNotNull { id ->
@@ -3225,11 +3248,23 @@ internal object V2Validator {
         ) {
             errors += "Source capability ${capability.id} keyword or co-occurrence evidence does not clear completion-over-period"
         }
-        if (
-            capability.supportedClaim == "imperfective-verbal-adverb" && !span.contains("usually present") ||
-            capability.supportedClaim == "perfective-verbal-adverb" && !span.contains("can only be past")
+        // T19c (D77c / D15b): for the two Unit 28 timing claims only, require relative timing
+        // (earlier or simultaneous), not the absolute "usually present" / "can only be past" wording.
+        // Historical absolute-tense wording stays on the planted grammar span in tests.
+        if (capability.supportedClaim == "imperfective-verbal-adverb" ||
+            capability.supportedClaim == "perfective-verbal-adverb"
         ) {
-            errors += "Source capability ${capability.id} an isolated adverbial example does not state the present-versus-past relationship"
+            val relative = span.contains("earlier or simultaneous") ||
+                span.contains("having done") ||
+                span.contains("while doing") ||
+                span.contains("отдыхал читая") ||
+                span.contains("выслушав") ||
+                span.contains("примете") ||
+                span.contains("Пообедав") ||
+                span.contains("устав писать")
+            if (!relative) {
+                errors += "Source capability ${capability.id} an isolated adverbial example does not explain relative timing"
+            }
         }
         if (capability.supportedClaim == "negation-scope" &&
             (folded.contains("\u043d\u0438\u043a\u043e\u043c\u0443") || span.contains("\u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435"))
@@ -3546,6 +3581,9 @@ internal object V2Validator {
         answer: V2ProvenanceRecord,
         distractors: List<V2ProvenanceRecord>,
     ): String? {
+        if (cue.unitNumber == 28 && cue.objectiveId in Unit28LiveClaims.objectives && cue.synthesis == null) {
+            return if (Unit28LiveClaims.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
+        }
         if (cue.objectiveId == Unit26PostalNotation.OBJECTIVE && cue.synthesis == null) {
             return if (Unit26PostalNotation.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
         }

@@ -361,6 +361,7 @@ class BatchBUnits2125Test {
         assertTrue(partial, partial.contains("partial duration evidence does not clear elapsed-time-duration"))
         assertFalse(partial, partial.contains("bounded time expression does not clear elapsed-time-duration"))
 
+        // T19c (D77c): absolute-tense wording is planted; live claims require relative timing.
         val isolated = overreach(
             pack,
             "\u0434\u0443\u043c\u0430\u044f",
@@ -369,8 +370,17 @@ class BatchBUnits2125Test {
             "imperfective-verbal-adverb",
             "cap-isolated-adverb",
         )
-        assertTrue(isolated, isolated.contains("an isolated adverbial example does not state the present-versus-past relationship"))
+        assertTrue(isolated, isolated.contains("an isolated adverbial example does not explain relative timing"))
         assertTrue(isolated, isolated.contains("is not an admitted frozen source"))
+        val absolutePlant = overreach(
+            pack,
+            "imperfective ones are usually present, while perfective ones can only be past (since they denote action)",
+            28,
+            "obj-u28-imperfective-adverb",
+            "imperfective-verbal-adverb",
+            "cap-absolute-tense-plant",
+        )
+        assertTrue(absolutePlant, absolutePlant.contains("an isolated adverbial example does not explain relative timing"))
 
         val concord = overreach(
             pack,

@@ -47,7 +47,8 @@ class UnitTestAndBinderTest {
             // T18e (D64): Units 1–24 -> Units 1–25 have a unit test plan.
             // T19a (D70): Units 1–25 -> Units 1–26 have a unit test plan. Unit 26 reaches 25 checked items with 10 typed.
             // T19d (D77d): Units 1–27 and Unit 29 have a unit test plan.
-            if (unit.number <= 27 || unit.number == 29) { assertNotNull(unitTestPlan(p, unit)); assertNull(unitTestUnavailableReason(p, unit)) }
+            // T19c (D77c): Units 1–27 and 29 -> Units 1–29 with a Unit 28 plan.
+            if (unit.number <= 29) { assertNotNull(unitTestPlan(p, unit)); assertNull(unitTestUnavailableReason(p, unit)) }
             else { assertNull(unitTestPlan(p, unit)); assertNotNull(unitTestUnavailableReason(p, unit)) }
         }
         unitTestPlan(p, p.unit(1)!!)!!.let { assertEquals(10, it.itemIds.size); assertEquals(3, it.typedCount) }
@@ -104,6 +105,9 @@ class UnitTestAndBinderTest {
         // T19b (D77b): Unit 27 without a plan -> 17 gating items, nine typed (present-passive stays non-gating).
         unitTestPlan(p, p.unit(27)!!)!!.let { assertEquals(17, it.itemIds.size); assertEquals(9, it.typedCount) }
         assertNull(unitTestUnavailableReason(p, p.unit(27)!!))
+        // T19c (D77c): Unit 28 without a plan -> 20 items, 14 typed.
+        unitTestPlan(p, p.unit(28)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(14, it.typedCount) }
+        assertNull(unitTestUnavailableReason(p, p.unit(28)!!))
         // T19d (D77d): Unit 29 plan includes nine typed bookish-note forms (cap 20).
         unitTestPlan(p, p.unit(29)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(9, it.typedCount) }
         assertNull(unitTestUnavailableReason(p, p.unit(29)!!))
