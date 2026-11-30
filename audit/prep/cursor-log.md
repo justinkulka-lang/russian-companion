@@ -92,3 +92,19 @@ Selection-boundary fix commits: `de52aa05`, `85501dd7`; pins `2b3d3817`, `ebd353
 - C25. `u27-i-stress-4` must keep an English rule cue (`cueLanguage=rule`). Cue + both English limit options moved to shared `content-audit research synthesis` labels with one stated application. Distinct-attested-headword narrowing (C16) remains on the other stress checks.
 - C26. Selection counts: 3069→3054 (historical 2872→2857). Curriculum pin `ecbd2a72`→`85501dd7`. Unit 27 content digest `529c9669`→`b6640a02…`. Unit 3 review package digest `def1b231`→`d70ecb6b…`. Release `sourceDigest` `7761730b`→`0b9f7381…`.
 - C17. Still parked (learner-voice teaching-card cleanup / content-audit identity). Not cleared by this task.
+
+## T19d Unit 29 — 2026-11-30 — DONE-pending-CI (D77d, D78a)
+
+PR tip `cursor/block6-units-26-30` = `5759d4ed` (fast-forward from `237d43d9`). `wip/t19d` matches. PR #68 stays draft; not merged; Units 28 and 30 not started.
+
+A2-23: 29 checked, 9 typed (31.0%). A2-24: zero findings (CurriculumDesignDiagnosticsTest green). A2-26: zero widened lint hits with Units 1–29 blocking; Unit 27 C17 cards remain parked. Binder `binder-u29-participles-adjectives`; tutor `tutor-u29-participles-adjectives`.
+
+Local GUARD SUITE green on `3f51218e` / tip `5759d4ed`: 291 tests, 1 skipped, 0 failed (includes all Unit29*Test, Phase3BoundedClaimsTest, Aud57CorrectionTest, ContentAuditCorrectionTest, SelectionWordBoundaryRuleTest).
+
+Content/rebuild commits: `2a16a522`, `c0939fec`; pins/digests `a3164282`…`3f51218e`; queue `5759d4ed`.
+
+- C27. D77d recall: typed form-recall attached to `obj-u29-bookish-note` with rem-linked `u29-st-check-typed`; each recall check has its own pronoun-context record (Units 21–25 shape).
+- C28. D75b: retired four punctuation checks that depend on unfrozen Obosoblenie/Boltraffio (`u29-i-punctuation-after/pronoun/cause/terminal`); OWNER_ACCEPTED row D75b in FINDINGS_DISPOSITION.
+- C29. Anna register/reading scrubbed; live register/reading rebound to phase3 on G:2169 `Пообедав` pair and V:47 Pavel routine; READING features `GREW_TIRED_OF_WRITING` / `RESTING_AND_READING` / `RESUMED_WRITING`.
+- C30. D78a: retired stale `prov-ca-*` for changed English; added `prov-ca-t19d-*` coverage with exact shipped text. English options/cues as formatting/labels (T19b shape); selections whole-word.
+- C31. Pins: Unit 29 digest `a7ebe370…`; selections 3069 / historical 2872; allowlist 64→30 (UNATTESTED 17, COMPOSED 13); curriculum pin `a3164282`; Unit 3 review digest `bff13eaa…`; release `sourceDigest` `64df99ca…`. Phase3 STRESS kept at `e4dad2bc…` for parked C17 synthesis provenance; Aud57 live stress/comprehension digests pointed at frozen live claims.
