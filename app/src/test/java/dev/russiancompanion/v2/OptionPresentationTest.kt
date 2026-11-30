@@ -43,7 +43,7 @@ class OptionPresentationTest {
         // T18d (D62): 880 -> 886 items, guided index 612 -> 610, answer-first 554 -> 552.
         // T18e (D64): 886 -> 893 items.
         // T18de (D71): 893 -> 895 items, 685 -> 687 required displays, 552 -> 554 answer-first items and 371 -> 373 answer-first required displays.
-        // T19a (D75a): 895 -> 887 items, 687 -> 679 required displays, 554 -> 546 and 373 -> 365 answer-first.
+        // T19a (D75a): 895 -> 887 items, 687 -> 679 required displays, 554 -> 546 and 373 -> 365 answer-first. T19d: 546 -> 542 and 365 -> 361 after four Unit 29 punctuation items left.
         // T19a: 887 -> 897 items (ten typed Unit 26 checks).
         // T19b (D78a): 897 -> 906 items (nine typed Unit 27 checks).
         assertEquals(911, p.items.size) // T19d (D77d): 906 -> 911 // T15c: nine typed Unit 8 checks; T15d: fifteen typed Unit 9 checks; T15e: ten typed Unit 10 checks
@@ -78,7 +78,7 @@ class OptionPresentationTest {
                 // T15h: u10-i-absence-5 stores its answer first (376 -> 377); displays still disperse (checked below).
                 // T15i: the retired u7-i-manner-4 stored its answer first (377 -> 376).
                 // T17f: u17-i-age-2, which stored its answer first, is a typed check with no options (376 -> 375; CC028, D50c/D50f).
-                assertEquals(365, displays.count { (item, _) -> item.options.firstOrNull() == item.answer })
+                assertEquals(361, displays.count { (item, _) -> item.options.firstOrNull() == item.answer }) // T19d: 365 -> 361
             }
             displays.forEach { (item, order) ->
                 assertEquals(item.id, item.options.sorted(), order.sorted())
