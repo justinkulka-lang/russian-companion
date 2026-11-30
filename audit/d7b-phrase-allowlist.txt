@@ -34,18 +34,6 @@
 27 | u27-stress-remediate.body | прочита́нный | MISSING_STRESS
 27 | u27-stress-teach-1.body | написа́нный | MISSING_STRESS
 27 | u27-stress-teach-1.body | прочита́нный | MISSING_STRESS
-28 | u28-i-perfective-adverb-1.feedback | написав письмо | UNATTESTED
-28 | u28-i-perfective-adverb-1.feedback | она отправит его завтра | UNATTESTED
-28 | u28-i-perfective-adverb-1.promptLetter | написав письмо | UNATTESTED
-28 | u28-i-perfective-adverb-1.promptLetter | она отправит его завтра | UNATTESTED
-28 | u28-i-perfective-adverb-2.feedback | написав письмо | UNATTESTED
-28 | u28-i-perfective-adverb-2.feedback | она отправит его завтра | UNATTESTED
-28 | u28-i-perfective-adverb-2.promptLetter | написав письмо | UNATTESTED
-28 | u28-i-perfective-adverb-2.promptLetter | она отправит его завтра | UNATTESTED
-28 | u28-st-rem-perfective-adverb.body | написав письмо | UNATTESTED
-28 | u28-st-rem-perfective-adverb.body | она отправит его завтра | UNATTESTED
-28 | u28-st-teach-perfective-adverb-2.body | написав письмо | UNATTESTED
-28 | u28-st-teach-perfective-adverb-2.body | она отправит его завтра | UNATTESTED
 29 | ex-u29-reading-1.display | Анна пошла на почту и отправила его | UNATTESTED
 29 | ex-u29-reading-1.display | Закончив письмо | UNATTESTED
 29 | ex-u29-reading-2.display | отправила его | UNATTESTED
@@ -81,19 +69,6 @@
 27 | u27-comp-remediate.body | Письмо, написанное Анной, лежит на столе | COMPOSED
 27 | u27-comp-teach-1.body | Письмо, написанное Анной, лежит на столе | COMPOSED
 27 | u27-g-comp-1.promptLetter | Письмо, написанное Анной, лежит на столе | COMPOSED
-28 | u28-i-imperfective-adverb-1.feedback | читая письмо, он улыбался | COMPOSED
-28 | u28-i-imperfective-adverb-1.promptLetter | читая письмо, он улыбался | COMPOSED
-28 | u28-i-imperfective-adverb-2.feedback | читая письмо, он улыбался | COMPOSED
-28 | u28-i-imperfective-adverb-2.promptLetter | читая письмо, он улыбался | COMPOSED
-28 | u28-i-perfective-adverb-1.feedback | написав письмо, она отправит его завтра | COMPOSED
-28 | u28-i-perfective-adverb-1.promptLetter | написав письмо, она отправит его завтра | COMPOSED
-28 | u28-i-perfective-adverb-2.feedback | написав письмо, она отправит его завтра | COMPOSED
-28 | u28-i-perfective-adverb-2.promptLetter | написав письмо, она отправит его завтра | COMPOSED
-28 | u28-st-rem-imperfective-adverb.body | читая письмо, он улыбался | COMPOSED
-28 | u28-st-rem-perfective-adverb.body | написав письмо, она отправит его завтра | COMPOSED
-28 | u28-st-teach-imperfective-adverb-1.body | читая письмо, он улыбался | COMPOSED
-28 | u28-st-teach-imperfective-adverb-2.body | читая письмо, он улыбался | COMPOSED
-28 | u28-st-teach-perfective-adverb-2.body | написав письмо, она отправит его завтра | COMPOSED
 29 | ex-u29-reading-1.display | Закончив письмо, Анна пошла на почту и отправила его | COMPOSED
 29 | ex-u29-register-1.display | Закончив письмо, Анна пошла на почту | COMPOSED
 29 | u29-i-register-1.promptLetter | Закончив письмо, Анна пошла на почту | COMPOSED
