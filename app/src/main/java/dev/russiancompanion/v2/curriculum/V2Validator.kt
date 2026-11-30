@@ -1325,7 +1325,10 @@ internal object V2Validator {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         val phase3 = Phase3Sources.admission(capability.supportedClaim)
-        if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability)) {
+        // T19b (D75b): the live stress and reading claims are the frozen headword and the Ivan sentence.
+        if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability) &&
+            !Unit27LiveClaims.matches(capability)
+        ) {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         errors += phase3CrossClaimErrors(capability)
@@ -1442,7 +1445,10 @@ internal object V2Validator {
                 ?.objectives?.firstOrNull { it.id == capability.objectiveId }
             errors += "Source capability ${capability.id} greeting recognition does not clear letter-writing"
         }
+        // T19b (D75b): same-word stress contrast stays on the historical phase3 capability.
+        // The live claim recognizes attested headwords and does not require that contrast.
         if (capability.supportedClaim == "participle-stress" &&
+            !Unit27LiveClaims.stress(capability) &&
             !hasParticipleStressDistinction(pack, capability, spanHost)
         ) {
             errors += "Source capability ${capability.id} headword-versus-infinitive selection does not clear participle-stress"
@@ -1910,7 +1916,9 @@ internal object V2Validator {
      * or a bounded example does not become the missing rule or reading.
      */
     private fun lateClaimContentErrors(capability: V2SourceCapability): List<String> {
-        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability)) return emptyList()
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
+            Unit27LiveClaims.matches(capability)
+        ) return emptyList()
         val span = capability.exactSpan
         val id = capability.id
         return when (capability.supportedClaim) {
@@ -2116,7 +2124,9 @@ internal object V2Validator {
     }
 
     private fun admittedLateSource(capability: V2SourceCapability): Boolean {
-        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability)) return true
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
+            Unit27LiveClaims.matches(capability)
+        ) return true
         val key = listOf(
             capability.sourceId,
             capability.sourceRevision,

@@ -12,11 +12,10 @@ class Unit27RemainingInstructionTest {
         val teaching = s.steps.takeWhile { it.kind != "GUIDED" }.filter { it.kind == "TEACH" }
         assertEquals("Both readings must be explained before the first guided choice", 2, teaching.size)
         val text = teaching.joinToString("\n") { it.body }
-        assertTrue(text.contains("Anna is the named writer"))
-        assertTrue(text.contains("Anna might or might not have read it"))
+        // T19b (D75b): old teaching named Anna and a table. The live reading is the frozen Ivan sentence and the book.
+        assertTrue(text.contains("Ivan is the writer"))
         assertTrue(text.contains("does not name the reader"))
-        assertTrue(text.contains("main statement locates the letter on the table"))
-        assertTrue(text.contains("not an ongoing action by Anna"))
+        assertTrue(text.contains("the book had been read"))
         assertTrue(p.item("u27-i-comp-2")!!.feedback.contains("does not identify that reader"))
     }
 
@@ -29,8 +28,9 @@ class Unit27RemainingInstructionTest {
         assertTrue(text.contains("first-person plural present-tense form"))
         assertTrue(text.contains("not itself a participle"))
         assertTrue(text.contains("does not by itself name a we subject"))
-        assertTrue(text.contains("does not establish which other verbs permit a present passive"))
-        assertTrue(text.contains("retained accents are on the third syllable"))
+        // T19b (D75b): old "does not establish" / "retained accents". The live card names the limit without those phrases.
+        assertTrue(text.contains("does not name every verb that permits a present passive"))
+        assertTrue(text.contains("accents on these present passive forms are on the third syllable"))
         for (id in listOf("u27-g-present-passive-0", "u27-i-present-passive-1", "u27-i-present-passive-2")) {
             val item = p.item(id)!!
             assertFalse("The learner must interpret meaning rather than a source's layout", item.prompt.contains("parenthetical") || item.prompt.contains("admitted"))
