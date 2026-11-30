@@ -97,7 +97,7 @@ internal object Phase3Sources {
     )
     val DICTIONARY = Admission(
         recordId = "phase3:dictionary-use",
-        sourceHash = "3ff0ca9b4aab3a3208b6fbd40edffd5e7308f3fbd6023ae482a421b45c29ea71",
+        sourceHash = "1397ada3251af5126a282747cba1de0c739cea29496c0173f3cadd1e7a4c5c8d",
         unitNumber = 30,
         objectiveId = "obj-u30-dictionary",
         claim = "dictionary-use",
@@ -106,8 +106,6 @@ internal object Phase3Sources {
             "ENTRY_FORM_TO_SENSE",
             "ENTRY_VERB_FORM_TO_SENSE",
             "ENTRY_EXAMPLE_TO_SENSE",
-            "POS_LABEL_INSUFFICIENT",
-            "FORMS_ROW_INSUFFICIENT",
         ),
     )
     val ADMISSIONS = listOf(POSTAL, STRESS, COMPREHENSION, REGISTER, READING, DICTIONARY)

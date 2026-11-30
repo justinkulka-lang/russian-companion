@@ -10,10 +10,6 @@
 28 | u28-st-rem-perfective-adverb.body | она отправит его завтра | UNATTESTED
 28 | u28-st-teach-perfective-adverb-2.body | написав письмо | UNATTESTED
 28 | u28-st-teach-perfective-adverb-2.body | она отправит его завтра | UNATTESTED
-30 | ex-u30-dictionary-1.display | Книга лежит на столе | UNATTESTED
-30 | u30-dictionary-remediate.body | Книга лежит на столе | UNATTESTED
-30 | u30-dictionary-teach-1.body | Книга лежит на столе | UNATTESTED
-30 | u30-i-dictionary-3.promptLetter | Книга лежит на столе | UNATTESTED
 28 | u28-i-imperfective-adverb-1.feedback | читая письмо, он улыбался | COMPOSED
 28 | u28-i-imperfective-adverb-1.promptLetter | читая письмо, он улыбался | COMPOSED
 28 | u28-i-imperfective-adverb-2.feedback | читая письмо, он улыбался | COMPOSED
@@ -27,4 +23,3 @@
 28 | u28-st-teach-imperfective-adverb-1.body | читая письмо, он улыбался | COMPOSED
 28 | u28-st-teach-imperfective-adverb-2.body | читая письмо, он улыбался | COMPOSED
 28 | u28-st-teach-perfective-adverb-2.body | написав письмо, она отправит его завтра | COMPOSED
-30 | u30-i-dictionary-4.promptLetter | сущ | UNATTESTED
