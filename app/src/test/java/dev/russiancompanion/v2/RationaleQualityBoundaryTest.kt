@@ -24,10 +24,17 @@ class RationaleQualityBoundaryTest {
     }
 
     @Test fun rejectedReadingRestatementMustNotBePresentedAsAnExplanation() {
-        val item = pack.item("u27-g-stress-1")!!
-        val wrong = item.options.first { it != item.answer }
+        // T19e (D77e/D70): live u27-g-stress-1 rationales were rewritten so they explain the competing
+        // meaning instead of restating the option. The retired "Rejected reading:" restatement is kept
+        // as a fixture; the boundary assertion (restatement falls back to null) is unchanged, and the
+        // live rewritten rationale is now presented.
+        val live = pack.item("u27-g-stress-1")!!
+        val wrong = live.options.first { it != live.answer }
+        val retired = "Rejected reading: $wrong"
+        val item = live.copy(distractorRationales = live.options.map { if (it == wrong) retired else "" })
         assertTrue(item.distractorRationales[item.options.indexOf(wrong)].startsWith("Rejected reading:"))
         assertNull(selectedWrongOptionRationale(item, wrong))
+        assertEquals(live.distractorRationales[live.options.indexOf(wrong)], selectedWrongOptionRationale(live, wrong))
     }
 
     @Test fun differentShownFormMustNotBePresentedAsTheDisplayedCue() {
