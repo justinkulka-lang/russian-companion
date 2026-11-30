@@ -101,8 +101,8 @@ class UnitTestAndBinderTest {
         // T19a (D70): Unit 26 without a plan -> 20 items, ten typed.
         unitTestPlan(p, p.unit(26)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(10, it.typedCount) }
         assertNull(unitTestUnavailableReason(p, p.unit(26)!!))
-        // T19b (D77b): Unit 27 without a plan -> 20 items, nine typed.
-        unitTestPlan(p, p.unit(27)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(9, it.typedCount) }
+        // T19b (D77b): Unit 27 without a plan -> 17 gating items, nine typed (present-passive stays non-gating).
+        unitTestPlan(p, p.unit(27)!!)!!.let { assertEquals(17, it.itemIds.size); assertEquals(9, it.typedCount) }
         assertNull(unitTestUnavailableReason(p, p.unit(27)!!))
         val few = p.copy(units = p.units.map { if (it.number != 2) it else it.copy(objectives = it.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds.take(2)) }) })
         assertTrue(unitTestUnavailableReason(few, few.unit(2)!!)!!.contains("at least 10 are needed"))

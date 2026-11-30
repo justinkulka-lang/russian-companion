@@ -1,24 +1,10 @@
-27 | ex-u27-comp-1.display | лежит на столе | UNATTESTED
-27 | ex-u27-comp-1.display | написанное Анной | UNATTESTED
-27 | ex-u27-comp-2.display | Анна убрала прочитанное письмо | UNATTESTED
-27 | u27-comp-remediate.body | Анна убрала прочитанное письмо | UNATTESTED
-27 | u27-comp-remediate.body | лежит на столе | UNATTESTED
-27 | u27-comp-remediate.body | написанное Анной | UNATTESTED
 27 | u27-comp-remediate.body | прочитанное письмо | UNATTESTED
-27 | u27-comp-teach-1.body | лежит на столе | UNATTESTED
-27 | u27-comp-teach-1.body | написанное Анной | UNATTESTED
-27 | u27-comp-teach-2.body | Анна убрала прочитанное письмо | UNATTESTED
 27 | u27-comp-teach-2.body | прочитанное письмо | UNATTESTED
-27 | u27-g-comp-1.promptLetter | лежит на столе | UNATTESTED
-27 | u27-g-comp-1.promptLetter | написанное Анной | UNATTESTED
 27 | u27-g-stress-1.distractorRationales[1] | оставляемы́й | MISSING_STRESS
 27 | u27-g-stress-1.options[1] | оставляемы́й | MISSING_STRESS
 27 | u27-g-stress-past.distractorRationales[1] | написа́нный | MISSING_STRESS
 27 | u27-g-stress-past.feedback | написа́нный | MISSING_STRESS
 27 | u27-g-stress-past.options[1] | написа́нный | MISSING_STRESS
-27 | u27-i-comp-1.promptLetter | написанное Анной | UNATTESTED
-27 | u27-i-comp-2.feedback | Анна убрала прочитанное письмо | UNATTESTED
-27 | u27-i-comp-2.promptLetter | Анна убрала прочитанное письмо | UNATTESTED
 27 | u27-i-comp-3.promptLetter | прочитанное письмо | UNATTESTED
 27 | u27-i-stress-1.distractorRationales[1] | обсуждаемы́й | MISSING_STRESS
 27 | u27-i-stress-1.options[1] | обсуждаемы́й | MISSING_STRESS
@@ -77,10 +63,6 @@
 30 | u30-dictionary-remediate.body | Книга лежит на столе | UNATTESTED
 30 | u30-dictionary-teach-1.body | Книга лежит на столе | UNATTESTED
 30 | u30-i-dictionary-3.promptLetter | Книга лежит на столе | UNATTESTED
-27 | ex-u27-comp-1.display | Письмо, написанное Анной, лежит на столе | COMPOSED
-27 | u27-comp-remediate.body | Письмо, написанное Анной, лежит на столе | COMPOSED
-27 | u27-comp-teach-1.body | Письмо, написанное Анной, лежит на столе | COMPOSED
-27 | u27-g-comp-1.promptLetter | Письмо, написанное Анной, лежит на столе | COMPOSED
 28 | u28-i-imperfective-adverb-1.feedback | читая письмо, он улыбался | COMPOSED
 28 | u28-i-imperfective-adverb-1.promptLetter | читая письмо, он улыбался | COMPOSED
 28 | u28-i-imperfective-adverb-2.feedback | читая письмо, он улыбался | COMPOSED
