@@ -145,14 +145,17 @@ class PhraseAuditTest {
     }
 
     @Test fun validatorAllowlistMatchesByUnitAndWholeWords() {
-        // D18b: equal to an allowlisted text of the same unit, or a whole-word substring of one.
-        assertTrue(PhraseAllowlist.exempts(28, "написав письмо"))
-        assertTrue(PhraseAllowlist.exempts(28, "написав"))
+        // T19c (D77c, D58b): live Unit 28 exemption -> planted historical boundary probe.
+        val former = listOf(PhraseAllowlist.Entry(28, "probe.body", "написав письмо", "UNATTESTED"))
+        assertTrue(PhraseAllowlist.exempts(28, "написав письмо", former))
+        assertTrue(PhraseAllowlist.exempts(28, "написав", former))
+        assertFalse(PhraseAllowlist.exempts(28, "писав", former))
+        assertFalse(PhraseAllowlist.exempts(27, "написав", former))
+        assertFalse(PhraseAllowlist.exempts(28, "написав", emptyList()))
+        assertFalse(PhraseAllowlist.exempts(28, "написав письмо"))
+        assertFalse(PhraseAllowlist.exempts(28, "написав"))
         // T19d: Unit 29 Anna rows left the allowlist; Закончив is no longer exempt there.
         assertFalse(PhraseAllowlist.exempts(29, "Закончив"))
-        assertFalse(PhraseAllowlist.exempts(28, "писав"))
-        assertFalse(PhraseAllowlist.exempts(27, "написав"))
-        assertFalse(PhraseAllowlist.exempts(28, "написав", emptyList()))
     }
 
     /** T15g (owner decision D20): the validator's Russian-coverage scan reads exactly the audit's learner-facing fields. */
