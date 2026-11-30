@@ -171,3 +171,4 @@ CC022,Unit 26 session-local check exposure,FIXED,T19a,,2026-11-29,"All 25 checks
 CC029,Unit 26 learner voice,FIXED,T19a,,2026-11-29,"Replaced evidence and assessment commentary in Unit 26 teaching, prompts and the shared Units 26-30 notice. WidenedLearnerVoiceLintTest blocks Units 1-26."
 WC011,Unit 26 companion directions,FIXED,T19a,,2026-11-29,"Added binder-u26-address-letters and tutor-u26-address-letters. The tutor names full postal-address conventions from the book."
 A2-28,Unit 26 cumulative review,FIXED,T19a,,2026-11-29,"Unit26CumulativeReviewPolicy and Unit26CumulativeReviewTest keep the assigned anchors. The live required-check count is 25, including ten typed checks."
+D75b,Unit 29 unfrozen punctuation checks,OWNER_ACCEPTED,T19d,Product Owner,2026-11-30,"u29-i-punctuation-after/pronoun/cause/terminal depend on unfrozen Obosoblenie and Boltraffio pages; retired pending S1 freeze (D75b/D77d)."

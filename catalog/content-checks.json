@@ -1933,11 +1933,7 @@
         "kind": "RECOGNITION",
         "gating": true,
         "checkItemIds": [
-          "u29-i-punctuation-1",
-          "u29-i-punctuation-after",
-          "u29-i-punctuation-pronoun",
-          "u29-i-punctuation-cause",
-          "u29-i-punctuation-terminal"
+          "u29-i-punctuation-1"
         ],
         "requiredGuidedItemIds": [
           "u29-g-punctuation-0"
@@ -1963,30 +1959,6 @@
         "prompt": "Программа, написанная в спешке, выполнила недопустимую операцию.",
         "answer": "выделяется запятыми с двух сторон",
         "requireContext": false
-      },
-      {
-        "id": "u29-i-punctuation-after",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_CONTINUING_BOUNDARIES"
-      },
-      {
-        "id": "u29-i-punctuation-pronoun",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_PERSONAL_PRONOUN"
-      },
-      {
-        "id": "u29-i-punctuation-cause",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_CAUSE_EXCEPTION"
-      },
-      {
-        "id": "u29-i-punctuation-terminal",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_TERMINAL_BOUNDARY"
       }
     ],
     "rights": [

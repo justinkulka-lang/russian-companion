@@ -69,7 +69,7 @@ internal object Phase3Sources {
     )
     val REGISTER = Admission(
         recordId = "phase3:bookish-register",
-        sourceHash = "c178b9065ba0fd977aa2913922c4c18d3fa18d196a89f65e7ef13e54ce1637e6",
+        sourceHash = "7395b67c947879f4a9421353d47805e1dddc1d314802e3b8137efd7cd0179a92",
         unitNumber = 29,
         objectiveId = "obj-u29-register",
         claim = "bookish-register",
@@ -84,15 +84,15 @@ internal object Phase3Sources {
     )
     val READING = Admission(
         recordId = "phase3:bookish-reading",
-        sourceHash = "3228475d8bfaee13e41ef66f0a2a5e9f01640ce0b4fc8a6cc79df8abf8cadae3",
+        sourceHash = "93dec86a4855465fc2f5ea3f6afca3c9d2d0e1d90ee51c312a2d98deccee41c2",
         unitNumber = 29,
         objectiveId = "obj-u29-reading",
         claim = "bookish-reading",
         binding = "obj-u29-reading:bookish-reading",
         independentFeatures = setOf(
-            "FINISHED_BEFORE_LEAVING",
-            "WENT_TO_POST_OFFICE",
-            "SENT_THE_LETTER",
+            "GREW_TIRED_OF_WRITING",
+            "RESTING_AND_READING",
+            "RESUMED_WRITING",
         ),
     )
     val DICTIONARY = Admission(

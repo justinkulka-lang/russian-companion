@@ -4,7 +4,7 @@ import java.security.MessageDigest
 
 /** Curated tuple identity supplements the unchanged frozen narrative hash. No audit approval. */
 internal object OriginalApplicationTuplePins {
-    private const val READING_APPLICATIONS = "065d267c4a94d93576e4152ea262cda300ab0b862fe078a977e1b81ae2d582ab"
+    private const val READING_APPLICATIONS = "4ed073a55bb09c7ce9317b0d3a38ad4394c7f2c7f1da796c5b67e827fe2d0f82"
 
     private const val DICTIONARY_APPLICATIONS = "94c3b6da1505f6c48d832fd39d2b477b5f9e0175991db7e1e3c73f4a6043aa29"
 
