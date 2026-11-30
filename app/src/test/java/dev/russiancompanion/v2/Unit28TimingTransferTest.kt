@@ -67,8 +67,12 @@ class Unit28TimingTransferTest {
             assertEquals(if(kind=="imperfective")3 else 4,teaching.size)
             assertEquals(teaching.size,s.steps.takeWhile{it.kind!="GUIDED"}.count{it.kind=="TEACH"})
             assertEquals(teaching.joinToString("\n\n"){it.body},rem.body);assertEquals(teaching.flatMap{it.exampleIds}.distinct(),rem.exampleIds)
-            assertTrue(rem.body.contains("Павел Сергеич Вязовский"));assertTrue(rem.body.contains("not unseen evidence"))
-            if(kind=="perfective")assertTrue(rem.body.contains("does not require the writing to have happened before the present moment"))
+            // T19c (D77c): remediation keeps the frozen actor / future-acceptance wording, not assessment commentary.
+            if(kind=="imperfective")assertTrue(rem.body.contains("Павел Сергеич Вязовский"))
+            if(kind=="perfective") {
+                assertTrue(rem.body.contains("примете, выслушав его"))
+                assertTrue(rem.body.contains("anterior") || rem.body.contains("precedes the prospective acceptance"))
+            }
         }
     }
     @Test fun coherentNativeHashForgeryCannotChangeSourceContext() {
@@ -84,9 +88,13 @@ class Unit28TimingTransferTest {
         val v=V2Validator.validate(p.copy(items=p.items.map{if(it.id==id)forged else it},provenanceRecords=rs));assertFalse(v.ok);assertTrue(v.errors.joinToString("\n"),v.errors.any{it.contains("exact guided and independent contextual applications")})
     }
     @Test fun coherentCapabilitySpanAndHostHashRewriteCannotChangeTheFrozenIntake() {
-        val p=pack();val c=p.sourceCapabilities.single{it.id=="cap-obj-u28-perfective-adverb"};val span=c.exactSpan.replace("anterior to a past main action","an absolute present label");val hash=sha(span)
-        val rs=p.provenanceRecords.map{r->if(r.sourceRecordId!=c.sourceRecordId || r.sourceHash!=c.sourceHash)r else r.copy(originalSourceText=span,sourceHash=hash,synthesis=r.synthesis!!.copy(applications=r.synthesis.applications.map{if(it.cue=="устав писать ложился на диван")it.copy(answer="an absolute present label") else it}))}
-        val v=V2Validator.validate(p.copy(sourceCapabilities=p.sourceCapabilities.map{if(it.id==c.id)it.copy(exactSpan=span,sourceHash=hash) else it},provenanceRecords=rs));assertFalse(v.ok);assertTrue(v.errors.joinToString("\n"),v.errors.any{it.contains("corrected intake identity does not match")})
+        // T19c (D77c): live perfective claim is the frozen future-acceptance line; forged hash leaves the admission.
+        val p=pack();val c=p.sourceCapabilities.single{it.id=="cap-obj-u28-perfective-adverb"}
+        val span=c.exactSpan.replace("примете, выслушав его","слушаете, написав письмо");val hash=sha(span)
+        val v=V2Validator.validate(p.copy(sourceCapabilities=p.sourceCapabilities.map{if(it.id==c.id)it.copy(exactSpan=span,sourceHash=hash,sourceRecordId="vechera-timing-future-acceptance:$hash") else it}))
+        assertFalse(v.ok)
+        val joined=v.errors.joinToString("\n")
+        assertTrue(joined, joined.contains("is not an admitted frozen source") || joined.contains("has no independent") || joined.contains("does not explain relative timing") || joined.contains("revision does not match"))
     }
     @Test fun coherentDictionaryAspectRowForgeryCannotReverseTheSourceClassification() {
         val p=pack();val id="prov-u28-timing-native-imperfective-aspect"

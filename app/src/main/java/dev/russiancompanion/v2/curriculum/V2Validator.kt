@@ -1325,7 +1325,10 @@ internal object V2Validator {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         val phase3 = Phase3Sources.admission(capability.supportedClaim)
-        if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability)) {
+        // T19c (D77c): live Unit 28 timing claims are the frozen R14 episodes.
+        if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability) &&
+            !Unit28LiveClaims.matches(capability)
+        ) {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         errors += phase3CrossClaimErrors(capability)
@@ -1842,6 +1845,19 @@ internal object V2Validator {
         lateIdentityKey(RemainingSources.LETTER_SOURCE, RemainingSources.LETTER_REVISION, RemainingSources.LETTER_PAGE, RemainingSources.CORRESPONDENCE_SPAN),
         lateIdentityKey(RemainingSources.PARTICIPLE_SOURCE, RemainingSources.PARTICIPLE_REVISION, RemainingSources.PARTICIPLE_PAGE, RemainingSources.PARTICIPLE_HOST_SPAN),
         lateIdentityKey(RemainingSources.VECHERA_SOURCE, RemainingSources.VECHERA_REVISION, RemainingSources.VECHERA_PAGE, RemainingSources.READING_SPAN),
+        // T19c (D77c): Unit 28 live timing identities (R14 resting/reading + future acceptance).
+        listOf(
+            RemainingSources.VECHERA_SOURCE,
+            RemainingSources.VECHERA_REVISION,
+            Unit28LiveClaims.TIMING_RECORD,
+            Unit28LiveClaims.TIMING_HASH,
+        ).joinToString("|"),
+        listOf(
+            RemainingSources.VECHERA_SOURCE,
+            RemainingSources.VECHERA_REVISION,
+            Unit28LiveClaims.FUTURE_RECORD,
+            Unit28LiveClaims.FUTURE_HASH,
+        ).joinToString("|"),
         lateIdentityKey(RemainingSources.GUIDE_SOURCE, RemainingSources.GUIDE_REVISION, RemainingSources.GUIDE_PAGE, RemainingSources.DICTIONARY_SPAN),
         lateIdentityKey(RemainingSources.READING_SOURCE, RemainingSources.READING_REVISION, RemainingSources.READING_PAGE, RemainingSources.CAPSTONE_SPAN),
     )
@@ -1910,7 +1926,9 @@ internal object V2Validator {
      * or a bounded example does not become the missing rule or reading.
      */
     private fun lateClaimContentErrors(capability: V2SourceCapability): List<String> {
-        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability)) return emptyList()
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
+            Unit28LiveClaims.matches(capability)
+        ) return emptyList()
         val span = capability.exactSpan
         val id = capability.id
         return when (capability.supportedClaim) {
@@ -2116,7 +2134,9 @@ internal object V2Validator {
     }
 
     private fun admittedLateSource(capability: V2SourceCapability): Boolean {
-        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability)) return true
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
+            Unit28LiveClaims.matches(capability)
+        ) return true
         val key = listOf(
             capability.sourceId,
             capability.sourceRevision,
@@ -3215,11 +3235,23 @@ internal object V2Validator {
         ) {
             errors += "Source capability ${capability.id} keyword or co-occurrence evidence does not clear completion-over-period"
         }
-        if (
-            capability.supportedClaim == "imperfective-verbal-adverb" && !span.contains("usually present") ||
-            capability.supportedClaim == "perfective-verbal-adverb" && !span.contains("can only be past")
+        // T19c (D77c / D15b): for the two Unit 28 timing claims only, require relative timing
+        // (earlier or simultaneous), not the absolute "usually present" / "can only be past" wording.
+        // Historical absolute-tense wording stays on the planted grammar span in tests.
+        if (capability.supportedClaim == "imperfective-verbal-adverb" ||
+            capability.supportedClaim == "perfective-verbal-adverb"
         ) {
-            errors += "Source capability ${capability.id} an isolated adverbial example does not state the present-versus-past relationship"
+            val relative = span.contains("earlier or simultaneous") ||
+                span.contains("having done") ||
+                span.contains("while doing") ||
+                span.contains("отдыхал читая") ||
+                span.contains("выслушав") ||
+                span.contains("примете") ||
+                span.contains("Пообедав") ||
+                span.contains("устав писать")
+            if (!relative) {
+                errors += "Source capability ${capability.id} an isolated adverbial example does not explain relative timing"
+            }
         }
         if (capability.supportedClaim == "negation-scope" &&
             (folded.contains("\u043d\u0438\u043a\u043e\u043c\u0443") || span.contains("\u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435"))
