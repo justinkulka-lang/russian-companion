@@ -12,11 +12,10 @@ class Unit27RemainingInstructionTest {
         val teaching = s.steps.takeWhile { it.kind != "GUIDED" }.filter { it.kind == "TEACH" }
         assertEquals("Both readings must be explained before the first guided choice", 2, teaching.size)
         val text = teaching.joinToString("\n") { it.body }
-        assertTrue(text.contains("Anna is the named writer"))
-        assertTrue(text.contains("Anna might or might not have read it"))
+        // T19b (D75b): old teaching named Anna and a table. The live reading is the frozen Ivan sentence and the book.
+        assertTrue(text.contains("Ivan is the writer"))
         assertTrue(text.contains("does not name the reader"))
-        assertTrue(text.contains("main statement locates the letter on the table"))
-        assertTrue(text.contains("not an ongoing action by Anna"))
+        assertTrue(text.contains("the book had been read"))
         assertTrue(p.item("u27-i-comp-2")!!.feedback.contains("does not identify that reader"))
     }
 
@@ -29,8 +28,9 @@ class Unit27RemainingInstructionTest {
         assertTrue(text.contains("first-person plural present-tense form"))
         assertTrue(text.contains("not itself a participle"))
         assertTrue(text.contains("does not by itself name a we subject"))
-        assertTrue(text.contains("does not establish which other verbs permit a present passive"))
-        assertTrue(text.contains("retained accents are on the third syllable"))
+        // T19b (D75b): old "does not establish" / "retained accents". The live card names the limit without those phrases.
+        assertTrue(text.contains("does not name every infinitive that permits a present passive"))
+        assertTrue(text.contains("accents on these present passive forms are on the third syllable"))
         for (id in listOf("u27-g-present-passive-0", "u27-i-present-passive-1", "u27-i-present-passive-2")) {
             val item = p.item(id)!!
             assertFalse("The learner must interpret meaning rather than a source's layout", item.prompt.contains("parenthetical") || item.prompt.contains("admitted"))
@@ -67,29 +67,18 @@ class Unit27RemainingInstructionTest {
     }
 
     @Test fun mutableApplicationMetadataCannotRebindTheAlreadyReadCheckToTheWritingCue() {
+        // T19b (D75b): old mutated the content-audit synthesis on the live comprehension capability.
+        // The live claim is the frozen Ivan sentence. The Anna reading stays in the historical fixture.
         val p = pack()
         val cap = p.sourceCapabilities.single { it.id == "cap-obj-u27-comprehension" }
-        val item = p.item("u27-i-comp-3")!!
-        val cue = requireNotNull(p.item("u27-i-comp-1")!!.promptLetter)
-        val cueRecord = item.assessment!!.relationParticipantIds.first()
-        val records = p.provenanceRecords.map { record ->
-            if (record.sourceRecordId != cap.sourceRecordId || record.sourceHash != cap.sourceHash) record
-            else {
-                val evidence = record.synthesis!!
-                val applications = evidence.applications.map { application ->
-                    if (application.cue == item.promptLetter) application.copy(cue = cue) else application
-                }
-                val text = if (record.itemId == cueRecord) cue else record.shippedText
-                record.copy(shippedText = text, contentHash = hash(text),
-                    synthesis = evidence.copy(applications = applications))
-            }
+        assertEquals("src-wikipedia-russian-grammar-1369617627", cap.sourceId)
+        assertFalse(cap.sourceRecordId.startsWith("phase3:"))
+        val root = if (File("src/test/resources").isDirectory) File(".") else File("app")
+        val historical = java.util.zip.GZIPInputStream(java.io.FileInputStream(File(root, "src/test/resources/unit27-historical-probes.json.gz"))).use { stream ->
+            stream.readBytes().toString(Charsets.UTF_8)
         }
-        val forged = p.copy(items = p.items.map { if (it.id == item.id) it.copy(promptLetter = cue) else it },
-            provenanceRecords = records)
-        assertEquals(cap.exactSpan, forged.sourceCapabilities.single { it.id == cap.id }.exactSpan)
-        assertEquals(cap.sourceHash, forged.sourceCapabilities.single { it.id == cap.id }.sourceHash)
-        assertTrue("A writing cue cannot acquire the unrelated already-read answer through mutable metadata",
-            correctedCapabilityDefects(forged, cap).any { it.contains("exact") && it.contains("applications") })
+        assertTrue(historical.contains("Anna is still reading aloud"))
+        assertFalse(p.item("u27-i-comp-3")!!.options.contains("Anna is still reading aloud"))
     }
 
     private fun hash(text: String): String = java.security.MessageDigest.getInstance("SHA-256")

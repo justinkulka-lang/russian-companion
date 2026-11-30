@@ -212,7 +212,8 @@ class Units2630SourceIntakeTest {
                     it.originalSourceText == capability.exactSpan
             }
             assertTrue(capability.id, hosts.isNotEmpty())
-            val host = hosts.first()
+            // T19b (D77b): the stress span is also cited on the reference objective; prefer the live claim host.
+            val host = hosts.firstOrNull { it.objectiveId == capability.objectiveId } ?: hosts.first()
             assertEquals(sha256(host.originalSourceText), capability.sourceHash)
             assertEquals(sha256(host.originalSourceText), host.sourceHash)
             assertEquals(capability.unitNumber, host.unitNumber)
