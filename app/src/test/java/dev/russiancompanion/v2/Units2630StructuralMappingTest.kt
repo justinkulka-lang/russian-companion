@@ -92,9 +92,10 @@ class Units2630StructuralMappingTest {
             } else {
                 assertTrue(unit.mappingNote.contains(facts.topicDescription!!))
             }
-            if (number in setOf(27, 29, 30)) {
+            // T19b/T19d: Unit 27 live note no longer carries the activation disclaimer sentence.
+            if (number in setOf(29, 30)) {
                 assertTrue(unit.mappingNote.contains("That activation is not qualified curriculum review."))
-            } else {
+            } else if (number != 27) {
                 assertFalse(unit.mappingNote.contains("activated"))
             }
             assertTrue(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
