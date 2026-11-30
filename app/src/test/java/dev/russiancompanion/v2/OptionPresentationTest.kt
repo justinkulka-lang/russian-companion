@@ -45,7 +45,8 @@ class OptionPresentationTest {
         // T18de (D71): 893 -> 895 items, 685 -> 687 required displays, 552 -> 554 answer-first items and 371 -> 373 answer-first required displays.
         // T19a (D75a): 895 -> 887 items, 687 -> 679 required displays, 554 -> 546 and 373 -> 365 answer-first.
         // T19a: 887 -> 897 items (ten typed Unit 26 checks).
-        assertEquals(897, p.items.size) // T15c: nine typed Unit 8 checks; T15d: fifteen typed Unit 9 checks; T15e: ten typed Unit 10 checks
+        // T19b (D78a): 897 -> 906 items (nine typed Unit 27 checks).
+        assertEquals(906, p.items.size) // T15c: nine typed Unit 8 checks; T15d: fifteen typed Unit 9 checks; T15e: ten typed Unit 10 checks
         assertEquals(setOf("u4-g-present-говорить-я", "u4-g-present-видеть-я", "u4-g-present-писать-я", "u4-g-present-идти-я"),
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.

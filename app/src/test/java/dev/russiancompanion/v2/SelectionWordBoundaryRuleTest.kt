@@ -103,7 +103,8 @@ class SelectionWordBoundaryRuleTest {
         // T18e (D64): 2983 -> 3022 whole-word selection records, all 39 additions in Unit 25.
         // T18de (D71): 3022 -> 3026 frozen selections; four Unit 24 contrast participants.
         // T19a (D75a): 3026 -> 3028 selections (six archived, eight added). Historical subset 2837 -> 2831.
-        assertEquals(3028, selections.size)
+        // T19b (D78a): 3028 -> 3069 selections (Unit 27 attested-selection records).
+        assertEquals(3069, selections.size)
         assertEquals(2831, selections.count { !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&
