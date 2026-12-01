@@ -94,7 +94,8 @@ class Units610SourceIntakeTest {
         // T19d (D77d): d70ecb6b -> bff13eaa after the curriculum pin moved to a3164282.
         // T19c integration: 5812c384 / a57612c6 -> 20342a95 after the merged curriculum pin.
         // T19f: 20342a95 -> c419174a after the curriculum pin moved to 7c9cebbe.
-        assertEquals("c419174a283e83d39b76ad93da0cdfc9d3acdfe73a1f833128228592247a7824", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // T19f fix-once: c419174a -> 158e0cf3 after the curriculum pin moved to f10db07c.
+        assertEquals("158e0cf3c71526630a2a74b63ad2528e995d1833d43fb161c27f7227296f11a2", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(
