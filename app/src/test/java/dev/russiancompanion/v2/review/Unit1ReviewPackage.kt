@@ -286,12 +286,16 @@ internal const val UNITS_1_30_T19C_INTEGRATION_CURRICULUM_COMMIT = "9600ba4e7f64
 // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after Unit 27 C17 voice park clear and Block 6 A2-26 close-out.
 internal const val UNITS_1_30_T19F_CURRICULUM_COMMIT = "f10db07cb39d353eb6f8715d8045ef8a9bce26a2"
 
+// T19f-2: f10db07c -> 3e9c2edc after the Unit 27 and 30 review fixes.
+internal const val UNITS_1_30_T19F2_CURRICULUM_COMMIT = "3e9c2edcc05c275123ac3199524e3fa1491966ec"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in 1..30) UNITS_1_30_T19F_CURRICULUM_COMMIT
+    if (unitNumber in 1..30) UNITS_1_30_T19F2_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_T19F_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T19C_INTEGRATION_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T19C_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T19A_CURRICULUM_COMMIT

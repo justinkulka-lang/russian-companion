@@ -109,9 +109,11 @@ class SelectionWordBoundaryRuleTest {
         // five stress cues stay t19b attested selection as whole-word frozen cuts.
         // T19d: 3054 -> 3069 (fifteen Unit 29 selection copies/forms)
         // T19c integration: 3095 / 3063 -> 3089.
-        assertEquals(3089, selections.size)
+        // T19f-2: 3089 -> 3090 for the exact Unit 30 noun sense.
+        assertEquals(3090, selections.size)
         // T19c integration: 2898 / 2866 -> 2892 in the retained subset.
-        assertEquals(2892, selections.count {
+        // T19f-2: 2892 -> 2893 after the same noun sense selection.
+        assertEquals(2893, selections.count {
             !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&

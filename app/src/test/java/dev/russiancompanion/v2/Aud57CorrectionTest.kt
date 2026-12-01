@@ -49,7 +49,13 @@ class Aud57CorrectionTest {
         assertTrue(dictionary.exactSpan.contains("Headword стол"))
         assertTrue(dictionary.exactSpan.contains("Part of speech noun"))
         assertTrue(dictionary.exactSpan.contains("Forms стол, стола, столу, столом, столе"))
-        assertTrue(dictionary.exactSpan.contains("Sense table, desk, board; diet, cooking, cuisine; department, section"))
+        // T19f-2: full OpenRussian gloss -> the single frozen sense used in the example.
+        assertTrue(dictionary.exactSpan.lineSequence().any { it == "Sense table" })
+        val exampleCheck = pack.item("u30-i-dictionary-3")!!
+        val nounSense = pack.provenanceRecords.single { it.itemId == "prov-t19f2-u30-dictionary-noun-sense" }
+        assertEquals("table", exampleCheck.answer)
+        assertEquals(exampleCheck.answer, nounSense.shippedText)
+        assertTrue(V2Validator.isFrozenSourceRecord(pack, nounSense) && V2Validator.displayedInFrozen(nounSense))
         assertTrue(dictionary.exactSpan.contains("Example Книга и вещи лежат на столе."))
         assertTrue(dictionary.exactSpan.contains("Headword стоять"))
         assertTrue(dictionary.exactSpan.contains("Part of speech verb"))
@@ -123,7 +129,7 @@ class Aud57CorrectionTest {
             pack,
             "dictionary-use",
             pack.sourceCapabilities.single { it.supportedClaim == "dictionary-use" }.exactSpan
-                .replace("Sense table, desk, board; diet, cooking, cuisine; department, section", "Sense a flat board used for meals")
+                .replace("Sense table\n", "Sense a flat board used for meals\n")
                 .replace("Sense stand", "Sense moving from one place to another"),
         )
         assertTrue(errors(swappedSense), errors(swappedSense).contains("field-label recall does not clear dictionary-use"))
@@ -141,7 +147,7 @@ class Aud57CorrectionTest {
 
         var swappedAnswer = pack()
         swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-1", "stand")
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-2", "table, desk, board; diet, cooking, cuisine; department, section")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-2", "table")
         swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-3", "stand")
         val found = errors(swappedAnswer)
         assertTrue(found, found.contains("field-label recall does not clear dictionary-use"))

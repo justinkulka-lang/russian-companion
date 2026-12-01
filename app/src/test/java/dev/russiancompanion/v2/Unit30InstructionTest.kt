@@ -7,7 +7,9 @@ class Unit30InstructionTest {
     @Test fun letterNameAndHeadingQuestionsDoNotChangeTheExampleMeaning() {
         val names=lesson("u30-s-letter-names")
         assertTrue(names.contains("father when asked for that comparison word"))
-        assertTrue(names.contains("do not demonstrate listening or pronunciation"))
+        // T19f-2 (D78a): assessment disclaimer -> learner direction for identifying written letters.
+        assertTrue(names.contains("Use the names to identify these letters in writing"))
+        assertTrue(names.contains("does not practise listening or pronunciation"))
         assertTrue(lesson("u30-s-abbrev-examples").contains("not the English gloss"))
     }
     @Test fun addressAndAbbreviationTeachingExplainsRolesAndTheSourceLimit() {

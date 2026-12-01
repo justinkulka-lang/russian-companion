@@ -6,6 +6,22 @@ import org.junit.Test
 import java.io.File
 
 class Unit27RemainingInstructionTest {
+    @Test fun attestedSelectionGrantsAnApplicationOnlyToTheUnit27StressObjective() {
+        val p = pack()
+        val item = p.item("u27-i-stress-2")!!
+        val records = p.provenanceRecords.associateBy { it.itemId }
+        val participants = item.assessment!!.relationParticipantIds.map(records::getValue)
+        val cue = participants.first()
+        assertEquals("t19b attested selection", cue.transformation)
+        assertEquals("STATED_APPLICATION", V2Validator.classifyRelation(cue, participants[1], participants.drop(2)))
+
+        val otherObjective = participants.map { it.copy(objectiveId = "obj-u27-present-passive") }
+        val otherUnit = participants.map { it.copy(unitNumber = 26) }
+        for (outside in listOf(otherObjective, otherUnit)) {
+            assertNotEquals("STATED_APPLICATION", V2Validator.classifyRelation(outside[0], outside[1], outside.drop(2)))
+        }
+    }
+
     @Test fun comprehensionSeparatesTheWriterFromAnUnspecifiedReaderBeforePractice() {
         val p = pack()
         val s = p.unit(27)!!.sessions.single { it.id == "u27-s-gap-comprehension" }

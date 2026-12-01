@@ -98,12 +98,14 @@ class Units2630SourceIntakeTest {
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
         // T19f: 2ab81f62 -> 6351dc65 after C17 learner-voice rewrite, D78a coverage, and mappingNote restore.
-        27 to "6351dc65964f6e8b668ed78be38c0f8ecc880ca48a4697e138c0c2241a59991d",
+        // T19f-2: 6351dc65 -> 9d5c8b92 after the exact source and wording corrections.
+        27 to "9d5c8b926f6bb6cda83b785a8d74f466c874770c7a9a747ae274122d1df2acbf",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         28 to "d5eddf1ddd28dd9e6f8c22df14d4c3a828312b8a04a1d252f822405eca743266",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
-        30 to "6c4f4d56c48ad296ba07003cbc0ff4b5a30ae4eb00658feaf8001f1463fa92c5",
+        // T19f-2: 6c4f4d56 -> 724102db after the exact source and wording corrections.
+        30 to "724102dbd0ba8de0c613bce7f2f379106e9b39b2b97ac1da7531d8de630ed048",
     )
 
     private val preservedMappingDigests = mapOf(
