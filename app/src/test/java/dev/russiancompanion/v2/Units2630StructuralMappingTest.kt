@@ -93,11 +93,9 @@ class Units2630StructuralMappingTest {
                 assertTrue(unit.mappingNote.contains(facts.topicDescription!!))
             }
             // T19b/T19d: Unit 27 live note no longer carries the activation disclaimer sentence.
-            if (number in setOf(29, 30)) {
-                assertTrue(unit.mappingNote.contains("That activation is not qualified curriculum review."))
-            } else if (number != 27) {
-                assertFalse(unit.mappingNote.contains("activated"))
-            }
+            // T19f (D78a / C17): Units 29-30 also drop activation/governance wording so 1-30 lint stays clear.
+            assertFalse(unit.mappingNote.contains("activated"))
+            assertFalse(unit.mappingNote.contains("That activation is not qualified curriculum review."))
             // T19c (D77c, A2-26): Unit 28 pending status moves out of learner text.
             if (number == 28) assertFalse(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
             else assertTrue(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
