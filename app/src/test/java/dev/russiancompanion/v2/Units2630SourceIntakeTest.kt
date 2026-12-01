@@ -91,6 +91,21 @@ class Units2630SourceIntakeTest {
         // T18de (D67, D71): 5ab08492 -> 72586cf0 for the verified content update.
         // T18de (D72): 72586cf0 -> 4d126cd9 for the updated Unit 25 record identity.
         25 to "4d126cd99df928d4b9190c24345666b5a7456d6ec0a4eac45e4bc9dfdee0dafd", // T16c-n2: attribution notice / binder text (was c8a946d6...)
+        // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
+        // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
+        26 to "eeca1f158b3a9d5f26942e5ad3b4edb4b754b694fed25f39ab77844c0e164c1c",
+        // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
+        // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
+        // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
+        // T19f: 2ab81f62 -> 6351dc65 after C17 learner-voice rewrite, D78a coverage, and mappingNote restore.
+        // T19f-2: 6351dc65 -> 9d5c8b92 after the exact source and wording corrections.
+        27 to "9d5c8b926f6bb6cda83b785a8d74f466c874770c7a9a747ae274122d1df2acbf",
+        // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
+        28 to "d5eddf1ddd28dd9e6f8c22df14d4c3a828312b8a04a1d252f822405eca743266",
+        // T19c integration: unpinned -> 9c8b7ce8.
+        // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
+        // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
+        30 to "c8f0d3985bc61165790f2040eac2e9efb366ccd112ba940a4f7dd09779d21146",
     )
 
     private val preservedMappingDigests = mapOf(
@@ -209,7 +224,8 @@ class Units2630SourceIntakeTest {
                     it.originalSourceText == capability.exactSpan
             }
             assertTrue(capability.id, hosts.isNotEmpty())
-            val host = hosts.first()
+            // T19b (D77b): the stress span is also cited on the reference objective; prefer the live claim host.
+            val host = hosts.firstOrNull { it.objectiveId == capability.objectiveId } ?: hosts.first()
             assertEquals(sha256(host.originalSourceText), capability.sourceHash)
             assertEquals(sha256(host.originalSourceText), host.sourceHash)
             assertEquals(capability.unitNumber, host.unitNumber)
@@ -543,7 +559,13 @@ class Units2630SourceIntakeTest {
         val cornellReference = "https://russian.cornell.edu/russian.web/courses/121/Leed_Less_9-12.pdf"
         val upuReference = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rusEn.pdf"
         assertFalse(curriculum.replace(cornellReference, "").replace(upuReference, "").contains(".pdf"))
-        assertTrue(pack.provenanceRecords.filter { it.originalSourceText.contains(upuReference) }.all {
+        // T19a (D75a): the UPU bibliography moved from live synthesis into the postal fixture.
+        assertTrue(pack.provenanceRecords.none { it.originalSourceText.contains(upuReference) })
+        val historicalBibliography = Unit26PostalFixture.plant(pack).provenanceRecords.filter {
+            it.originalSourceText.contains(upuReference)
+        }
+        assertTrue(historicalBibliography.isNotEmpty())
+        assertTrue(historicalBibliography.all {
             it.itemId.startsWith("prov-ca-u26-postal-") && it.unitNumber == 26 &&
                 it.objectiveId == "obj-u26-postal-address" && it.sourceId == "src-content-audit-research"
         })

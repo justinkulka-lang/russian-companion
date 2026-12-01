@@ -35,10 +35,18 @@ class PhraseAuditTest {
         // UNATTESTED 107 -> 105.
         // T18c-1 (D57a, D58b, D58c): 148 -> 134 entries and 105 -> 91 UNATTESTED (14 fields for three sentences).
         // T18d (D62): 134 -> 116 entries and 91 -> 73 UNATTESTED after removing Unit 24's 18 fields.
-        assertEquals(116, allowlist.size)
+        // T19a (D75a): 116 -> 104 entries after removing the twelve Unit 26 postal rows.
+        // T19b (D77b): 104 -> 64 after removing Unit 27 rows that now pass.
+        // T19d: 64 -> 30 after Unit 29 Anna register/reading allowlist rows left.
+        // T19c integration: 5 / 25 -> 0.
+        assertEquals(0, allowlist.size)
         assertEquals(allowlist.size, allowlist.toSet().size)
         // S1 removed 54 UNATTESTED (was 161), 4 MISSING_STRESS (was 23) and 20 COMPOSED (was 44).
-        assertEquals(mapOf("UNATTESTED" to 73, "MISSING_STRESS" to 19, "COMPOSED" to 24), allowlist.groupingBy { it.type }.eachCount())
+        // T19a (D75a): UNATTESTED 73 -> 61 after the twelve Unit 26 postal rows.
+        // T19b (D77b): allowlist types after Unit 27 shrink.
+        // T19d: 44/20 -> 17/13 after Unit 29 Anna rows left.
+        // T19c integration: 5 / 25 -> 0 entries by type.
+        assertEquals(emptyMap<String, Int>(), allowlist.groupingBy { it.type }.eachCount())
     }
 
     @Test fun everyUnitPassesThePhraseAuditExceptExactlyTheAllowlist() {
@@ -55,7 +63,8 @@ class PhraseAuditTest {
         val recheckable = allowlist.filterNot { it.type == "UNATTESTED" && ' ' !in it.text && '́' !in it.text }
         val nowPassing = recheckable.map(::key).toSet() - failures
         assertTrue("Allowlisted entries now pass; remove them:\n" + nowPassing.joinToString("\n"), nowPassing.isEmpty())
-        assertEquals(listOf("сущ"), (allowlist - recheckable.toSet()).map { it.text })
+        // T19e (D17b/D77e): сущ UNATTESTED row removed with the Unit 30 dictionary rebuild.
+        assertEquals(emptyList<String>(), (allowlist - recheckable.toSet()).map { it.text })
         // (c) Every allowlisted owner.field exists and still shows its text.
         val byOwnerField = fields.groupBy { it.unit to it.ownerField }
         val stale = allowlist.filter { e ->
@@ -69,7 +78,11 @@ class PhraseAuditTest {
         // love example are gone with that text.
         // T18c-1 (D57a, D58b, D58c): 147 -> 133 phrase failures after removing the 14 retired fields.
         // T18d (D62): 133 -> 115 detected phrase failures after the Unit 24 removals.
-        assertEquals(115, failures.size)
+        // T19a (D75a): 115 -> 103 detected phrase failures after the Unit 26 postal removals.
+        // T19b (D77b): 103 -> 63 after Unit 27 allowlist shrink.
+        // T19d: 63 -> 29 after Unit 29 Anna allowlist rows left.
+        // T19c integration: 4 / 25 -> 0.
+        assertEquals(0, failures.size)
         assertTrue(fields.map { it.unit }.toSet().containsAll((1..30).toSet()))
     }
 
@@ -133,13 +146,17 @@ class PhraseAuditTest {
     }
 
     @Test fun validatorAllowlistMatchesByUnitAndWholeWords() {
-        // D18b: equal to an allowlisted text of the same unit, or a whole-word substring of one.
-        assertTrue(PhraseAllowlist.exempts(28, "написав письмо"))
-        assertTrue(PhraseAllowlist.exempts(28, "написав"))
-        assertTrue(PhraseAllowlist.exempts(29, "Закончив"))
-        assertFalse(PhraseAllowlist.exempts(28, "писав"))
-        assertFalse(PhraseAllowlist.exempts(27, "написав"))
+        // T19c (D77c, D58b): live Unit 28 exemption -> planted historical boundary probe.
+        val former = listOf(PhraseAllowlist.Entry(28, "probe.body", "написав письмо", "UNATTESTED"))
+        assertTrue(PhraseAllowlist.exempts(28, "написав письмо", former))
+        assertTrue(PhraseAllowlist.exempts(28, "написав", former))
+        assertFalse(PhraseAllowlist.exempts(28, "писав", former))
+        assertFalse(PhraseAllowlist.exempts(27, "написав", former))
         assertFalse(PhraseAllowlist.exempts(28, "написав", emptyList()))
+        assertFalse(PhraseAllowlist.exempts(28, "написав письмо"))
+        assertFalse(PhraseAllowlist.exempts(28, "написав"))
+        // T19d: Unit 29 Anna rows left the allowlist; Закончив is no longer exempt there.
+        assertFalse(PhraseAllowlist.exempts(29, "Закончив"))
     }
 
     /** T15g (owner decision D20): the validator's Russian-coverage scan reads exactly the audit's learner-facing fields. */
@@ -184,8 +201,8 @@ class PhraseAuditTest {
         val exampleUnit = pack.units.single { u -> u.objectives.any { it.id == example.objectiveId } }.number
         assertTrue(exampleUnit != 30)
         assertTrue(rejected(pack.copy(examples = pack.examples.map { if (it.id == example.id) it.copy(note = it.note + " ($word)") else it })))
-        // Control: in Unit 30, where сущ is allowlisted, the same insertion passes the coverage rule.
-        assertFalse(rejected(pack.copy(units = pack.units.map { if (it.number == 30) it.copy(shortLabel = it.shortLabel + " ($word)") else it })))
+        // T19e (D17b/D77e): сущ is no longer allowlisted; Unit 30 insertion is rejected like Unit 29.
+        assertTrue(rejected(pack.copy(units = pack.units.map { if (it.number == 30) it.copy(shortLabel = it.shortLabel + " ($word)") else it })))
     }
 
     /**

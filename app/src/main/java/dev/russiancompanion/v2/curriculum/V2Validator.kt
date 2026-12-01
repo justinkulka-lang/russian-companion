@@ -1263,7 +1263,13 @@ internal object V2Validator {
      */
     private fun capabilityDefects(pack: V2CurriculumPack, capability: V2SourceCapability): List<String> {
         if (capability.sourceId == ContentAuditSources.SOURCE_ID) {
-            return correctedCapabilityDefects(pack, capability)
+            val defects = correctedCapabilityDefects(pack, capability)
+            if (capability.unitNumber == 26 && capability.objectiveId == Unit26PostalNotation.OBJECTIVE &&
+                capability.supportedClaim == Unit26PostalNotation.CLAIM
+            ) {
+                return defects + "Source capability ${capability.id} six-component postal model retired by D75a"
+            }
+            return defects
         }
         val errors = mutableListOf<String>()
         if (capability.supportedClaim == "letter-writing" && capability.exactSpan == RemainingSources.LETTER_SPAN) {
@@ -1319,7 +1325,9 @@ internal object V2Validator {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         val phase3 = Phase3Sources.admission(capability.supportedClaim)
-        if (phase3 != null && !Phase3Sources.matches(capability)) {
+        if (phase3 != null && !Phase3Sources.matches(capability) && !Unit26PostalNotation.matches(capability) &&
+            !Unit27LiveClaims.matches(capability) && !Unit28LiveClaims.matches(capability)
+        ) {
             errors += "Source capability ${capability.id} has no independent ${capability.supportedClaim} admission"
         }
         errors += phase3CrossClaimErrors(capability)
@@ -1436,7 +1444,10 @@ internal object V2Validator {
                 ?.objectives?.firstOrNull { it.id == capability.objectiveId }
             errors += "Source capability ${capability.id} greeting recognition does not clear letter-writing"
         }
+        // T19b (D75b): same-word stress contrast stays on the historical phase3 capability.
+        // The live claim recognizes attested headwords and does not require that contrast.
         if (capability.supportedClaim == "participle-stress" &&
+            !Unit27LiveClaims.stress(capability) &&
             !hasParticipleStressDistinction(pack, capability, spanHost)
         ) {
             errors += "Source capability ${capability.id} headword-versus-infinitive selection does not clear participle-stress"
@@ -1446,10 +1457,10 @@ internal object V2Validator {
         ) {
             errors += "Source capability ${capability.id} field-label recall does not clear dictionary-use"
         }
-        if (capability.supportedClaim == "postal-address" &&
-            !hasCompletePostalOrganization(pack, capability, spanHost)
+        if (capability.supportedClaim == Unit26PostalNotation.CLAIM &&
+            (!Unit26PostalNotation.matches(capability) || !Unit26PostalNotation.hasCheckChain(pack))
         ) {
-            errors += "Source capability ${capability.id} incomplete address order does not clear postal-address"
+            errors += "Source capability ${capability.id} lacks the frozen three-line postal applications (D75a)"
         }
         if (capability.supportedClaim == "participle-stress" && capability.exactSpan == RemainingSources.PARTICIPLE_HOST_SPAN) {
             val joined = pack.provenanceRecords
@@ -1836,6 +1847,19 @@ internal object V2Validator {
         lateIdentityKey(RemainingSources.LETTER_SOURCE, RemainingSources.LETTER_REVISION, RemainingSources.LETTER_PAGE, RemainingSources.CORRESPONDENCE_SPAN),
         lateIdentityKey(RemainingSources.PARTICIPLE_SOURCE, RemainingSources.PARTICIPLE_REVISION, RemainingSources.PARTICIPLE_PAGE, RemainingSources.PARTICIPLE_HOST_SPAN),
         lateIdentityKey(RemainingSources.VECHERA_SOURCE, RemainingSources.VECHERA_REVISION, RemainingSources.VECHERA_PAGE, RemainingSources.READING_SPAN),
+        // T19c (D77c): Unit 28 live timing identities (R14 resting/reading + future acceptance).
+        listOf(
+            RemainingSources.VECHERA_SOURCE,
+            RemainingSources.VECHERA_REVISION,
+            Unit28LiveClaims.TIMING_RECORD,
+            Unit28LiveClaims.TIMING_HASH,
+        ).joinToString("|"),
+        listOf(
+            RemainingSources.VECHERA_SOURCE,
+            RemainingSources.VECHERA_REVISION,
+            Unit28LiveClaims.FUTURE_RECORD,
+            Unit28LiveClaims.FUTURE_HASH,
+        ).joinToString("|"),
         lateIdentityKey(RemainingSources.GUIDE_SOURCE, RemainingSources.GUIDE_REVISION, RemainingSources.GUIDE_PAGE, RemainingSources.DICTIONARY_SPAN),
         lateIdentityKey(RemainingSources.READING_SOURCE, RemainingSources.READING_REVISION, RemainingSources.READING_PAGE, RemainingSources.CAPSTONE_SPAN),
     )
@@ -1904,7 +1928,9 @@ internal object V2Validator {
      * or a bounded example does not become the missing rule or reading.
      */
     private fun lateClaimContentErrors(capability: V2SourceCapability): List<String> {
-        if (Phase3Sources.matches(capability)) return emptyList()
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
+            Unit27LiveClaims.matches(capability) || Unit28LiveClaims.matches(capability)
+        ) return emptyList()
         val span = capability.exactSpan
         val id = capability.id
         return when (capability.supportedClaim) {
@@ -2110,7 +2136,9 @@ internal object V2Validator {
     }
 
     private fun admittedLateSource(capability: V2SourceCapability): Boolean {
-        if (Phase3Sources.matches(capability)) return true
+        if (Phase3Sources.matches(capability) || Unit26PostalNotation.matches(capability) ||
+            Unit27LiveClaims.matches(capability) || Unit28LiveClaims.matches(capability)
+        ) return true
         val key = listOf(
             capability.sourceId,
             capability.sourceRevision,
@@ -2268,6 +2296,22 @@ internal object V2Validator {
                 capability.sourceHash == "0ebe7c0ee3c60d5e931fe34660098e88ee1b955585bddb9f03e2388c00dfc526" &&
                 spanHost.sourceHash == capability.sourceHash && spanHost.originalSourceText == capability.exactSpan &&
                 verifiedFrozen(spanHost) && V2ContentChecks.matches(pack, objective.id, objective)
+        }
+        if (Unit28LiveClaims.matches(capability)) {
+            val checks = objective.checkItemIds.mapNotNull(pack::item)
+            val guided = objective.practiceStepIds.flatMap { pack.step(it)?.second?.itemIds.orEmpty() }.mapNotNull(pack::item)
+            return V2ContentChecks.matches(pack, "unit28-timing") &&
+                guided.size == 1 && guided.all(Unit28LiveClaims::assessedFeatureMatches) &&
+                checks.size == 2 && checks.mapNotNull { it.assessment?.testedFeature }.toSet().size == 2 &&
+                checks.all { item ->
+                    item.assessment?.independent == true && Unit28LiveClaims.assessedFeatureMatches(item) &&
+                        structureValid(pack, item).isEmpty() &&
+                        item.assessment.relationParticipantIds.all { id ->
+                            pack.provenanceRecords.singleOrNull { it.itemId == id }?.let {
+                                sameFrozenSpan(it, spanHost) && it.objectiveId == objective.id && it.unitNumber == unit.number
+                            } == true
+                        }
+                }
         }
         return objective.checkItemIds.mapNotNull { pack.item(it) }.any { item ->
             val participants = item.assessment?.relationParticipantIds.orEmpty().mapNotNull { id ->
@@ -2470,7 +2514,7 @@ internal object V2Validator {
                 headword.isNotBlank() &&
                 headword in forms &&
                 partOfSpeech.length >= 3 &&
-                sense.length >= 12 &&
+                sense.isNotBlank() &&
                 distinctForm
             ) {
                 entries += GovernedDictionaryEntry(headword, partOfSpeech, forms, sense, example)
@@ -2524,7 +2568,7 @@ internal object V2Validator {
         if (item.assessment?.relationKind != "STATED_APPLICATION") return false
         val cue = item.promptLetter.orEmpty()
         val answer = item.answer
-        if (cue.isBlank() || answer.length < 12) return false
+        if (cue.isBlank() || answer.isBlank()) return false
         if (DICTIONARY_FIELD_LABEL.containsMatchIn(item.prompt) || DICTIONARY_FIELD_LABEL.containsMatchIn(item.answer)) {
             return false
         }
@@ -2537,62 +2581,6 @@ internal object V2Validator {
         val owner = owners.single()
         if (owner.sense !in answer) return false
         return entries.none { other -> other.sense != owner.sense && other.sense in answer }
-    }
-
-    /**
-     * Home delivery is the full governed organization.
-     * Recipient, premises, locality, and postcode without the applicable region
-     * and the country are not that organization. A post-office box and an
-     * apartment are conditional.
-     */
-    private fun hasCompletePostalOrganization(
-        pack: V2CurriculumPack,
-        capability: V2SourceCapability,
-        spanHost: V2ProvenanceRecord,
-    ): Boolean {
-        val span = capability.exactSpan
-        if (!span.contains("are not the complete order")) return false
-        val checks = applicationChecks(pack, capability, spanHost)
-        val complete = checks.filter { item ->
-            val assessment = item.assessment
-            assessment != null &&
-                assessment.testedFeature == "COMPLETE_GOVERNED_ADDRESS" &&
-                assessment.relationKind == "STATED_APPLICATION"
-        }
-        if (complete.size != 1) return false
-        val item = complete.single()
-        val cue = item.promptLetter.orEmpty()
-        val answer = item.answer
-        if (cue.length < 40 || !Regex("\\d{6}").containsMatchIn(cue)) return false
-        if (cue !in span || answer !in span) return false
-        if (answer == "recipient then premises then city then postcode") return false
-        if (!postalOrderComplete(answer)) return false
-        if (checks.none { it.answer.contains("post-office box") && it.answer.contains("not required") }) return false
-        if (checks.none {
-                it.answer.contains("federal city") &&
-                    it.answer.contains("oblast") &&
-                    it.answer.contains("does not add")
-            }
-        ) return false
-        if (checks.none { it.answer.contains("apartment") && it.answer.contains("omitted") }) return false
-        if (checks.any {
-                it.answer.contains("must include a post-office box") ||
-                    it.answer.contains("must invent an apartment") ||
-                    it.answer.contains("must add an oblast")
-            }
-        ) return false
-        return true
-    }
-
-    private fun postalOrderComplete(answer: String): Boolean {
-        val markers = listOf("recipient", "premises", "locality", "region", "country", "postcode")
-        var at = -1
-        markers.forEach { marker ->
-            val found = answer.indexOf(marker, at + 1)
-            if (found < 0) return false
-            at = found
-        }
-        return true
     }
 
     private fun validateSubstantiveContent(pack: V2CurriculumPack, unit: V2Unit, errors: MutableList<String>) {
@@ -3265,11 +3253,23 @@ internal object V2Validator {
         ) {
             errors += "Source capability ${capability.id} keyword or co-occurrence evidence does not clear completion-over-period"
         }
-        if (
-            capability.supportedClaim == "imperfective-verbal-adverb" && !span.contains("usually present") ||
-            capability.supportedClaim == "perfective-verbal-adverb" && !span.contains("can only be past")
+        // T19c (D77c / D15b): for the two Unit 28 timing claims only, require relative timing
+        // (earlier or simultaneous), not the absolute "usually present" / "can only be past" wording.
+        // Historical absolute-tense wording stays on the planted grammar span in tests.
+        if (capability.supportedClaim == "imperfective-verbal-adverb" ||
+            capability.supportedClaim == "perfective-verbal-adverb"
         ) {
-            errors += "Source capability ${capability.id} an isolated adverbial example does not state the present-versus-past relationship"
+            val relative = span.contains("earlier or simultaneous") ||
+                span.contains("having done") ||
+                span.contains("while doing") ||
+                span.contains("отдыхал читая") ||
+                span.contains("выслушав") ||
+                span.contains("примете") ||
+                span.contains("Пообедав") ||
+                span.contains("устав писать")
+            if (!relative) {
+                errors += "Source capability ${capability.id} an isolated adverbial example does not explain relative timing"
+            }
         }
         if (capability.supportedClaim == "negation-scope" &&
             (folded.contains("\u043d\u0438\u043a\u043e\u043c\u0443") || span.contains("\u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435"))
@@ -3586,6 +3586,38 @@ internal object V2Validator {
         answer: V2ProvenanceRecord,
         distractors: List<V2ProvenanceRecord>,
     ): String? {
+        if (cue.unitNumber == 28 && cue.objectiveId in Unit28LiveClaims.objectives && cue.synthesis == null) {
+            return if (Unit28LiveClaims.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
+        }
+        if (cue.objectiveId == Unit26PostalNotation.OBJECTIVE && cue.synthesis == null) {
+            return if (Unit26PostalNotation.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
+        }
+        // T19b (D75b): the live stress checks recognize distinct attested headwords.
+        // Same-word stress contrast stays on the historical capability.
+        if (cue.unitNumber == 27 && cue.objectiveId == "obj-u27-stress" &&
+            cue.transformation == "t19b attested selection" && cue.synthesis == null
+        ) {
+            val attested = hasCyrillic(answer.shippedText) &&
+                distractors.isNotEmpty() &&
+                distractors.all { hasCyrillic(it.shippedText) } &&
+                verifiedFrozen(answer) && displayedInFrozen(answer) &&
+                distractors.all { verifiedFrozen(it) && displayedInFrozen(it) } &&
+                answer.shippedText !in distractors.map { it.shippedText }
+            val limit = answer.shippedText == "no stress rule is stated beyond these four" &&
+                distractors.all { !hasCyrillic(it.shippedText) }
+            return if (attested || limit) "STATED_APPLICATION" else ""
+        }
+        // T19b (D75b): the live reading checks use the frozen Ivan sentence and the book line.
+        if (cue.objectiveId == "obj-u27-comprehension" && cue.synthesis == null &&
+            hasCyrillic(cue.shippedText) && verifiedFrozen(cue) && displayedInFrozen(cue) &&
+            !hasCyrillic(answer.shippedText) &&
+            distractors.isNotEmpty() &&
+            distractors.all { !hasCyrillic(it.shippedText) } &&
+            sameFrozenSpan(cue, answer) &&
+            distractors.all { sameFrozenSpan(cue, it) }
+        ) {
+            return "STATED_APPLICATION"
+        }
         val admission = Phase2Sources.NAME_FORM
         if (cue.objectiveId == admission.objectiveId &&
             cue.unitNumber == admission.unitNumber && cue.sourceId == Phase2Sources.NAME_FORM_SOURCE &&

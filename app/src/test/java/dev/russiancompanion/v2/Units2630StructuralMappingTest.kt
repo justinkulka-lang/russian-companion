@@ -85,13 +85,20 @@ class Units2630StructuralMappingTest {
             assertFalse(unit.mappingNote.contains("printed pages"))
             assertTrue(unit.mappingNote.contains("Observed structural scope"))
             assertFalse(unit.mappingNote.contains("unresolved authority variance"))
-            assertTrue(unit.mappingNote.contains(facts.topicDescription!!))
-            if (number in setOf(27, 29, 30)) {
-                assertTrue(unit.mappingNote.contains("That activation is not qualified curriculum review."))
+            // T19b D78a / T19d: Unit 27 mappingNote says "not taught here"; governed topic keeps worksheet wording.
+            if (number == 27) {
+                assertTrue(unit.mappingNote.contains("Active participle formation is not taught here"))
+                assertTrue(facts.topicDescription!!.contains("Active participle formation is not in this lesson"))
             } else {
-                assertFalse(unit.mappingNote.contains("activated"))
+                assertTrue(unit.mappingNote.contains(facts.topicDescription!!))
             }
-            assertTrue(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
+            // T19b/T19d: Unit 27 live note no longer carries the activation disclaimer sentence.
+            // T19f (D78a / C17): Units 29-30 also drop activation/governance wording so 1-30 lint stays clear.
+            assertFalse(unit.mappingNote.contains("activated"))
+            assertFalse(unit.mappingNote.contains("That activation is not qualified curriculum review."))
+            // T19c (D77c, A2-26): Unit 28 pending status moves out of learner text.
+            if (number == 28) assertFalse(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
+            else assertTrue(unit.mappingNote.contains("PENDING_CURRICULUM_REVIEWER"))
             assertFalse(unit.mappingNote.contains("APPROVED"))
             assertFalse(unit.mappingNote.contains("ISBN"))
             assertEquals(range, "${facts.printedPageStart}-${facts.printedPageEnd}")
@@ -111,7 +118,8 @@ class Units2630StructuralMappingTest {
         assertFalse(unit30.mappingNote.contains("Printed page 378"))
         assertFalse(unit30.mappingNote.contains("Letter names are only reviewed and applied here."))
         assertFalse(pack.unit(27)!!.mappingNote.contains("Active participles are not part of this lesson."))
-        assertTrue(pack.unit(27)!!.mappingNote.contains("Active participle formation is not in this lesson"))
+        // T19b D78a / T19d: live note uses "not taught here".
+        assertTrue(pack.unit(27)!!.mappingNote.contains("Active participle formation is not taught here"))
         assertFalse(pack.unit(27)!!.mappingNote.contains("optional present passive material"))
         assertTrue(pack.unit(29)!!.mappingNote.contains("shipped participial-phrase punctuation"))
         assertFalse(pack.unit(29)!!.mappingNote.contains("optional punctuation"))
@@ -394,7 +402,13 @@ class Units2630StructuralMappingTest {
         val cornellReference = "https://russian.cornell.edu/russian.web/courses/121/Leed_Less_9-12.pdf"
         val upuReference = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rusEn.pdf"
         assertFalse(curriculum.replace(cornellReference, "").replace(upuReference, "").contains(".pdf"))
-        assertTrue(pack.provenanceRecords.filter { it.originalSourceText.contains(upuReference) }.all {
+        // T19a (D75a): the UPU bibliography moved from live synthesis into the postal fixture.
+        assertTrue(pack.provenanceRecords.none { it.originalSourceText.contains(upuReference) })
+        val historicalBibliography = Unit26PostalFixture.plant(pack).provenanceRecords.filter {
+            it.originalSourceText.contains(upuReference)
+        }
+        assertTrue(historicalBibliography.isNotEmpty())
+        assertTrue(historicalBibliography.all {
             it.itemId.startsWith("prov-ca-u26-postal-") && it.unitNumber == 26 &&
                 it.objectiveId == "obj-u26-postal-address" && it.sourceId == "src-content-audit-research"
         })

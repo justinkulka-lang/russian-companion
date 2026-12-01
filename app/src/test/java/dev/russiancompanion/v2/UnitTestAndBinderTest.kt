@@ -45,8 +45,11 @@ class UnitTestAndBinderTest {
             // Units 1–22 -> Units 1–23 have unit test plans.
             // T18d (D62): Units 1–23 -> Units 1–24 have a unit test plan.
             // T18e (D64): Units 1–24 -> Units 1–25 have a unit test plan.
-            if (unit.number <= 25) { assertNotNull(unitTestPlan(p, unit)); assertNull(unitTestUnavailableReason(p, unit)) }
-            else { assertNull(unitTestPlan(p, unit)); assertNotNull(unitTestUnavailableReason(p, unit)) }
+            // T19a (D70): Units 1–25 -> Units 1–26 have a unit test plan. Unit 26 reaches 25 checked items with 10 typed.
+            // T19d (D77d): Units 1–27 and Unit 29 have a unit test plan.
+            // T19c integration: 29 -> 30 units with test plans.
+            assertNotNull(unitTestPlan(p, unit))
+            assertNull(unitTestUnavailableReason(p, unit))
         }
         unitTestPlan(p, p.unit(1)!!)!!.let { assertEquals(10, it.itemIds.size); assertEquals(3, it.typedCount) }
         unitTestPlan(p, p.unit(2)!!)!!.let { assertEquals(16, it.itemIds.size); assertEquals(5, it.typedCount) }
@@ -96,6 +99,21 @@ class UnitTestAndBinderTest {
         // T18de (D67): 23 source checks -> capped plan of 20, including all seven typed checks.
         unitTestPlan(p, p.unit(25)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(7, it.typedCount) }
         assertNull(unitTestUnavailableReason(p, p.unit(25)!!))
+        // T19a (D70): Unit 26 without a plan -> 20 items, ten typed.
+        unitTestPlan(p, p.unit(26)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(10, it.typedCount) }
+        assertNull(unitTestUnavailableReason(p, p.unit(26)!!))
+        // T19b (D77b): Unit 27 without a plan -> 17 gating items, nine typed (present-passive stays non-gating).
+        unitTestPlan(p, p.unit(27)!!)!!.let { assertEquals(17, it.itemIds.size); assertEquals(9, it.typedCount) }
+        assertNull(unitTestUnavailableReason(p, p.unit(27)!!))
+        // T19c (D77c): Unit 28 without a plan -> 20 items, 14 typed.
+        unitTestPlan(p, p.unit(28)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(14, it.typedCount) }
+        assertNull(unitTestUnavailableReason(p, p.unit(28)!!))
+        // T19d (D77d): Unit 29 plan includes nine typed bookish-note forms (cap 20).
+        unitTestPlan(p, p.unit(29)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(9, it.typedCount) }
+        assertNull(unitTestUnavailableReason(p, p.unit(29)!!))
+        // T19e (D77e): Unit 30 now has a unit-test plan.
+        assertNotNull(unitTestPlan(p, p.unit(30)!!))
+        assertNull(unitTestUnavailableReason(p, p.unit(30)!!))
         val few = p.copy(units = p.units.map { if (it.number != 2) it else it.copy(objectives = it.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds.take(2)) }) })
         assertTrue(unitTestUnavailableReason(few, few.unit(2)!!)!!.contains("at least 10 are needed"))
         assertTrue(courseworkDefects(p).isEmpty())

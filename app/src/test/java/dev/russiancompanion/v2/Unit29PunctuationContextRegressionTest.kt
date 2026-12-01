@@ -40,7 +40,8 @@ class Unit29PunctuationContextRegressionTest {
         LocalStore.openInMemory(context()).use { store ->
             record(p,store,listOf("u29-g-punctuation-0","u29-i-punctuation-1"))
             assertEquals(2,creditItemIds(p,store.v2LearnerView()).size)
-            assertEquals(V2ObjectiveState.REVIEW_REQUIRED,objectiveState(o,store.v2LearnerView(),p))
+            // T19d (D70): the four unfrozen checks are gone, so these two items are the whole objective (was REVIEW_REQUIRED).
+            assertEquals(V2ObjectiveState.DEMONSTRATED_IN_APP_CHECKS,objectiveState(o,store.v2LearnerView(),p))
         }
     }
     @Test fun optionalReferenceHasTeachingButNoGrammarCredit() {
@@ -56,10 +57,13 @@ class Unit29PunctuationContextRegressionTest {
         }
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok)
     }
-    @Test fun playerRejectsNoCommaForPersonalPronoun() = wrong("u29-i-punctuation-pronoun",
-        "No separating comma is used between the participial phrase and the word it describes.")
-    @Test fun playerRejectsClosingCommaAtSentenceEnd() = wrong("u29-i-punctuation-terminal",
-        "Separating commas mark both boundaries of the participial phrase before the sentence continues.")
+    // T19d (D70): the pronoun and terminal checks depended on the unfrozen files and are no longer items.
+    @Test fun playerRejectsNoCommaForPersonalPronoun() {
+        assertNull(pack().item("u29-i-punctuation-pronoun"))
+    }
+    @Test fun playerRejectsClosingCommaAtSentenceEnd() {
+        assertNull(pack().item("u29-i-punctuation-terminal"))
+    }
     private fun wrong(id:String,answer:String) {
         val p=pack();val item=p.item(id)!!;val step=p.unit(29)!!.sessions.flatMap { it.steps }.first { id in it.itemIds };val owner=p.step(step.id)!!
         LocalStore.openInMemory(context()).use { store ->
@@ -76,22 +80,23 @@ class Unit29PunctuationContextRegressionTest {
         val p=pack();val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-u29-punctuation-native-") }
         assertEquals(20,records.size)
         records.forEach { assertTrue(it.shippedText in V2Validator.unfoldWikiLabels(it.originalSourceText));assertEquals(sha(it.originalSourceText),it.sourceHash) }
-        val artist=p.item("u29-i-punctuation-pronoun")!!
-        assertEquals("Воспитанный в традициях Фоппы, Бернардо Дзенале и Амброджо Бергоньоне, он прошёл обучение в мастерской Леонардо.",artist.promptLetter)
-        assertTrue(artist.feedback.contains("earlier comma separates names"))
-        for (id in listOf("after","cause","terminal")) assertFalse(p.item("u29-i-punctuation-$id")!!.promptLetter!!.endsWith("."))
-        assertTrue(p.unit(29)!!.sessions.single { it.id=="u29-s-punctuation" }.steps.single { it.id=="u29-st-teach-punctuation-3" }.body.contains("later comma after Бергоньоне"))
+        // T19d (D70): the four learner items are retired. The twenty native records stay unbound.
+        for (id in listOf("after","pronoun","cause","terminal")) assertNull(p.item("u29-i-punctuation-$id"))
+        assertFalse(p.unit(29)!!.sessions.single { it.id=="u29-s-punctuation" }.steps.single { it.id=="u29-st-teach-punctuation-3" }.body.contains("Бергоньоне"))
     }
     @Test fun coordinatedKeyAndApplicationCannotRemovePronounComma() {
-        val p=pack();val item=p.item("u29-i-punctuation-pronoun")!!;val a=item.assessment!!;val ids=a.relationParticipantIds;val wrong=item.options[1]
-        val reasons=listOf(item.distractorRationales[1],"",item.distractorRationales[2])
-        val changed=item.copy(answer=wrong,distractorRationales=reasons,assessment=a.copy(relationParticipantIds=listOf(ids[0],ids[2],ids[1],ids[3]),
-            answerSourceIds=listOf(ids[2]),distractorSourceIds=listOf(ids[1],"",ids[3]),distractorDifference=reasons))
-        val records=p.provenanceRecords.map { r -> if(r.sourceRecordId!="ca-rule-context:${item.id}")r else r.copy(synthesis=r.synthesis!!.copy(
-            applications=r.synthesis.applications.map { it.copy(answer=wrong,distractors=listOf(item.answer,item.options[2])) })) }
-        assertTrue(records.zip(p.provenanceRecords).all { (x,y)->x.originalSourceText==y.originalSourceText && x.sourceHash==y.sourceHash })
-        val result=V2Validator.validate(p.copy(items=p.items.map { if(it.id==item.id)changed else it },provenanceRecords=records))
-        assertFalse(result.ok);assertTrue(result.errors.joinToString("\n"),result.errors.any { it.contains("complete rule context") })
+        // T19d (D70): the pronoun check is retired. Its frozen application records stay, and a changed tuple still fails.
+        val p=pack()
+        assertNull(p.item("u29-i-punctuation-pronoun"))
+        val record=p.provenanceRecords.single { it.sourceRecordId=="ca-rule-context:u29-i-punctuation-pronoun" }
+        assertTrue(CompleteRuleContextPins.matchesIfPinned(record))
+        val wrong=record.synthesis!!.applications.single().distractors.first()
+        val changed=record.copy(synthesis=record.synthesis.copy(applications=record.synthesis.applications.map {
+            it.copy(answer=wrong,distractors=listOf(it.answer)+it.distractors.drop(1)) }))
+        val result=V2Validator.validate(p.copy(provenanceRecords=p.provenanceRecords.map {
+            if (it.itemId==record.itemId) changed else it }))
+        assertFalse(result.ok)
+        assertTrue(result.errors.joinToString("\n"),result.errors.any { it.contains("complete rule context") || it.contains("content-audit") })
     }
     @Test fun coherentNativeTextAndHashForgeryCannotRemoveTerminalComma() {
         val p=pack();val records=p.provenanceRecords.map { r -> if(r.itemId!="prov-u29-punctuation-native-terminal-ru")r else {

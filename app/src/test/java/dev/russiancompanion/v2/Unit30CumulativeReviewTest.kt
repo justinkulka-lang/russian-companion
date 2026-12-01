@@ -120,7 +120,8 @@ class Unit30CumulativeReviewTest {
             waitTag("v2-review-feedback-0"); compose.onNodeWithTag("v2-review-feedback-0").assertTextEquals("Try again. ${noun.feedback}")
             compose.onNodeWithTag("v2-review-remediate-0").performScrollTo().performClick()
             waitTag("v2-example-ex-u29-active-2"); compose.onNodeWithTag("v2-example-ex-u29-active-2").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("The retained живу́щие means living", substring = true).performScrollTo().assertIsDisplayed()
+            // T19f (D78a / A2-26): old "The retained живу́щие..." -> current learner wording without provenance narration.
+            compose.onNodeWithText("живу́щие means living", substring = true).performScrollTo().assertIsDisplayed()
             waitTag("v2-review-practice"); compose.onNodeWithTag("v2-review-practice").performClick()
             val practice = reviewedGuidedPractice(p, "u29-st-rem-active")
             assertEquals(listOf("u29-st-guided-active-1"), practice)

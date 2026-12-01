@@ -5,9 +5,10 @@ internal object ContentAuditCapabilityPins {
     data class Pin(val id: String, val recordId: String, val hash: String, val unit: Int,
         val objective: String, val claim: String, val features: Set<String>)
     val all = listOf(
+        // T19a (D75a): retained for historical mutation guards. Live validation requires frozen notation.
         Pin("cap-obj-u26-postal-address", "ca-corrected-capability:cap-obj-u26-postal-address", "494257b8f11671d1643aefc7533fbb374966c84bc8a399dadfbe7973403d69f1", 26, "obj-u26-postal-address", "postal-address", setOf("ADDRESSEE_ROLE", "APARTMENT_CONDITIONAL", "COMPLETE_GOVERNED_ADDRESS", "COUNTRY_COMPONENT", "FEDERAL_CITY_WITHOUT_OBLAST", "FOUR_COMPONENT_INCOMPLETE", "POST_OFFICE_BOX_CONDITIONAL", "REGIONAL_UNIT_AS_APPLICABLE", "REJECTED_GREETING", "SIX_DIGIT_POSTCODE", "STREET_AND_PREMISES")),
-        Pin("cap-obj-u26-word-order", "ca-corrected-capability:cap-obj-u26-word-order", "763d91eb12ba1c8ef6553d9c700f800fb8ccfb93bdf41ff5a6ae83a19d1fd94b", 26, "obj-u26-word-order", "word-order", setOf("WORD_ORDER")),
-        Pin("cap-obj-u26-letter-writing", "ca-corrected-capability:cap-obj-u26-letter-writing", "9eb8191a1f3f63e03e646fb305215ba8401e5a1c31ae1f6d2aa79f670ed6af3c", 26, "obj-u26-letter-writing", "letter-writing", setOf("LETTER_ADDRESS_LIMIT", "LETTER_STRUCTURE")),
+        Pin("cap-obj-u26-word-order", "ca-corrected-capability:cap-obj-u26-word-order", "308f3311733936d4f25759ef4beaaf0f562e5a7b1d52b8e7aaec608e01614306", 26, "obj-u26-word-order", "word-order", setOf("WORD_ORDER")),
+        Pin("cap-obj-u26-letter-writing", "ca-corrected-capability:cap-obj-u26-letter-writing", "08ecc2450691bfbd5b19f22b1c8890f22faebc3be4e9673b57bec18853716d46", 26, "obj-u26-letter-writing", "letter-writing", setOf("LETTER_ADDRESS_LIMIT", "LETTER_STRUCTURE")),
         // T17e: the two Unit 20 spans follow the rewritten instruction and remediation bodies and the new forms step, as in T15f
         // (po-setting-out b157fc48 -> 395c5de9, prefixed-path 8c781f66 -> 38b3d25e).
         // T17g (D51b): both spans follow the two rewritten column sentences of u20-st-teach-motion-2 and u20-st-rem-motion

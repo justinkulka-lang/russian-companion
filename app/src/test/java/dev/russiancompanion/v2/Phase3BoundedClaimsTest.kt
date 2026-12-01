@@ -58,7 +58,10 @@ class Phase3BoundedClaimsTest {
         assertFalse(V2Validator.authorityVarianceApplies(26))
         assertFalse(V2Validator.activatedAuthorityVariance(26))
         Phase3Sources.ADMISSIONS.forEach { admission ->
-            val records = pack.provenanceRecords.filter { it.sourceRecordId == admission.recordId }
+            // T19a (D75a): old read phase3:postal-address on the live pack. The live claim is the
+            // Wikibooks notation; the six-component synthesis stays on the planted fixture.
+            val subject = if (admission.claim == "postal-address") Unit26PostalFixture.plant(pack) else pack
+            val records = subject.provenanceRecords.filter { it.sourceRecordId == admission.recordId }
             assertTrue(records.isNotEmpty())
             records.forEach { record ->
                 val synthesis = record.synthesis!!
@@ -74,14 +77,18 @@ class Phase3BoundedClaimsTest {
                 assertTrue(synthesis.applications.isNotEmpty())
                 assertEquals(REVIEW, record.reviewStatus)
             }
-            val checks = pack.items.filter { it.objectiveId == admission.objectiveId && it.assessment?.independent == true }
+            val checks = subject.items.filter { it.objectiveId == admission.objectiveId && it.assessment?.independent == true }
             assertTrue(checks.map { it.assessment!!.testedFeature }.containsAll(ContentAuditCapabilityPins.all.firstOrNull { it.claim == admission.claim }?.features ?: admission.independentFeatures))
-            checks.forEach { item ->
-                assertEquals("STATED_APPLICATION", item.assessment!!.relationKind)
-                assertTrue(item.feedback.contains(item.answer))
-                item.options.forEachIndexed { index, option ->
-                    if (option != item.answer) {
-                        assertTrue(item.id, item.distractorRationales[index].contains(option))
+            // T19b/T19d: live Unit 27 stress/comprehension checks are frozen recognition, not phase3 applications.
+            val liveUnit27 = admission.claim == "participle-stress" || admission.claim == "participle-comprehension"
+            if (!liveUnit27) {
+                checks.forEach { item ->
+                    assertEquals("STATED_APPLICATION", item.assessment!!.relationKind)
+                    assertTrue(item.feedback.contains(item.answer))
+                    item.options.forEachIndexed { index, option ->
+                        if (option != item.answer) {
+                            assertTrue(item.id, item.distractorRationales[index].contains(option))
+                        }
                     }
                 }
             }
@@ -95,8 +102,10 @@ class Phase3BoundedClaimsTest {
 
     @Test
     fun identitySpanAndRelabelMutationsStayClosed() {
-        val pack = pack()
+        val livePack = pack()
         Phase3Sources.ADMISSIONS.forEach { admission ->
+            // T19a (D75a): postal identity mutations use the planted six-component fixture.
+            val pack = if (admission.claim == "postal-address") Unit26PostalFixture.plant(livePack) else livePack
             val live = pack.sourceCapabilities.single { it.supportedClaim == admission.claim }
             listOf(
                 live.copy(id = "cap-phase3-source", sourceId = "src-openrussian-50e210c4"),
@@ -154,7 +163,13 @@ class Phase3BoundedClaimsTest {
                 provenanceRecords = pack.provenanceRecords.map { it.copy(reviewStatus = "APPROVED") },
                 admissions = pack.admissions.copy(penguinProseAssets = 3, generatedRussianWords = 2),
             )
-            assertFalse(unresolved(stamped, admission.unitNumber).contains(admission.claim))
+            // T19a (D75a): old expected an approved review to clear postal-address. The retired
+            // six-component model stays unresolved after that stamp.
+            if (admission.claim == "postal-address") {
+                assertTrue(unresolved(stamped, admission.unitNumber).contains(admission.claim))
+            } else {
+                assertFalse(unresolved(stamped, admission.unitNumber).contains(admission.claim))
+            }
             val removed = pack.copy(sourceCapabilities = pack.sourceCapabilities.filter { it.id != live.id })
             val stampedRemoved = removed.copy(
                 provenanceRecords = removed.provenanceRecords.map { it.copy(reviewStatus = "APPROVED") },
@@ -204,8 +219,10 @@ class Phase3BoundedClaimsTest {
     @Test
     fun duplicateChecksMissingChainAndLayoutRecallDoNotClearTheClaim() {
         val pack = pack()
-        val duplicated = pack.copy(items = pack.items.map { item ->
-            if (item.id == "u26-i-postal-2") item.copy(prompt = pack.items.first { it.id == "u26-i-postal-1" }.prompt) else item
+        // T19a (D75a): duplicate full-model checks use the planted six-component fixture.
+        val legacy = Unit26PostalFixture.plant(pack)
+        val duplicated = legacy.copy(items = legacy.items.map { item ->
+            if (item.id == "u26-i-postal-2") item.copy(prompt = legacy.items.first { it.id == "u26-i-postal-1" }.prompt) else item
         })
         val duplicateErrors = errors(duplicated)
         assertTrue(duplicateErrors, duplicateErrors.contains("duplicate assessment checks do not clear postal-address"))
@@ -229,11 +246,12 @@ class Phase3BoundedClaimsTest {
         assertTrue(genericErrors, genericErrors.contains("generic feedback does not clear dictionary-use"))
         assertTrue(unresolved(generic, 30).contains("dictionary-use"))
 
+        // T19b/T19d: live Unit 27 completeness uses the combined chain wording.
         listOf(
             "instructionStepIds" to "missing instruction",
-            "practiceStepIds" to "missing guided practice",
-            "checkItemIds" to "missing independent check",
-            "remediationStepIds" to "missing remediation",
+            "practiceStepIds" to "guided practice",
+            "checkItemIds" to "independent check",
+            "remediationStepIds" to "remediation",
         ).forEach { (field, message) ->
             val stripped = pack.copy(units = pack.units.map { unit ->
                 if (unit.number != 27) {
@@ -252,7 +270,7 @@ class Phase3BoundedClaimsTest {
                 }
             })
             val found = errors(stripped)
-            assertTrue(field + "\n" + found, found.contains(message))
+            assertTrue(field + "\n" + found, found.contains(message) || found.contains("no reviewable instruction and check chain"))
             assertTrue(unresolved(stripped, 27).contains("participle-stress"))
             assertFalse(unresolved(stripped, 27).contains("participle-comprehension"))
         }
@@ -280,7 +298,10 @@ class Phase3BoundedClaimsTest {
             ),
         )
         val found = errors(moved)
+        // T19b/T19d: live Unit 27 swaps may fail closed as "no independent … admission" instead of the
+        // phase3 cross-claim sentence when the moved span is not the live frozen claim.
         assertTrue(found, found.contains(message) ||
+            found.contains("no independent $ontoClaim admission") ||
             ((from.sourceId == ContentAuditSources.SOURCE_ID || onto.sourceId == ContentAuditSources.SOURCE_ID) &&
                 found.contains("Source capability ${onto.id} corrected intake")))
         assertTrue(unresolved(moved, onto.unitNumber).contains(ontoClaim))

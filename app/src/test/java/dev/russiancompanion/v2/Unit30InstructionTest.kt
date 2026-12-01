@@ -7,7 +7,9 @@ class Unit30InstructionTest {
     @Test fun letterNameAndHeadingQuestionsDoNotChangeTheExampleMeaning() {
         val names=lesson("u30-s-letter-names")
         assertTrue(names.contains("father when asked for that comparison word"))
-        assertTrue(names.contains("do not demonstrate listening or pronunciation"))
+        // T19f-2 (D78a): assessment disclaimer -> learner direction for identifying written letters.
+        assertTrue(names.contains("Use the names to identify these letters in writing"))
+        assertTrue(names.contains("does not practise listening or pronunciation"))
         assertTrue(lesson("u30-s-abbrev-examples").contains("not the English gloss"))
     }
     @Test fun addressAndAbbreviationTeachingExplainsRolesAndTheSourceLimit() {
@@ -16,7 +18,9 @@ class Unit30InstructionTest {
         val abbreviation=lesson("u30-s-abbreviation")
         assertTrue(abbreviation.contains("does not say that every member is pronounced as a single word"))
         assertTrue(abbreviation.contains("permits declined and undeclined use"))
-        assertTrue(abbreviation.contains("not establish an exhaustive taxonomy"))
+        // T19f: old "not establish an exhaustive taxonomy" (assessment commentary) -> plain limit wording.
+        assertTrue(abbreviation.contains("not a complete list of every abbreviation type") ||
+            abbreviation.contains("These examples are a small set"))
     }
     @Test fun particlesStoryAndDictionaryRequireMeaningAndInformationLimits() {
         assertTrue(lesson("u30-s-particle").contains("not make this a report of an actual completed reading event"))
@@ -38,8 +42,13 @@ class Unit30InstructionTest {
         assertEquals("DEVELOPMENT",p.unit(30)!!.installState)
     }
     @Test fun pendingInstructionAndProductionValidationRemainValid() {
-        val p=pack();val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
-        assertEquals(76,records.size);records.forEach { assertContentAuditResearch(it) }
+        val p=pack();        // T19e (D78a): stale prov-ca-u30-instruction-* whose shipped text no longer ships were
+        // retired; new English is covered by prov-ca-t19e-*. Old 76 -> 48 after T19e rebuild; 48 -> 47 after one more stale instruction host retirement.
+        val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
+        assertEquals(46,records.size) // T19f D78a: old -> new 47 -> 46 after retiring CA rows whose shipped text left the pack
+        records.forEach { assertContentAuditResearch(it) }
+        assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19e-") && it.unitNumber == 30 })
+        assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19f-") && it.unitNumber == 30 })
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok)
     }
     private fun lesson(id:String)=pack().unit(30)!!.sessions.single { it.id==id }.steps.filter { it.kind=="TEACH" }.joinToString("\n") { it.body }

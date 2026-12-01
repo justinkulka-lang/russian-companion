@@ -134,6 +134,15 @@ internal const val UNITS_1_30_T18E_CURRICULUM_COMMIT = "fd76d8aeaa9491e35b8ab13c
 internal const val UNITS_1_30_T18DE_CURRICULUM_COMMIT = "583e3c4582fcbfc42ae5958a39c8143c520cf7d0"
 // T18de (D72): 583e3c45 -> 043160ff for the literal-free Unit 25 bindings.
 internal const val UNITS_1_30_T18DE_D72_CURRICULUM_COMMIT = "043160ff738510faca67e26d3fe0d1095229f25f"
+// T19a (D75a): 043160ff -> c379e81f for the Unit 26 postal scope.
+// T19a standard: c379e81f -> 806322e7 after the Unit 26 check-session content.
+// T19a standard: 806322e7 -> dbdc5d56 after the explanation and closing-gloss repair.
+// T19b (D78a): dbdc5d56 -> ecbd2a72 after Unit 27 claim removal and content-audit rewrite.
+// T19b selection-boundary fix: ecbd2a72 -> 85501dd7 after Unit 27 selection-record retype.
+// T19d (D77d): 85501dd7 -> a3164282 after Unit 29 finish.
+// T19e (D77e): a3164282 -> 508c91ba after Unit 30 finish.
+// T19e (D77e): rem/teach + mappingNote coverage provenance pin.
+internal const val UNITS_1_30_T19A_CURRICULUM_COMMIT = "490beeb318a1e365e3caf65b8092a5498b25de8d"
 
 // T15a Unit 6 (A2-23/24/26): Unit 6 binds here; earlier pins stay historical.
 internal const val UNIT6_T15A_CURRICULUM_COMMIT = "454c1d94c0ba61cb3713269de6c3a49421786128"
@@ -270,9 +279,26 @@ internal const val UNIT14_PLURAL_POSSESSION_REVIEW_CURRICULUM_COMMIT = "d72afd12
 // T15-n1 corrects Unit 5 stress provenance; this is the genuine content ancestor.
 internal const val UNIT5_T15N1_CURRICULUM_COMMIT = "792344b957ad174cebc1e9907411d344df3de0d1"
 
+internal const val UNITS_1_30_T19C_CURRICULUM_COMMIT = "cf06337fdd8c7ad1ab021cb59af23d77d7bfd974"
+
+internal const val UNITS_1_30_T19C_INTEGRATION_CURRICULUM_COMMIT = "9600ba4e7f649c1200490b24af991a01b8b9b565"
+
+// T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after Unit 27 C17 voice park clear and Block 6 A2-26 close-out.
+internal const val UNITS_1_30_T19F_CURRICULUM_COMMIT = "f10db07cb39d353eb6f8715d8045ef8a9bce26a2"
+
+// T19f-2: f10db07c -> 2a9b3be1 after the Unit 27 and 30 review fixes.
+internal const val UNITS_1_30_T19F2_CURRICULUM_COMMIT = "2a9b3be1ec8a5c709e98ee1fe8f25057a854d338"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
-    if (unitNumber in 1..30) UNITS_1_30_T18DE_D72_CURRICULUM_COMMIT
+    // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
+    // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
+    // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
+    if (unitNumber in 1..30) UNITS_1_30_T19F2_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_T19F_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_T19C_INTEGRATION_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_T19C_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_T19A_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T18DE_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T18E_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T18CD_FIX_CURRICULUM_COMMIT

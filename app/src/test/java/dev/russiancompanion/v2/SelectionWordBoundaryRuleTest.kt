@@ -102,18 +102,36 @@ class SelectionWordBoundaryRuleTest {
         // The historical subset also moves 2839 -> 2837 because it included those two removed records.
         // T18e (D64): 2983 -> 3022 whole-word selection records, all 39 additions in Unit 25.
         // T18de (D71): 3022 -> 3026 frozen selections; four Unit 24 contrast participants.
-        assertEquals(3026, selections.size)
-        assertEquals(2837, selections.count { !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
+        // T19a (D75a): 3026 -> 3028 selections (six archived, eight added). Historical subset 2837 -> 2831.
+        // T19b (D78a): 3028 -> 3069 selections (Unit 27 attested-selection records). Historical subset 2831 -> 2872.
+        // T19b selection-boundary fix: 3069 -> 3054 and 2872 -> 2857 after 14 learner-English option rows left
+        // selection (formatting gloss) and the English rule-cue/limit trio moved to content-audit labels;
+        // five stress cues stay t19b attested selection as whole-word frozen cuts.
+        // T19d: 3054 -> 3069 (fifteen Unit 29 selection copies/forms)
+        // T19c integration: 3095 / 3063 -> 3089.
+        // T19f-2: 3089 -> 3091 for the exact Unit 30 noun sense and phrase.
+        assertEquals(3091, selections.size)
+        // T19c integration: 2898 / 2866 -> 2892 in the retained subset.
+        // T19f-2: 2892 -> 2894 after the same two selections.
+        assertEquals(2894, selections.count {
+            !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&
             // T18e (D64): exclude the new Unit 25 selections from the historical subset.
-            !it.itemId.startsWith("prov-t18c2-u23-") && !it.itemId.startsWith("prov-t18d-u24-") && !it.itemId.startsWith("prov-t18e-u25-") && !it.itemId.startsWith("prov-t18de-u24-") })
+            !it.itemId.startsWith("prov-t18c2-u23-") && !it.itemId.startsWith("prov-t18d-u24-") && !it.itemId.startsWith("prov-t18e-u25-") && !it.itemId.startsWith("prov-t18de-u24-") &&
+            !it.itemId.startsWith("prov-t19a-u26-postal-")
+        })
         val failing = selections.filterNot { V2Validator.displayedInFrozen(it) }
             .map { "${it.itemId} ${it.transformation} \"${it.shippedText}\"" }
         assertTrue(failing.joinToString("\n"), failing.isEmpty())
         // The three records Codex's direct recheck flagged pass under the validator's display normalization (OpenRussian stress
         // apostrophe read as the stress mark; inline HTML joined).
-        for (id in listOf("prov-d7b-u26-039", "prov-d7b-u26-044", "prov-d7b-u30-056")) assertTrue(id, V2Validator.displayedInFrozen(record(id)))
+        // T19a (D75a): the two original postal records are now in the planted fixture.
+        val oldPostal = Unit26PostalFixture.plant(pack)
+        for (id in listOf("prov-d7b-u26-039", "prov-d7b-u26-044")) {
+            assertTrue(id, V2Validator.displayedInFrozen(oldPostal.provenanceRecords.single { it.itemId == id }))
+        }
+        assertTrue(V2Validator.displayedInFrozen(record("prov-d7b-u30-056")))
     }
 
     /** A Python string literal in ASCII only (the test JVM may not pass non-ASCII arguments through unchanged). */

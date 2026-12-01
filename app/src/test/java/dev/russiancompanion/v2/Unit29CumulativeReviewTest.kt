@@ -117,7 +117,7 @@ class Unit29CumulativeReviewTest {
             waitTag("v2-review-feedback-1"); compose.onNodeWithTag("v2-review-feedback-1").assertTextEquals("Try again. ${noun.feedback}")
             compose.onNodeWithTag("v2-review-remediate-1").performScrollTo().performClick()
             waitTag("v2-example-ex-u28-perfective-adverb-2"); compose.onNodeWithTag("v2-example-ex-u28-perfective-adverb-2").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("The retained paragraph introduces Павел Сергеич Вязовский as the actor", substring = true).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("The speaker is the one expressing hope", substring = true).performScrollTo().assertIsDisplayed()
             waitTag("v2-review-practice"); compose.onNodeWithTag("v2-review-practice").performClick()
             val practice = reviewedGuidedPractice(p, "u28-st-rem-perfective-adverb")
             assertEquals(listOf("u28-st-guided-perfective-adverb-1"), practice)

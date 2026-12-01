@@ -1190,6 +1190,118 @@
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u28-timing-native-perfective-aspect",
         "textMatch": "CONTAINS"
+      },
+      {
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "id": "prov-u28-timing-native-perfective-future-clause",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-g-imperfective-adverb-0-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "отдыхал читая",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-imperfective-adverb-1-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "устав писать ложился на диван и отдыхал читая",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-imperfective-adverb-2-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "устав писать ложился на диван и отдыхал читая",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-g-perfective-adverb-0-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-full-paragraph:f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "sourceHash": "f5a8d1c819401c77eafb9cce88010acdfbee067ae3f9da640bc55ba464bb2c16",
+        "shippedText": "устав писать ложился на диван",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-perfective-adverb-1-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-t19c-u28-i-perfective-adverb-2-cue",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "sourceRevision": "5336197",
+        "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Вечера_у_княгини_Старобельской_(Чернышевский)&oldid=5336197",
+        "sourceRecordId": "vechera-timing-future-acceptance:a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "sourceHash": "a9d6f9252b8355bf7ded66ff1a28183fa22d24ae50e10931f8ecd07c25a9b9c8",
+        "shippedText": "примете, выслушав его",
+        "transformation": "selection",
+        "licenseId": "Public domain",
+        "textMatch": "CONTAINS"
+      },
+      {
+        "id": "prov-u28-relative-timing-rule",
+        "unitNumber": 28,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "sourceId": "src-wikipedia-russian-grammar-1369617627",
+        "sourceRevision": "1369617627",
+        "sourceUrl": "https://en.wikipedia.org/w/index.php?title=Russian_grammar&oldid=1369617627",
+        "sourceRecordId": "russian-grammar-1369617627:2163",
+        "sourceHash": "c98db8279eb29d748515d199efa320482804864bf48e213d0c2c6c4edc73b364",
+        "shippedText": "earlier or simultaneous action",
+        "transformation": "selection",
+        "licenseId": "CC BY-SA 4.0",
+        "textMatch": "CONTAINS"
       }
     ],
     "objectives": [
@@ -1224,56 +1336,110 @@
       {
         "id": "u28-g-imperfective-adverb-0",
         "prompt": "отдыхал читая",
-        "answer": "simultaneous with the main predicate",
+        "answer": "Reading happens during the rest.",
         "options": [
-          "simultaneous with the main predicate",
-          "an absolute present label",
-          "a different subject from the main verb"
+          "Reading happens during the rest.",
+          "The person reads before resting.",
+          "The person starts reading after resting."
         ],
         "testedFeature": "IMPERFECTIVE_ADVERB_SIMULTANEOUS",
         "independent": false,
-        "requireContext": false
+        "requireContext": false,
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "promptSourceId": "prov-t19c-u28-g-imperfective-adverb-0-cue"
       },
       {
         "id": "u28-i-imperfective-adverb-1",
-        "prompt": "читая письмо, он улыбался",
-        "answer": "simultaneous with the main predicate",
+        "prompt": "устав писать ложился на диван и отдыхал читая",
+        "answer": "He reads while he rests.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "He reads while he rests.",
+          "He reads before lying down.",
+          "He starts reading after his rest."
+        ],
+        "testedFeature": "IMPERFECTIVE_ADVERB_SIMULTANEOUS",
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-imperfective-adverb-1-cue",
+        "differentPromptItemId": "u28-g-imperfective-adverb-0"
       },
       {
         "id": "u28-i-imperfective-adverb-2",
-        "prompt": "читая письмо, он улыбался",
-        "answer": "the reader and the person smiling are the same person",
+        "prompt": "устав писать ложился на диван и отдыхал читая",
+        "answer": "The person resting also reads.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "The person resting also reads.",
+          "Someone else does the reading.",
+          "Someone else does the resting."
+        ],
+        "testedFeature": "VERBAL_ADVERB_SHARED_SUBJECT",
+        "objectiveId": "obj-u28-imperfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-imperfective-adverb-2-cue",
+        "differentPromptItemId": "u28-g-imperfective-adverb-0"
       },
       {
         "id": "u28-g-perfective-adverb-0",
         "prompt": "устав писать ложился на диван",
-        "answer": "anterior to a past main action",
+        "answer": "He tires of writing before lying down.",
         "options": [
-          "anterior to a past main action",
-          "an absolute present label",
-          "a different subject from the main verb"
+          "He tires of writing before lying down.",
+          "He lies down before tiring of writing.",
+          "He tires of writing while lying down."
         ],
         "testedFeature": "PERFECTIVE_ADVERB_ANTERIOR",
         "independent": false,
-        "requireContext": false
+        "requireContext": false,
+        "objectiveId": "obj-u28-perfective-adverb",
+        "promptSourceId": "prov-t19c-u28-g-perfective-adverb-0-cue"
       },
       {
         "id": "u28-i-perfective-adverb-1",
-        "prompt": "написав письмо, она отправит его завтра",
-        "answer": "anterior to a future main action",
+        "prompt": "примете, выслушав его",
+        "answer": "Hearing comes before the future acceptance.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "Hearing comes before the future acceptance.",
+          "Acceptance comes before the hearing.",
+          "Hearing and accepting happen together."
+        ],
+        "testedFeature": "PERFECTIVE_ADVERB_ANTERIOR",
+        "objectiveId": "obj-u28-perfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-perfective-adverb-1-cue",
+        "differentPromptItemId": "u28-g-perfective-adverb-0"
       },
       {
         "id": "u28-i-perfective-adverb-2",
-        "prompt": "написав письмо, она отправит его завтра",
-        "answer": "the writer and sender are the same person",
+        "prompt": "примете, выслушав его",
+        "answer": "The addressee does both.",
         "independent": true,
-        "requireContext": false
+        "requireContext": false,
+        "options": [
+          "The addressee does both.",
+          "The speaker hears and the addressee accepts.",
+          "The addressee hears and the speaker accepts."
+        ],
+        "testedFeature": "VERBAL_ADVERB_SHARED_SUBJECT",
+        "objectiveId": "obj-u28-perfective-adverb",
+        "promptSourceId": "prov-t19c-u28-i-perfective-adverb-2-cue",
+        "differentPromptItemId": "u28-g-perfective-adverb-0"
+      }
+    ],
+    "rights": [
+      {
+        "sourceId": "src-openrussian-50e210c4",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "sourceId": "src-ruwikisource-vechera-5336197",
+        "license": "Public domain"
+      },
+      {
+        "sourceId": "src-wikipedia-russian-grammar-1369617627",
+        "license": "CC BY-SA 4.0"
       }
     ]
   },
@@ -1933,11 +2099,7 @@
         "kind": "RECOGNITION",
         "gating": true,
         "checkItemIds": [
-          "u29-i-punctuation-1",
-          "u29-i-punctuation-after",
-          "u29-i-punctuation-pronoun",
-          "u29-i-punctuation-cause",
-          "u29-i-punctuation-terminal"
+          "u29-i-punctuation-1"
         ],
         "requiredGuidedItemIds": [
           "u29-g-punctuation-0"
@@ -1963,30 +2125,6 @@
         "prompt": "Программа, написанная в спешке, выполнила недопустимую операцию.",
         "answer": "выделяется запятыми с двух сторон",
         "requireContext": false
-      },
-      {
-        "id": "u29-i-punctuation-after",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_CONTINUING_BOUNDARIES"
-      },
-      {
-        "id": "u29-i-punctuation-pronoun",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_PERSONAL_PRONOUN"
-      },
-      {
-        "id": "u29-i-punctuation-cause",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_CAUSE_EXCEPTION"
-      },
-      {
-        "id": "u29-i-punctuation-terminal",
-        "objectiveId": "obj-u29-punctuation",
-        "independent": true,
-        "testedFeature": "PUNCTUATION_TERMINAL_BOUNDARY"
       }
     ],
     "rights": [
@@ -2096,7 +2234,15 @@
         "gating": true,
         "checkItemIds": [
           "u30-i-native-name-b",
-          "u30-i-native-name-v"
+          "u30-i-native-name-v",
+          "u30-i-type-0",
+          "u30-i-type-1",
+          "u30-i-type-2",
+          "u30-i-type-3",
+          "u30-i-type-4",
+          "u30-i-type-5",
+          "u30-i-type-6",
+          "u30-i-type-7"
         ],
         "requiredGuidedItemIds": [
           "u30-g-native-name-a"
@@ -2121,6 +2267,70 @@
         "objectiveId": "obj-u30-letter-names",
         "independent": false,
         "testedFeature": "LETTER_NAME"
+      },
+      {
+        "id": "u30-i-type-0",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-1",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-2",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-3",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-4",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-5",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-6",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
+      },
+      {
+        "id": "u30-i-type-7",
+        "objectiveId": "obj-u30-letter-names",
+        "kind": "TYPED_FORM",
+        "noAssessment": false,
+        "requireContext": false,
+        "requireStructure": false
       }
     ]
   },
@@ -2164,7 +2374,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "USSR",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-ussr-en",
         "textMatch": "CONTAINS"
@@ -2178,7 +2388,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "USA",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-usa-en",
         "textMatch": "CONTAINS"
@@ -2192,7 +2402,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "masculine",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-masculine-flag",
         "textMatch": "CONTAINS"
@@ -2206,7 +2416,7 @@
         "sourceRecordId": "grammar:* Abbreviations:\n** СССР ([ɛs ɛs ɛs ˈɛr] \"USSR\", masculine);\n** США ([sɛ ʂɛ ˈa] ",
         "sourceHash": "1e8ce1f79958d66a8d3aec76b7a5176f5b7d1ad14e6ea9c1a3b75189bd76ce5a",
         "shippedText": "plural",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-plural-flag",
         "textMatch": "CONTAINS"
@@ -2220,7 +2430,7 @@
         "sourceRecordId": "grammar-native:=== Indeclinable nouns ===\nSome nouns (such as borrowings from other language",
         "sourceHash": "782228a7d5e2e45a791dd0e185c6e0e23a6b430f5af014d75e0972bde2ecab89",
         "shippedText": "not modified when they change number and case",
-        "transformation": "selection",
+        "transformation": "formatting",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u30-language-native-indeclinable-flag",
         "textMatch": "CONTAINS"

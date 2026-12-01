@@ -67,7 +67,7 @@ class ProductOwnerAcceptanceBoundaryTest {
         obsolete.forEach { (number, range) ->
             assertFalse(pack.unit(number)!!.mappingNote.contains(range))
         }
-        assertTrue(pack.unit(27)!!.mappingNote.contains("Active participle formation is not in this lesson"))
+        assertTrue(pack.unit(27)!!.mappingNote.contains("Active participle formation is not taught here")) // T19b D78a: old "not in this lesson" -> "not taught here"
         assertTrue(pack.unit(29)!!.mappingNote.contains("shipped participial-phrase punctuation"))
         assertFalse(pack.unit(29)!!.mappingNote.contains("optional punctuation"))
         assertFalse(pack.unit(30)!!.mappingNote.contains("unresolved authority variance remains unactivated"))

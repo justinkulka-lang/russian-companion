@@ -2,10 +2,13 @@ package dev.russiancompanion.v2
 
 import dev.russiancompanion.v2.curriculum.ContentAuditCapabilityPins
 import dev.russiancompanion.v2.curriculum.Phase3Sources
+import dev.russiancompanion.v2.curriculum.correctedCapabilityDefects
+import dev.russiancompanion.v2.curriculum.Unit26PostalNotation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2SourceCapability
 import dev.russiancompanion.v2.curriculum.V2Validator
+import dev.russiancompanion.v2.curriculum.item
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,7 +23,7 @@ import java.security.MessageDigest
  */
 class Aud57CorrectionTest {
     @Test
-    fun governedEntryAndCompleteAddressResolve() {
+    fun governedEntryAndFrozenAddressNotationResolve() {
         val pack = pack()
         assertTrue(errors(pack), errors(pack).isEmpty())
         assertFalse(unresolved(pack, 26).contains("postal-address"))
@@ -29,28 +32,44 @@ class Aud57CorrectionTest {
         assertFalse(unresolved(pack, 27).contains("participle-comprehension"))
         assertFalse(unresolved(pack, 29).contains("bookish-register"))
         assertFalse(unresolved(pack, 29).contains("bookish-reading"))
-        val postal = pack.sourceCapabilities.single { it.supportedClaim == "postal-address" }
+        // T19a (D75a): live complete model -> frozen notation. Historical assertions use the planted model.
+        val livePostal = pack.sourceCapabilities.single { it.supportedClaim == "postal-address" }
+        assertTrue(Unit26PostalNotation.matches(livePostal))
+        assertTrue(pack.items.none { it.id == "u26-i-postal-6" || it.id == "u26-i-postal-11" ||
+            it.assessment?.testedFeature == "COMPLETE_GOVERNED_ADDRESS" })
+        val history = Unit26PostalFixture.plant(pack)
+        val postal = history.sourceCapabilities.single { it.supportedClaim == "postal-address" }
+        assertTrue(correctedCapabilityDefects(history, postal).isEmpty())
+        assertTrue(errors(history).contains("six-component postal model retired by D75a"))
         val dictionary = pack.sourceCapabilities.single { it.supportedClaim == "dictionary-use" }
         assertEquals(ContentAuditCapabilityPins.all.single { it.claim == "postal-address" }.hash, postal.sourceHash)
         assertTrue(postal.exactSpan.contains("not a universal international rule"))
         assertTrue(postal.exactSpan.contains("not declare every shorter domestic address invalid"))
-        assertTrue(pack.items.single { it.id == "u26-i-postal-5" }.prompt.contains("supplied full model"))
+        assertTrue(history.items.single { it.id == "u26-i-postal-5" }.prompt.contains("supplied full model"))
         assertTrue(postal.exactSpan.contains("Headword").not())
         assertTrue(dictionary.exactSpan.contains("Headword стол"))
         assertTrue(dictionary.exactSpan.contains("Part of speech noun"))
         assertTrue(dictionary.exactSpan.contains("Forms стол, стола, столу, столом, столе"))
-        assertTrue(dictionary.exactSpan.contains("Sense a piece of furniture with a flat top"))
-        assertTrue(dictionary.exactSpan.contains("Example Книга лежит на столе."))
+        // T19f-2: full OpenRussian gloss -> the single frozen sense used in the example.
+        assertTrue(dictionary.exactSpan.lineSequence().any { it == "Sense table" })
+        val exampleCheck = pack.item("u30-i-dictionary-3")!!
+        val nounSense = pack.provenanceRecords.single { it.itemId == "prov-t19f2-u30-dictionary-noun-sense" }
+        assertEquals("table", exampleCheck.answer)
+        assertEquals(exampleCheck.answer, nounSense.shippedText)
+        assertTrue(V2Validator.isFrozenSourceRecord(pack, nounSense) && V2Validator.displayedInFrozen(nounSense))
+        assertTrue(dictionary.exactSpan.contains("Example Книга и вещи лежат на столе."))
         assertTrue(dictionary.exactSpan.contains("Headword стоять"))
         assertTrue(dictionary.exactSpan.contains("Part of speech verb"))
-        assertTrue(dictionary.exactSpan.contains("Sense remaining upright on a base"))
-        val complete = pack.items.single { it.id == "u26-i-postal-11" }
+        assertTrue(dictionary.exactSpan.contains("Sense stand"))
+        val complete = history.items.single { it.id == "u26-i-postal-11" }
         assertEquals("COMPLETE_GOVERNED_ADDRESS", complete.assessment!!.testedFeature)
         assertTrue(complete.answer.contains("locality"))
         assertTrue(complete.answer.contains("region"))
         assertTrue(complete.answer.contains("country"))
-        assertEquals(Phase3Sources.STRESS.sourceHash, pack.sourceCapabilities.single { it.supportedClaim == "participle-stress" }.sourceHash)
-        assertEquals(ContentAuditCapabilityPins.all.single { it.claim == "participle-comprehension" }.hash,
+        // T19b/T19d: live Unit 27 stress/comprehension are frozen headword + Ivan sentence, not phase3 synthesis.
+        assertEquals("1ca7b59a1c3e355791a1a45565f75fe11b8b10f68f43fb963d895ecb5d4c776f",
+            pack.sourceCapabilities.single { it.supportedClaim == "participle-stress" }.sourceHash)
+        assertEquals("f288190c655d646940a9a13c574a58a82126707650cd44444d715b13b00db220",
             pack.sourceCapabilities.single { it.supportedClaim == "participle-comprehension" }.sourceHash)
         assertEquals(Phase3Sources.REGISTER.sourceHash, pack.sourceCapabilities.single { it.supportedClaim == "bookish-register" }.sourceHash)
         assertEquals(Phase3Sources.READING.sourceHash, pack.sourceCapabilities.single { it.supportedClaim == "bookish-reading" }.sourceHash)
@@ -111,8 +130,8 @@ class Aud57CorrectionTest {
             pack,
             "dictionary-use",
             pack.sourceCapabilities.single { it.supportedClaim == "dictionary-use" }.exactSpan
-                .replace("Sense a piece of furniture with a flat top", "Sense a flat board used for meals")
-                .replace("Sense remaining upright on a base", "Sense moving from one place to another"),
+                .replace("Sense table\n", "Sense a flat board used for meals\n")
+                .replace("Sense stand", "Sense moving from one place to another"),
         )
         assertTrue(errors(swappedSense), errors(swappedSense).contains("field-label recall does not clear dictionary-use"))
         assertTrue(unresolved(swappedSense, 30).contains("dictionary-use"))
@@ -128,9 +147,9 @@ class Aud57CorrectionTest {
         assertTrue(unresolved(swappedHeadword, 30).contains("dictionary-use"))
 
         var swappedAnswer = pack()
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-1", "remaining upright on a base")
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-2", "a piece of furniture with a flat top")
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-3", "the example uses remaining upright on a base")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-1", "stand")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-2", "table")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-3", "stand")
         val found = errors(swappedAnswer)
         assertTrue(found, found.contains("field-label recall does not clear dictionary-use"))
         assertTrue(unresolved(swappedAnswer, 30).contains("dictionary-use"))
@@ -156,7 +175,7 @@ class Aud57CorrectionTest {
     @Test
     fun incompleteAddressCannotMasqueradeAsTheGovernedFormat() {
         val planted = pointAnswer(
-            pack(),
+            legacyPostalPack(),
             "u26-i-postal-11",
             "recipient, premises, city, and postcode alone are not the complete order",
         )
@@ -168,7 +187,7 @@ class Aud57CorrectionTest {
     @Test
     fun optionalComponentsAreNotUniversallyMandatory() {
         val planted = pointAnswer(
-            pack(),
+            legacyPostalPack(),
             "u26-i-postal-9",
             "every home-delivery address must include a post-office box",
         )
@@ -198,11 +217,12 @@ class Aud57CorrectionTest {
         assertTrue(errors(correspondencePack), errors(correspondencePack).contains("correspondence-work evidence does not clear postal-address"))
         assertTrue(unresolved(correspondencePack, 26).contains("postal-address"))
 
-        val greeting = onlyChecks(pack, "obj-u26-postal-address", listOf("u26-i-postal-4"))
+        val history = Unit26PostalFixture.plant(pack)
+        val greeting = onlyChecks(history, "obj-u26-postal-address", listOf("u26-i-postal-4"))
         assertTrue(errors(greeting), errors(greeting).contains("corrected intake is missing its exact guided and independent contextual postal applications"))
         assertTrue(unresolved(greeting, 26).contains("postal-address"))
 
-        val sample = retargetCue(pack, "u26-i-postal-11", "Анна Петрова", "COMPLETE_GOVERNED_ADDRESS")
+        val sample = retargetCue(history, "u26-i-postal-11", "Анна Петрова", "COMPLETE_GOVERNED_ADDRESS")
         assertTrue(errors(sample), errors(sample).contains("corrected intake is missing its exact guided and independent contextual postal applications"))
         assertTrue(unresolved(sample, 26).contains("postal-address"))
     }
@@ -210,7 +230,7 @@ class Aud57CorrectionTest {
     @Test
     fun componentRecognitionAndWrongOrderCannotClearPostalAddress() {
         val components = onlyChecks(
-            pack(),
+            legacyPostalPack(),
             "obj-u26-postal-address",
             listOf("u26-i-postal-1", "u26-i-postal-2", "u26-i-postal-3", "u26-i-postal-4"),
         )
@@ -218,13 +238,16 @@ class Aud57CorrectionTest {
         assertTrue(unresolved(components, 26).contains("postal-address"))
 
         val wrongOrder = pointAnswer(
-            pack(),
+            legacyPostalPack(),
             "u26-i-postal-11",
             "postcode, then country, then recipient, then premises, then locality, then region",
         )
         assertTrue(errors(wrongOrder), errors(wrongOrder).contains("corrected intake is missing its exact guided and independent contextual postal applications"))
         assertTrue(unresolved(wrongOrder, 26).contains("postal-address"))
     }
+
+    // T19a (D75a): the six-component mutations run against the original postal model.
+    private fun legacyPostalPack() = Unit26PostalFixture.plant(pack())
 
     private fun pointAnswer(pack: V2CurriculumPack, itemId: String, newAnswer: String): V2CurriculumPack {
         val item = pack.items.first { it.id == itemId }

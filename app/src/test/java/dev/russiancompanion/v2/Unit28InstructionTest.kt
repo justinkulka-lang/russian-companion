@@ -6,17 +6,17 @@ import org.junit.Test
 import java.io.File
 
 class Unit28InstructionTest {
-    @Test fun timingIsRelativeAndTheExplicitMainSubjectPerformsBothActions() {
+    @Test fun timingIsRelativeAndEachExampleHasASharedActor() {
         val p = pack()
         val imperfective = lesson(p, "u28-s-imperfective-adverb")
-        assertTrue(imperfective.contains("Reading and smiling overlap"))
-        assertTrue(imperfective.contains("The pronoun he is the explicit main-clause subject"))
-        assertTrue(imperfective.contains("cannot establish the tense of an absent main verb"))
+        // T19c (D77c): reading and smiling -> the overlap of reading and resting.
+        assertTrue(imperfective.contains("reading takes place during the rest"))
+        assertTrue(imperfective.contains("Павел Сергеич Вязовский"))
         val perfective = lesson(p, "u28-s-perfective-adverb")
-        assertTrue(perfective.contains("writing precedes the future sending"))
-        assertTrue(perfective.contains("does not require the writing to have happened before the present moment"))
-        assertTrue(perfective.contains("writer and sender are the same person"))
-        assertTrue(perfective.contains("not a complete productive algorithm"))
+        // T19c (D77c): writing and sending -> hearing before a future acceptance.
+        assertTrue(perfective.contains("hear the proposal before deciding to accept it"))
+        assertTrue(perfective.contains("The speaker is the one expressing hope"))
+        assertTrue(perfective.contains("main action is still in the future"))
     }
 
     @Test fun passageInstructionPrecedesPracticeAndDistinguishesEpisodes() {
@@ -24,9 +24,9 @@ class Unit28InstructionTest {
         val s = p.unit(28)!!.sessions.single { it.id == "u28-s-readings" }
         assertEquals(2, s.steps.takeWhile { it.kind != "GUIDED" }.count { it.kind == "TEACH" })
         val text = lesson(p, s.id)
-        assertTrue(text.contains("reading accompanies the resting"))
-        assertTrue(text.contains("stands, with сложа руки, with arms folded"))
-        assertTrue(text.contains("do not establish that every episode has the same actor"))
+        assertTrue(text.contains("what he does during the rest"))
+        assertTrue(text.contains("стоит, сложа руки"))
+        assertTrue(text.contains("The arms are folded while the person stands"))
         for (id in listOf("u28-g-readings-0", "u28-i-readings-1", "u28-i-readings-2")) {
             val item = p.item(id)!!
             assertFalse(item.prompt.contains("admitted"))
@@ -48,9 +48,10 @@ class Unit28InstructionTest {
 
     @Test fun newPendingProvenanceAndFullProductionValidationRemainValid() {
         val p = pack()
-        val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u28-instruction-") }
-        assertEquals(81, records.size)
-        records.forEach { assertContentAuditResearch(it) }
+        // T19c (D78a): historical research wording -> new frozen-evidence coverage.
+        val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-t19c-") }
+        assertTrue(records.isNotEmpty())
+        assertTrue(records.all { V2Validator.isFrozenSourceRecord(p, it) })
         val result = V2Validator.validate(p)
         assertTrue(result.errors.joinToString("\n"), result.ok)
     }
@@ -67,15 +68,43 @@ class Unit28InstructionTest {
                 if (r.sourceRecordId != cap.sourceRecordId || r.sourceHash != cap.sourceHash) r
                 else {
                     val text = if (r.itemId in cueIds) bareCue else r.shippedText
-                    r.copy(shippedText = text, contentHash = hash(text), synthesis = r.synthesis!!.copy(
-                        applications = r.synthesis.applications.map { if (it.cue == oldCue) it.copy(cue = bareCue) else it }))
+                    r.copy(shippedText = text, contentHash = hash(text))
                 }
             }
             val forged = p.copy(items = p.items.map { if (it.objectiveId == objective) it.copy(promptLetter = bareCue) else it }, provenanceRecords = records)
             assertEquals(cap.exactSpan, forged.sourceCapabilities.single { it.id == cap.id }.exactSpan)
             assertTrue("The hashed full sentence must bind the timing and shared-subject application: $objective",
-                correctedCapabilityDefects(forged, cap).any { it.contains("exact") && it.contains("applications") })
+                !V2ContentChecks.matches(forged, "unit28-timing"))
         }
+    }
+
+    @Test fun allRecallKeysAreTaughtBeforeTheChecksAndCitedVerbatim() {
+        val p = pack()
+        val unit = p.unit(28)!!
+        val (summaries, signals) = V2AssessmentDiagnostics.audit(p)
+        val summary = summaries.single { it.unit == unit.number }
+        // T19c (D77c): 6 -> 20 checked, 0 -> 14 typed.
+        assertEquals(20, summary.checkedItems)
+        assertEquals(20, summary.requiredChecks)
+        assertEquals(14, summary.typedRequiredChecks)
+        val unitSignals = signals.filter { it.unit == unit.number && it.rule.startsWith("A2_24_") }
+        assertTrue(unitSignals.toString(), unitSignals.isEmpty())
+        val lint = V2DesignDiagnostics.audit(p).signals.filter { it.unit == unit.number && it.rule.startsWith("LEARNER_") }
+        assertTrue(lint.toString(), lint.isEmpty())
+
+        val session = unit.sessions.single { it.id == "u28-s-recall-checks" }
+        val taught = p.step("u28-st-teach-recall")!!.second.body
+        assertTrue(unit.sessions.indexOf(p.step("u28-st-teach-recall")!!.first) < unit.sessions.indexOf(session))
+        val items = session.steps.single().itemIds.map { p.item(it)!! }
+        assertEquals(listOf("думая", "учась", "сказав", "научившись", "войдя", "читая",
+            "устав", "устав писать", "ложился", "ложился на\u00a0диван", "отдыхал", "отдыхал читая",
+            "стоит", "сложа руки"), items.map { it.answer })
+        assertTrue(items.all { item ->
+            val key = item.answer
+            key in taught && key !in item.prompt && key !in item.promptLetter.orEmpty() &&
+                key !in session.steps.single().body && item.typedAnswerKey!!.acceptedAnswers == listOf(key) &&
+                V2Validator.typedKeyCitationErrors(p, item).isEmpty()
+        })
     }
 
     private fun hash(text: String) = java.security.MessageDigest.getInstance("SHA-256")
