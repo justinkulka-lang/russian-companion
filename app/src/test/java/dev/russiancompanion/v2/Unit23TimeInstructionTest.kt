@@ -60,7 +60,8 @@ class Unit23TimeInstructionTest {
                 // T-VAL-1c (D62f): the archived application still classifies, with a new frozen-coverage error.
                 assertEquals(i.id, "STATED_APPLICATION",
                     V2Validator.classifyRelation(participants[0], participants[1], participants.drop(2)))
-                assertEquals(listOf("Item ${i.id} contrast has Russian without frozen provenance: ${i.promptLetter}"),
+                val region = i.promptLetter!!.trimEnd('.')
+                assertEquals(listOf("Item ${i.id} contrast has Russian without frozen provenance: $region"),
                     V2Validator.structureValid(target, i))
             } else if (i.assessment!!.independent) {
                 assertTrue(i.id, V2Validator.featureValid(target, i))
