@@ -73,3 +73,11 @@ One entry per task. See interim-pm-authority.md.
 - Checkpointed `05197256c` on `wip/t19c` before the expanded GUARD SUITE and D66 tests. Local result was 402 passed, zero failed, and one AT-020 physical reboot skip across 58 classes, including all 21 Unit 26–30 test classes. Unit 28 A2-23 remains 20 checked and 14 typed (70%).
 - Fast-forwarded `cursor/block6-units-26-30` to `037b0d5ed`, whose queue entry records T19c as `DONE-pending-CI`. Exact-head CI is pending. PR #68 remains draft.
 PR #67 merged into main by owner authorization, merge commit 6c68cb3117013764fa5cc6f4b9270a991337998f.
+
+## 2026-12-01 · T19f-2 · Block 6 cross-review fixes (D75b, D78a)
+
+- Units 27 and 30 now use the cited stress in the flagged text. Unit 30 displays OpenRussian stress apostrophes as acute accents under D41d. Replaced stale content-audit coverage under D78a and removed the four flagged learner-voice phrases.
+- Kept the Unit 30 sentence check with the exact OpenRussian selection “table” from nouns.csv row 32. The separate phrase check uses the Wikibooks selection “on the table” and the guided headword prompt identifies the noun label. Unit 27 retains 20 checked and 9 typed. Unit 30 retains 23 checked and 8 typed. No check was retired.
+- Limited the T19b relation to Unit 27 and obj-u27-stress. Two optional present-passive exercises use exact applications bound to their existing frozen forms. The new regression checks the unit and objective independently. D72 validator SHA-256 moved from `7eabc93c8fea7673644d11d79f347a0c6ea447f07f053f95d5a58b2b266c7202` to `bc9066a4ca21178afdbda016783af356c80d4422e2f793f6b48c14a721d8fbb8`. Unit 30 dictionary capability and tuple pins were refreshed for the revised applications.
+- The first guard run on `8a2b0198a` stopped at a missing Kotlin test import. The single correction added the import and resolved the dictionary evidence and duplicate answer findings from production validation. The expanded guard suite and D66 run on `e462d9d24` passed 403 tests across 58 classes with zero failures and one AT-020 physical reboot skip. Regenerated audio manifest kept the existing bound and verified locators and Block 6 listen-check sheet.
+- Plain fast-forward push advanced Block 6 to `957adcd7d`. The queue records T19f-2 as DONE-pending-CI. PR #68 remains draft.
