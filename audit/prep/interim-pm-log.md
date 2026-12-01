@@ -83,3 +83,11 @@ PR #67 merged into main by owner authorization, merge commit 6c68cb3117013764fa5
 - Plain fast-forward push advanced Block 6 to `957adcd7d`. The queue records T19f-2 as DONE-pending-CI. PR #68 remains draft.
 PR #68 merged into main by owner authorization, merge commit 2744a186057adf3052a09da7fe4e7a578b0e42f6; Block 6 BLOCK_COMPLETE (D79).
 - 2026-12-01 · T-VAL-1a (D62f) scanned `2744a1860`. The scan found 8,993 frozen, 21 stress-only differences, 278 synthesis-only and 1,015 without qualifying scoped provenance. See `t-val-1a-scan.csv` and `t-val-1a-summary.md`.
+
+## 2026-12-01 · T-VAL-1b-1 · Units 1–10 frozen backing (D80)
+
+- Rebound 1,036 occurrences. Counts by unit were 1: 589, 2: 378, 4: 52, 6: 6, 8: 2, 9: 7 and 10: 2. Added 183 non-synthesis provenance records. Four phrases in Units 6 and 10 use their exact displayed span after stripping wiki emphasis from the hashed source lines. The scope contained no unsupported non-alphabet Russian to remove and no checks to retire.
+- Unit 5’s 12 stress-only scan flags were first-letter case mismatches against the cited stressed OpenRussian cells. The four primary keys and their feedback now match the lowercase source form with the same stress. The four alternate keys also match their exact lowercase cells. Four D78a feedback coverage records were added.
+- Rerun on Units 1–10 found 4,611 frozen, zero synthesis-only, zero stress-only, and six NONE. D80b keeps the unattested alphabet groups В Н Р С У Х (Units 1 and 2, one each), Е Ё Ю Я (Unit 1, three) and Ь Ъ Й (Unit 1, one). Individual glyphs and pairings with witnesses cite exact frozen alphabet table cells.
+- Regenerated typed citation and audio mirrors and review and release pins. Both affected listen-check sheets and all verified and bound locators matched. The first run had 411 passed, one stale Unit 5 case-allowance test fixture failure and one physical reboot skip. After fixing the fixture, the full retry on `5bcc1e49f` had 412 passed, zero failures and one AT-020 skip across 82 classes.
+- GitHub rejected creating a draft from identical heads. A branch bootstrap commit allowed draft PR #70 to open. Fast-forwarded `cursor/tval1` to `7952f1328` and recorded T-VAL-1b-1 as DONE-pending-CI.
