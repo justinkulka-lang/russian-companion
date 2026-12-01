@@ -87,8 +87,13 @@ class TypedKeyCitationTest {
         val withCapitalized = pack.copy(provenanceRecords = pack.provenanceRecords.map {
             if (it.itemId == record.itemId) it.copy(shippedText = capitalized) else it
         })
-        val variant = kuda.copy(answer = capitalized)
-        assertTrue(V2Validator.typedKeyCitationErrors(withCapitalized, variant).isEmpty())
+        val liveKey = kuda.typedAnswerKey!!
+        val variant = kuda.copy(
+            answer = capitalized,
+            typedAnswerKey = liveKey.copy(acceptedAnswers = listOf(capitalized) + liveKey.acceptedAnswers.filterNot { it == kuda.answer }),
+        )
+        val citationErrors = V2Validator.typedKeyCitationErrors(withCapitalized, variant)
+        assertTrue(citationErrors.joinToString("\n"), citationErrors.isEmpty())
         // The same key under any other prompt fails.
         assertTrue(V2Validator.typedKeyCitationErrors(withCapitalized, variant.copy(prompt = "Type the word that has this meaning.")).isNotEmpty())
         // A difference beyond the first letter's case fails (all capitals; a lost stress mark).
