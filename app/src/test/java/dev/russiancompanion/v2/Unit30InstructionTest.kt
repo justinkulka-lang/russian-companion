@@ -16,7 +16,9 @@ class Unit30InstructionTest {
         val abbreviation=lesson("u30-s-abbreviation")
         assertTrue(abbreviation.contains("does not say that every member is pronounced as a single word"))
         assertTrue(abbreviation.contains("permits declined and undeclined use"))
-        assertTrue(abbreviation.contains("not establish an exhaustive taxonomy"))
+        // T19f: old "not establish an exhaustive taxonomy" (assessment commentary) -> plain limit wording.
+        assertTrue(abbreviation.contains("not a complete list of every abbreviation type") ||
+            abbreviation.contains("These examples are a small set"))
     }
     @Test fun particlesStoryAndDictionaryRequireMeaningAndInformationLimits() {
         assertTrue(lesson("u30-s-particle").contains("not make this a report of an actual completed reading event"))
