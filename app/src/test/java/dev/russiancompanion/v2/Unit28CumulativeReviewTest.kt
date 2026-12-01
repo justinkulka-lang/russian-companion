@@ -117,7 +117,8 @@ class Unit28CumulativeReviewTest {
             waitTag("v2-review-feedback-1"); compose.onNodeWithTag("v2-review-feedback-1").assertTextEquals("Try again. ${noun.feedback}")
             compose.onNodeWithTag("v2-review-remediate-1").performScrollTo().performClick()
             waitTag("v2-example-ex-u27-passive-4"); compose.onNodeWithTag("v2-example-ex-u27-passive-4").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("The retained short form напи́сан has a single n", substring = true).performScrollTo().assertIsDisplayed()
+            // T19f (D78a / A2-26): old "The retained short form..." -> current learner wording without provenance narration.
+            compose.onNodeWithText("The short form напи́сан has a single n", substring = true).performScrollTo().assertIsDisplayed()
             waitTag("v2-review-practice"); compose.onNodeWithTag("v2-review-practice").performClick()
             val practice = reviewedGuidedPractice(p, "u27-st-rem-passive")
             assertEquals(listOf("u27-st-guided-passive-1"), practice)
