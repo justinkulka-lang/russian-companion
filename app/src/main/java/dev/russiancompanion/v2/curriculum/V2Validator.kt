@@ -1085,7 +1085,6 @@ internal object V2Validator {
         ),
         23 to listOf(
             RequiredSourceCapability("obj-u23-duration", "elapsed-time-duration"),
-            RequiredSourceCapability("obj-u23-completion", "completion-over-period"),
         ),
         24 to listOf(
             RequiredSourceCapability("obj-u24-alternation", "negation-alternation"),
@@ -1203,14 +1202,7 @@ internal object V2Validator {
 
     private fun lateUnitSourceGap(pack: V2CurriculumPack, unit: V2Unit): List<String> {
         if (unit.number !in 26..30) return emptyList()
-        val missing = REQUIRED_SOURCE_CAPABILITIES[unit.number].orEmpty().filter { requirement ->
-            pack.sourceCapabilities.none { capability ->
-                capability.unitNumber == unit.number &&
-                    capability.objectiveId == requirement.objectiveId &&
-                    capability.supportedClaim == requirement.claim &&
-                    capabilityDefects(pack, capability).isEmpty()
-            }
-        }.map { it.claim }
+        val missing = unresolvedRequiredSourceCapabilities(pack, unit.number).map { it.claim }
         if (missing.isEmpty()) return emptyList()
         val listed = when (missing.size) {
             1 -> missing[0]
@@ -1283,7 +1275,7 @@ internal object V2Validator {
         if (capability.supportedClaim == "postal-address" && capability.sourceHash == "546e52bec4a95e4454791c68858a19e6d713d3218d6dde3f43c041fbd3f83a97") {
             errors += "Source capability ${capability.id} retired universal postal-order intake requires the exact contextual correction"
         }
-        val binding = REQUIRED_SOURCE_CAPABILITIES[capability.unitNumber].orEmpty().firstOrNull {
+        val binding = sourceRequirements(pack, capability.unitNumber).firstOrNull {
             it.objectiveId == capability.objectiveId && it.claim == capability.supportedClaim
         }
         val productiveClassificationRelabel =
@@ -1490,29 +1482,31 @@ internal object V2Validator {
         val errors = mutableListOf<String>()
         val id = capability.id
         val claim = admission.claim
-        val synthesis = spanHost.synthesis
-        if (synthesis == null || synthesis.objectiveOrClaimBinding != admission.binding) {
-            errors += "Source capability $id synthesis binding does not match"
-        }
-        if (synthesis == null || synthesis.bibliography.isBlank() || synthesis.authorshipDeclaration.isBlank()) {
-            errors += "Source capability $id original synthesis evidence is incomplete"
-        }
-        if (synthesis == null || synthesis.sourceDateOrVersion != Phase2Sources.DATE) {
-            errors += "Source capability $id original synthesis date does not match"
-        }
-        val audit = synthesis?.finalAudit
-        if (audit != null && (audit.artifactIdentity.isNotBlank() || audit.disposition.isNotBlank())) {
-            errors += "Source capability $id records a final audit before the final audit"
-        }
-        if (synthesis == null || synthesis.applications.isEmpty()) {
-            errors += "Source capability $id has no stated applications"
-        } else {
-            synthesis.applications.forEach { application ->
-                val outside = application.cue !in spanHost.originalSourceText ||
-                    application.answer !in spanHost.originalSourceText ||
-                    application.distractors.any { it !in spanHost.originalSourceText }
-                if (outside) {
-                    errors += "Source capability $id stated application is outside the frozen span"
+        if (admission != Phase2Sources.NAME_FORM) {
+            val synthesis = spanHost.synthesis
+            if (synthesis == null || synthesis.objectiveOrClaimBinding != admission.binding) {
+                errors += "Source capability $id synthesis binding does not match"
+            }
+            if (synthesis == null || synthesis.bibliography.isBlank() || synthesis.authorshipDeclaration.isBlank()) {
+                errors += "Source capability $id original synthesis evidence is incomplete"
+            }
+            if (synthesis == null || synthesis.sourceDateOrVersion != Phase2Sources.DATE) {
+                errors += "Source capability $id original synthesis date does not match"
+            }
+            val audit = synthesis?.finalAudit
+            if (audit != null && (audit.artifactIdentity.isNotBlank() || audit.disposition.isNotBlank())) {
+                errors += "Source capability $id records a final audit before the final audit"
+            }
+            if (synthesis == null || synthesis.applications.isEmpty()) {
+                errors += "Source capability $id has no stated applications"
+            } else {
+                synthesis.applications.forEach { application ->
+                    val outside = application.cue !in spanHost.originalSourceText ||
+                        application.answer !in spanHost.originalSourceText ||
+                        application.distractors.any { it !in spanHost.originalSourceText }
+                    if (outside) {
+                        errors += "Source capability $id stated application is outside the frozen span"
+                    }
                 }
             }
         }
@@ -1576,7 +1570,7 @@ internal object V2Validator {
             }
         }
         if (claim == "documented-name-form") {
-            errors += documentedNameFormCoherenceErrors(pack, id, synthesis, checks + practiceItems)
+            errors += documentedNameFormCoherenceErrors(pack, id, checks + practiceItems)
         }
         if (independent.any { item ->
                 SOURCE_LAYOUT_RECALL.containsMatchIn(item.prompt) ||
@@ -1734,73 +1728,90 @@ internal object V2Validator {
         return errors
     }
 
-    /**
-     * The admitted nickname record keeps one form dismissive.
-     * Full-name, short-form, and dismissive readings cannot be swapped.
-     */
+    // T18de (D72): use pack provenance IDs and hashes for the exact L:284–286 applications.
+    private val NAME_FORM_APPLICATIONS = mapOf(
+        "u25-g-name-form-1" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-1",
+            "prov-t18e-u25-l284-documented-name-form-2",
+            "prov-t18e-u25-l284-documented-name-form-3",
+            "prov-t18e-u25-l284-documented-name-form-4",
+        ),
+        "u25-i-name-form-1" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-5",
+            "prov-t18e-u25-l284-documented-name-form-3",
+            "prov-t18e-u25-l284-documented-name-form-2",
+            "prov-t18e-u25-l284-documented-name-form-4",
+        ),
+        "u25-i-name-form-2" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-6",
+            "prov-t18e-u25-l284-documented-name-form-4",
+            "prov-t18e-u25-l284-documented-name-form-2",
+            "prov-t18e-u25-l284-documented-name-form-3",
+        ),
+        "u25-i-name-form-base" to listOf(
+            "prov-t18e-u25-l284-documented-name-form-7",
+            "prov-t18e-u25-l284-documented-name-form-8",
+            "prov-t18e-u25-l284-documented-name-form-9",
+            "prov-t18e-u25-l284-documented-name-form-10",
+        ),
+    )
+    private val NAME_FORM_RECORD_HASHES = mapOf(
+        "prov-t18e-u25-l284-documented-name-form-1" to
+            "4e4a45295cd16814eadc8812b8cb9badf0124df16ba4297b77d4e55115827e69",
+        "prov-t18e-u25-l284-documented-name-form-2" to
+            "ca85832d84a3944ac3dc0e67c20eb9f82c2e53b97d38a7d0978d8e2beba4b030",
+        "prov-t18e-u25-l284-documented-name-form-3" to
+            "cfde91a2a26d9c43413197677350b089f80f25d6c4c1df19df357e870d9d9707",
+        "prov-t18e-u25-l284-documented-name-form-4" to
+            "72ebc52ab53aa482509f866e61d51b42c89c3541f0370a2ecfb1f740d625af27",
+        "prov-t18e-u25-l284-documented-name-form-5" to
+            "65060267386b8efcfecc82efb6044357d337457acaf2c06a8a68c0631db42d6b",
+        "prov-t18e-u25-l284-documented-name-form-6" to
+            "09ebad1273e0075f96936963ac412598522de640917bd2d4593e1b8231eb7976",
+        "prov-t18e-u25-l284-documented-name-form-7" to
+            "5f50aa8d71ab09288085d64f1d9a884bf49c97bfdc89df71eee00259d1cb57dc",
+        "prov-t18e-u25-l284-documented-name-form-8" to
+            "e70124977db3d82b7a94a929a755d2ae06eea74ee17296c4807347749be5665f",
+        "prov-t18e-u25-l284-documented-name-form-9" to
+            "193d463c68a1ec9b2f47d85e6035daebe8b5403bd5f0d818223e4655bbd20445",
+        "prov-t18e-u25-l284-documented-name-form-10" to
+            "5cc3772e463ef695605f0eb2ab9ac003f234ae83e99e0dedae9b4cbe3da33045",
+    )
+
     private fun documentedNameFormCoherenceErrors(
         pack: V2CurriculumPack,
         id: String,
-        synthesis: V2OriginalSynthesisEvidence?,
         assessed: List<V2CheckItem>,
-    ): List<String> {
-        val errors = mutableListOf<String>()
-        val governedDismissive = pack.provenanceRecords.any {
-            it.itemId == "prov-ex-u25-nickname-rule-2-en" &&
-                it.unitNumber == 25 &&
-                it.sourceId != Phase2Sources.SOURCE_ID &&
-                it.shippedText.isNotBlank()
-        }
-        val applications = synthesis?.applications.orEmpty()
-        fun application(cue: String) = applications.firstOrNull { it.cue == cue }
-        fun item(cue: String) = assessed.firstOrNull { it.promptLetter == cue }
-        val required = mapOf(
-            "\u041c\u0430\u0440\u044e\u043d\u044f" to "full name",
-            "\u041c\u0430\u0448\u0435\u043d\u044c\u043a\u0430" to "short form",
-            "\u0421\u0430\u0448\u043a\u0430" to "dismissive",
-        )
-        if (governedDismissive) {
-            required.forEach { (cue, anchor) ->
-                val reading = item(cue)
-                val stated = application(cue)
-                val answer = reading?.answer.orEmpty()
-                if (stated == null || reading == null || !answer.contains(anchor) || stated.answer != answer) {
-                    errors += "Source capability $id conflicting governed descriptions for $cue"
-                }
-                if (answer == "documented familiar short-form coloring" || stated?.answer == "documented familiar short-form coloring") {
-                    errors += "Source capability $id familiar short-form coloring does not preserve the dismissive reading of \u0421\u0430\u0448\u043a\u0430"
-                }
-                if (reading != null && !reading.feedback.contains(answer)) {
-                    errors += "Source capability $id feedback does not agree with the keyed answer"
-                }
-                if (reading != null && stated != null) {
-                    reading.options.forEachIndexed { index, option ->
-                        if (option == answer) return@forEachIndexed
-                        val rationale = reading.distractorRationales.getOrElse(index) { "" }
-                        if (!rationale.contains(option) || stated.distractors.none { it == option }) {
-                            errors += "Source capability $id distractor rationale does not agree with the competing application"
-                        }
-                    }
-                }
+    ): List<String> = buildList {
+        NAME_FORM_APPLICATIONS.forEach { (itemId, expectedIds) ->
+            val item = assessed.firstOrNull { it.id == itemId }
+            val records = expectedIds.map { expected ->
+                pack.provenanceRecords.firstOrNull { it.itemId == expected }
             }
-            val sashka = item("\u0421\u0430\u0448\u043a\u0430")?.answer
-            val others = listOfNotNull(item("\u041c\u0430\u0440\u044e\u043d\u044f")?.answer, item("\u041c\u0430\u0448\u0435\u043d\u044c\u043a\u0430")?.answer)
-            if (sashka != null && sashka in others) {
-                errors += "Source capability $id swaps the \u0421\u0430\u0448\u043a\u0430 interpretation"
+            val cue = records[0]?.shippedText
+            val key = records[1]?.shippedText
+            val alternatives = records.drop(2).mapNotNull { it?.shippedText }.toSet()
+            val participants = item?.assessment?.relationParticipantIds.orEmpty()
+            if (item == null || cue == null || key == null ||
+                item.promptLetter != cue || item.answer != key ||
+                item.assessment?.relationKind != "STATED_APPLICATION" ||
+                participants.size != expectedIds.size ||
+                participants.take(2) != expectedIds.take(2) ||
+                participants.drop(2).toSet() != expectedIds.drop(2).toSet() ||
+                structureValid(pack, item).isNotEmpty()
+            ) {
+                add("Source capability $id conflicting governed descriptions for ${cue ?: itemId}")
+            }
+            if (item != null && !item.feedback.contains(item.answer)) {
+                add("Source capability $id feedback does not agree with the keyed answer")
+            }
+            if (item != null && item.options.withIndex().any { (index, option) ->
+                    option != key && (!item.distractorRationales.getOrElse(index) { "" }.contains(option) || option !in alternatives)
+                }
+            ) {
+                add("Source capability $id distractor rationale does not agree with the competing application")
             }
         }
-        val rejected = item("an unstudied personal name")
-        val rejectedApplication = application("an unstudied personal name")
-        if (
-            rejected == null ||
-            rejectedApplication == null ||
-            rejected.answer != rejectedApplication.answer ||
-            !rejected.answer.contains("names dictionary") ||
-            rejectedApplication.distractors.none { it.contains("mechanically") }
-        ) {
-            errors += "Source capability $id arbitrary name-form generation is not rejected"
-        }
-        return errors
     }
 
     private val STRUCTURAL_PAGE_RANGE = Regex("""^\d{2,3}-\d{2,3}$""")
@@ -3197,9 +3208,8 @@ internal object V2Validator {
             "diminutive-form-classification" -> BatchBSources.ADMITTED_DIMINUTIVE_FORM_CLASSIFICATION
             else -> return emptyList()
         }
-        if (claim == "completion-over-period" && Phase2Sources.matches(capability)) {
-            return emptyList()
-        }
+        // T18c-1 (owner decision D57a, path B): the legacy Phase 2 synthesis exception for completion-over-period is removed; a
+        // completion capability now clears only through a frozen admission (BatchBSources.ADMITTED_COMPLETION_OVER_PERIOD, empty).
         val admittedRecord = when (claim) {
             "negation-scope" -> BatchBSources.clearsNegationScope(capability, admitted)
             "productive-diminutive" -> BatchBSources.clearsProductiveDiminutive(capability, admitted)
@@ -3345,7 +3355,9 @@ internal object V2Validator {
         ) {
             errors += "Source capability ${capability.id} bounded diminutive recognition does not clear documented-name-form"
         }
-        if (capability.supportedClaim == "productive-diminutive" && capability.sourceHash == Phase2Sources.NAME_FORM.sourceHash) {
+        if (capability.supportedClaim == "productive-diminutive" &&
+            capability.sourceHash in setOf(Phase2Sources.NAME_FORM.sourceHash, Phase2Sources.RETIRED_NAME_FORM_SYNTHESIS_HASH)
+        ) {
             errors += "Source capability ${capability.id} documented name-form evidence does not clear productive-diminutive"
         }
         if (capability.supportedClaim == "productive-clock-time" &&
@@ -3574,6 +3586,23 @@ internal object V2Validator {
         answer: V2ProvenanceRecord,
         distractors: List<V2ProvenanceRecord>,
     ): String? {
+        val admission = Phase2Sources.NAME_FORM
+        if (cue.objectiveId == admission.objectiveId &&
+            cue.unitNumber == admission.unitNumber && cue.sourceId == Phase2Sources.NAME_FORM_SOURCE &&
+            cue.sourceRevision == Phase2Sources.NAME_FORM_REVISION && cue.sourceRecordId == admission.recordId &&
+            cue.sourceHash == admission.sourceHash
+        ) {
+            val expected = NAME_FORM_APPLICATIONS.values.firstOrNull { it[0] == cue.itemId } ?: return ""
+            if (answer.itemId != expected[1] || distractors.isEmpty() ||
+                distractors.any { it.itemId !in expected.drop(2) }
+            ) return ""
+            return if ((listOf(cue, answer) + distractors).all {
+                    it.objectiveId == admission.objectiveId && it.unitNumber == admission.unitNumber &&
+                        sameFrozenSpan(cue, it) && displayedInFrozen(it) &&
+                        sha256(it.shippedText) == NAME_FORM_RECORD_HASHES[it.itemId]
+                }
+            ) "STATED_APPLICATION" else ""
+        }
         val table = STATED_APPLICATIONS[cue.originalSourceText] ?: return null
         val spec = table[cue.shippedText] ?: return ""
         val keyed = spec.first
@@ -6314,12 +6343,25 @@ internal object V2Validator {
         }
     }
 
+    private fun sourceRequirements(pack: V2CurriculumPack, unitNumber: Int): List<RequiredSourceCapability> {
+        val required = REQUIRED_SOURCE_CAPABILITIES[unitNumber].orEmpty()
+        // T18c-1 (D57a, D58b): the retired objective gates only packs that explicitly contain it.
+        val completion = Phase2Sources.COMPLETION
+        return if (unitNumber == completion.unitNumber &&
+            pack.unit(unitNumber)?.objectives?.any { it.id == completion.objectiveId } == true
+        ) {
+            required + RequiredSourceCapability(completion.objectiveId, completion.claim)
+        } else {
+            required
+        }
+    }
+
     /** A claim is resolved only when a defect-free capability names that claim. Keyword text is not evidence. */
     internal fun unresolvedRequiredSourceCapabilities(
         pack: V2CurriculumPack,
         unitNumber: Int,
     ): List<SourceCapabilityRequirement> {
-        return REQUIRED_SOURCE_CAPABILITIES[unitNumber].orEmpty().filter { requirement ->
+        return sourceRequirements(pack, unitNumber).filter { requirement ->
             pack.sourceCapabilities.none { capability ->
                 capability.unitNumber == unitNumber &&
                     capability.objectiveId == requirement.objectiveId &&
