@@ -244,6 +244,7 @@ MEDIUM and LOW findings for those units are fixed or given a written disposition
 
 | ID | Type | Task | Done when | Needs | Status |
 |---|---|---|---|---|---|
+| T-VAL-1b-1 | CODEX | Bind Units 1–10 learner Russian to frozen sources (D62f, D80). | Exact-commit CI passes. | T19f-2 | DONE-pending-CI — 5bcc1e49f. Rerun: 4,611 frozen, zero synthesis-only or stress-only differences, six D80b alphabet-group exceptions. Local guards: 412 passed, 0 failed, 1 physical reboot skip. |
 | T20 | CODEX | Pre-audit readiness. Turn the A2-23, A2-24 and A2-26 checks from report mode to failing mode. Disposition every CC and IA finding in audit/FINDINGS_DISPOSITION.csv. Build the final-audit bundle at audit/final-curriculum-audit/ (A2-12). | Checks in failing mode pass. Bundle committed. | T14-A, T19-A | TODO |
 | T21 | STOP-CLAUDE | Final curriculum audit of Units 1–30. Owner gives Claude the repo and commit. Claude's report goes to audit/final-curriculum-audit/REPORT.md. | Report committed | T20 | TODO |
 | T22 | CODEX | Fix every finding in REPORT.md. List the changed records in audit/final-curriculum-audit/DELTA_SCOPE.md. | All findings fixed or dispositioned. CI passes. | T21 | TODO |
