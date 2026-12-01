@@ -78,14 +78,20 @@ class TypedKeyCitationTest {
     }
 
     @Test fun firstLetterCaseOnlyWhereThePromptAsksForAQuestionWord() {
-        // D42a: the capitalized Unit 5 question words cite lowercase OpenRussian cells; only the first letter's case differs.
+        // T-VAL-1b-1 (D80d): the live Unit 5 keys now match the lowercase frozen cells. Plant D42a's case variant.
         val kuda = pack.item("u5-i-type-kuda")!!
         assertEquals("Type the question word that has this meaning.", kuda.prompt)
         assertTrue(V2Validator.typedKeyCitationErrors(pack, kuda).isEmpty())
-        // The same key under any other prompt fails.
-        assertTrue(V2Validator.typedKeyCitationErrors(pack, kuda.copy(prompt = "Type the word that has this meaning.")).isNotEmpty())
-        // A difference beyond the first letter's case fails (all capitals; a lost stress mark).
         val record = pack.provenanceRecords.single { it.itemId == kuda.keyCitation }
+        val capitalized = kuda.answer.replaceFirstChar { it.uppercaseChar() }
+        val withCapitalized = pack.copy(provenanceRecords = pack.provenanceRecords.map {
+            if (it.itemId == record.itemId) it.copy(shippedText = capitalized) else it
+        })
+        val variant = kuda.copy(answer = capitalized)
+        assertTrue(V2Validator.typedKeyCitationErrors(withCapitalized, variant).isEmpty())
+        // The same key under any other prompt fails.
+        assertTrue(V2Validator.typedKeyCitationErrors(withCapitalized, variant.copy(prompt = "Type the word that has this meaning.")).isNotEmpty())
+        // A difference beyond the first letter's case fails (all capitals; a lost stress mark).
         val shouting = kuda.answer.uppercase()
         val p = pack.copy(provenanceRecords = pack.provenanceRecords.map { if (it.itemId == record.itemId) it.copy(shippedText = shouting) else it })
         assertTrue(V2Validator.typedKeyCitationErrors(p, kuda.copy(answer = shouting)).isNotEmpty())
@@ -101,11 +107,10 @@ class TypedKeyCitationTest {
     }
 
     @Test fun everyAcceptedAnswerMeetsTheKeyRule() {
-        // D46b audit: the only accepted answers other than a key are the four unstressed Unit 5 question words, each an exact
-        // frozen OpenRussian cell (first-letter case under the question-word prompt). No shipped item accepts an uncited form.
+        // T-VAL-1b-1 (D80d): capitalized alternate forms -> lowercase forms from the frozen OpenRussian cells.
         val extra = typed.flatMap { i -> i.typedAnswerKey!!.acceptedAnswers.filter { it != i.answer }.map { i.id to it } }
-        assertEquals(listOf("u5-i-type-kuda" to "Куда", "u5-i-type-otkuda" to "Откуда", "u5-i-type-skolko" to "Сколько",
-            "u5-i-type-kakoy" to "Какой"), extra)
+        assertEquals(listOf("u5-i-type-kuda" to "куда", "u5-i-type-otkuda" to "откуда", "u5-i-type-skolko" to "сколько",
+            "u5-i-type-kakoy" to "какой"), extra)
         for ((id, answer) in extra) {
             val item = pack.item(id)!!
             assertEquals(setOf(answer), item.acceptedAnswerCitations.keys)
@@ -118,7 +123,7 @@ class TypedKeyCitationTest {
             acceptedAnswerCitations = citations)
         // Probes: an uncited extra form; a wrong form cited to a real record; a form cited to a record that ships other text;
         // a citation to a content-audit record; the citation removed from a shipped variant; a stray citation.
-        val otherForm = "Откуда"
+        val otherForm = "откуда"
         val otkudaCell = pack.item("u5-i-type-otkuda")!!.acceptedAnswerCitations.getValue(otherForm)
         val synthesis = pack.provenanceRecords.first { it.sourceId == "src-content-audit-research" }.itemId
         val probes = listOf(
@@ -127,15 +132,15 @@ class TypedKeyCitationTest {
             acceptAlso("Кудаа", kuda.acceptedAnswerCitations + ("Кудаа" to otkudaCell)),
             acceptAlso("Кудаа", kuda.acceptedAnswerCitations + ("Кудаа" to synthesis)),
             kuda.copy(acceptedAnswerCitations = emptyMap()),
-            kuda.copy(acceptedAnswerCitations = kuda.acceptedAnswerCitations + ("Куда́" to kuda.keyCitation!!)),
+            kuda.copy(acceptedAnswerCitations = kuda.acceptedAnswerCitations + (kuda.answer to kuda.keyCitation!!)),
             kuda.copy(acceptedAnswerCitations = kuda.acceptedAnswerCitations + ("Куды" to otkudaCell)),
         )
         for (probe in probes) {
             assertTrue(probe.toString(), V2Validator.typedKeyCitationErrors(with(probe), probe).isNotEmpty())
             assertTrue(citationErrors(with(probe), probe.id).isNotEmpty())
         }
-        // The same answer under another prompt loses the first-letter allowance and fails too.
-        assertTrue(V2Validator.typedKeyCitationErrors(pack, kuda.copy(prompt = "Type the word that has this meaning.")).isNotEmpty())
+        // The exact lowercase source text also passes under an ordinary prompt.
+        assertTrue(V2Validator.typedKeyCitationErrors(pack, kuda.copy(prompt = "Type the word that has this meaning.")).isEmpty())
         assertTrue(V2Validator.typedKeyCitationErrors(pack, kuda).isEmpty())
     }
 
