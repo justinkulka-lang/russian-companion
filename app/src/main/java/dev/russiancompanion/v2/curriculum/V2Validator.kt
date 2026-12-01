@@ -3593,8 +3593,10 @@ internal object V2Validator {
             return if (Unit26PostalNotation.statedApplication(cue, answer, distractors)) "STATED_APPLICATION" else ""
         }
         // T19b (D75b): the live stress checks recognize distinct attested headwords.
-        // The cue transformation is the marker. Same-word stress contrast stays on the historical capability.
-        if (cue.transformation == "t19b attested selection" && cue.synthesis == null) {
+        // Same-word stress contrast stays on the historical capability.
+        if (cue.unitNumber == 27 && cue.objectiveId == "obj-u27-stress" &&
+            cue.transformation == "t19b attested selection" && cue.synthesis == null
+        ) {
             val attested = hasCyrillic(answer.shippedText) &&
                 distractors.isNotEmpty() &&
                 distractors.all { hasCyrillic(it.shippedText) } &&

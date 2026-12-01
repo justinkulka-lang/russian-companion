@@ -188,3 +188,6 @@ A2-26,Unit 29 learner text,FIXED,T19f,,2026-12-01,Block 6 close-out scrubbed pro
 A2-23,Unit 30 checked items,FIXED,T19e,,2026-11-30,"23 required checks, including 8 typed (34.8%). Dictionary label checks 4-5 retired under D17b OWNER_ACCEPTED."
 A2-26,Unit 30 learner text,FIXED,T19f,,2026-12-01,Block 6 close-out scrubbed provenance/activation wording from Unit 30 learner fields and mappingNote; exact CA coverage retained.
 C17,Unit 27 content-audit teaching-card voice park,FIXED,T19f,,2026-12-01,Park cleared under D78a. No research-note-bound records edited in place.
+WC004,Unit 27 present passive and Unit 30 dictionary source fidelity,FIXED,T19f-2,,2026-12-01,Frozen stress restored in Unit 27 teaching and Unit 30 dictionary feedback. OpenRussian nouns.csv row 32 supplies the single table sense. Unit 30 retains 23 checked and 8 typed.
+A2-26,Units 27 and 30 learner voice cross-review,FIXED,T19f-2,,2026-12-01,Removed the cited assessment and mapping commentary. D78a replacement records bind the new learner text to frozen evidence.
+IA016,Unit 27 attested selection scope,FIXED,T19f-2,,2026-12-01,V2Validator limits the marker to Unit 27 and obj-u27-stress; Unit27RemainingInstructionTest checks both boundaries.
