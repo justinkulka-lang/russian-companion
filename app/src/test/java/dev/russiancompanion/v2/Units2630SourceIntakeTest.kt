@@ -104,8 +104,8 @@ class Units2630SourceIntakeTest {
         28 to "d5eddf1ddd28dd9e6f8c22df14d4c3a828312b8a04a1d252f822405eca743266",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
-        // T19f-2: 6c4f4d56 -> 724102db after the exact source and wording corrections.
-        30 to "724102dbd0ba8de0c613bce7f2f379106e9b39b2b97ac1da7531d8de630ed048",
+        // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
+        30 to "c8f0d3985bc61165790f2040eac2e9efb366ccd112ba940a4f7dd09779d21146",
     )
 
     private val preservedMappingDigests = mapOf(
