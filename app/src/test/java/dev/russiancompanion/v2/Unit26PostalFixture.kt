@@ -3,7 +3,11 @@ package dev.russiancompanion.v2
 import dev.russiancompanion.v2.curriculum.Unit26PostalNotation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.curriculum.V2SourceCapability
+import dev.russiancompanion.v2.curriculum.V2Validator
+import dev.russiancompanion.v2.curriculum.correctedCapabilityDefects
 import dev.russiancompanion.v2.curriculum.unit
+import org.junit.Assert.assertEquals
 import java.util.zip.GZIPInputStream
 
 /** The old Unit 26 postal records from 99cac438a, for D75a mutation tests. */
@@ -11,6 +15,24 @@ internal object Unit26PostalFixture {
     private val legacy by lazy {
         val input = checkNotNull(javaClass.getResourceAsStream("/unit26-postal-pre-d75.json.gz"))
         V2PackLoader.parse(GZIPInputStream(input).bufferedReader().use { it.readText() })
+    }
+
+    fun assertHistoricalIntake(pack: V2CurriculumPack, capability: V2SourceCapability) {
+        // T-VAL-1c (D62f): zero intake defects -> four checks lack frozen Russian coverage.
+        val uncovered = listOf("u26-i-postal-1", "u26-i-postal-2", "u26-i-postal-6", "u26-i-postal-11")
+        assertEquals(
+            uncovered.map { "Source capability ${capability.id} corrected intake has an invalid independent application $it" },
+            correctedCapabilityDefects(pack, capability),
+        )
+        val records = pack.provenanceRecords.associateBy { it.itemId }
+        pack.items.filter { it.objectiveId == capability.objectiveId }.forEach { item ->
+            val participants = item.assessment!!.relationParticipantIds.map(records::getValue)
+            assertEquals(
+                item.id,
+                "STATED_APPLICATION",
+                V2Validator.classifyRelation(participants[0], participants[1], participants.drop(2)),
+            )
+        }
     }
 
     fun plant(pack: V2CurriculumPack): V2CurriculumPack {
