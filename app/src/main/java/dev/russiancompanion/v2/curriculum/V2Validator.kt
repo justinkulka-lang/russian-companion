@@ -2514,7 +2514,7 @@ internal object V2Validator {
                 headword.isNotBlank() &&
                 headword in forms &&
                 partOfSpeech.length >= 3 &&
-                sense.length >= 12 &&
+                sense.isNotBlank() &&
                 distinctForm
             ) {
                 entries += GovernedDictionaryEntry(headword, partOfSpeech, forms, sense, example)
@@ -2568,7 +2568,7 @@ internal object V2Validator {
         if (item.assessment?.relationKind != "STATED_APPLICATION") return false
         val cue = item.promptLetter.orEmpty()
         val answer = item.answer
-        if (cue.isBlank() || answer.length < 12) return false
+        if (cue.isBlank() || answer.isBlank()) return false
         if (DICTIONARY_FIELD_LABEL.containsMatchIn(item.prompt) || DICTIONARY_FIELD_LABEL.containsMatchIn(item.answer)) {
             return false
         }

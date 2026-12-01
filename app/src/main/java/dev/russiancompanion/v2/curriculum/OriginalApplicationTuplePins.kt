@@ -6,7 +6,7 @@ import java.security.MessageDigest
 internal object OriginalApplicationTuplePins {
     private const val READING_APPLICATIONS = "4ed073a55bb09c7ce9317b0d3a38ad4394c7f2c7f1da796c5b67e827fe2d0f82"
 
-    private const val DICTIONARY_APPLICATIONS = "94c3b6da1505f6c48d832fd39d2b477b5f9e0175991db7e1e3c73f4a6043aa29"
+    private const val DICTIONARY_APPLICATIONS = "6aae63e675b539b2952b7a570b416a593b0c442e7102bdb6878512cb248c7a9c"
 
     // T18c-1 (owner decision D57a, path B): the completion application tuple pin is removed with obj-u23-completion.
 

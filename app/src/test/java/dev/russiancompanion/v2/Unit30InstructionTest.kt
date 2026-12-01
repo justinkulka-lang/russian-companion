@@ -38,8 +38,11 @@ class Unit30InstructionTest {
         assertEquals("DEVELOPMENT",p.unit(30)!!.installState)
     }
     @Test fun pendingInstructionAndProductionValidationRemainValid() {
-        val p=pack();val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
-        assertEquals(76,records.size);records.forEach { assertContentAuditResearch(it) }
+        val p=pack();        // T19e (D78a): stale prov-ca-u30-instruction-* whose shipped text no longer ships were
+        // retired; new English is covered by prov-ca-t19e-*. Old 76 -> 48 after T19e rebuild; 48 -> 47 after one more stale instruction host retirement.
+        val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
+        assertEquals(47,records.size);records.forEach { assertContentAuditResearch(it) }
+        assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19e-") && it.unitNumber == 30 })
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok)
     }
     private fun lesson(id:String)=pack().unit(30)!!.sessions.single { it.id==id }.steps.filter { it.kind=="TEACH" }.joinToString("\n") { it.body }

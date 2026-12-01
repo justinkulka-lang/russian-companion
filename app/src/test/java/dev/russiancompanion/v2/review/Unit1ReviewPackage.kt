@@ -140,7 +140,9 @@ internal const val UNITS_1_30_T18DE_D72_CURRICULUM_COMMIT = "043160ff738510faca6
 // T19b (D78a): dbdc5d56 -> ecbd2a72 after Unit 27 claim removal and content-audit rewrite.
 // T19b selection-boundary fix: ecbd2a72 -> 85501dd7 after Unit 27 selection-record retype.
 // T19d (D77d): 85501dd7 -> a3164282 after Unit 29 finish.
-internal const val UNITS_1_30_T19A_CURRICULUM_COMMIT = "a3164282c3e185db0678bcd90df5f48ab9756f5b"
+// T19e (D77e): a3164282 -> 508c91ba after Unit 30 finish.
+// T19e (D77e): rem/teach + mappingNote coverage provenance pin.
+internal const val UNITS_1_30_T19A_CURRICULUM_COMMIT = "490beeb318a1e365e3caf65b8092a5498b25de8d"
 
 // T15a Unit 6 (A2-23/24/26): Unit 6 binds here; earlier pins stay historical.
 internal const val UNIT6_T15A_CURRICULUM_COMMIT = "454c1d94c0ba61cb3713269de6c3a49421786128"

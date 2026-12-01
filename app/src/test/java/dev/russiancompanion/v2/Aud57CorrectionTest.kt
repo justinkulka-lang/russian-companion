@@ -49,11 +49,11 @@ class Aud57CorrectionTest {
         assertTrue(dictionary.exactSpan.contains("Headword стол"))
         assertTrue(dictionary.exactSpan.contains("Part of speech noun"))
         assertTrue(dictionary.exactSpan.contains("Forms стол, стола, столу, столом, столе"))
-        assertTrue(dictionary.exactSpan.contains("Sense a piece of furniture with a flat top"))
-        assertTrue(dictionary.exactSpan.contains("Example Книга лежит на столе."))
+        assertTrue(dictionary.exactSpan.contains("Sense table, desk, board; diet, cooking, cuisine; department, section"))
+        assertTrue(dictionary.exactSpan.contains("Example Книга и вещи лежат на столе."))
         assertTrue(dictionary.exactSpan.contains("Headword стоять"))
         assertTrue(dictionary.exactSpan.contains("Part of speech verb"))
-        assertTrue(dictionary.exactSpan.contains("Sense remaining upright on a base"))
+        assertTrue(dictionary.exactSpan.contains("Sense stand"))
         val complete = history.items.single { it.id == "u26-i-postal-11" }
         assertEquals("COMPLETE_GOVERNED_ADDRESS", complete.assessment!!.testedFeature)
         assertTrue(complete.answer.contains("locality"))
@@ -123,8 +123,8 @@ class Aud57CorrectionTest {
             pack,
             "dictionary-use",
             pack.sourceCapabilities.single { it.supportedClaim == "dictionary-use" }.exactSpan
-                .replace("Sense a piece of furniture with a flat top", "Sense a flat board used for meals")
-                .replace("Sense remaining upright on a base", "Sense moving from one place to another"),
+                .replace("Sense table, desk, board; diet, cooking, cuisine; department, section", "Sense a flat board used for meals")
+                .replace("Sense stand", "Sense moving from one place to another"),
         )
         assertTrue(errors(swappedSense), errors(swappedSense).contains("field-label recall does not clear dictionary-use"))
         assertTrue(unresolved(swappedSense, 30).contains("dictionary-use"))
@@ -140,9 +140,9 @@ class Aud57CorrectionTest {
         assertTrue(unresolved(swappedHeadword, 30).contains("dictionary-use"))
 
         var swappedAnswer = pack()
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-1", "remaining upright on a base")
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-2", "a piece of furniture with a flat top")
-        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-3", "the example uses remaining upright on a base")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-1", "stand")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-2", "table, desk, board; diet, cooking, cuisine; department, section")
+        swappedAnswer = pointAnswer(swappedAnswer, "u30-i-dictionary-3", "stand")
         val found = errors(swappedAnswer)
         assertTrue(found, found.contains("field-label recall does not clear dictionary-use"))
         assertTrue(unresolved(swappedAnswer, 30).contains("dictionary-use"))

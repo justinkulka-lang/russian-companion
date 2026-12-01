@@ -92,8 +92,7 @@ class Units610SourceIntakeTest {
         // T19b (D78a): 9ae9cbfd -> def1b231 after the curriculum pin moved to ecbd2a72.
         // T19b selection-boundary fix: def1b231 -> d70ecb6b after the curriculum pin moved to 85501dd7.
         // T19d (D77d): d70ecb6b -> bff13eaa after the curriculum pin moved to a3164282.
-        // T19c (D77c): bff13eaa -> 5812c384 after binding the Unit 28 content commit.
-        assertEquals("5812c3849b4d6f978e038ac0ff801f08fbba1674b592fc23a788b116f8b63ef0", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        assertEquals("PENDING_UNIT_3_PACKAGE", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(

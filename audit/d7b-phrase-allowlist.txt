@@ -1,5 +1,0 @@
-30 | ex-u30-dictionary-1.display | Книга лежит на столе | UNATTESTED
-30 | u30-dictionary-remediate.body | Книга лежит на столе | UNATTESTED
-30 | u30-dictionary-teach-1.body | Книга лежит на столе | UNATTESTED
-30 | u30-i-dictionary-3.promptLetter | Книга лежит на столе | UNATTESTED
-30 | u30-i-dictionary-4.promptLetter | сущ | UNATTESTED

@@ -34,8 +34,10 @@ class Unit30LanguageCorrectionTest {
                 assertEquals(V2ObjectiveState.DEMONSTRATED_IN_APP_CHECKS, objectiveState(o,store.v2LearnerView(),p))
             }
             val names = p.unit(30)!!.objectives.single { it.id == "obj-u30-letter-names" }
+            // T19e (D77e): closed letter-name checks stay бэ/вэ; typed letter-name recalls (u30-i-type-*) are additional A2-23 items.
+            val closedNames = names.checkItemIds.map { p.item(it)!! }.filter { !it.kind.startsWith("TYPED") }
             assertTrue("Independent names must be Russian names of shown letters, without English table equivalents",
-                names.checkItemIds.all { p.item(it)!!.answer in setOf("бэ","вэ") && p.item(it)!!.promptLetter in setOf("Б","В") })
+                closedNames.isNotEmpty() && closedNames.all { it.answer in setOf("бэ","вэ") && it.promptLetter in setOf("Б","В") })
             val abbreviation = p.unit(30)!!.objectives.single { it.id == "obj-u30-abbrev-examples" }
             assertTrue(abbreviation.checkItemIds.all { p.item(it)!!.assessment!!.testedFeature == "ABBREVIATION_TREATMENT" })
         }

@@ -24,7 +24,8 @@ class RationaleQualityBoundaryTest {
     }
 
     @Test fun rejectedReadingRestatementMustNotBePresentedAsAnExplanation() {
-        // T19c (D70): live Unit 27 wording -> a planted instance of the retired template.
+        // T19c integration: the live Unit 27 rationale follows the T19e rewrite. The retired
+        // restatement stays on a fixture and must still fall back to the reference.
         val live = pack.item("u27-g-stress-1")!!
         val wrong = live.options.first { it != live.answer }
         val retired = "Rejected reading: $wrong"

@@ -96,9 +96,12 @@ class Units2630SourceIntakeTest {
         26 to "eeca1f158b3a9d5f26942e5ad3b4edb4b754b694fed25f39ab77844c0e164c1c",
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
-        27 to "b6640a02fb730196c0b877668750473b9ed5fab2b0bf1045f375c12f9cfcdfb0",
-        // T19c (D77c, D78a): unpinned -> frozen timing applications and taught form recall.
+        // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
+        27 to "2ab81f628f51c3d377fba5609d992920db906eacff0665ae956c69825f15a546",
+        // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         28 to "d5eddf1ddd28dd9e6f8c22df14d4c3a828312b8a04a1d252f822405eca743266",
+        // T19c integration: unpinned -> 9c8b7ce8.
+        30 to "9c8b7ce8a61ab2e88cf479a82f6d5ba38e1386da41d7de32c820fd9f11cc5e27",
     )
 
     private val preservedMappingDigests = mapOf(
