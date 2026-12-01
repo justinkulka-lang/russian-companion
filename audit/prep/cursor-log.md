@@ -129,3 +129,21 @@ Content/rebuild through rem/teach: `2c7eb070`…`490beeb3`; pins/digests `611ee4
 - C37. Pins: selections 3063 / historical 2866; allowlist 25 (UNATTESTED 12, COMPOSED 13); phrase failures 25; curriculum pin `490beeb3`; Unit 3 review digest `a57612c6…`; release `sourceDigest` `7852cc76…`. MappingNote uses `PENDING_CURRICULUM_REVIEWER` token; activation sentence retained.
 - C20. Cleared by C32–C34 (no longer parked).
 - C17. Still parked (Unit 27 learner-voice teaching-card cleanup). Not cleared by this task.
+
+## T19f Block 6 C17 + A2-26 close-out — 2026-12-01 — DONE-pending-CI (D78a)
+
+PR tip `cursor/block6-units-26-30` = `0d36a407` (fast-forward from `wip/t19f`). PR #68 stays draft; not merged to main.
+
+C17 cleared: Unit 27 teaching cards rewritten in plain learner English (D78a); stale `prov-ca-*` retired (no in-place research-note edits); `prov-ca-t19f-*` coverage added with exact shipped text. Units 29–30 mappingNotes and remaining provenance narration scrubbed so WidenedLearnerVoiceLintTest blocks Units 1–30 with no exceptions. Restored Unit 29 `ca-rule-context:u29-i-punctuation-*` pins after an over-aggressive scrub (fix-once).
+
+Final A2-23 checked/typed: 26 25/10, 27 20/9, 28 20/14, 29 29/9, 30 23/8.
+
+OWNER_ACCEPTED retirements in Block 6: D75a (Unit 26 postal-address conventions → S2); D75b (Unit 29 unfrozen punctuation after/pronoun/cause/terminal); D17b (Unit 30 dictionary 4–5); D77e (Unit 30 short-gloss length gates).
+
+Local GUARD SUITE first run: 368 tests, 3 failed, 1 skipped. Failures were Unit28/Unit30 cumulative-review UI probes still expecting "The retained …" and Unit29PunctuationContextRegressionTest missing restored rule-context records. Fix-once: retargeted UI probes; restored four `ca-rule-context` records; re-pinned. Retest of those classes + ReleaseSourceDigest/Units610/Units2630/WidenedLearnerVoice/ContentAuditCorrection: 105 tests, 0 failed.
+
+Full suite `./gradlew testDebugUnitTest --quiet --no-daemon` under `timeout 5400`: hung/timed out with no completed report; rely on CI. Pins: curriculum `f10db07c`; Unit 27 digest `6351dc65…`; Unit 30 digest `6c4f4d56…`; Unit 3 review package `158e0cf3…`; release `sourceDigest` `edf011dc…`.
+
+- C17. Cleared.
+- C38. D78a Block 6 voice close-out: Units 1–30 lint blocking, zero exceptions.
+- C39. Over-scrub of Unit 29 punctuation rule-context CA records restored from tip `037b0d5e` (fix-once).
