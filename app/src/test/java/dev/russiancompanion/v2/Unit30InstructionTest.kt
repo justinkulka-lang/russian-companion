@@ -41,8 +41,10 @@ class Unit30InstructionTest {
         val p=pack();        // T19e (D78a): stale prov-ca-u30-instruction-* whose shipped text no longer ships were
         // retired; new English is covered by prov-ca-t19e-*. Old 76 -> 48 after T19e rebuild; 48 -> 47 after one more stale instruction host retirement.
         val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
-        assertEquals(47,records.size);records.forEach { assertContentAuditResearch(it) }
+        assertEquals(46,records.size) // T19f D78a: old -> new 47 -> 46 after retiring CA rows whose shipped text left the pack
+        records.forEach { assertContentAuditResearch(it) }
         assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19e-") && it.unitNumber == 30 })
+        assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19f-") && it.unitNumber == 30 })
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok)
     }
     private fun lesson(id:String)=pack().unit(30)!!.sessions.single { it.id==id }.steps.filter { it.kind=="TEACH" }.joinToString("\n") { it.body }
