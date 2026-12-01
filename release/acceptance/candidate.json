@@ -8,7 +8,7 @@
   "applicationId": "dev.russiancompanion",
   "versionName": "2.0.0-dev",
   "versionCode": 5,
-  "sourceDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sourceDigest": "4db7c84a964bfc6907ec927557a4031f48610452c269a1b01a393208a5e07695",
   "doNotRebuildForHashMatch": false,
   "artifact": {
     "status": "NOT_RECORDED"

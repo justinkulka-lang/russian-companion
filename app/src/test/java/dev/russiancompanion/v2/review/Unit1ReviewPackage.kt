@@ -281,10 +281,14 @@ internal const val UNIT5_T15N1_CURRICULUM_COMMIT = "792344b957ad174cebc1e9907411
 
 internal const val UNITS_1_30_T19C_CURRICULUM_COMMIT = "cf06337fdd8c7ad1ab021cb59af23d77d7bfd974"
 
+internal const val UNITS_1_30_T19C_INTEGRATION_CURRICULUM_COMMIT = "9600ba4e7f649c1200490b24af991a01b8b9b565"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
-    if (unitNumber in 1..30) UNITS_1_30_T19C_CURRICULUM_COMMIT
+    // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
+    if (unitNumber in 1..30) UNITS_1_30_T19C_INTEGRATION_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_T19C_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T19A_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T18DE_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T18E_CURRICULUM_COMMIT
