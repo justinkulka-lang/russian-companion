@@ -108,3 +108,24 @@ Content/rebuild commits: `2a16a522`, `c0939fec`; pins/digests `a3164282`…`3f51
 - C29. Anna register/reading scrubbed; live register/reading rebound to phase3 on G:2169 `Пообедав` pair and V:47 Pavel routine; READING features `GREW_TIRED_OF_WRITING` / `RESTING_AND_READING` / `RESUMED_WRITING`.
 - C30. D78a: retired stale `prov-ca-*` for changed English; added `prov-ca-t19d-*` coverage with exact shipped text. English options/cues as formatting/labels (T19b shape); selections whole-word.
 - C31. Pins: Unit 29 digest `a7ebe370…`; selections 3069 / historical 2872; allowlist 64→30 (UNATTESTED 17, COMPOSED 13); curriculum pin `a3164282`; Unit 3 review digest `bff13eaa…`; release `sourceDigest` `64df99ca…`. Phase3 STRESS kept at `e4dad2bc…` for parked C17 synthesis provenance; Aud57 live stress/comprehension digests pointed at frozen live claims.
+
+## T19e Unit 30 — 2026-11-30 — DONE-pending-CI (D77e, D78a)
+
+PR tip `cursor/block6-units-26-30` = `e9650aff` (fast-forward from `5759d4ed`). `wip/t19e` matches. PR #68 stays draft; not merged; Unit 28 not started.
+
+STEP 0 (CI): RationaleQualityBoundaryTest fixed in content (Unit 27 restatement rationales rewritten to explain). Aud57 / Phase3 / Units2630StructuralMapping retargeted per D70 where live items changed.
+
+A2-23: 23 checked, 8 typed (34.8%). A2-24: zero. A2-26: zero widened lint hits with Units 1–30 blocking; Unit 27 C17 cards remain parked/excepted. Binder `binder-u30-letter-names-dictionary`; tutor `tutor-u30-letter-names-dictionary`. Book page range unchanged (plain hyphen).
+
+Local GUARD SUITE (+ Rationale/Aud57/Phase3/Units2630StructuralMapping + all Unit30*Test) green on `eb9370df` / tip `e9650aff`: 278 tests, 0 failed.
+
+Content/rebuild through rem/teach: `2c7eb070`…`490beeb3`; pins/digests `611ee48a`…`eb9370df`; queue `e9650aff`.
+
+- C32. D77e glosses: short English dictionary senses rewritten in plain English to meet length; no Russian changes. Sense-length gate for dictionary-use accepted via FINDINGS D77e (OpenRussian N:32 / V:885).
+- C33. D75b/D17b: retired `u30-i-dictionary-4/5` (POS_LABEL / FORMS_ROW); no frozen-supported semantic redesign available. Kept in guided practice for Aud57 connectedToObjective where needed.
+- C34. A2-26: removed 98 governance hits from content-audit teaching cards; retired assessment-commentary cards; kept real learner instructions. Rem/teach bodies realigned so rem ≠ teaches.
+- C35. D78a: retired stale `prov-ca-*` for changed English; added `prov-ca-t19e-*` with exact shipped text (including rem/teach coverage and mappingNote). English options/cues as formatting/labels, never selection.
+- C36. A2-23 typed letter-name recalls `u30-i-type-0..7` from prep frozen candidates; closed бэ/вэ contrast checks retained.
+- C37. Pins: selections 3063 / historical 2866; allowlist 25 (UNATTESTED 12, COMPOSED 13); phrase failures 25; curriculum pin `490beeb3`; Unit 3 review digest `a57612c6…`; release `sourceDigest` `7852cc76…`. MappingNote uses `PENDING_CURRICULUM_REVIEWER` token; activation sentence retained.
+- C20. Cleared by C32–C34 (no longer parked).
+- C17. Still parked (Unit 27 learner-voice teaching-card cleanup). Not cleared by this task.
