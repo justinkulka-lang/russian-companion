@@ -111,8 +111,8 @@ class SelectionWordBoundaryRuleTest {
         // T19e (D77e): 3069 -> 3063 after Unit 30 dictionary provenance rebuild.
         assertEquals(3063, selections.size)
         // T19d: 2857 -> 2872 (fifteen Unit 29 selection records)
-        // T19e may also move the historical subset; keep live count assertion below.
-        assertEquals(2872, selections.count {
+        // T19e (D77e): 2872 -> 2866 after Unit 30 dictionary provenance rebuild.
+        assertEquals(2866, selections.count {
             !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&

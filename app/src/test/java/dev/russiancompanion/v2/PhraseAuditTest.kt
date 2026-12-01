@@ -81,7 +81,8 @@ class PhraseAuditTest {
         // T19a (D75a): 115 -> 103 detected phrase failures after the Unit 26 postal removals.
         // T19b (D77b): 103 -> 63 after Unit 27 allowlist shrink.
         // T19d: 63 -> 29 after Unit 29 Anna allowlist rows left.
-        assertEquals(29, failures.size)
+        // T19e (D17b/D77e): 29 -> 25 after Unit 30 dictionary rebuild.
+        assertEquals(25, failures.size)
         assertTrue(fields.map { it.unit }.toSet().containsAll((1..30).toSet()))
     }
 

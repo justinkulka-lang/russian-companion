@@ -78,7 +78,7 @@ class OptionPresentationTest {
                 // T15h: u10-i-absence-5 stores its answer first (376 -> 377); displays still disperse (checked below).
                 // T15i: the retired u7-i-manner-4 stored its answer first (377 -> 376).
                 // T17f: u17-i-age-2, which stored its answer first, is a typed check with no options (376 -> 375; CC028, D50c/D50f).
-                assertEquals(361, displays.count { (item, _) -> item.options.firstOrNull() == item.answer }) // T19d: 365 -> 361
+                assertEquals(359, displays.count { (item, _) -> item.options.firstOrNull() == item.answer }) // T19d: 365 -> 361 // T19e (D77e): 361 -> 359
             }
             displays.forEach { (item, order) ->
                 assertEquals(item.id, item.options.sorted(), order.sorted())
