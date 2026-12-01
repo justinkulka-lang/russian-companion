@@ -72,3 +72,4 @@ One entry per task. See interim-pm-authority.md.
 - Regenerated the catalog mirrors, typed citations, Cyrillic registry, curriculum and unit pins, audio manifest and candidate source digest. The merged pack has 933 items, 723 required checks and 308 typed keys. All owner-result manifest locators still match their clips (D52a). All six regenerated listen-check sheets match the committed copies.
 - Checkpointed `05197256c` on `wip/t19c` before the expanded GUARD SUITE and D66 tests. Local result was 402 passed, zero failed, and one AT-020 physical reboot skip across 58 classes, including all 21 Unit 26–30 test classes. Unit 28 A2-23 remains 20 checked and 14 typed (70%).
 - Fast-forwarded `cursor/block6-units-26-30` to `037b0d5ed`, whose queue entry records T19c as `DONE-pending-CI`. Exact-head CI is pending. PR #68 remains draft.
+PR #67 merged into main by owner authorization, merge commit 6c68cb3117013764fa5cc6f4b9270a991337998f.
