@@ -108,8 +108,10 @@ class SelectionWordBoundaryRuleTest {
         // selection (formatting gloss) and the English rule-cue/limit trio moved to content-audit labels;
         // five stress cues stay t19b attested selection as whole-word frozen cuts.
         // T19d: 3054 -> 3069 (fifteen Unit 29 selection copies/forms)
-        assertEquals(3069, selections.size)
+        // T19e (D77e): 3069 -> 3063 after Unit 30 dictionary provenance rebuild.
+        assertEquals(3063, selections.size)
         // T19d: 2857 -> 2872 (fifteen Unit 29 selection records)
+        // T19e may also move the historical subset; keep live count assertion below.
         assertEquals(2872, selections.count {
             !it.itemId.startsWith("prov-t16cn2-key-") && !it.itemId.startsWith("prov-t17e-u20-") &&
             !it.itemId.startsWith("prov-t17f-u17-age-") && !it.itemId.startsWith("prov-t17fn1-u17-calendar-date-") &&

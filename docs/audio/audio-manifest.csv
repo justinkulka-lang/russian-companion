@@ -870,16 +870,16 @@ A30-001,P3,30,30,WORD,ГАИ,NEEDS_RECORDING,,,"course text has no stress mark; 
 A30-002,P3,30,30,WORD,гороно,NEEDS_RECORDING,,,course text has no stress mark,"example,item,teaching"
 A30-003,P3,30,30,WORD,СНГ,NEEDS_RECORDING,,,"short: check it is a word, not an ending","example,item,teaching"
 A30-004,P3,30,30,WORD,СССР,NEEDS_RECORDING,,,,"example,item,teaching"
-A30-005,P3,30,30,WORD,стою,NEEDS_RECORDING,,,course text has no stress mark,"example,teaching"
-A30-006,P3,30,30,WORD,стоял,NEEDS_RECORDING,,,course text has no stress mark,"example,teaching"
-A30-007,P3,30,30,WORD,стоять,NEEDS_RECORDING,,,course text has no stress mark,"example,teaching"
+A30-005,P3,30,30,WORD,стою,NEEDS_RECORDING,,,course text has no stress mark,teaching
+A30-006,P3,30,30,WORD,стоял,NEEDS_RECORDING,,,course text has no stress mark,teaching
+A30-007,P3,30,30,WORD,стоять,NEEDS_RECORDING,,,course text has no stress mark,teaching
 A30-008,P3,30,30,WORD,США,NEEDS_RECORDING,,,"short: check it is a word, not an ending","example,item,teaching"
 A30-009,P3,30,30,WORD,ЭВМ,NEEDS_RECORDING,,,"short: check it is a word, not an ending","example,teaching"
 A30-010,P3,30,30,PHRASE,в МИД,NEEDS_RECORDING,,,,"example,item,teaching"
 A30-011,P3,30,30,PHRASE,в МИДе,NEEDS_RECORDING,,,course text has no stress mark,"example,teaching"
 A30-012,P3,30,30,PHRASE,все расхохота́лись,NEEDS_RECORDING,,,,"item,teaching"
 A30-013,P3,30,30,PHRASE,звуковые аббревиатуры на согласную,NEEDS_RECORDING,,,course text has no stress mark,"item,teaching"
-A30-014,P3,30,30,PHRASE,на столе,NEEDS_RECORDING,,,course text has no stress mark,"item,teaching"
+A30-014,P3,30,30,PHRASE,на столе,NEEDS_RECORDING,,,course text has no stress mark,item
 A30-015,P3,30,30,PHRASE,названия населённых пунктов,NEEDS_RECORDING,,,course text has no stress mark,teaching
 A30-016,P3,30,30,PHRASE,нёс де́вочку,NEEDS_RECORDING,,,,"example,item,teaching"
 A30-017,P3,30,30,PHRASE,Повелительное наклонение,NEEDS_RECORDING,,,course text has no stress mark,"item,teaching"
