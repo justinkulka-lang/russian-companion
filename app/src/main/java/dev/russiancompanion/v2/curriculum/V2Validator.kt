@@ -103,6 +103,7 @@ internal object V2Validator {
     private val cachedItemDigests = IdentityWeakCache<String>(4096)
     private val cachedProvenanceHashes = IdentityWeakCache<Pair<String, String>>(16384)
     private val provenanceBySource = IdentityWeakCache<Map<String, List<V2ProvenanceRecord>>>(8)
+    private val frozenRussianCoverage = IdentityWeakCache<Map<Pair<Int, String>, List<V2ProvenanceRecord>>>()
 
     internal fun clearCachedDigestsForTests() {
         cachedPackDigests.clear()
@@ -110,6 +111,7 @@ internal object V2Validator {
         cachedItemDigests.clear()
         cachedProvenanceHashes.clear()
         provenanceBySource.clear()
+        frozenRussianCoverage.clear()
     }
 
     internal fun contentReviewDigest(pack: V2CurriculumPack): String {
@@ -2179,13 +2181,9 @@ internal object V2Validator {
 
     private fun validateLateUnitRussian(pack: V2CurriculumPack, errors: MutableList<String>) {
         pack.units.filter { it.number in 26..30 }.forEach { unit ->
-            val provenance = pack.provenanceRecords.filter { it.unitNumber == unit.number }
-            val admitted = provenance.flatMap { listOf(it.shippedText, it.originalSourceText) }.toSet()
             learnerRussian(pack, unit).forEach { text ->
-                cyrillicRegions(text).forEach { region ->
-                    if (!admittedRegion(region, admitted)) {
-                        errors += "Unit ${unit.number} Russian text has no resolved provenance record"
-                    }
+                missingFrozenRussian(pack, unit.number, text).forEach { region ->
+                    errors += "Unit ${unit.number} Russian text has no frozen provenance record: $region"
                 }
             }
         }
@@ -2198,6 +2196,42 @@ internal object V2Validator {
     private fun admittedRegion(region: String, admitted: Set<String>): Boolean {
         val trimmed = region.trimEnd { it == '?' || it == '!' || it == '.' || it == ',' }
         return region in admitted || trimmed in admitted
+    }
+
+    /** D62f: synthesis can describe an application. Its quoted Russian needs independent frozen support. */
+    private fun missingFrozenRussian(pack: V2CurriculumPack, unit: Int, text: String): List<String> {
+        val regions = cyrillicRegions(text)
+        if (regions.isEmpty()) return emptyList()
+        val coverage = frozenRussianCoverage.get(pack) ?: buildMap<Pair<Int, String>, MutableList<V2ProvenanceRecord>> {
+            for (record in pack.provenanceRecords) {
+                val words = FACT_FORM.findAll(record.shippedText).map { it.value }.toSet()
+                if (words.isEmpty() || !isFrozenSourceRecord(pack, record)) continue
+                for (word in words) getOrPut(record.unitNumber to word) { mutableListOf() }.add(record)
+            }
+        }.also { frozenRussianCoverage.put(pack, it) }
+
+        fun covered(region: String): Boolean {
+            val first = FACT_FORM.find(region)?.value ?: return false
+            return coverage[unit to first].orEmpty().any { record ->
+                containsWhole(record.shippedText, region) && frozenCoverageViews(record).any { containsWhole(it, region) }
+            }
+        }
+
+        return regions.map { it.trimEnd('?', '!', '.', ',') }.filterNot { region ->
+            covered(region) || (
+                unit <= 2 && letterFormRegion(region, unicodeLetterForms(pack)) &&
+                    region.split(Regex("[ \\t]+")).all(::covered)
+                )
+        }
+    }
+
+    private fun frozenCoverageViews(record: V2ProvenanceRecord): List<String> = buildList {
+        addAll(frozenKeyViews(record))
+        // Wikipedia bold may highlight a morphological component of a word.
+        if (record.transformation == "wikimedia emphasis formatting") {
+            val visible = record.originalSourceText.replace("'''", "").replace("''", "")
+            add(BatchARemainingSources.htmlVisible(unfoldWikiLabels(visible)))
+        }
     }
 
     private fun learnerRussian(pack: V2CurriculumPack, unit: V2Unit): List<String> {
@@ -3881,6 +3915,12 @@ internal object V2Validator {
             }
             if (errors.isEmpty() && cue != null && answerRecord != null) {
                 val distractorRecords = participants.drop(2).filterNotNull()
+                val unsupported = (listOf(cue, answerRecord) + distractorRecords).flatMap { participant ->
+                    missingFrozenRussian(pack, participant.unitNumber, participant.shippedText)
+                }.distinct()
+                if (unsupported.isNotEmpty()) {
+                    errors += "Item ${item.id} contrast has Russian without frozen provenance: ${unsupported.joinToString(", ")}"
+                }
                 val actual = classifyRelation(cue, answerRecord, distractorRecords)
                 if (actual != assessment.relationKind) {
                     errors += "Item ${item.id} distractor is unrelated to the governed feature"
@@ -5137,11 +5177,12 @@ internal object V2Validator {
         item.typedAnswerKey?.acceptedAnswers?.forEach { answer ->
             if (hasCyrillic(answer)) {
                 val sourceBound = pack.provenanceRecords.any { record ->
-                    record.sourceId == item.sourceId && record.objectiveId == item.objectiveId && record.shippedText == answer
+                    record.sourceId == item.sourceId && record.objectiveId == item.objectiveId && record.shippedText == answer &&
+                        isFrozenSourceRecord(pack, record) && keyDisplayedExactly(record, item, answer)
                 } || pack.letters.any { letter ->
                     letter.sourceId == item.sourceId && answer in listOf(letter.uppercase, letter.lowercase)
                 }
-                if (!sourceBound) errors += "Typed item ${item.id} accepted answer has no admitted source binding"
+                if (!sourceBound) errors += "Typed item ${item.id} accepted answer has no admitted source binding from frozen provenance: $answer"
             }
         }
         if (!item.isTypedResponse() && (item.options.isEmpty() || item.answer !in item.options)) {
@@ -5637,7 +5678,6 @@ internal object V2Validator {
     private fun validateAuthoredEnglish(pack: V2CurriculumPack, errors: MutableList<String>) {
         val seen = mutableSetOf<String>()
         val shippedByUnit = pack.provenanceRecords.groupBy { it.unitNumber }.mapValues { (_, rows) -> rows.map { it.shippedText } }
-        val shippedSetByUnit = shippedByUnit.mapValues { it.value.toSet() }
         val frozenShippedByUnit = frozenShippedTextByUnit(pack)
         val letterForms = unicodeLetterForms(pack)
         pack.authoredEnglishRecords.forEach { record ->
@@ -5678,6 +5718,10 @@ internal object V2Validator {
             val spans = shipped + scaffolds
             hostsByUnit[unit.number].orEmpty().forEach { host ->
                 val leftover = unboundLetters(host.text, spans, exemptEnglishRanges(host, quoteTargets))
+                    .filterNot { it.code in 0x0400..0x04FF }
+                missingFrozenRussian(pack, unit.number, host.text).forEach { region ->
+                    errors += "Russian text has no frozen source record in ${host.field} ${host.ownerId}: $region"
+                }
                 if (leftover.isNotEmpty()) {
                     errors += "English linguistic claim has no admitted source record: ${leftover.take(120)}"
                 }
@@ -5920,17 +5964,23 @@ internal object V2Validator {
         val keys = if (item.prompt in FIRST_LETTER_CASE_PROMPTS) {
             setOf(key, key.substring(0, 1).lowercase() + key.substring(1), key.substring(0, 1).uppercase() + key.substring(1))
         } else setOf(key)
-        val original = record.originalSourceText
-        val views = buildList {
-            add(original); add(openRussianStress(original)); add(formatWikibooksEmphasis(original)); add(unfoldWikiLabels(original))
-            if ('<' in original) add(BatchARemainingSources.htmlVisible(original))
-            if (record.transformation == "wiktionary template selection") add(BatchARemainingSources.unfoldWiktionary(original))
-        }
+        val views = frozenKeyViews(record)
         return keys.any { k -> views.any { containsWhole(it, k) } }
+    }
+
+    private fun frozenKeyViews(record: V2ProvenanceRecord): List<String> = buildList {
+        val original = record.originalSourceText
+        add(original)
+        add(openRussianStress(original))
+        add(formatWikibooksEmphasis(original))
+        add(unfoldWikiLabels(original))
+        if ('<' in original) add(BatchARemainingSources.htmlVisible(original))
+        if (record.transformation == "wiktionary template selection") add(BatchARemainingSources.unfoldWiktionary(original))
     }
 
     internal fun isFrozenSourceRecord(pack: V2CurriculumPack, record: V2ProvenanceRecord): Boolean =
         record.sourceId != ContentAuditSources.SOURCE_ID &&
+            record.sourceId != Phase2Sources.SOURCE_ID &&
             record.licenseId != ContentAuditSources.LICENSE &&
             record.transformation != ContentAuditSources.TRANSFORMATION &&
             record.synthesis == null &&
@@ -6001,11 +6051,19 @@ internal object V2Validator {
                 }
                 englishSentenceRanges(host.text).filter { range ->
                     marked.any { it.first <= range.last && range.first <= it.last }
-                }.mapNotNull { range ->
+                }.flatMap { range ->
                     val sentence = host.text.substring(range.first, range.last + 1)
+                    val location = "(marked sentence in unit ${host.unitNumber}, ${host.ownerId})"
                     val leftover = unboundLetters(sentence, sourcedByUnit[host.unitNumber].orEmpty())
-                    if (leftover.isEmpty()) null else
-                        "English linguistic claim has no admitted source record: ${leftover.take(120)} (marked sentence in unit ${host.unitNumber}, ${host.ownerId})"
+                        .filterNot { it.code in 0x0400..0x04FF }
+                    buildList {
+                        if (leftover.isNotEmpty()) {
+                            add("English linguistic claim has no admitted source record: ${leftover.take(120)} $location")
+                        }
+                        missingFrozenRussian(pack, host.unitNumber, sentence).forEach { region ->
+                            add("Russian text has no frozen source record: $region $location")
+                        }
+                    }
                 }
             }
     }
