@@ -34,7 +34,8 @@ class Units610InstructionalValidityTest {
                     assertCommon(item, expectedKind)
                     if (expectedKind == "TYPED_DICTATION") {
                         assertEquals(item.id, emptyList<String>(), V2Validator.typedKeyCitationErrors(pack, item))
-                        val step = unit.sessions.last().steps.single { item.id in it.itemIds }
+                        val checkSession = unit.sessions.last { session -> session.steps.any { it.kind == "CHECK" } }
+                        val step = checkSession.steps.single { item.id in it.itemIds }
                         assertEquals(item.id, "CHECK", step.kind)
                     }
                 }
