@@ -23,6 +23,7 @@ import dev.russiancompanion.domain.appearance.defaultAppearancePreference
 import dev.russiancompanion.v2.curriculum.GOVERNED_IDENTITY_SCHEMA
 import dev.russiancompanion.v2.curriculum.OPTIONAL_PRACTICE
 import dev.russiancompanion.v2.curriculum.PRESCRIBED_CHECK
+import dev.russiancompanion.v2.audio.LessonAudio
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2StartingPoint
 import dev.russiancompanion.v2.curriculum.V2PackIdentityIndex

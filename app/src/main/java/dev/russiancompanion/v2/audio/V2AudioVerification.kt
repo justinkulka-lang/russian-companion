@@ -100,7 +100,7 @@ internal class VerifiedWordAudio(
     registry: V2AudioVerificationRegistry,
     pack: V2CurriculumPack,
     clips: Map<String, V2CatalogClip>,
-) {
+) : LessonAudioClips {
     private val bindings = if (registry.schema != AUDIO_VERIFICATION_SCHEMA) emptyMap() else {
         registry.records.filter { record ->
             val clip = clips[record.clipId]
@@ -113,11 +113,15 @@ internal class VerifiedWordAudio(
         }.groupBy { it.targetKind to it.targetId }
     }
 
-    fun reference(kind: String, id: String, displayed: String? = null): String? =
-        bindings[kind to id]?.firstOrNull { displayed == null || audioMatchKey(displayed) == audioMatchKey(it.text) }
+    override fun exampleReference(id: String, displayed: String): String? = reference("EXAMPLE", id, displayed)
+
+    override fun itemReference(id: String, displayed: String): String? = reference("ITEM", id, displayed)
+
+    private fun reference(kind: String, id: String, displayed: String): String? =
+        bindings[kind to id]?.firstOrNull { audioMatchKey(displayed) == audioMatchKey(it.text) }
             ?.let { "audio/${it.clipId}.ogg" }
 
-    fun dictation(item: V2CheckItem): String? =
+    override fun dictation(item: V2CheckItem): String? =
         bindings["ITEM" to item.id]?.singleOrNull {
             it.clipId == item.dictationAudioAssetId && it.clipSha256 == item.dictationClipSha256 && it.text == item.answer
         }?.let { "audio/${it.clipId}.ogg" }

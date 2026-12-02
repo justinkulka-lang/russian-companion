@@ -519,6 +519,7 @@ internal fun V2SessionScreen(
     val routeStep = session.steps[index]
     var shownStepId by rememberSaveable(routeStep.id) { mutableStateOf(routeStep.id) }
     val step = if (remedial) pack.step(shownStepId)?.second ?: routeStep else routeStep
+    val lessonClips = LocalLessonAudio.current?.clips
     var activeListenWord by remember(step.id) { mutableStateOf<String?>(null) }
     val requiredItemIds = remember(pack, step.id) { stepCompletionItemIds(pack, step.id).toSet() }
     fun selectedAnswer(stepId: String, itemId: String): String? {
@@ -605,7 +606,8 @@ internal fun V2SessionScreen(
                 )
             }
             if (step.kind != "CHECK") {
-                V2WordListen("EXAMPLE", example.id, example.display, activeListenWord) { activeListenWord = it }
+                val reference = lessonClips?.exampleReference(example.id, example.display)
+                V2WordListen(reference, example.id, example.display, activeListenWord) { activeListenWord = it }
             }
         }
         step.unavailableReason?.let { V2Status("Unavailable: $it") }
@@ -623,7 +625,8 @@ internal fun V2SessionScreen(
             val displayedWord = if (step.kind == "CHECK") null
                 else item.promptLetter?.takeIf { item.promptLetterRole == "CUE" } ?: selected
             if (displayedWord != null) {
-                V2WordListen("ITEM", item.id, displayedWord, activeListenWord) { activeListenWord = it }
+                val reference = lessonClips?.itemReference(item.id, displayedWord)
+                V2WordListen(reference, item.id, displayedWord, activeListenWord) { activeListenWord = it }
             }
             Text(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
             if (item.isTypedResponse()) {

@@ -22,7 +22,6 @@ import dev.russiancompanion.data.audio.AndroidPracticeAudio
 import dev.russiancompanion.data.audio.RecorderProbe
 import dev.russiancompanion.data.audio.RecordingPlayerFactory
 import dev.russiancompanion.v2.curriculum.V2PackLoader
-import dev.russiancompanion.v2.ui.LessonAudio
 import dev.russiancompanion.v2.ui.LocalLessonAudio
 import dev.russiancompanion.v2.ui.V2ListenPanel
 import dev.russiancompanion.v2.ui.V2TypedResponseInput
@@ -65,16 +64,17 @@ class V2ListenPanelTest {
         compose.setContent {
             CompositionLocalProvider(LocalLessonAudio provides LessonAudio(audio, verified)) {
                 Column {
-                    V2WordListen("ITEM", "unbound-word", item.answer, null) {}
+                    val unbound = verified.itemReference("unbound-word", item.answer)
+                    V2WordListen(unbound, "unbound-word", item.answer, null) {}
                     V2TypedResponseInput(item, "check", "wrong", true) {}
                 }
             }
         }
-        compose.onNodeWithTag("v2-word-listen-unbound-word").assertDoesNotExist()
+        compose.onNodeWithText("Listen to ${item.answer}").assertDoesNotExist()
         compose.onNodeWithTag("v2-play-model").assertDoesNotExist()
         compose.onNodeWithText(item.answer).assertDoesNotExist()
         compose.onNodeWithTag("v2-typed-${item.id}-reveal").assertDoesNotExist()
-        compose.onNodeWithTag("v2-dictation-${item.id}").performClick()
+        compose.onNodeWithText("Play recording").performClick()
         compose.runOnIdle {
             val player = players.created.single()
             assertTrue(player.started)

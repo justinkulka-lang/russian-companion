@@ -53,7 +53,7 @@ private fun unitTestCandidates(pack: V2CurriculumPack, unit: V2Unit): List<V2Che
     unit.objectives.filter { it.gating }.flatMap { o -> o.checkItemIds.mapNotNull { pack.item(it) }.filter { it.objectiveId == o.id } }
         // The end-of-unit lesson checks run dictation before displaying other questions. The
         // separate unit test renders all its questions together and could expose the word.
-        .distinctBy { it.id }.filter { it.kind != "TYPED_DICTATION" && unitTestScorable(it) }
+        .distinctBy { it.id }.filter { !it.isDictation() && unitTestScorable(it) }
 
 /** Why the unit has no valid test yet, or null when a plan exists. Never narrowed to make a test appear. */
 internal fun unitTestUnavailableReason(pack: V2CurriculumPack, unit: V2Unit): String? {

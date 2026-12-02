@@ -18,6 +18,8 @@ internal data class V2TypedAnswerKey(
 
 internal fun V2CheckItem.isTypedResponse(): Boolean = kind in TYPED_ITEM_KINDS
 
+internal fun V2CheckItem.isDictation(): Boolean = kind == "TYPED_DICTATION"
+
 internal fun responseRuleDigest(item: V2CheckItem): String =
     if (item.isTypedResponse()) typedResponseRuleDigest() else closedResponseRuleDigest()
 
@@ -79,8 +81,8 @@ internal fun typedItemDefects(item: V2CheckItem): List<String> {
             review.reviewedDigest != typedAnswerKeyDigest(key))
             errors += "Typed item ${item.id} answer key is unreviewed or changed since review"
     }
-    if (item.kind == "TYPED_DICTATION") {
-        if (item.dictationAudioAssetId.isNullOrBlank() || item.dictationClipSha256?.matches(Regex("[0-9a-f]{64}")) != true)
+    if (item.isDictation()) {
+        if (item.dictationAudioAssetId.isNullOrBlank() || !isSha256(item.dictationClipSha256))
             errors += "Typed dictation ${item.id} requires a verified clip ID and SHA-256"
         if (item.promptLetter != null || key?.acceptedAnswers != listOf(item.answer))
             errors += "Typed dictation ${item.id} must have only its clip text as a hidden key"

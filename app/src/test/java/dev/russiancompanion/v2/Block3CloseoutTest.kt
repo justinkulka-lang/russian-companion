@@ -45,7 +45,9 @@ class Block3CloseoutTest {
                 }
             }
         }
-        assertEquals(100, checks)
+        // T14-A1 (D82a): dictation checks added in Units 12 and 15; old -> new: 100 -> 104.
+        // Units 11 and 14 also gained dictation after their word clips were bound.
+        assertEquals(104, checks)
     }
 
     @Test fun unit12To15FormCardsNameTheLabelTheirChecksAskFor() {
@@ -105,7 +107,8 @@ class Block3CloseoutTest {
         val clips = loadCatalogClips(assets)
         val candidates = listenCheckCandidates(pack, blockUnits(3), clips)
         assertEquals(11..15, blockUnits(3))
-        assertEquals(listOf("дать", "дом", "стол"), candidates.map { it.text })
+        // T14-A1 (D82a): дать, дом, стол -> быть, дать, дом, стол after binding the word in Units 11 and 14.
+        assertEquals(listOf("быть", "дать", "дом", "стол"), candidates.map { it.text })
         assertTrue(candidates.all { c -> c.uses.isNotEmpty() && c.uses.all { it.unitNumber in 11..15 } })
         val committed = File(root, "audit/listen-check/block3.html").readText()
         val wavs = Regex("src=\"data:audio/wav;base64,([A-Za-z0-9+/=]+)\"").findAll(committed).map { Base64.getDecoder().decode(it.groupValues[1]) }.toList()
