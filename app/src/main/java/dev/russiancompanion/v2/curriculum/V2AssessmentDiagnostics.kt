@@ -39,10 +39,10 @@ internal object V2AssessmentDiagnostics {
             val clips = verifiedAudioByUnit[unit.number].orEmpty()
             fun verifiedDictation(item: V2CheckItem): Boolean = item.kind == "TYPED_DICTATION" &&
                 item.dictationAudioAssetId in clips &&
-                typedItemDefects(item.copy(kind = "TYPED_FORM", dictationAudioAssetId = null)).isEmpty()
-            val checked = checkedIds.mapNotNull(items::get).filter { scoreCheckedResponse(it, it.answer) != null || verifiedDictation(it) }
+                typedItemDefects(item).isEmpty()
+            val checked = checkedIds.mapNotNull(items::get).filter { scoreCheckedResponse(it, it.answer) != null }
             val typed = requiredIds.mapNotNull(items::get).count {
-                it.isTypedResponse() && (typedItemDefects(it).isEmpty() || verifiedDictation(it))
+                it.isTypedResponse() && typedItemDefects(it).isEmpty()
             }
             val dictations = checked.count(::verifiedDictation)
             summaries += V2UnitAssessmentSummary(unit.number, checked.size, requiredIds.size, typed, clips.size, dictations)

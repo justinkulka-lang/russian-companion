@@ -61,7 +61,7 @@ internal fun normalizeTypedResponse(value: String): String {
 }
 
 internal fun typedItemDefects(item: V2CheckItem): List<String> {
-    if (!item.isTypedResponse()) return if (item.typedAnswerKey != null || item.dictationAudioAssetId != null)
+    if (!item.isTypedResponse()) return if (item.typedAnswerKey != null || item.dictationAudioAssetId != null || item.dictationClipSha256 != null)
         listOf("Item ${item.id} has typed data on a non-typed kind") else emptyList()
     val errors = mutableListOf<String>()
     if (item.options.isNotEmpty() || item.distractorRationales.isNotEmpty())
@@ -80,9 +80,13 @@ internal fun typedItemDefects(item: V2CheckItem): List<String> {
             errors += "Typed item ${item.id} answer key is unreviewed or changed since review"
     }
     if (item.kind == "TYPED_DICTATION") {
-        // T13 introduces per-clip verification; a catalog id alone is not a verified text match.
-        errors += "Typed dictation ${item.id} requires the verified clip binding introduced by T13"
-    } else if (item.dictationAudioAssetId != null) errors += "Typed item ${item.id} has an unexpected dictation clip"
+        if (item.dictationAudioAssetId.isNullOrBlank() || item.dictationClipSha256?.matches(Regex("[0-9a-f]{64}")) != true)
+            errors += "Typed dictation ${item.id} requires a verified clip ID and SHA-256"
+        if (item.promptLetter != null || key?.acceptedAnswers != listOf(item.answer))
+            errors += "Typed dictation ${item.id} must have only its clip text as a hidden key"
+    } else if (item.dictationAudioAssetId != null || item.dictationClipSha256 != null) {
+        errors += "Typed item ${item.id} has an unexpected dictation clip"
+    }
     return errors
 }
 
@@ -90,7 +94,7 @@ internal fun typedItemDefects(item: V2CheckItem): List<String> {
 internal fun scoreCheckedResponse(item: V2CheckItem, response: String): Boolean? {
     if (response.isBlank() || item.kind !in CLOSED_ITEM_KINDS) return null
     if (!item.isTypedResponse()) {
-        if (item.typedAnswerKey != null || item.dictationAudioAssetId != null || item.answer !in item.options || response !in item.options) return null
+        if (typedItemDefects(item).isNotEmpty() || item.answer !in item.options || response !in item.options) return null
         return response == item.answer
     }
     if (typedItemDefects(item).isNotEmpty()) return null

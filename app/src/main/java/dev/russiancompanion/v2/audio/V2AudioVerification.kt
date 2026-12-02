@@ -1,6 +1,7 @@
 package dev.russiancompanion.v2.audio
 
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
+import dev.russiancompanion.v2.curriculum.V2CheckItem
 import kotlinx.serialization.Serializable
 import java.security.MessageDigest
 import java.text.Normalizer
@@ -82,8 +83,44 @@ internal fun audioMatchKey(text: String): String {
 internal fun audioTargetTexts(pack: V2CurriculumPack, kind: String, id: String): List<String>? = when (kind) {
     "LETTER" -> pack.letters.singleOrNull { it.id == id }?.let { listOf(it.lowercase, it.uppercase) }
     "EXAMPLE" -> pack.examples.singleOrNull { it.id == id }?.let { listOf(it.display) }
-    "ITEM" -> pack.items.singleOrNull { it.id == id }?.let { listOf(it.answer) + it.options }
+    "ITEM" -> pack.items.singleOrNull { it.id == id }?.let { audioItemTexts(it) }
     else -> null
+}
+
+internal fun audioItemTexts(item: V2CheckItem): List<String> =
+    listOfNotNull(item.answer, item.promptLetter?.takeIf { item.promptLetterRole == "CUE" }) + item.options
+
+internal fun isWordClip(text: String): Boolean {
+    val plain = stressFree(text)
+    return plain.length > 1 && plain.all { it.isLetter() && Character.UnicodeScript.of(it.code) == Character.UnicodeScript.CYRILLIC }
+}
+
+/** Playback only uses owner-matched word records whose original clip bytes are present. */
+internal class VerifiedWordAudio(
+    registry: V2AudioVerificationRegistry,
+    pack: V2CurriculumPack,
+    clips: Map<String, V2CatalogClip>,
+) {
+    private val bindings = if (registry.schema != AUDIO_VERIFICATION_SCHEMA) emptyMap() else {
+        registry.records.filter { record ->
+            val clip = clips[record.clipId]
+            clip != null && clip.sha256 == record.clipSha256 && clip.text == record.text &&
+                record.status == OWNER_LISTEN_VERIFIED && record.verifier == "OWNER" && record.recordedAt.isNotBlank() &&
+                record.targetKind in setOf("EXAMPLE", "ITEM") &&
+                isWordClip(record.text) &&
+                audioTargetTexts(pack, record.targetKind, record.targetId).orEmpty()
+                    .any { audioMatchKey(it) == audioMatchKey(record.text) }
+        }.groupBy { it.targetKind to it.targetId }
+    }
+
+    fun reference(kind: String, id: String, displayed: String? = null): String? =
+        bindings[kind to id]?.firstOrNull { displayed == null || audioMatchKey(displayed) == audioMatchKey(it.text) }
+            ?.let { "audio/${it.clipId}.ogg" }
+
+    fun dictation(item: V2CheckItem): String? =
+        bindings["ITEM" to item.id]?.singleOrNull {
+            it.clipId == item.dictationAudioAssetId && it.clipSha256 == item.dictationClipSha256 && it.text == item.answer
+        }?.let { "audio/${it.clipId}.ogg" }
 }
 
 /** Structural and one-to-one checks; an empty list means the registry may feed audio binding. */

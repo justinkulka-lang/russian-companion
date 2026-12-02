@@ -110,7 +110,11 @@ class AssessmentDiagnosticsTest {
     }
 
     @Test fun dictationRequirementWaitsForVerifiedClipsAndRequiresUnitMatchedBinding() {
-        val dictation = typed("dictation").copy(kind = "TYPED_DICTATION", dictationAudioAssetId = "clip")
+        val item = typed("dictation")
+        val key = item.typedAnswerKey!!.copy(acceptedAnswers = listOf(item.answer))
+        val dictation = item.copy(kind = "TYPED_DICTATION", promptLetter = null, dictationAudioAssetId = "clip",
+            dictationClipSha256 = "1".repeat(64),
+            typedAnswerKey = key.copy(review = key.review!!.copy(reviewedDigest = typedAnswerKeyDigest(key))))
         val p = pack(listOf(dictation))
         assertFalse("A2_23_DICTATION_MINIMUM" in rules(p)) // Catalog records alone cannot claim verification.
         assertFalse(V2AssessmentDiagnostics.audit(p, mapOf(3 to setOf("clip"))).second.any { it.rule == "A2_23_DICTATION_MINIMUM" })

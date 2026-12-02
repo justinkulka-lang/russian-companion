@@ -8,16 +8,21 @@ import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 
 /** Bundled clips from the app's audio catalog: id, catalog text and the file's SHA-256. */
-internal fun loadCatalogClips(assets: File): List<V2CatalogClip> {
-    val root = Json.parseToJsonElement(File(assets, "content/bundled-content.json").readText()).jsonObject
+internal fun loadCatalogClips(assets: File): List<V2CatalogClip> =
+    readCatalogClips(File(assets, "content/bundled-content.json").readText()) { id, path ->
+        File(assets, path).takeIf { it.isFile }?.readBytes()
+    }
+
+internal fun readCatalogClips(content: String, readClip: (String, String) -> ByteArray?): List<V2CatalogClip> {
+    val root = Json.parseToJsonElement(content).jsonObject
     val texts = root.getValue("sourceTexts").jsonArray.associate {
         it.jsonObject.getValue("id").jsonPrimitive.content to it.jsonObject.getValue("stressMarkedText").jsonPrimitive.content
     }
     return root.getValue("audioModels").jsonArray.map { it.jsonObject }.mapNotNull { model ->
         val id = model.getValue("id").jsonPrimitive.content
         val text = texts[model.getValue("sourceTextId").jsonPrimitive.content] ?: return@mapNotNull null
-        val file = File(assets, model.getValue("localAudioReference").jsonPrimitive.content)
-        if (!file.isFile) null else V2CatalogClip(id, text, sha256Hex(file.readBytes()))
+        val bytes = readClip(id, model.getValue("localAudioReference").jsonPrimitive.content) ?: return@mapNotNull null
+        V2CatalogClip(id, text, sha256Hex(bytes))
     }
 }
 

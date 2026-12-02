@@ -205,7 +205,8 @@ class UnitReviewPipelineTest {
         // T15e: the Unit 3 gender prompts no longer narrate the dictionary (was e6159274...).
         // T16-n1 (D28c): the Unit 3 mapping note and attribution notice changed (was b1986b78...).
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
-        assertEquals("c5166e9b288371b8333d2b8393e32fedc80ac2d415d74dd812b46dcacb7564a4", V2Validator.unitContentReviewDigest(pack, 3))
+        // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
+        assertEquals("cbb66b25dd23d80193bd3fe1af752a07997d18e82a5c913b7fafaffbef118f20", V2Validator.unitContentReviewDigest(pack, 3))
         val mutations = listOf(
             "lesson number" to facts.copy(proposedLessonNumber = 9),
             "printed page start" to facts.copy(printedPageStart = 2),

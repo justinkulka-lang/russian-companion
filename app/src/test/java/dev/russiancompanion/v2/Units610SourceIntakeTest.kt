@@ -66,7 +66,8 @@ class Units610SourceIntakeTest {
         // D7b: frozen selection records join Unit 3 (was 6bab7d2e...; T15f 9c2ab4f1...; T15e e6159274...).
         // T16-n1 (D28c): the Unit 3 mapping note and attribution notice changed (was b1986b78...).
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
-        assertEquals("c5166e9b288371b8333d2b8393e32fedc80ac2d415d74dd812b46dcacb7564a4", V2Validator.unitContentReviewDigest(pack, 3))
+        // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
+        assertEquals("cbb66b25dd23d80193bd3fe1af752a07997d18e82a5c913b7fafaffbef118f20", V2Validator.unitContentReviewDigest(pack, 3))
         assertEquals(
             mappingPackageDigest(governedMappingFacts(5)),
             buildUnitReviewPackage(pack, 5).mappingPackageDigest,
@@ -99,7 +100,8 @@ class Units610SourceIntakeTest {
         // T-VAL-1b-1 (D80): 77d659ef -> 87850c76 for the curriculum revision.
         // T-VAL-1b-2 (D80): 87850c76 -> c354553e after the frozen bindings.
         // T-VAL-1b-3 (D80): c354553e -> e1e5bc12 after the frozen bindings.
-        assertEquals("e1e5bc12f736da0662b36c0851d6579480f7dd2f805baeda1839caf7e5c44634", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // T14-A1 (D82a): e1e5bc12 -> 2f6bf690 after required dictation.
+        assertEquals("2f6bf6908381fb9ffa47e25b15d072c0e0b87fca8b0c7fc0526e3f91e1e75539", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(

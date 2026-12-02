@@ -603,6 +603,7 @@ internal fun V2SessionScreen(
                     modifier = Modifier.semantics { testTag = "v2-example-note-$exampleId" },
                 )
             }
+            if (step.kind != "CHECK") V2WordListen("EXAMPLE", example.id, example.display)
         }
         step.unavailableReason?.let { V2Status("Unavailable: $it") }
         step.bookDirection?.let { Text("Book work: $it") }
@@ -616,6 +617,9 @@ internal fun V2SessionScreen(
             val selected = selectedAnswer(step.id, item.id)
             val locked = item.id in lockedItemIds
             V2QuestionCue(item, "v2-prompt-letter")
+            val displayedWord = if (step.kind == "CHECK") null
+                else item.promptLetter?.takeIf { item.promptLetterRole == "CUE" } ?: selected
+            if (displayedWord != null) V2WordListen("ITEM", item.id, displayedWord)
             Text(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
             if (item.isTypedResponse()) {
                 V2TypedResponseInput(item, step.id, selected, !locked) { value -> onAttempt(item.id, value, step.id) }
@@ -716,7 +720,6 @@ internal fun V2PracticeScreen(
         )
         V2Card("Alphabet Lab", "Letter board, print pairs, and confusable forms.", "Available", onAlphabet)
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
-        V2ListenPanel(modelReference = null, audio = null)
         if (offers == null) {
             V2Status("Preparing practice")
             return@V2Scaffold

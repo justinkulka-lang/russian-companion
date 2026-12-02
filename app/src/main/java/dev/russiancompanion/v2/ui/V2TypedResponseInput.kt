@@ -32,7 +32,8 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
         item.typedAnswerKey?.version, item.typedAnswerKey?.review?.reviewedDigest) { mutableStateOf(recorded.orEmpty()) }
     var revealed by rememberSaveable(context, item.id, item.typedAnswerKey?.version,
         item.typedAnswerKey?.review?.reviewedDigest) { mutableStateOf(false) }
-    val available = item.isTypedResponse() && typedItemDefects(item).isEmpty()
+    val playbackAvailable = V2DictationPlayback(item)
+    val available = playbackAvailable && item.isTypedResponse() && typedItemDefects(item).isEmpty()
     val canSubmit = enabled && available && draft.isNotBlank() && draft != recorded
     val submit = { if (canSubmit) onSubmit(draft) }
     OutlinedTextField(value = draft, onValueChange = { draft = it },
@@ -50,9 +51,9 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
     V2SecondaryButton("Submit answer", submit, enabled = canSubmit, tag = "$tag-submit")
     if (available && recorded != null && scoreCheckedResponse(item, recorded) == false) {
         V2SecondaryButton("Try again", { draft = "" }, enabled = enabled, tag = "$tag-retry")
-        V2SecondaryButton("Show answer", { revealed = true }, enabled = enabled, tag = "$tag-reveal")
+        if (item.kind != "TYPED_DICTATION") V2SecondaryButton("Show answer", { revealed = true }, enabled = enabled, tag = "$tag-reveal")
     }
-    if (available && revealed) {
+    if (available && revealed && item.kind != "TYPED_DICTATION") {
         Text("Answer: ${item.typedAnswerKey!!.acceptedAnswers.first()}", Modifier.semantics { testTag = "$tag-answer" })
         Text("Answers submitted after revealing do not earn first-attempt credit.", Modifier.semantics { testTag = "$tag-first-attempt" })
     }

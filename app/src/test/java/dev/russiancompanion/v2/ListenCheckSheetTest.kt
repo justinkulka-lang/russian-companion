@@ -21,7 +21,8 @@ class ListenCheckSheetTest {
         // T-AUDIO-1 expectation change (owner ruling 2026-11-24): 17 -> 21. A clip now also matches a shown text that differs
         // from its catalog text only in the case of the first letter, which adds the Unit 5 question words (где, как, кто,
         // что) shown capitalized; the 17 clips matched before are still candidates.
-        assertEquals(21, candidates.size)
+        // T14-A1 (D82a): 21 -> 22 with a displayed word cue.
+        assertEquals(22, candidates.size)
         assertEquals(candidates.map { it.clipId }.distinct(), candidates.map { it.clipId })
         val byId = clips.associateBy { it.id }
         for (c in candidates) {

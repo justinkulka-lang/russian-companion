@@ -79,6 +79,7 @@ internal data class V2StartupResult(
     val store: LocalStore?,
     val pack: V2CurriculumPack?,
     val message: String,
+    val lessonAudio: LessonAudio? = null,
 )
 
 private val NoteDraftSaver = Saver<Map<String, String>, Bundle>(
@@ -127,7 +128,9 @@ internal fun V2StartupHost(
                 onRetry = { attempt += 1 },
             )
         }
-        else -> content(result?.store, result?.pack!!)
+        else -> CompositionLocalProvider(LocalLessonAudio provides result?.lessonAudio) {
+            content(result?.store, result?.pack!!)
+        }
     }
 }
 

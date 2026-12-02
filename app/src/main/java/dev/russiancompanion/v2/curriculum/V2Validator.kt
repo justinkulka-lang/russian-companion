@@ -630,6 +630,7 @@ internal object V2Validator {
         item.assessment?.let { assessment -> fields += "assessment" to canonicalAssessment(assessment) }
         item.typedAnswerKey?.let { key -> fields += "typedAnswerKey" to canonStr(typedAnswerKeyContent(key)) }
         item.dictationAudioAssetId?.let { fields += "dictationAudioAssetId" to canonStr(it) }
+        item.dictationClipSha256?.let { fields += "dictationClipSha256" to canonStr(it) }
         if (item.russianFacts.isNotEmpty()) fields += "russianFacts" to canonArr(item.russianFacts.map(::canonStr))
         canonFactSources(item.russianFactSources)?.let { fields += it }
         return canonObj(*fields.toTypedArray())
@@ -1560,7 +1561,9 @@ internal object V2Validator {
         ) {
             errors += "Source capability $id missing remediation"
         }
+        // Dictation checks spelling from audio. It does not supply any of the dictionary applications.
         val assessed = (checks + practiceItems).distinctBy { it.id }
+            .filterNot { claim == "dictionary-use" && it.kind == "TYPED_DICTATION" }
         fun duplicate(values: List<String>): Boolean = values.size != values.toSet().size
         val relationships = assessed.map { it.promptLetter.orEmpty() to it.answer }
         if (

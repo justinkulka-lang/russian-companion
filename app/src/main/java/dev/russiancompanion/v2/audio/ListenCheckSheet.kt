@@ -36,6 +36,24 @@ internal data class ListenCheckExport(
     val results: List<ListenCheckResult>,
 )
 
+/** Apply recorded owner decisions to today's word uses, independently of sheet or manifest locators. */
+internal fun ownerWordBindings(
+    sheet: String,
+    candidates: List<ListenCheckCandidate>,
+    results: List<ListenCheckResult>,
+): List<V2AudioVerificationRecord> {
+    val matches = results.filter { it.decision == "MATCH" && it.verifier == "OWNER" && it.recordedAt.isNotBlank() }
+        .groupBy { it.clipId to it.clipSha256 }
+    return candidates.flatMap { clip ->
+        val decision = matches[clip.clipId to clip.clipSha256]?.singleOrNull()
+        if (decision?.text != clip.text || !isWordClip(clip.text)) return@flatMap emptyList()
+        clip.uses.filter { it.targetKind in setOf("EXAMPLE", "ITEM") }.map { use ->
+            V2AudioVerificationRecord(clip.clipId, clip.clipSha256, clip.text, use.unitNumber, use.targetKind,
+                use.targetId, OWNER_LISTEN_VERIFIED, decision.verifier, decision.recordedAt, sheet)
+        }
+    }
+}
+
 /** Learner-visible Russian strings a block shows, with where each appears. */
 private fun blockTexts(pack: V2CurriculumPack, units: IntRange): Map<String, List<ListenCheckUse>> {
     val out = linkedMapOf<String, MutableList<ListenCheckUse>>()
@@ -54,7 +72,7 @@ private fun blockTexts(pack: V2CurriculumPack, units: IntRange): Map<String, Lis
         val letterIds = exampleIds.mapNotNull { examples[it]?.letterId?.takeIf(String::isNotBlank) }
         for (id in letterIds.distinct()) pack.letters.singleOrNull { it.id == id }?.let { add(it.lowercase, ListenCheckUse(unit.number, "LETTER", it.id)) }
         for (id in exampleIds) examples[id]?.let { add(it.display, ListenCheckUse(unit.number, "EXAMPLE", it.id)) }
-        for (id in itemIds) items[id]?.let { item -> (listOf(item.answer) + item.options).forEach { add(it, ListenCheckUse(unit.number, "ITEM", item.id)) } }
+        for (id in itemIds) items[id]?.let { item -> audioItemTexts(item).forEach { add(it, ListenCheckUse(unit.number, "ITEM", item.id)) } }
     }
     return out
 }

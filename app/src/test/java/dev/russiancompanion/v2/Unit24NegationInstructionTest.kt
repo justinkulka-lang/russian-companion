@@ -70,7 +70,8 @@ class Unit24NegationInstructionTest {
         val (counts, signals) = V2AssessmentDiagnostics.audit(p)
         val summary = counts.single { it.unit == 24 }
         // T18de (D71): 20 -> 22 checked and required, eight typed.
-        assertEquals(listOf(22, 22, 8), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
+        // T14-A1 (D82a): 22/8 -> 23/9 with required dictation.
+        assertEquals(listOf(23, 23, 9), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
         assertTrue(signals.toString(), signals.none { it.unit == 24 && it.rule.startsWith("A2_24") })
         val typed = checks.take(8)
         assertTrue(typed.all { it.isTypedResponse() })

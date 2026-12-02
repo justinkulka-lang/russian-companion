@@ -298,12 +298,16 @@ internal const val UNITS_1_30_TVAL1B2_CURRICULUM_COMMIT = "4c95ffd60e5a5a35267c5
 // T-VAL-1b-3 (D80): 4c95ffd6 -> 50ce4e6d for the frozen bindings.
 internal const val UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT = "50ce4e6dbc2e7592681ba6796e82eb000c789728"
 
+// T14-A1 (D82a): 50ce4e6d -> 203ea54a for units with a new required dictation.
+internal const val AUDIO_DICTATION_CURRICULUM_COMMIT = "203ea54ae2bc37dcc16bdb46f4792be44e68c0cb"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in 1..30) UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT
+    if (unitNumber in setOf(2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 24, 26, 30)) AUDIO_DICTATION_CURRICULUM_COMMIT
+    else if (unitNumber in 1..30) UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B2_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B1_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_T19F2_CURRICULUM_COMMIT

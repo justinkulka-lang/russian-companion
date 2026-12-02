@@ -281,24 +281,24 @@ class Block4CloseoutTest {
         assertTrue(text.none { Regex("(?i)\\bpdf\\b|\\bindex\\b|\\breview(?:er|ed)?\\b").containsMatchIn(it) })
     }
 
-    /**
-     * T17f-n1 (owner decision D53e): with the verified-clip registry, the design audit reports an A2-23 dictation shortfall for
-     * these units. The diagnostic is not suppressed; the OWNER_ACCEPTED D53e row names exactly these units and defers them to T14-A.
-     */
-    @Test fun theA223DictationShortfallIsReportedAndRecorded() {
+    @Test fun theA223DictationShortfallIsResolvedAndStillDiagnosedWhenACheckIsMissing() {
         val registry = kotlinx.serialization.json.Json.decodeFromString(V2AudioVerificationRegistry.serializer(),
             File(assets, "content/audio-verification.json").readText())
-        val report = V2DesignDiagnostics.audit(pack, verifiedAudioByUnit(registry))
-        val short = report.signals.filter { it.rule == "A2_23_DICTATION_MINIMUM" }.mapNotNull { it.unit }.sorted()
-        assertEquals(listOf(2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 17, 24, 26), short)
+        val clips = verifiedAudioByUnit(registry)
+        val report = V2DesignDiagnostics.audit(pack, clips)
+        val short = report.signals.filter { it.rule == "A2_23_DICTATION_MINIMUM" }.mapNotNull { it.unit }
+        // T14-A1 (D82a): 14 D53e shortfalls -> zero. Keep the diagnostic on the real registry.
+        assertTrue(short.toString(), short.isEmpty())
         val row = File(root, "audit/FINDINGS_DISPOSITION.csv").readLines().single { it.startsWith("D53e,") }
-        assertTrue(row, ",OWNER_ACCEPTED,T17f-n1,Product Owner," in row && "T14-A" in row)
-        assertTrue(row, "Units 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 17, 24 and 26" in row)
-        // Units 16 and 17 have verified clips (4 and 1) and no bound dictation item.
+        assertTrue(row, ",FIXED,T14-A1,Product Owner," in row)
         val rows = report.unitAssessments.associateBy { it.unit }
-        assertEquals(listOf(4, 0), listOf(rows.getValue(16).verifiedAudioClips, rows.getValue(16).boundDictationItems))
-        assertEquals(listOf(1, 0), listOf(rows.getValue(17).verifiedAudioClips, rows.getValue(17).boundDictationItems))
-        assertEquals(listOf(36, 36, 12), listOf(rows.getValue(17).checkedItems, rows.getValue(17).requiredChecks, rows.getValue(17).typedRequiredChecks))
+        assertEquals(listOf(4, 1), listOf(rows.getValue(16).verifiedAudioClips, rows.getValue(16).boundDictationItems))
+        assertEquals(listOf(1, 1), listOf(rows.getValue(17).verifiedAudioClips, rows.getValue(17).boundDictationItems))
+        assertEquals(listOf(37, 37, 13), listOf(rows.getValue(17).checkedItems, rows.getValue(17).requiredChecks, rows.getValue(17).typedRequiredChecks))
+        val without = pack.copy(items = pack.items.filter { it.id != "u17-i-dictation" })
+        assertTrue(V2DesignDiagnostics.audit(without, clips).signals.any {
+            it.rule == "A2_23_DICTATION_MINIMUM" && it.unit == 17
+        })
     }
 
     @Test fun committedBlock4SheetIsCurrentAndListsOnlyUnits16To20Uses() {
