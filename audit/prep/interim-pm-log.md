@@ -127,3 +127,4 @@ PR #70 merged into main by owner authorization, merge commit 8d02688d8fed7d474d6
 - Block 3 has 104 required checks, up from 100, with all cue-or-key remediation checks passing. The four listen-check candidates are быть, дать, дом and стол. Regenerating the sheet produced identical bytes. The completion test now mutates the original Unit 6 possessive question by ID, since dictation occupies the first check.
 - On `57f1f485b`, 109 targeted tests and 261 guard tests passed with zero failures. The guard suite skipped AT-020 physical reboot. The candidate source digest was refreshed.
 - Fast-forwarded `cursor/t14a1` through `57f1f485b` to queue note `9f8769353`. PR #71 remains draft. The guard suite now includes the UI string, completion evidence and block closeout tests.
+PR #71 merged into main by owner authorization, merge commit c5a494b5d4fa6faf6e2550b464f1516bbd38d762; T14-A1 complete (D82a).
