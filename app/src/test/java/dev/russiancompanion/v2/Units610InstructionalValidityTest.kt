@@ -28,7 +28,16 @@ class Units610InstructionalValidityTest {
                 val checks = objective.checkItemIds.map { id -> pack.items.first { it.id == id } }
                 // T16-n1 (D28a): the common assertions apply to every required check, typed or closed (the prompt and status
                 // checks below were applied only to feature-valid closed checks, so typed checks escaped them).
-                checks.forEach { item -> assertCommon(item) }
+                checks.forEach { item ->
+                    // T14-A1 (D82a): dictation response type; old -> new
+                    val expectedKind = if (item.id == "u$number-i-dictation") "TYPED_DICTATION" else "TYPED_FORM"
+                    assertCommon(item, expectedKind)
+                    if (expectedKind == "TYPED_DICTATION") {
+                        assertEquals(item.id, emptyList<String>(), V2Validator.typedKeyCitationErrors(pack, item))
+                        val step = unit.sessions.last().steps.single { item.id in it.itemIds }
+                        assertEquals(item.id, "CHECK", step.kind)
+                    }
+                }
                 val qualifying = checks.filter { V2Validator.featureValid(pack, it) }
                 assertTrue("${objective.id} has no independent feature-valid check", qualifying.isNotEmpty())
                 qualifying.forEach { item ->
@@ -137,14 +146,17 @@ class Units610InstructionalValidityTest {
         assertTrue(colocated.message, colocated.message.orEmpty().contains("${item.id} uses a source co-location prompt"))
     }
 
-    private fun assertCommon(item: dev.russiancompanion.v2.curriculum.V2CheckItem) {
+    private fun assertCommon(item: V2CheckItem, expectedTypedKind: String = "TYPED_FORM") {
         val colocated = Regex("(?i)\\bother row\\b|\\bother line\\b|same frozen record|another cell of the same")
         val englishCue = Regex("(?i)which admitted\\b.{0,80}\\brecorded for\\b")
         assertFalse("${item.id} uses a source co-location prompt", colocated.containsMatchIn(item.prompt))
         assertFalse("${item.id} keeps a recorded-for prompt", englishCue.containsMatchIn(item.prompt))
         assertEquals(item.id, "IMPLEMENTED_PENDING_FINAL_AUDIT", item.reviewStatus)
+        if (expectedTypedKind == "TYPED_DICTATION") {
+            assertTrue(item.id, item.typedAnswerKey != null)
+        }
         item.typedAnswerKey?.let { key ->
-            assertEquals(item.id, "TYPED_FORM", item.kind)
+            assertEquals(item.id, expectedTypedKind, item.kind)
             assertTrue(item.id, item.answer.isNotBlank() && item.options.isEmpty() && item.answer in key.acceptedAnswers)
             assertEquals(item.id, item.reviewStatus, key.review?.status)
         } ?: assertEquals(item.id, 1, item.options.count { it == item.answer })

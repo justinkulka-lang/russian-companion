@@ -17,6 +17,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.data.local.LocalStore
+import dev.russiancompanion.v2.audio.V2AudioVerificationRegistry
+import dev.russiancompanion.v2.audio.VerifiedWordAudio
+import dev.russiancompanion.v2.audio.loadCatalogClips
 import dev.russiancompanion.v2.curriculum.V2AudioAsset
 import dev.russiancompanion.v2.curriculum.V2OwnedEditionMapping
 import dev.russiancompanion.v2.curriculum.V2PackLoader
@@ -153,7 +156,21 @@ class V2RebuildTest {
         assertEquals((1..30).toList(), pack.unitReviews.map { it.unitNumber })
         assertTrue(pack.unitReviews.all { it.status == "IMPLEMENTED_PENDING_FINAL_AUDIT" && it.reviewer.isNullOrBlank() && it.reviewedContentDigest.isNullOrBlank() })
         assertTrue(pack.items.none { it.isGovernance() })
-        assertTrue(pack.items.all { !it.promptLetter.isNullOrBlank() })
+        // T14-A1 (D82a): a verified dictation clip serves as the item's cue.
+        val assets = File(repo(), "app/src/main/assets")
+        val registry = Json.decodeFromString<V2AudioVerificationRegistry>(
+            File(assets, "content/audio-verification.json").readText(),
+        )
+        val audio = VerifiedWordAudio(registry, pack, loadCatalogClips(assets).associateBy { it.id })
+        fun hasCue(item: V2CheckItem): Boolean = !item.promptLetter.isNullOrBlank() ||
+            (item.kind == "TYPED_DICTATION" && audio.dictation(item) != null)
+        val missingCues = pack.items.filterNot(::hasCue)
+        assertTrue(missingCues.joinToString { it.id }, missingCues.isEmpty())
+
+        val dictation = pack.items.single { it.id == "u6-i-dictation" }
+        assertFalse(hasCue(dictation.copy(dictationAudioAssetId = null, dictationClipSha256 = null)))
+        assertFalse(hasCue(dictation.copy(dictationClipSha256 = "0".repeat(64))))
+        assertFalse(hasCue(dictation.copy(kind = "TYPED_FORM")))
         assertTrue(pack.references.all { it.classification.isNotBlank() })
         assertEquals("LINGUISTIC_INSTRUCTION", pack.references.first { it.id == "ref-stress" }.classification)
         assertEquals("PRODUCT_HELP", pack.references.first { it.id == "ref-study" }.classification)

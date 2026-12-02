@@ -479,7 +479,12 @@ class PracticeRetrievalDigestTest {
         val mixed = allMixed.filter { it.objectiveId in owners.getValue(3) }
         assertTrue(mixed.isNotEmpty())
         // T14-b: Unit 3 also has typed recall items (type a taught word from its meaning).
-        assertTrue(mixed.all { it.kind == "SOURCE_MEANING" || it.kind == "SOURCE_GENDER" || it.kind == "TYPED_FORM" })
+        // T14-A1 (D82a): mixed practice also offers the Unit 3 verified dictation after completion.
+        val dictation = mixed.single { it.id == "u3-i-dictation" }
+        assertEquals("TYPED_DICTATION", dictation.kind)
+        assertTrue(mixed.filterNot { it.id == dictation.id }.all {
+            it.kind in setOf("SOURCE_MEANING", "SOURCE_GENDER", "TYPED_FORM")
+        })
         assertTrue(mixed.none { it.id == reading.id })
     }
 

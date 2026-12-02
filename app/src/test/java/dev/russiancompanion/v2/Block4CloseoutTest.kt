@@ -291,7 +291,8 @@ class Block4CloseoutTest {
         // T14-A1 (D82a): 14 D53e shortfalls -> zero. Keep the diagnostic on the real registry.
         assertTrue(short.toString(), short.isEmpty())
         val row = File(root, "audit/FINDINGS_DISPOSITION.csv").readLines().single { it.startsWith("D53e,") }
-        assertTrue(row, ",FIXED,T14-A1,Product Owner," in row)
+        // T14-A1 (D82a): D53e disposition FIXED -> CLOSED.
+        assertTrue(row, ",CLOSED,T14-A1,Product Owner," in row)
         val rows = report.unitAssessments.associateBy { it.unit }
         assertEquals(listOf(4, 1), listOf(rows.getValue(16).verifiedAudioClips, rows.getValue(16).boundDictationItems))
         assertEquals(listOf(1, 1), listOf(rows.getValue(17).verifiedAudioClips, rows.getValue(17).boundDictationItems))
