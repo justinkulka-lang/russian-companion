@@ -133,7 +133,7 @@
     },
     {
       "path": "src/main/java/dev/russiancompanion/v2/curriculum/V2Validator.kt",
-      "sha256": "807dff5578791326300384872029640becd746f2ef0701a480322e0907411fbc",
+      "sha256": "b76a9ff3971159f9f844a78a1d70fe99921ad35280eee0be9336a489e6c28c24",
       "purpose": "Exact existing comparison/policy-reference implementation; no rendering or Russian construction introduced",
       "bindings": [
         {

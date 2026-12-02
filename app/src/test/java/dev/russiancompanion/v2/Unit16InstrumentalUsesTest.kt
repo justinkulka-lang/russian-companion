@@ -30,7 +30,8 @@ class Unit16InstrumentalUsesTest {
     @Test fun feedbackExplainsRolesAndRejectsPastTenseDistractor() {
         val pack = pack()
         for (slug in listOf("inst-means", "inst-prep", "complements")) {
-            for (item in pack.items.filter { it.objectiveId == "obj-u16-$slug" }) {
+            // T14-A1 (D82a): dictation requires a frozen spelling key, so it has no contrast rationale.
+            for (item in pack.items.filter { it.objectiveId == "obj-u16-$slug" && it.kind != "TYPED_DICTATION" }) {
                 assertFalse(item.feedback.contains("Does this"))
                 assertFalse(item.feedback.contains("frozen source"))
                 assertEquals(item.feedback, item.assessment!!.whyAnswerDemonstratesObjective)

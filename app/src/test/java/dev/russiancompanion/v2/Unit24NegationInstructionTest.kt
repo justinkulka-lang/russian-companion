@@ -73,9 +73,11 @@ class Unit24NegationInstructionTest {
         // T14-A1 (D82a): 22/8 -> 23/9 with required dictation.
         assertEquals(listOf(23, 23, 9), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
         assertTrue(signals.toString(), signals.none { it.unit == 24 && it.rule.startsWith("A2_24") })
-        val typed = checks.take(8)
+        // T14-A1 (D82a): the eight retrieval questions follow the new hidden-key audio question.
+        assertEquals("u24-i-dictation", checks.first().id)
+        val typed = checks.drop(1).take(8)
         assertTrue(typed.all { it.isTypedResponse() })
-        assertTrue(checks.drop(8).none { it.isTypedResponse() })
+        assertTrue(checks.drop(9).none { it.isTypedResponse() })
         assertEquals(listOf("не", "нет", "есть", "кни́гу", "никто́", "ничто́", "не́кого", "не́кто"), typed.map { it.answer })
         val typedDisplay = typed.joinToString(" ") { it.prompt + " " + it.promptLetter.orEmpty() }
         for (item in typed) {

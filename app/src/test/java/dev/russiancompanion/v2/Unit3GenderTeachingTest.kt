@@ -33,7 +33,8 @@ class Unit3GenderTeachingTest {
         assertEquals(5, teaching.size)
         assertEquals(teaching.joinToString("\n\n") { it.body }, repair.body)
         assertEquals(teaching.flatMap { it.exampleIds }.distinct(), repair.exampleIds)
-        objective.checkItemIds.forEach { id ->
+        // T14-A1 (D82a): the five gender checks have visible cues. Dictation has an audio cue.
+        objective.checkItemIds.filter { p.item(it)?.kind != "TYPED_DICTATION" }.forEach { id ->
             val item = p.item(id)!!
             assertTrue(id, teaching.any { step -> step.exampleIds.any { p.example(it)!!.display == item.promptLetter } })
             assertTrue(id, repair.exampleIds.any { p.example(it)!!.display == item.promptLetter })

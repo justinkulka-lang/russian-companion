@@ -123,13 +123,14 @@ class AssessmentDiagnosticsTest {
     }
 
     @Test fun validatorFailsWhenAnyOfUnitsThreeToFiveDropsBelowThirtyPercentTyped() {
-        // T14-n2 verify: Units 3-5 sit exactly at 6 typed of 20 required checks.
+        // T14-A1 (D82a): 6/20 -> 7/21. Removing two typed checks still probes 5/19.
         assertEquals(emptyList<String>(), V2Validator.typedFloorDefects(current))
         for (number in 3..5) {
             val unit = current.unit(number)!!
-            val oneTyped = unit.objectives.flatMap { it.checkItemIds }.first { current.item(it)!!.isTypedResponse() }
+            val twoTyped = unit.objectives.flatMap { it.checkItemIds }
+                .filter { current.item(it)!!.isTypedResponse() }.take(2).toSet()
             val dropped = current.copy(units = current.units.map { u -> if (u.number != number) u else
-                u.copy(objectives = u.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds - oneTyped) }) })
+                u.copy(objectives = u.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds - twoTyped) }) })
             assertEquals(1, V2Validator.typedFloorDefects(dropped).size)
             assertTrue(V2Validator.typedFloorDefects(dropped).single().startsWith("Unit $number has 5 of 19"))
             assertFalse(V2Validator.validate(dropped).ok)

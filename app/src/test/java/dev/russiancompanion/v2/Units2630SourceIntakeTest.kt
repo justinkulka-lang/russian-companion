@@ -34,7 +34,8 @@ class Units2630SourceIntakeTest {
         // T16-n1 (D28c): the Unit 3 mapping note and attribution notice changed (was b1986b78...).
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
-        3 to "cbb66b25dd23d80193bd3fe1af752a07997d18e82a5c913b7fafaffbef118f20",
+        // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
+        3 to "839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
@@ -42,13 +43,15 @@ class Units2630SourceIntakeTest {
         // T17f-n1 expectation change, old -> new: e0a99c97 -> 4cc55e2d (Unit 16 stray-cue prompts, D53f).
         // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
         // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
-        16 to "f41a7c0c74ce6c7ead53131c81aaa224e8c2f0b068301f48647ab262f0365167",
+        // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
+        16 to "c1715357fcc6c710fd7a9f6ae670cd5ddf10272e302a545b3547586d26f5daab",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
         // T-VAL-1b-2 (D80): 197ee50a -> 2360ec49 after the frozen bindings.
         // T14-A1 (D82a): 2360ec49 -> a4d47a9e after required dictation.
-        17 to "a4d47a9e9fd255e7fd9dbb8a0c3a4a3d21ef3016803ed996286d519460ab86c7", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
+        // T14-A1 (D82a): a4d47a9e -> 9f3120b9 after refreshing dictation feedback.
+        17 to "9f3120b92d469ca6841f8baf92883eb03e0b6d6220f05bc297ad4c0435c09810", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
@@ -90,7 +93,8 @@ class Units2630SourceIntakeTest {
         // T18cd-fix (D63 correction): c2a3a2f8 -> b8d94d2c after correcting the mapping note.
         // T18de (D67, D71): b8d94d2c -> cd7cb3ba for the verified content update.
         // T14-A1 (D82a): cd7cb3ba -> e3c4af44 after required dictation.
-        24 to "e3c4af44bbf5d130afb0ce79e45c49e599e98eff7a2cd70b3acd1058ad9b65db", // T16c-n2: attribution notice / binder text (was 1379741c...)
+        // T14-A1 (D82a): e3c4af44 -> 37422def after refreshing dictation feedback.
+        24 to "37422defe5a1dc41a08eda018d9dd06c1948d3afb5aa5dc839953a690b725085", // T16c-n2: attribution notice / binder text (was 1379741c...)
         // T15g A4: prov-d7b-u25-038 re-cited to russian-grammar-1369617627.txt:1169 (was 4bc90e89...).
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 25 was a3d5745c...).
         // T18a-2 expectation change (owner decision D54g), old -> new: 719848de -> e8acc32b (the shared ref-u2125-attribution notice).
@@ -105,7 +109,8 @@ class Units2630SourceIntakeTest {
         // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
         // T-VAL-1b-3 (D80): eeca1f15 -> ea4e0c6a after the frozen bindings.
         // T14-A1 (D82a): ea4e0c6a -> 987b5392 after required dictation.
-        26 to "987b539202e05359496584b388cbf2bdd5291e1287397307a8f54b6e12127f24",
+        // T14-A1 (D82a): 987b5392 -> 82b2432c after refreshing dictation feedback.
+        26 to "82b2432c95f17bb9f6f1d9f3b6ec8d2c47c9bdfc11bf95572503934f12f3a635",
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
@@ -120,7 +125,8 @@ class Units2630SourceIntakeTest {
         // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
         // T-VAL-1b-3 (D80): c8f0d398 -> 911be269 after the frozen bindings.
         // T14-A1 (D82a): 911be269 -> b7c40915 after required dictation.
-        30 to "b7c40915bdc9fc6386a558059cb0184e3ae9fd4618c2f2414b24a6d8befe4bc9",
+        // T14-A1 (D82a): b7c40915 -> edad7ef2 after refreshing dictation feedback.
+        30 to "edad7ef20e30cc13409267a220b08bc9a5bf638c6cf151c7050655fbb4a5f49d",
     )
 
     private val preservedMappingDigests = mapOf(

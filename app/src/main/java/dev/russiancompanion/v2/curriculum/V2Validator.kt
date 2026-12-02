@@ -1561,9 +1561,7 @@ internal object V2Validator {
         ) {
             errors += "Source capability $id missing remediation"
         }
-        // Dictation checks spelling from audio. It does not supply any of the dictionary applications.
         val assessed = (checks + practiceItems).distinctBy { it.id }
-            .filterNot { claim == "dictionary-use" && it.kind == "TYPED_DICTATION" }
         fun duplicate(values: List<String>): Boolean = values.size != values.toSet().size
         val relationships = assessed.map { it.promptLetter.orEmpty() to it.answer }
         if (
@@ -1701,7 +1699,9 @@ internal object V2Validator {
         if (checks.any { it.feedback.isBlank() } || practiceItems.any { it.feedback.isBlank() }) {
             errors += "Source capability $id missing feedback"
         }
+        // Dictation checks spelling from audio. It does not supply any of the dictionary applications.
         val assessed = (checks + practiceItems).distinctBy { it.id }
+            .filterNot { claim == "dictionary-use" && it.kind == "TYPED_DICTATION" && it.assessment == null }
         val generic = assessed.any { item ->
             !item.feedback.contains(item.answer) ||
                 item.options.indices.any { index ->

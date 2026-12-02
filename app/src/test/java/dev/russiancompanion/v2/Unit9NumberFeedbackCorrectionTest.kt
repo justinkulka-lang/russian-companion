@@ -26,7 +26,8 @@ class Unit9NumberFeedbackCorrectionTest {
         // T15d adds thirteen typed checks to these objectives; the closed feedback checks below are unchanged.
         val all = p.items.filter { it.objectiveId in objectives }
         assertEquals(13, all.count { it.kind == "TYPED_FORM" })
-        val items = all.filter { it.kind != "TYPED_FORM" }
+        // T14-A1 (D82a): the new listening check is outside the 17 closed number questions.
+        val items = all.filter { it.kind !in setOf("TYPED_FORM", "TYPED_DICTATION") }
         assertEquals(17, items.size)
         for (item in items) {
             assertFalse(item.id, item.feedback.startsWith("Does"))

@@ -525,7 +525,8 @@ class Aud44CorrectionTest {
             // T17f-n1 expectation change, old -> new: e0a99c97 -> 4cc55e2d (Unit 16 stray-cue prompts, D53f).
             // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
             // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
-            16 to "f41a7c0c74ce6c7ead53131c81aaa224e8c2f0b068301f48647ab262f0365167",
+            // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
+            16 to "c1715357fcc6c710fd7a9f6ae670cd5ddf10272e302a545b3547586d26f5daab",
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
             18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
             // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).

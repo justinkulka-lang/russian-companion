@@ -65,11 +65,12 @@ class V2ListenPanelTest {
         compose.setContent {
             CompositionLocalProvider(LocalLessonAudio provides LessonAudio(audio, verified)) {
                 Column {
-                    V2WordListen("ITEM", "unbound-word", item.answer)
+                    V2WordListen("ITEM", "unbound-word", item.answer, null) {}
                     V2TypedResponseInput(item, "check", "wrong", true) {}
                 }
             }
         }
+        compose.onNodeWithTag("v2-word-listen-unbound-word").assertDoesNotExist()
         compose.onNodeWithTag("v2-play-model").assertDoesNotExist()
         compose.onNodeWithText(item.answer).assertDoesNotExist()
         compose.onNodeWithTag("v2-typed-${item.id}-reveal").assertDoesNotExist()

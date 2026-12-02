@@ -51,7 +51,8 @@ class Block4CloseoutTest {
             }
             unit.number to listOf(required(unit).size, both, keyOnly)
         }
-        assertEquals(mapOf(16 to listOf(20, 19, 1), 17 to listOf(36, 33, 3), 18 to listOf(20, 16, 4), 19 to listOf(20, 20, 0),
+        // T14-A1 (D82a): 20 -> 21 and 36 -> 37 required, each with one audio key in remediation.
+        assertEquals(mapOf(16 to listOf(21, 19, 2), 17 to listOf(37, 33, 4), 18 to listOf(20, 16, 4), 19 to listOf(20, 20, 0),
             20 to listOf(20, 20, 0)), measured)
     }
 

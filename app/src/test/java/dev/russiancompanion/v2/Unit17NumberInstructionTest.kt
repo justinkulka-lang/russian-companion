@@ -31,9 +31,10 @@ class Unit17NumberInstructionTest {
         val p = pack()
         // T17b: eleven typed checks join these objectives (23 items); the twelve closed items are checked here (was all items, 12).
         val all = p.items.filter { it.objectiveId in listOf("ordinals", "hours", "years", "minutes").map { "obj-u17-$it" } }
-        assertEquals(23, all.size)
+        // T14-A1 (D82a): 23 -> 24 items with the new hour-word dictation.
+        assertEquals(24, all.size)
         assertEquals(11, all.count { it.kind == "TYPED_FORM" })
-        val items = all.filter { it.kind != "TYPED_FORM" }
+        val items = all.filter { it.kind !in setOf("TYPED_FORM", "TYPED_DICTATION") }
         assertEquals(12, items.size)
         for (i in items) {
             assertTrue(i.feedback.contains(i.answer))

@@ -940,7 +940,8 @@ class V2RebuildTest {
         // T16-n1 (D28c): the Unit 3 mapping note and attribution notice changed (was b1986b78...).
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
-        assertEquals("cbb66b25dd23d80193bd3fe1af752a07997d18e82a5c913b7fafaffbef118f20", V2Validator.unitContentReviewDigest(pack, 3))
+        // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
+        assertEquals("839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7", V2Validator.unitContentReviewDigest(pack, 3))
         val seed = File(repo(), "app/src/main/assets/content/v2-curriculum.json").readText()
         assertFalse(seed.contains("The New Penguin Russian Course"))
         assertEquals(0, pack.admissions.penguinProseAssets)
