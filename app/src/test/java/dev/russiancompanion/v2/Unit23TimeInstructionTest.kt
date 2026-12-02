@@ -53,7 +53,19 @@ class Unit23TimeInstructionTest {
         assertEquals(3, completionItems.size)
         for (i in items.filterNot { it.isTypedResponse() } + completionItems) {
             val target = if (i in completionItems) completionFixture else p
-            if (i.assessment!!.independent) assertTrue(i.id, V2Validator.featureValid(target, i))
+            if (i in completionItems) {
+                val participants = i.assessment!!.relationParticipantIds.map { id ->
+                    target.provenanceRecords.single { it.itemId == id }
+                }
+                // T-VAL-1c (D62f): the archived application still classifies, with a new frozen-coverage error.
+                assertEquals(i.id, "STATED_APPLICATION",
+                    V2Validator.classifyRelation(participants[0], participants[1], participants.drop(2)))
+                val region = i.promptLetter!!.trimEnd('.')
+                assertEquals(listOf("Item ${i.id} contrast has Russian without frozen provenance: $region"),
+                    V2Validator.structureValid(target, i))
+            } else if (i.assessment!!.independent) {
+                assertTrue(i.id, V2Validator.featureValid(target, i))
+            }
             assertTrue(i.id, i.feedback.contains(i.promptLetter!!) && i.feedback.contains(i.answer))
             for (n in 1 until i.options.size) assertTrue(i.id, i.distractorRationales[n].contains(i.options[n]))
         }
@@ -62,7 +74,11 @@ class Unit23TimeInstructionTest {
             val target = if (id.startsWith("u23-i-completion-")) completionFixture else p
             val item = target.item(id)!!
             val bad = item.copy(answer = item.options[1])
-            assertFalse(id, V2Validator.featureValid(target.copy(items = target.items.map { if (it.id == id) bad else it }), bad))
+            val changed = target.copy(items = target.items.map { if (it.id == id) bad else it })
+            assertFalse(id, V2Validator.featureValid(changed, bad))
+            if (item in completionItems) {
+                assertTrue(id, "Item $id answer has no contrast provenance" in V2Validator.structureValid(changed, bad))
+            }
         }
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u23-") || it.itemId.startsWith("prov-ca-t18c2-") }
         // T18c-1 (D57a, D58b): 81 live content-audit records -> 68 live records plus 13 planted records.

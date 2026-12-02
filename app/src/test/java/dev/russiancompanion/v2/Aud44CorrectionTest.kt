@@ -523,12 +523,14 @@ class Aud44CorrectionTest {
             // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
             // (was d08a9c1a...).
             // T17f-n1 expectation change, old -> new: e0a99c97 -> 4cc55e2d (Unit 16 stray-cue prompts, D53f).
-            16 to "4cc55e2d9f829c7c239e94f2d296fb0cd3402a59e8f2dac769104d59f4d235ef",
+            // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
+            16 to "c6184e1e08ef682b87c3afc016f4cec646e2d93044d49fd05614b7c227f585cf",
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
             18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
             // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
             // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
-            19 to "cd6db68a92de0fe31c3e66e06e47ddcf9affc65cc54db1a51c75c46a6e0f45c2",
+            // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
+            19 to "9c77d05953d64aea7ae4fd4d047501542f9fb6237a9eb3fa90f39e4a20ab79b8",
         )
     }
 }

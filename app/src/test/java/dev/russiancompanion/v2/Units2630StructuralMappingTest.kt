@@ -383,7 +383,8 @@ class Units2630StructuralMappingTest {
             },
         )
         val errors = V2Validator.validate(withExample).errors
-        assertTrue(errors.joinToString("\n"), errors.any { it == "Unit 26 Russian text has no resolved provenance record" })
+        // T-VAL-1c (D62f): the rejection now identifies the missing frozen span.
+        assertTrue(errors.joinToString("\n"), "Unit 26 Russian text has no frozen provenance record: $russian" in errors)
         val root = repo()
         val listed = ProcessBuilder(listOf("git", "ls-files", "*.pdf", "*.PDF"))
             .directory(root)

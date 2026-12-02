@@ -2,7 +2,6 @@ package dev.russiancompanion.v2
 
 import dev.russiancompanion.v2.curriculum.ContentAuditCapabilityPins
 import dev.russiancompanion.v2.curriculum.Phase3Sources
-import dev.russiancompanion.v2.curriculum.correctedCapabilityDefects
 import dev.russiancompanion.v2.curriculum.Unit26PostalNotation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2PackLoader
@@ -39,7 +38,7 @@ class Aud57CorrectionTest {
             it.assessment?.testedFeature == "COMPLETE_GOVERNED_ADDRESS" })
         val history = Unit26PostalFixture.plant(pack)
         val postal = history.sourceCapabilities.single { it.supportedClaim == "postal-address" }
-        assertTrue(correctedCapabilityDefects(history, postal).isEmpty())
+        Unit26PostalFixture.assertHistoricalIntake(history, postal)
         assertTrue(errors(history).contains("six-component postal model retired by D75a"))
         val dictionary = pack.sourceCapabilities.single { it.supportedClaim == "dictionary-use" }
         assertEquals(ContentAuditCapabilityPins.all.single { it.claim == "postal-address" }.hash, postal.sourceHash)

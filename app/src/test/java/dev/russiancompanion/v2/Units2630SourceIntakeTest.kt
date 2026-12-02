@@ -39,32 +39,38 @@ class Units2630SourceIntakeTest {
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
         // (was d08a9c1a...).
         // T17f-n1 expectation change, old -> new: e0a99c97 -> 4cc55e2d (Unit 16 stray-cue prompts, D53f).
-        16 to "4cc55e2d9f829c7c239e94f2d296fb0cd3402a59e8f2dac769104d59f4d235ef",
+        // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
+        16 to "c6184e1e08ef682b87c3afc016f4cec646e2d93044d49fd05614b7c227f585cf",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
-        17 to "197ee50a7637b269619ed4df23df043c59fe05eeece757932858b4fd3d24d32c", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
+        // T-VAL-1b-2 (D80): 197ee50a -> 2360ec49 after the frozen bindings.
+        17 to "2360ec49662cbb08f9b754c802d0d4b044382a03f240c7b84f47e98323f932ae", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
         // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
-        19 to "cd6db68a92de0fe31c3e66e06e47ddcf9affc65cc54db1a51c75c46a6e0f45c2",
+        // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
+        19 to "9c77d05953d64aea7ae4fd4d047501542f9fb6237a9eb3fa90f39e4a20ab79b8",
         // T17a: the shared ref-u1620-attribution notice (was 380eb131...).
         // T17g expectation change, old -> new: 68d42e6e -> e0876766 (Unit 20 column phrasings, D51b).
         // T17f-n1 expectation change, old -> new: e0876766 -> b61e9d0d (T17f-n1: u20-i-motion-3 names the shown sentence, D53f).
-        20 to "b61e9d0ddc6fdc904ddee2e145f05c0eb214c13f7de276aadf7603c0485c0c42", // T17e: Unit 20 content (was cd1ef77d...)
+        // T-VAL-1b-2 (D80): b61e9d0d -> 181d9f69 after the frozen bindings.
+        20 to "181d9f69a2462cd37b21a2afcf9adb171796dc054a8a4811115ec6c49103bd53", // T17e: Unit 20 content (was cd1ef77d...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 21 was 566c3430...).
         // T18a-2 expectation change, old -> new: eba4de8e -> 2b4139bd (Unit 21 content, D54b-g).
         // T18c-2 (D57d, D60): 2b4139bd -> b0ab60e8 after the Units 21–25 source notice update.
         // T18d (D62): b0ab60e8 -> a9720cd7 after updating the shared Units 21–25 attribution.
-        21 to "a9720cd7886a937690d108ba489ec3060238852615ff6ddfdd986c877ca16480", // T16c-n2: attribution notice / binder text (was bc4a91db...)
+        // T-VAL-1b-2 (D80): a9720cd7 -> 11202726 after the frozen bindings.
+        21 to "11202726997b480248dd99422e551c7e079e73f95e53623833f6cdb50cab6933", // T16c-n2: attribution notice / binder text (was bc4a91db...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 22 was 3af10509...).
         // T17g expectation change, old -> new: 542de66c -> 78528098 (Unit 22 collective column wording (column lint)).
         // T18a-2 expectation change (owner decision D54g), old -> new: 78528098 -> dddf9c27 (the shared ref-u2125-attribution notice).
         // T18b expectation change, old -> new: dddf9c27 -> 83be9453 (Unit 22 content, D56).
         // T18c-2 (D57d, D60): 83be9453 -> 49fe3d96 after the Units 21–25 source notice update.
         // T18d (D62): 49fe3d96 -> de3b56c7 after updating the shared Units 21–25 attribution.
-        22 to "de3b56c7decbf424742c1d281d15d87606738ee486b294c3974dc65316144f26", // T16c-n2: attribution notice / binder text (was b51726d4...)
+        // T-VAL-1b-2 (D80): de3b56c7 -> 2644a5ae after the frozen bindings.
+        22 to "2644a5ae4d8b37e43f0ead4ec7a494e98dab6154b68dbc524e8c104360682b37", // T16c-n2: attribution notice / binder text (was b51726d4...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 23 was 817b1d8f...).
         // T18a-2 expectation change (owner decision D54g), old -> new: 2069bea3 -> 43526f2d (the shared ref-u2125-attribution notice).
         // T18c-1 (D57a, D58b): 43526f2d -> ee8c4aa3 for the Unit 23 retirement.
@@ -93,19 +99,22 @@ class Units2630SourceIntakeTest {
         25 to "4d126cd99df928d4b9190c24345666b5a7456d6ec0a4eac45e4bc9dfdee0dafd", // T16c-n2: attribution notice / binder text (was c8a946d6...)
         // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
         // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
-        26 to "eeca1f158b3a9d5f26942e5ad3b4edb4b754b694fed25f39ab77844c0e164c1c",
+        // T-VAL-1b-3 (D80): eeca1f15 -> ea4e0c6a after the frozen bindings.
+        26 to "ea4e0c6a897b7e9ccb02c6b103adb09dde7b7a26706941cae7b194dddad7f549",
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
         // T19f: 2ab81f62 -> 6351dc65 after C17 learner-voice rewrite, D78a coverage, and mappingNote restore.
         // T19f-2: 6351dc65 -> 9d5c8b92 after the exact source and wording corrections.
-        27 to "9d5c8b926f6bb6cda83b785a8d74f466c874770c7a9a747ae274122d1df2acbf",
+        // T-VAL-1b-3 (D80): 9d5c8b92 -> b2c2e0f8 after the frozen bindings.
+        27 to "b2c2e0f873d5ee8297b61b162161144ec5de8a0c3ce0fa9bee1ffad55387c695",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         28 to "d5eddf1ddd28dd9e6f8c22df14d4c3a828312b8a04a1d252f822405eca743266",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
         // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
-        30 to "c8f0d3985bc61165790f2040eac2e9efb366ccd112ba940a4f7dd09779d21146",
+        // T-VAL-1b-3 (D80): c8f0d398 -> 911be269 after the frozen bindings.
+        30 to "911be2692f021b02a024996299cc679c42cbcdbd5565ecfd66c5bee19e3c971d",
     )
 
     private val preservedMappingDigests = mapOf(

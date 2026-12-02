@@ -73,12 +73,14 @@ class EnglishProvenanceRulingTest {
     fun unsourcedRussianStringFails() {
         val pack = pack()
         val item = unitItem(pack, 3)
-        val prompt = pack.copy(items = pack.items.map { if (it.id == item.id) it.copy(prompt = "Which card fits привет here?") else it })
+        val russian = "\u043f\u0440\u0438\u0432\u0435\u0442"
+        val prompt = pack.copy(items = pack.items.map { if (it.id == item.id) it.copy(prompt = "Which card fits $russian here?") else it })
         val promptErrors = errors(prompt)
         assertTrue(promptErrors.any { it.contains("Russian text has no admitted source record") })
-        assertTrue(promptErrors.any { it.contains(englishError) })
-        val feedback = pack.copy(items = pack.items.map { if (it.id == item.id) it.copy(feedback = it.feedback + " Try привет next time.") else it })
-        assertTrue(errors(feedback).any { it.contains(englishError) })
+        // T-VAL-1c (D62f, D80): rejection now reported by the Russian frozen-provenance check; old -> new
+        assertTrue("Russian text has no frozen source record in item prompt ${item.id}: $russian" in promptErrors)
+        val feedback = pack.copy(items = pack.items.map { if (it.id == item.id) it.copy(feedback = it.feedback + " Try $russian next time.") else it })
+        assertTrue("Russian text has no frozen source record in item feedback ${item.id}: $russian" in errors(feedback))
     }
 
     @Test

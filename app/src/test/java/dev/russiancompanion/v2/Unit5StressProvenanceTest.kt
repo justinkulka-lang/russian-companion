@@ -24,7 +24,8 @@ class Unit5StressProvenanceTest {
                 .map { it.split('\t') }.single { it.first() == bare }
             assertEquals(row[1], record.originalSourceText)
             assertTrue(record.originalSourceText.contains('\''))
-            val formatted = row[1].replace("'", "\u0301").replaceFirstChar { it.uppercaseChar() }
+            // T-VAL-1b-1 (D80d): title case -> exact source case. OpenRussian's stress glyph still renders as an acute.
+            val formatted = row[1].replace("'", "\u0301")
             assertEquals(formatted, record.shippedText)
             val hash = MessageDigest.getInstance("SHA-256").digest(row[1].toByteArray())
                 .joinToString("") { "%02x".format(it.toInt() and 255) }
@@ -32,7 +33,7 @@ class Unit5StressProvenanceTest {
             assertEquals(record.sourceId, pack.item("u5-i-type-$id")!!.sourceId)
             val plain = pack.provenanceRecords.single { it.itemId == "prov-u5-key-$id-unstressed" }
             assertEquals(row[0], plain.originalSourceText)
-            assertEquals(row[0].replaceFirstChar { it.uppercaseChar() }, plain.shippedText)
+            assertEquals(row[0], plain.shippedText)
             assertEquals(plain.shippedText, pack.item("u5-i-type-$id")!!.typedAnswerKey!!.acceptedAnswers[1])
             assertEquals(record.shippedText, pack.item("u5-i-type-$id")!!.answer)
             assertEquals(record.shippedText, pack.item("u5-i-type-$id")!!.typedAnswerKey!!.acceptedAnswers.first())

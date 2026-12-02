@@ -18,7 +18,7 @@ class Unit26PostalInstructionTest {
         assertEquals("Анна Петрова / ул. Садовая, д. 12, кв. 4 / г. Казань / Республика Татарстан / Россия / 420000",order.promptLetter)
     }
     @Test fun exactPostalIntakeRejectsHistoricalUniversalityAndUnboundApplications() {
-        val p=Unit26PostalFixture.plant(pack());val cap=p.sourceCapabilities.single { it.id=="cap-obj-u26-postal-address" };assertEquals(ContentAuditSources.SOURCE_ID,cap.sourceId);assertTrue(correctedCapabilityDefects(p,cap).joinToString("\n"),correctedCapabilityDefects(p,cap).isEmpty())
+        val p=Unit26PostalFixture.plant(pack());val cap=p.sourceCapabilities.single { it.id=="cap-obj-u26-postal-address" };assertEquals(ContentAuditSources.SOURCE_ID,cap.sourceId);Unit26PostalFixture.assertHistoricalIntake(p, cap)
         val old=p.provenanceRecords.first { it.sourceHash=="546e52bec4a95e4454791c68858a19e6d713d3218d6dde3f43c041fbd3f83a97" };val restored=cap.copy(sourceId=old.sourceId,sourceRevision=old.sourceRevision,sourceRecordId=old.sourceRecordId,sourceHash=old.sourceHash,exactSpan=old.originalSourceText);assertTrue(V2Validator.validate(p.copy(sourceCapabilities=p.sourceCapabilities.map { if(it.id==restored.id)restored else it })).errors.any { it.contains("retired universal postal-order") })
         for(bad in listOf(cap.copy(sourceHash="0".repeat(64)),cap.copy(unitNumber=25),cap.copy(supportedClaim="letter-writing"),cap.copy(exactSpan=cap.exactSpan+"unbound")))assertTrue(correctedCapabilityDefects(p,bad).isNotEmpty())
         val target=p.item("u26-i-postal-11")!!;val changed=target.copy(prompt="Which order applies to every international letter?");assertTrue(correctedCapabilityDefects(p.copy(items=p.items.map { if(it.id==target.id)changed else it }),cap).isNotEmpty())
@@ -38,7 +38,7 @@ class Unit26PostalInstructionTest {
         assertTrue(correctedCapabilityDefects(forged,cap).joinToString("\n"),correctedCapabilityDefects(forged,cap).any { it.contains("exact guided and independent contextual postal applications") })
         assertTrue(V2Validator.unresolvedRequiredSourceCapabilities(forged,26).any { it.claim=="postal-address" })
         assertEquals(cap,p.sourceCapabilities.single { it.id==cap.id })
-        assertTrue(correctedCapabilityDefects(p,cap).isEmpty())
+        Unit26PostalFixture.assertHistoricalIntake(p, cap)
     }
     // T19a (D75a): live six-component coverage -> exact Wikibooks three-line recognition.
     @Test fun liveNotationUsesOnlyThePinnedFrozenEntries() {
