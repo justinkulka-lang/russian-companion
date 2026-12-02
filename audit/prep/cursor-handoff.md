@@ -27,7 +27,8 @@ Read with builder-handoff.md, interim-pm-authority.md, interim-pm-log.md and own
  --tests '*CurriculumDesignDiagnosticsTest' --tests '*OptionPresentationTest' --tests '*WidenedLearnerVoiceLintTest' \
  --tests '*CumulativeReviewA228Test' --tests '*Unit1ReviewPackageTest' --tests '*UnitReviewPipelineTest' \
  --tests '*BatchBUnits2125Test' --tests '*Phase2BoundedClaimsTest' --tests '*ContentAuditCorrectionTest' \
- --tests '*S1IntakeAdmissionTest' --tests '*CurrentPhase2TupleMutationTest' --tests '*BatchECapabilityResearchTest'
+ --tests '*S1IntakeAdmissionTest' --tests '*CurrentPhase2TupleMutationTest' --tests '*BatchECapabilityResearchTest' \
+ --tests '*UiStringLintTest' --tests '*CompletionEvidenceCorrectionTest' --tests '*Block*CloseoutTest'
 Plus the D66 search: search app/src/test only for every id you retired, renamed or changed, and add those classes.
 If the guard suite fails for a reason the task did not anticipate, apply the D70 table; if still failing after one fix, push to wip/<task> and report. Never push red to the PR branch.
 
