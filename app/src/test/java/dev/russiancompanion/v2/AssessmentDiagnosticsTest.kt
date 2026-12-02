@@ -110,7 +110,11 @@ class AssessmentDiagnosticsTest {
     }
 
     @Test fun dictationRequirementWaitsForVerifiedClipsAndRequiresUnitMatchedBinding() {
-        val dictation = typed("dictation").copy(kind = "TYPED_DICTATION", dictationAudioAssetId = "clip")
+        val item = typed("dictation")
+        val key = item.typedAnswerKey!!.copy(acceptedAnswers = listOf(item.answer))
+        val dictation = item.copy(kind = "TYPED_DICTATION", promptLetter = null, dictationAudioAssetId = "clip",
+            dictationClipSha256 = "1".repeat(64),
+            typedAnswerKey = key.copy(review = key.review!!.copy(reviewedDigest = typedAnswerKeyDigest(key))))
         val p = pack(listOf(dictation))
         assertFalse("A2_23_DICTATION_MINIMUM" in rules(p)) // Catalog records alone cannot claim verification.
         assertFalse(V2AssessmentDiagnostics.audit(p, mapOf(3 to setOf("clip"))).second.any { it.rule == "A2_23_DICTATION_MINIMUM" })
@@ -119,13 +123,14 @@ class AssessmentDiagnosticsTest {
     }
 
     @Test fun validatorFailsWhenAnyOfUnitsThreeToFiveDropsBelowThirtyPercentTyped() {
-        // T14-n2 verify: Units 3-5 sit exactly at 6 typed of 20 required checks.
+        // T14-A1 (D82a): 6/20 -> 7/21. Removing two typed checks still probes 5/19.
         assertEquals(emptyList<String>(), V2Validator.typedFloorDefects(current))
         for (number in 3..5) {
             val unit = current.unit(number)!!
-            val oneTyped = unit.objectives.flatMap { it.checkItemIds }.first { current.item(it)!!.isTypedResponse() }
+            val twoTyped = unit.objectives.flatMap { it.checkItemIds }
+                .filter { current.item(it)!!.isTypedResponse() }.take(2).toSet()
             val dropped = current.copy(units = current.units.map { u -> if (u.number != number) u else
-                u.copy(objectives = u.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds - oneTyped) }) })
+                u.copy(objectives = u.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds - twoTyped) }) })
             assertEquals(1, V2Validator.typedFloorDefects(dropped).size)
             assertTrue(V2Validator.typedFloorDefects(dropped).single().startsWith("Unit $number has 5 of 19"))
             assertFalse(V2Validator.validate(dropped).ok)

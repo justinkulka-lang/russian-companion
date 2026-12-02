@@ -47,7 +47,8 @@ class OptionPresentationTest {
         // T19a: 887 -> 897 items (ten typed Unit 26 checks).
         // T19b (D78a): 897 -> 906 items (nine typed Unit 27 checks).
         // T19c integration: 925 / 919 -> 933.
-        assertEquals(933, p.items.size)
+        // T14-A1 (D82a): 933 -> 950 items with dictation.
+        assertEquals(950, p.items.size)
         assertEquals(setOf("u4-g-present-говорить-я", "u4-g-present-видеть-я", "u4-g-present-писать-я", "u4-g-present-идти-я"),
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.
@@ -76,7 +77,8 @@ class OptionPresentationTest {
                 // T19a (D75a): 685 -> 679. T19a standard: 679 -> 689 (ten typed Unit 26 checks).
                 // T19b (D78a): 689 -> 698 (nine typed Unit 27 checks).
                 // T19c integration: 717 / 709 -> 723.
-                assertEquals(723, displays.size)
+                // T14-A1 (D82a): 723 -> 740 required displays.
+                assertEquals(740, displays.size)
                 // T15h: u10-i-absence-5 stores its answer first (376 -> 377); displays still disperse (checked below).
                 // T15i: the retired u7-i-manner-4 stored its answer first (377 -> 376).
                 // T17f: u17-i-age-2, which stored its answer first, is a typed check with no options (376 -> 375; CC028, D50c/D50f).

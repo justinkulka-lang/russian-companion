@@ -10,6 +10,12 @@ import dev.russiancompanion.data.local.LocalStore
 import dev.russiancompanion.data.navigation.RoomNavigationGateway
 import dev.russiancompanion.domain.navigation.NavigationGateway
 import dev.russiancompanion.domain.practice.PracticeAudio
+import dev.russiancompanion.v2.audio.LessonAudio
+import dev.russiancompanion.v2.audio.V2AudioVerificationRegistry
+import dev.russiancompanion.v2.audio.VerifiedWordAudio
+import dev.russiancompanion.v2.audio.readCatalogClips
+import dev.russiancompanion.v2.curriculum.V2CurriculumPack
+import kotlinx.serialization.json.Json
 
 class RussianCompanionApplication : Application() {
     internal val practiceAudio: PracticeAudio by lazy { AndroidPracticeAudio(this) }
@@ -56,6 +62,19 @@ class RussianCompanionApplication : Application() {
             return localStore
         }
     }
+
+    internal fun loadLessonAudio(pack: V2CurriculumPack): LessonAudio? = runCatching {
+        val registry = Json.decodeFromString<V2AudioVerificationRegistry>(
+            assets.open("content/audio-verification.json").bufferedReader().use { it.readText() },
+        )
+        val ids = registry.records.mapTo(HashSet()) { it.clipId }
+        val catalog = assets.open("content/bundled-content.json").bufferedReader().use { it.readText() }
+        val clips = readCatalogClips(catalog) { id, path ->
+            if (id !in ids || path != "audio/$id.ogg") null
+            else runCatching { assets.open(path).use { it.readBytes() } }.getOrNull()
+        }
+        LessonAudio(practiceAudio, VerifiedWordAudio(registry, pack, clips.associateBy { it.id }))
+    }.getOrNull()
 
     internal fun gateway(): NavigationGateway? {
         val store = localStore ?: return null

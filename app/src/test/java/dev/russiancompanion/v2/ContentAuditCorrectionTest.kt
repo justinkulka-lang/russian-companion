@@ -124,7 +124,9 @@ class ContentAuditCorrectionTest {
         assertEquals((1..teachingCount).map { "u$number-st-teach-$topic-$it" } + additionalTeachingIds,
             session.steps.take(guidedIndex).map { it.id })
         val objectiveForCheck = unit.objectives.single { it.id == "obj-u$number-$topic" }
-        val checkStep = unit.sessions.flatMap { it.steps }.single { it.kind == "CHECK" && objectiveForCheck.checkItemIds.any { id -> id in it.itemIds } }
+        // T14-A1 (D82a): topic application checks still share their step. Dictation is checked on its own step.
+        val topicChecks = objectiveForCheck.checkItemIds.filter { pack.item(it)?.kind != "TYPED_DICTATION" }
+        val checkStep = unit.sessions.flatMap { it.steps }.single { it.kind == "CHECK" && topicChecks.any { id -> id in it.itemIds } }
         // The topic session holds GUIDED then REMEDIATE, and the topic's CHECK follows both in the unit's step order:
         // at the end of that session or in a later end-of-unit check session (A2-24, T15a; T15a-n1 order rule).
         val topicTail = session.steps.drop(guidedIndex).map { it.kind }
@@ -140,7 +142,7 @@ class ContentAuditCorrectionTest {
         val objective = unit.objectives.single { it.id == "obj-u$number-$topic" }
         assertTrue(objective.gating)
         assertTrue(objective.checkItemIds.isNotEmpty())
-        assertTrue(objective.checkItemIds.all { id -> checkStep.itemIds.contains(id) })
+        assertTrue(topicChecks.all { id -> checkStep.itemIds.contains(id) })
     }
 
     @Test
@@ -540,7 +542,8 @@ class ContentAuditCorrectionTest {
         }
         val required = unit.objectives.filter { it.gating }.flatMap { it.checkItemIds }.toSet()
         // T16: Unit 11 has 20 required checks (8 closed, 12 typed; was 8); its gate is unchanged.
-        assertEquals(20, required.size)
+        // T14-A1 (D82a): 20 -> 21 required checks.
+        assertEquals(21, required.size)
         assertEquals(8, unit.advancement!!.minimumDistinctChecks)
         val correct = pack.items.filter { it.objectiveId in unit.objectives.filter { objective -> objective.gating }.map { objective -> objective.id } }
             .map { it.id }.toSet()

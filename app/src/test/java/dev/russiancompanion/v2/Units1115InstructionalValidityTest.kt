@@ -441,9 +441,18 @@ class Units1115InstructionalValidityTest {
                     assertFalse("${item.id} uses a source co-location prompt", colocated.containsMatchIn(item.prompt))
                     assertEquals(item.id, "IMPLEMENTED_PENDING_FINAL_AUDIT", item.reviewStatus)
                     val key = item.typedAnswerKey
+                    // T14-A1 (D82a): dictation response type; old -> new
+                    val dictation = item.id == "u$number-i-dictation"
+                    if (dictation) {
+                        assertTrue(item.id, key != null)
+                        assertEquals(item.id, emptyList<String>(), V2Validator.typedKeyCitationErrors(pack, item))
+                        val checkSession = unit.sessions.last { session -> session.steps.any { it.kind == "CHECK" } }
+                        val step = checkSession.steps.single { item.id in it.itemIds }
+                        assertEquals(item.id, "CHECK", step.kind)
+                    }
                     if (key != null) {
                         // One explicit target for a typed check: a non-blank key that its reviewed answer key accepts.
-                        assertEquals(item.id, "TYPED_FORM", item.kind)
+                        assertEquals(item.id, if (dictation) "TYPED_DICTATION" else "TYPED_FORM", item.kind)
                         assertTrue(item.id, item.answer.isNotBlank() && item.options.isEmpty() && item.answer in key.acceptedAnswers)
                         assertEquals(item.id, item.reviewStatus, key.review?.status)
                         return@forEach // typed checks have no assessment: the closed-check-specific assertions below do not apply

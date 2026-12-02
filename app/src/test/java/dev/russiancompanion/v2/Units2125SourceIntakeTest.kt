@@ -51,19 +51,25 @@ class Units2125SourceIntakeTest {
         // T15e: the Unit 3 gender prompts no longer narrate the dictionary (was e6159274...).
         // T16-n1 (D28c): the Unit 3 mapping note and attribution notice changed (was b1986b78...).
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
-        3 to "c5166e9b288371b8333d2b8393e32fedc80ac2d415d74dd812b46dcacb7564a4",
+        // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
+        // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
+        3 to "839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
         // (was d08a9c1a...).
         // T17f-n1 expectation change, old -> new: e0a99c97 -> 4cc55e2d (Unit 16 stray-cue prompts, D53f).
         // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
-        16 to "c6184e1e08ef682b87c3afc016f4cec646e2d93044d49fd05614b7c227f585cf",
+        // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
+        // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
+        16 to "c1715357fcc6c710fd7a9f6ae670cd5ddf10272e302a545b3547586d26f5daab",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
         // T-VAL-1b-2 (D80): 197ee50a -> 2360ec49 after the frozen bindings.
-        17 to "2360ec49662cbb08f9b754c802d0d4b044382a03f240c7b84f47e98323f932ae", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
+        // T14-A1 (D82a): 2360ec49 -> a4d47a9e after required dictation.
+        // T14-A1 (D82a): a4d47a9e -> 9f3120b9 after refreshing dictation feedback.
+        17 to "9f3120b92d469ca6841f8baf92883eb03e0b6d6220f05bc297ad4c0435c09810", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
@@ -548,7 +554,9 @@ class Units2125SourceIntakeTest {
             excludedLearnerText.forEach { excluded ->
                 assertFalse("$field contains $excluded", excluded in text)
             }
-            assertFalse("$field contains a listening instruction", listeningInstruction.containsMatchIn(text))
+            // T14-A1 (D82a): only the new Unit 24 dictation step may direct the learner to audio.
+            val verifiedDictation = field == "u24-st-check-dictation" && text == "Listen to the recording before you answer."
+            assertFalse("$field contains a listening instruction", !verifiedDictation && listeningInstruction.containsMatchIn(text))
             assertFalse(field, mediaWiki(text))
         }
         pack.provenanceRecords.filter { it.unitNumber in 21..25 }.forEach { record ->

@@ -311,3 +311,20 @@ u28-i-type-11	Type the Russian form or phrase.	отдыхал	prov-u28-recall-fo
 u28-i-type-12	Type the Russian form or phrase.	отдыхал читая	prov-u28-recall-form-12	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u28-i-type-13	Type the Russian form or phrase.	стоит	prov-u28-recall-form-13	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u28-i-type-14	Type the Russian form or phrase.	сложа руки	prov-u28-recall-form-14	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
+u2-i-dictation	Type the word you hear.	кот	prov-t14a1-u2-dictation	src-openrussian-50e210c4	nouns.csv:кот#accented
+u3-i-dictation	Type the word you hear.	брат	prov-t14a1-u3-dictation	src-openrussian-50e210c4	nouns.csv:брат#accented
+u4-i-dictation	Type the word you hear.	мы	prov-t14a1-u4-dictation	src-openrussian-50e210c4	others.csv:мы#accented
+u5-i-dictation	Type the word you hear.	что	prov-t14a1-u5-dictation	src-wikibooks-russian-cc-by-sa	interrogative:line-89
+u6-i-dictation	Type the word you hear.	мой	prov-t14a1-u6-dictation	src-openrussian-50e210c4	adjectives.csv:мой
+u8-i-dictation	Type the word you hear.	брат	prov-t14a1-u8-dictation	src-openrussian-50e210c4	nouns.csv:брат#sg_nom
+u9-i-dictation	Type the word you hear.	шесть	prov-t14a1-u9-dictation	src-wikibooks-russian-cc-by-sa	numbers:6 шесть
+u10-i-dictation	Type the word you hear.	для	prov-t14a1-u10-dictation	src-openrussian-50e210c4	others.csv:для#accented
+u11-i-dictation	Type the word you hear.	быть	prov-t14a1-u11-dictation	src-openrussian-50e210c4	verbs.csv:быть#accented
+u12-i-dictation	Type the word you hear.	дом	prov-t14a1-u12-dictation	src-openrussian-50e210c4	nouns.csv:дом#accented
+u14-i-dictation	Type the word you hear.	быть	prov-t14a1-u14-dictation	src-wikibooks-russian-cc-by-sa	future:So, to conjugate the imperfective future with pronouns, we simply conjugate '''б
+u15-i-dictation	Type the word you hear.	дать	prov-t14a1-u15-dictation	src-openrussian-50e210c4	verbs.csv:дать#accented
+u16-i-dictation	Type the word you hear.	стать	prov-t14a1-u16-dictation	src-wikipedia-russian-grammar-1369617627	grammar:associates of connective verbs: {{lang|ru|быть}} 'be', {{lang|ru|стать}} 'became
+u17-i-dictation	Type the word you hear.	час	prov-t14a1-u17-dictation	src-wikibooks-russian-cc-by-sa	interrogative:What time is it? - '''Который час?'''\n:Which book do you want? - '''Которую книг
+u24-i-dictation	Type the word you hear.	что	prov-t14a1-u24-dictation	src-ruwiki-otritsatelnye-141256493	otritsatelnye:Образуются от [[Вопросительное местоимение|вопросительных местоимений]] с помощь
+u26-i-dictation	Type the word you hear.	вы	prov-t14a1-u26-dictation	src-openrussian-50e210c4	others.csv:вы#accented
+u30-i-dictation	Type the word you hear.	стол	prov-t14a1-u30-dictation	src-ruwiki-morfologiya-148939075	morfologiya:* I тип склонения — существительные мужского рода с нулевой флексией в именитель

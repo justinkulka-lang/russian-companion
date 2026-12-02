@@ -10,23 +10,63 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.russiancompanion.domain.practice.PracticeAudio
+import dev.russiancompanion.v2.audio.LessonAudio
 import dev.russiancompanion.v2.audio.V2ClipSession
+import dev.russiancompanion.v2.curriculum.V2CheckItem
+import dev.russiancompanion.v2.curriculum.isDictation
+
+internal val LocalLessonAudio = staticCompositionLocalOf<LessonAudio?> { null }
+
+@Composable
+internal fun V2WordListen(
+    modelReference: String?,
+    id: String,
+    displayed: String,
+    activeWord: String?,
+    onSelectWord: (String?) -> Unit,
+) {
+    val audio = LocalLessonAudio.current ?: return
+    val reference = modelReference ?: return
+    if (!audio.engine.modelPlayable(reference)) return
+    val selected = activeWord == id
+    V2SecondaryButton(
+        if (selected) "Hide audio controls" else "Listen to $displayed",
+        { onSelectWord(if (selected) null else id) },
+    )
+    // Every clip in this step shares the same player and recorder.
+    if (selected) V2ListenPanel(reference, audio.engine)
+}
+
+/** The prompt plays only its verified recording and never exposes its transcription. */
+@Composable
+internal fun V2DictationPlayback(item: V2CheckItem): Boolean {
+    if (!item.isDictation()) return true
+    val audio = LocalLessonAudio.current
+    val reference = audio?.clips?.dictation(item)
+    if (audio == null || reference == null || !audio.engine.modelPlayable(reference)) {
+        V2Status("This recording is unavailable.")
+        return false
+    }
+    DisposableEffect(audio.engine, reference) {
+        onDispose { audio.engine.stopPlayback() }
+    }
+    V2SecondaryButton("Play recording", { audio.engine.playModel(reference) {} })
+    return true
+}
 
 @Composable
 internal fun V2ListenPanel(
-    modelReference: String?,
-    audio: PracticeAudio?,
+    modelReference: String,
+    audio: PracticeAudio,
 ) {
-    if (modelReference == null || audio == null || !audio.modelPlayable(modelReference)) {
-        V2Status("No lesson clip is assigned. Listening is not scored.")
-        return
-    }
+    if (!audio.modelPlayable(modelReference)) return
     val session = remember(audio, modelReference) { V2ClipSession(audio, modelReference) }
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current

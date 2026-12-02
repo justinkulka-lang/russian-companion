@@ -348,6 +348,7 @@ internal data class V2CheckItem(
      */
     val acceptedAnswerCitations: Map<String, String> = emptyMap(),
     val dictationAudioAssetId: String? = null,
+    val dictationClipSha256: String? = null,
     /**
      * The "russian-fact" marker (T15-n0, owner ruling 11/12/2026): sentences of [feedback] or [distractorRationales]
      * that state a fact about Russian in English. A marked sentence needs a source record like any other Russian fact.

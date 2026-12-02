@@ -41,6 +41,7 @@ class MainActivity : ComponentActivity() {
                             loaded.isFailure -> "The curriculum pack is unavailable."
                             else -> ""
                         },
+                        lessonAudio = loaded.getOrNull()?.let(app::loadLessonAudio),
                     )
                 },
                 onRetryOpen = { forceRetry.set(true) },

@@ -182,7 +182,8 @@ class Unit14PluralPossessionReviewPersistenceTest {
         val unit = p.unit(14)!!; val steps = unit.sessions.flatMap { it.steps }
         assertEquals(6, unit.advancement!!.minimumDistinctChecks)
         // T16d: fourteen typed checks join the six closed checks (A2-23; was 6).
-        assertEquals(20, steps.filter { it.kind == "CHECK" }.flatMap { it.itemIds }.distinct().size)
+        // T14-A1 (D82a): 20 -> 21 required items with dictation.
+        assertEquals(21, steps.filter { it.kind == "CHECK" }.flatMap { it.itemIds }.distinct().size)
         assertEquals(3, steps.filter { it.kind == "GUIDED" }.flatMap { it.itemIds }.distinct().size)
         assertTrue(ordinaryUnitRequirements(p, unit, store.v2LearnerView()).allowed)
     }

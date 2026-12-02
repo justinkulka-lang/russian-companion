@@ -18,10 +18,12 @@ class CurriculumDesignDiagnosticsTest {
         // T19a (D75a): 895 -> 887 items and 687 -> 679 required checks.
         // T19a standard: 887 -> 897 items (ten typed Unit 26 checks).
         // T19c integration: 925 / 919 -> 933.
-        assertEquals(933, report.counts["items"])
+        // T14-A1 (D82a): 933 -> 950 items with dictation.
+        assertEquals(950, report.counts["items"])
         assertEquals(30, report.counts["units"])
         // T19c integration: 717 / 709 -> 723.
-        assertEquals(723, report.counts["requiredChecks"])
+        // T14-A1 (D82a): 723 -> 740 required checks with dictation.
+        assertEquals(740, report.counts["requiredChecks"])
         assertEquals("NEEDS_CORRECTION_OR_REVIEW", report.verdict)
         // T16d: the wiki emphasis left u14-st-teach-impersonal-2 (prep section 5), so the finding is gone (was assertTrue).
         assertFalse(report.signals.any { it.rule == "LEARNER_MARKUP" && "u14-st-teach-impersonal-2" in it.entityIds })

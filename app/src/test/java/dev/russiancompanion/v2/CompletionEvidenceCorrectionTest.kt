@@ -60,8 +60,11 @@ class CompletionEvidenceCorrectionTest {
             val first=store.v2LearnerView()
             assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(8)!!,first))
             val unit=p.unit(6)!!
-            val step=unit.sessions.flatMap { it.steps }.first { it.kind=="CHECK" && it.itemIds.isNotEmpty() }
-            val item=p.item(step.itemIds.first())!!
+            // T14-A1 (D82a): first check -> u6-st-check-possessive / u6-i-possessive-1.
+            // Dictation now comes first and has no alternate option to plant.
+            val step = unit.sessions.flatMap { it.steps }.single { it.id == "u6-st-check-possessive" }
+            assertEquals("CHECK", step.kind)
+            val item = p.item(step.itemIds.single { it == "u6-i-possessive-1" })!!
             val missingAttestation=first.copy(bookAttestedUnits=first.bookAttestedUnits - 6)
             assertEquals(V2UnitState.CURRENT,unitState(p,unit,missingAttestation))
             assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(7)!!,missingAttestation))

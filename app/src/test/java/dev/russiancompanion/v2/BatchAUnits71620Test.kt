@@ -212,7 +212,8 @@ class BatchAUnits71620Test {
         assertEquals(41, typed.size)
         assertTrue(typed.all { (it.objectiveId.startsWith("obj-u18-") || it.objectiveId in setOf("obj-u17-age", "obj-u19-conditional", "obj-u19-obligation", "obj-u20-motion")) &&
             it.options.isEmpty() })
-        val current = live.items.filter { it.objectiveId in BATCH_A_OBJECTIVES && it.kind != "TYPED_FORM" }
+        // T14-A1 (D82a): the new listening check is outside the closed contrast set.
+        val current = live.items.filter { it.objectiveId in BATCH_A_OBJECTIVES && it.kind !in setOf("TYPED_FORM", "TYPED_DICTATION") }
         val referenceIds = setOf("u17-g-clock-0", "u17-i-clock-1", "u17-i-clock-2")
         val expandedFeatures = mapOf(
             "u17-g-question-apple" to "QUESTION_OBJECT_SELECTION_GUIDED",

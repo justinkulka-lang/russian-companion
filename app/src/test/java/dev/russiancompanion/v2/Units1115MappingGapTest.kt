@@ -75,7 +75,9 @@ class Units1115MappingGapTest {
             // T15e: the Unit 3 gender prompts no longer narrate the dictionary (was e6159274...).
             // T16-n1 (D28c): the Unit 3 mapping note and attribution notice changed (was b1986b78...).
             // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
-            "c5166e9b288371b8333d2b8393e32fedc80ac2d415d74dd812b46dcacb7564a4",
+            // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
+            // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
+            "839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7",
             V2Validator.unitContentReviewDigest(pack, 3),
         )
         val shifted = pack.copy(

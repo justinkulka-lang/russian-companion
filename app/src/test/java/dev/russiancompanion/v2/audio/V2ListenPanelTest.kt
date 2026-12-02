@@ -21,7 +21,11 @@ import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.data.audio.AndroidPracticeAudio
 import dev.russiancompanion.data.audio.RecorderProbe
 import dev.russiancompanion.data.audio.RecordingPlayerFactory
+import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.ui.LocalLessonAudio
 import dev.russiancompanion.v2.ui.V2ListenPanel
+import dev.russiancompanion.v2.ui.V2TypedResponseInput
+import dev.russiancompanion.v2.ui.V2WordListen
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Rule
@@ -46,6 +50,37 @@ class V2ListenPanelTest {
     private val registryOwner = object : ActivityResultRegistryOwner { override val activityResultRegistry = registry }
 
     @Before fun denyMicrophoneInitially() { shadowOf(context).denyPermissions(Manifest.permission.RECORD_AUDIO) }
+
+    @Test fun dictationPlaysItsVerifiedBundledClipWithoutDisplayingTheKey() {
+        val pack = V2PackLoader.parse(V2PackLoader.readAsset(context)!!)
+        val item = pack.items.single { it.id == "u2-i-dictation" }
+        val registry = kotlinx.serialization.json.Json.decodeFromString<V2AudioVerificationRegistry>(
+            context.assets.open("content/audio-verification.json").bufferedReader().use { it.readText() },
+        )
+        val clipId = item.dictationAudioAssetId!!
+        val bytes = context.assets.open("audio/$clipId.ogg").use { it.readBytes() }
+        val clips = mapOf(clipId to V2CatalogClip(clipId, item.answer, sha256Hex(bytes)))
+        val verified = VerifiedWordAudio(registry, pack, clips)
+        compose.setContent {
+            CompositionLocalProvider(LocalLessonAudio provides LessonAudio(audio, verified)) {
+                Column {
+                    val unbound = verified.itemReference("unbound-word", item.answer)
+                    V2WordListen(unbound, "unbound-word", item.answer, null) {}
+                    V2TypedResponseInput(item, "check", "wrong", true) {}
+                }
+            }
+        }
+        compose.onNodeWithText("Listen to ${item.answer}").assertDoesNotExist()
+        compose.onNodeWithTag("v2-play-model").assertDoesNotExist()
+        compose.onNodeWithText(item.answer).assertDoesNotExist()
+        compose.onNodeWithTag("v2-typed-${item.id}-reveal").assertDoesNotExist()
+        compose.onNodeWithText("Play recording").performClick()
+        compose.runOnIdle {
+            val player = players.created.single()
+            assertTrue(player.started)
+            assertArrayEquals(bytes, java.io.File(player.path!!).readBytes())
+        }
+    }
 
     private fun show(granted: Boolean = true) {
         if (granted) shadowOf(context).grantPermissions(Manifest.permission.RECORD_AUDIO)

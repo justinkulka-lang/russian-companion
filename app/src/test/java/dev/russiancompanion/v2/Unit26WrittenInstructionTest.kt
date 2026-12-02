@@ -35,7 +35,7 @@ class Unit26WrittenInstructionTest {
     private fun completeLesson(slug:String,count:Int):String {
         val p=pack();val s=p.unit(26)!!.sessions.single { it.id=="u26-s-$slug" }
         val all=s.steps.filter { it.kind=="TEACH" };val before=s.steps.takeWhile { it.kind!="GUIDED" }.filter { it.kind=="TEACH" };assertEquals(count,before.size);assertEquals(all,before)
-        val text=before.joinToString("\n") { it.body };p.items.filter { it.objectiveId=="obj-u26-$slug" }.forEach { i -> assertTrue(i.id,text.contains(i.promptLetter!!));i.options.forEach { assertTrue("${i.id}: $it",text.contains(it)) } }
+        val text=before.joinToString("\n") { it.body };p.items.filter { it.objectiveId=="obj-u26-$slug" && it.kind != "TYPED_DICTATION" }.forEach { i -> assertTrue(i.id,text.contains(i.promptLetter!!));i.options.forEach { assertTrue("${i.id}: $it",text.contains(it)) } }
         val rem=s.steps.single { it.kind=="REMEDIATE" };assertEquals(before.joinToString("\n\n") { it.body },rem.body);assertEquals(before.flatMap { it.exampleIds }.distinct(),rem.exampleIds)
         s.steps.filter { it.kind in setOf("GUIDED","CHECK") }.forEach { assertEquals(rem.id,it.remediationStepId) }
         return text
