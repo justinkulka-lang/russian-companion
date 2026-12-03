@@ -1,0 +1,17 @@
+task,decision,entity,old,new
+T18de,D71,u24-i-alternation-genitive,,"[""I don't see any books"", ""I don't see the book""]"
+T18de,D71,prov-t18de-u24-stand-ins-0,,кто
+T18de,D71,prov-t18de-u24-stand-ins-1,,никто́
+T18de,D71,prov-t18de-u24-stand-ins-2,,ничто́
+T18de,D71,prov-t18de-u24-stand-ins-3,,не́кого
+T18de,D71,u24-i-stand-ins-nobody,,"['никто́', 'ничто́', 'не́кого']"
+T18de,D67 / D8,u25-st-book.body,"When you finish the work in your book, mark it done here.","When you finish the work in your book, mark it done here. Marking this done records your own report; it is not scored."
+T18de,D52a / D66,block5-results.json candidatesDigest,0a2434b2b2ea0fe03cfd4dfdbb3d8e0da83e3d82d3cc6a99518681af0c78804b,c6e207a00089026711999eff9c334d89f1d09acd3a57d0b4144f4fd89966de1e
+T18de,D52a / D66,audio-verification.json,104 derived bindings,105: added the current typed target for an unchanged owner-verified clip
+T18de,D65 / D67,Phase2 keyword host,exact-capability lookup also applied to legacy fixtures,exact live lookup only for the frozen name-form capability
+T18de,D52a / D66 / D70,manifest:A24-001,"owner listen-check MATCH (D35); bound to 6 letter, example or item targets","owner listen-check MATCH (D35); bound to 7 letter, example or item targets"
+T18de,T18de (D72),Unit 25 frozen application identity,Russian literals and escaped record label,pack provenance IDs with exact shipped-text hashes; ASCII record label
+T18de,T18de (D72),ReviewedCurriculumSourceGuard counts,6 entries; 193 bindings; 30 ITEM_ID,6 entries; 193 bindings; 30 ITEM_ID
+T18de,T18de (D72),V2Validator.kt guard hash,017e6b42fa5204310b325642bff63135793a52dd1180ab5960513c5a2bda3ce9,7d9b89a13add07b2678f0ae21167fdff7f692a2b42ad7e53d1a7f4eb521eb06a
+T18de,T18de (D72),Phase2Sources.kt guard hash,6f42e526c9bd07b68b4b2a5b7d3bdb55aae42d32e01cfb62e69ae43b36de7318,00ac0a7c2968ca20cc01ef9ae6bb1063d1953102a03c880936d4355a7e642293
+T18de,T18de (D72),ReviewedCurriculumSourceGuard V2Validator.kt SHA-256,d87892b19aff888de01c2d2e27a046db0824ba55cd7b0f9b7db78b8dace74a15,7d9b89a13add07b2678f0ae21167fdff7f692a2b42ad7e53d1a7f4eb521eb06a
