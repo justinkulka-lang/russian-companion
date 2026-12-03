@@ -34,6 +34,7 @@ internal class AndroidPracticeAudio(
     private val playbackRequest = AtomicLong()
     private var recorder: MediaRecorder? = null
     private var captureFile: File? = null
+    private var replayTake: File? = null
     private var hasFocus: Boolean = false
     private val packagedAssets: Set<String> by lazy { listPackagedAssets() }
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
@@ -140,11 +141,13 @@ internal class AndroidPracticeAudio(
     override fun releaseForBackground() {
         stopCapture(keep = false)
         stopPlayback()
+        releaseReplayTake()
         abandonFocus()
     }
 
     override fun startCapture(): String? {
         stopCapture(keep = false)
+        releaseReplayTake()
         if (!requestFocus()) return null
         val directory = File(appContext.filesDir, RECORDINGS_DIR)
         if (!directory.exists() && !directory.mkdirs()) {
@@ -178,9 +181,14 @@ internal class AndroidPracticeAudio(
 
     override fun stopCapture(keep: Boolean): String? = finishCapture(keep) { true }
 
-    override fun saveCapture(persist: (String) -> Boolean): String? = finishCapture(true, persist)
+    override fun saveCapture(persist: (String) -> Boolean): String? =
+        finishCapture(keep = true, retainForReplay = true, persist = persist)
 
-    private fun finishCapture(keep: Boolean, persist: (String) -> Boolean): String? {
+    private fun finishCapture(
+        keep: Boolean,
+        retainForReplay: Boolean = false,
+        persist: (String) -> Boolean,
+    ): String? {
         val file = captureFile
         val active = recorder
         recorder = null
@@ -201,10 +209,23 @@ internal class AndroidPracticeAudio(
             return null
         } finally {
             if (file != null) {
-                if (!saved) file.delete()
-                BackupWorkRegistry.releaseRecordings(listOf(file))
+                if (saved && retainForReplay) {
+                    // A sweep may already be working from a snapshot taken before the save.
+                    // Transfer the capture's lease to the take offered by the active panel.
+                    releaseReplayTake()
+                    replayTake = file
+                } else {
+                    if (!saved) file.delete()
+                    BackupWorkRegistry.releaseRecordings(listOf(file))
+                }
             }
         }
+    }
+
+    private fun releaseReplayTake() {
+        val file = replayTake ?: return
+        replayTake = null
+        BackupWorkRegistry.releaseRecordings(listOf(file))
     }
 
     override fun isCapturing(): Boolean = recorder != null
