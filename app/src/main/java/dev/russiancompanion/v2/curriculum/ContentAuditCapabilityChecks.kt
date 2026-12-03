@@ -158,12 +158,12 @@ private val correctedUnit26InstructionHashes = mapOf(
         "u26-st-teach-word-order-1" to "2234f3f062896251caf13f361b3b80db8d3d38542050ce17d7e06a3993e5cdaa",
         "u26-st-teach-word-order-2" to "75108ff0ca8008beeb37af93d152614c7ff0e1d96b86bda57effeca60bcd351e",
         "u26-st-teach-word-order-3" to "ca761667d85bae109b44e6732e70061531ade05c5a677959b2b7bb7d6e747a12",
-        "u26-st-teach-word-order-4" to "70e29bfc6dd8cd77c9c1f45b400ec8d1d7c1c7c5b7069f4dd1efe99fb5457fc4",
-        "u26-st-rem-word-order" to "511c2d081e2b15ee885d091006f2713c059156168d78f2c63cbf25a6d25e2e4c",
+        "u26-st-teach-word-order-4" to "5f49f8d73d5712ba3c219f1ed4b8955d9b47e0d14c096d07800585dcdc4cd1bd",
+        "u26-st-rem-word-order" to "f4c22f886932ccfb1eedb653bffa5e20e1569b7ea55fc7dd31ec99c62a1d75b6",
     ),
     "obj-u26-letter-writing" to mapOf(
         "u26-st-teach-letter-writing-1" to "8fd815e6dc9e78cd22cd80b22a440a3401b2cb718ffe5c38b1283404ad2e8160",
-        "u26-st-teach-letter-writing-2" to "2ad638f28c4d7c1051117be66491fc8b6b98523100e85255b97560e2b539bd11",
-        "u26-st-rem-letter-writing" to "f2107d039afa127d36cad15235e9d509b20c20317d57e3f3f972fde4704c2808",
+        "u26-st-teach-letter-writing-2" to "e5cec18014e4b61f04322652bbd15309d6de800d7eab133f4701da6fe6ef3d3a",
+        "u26-st-rem-letter-writing" to "d1816c6414f53a4de5e6a34a71b77b44aa38874e6ed482ddc799e3f75927fbfe",
     ),
 )
