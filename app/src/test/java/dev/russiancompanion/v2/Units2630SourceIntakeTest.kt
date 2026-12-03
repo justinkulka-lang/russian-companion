@@ -155,7 +155,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): b7c40915 -> edad7ef2 after refreshing dictation feedback.
         // AF-1b (D78a, FS15): edad7ef2 -> b3e47552 for corrected content and shared attribution.
         // AF-2 / D56f: b3e47552 -> fa3c73d4 for the corrected Unit 30 content.
-        30 to "fa3c73d4df6c0a7b1a12f8da7286106034f4ef25d3eac54198d398efb9594f5f",
+        // AF-2 / FS27: fa3c73d4 -> 477fe0e5 for the learner-facing direction.
+        30 to "477fe0e5a7d58f6cdbf673e6424f11b7ba2e8efbf0b1da7ff491d1aad0586e68",
     )
 
     private val preservedMappingDigests = mapOf(
