@@ -301,12 +301,16 @@ internal const val UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT = "50ce4e6dbc2e7592681ba
 // T14-A1 (D82a): 203ea54a -> 41f6a7eb after refreshing the dictation feedback.
 internal const val AUDIO_DICTATION_CURRICULUM_COMMIT = "41f6a7eba4e7d4d9ad165010953a23516ada77fe"
 
+// AF-1b (D78a): Units 3–30 bind the corrected lesson and shared attribution revision.
+internal const val AUDIT_WAVE_ONE_CURRICULUM_COMMIT = "67f8570e5cac3c2eb255077a7e1920b1f1ff6f08"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in setOf(2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 24, 26, 30)) AUDIO_DICTATION_CURRICULUM_COMMIT
+    if (unitNumber in 3..30) AUDIT_WAVE_ONE_CURRICULUM_COMMIT
+    else if (unitNumber in setOf(2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 24, 26, 30)) AUDIO_DICTATION_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B2_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B1_CURRICULUM_COMMIT
