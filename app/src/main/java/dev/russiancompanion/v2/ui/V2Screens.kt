@@ -794,9 +794,8 @@ internal fun V2ReferenceScreen(
     var query by rememberSaveable(pack.packId, pack.packVersion) { mutableStateOf("") }
     val entries = searchReferences(visibleReferences(pack, learner), query)
     val curriculum = rememberGoverned(pack, learner, label = "curriculum-search", refreshKey = query) {
-        query to searchCurriculum(pack, learner, query)
-    }
-        ?.takeIf { it.first == query }?.second
+        Triple(query, learner, searchCurriculum(pack, learner, query))
+    }?.takeIf { it.first == query && it.second == learner }?.third
     V2LazyScaffold(title = "Reference", tab = V2Tab.REFERENCE, onTab = onTab) {
         item {
             OutlinedTextField(
@@ -807,7 +806,7 @@ internal fun V2ReferenceScreen(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Only material introduced through the current unit is listed.",
+                "Reference entries appear as you reach their units.",
                 modifier = Modifier.semantics { testTag = "v2-reference-heading" },
             )
         }

@@ -436,16 +436,17 @@ internal fun searchCurriculum(
 ): List<CurriculumSearchResult> {
     val needle = query.trim()
     if (needle.isEmpty()) return emptyList()
-    val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
     fun matches(vararg fields: String) = fields.any { it.contains(needle, ignoreCase = true) }
     return buildList {
-        for (unit in pack.units.filter { it.number in reached && it.openable() }) {
+        for (unit in pack.units.filter { it.openable() }) {
+            val canOpenLesson = unitState(pack, unit, learner) != V2UnitState.LOCKED
             val description = "Unit ${unit.number} · ${unit.title}"
             if (matches(unit.title, unit.topicLabel(), unit.topicSummary, "Unit ${unit.number}")) {
                 add(CurriculumSearchResult(unit.id, unit.title, unit.topicSummary, unit.number))
             }
             for (session in unit.sessions.filter { matches(it.title) }) {
-                add(CurriculumSearchResult(session.id, session.title, description, unit.number, session.id))
+                add(CurriculumSearchResult(session.id, session.title, description, unit.number,
+                    sessionId = session.id.takeIf { canOpenLesson }))
             }
             for (objective in unit.objectives.filter { matches(it.title) }) {
                 val teaching = objective.instructionStepIds.firstNotNullOfOrNull { id ->
@@ -455,7 +456,7 @@ internal fun searchCurriculum(
                 }
                 add(CurriculumSearchResult(
                     objective.id, objective.title, description, unit.number,
-                    sessionId = teaching?.first, stepIndex = teaching?.second ?: 0,
+                    sessionId = teaching?.first?.takeIf { canOpenLesson }, stepIndex = teaching?.second ?: 0,
                 ))
             }
         }
