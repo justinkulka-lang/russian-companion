@@ -16,7 +16,7 @@ internal fun V2UnitCourseworkSection(pack: V2CurriculumPack, learner: V2LearnerV
                                      onOpenUnitTest: () -> Unit, onBinderSelfCheck: () -> Unit) {
     unit.binderTask?.let { task ->
         Text("Binder task", style = MaterialTheme.typography.titleMedium)
-        Text(task.prompt, modifier = Modifier.semantics { testTag = "v2-binder-prompt" })
+        V2LearnerText(task.prompt, modifier = Modifier.semantics { testTag = "v2-binder-prompt" })
         val checked = learner.binderSelfChecks.any { it.unitNumber == unit.number && binderSelfCheckCurrent(pack, it) }
         if (!checked) {
             V2SecondaryButton("I did this in my binder", onBinderSelfCheck, tag = "v2-binder-self-check")
@@ -84,8 +84,8 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
         open.itemIds.forEachIndexed { index, id ->
             val item = pack.item(id) ?: return@forEachIndexed
             val saved = open.answers.lastOrNull { it.index == index }?.selected
-            Text("${index + 1}. ${item.prompt}")
-            if (item.promptLetterRole == "CUE") item.promptLetter?.let { Text(it) }
+            V2LearnerText("${index + 1}. ${item.prompt}")
+            if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
             if (item.isTypedResponse()) {
                 V2TestTypedAnswer(open.id, index, saved, !busy) { value -> onAnswer(open.id, index, value) }
             } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->

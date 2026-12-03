@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.Density
 import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.V2ReferenceDetailScreen
 import dev.russiancompanion.v2.ui.V2ReferenceScreen
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +21,21 @@ import java.io.File
 @Config(sdk = [33])
 class ReferenceDetailSearchUiTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun aLessonResultOpensTheMatchingSession() {
+        val pack = OptionPresentationFixture.pack
+        val unit = pack.units.first()
+        val session = unit.sessions.first()
+        var opened: CurriculumSearchResult? = null
+        compose.setContent {
+            MaterialTheme {
+                V2ReferenceScreen(pack, referenceSearchLearner(1), {}, {}, { opened = it })
+            }
+        }
+        compose.onNodeWithTag("v2-reference-search").performTextInput(session.title)
+        compose.onNodeWithTag("v2-curriculum-search-${session.id}").performScrollTo().performClick()
+        assertEquals(session.id, opened?.sessionId)
+    }
 
     @Test fun russianDetailQueryOpensTheOriginalExplanationAtLargeText() {
         val p = V2PackLoader.parse(File(if (File("app").isDirectory) "." else "..",

@@ -36,7 +36,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 839bfe2f -> 83a04c17 for corrected content and shared attribution.
-        3 to "83a04c17966a7403f929bb29331b4fe797b985fc8a10f7f92033c5371a9e996c",
+        // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
+        3 to "94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
@@ -108,7 +109,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): cd7cb3ba -> e3c4af44 after required dictation.
         // T14-A1 (D82a): e3c4af44 -> 37422def after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 37422def -> 112a5947 for corrected content and shared attribution.
-        24 to "112a59474e7680a8cbd9e13d5e8915615f9a53eac428965a1820794655ca874e", // T16c-n2: attribution notice / binder text (was 1379741c...)
+        // AF-2 / D56f: 112a5947 -> d2262053 for the corrected Unit 24 content.
+        24 to "d226205386eb98c3b005c2f909966425ad621974840bdeb1282936f8fb54964e", // T16c-n2: attribution notice / binder text (was 1379741c...)
         // T15g A4: prov-d7b-u25-038 re-cited to russian-grammar-1369617627.txt:1169 (was 4bc90e89...).
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 25 was a3d5745c...).
         // T18a-2 expectation change (owner decision D54g), old -> new: 719848de -> e8acc32b (the shared ref-u2125-attribution notice).
@@ -119,7 +121,8 @@ class Units2630SourceIntakeTest {
         // T18de (D67, D71): 5ab08492 -> 72586cf0 for the verified content update.
         // T18de (D72): 72586cf0 -> 4d126cd9 for the updated Unit 25 record identity.
         // AF-1b (D78a, FS15): 4d126cd9 -> 59610c69 for corrected content and shared attribution.
-        25 to "59610c6997ec05b4de85df8134cb3ecc4b2120eb5867ce0a188d537bfe269af2", // T16c-n2: attribution notice / binder text (was c8a946d6...)
+        // AF-2 / D56f: 59610c69 -> 723cd86f for the corrected Unit 25 content.
+        25 to "723cd86f81fef4bb4a81b2c842599bc8162251d6d7666ab40a849926e3bc32b1", // T16c-n2: attribution notice / binder text (was c8a946d6...)
         // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
         // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
         // T-VAL-1b-3 (D80): eeca1f15 -> ea4e0c6a after the frozen bindings.
@@ -136,12 +139,14 @@ class Units2630SourceIntakeTest {
         // T19f-2: 6351dc65 -> 9d5c8b92 after the exact source and wording corrections.
         // T-VAL-1b-3 (D80): 9d5c8b92 -> b2c2e0f8 after the frozen bindings.
         // AF-1b (D78a, FS15): b2c2e0f8 -> 04dddb02 for corrected content and shared attribution.
-        27 to "04dddb02c52b3300acdeab73b18696ac2d22c6a71a7a1d3a21d54f7a7579b189",
+        // AF-2 / D56f: 04dddb02 -> d3b75298 for the corrected Unit 27 content.
+        27 to "d3b752986b4985f9ff84db60cf1a7f909838eaf0320ee18c3e204fbd11fb6467",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         // AF-1b (D78a, FS15): d5eddf1d -> 364358a0 for corrected content and shared attribution.
         28 to "364358a0fb0bf49ae7d3e621348c0dc983fa3a44b7a445900d6d98d43ffbddad",
         // AF-1b (FS06): bind Unit 29 event-order choices as content, preserving its structural mapping.
-        29 to "6e6525b88c1413ff659093a14ef6f9f1f5e3c54e832d5503a5694ad326547514",
+        // AF-2 / D56f: 6e6525b8 -> d1ec6312 for the corrected Unit 29 content.
+        29 to "d1ec63123f3cce7ec04ebc12ecc0e64846ab662f42266c1968db6730861dd4ba",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
         // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
@@ -149,7 +154,9 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): 911be269 -> b7c40915 after required dictation.
         // T14-A1 (D82a): b7c40915 -> edad7ef2 after refreshing dictation feedback.
         // AF-1b (D78a, FS15): edad7ef2 -> b3e47552 for corrected content and shared attribution.
-        30 to "b3e47552117ee21d8970a4cb5d227e751814b30bd7181ddcb49b3143f8a0739e",
+        // AF-2 / D56f: b3e47552 -> fa3c73d4 for the corrected Unit 30 content.
+        // AF-2 / FS27: fa3c73d4 -> 477fe0e5 for the learner-facing direction.
+        30 to "477fe0e5a7d58f6cdbf673e6424f11b7ba2e8efbf0b1da7ff491d1aad0586e68",
     )
 
     private val preservedMappingDigests = mapOf(

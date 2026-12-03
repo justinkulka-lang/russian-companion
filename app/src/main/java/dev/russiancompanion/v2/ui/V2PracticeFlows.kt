@@ -26,6 +26,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
+import dev.russiancompanion.v2.audio.pronunciationTargets
+import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2LearnerView
 import dev.russiancompanion.v2.curriculum.practiceLabSnapshot
@@ -92,8 +94,9 @@ internal fun V2LabScreen(
     val boundary = rememberSaveable(labId, learner.storageEpoch) { learner.governedAttempts.orEmpty().maxOfOrNull { it.acceptedOrder } ?: 0L }
     val minute = rememberReviewMinute()
     val capturedIds = spacedIds
-    val published = rememberGoverned(pack, learner, label = "practice-lab", refreshKey = listOf(labId, learner.storageEpoch, capturedIds, minute)) {
-        practiceLabSnapshot(pack, learner, labId, capturedIds)
+    val audio = LocalLessonAudio.current?.clips
+    val published = rememberGoverned(pack, learner, label = "practice-lab", refreshKey = listOf(labId, learner.storageEpoch, capturedIds, minute, audio)) {
+        practiceLabSnapshot(pack, learner, labId, capturedIds, audio = audio)
     }
     val snapshot = published?.takeIf { it.storageEpoch == learner.storageEpoch }
     androidx.compose.runtime.LaunchedEffect(labId, learner.storageEpoch, snapshot) {
@@ -120,13 +123,17 @@ internal fun V2LabScreen(
                 if (item?.isTypedResponse() == true || !showSubmit) {
                     val atEnd = items.isEmpty() || index >= items.lastIndex
                     V2PrimaryButton(
-                        text = if (items.isEmpty() || atEnd) "Done" else "Next item",
+                        text = when {
+                            atEnd -> "Done"
+                            item?.isDictation() == true && recorded == null -> "Skip item"
+                            else -> "Next item"
+                        },
                         onClick = {
                             if (items.isNotEmpty() && index < items.lastIndex) index += 1
                             else onBack()
                         },
                         tag = "v2-lab-next",
-                        enabled = item?.isTypedResponse() != true || (recorded != null && !pending),
+                        enabled = item?.isTypedResponse() != true || (item?.isDictation() == true || recorded != null) && !pending,
                     )
                 } else {
                     V2PrimaryButton(
@@ -164,7 +171,7 @@ internal fun V2LabScreen(
         )
         Spacer(Modifier.height(8.dp))
         V2QuestionCue(item, "v2-lab-cue")
-        Text(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })
+        V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })
         if (item.isTypedResponse()) {
             V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
                 tag = "v2-lab-typed-${item.id}") { value -> onSubmit(item.id, value) }
@@ -184,20 +191,20 @@ internal fun V2LabScreen(
                     enabled = !pending,
                     onClick = null,
                 )
-                Text(option)
+                V2LearnerText(option)
             }
         }
         if (recorded != null) {
-            Text(
+            V2LearnerText(
                 if (recorded.correct) {
-                    "Recorded as correct. This optional practice does not complete a required check. ${item.feedback}"
+                    "Recorded as correct. ${item.feedback}"
                 } else {
                     "Not quite. Try again. ${item.feedback}"
                 },
                 modifier = Modifier.semantics { testTag = "v2-lab-feedback" },
             )
             selectedWrongOptionRationale(item, recorded.selected)?.let { rationale ->
-                Text(rationale, Modifier.semantics { testTag = "v2-lab-rationale" })
+                V2LearnerText(rationale, Modifier.semantics { testTag = "v2-lab-rationale" })
             }
             val teaching = labExplanationSteps(pack, item)
             if (teaching.isNotEmpty()) {
@@ -208,14 +215,14 @@ internal fun V2LabScreen(
                 )
                 if (explanationOpen) {
                     teaching.forEach { step ->
-                        Text(step.title, style = MaterialTheme.typography.titleMedium)
-                        Text(step.body, modifier = Modifier.semantics { testTag = "v2-lab-explanation-${step.id}" })
+                        V2LearnerText(step.title, style = MaterialTheme.typography.titleMedium)
+                        V2LearnerText(step.body, modifier = Modifier.semantics { testTag = "v2-lab-explanation-${step.id}" })
                     }
                     teaching.flatMap { it.exampleIds }.distinct().forEach { id ->
                         pack.example(id)?.let { example ->
-                            Text(example.display, style = MaterialTheme.typography.titleLarge,
+                            V2LearnerText(example.display, style = MaterialTheme.typography.titleLarge,
                                 modifier = Modifier.semantics { testTag = "v2-lab-explanation-example-$id" })
-                            if (example.note.isNotBlank()) Text(example.note)
+                            if (example.note.isNotBlank()) V2LearnerText(example.note)
                         }
                     }
                 }
@@ -232,5 +239,39 @@ internal fun labExplanationSteps(pack: V2CurriculumPack, item: V2CheckItem): Lis
     val teaching = objective.instructionStepIds.mapNotNull { id -> steps.firstOrNull { it.id == id && it.kind == "TEACH" } }
     return teaching.ifEmpty {
         objective.remediationStepIds.mapNotNull { id -> steps.firstOrNull { it.id == id && it.kind == "REMEDIATE" } }
+    }
+}
+
+@Composable
+internal fun V2PronunciationLabScreen(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    onBack: () -> Unit,
+) {
+    val audio = LocalLessonAudio.current
+    val targets = rememberGoverned(pack, learner, label = "pronunciation-lab", refreshKey = audio) {
+        pronunciationTargets(pack, learner, audio?.clips)
+    }
+    var position by rememberSaveable(pack.packId, learner.storageEpoch) { mutableIntStateOf(0) }
+    val target = targets?.getOrNull(position)
+    V2Scaffold(title = "Pronunciation Lab", tab = null, onTab = {}, onBack = onBack) {
+        if (audio == null) {
+            V2Status("Audio is unavailable right now.")
+        } else if (targets == null) {
+            V2Status("Preparing recordings")
+        } else if (target == null) {
+            V2Status("No recordings are available for the lessons you have studied.")
+        } else {
+            V2LearnerText(target.phrase, style = MaterialTheme.typography.titleLarge)
+            Text("Listen first. Then say the phrase along with the model. Record it on your own and compare.")
+            V2ListenPanel(
+                target.clip, audio.engine,
+                saveTake = { audio.saveTake(target.stepId, target.clip.id, it) },
+                latestTake = { audio.latestTake(target.stepId, target.clip.id) },
+                allowLoop = true,
+            )
+            if (position > 0) V2SecondaryButton("Previous phrase", { position-- })
+            if (position < targets.lastIndex) V2SecondaryButton("Next phrase", { position++ })
+        }
     }
 }

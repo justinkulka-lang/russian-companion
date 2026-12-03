@@ -54,7 +54,8 @@ class Units2125SourceIntakeTest {
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 839bfe2f -> 83a04c17 for corrected content and shared attribution.
-        3 to "83a04c17966a7403f929bb29331b4fe797b985fc8a10f7f92033c5371a9e996c",
+        // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
+        3 to "94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning

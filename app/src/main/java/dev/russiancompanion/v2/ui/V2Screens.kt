@@ -68,6 +68,8 @@ import dev.russiancompanion.v2.curriculum.V2PackIdentityIndex
 import dev.russiancompanion.v2.curriculum.recordGovernedIdentityForTests
 import dev.russiancompanion.v2.curriculum.recordedSessionCount
 import dev.russiancompanion.v2.curriculum.reference
+import dev.russiancompanion.v2.curriculum.CurriculumSearchResult
+import dev.russiancompanion.v2.curriculum.searchCurriculum
 import dev.russiancompanion.v2.curriculum.searchReferences
 import dev.russiancompanion.v2.curriculum.session
 import dev.russiancompanion.v2.curriculum.todaysSession
@@ -204,7 +206,7 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
             }
             else -> {
                 Text("Unit 1 — Learning to read Russian", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                Text("You will learn printed letter identities, avoid Latin look-alike traps, and do Lesson 1 in your book. The app will not invent Russian example words or copy the book.")
+                Text("You will learn printed letter identities, avoid Latin look-alike traps, and do Lesson 1 in your book.")
             }
         }
         if (saveFailed) V2Status("The setup was not saved. Stay here and try again.")
@@ -582,9 +584,9 @@ internal fun V2SessionScreen(
             }
         },
     ) {
-        Text(step.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-step-title" })
+        V2LearnerText(step.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-step-title" })
         V2Status(stepStatus(index, session.steps.size, step.kind))
-            Text(step.body)
+            V2LearnerText(step.body)
             if (requiredItemIds.any { selectedAnswer(step.id, it) == null }) {
                 V2Status(if (requiredItemIds.size == step.itemIds.size) {
                     "Answer each item before this step is recorded."
@@ -594,13 +596,13 @@ internal fun V2SessionScreen(
             }
         step.exampleIds.forEach { exampleId ->
             val example = pack.example(exampleId) ?: return@forEach
-            Text(
+            V2LearnerText(
                 example.display,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.semantics { testTag = "v2-example-$exampleId" },
             )
             if (example.note.isNotBlank()) {
-                Text(
+                V2LearnerText(
                     example.note,
                     modifier = Modifier.semantics { testTag = "v2-example-note-$exampleId" },
                 )
@@ -628,7 +630,7 @@ internal fun V2SessionScreen(
                 val reference = lessonClips?.itemReference(item.id, displayedWord)
                 V2WordListen(reference, step.id, item.id, displayedWord, activeListenWord) { activeListenWord = it }
             }
-            Text(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
+            V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
             if (item.isTypedResponse()) {
                 V2TypedResponseInput(item, step.id, selected, !locked) { value -> onAttempt(item.id, value, step.id) }
             } else lessonPresentedOptions(item, step.id).forEach { option ->
@@ -647,17 +649,17 @@ internal fun V2SessionScreen(
                         enabled = !locked,
                         onClick = null,
                     )
-                    Text(option)
+                    V2LearnerText(option)
                 }
             }
             if (selected != null) {
                 val correct = scoreCheckedResponse(item, selected) == true
-                Text(
+                V2LearnerText(
                     if (correct) "Recorded as correct. ${item.feedback}" else "Not quite. Try again. ${item.feedback}",
                     modifier = Modifier.semantics { testTag = "v2-item-feedback-${item.id}" },
                 )
                 selectedWrongOptionRationale(item, selected)?.let { rationale ->
-                    Text(rationale, Modifier.semantics { testTag = "v2-item-rationale-${item.id}" })
+                    V2LearnerText(rationale, Modifier.semantics { testTag = "v2-item-rationale-${item.id}" })
                 }
                 if (!correct) {
                     step.remediationStepId?.let { target ->
@@ -718,8 +720,9 @@ internal fun V2PracticeScreen(
     onSavedWork: () -> Unit,
 ) {
     val minute = rememberReviewMinute()
-    val offers = rememberGoverned(pack, learner, label = "practice", refreshKey = minute) {
-        practiceOffers(pack, learner)
+    val audio = LocalLessonAudio.current?.clips
+    val offers = rememberGoverned(pack, learner, label = "practice", refreshKey = minute to audio) {
+        practiceOffers(pack, learner, audio)
     }
     V2Scaffold(title = "Practice", tab = V2Tab.PRACTICE, onTab = onTab) {
         Text(
@@ -776,7 +779,7 @@ internal fun V2AlphabetLabScreen(
         V2PrintPairGrid(pack.letters)
         Spacer(Modifier.height(12.dp))
         V2SecondaryButton("Letter recognition checks", onRecognition, tag = "v2-alphabet-recognition")
-        V2Status("Licensed letter audio is not installed. Listening and pronunciation are not scored here.")
+        V2Status("Letter recordings are unavailable.")
     }
 }
 
@@ -786,28 +789,38 @@ internal fun V2ReferenceScreen(
     learner: V2LearnerView,
     onTab: (V2Tab) -> Unit,
     onOpen: (String) -> Unit,
+    onOpenCurriculum: (CurriculumSearchResult) -> Unit = {},
 ) {
     var query by rememberSaveable(pack.packId, pack.packVersion) { mutableStateOf("") }
     val entries = searchReferences(visibleReferences(pack, learner), query)
+    val curriculum = rememberGoverned(pack, learner, label = "curriculum-search", refreshKey = query) {
+        Triple(query, learner, searchCurriculum(pack, learner, query))
+    }?.takeIf { it.first == query && it.second == learner }?.third
     V2LazyScaffold(title = "Reference", tab = V2Tab.REFERENCE, onTab = onTab) {
         item {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                label = { Text("Search installed reference") },
+                label = { Text("Search lessons and reference") },
                 modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-reference-search" },
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Only material introduced through the current unit is listed.",
+                "Reference entries appear as you reach their units.",
                 modifier = Modifier.semantics { testTag = "v2-reference-heading" },
             )
         }
         items(entries, key = { it.id }) { entry ->
             V2Card(entry.title, entry.summary, "Unit ${entry.introducedInUnit}", onClick = { onOpen(entry.id) })
         }
-        if (entries.isEmpty()) {
-            item { V2Status("No installed reference matches that search.") }
+        items(curriculum.orEmpty(), key = { it.id }) { result ->
+            V2Card(result.title, result.description, onClick = { onOpenCurriculum(result) },
+                tag = "v2-curriculum-search-${result.id}")
+        }
+        if (query.isNotBlank() && curriculum == null) {
+            item { V2Status("Searching lessons") }
+        } else if (entries.isEmpty() && curriculum.isNullOrEmpty()) {
+            item { V2Status("No lessons or reference entries match.") }
         }
     }
 }
@@ -821,9 +834,9 @@ internal fun V2ReferenceDetailScreen(
 ) {
     val entry = pack.reference(entryId) ?: return
     V2Scaffold(title = entry.title, tab = null, onTab = {}, onBack = onBack) {
-        Text(entry.summary, style = MaterialTheme.typography.titleMedium)
+        V2LearnerText(entry.summary, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
-        Text(entry.detail)
+        V2LearnerText(entry.detail)
         // T16-n2 (D31b): one plain learner label per status; the raw enum value is never shown.
         V2Status(V2ReviewStatusLabels.label(entry.reviewStatus))
         V2SecondaryButton("Bookmark", { onBookmark(entry.id, "REFERENCE") })
@@ -979,7 +992,7 @@ internal fun V2AttributionsScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
 internal fun V2QuestionCue(item: dev.russiancompanion.v2.curriculum.V2CheckItem, tag: String) {
     if (item.promptLetterRole != "CUE") return
     item.promptLetter?.takeIf { it.isNotBlank() }?.let { cue ->
-        Text(
+        V2LearnerText(
             cue,
             style = if (cue.length <= 3) MaterialTheme.typography.displayLarge else MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { testTag = tag },

@@ -226,8 +226,7 @@
       "targetId": "u4-i-type-знать-я",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block1"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-d5ac2c6b",
@@ -238,8 +237,7 @@
       "targetId": "u4-i-type-знать-они",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block1"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-b00d753d",
@@ -1367,7 +1365,7 @@
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
       "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block2"
+      "sheet": "block4"
     },
     {
       "clipId": "rus-af1444a2",
@@ -1414,8 +1412,7 @@
       "targetId": "u11-i-dictation",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1426,8 +1423,7 @@
       "targetId": "u11-i-past-be-2",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1438,8 +1434,7 @@
       "targetId": "u14-i-dictation",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1450,8 +1445,7 @@
       "targetId": "u14-i-type-budu",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1462,8 +1456,7 @@
       "targetId": "u14-i-type-budem",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1474,8 +1467,7 @@
       "targetId": "u14-i-type-budesh",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1486,8 +1478,7 @@
       "targetId": "u14-i-type-budete",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1498,8 +1489,7 @@
       "targetId": "u14-i-type-budet",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-fa1d892f",
@@ -1510,8 +1500,7 @@
       "targetId": "u14-i-type-budut",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block3"
+      "recordedAt": "2026-11-23T21:22:00Z"
     },
     {
       "clipId": "rus-b588fcba",
@@ -2131,23 +2120,11 @@
       "text": "стол",
       "unitNumber": 30,
       "targetKind": "ITEM",
-      "targetId": "u30-i-dictionary-4",
-      "status": "OWNER_LISTEN_VERIFIED",
-      "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block6"
-    },
-    {
-      "clipId": "rus-a7afa14d",
-      "clipSha256": "39c5cfaebc304d2670902228ca76cbc4645bf897ed0229837d5d367102b4ab01",
-      "text": "стол",
-      "unitNumber": 30,
-      "targetKind": "ITEM",
       "targetId": "u30-i-dictation",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",
       "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block6"
+      "sheet": "block1"
     }
   ]
 }

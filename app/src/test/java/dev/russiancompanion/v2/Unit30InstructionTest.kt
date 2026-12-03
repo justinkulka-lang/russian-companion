@@ -17,7 +17,8 @@ class Unit30InstructionTest {
         assertTrue(address.contains("postal code"));assertTrue(address.contains("first mark identifies the street"))
         val abbreviation=lesson("u30-s-abbreviation")
         assertTrue(abbreviation.contains("does not say that every member is pronounced as a single word"))
-        assertTrue(abbreviation.contains("permits declined and undeclined use"))
+        // AF-1b / FS15: "permits declined and undeclined use" is now stated directly for this abbreviation.
+        assertTrue(abbreviation.contains("This abbreviation can be declined or left unchanged."))
         // T19f: old "not establish an exhaustive taxonomy" (assessment commentary) -> plain limit wording.
         assertTrue(abbreviation.contains("not a complete list of every abbreviation type") ||
             abbreviation.contains("These examples are a small set"))
@@ -45,7 +46,13 @@ class Unit30InstructionTest {
         val p=pack();        // T19e (D78a): stale prov-ca-u30-instruction-* whose shipped text no longer ships were
         // retired; new English is covered by prov-ca-t19e-*. Old 76 -> 48 after T19e rebuild; 48 -> 47 after one more stale instruction host retirement.
         val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
-        assertEquals(46,records.size) // T19f D78a: old -> new 47 -> 46 after retiring CA rows whose shipped text left the pack
+        // T19f / D78a: 47 -> 46 after an unused instruction row left the pack.
+        // AF-1b / FS15: 46 -> 45 after replacing the abbreviation card's source narration.
+        assertEquals(45,records.size)
+        assertTrue(p.provenanceRecords.any {
+            it.itemId.startsWith("prov-ca-af1b-") &&
+                it.shippedText.contains("This abbreviation can be declined or left unchanged.")
+        })
         records.forEach { assertContentAuditResearch(it) }
         assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19e-") && it.unitNumber == 30 })
         assertTrue(p.provenanceRecords.any { it.itemId.startsWith("prov-ca-t19f-") && it.unitNumber == 30 })

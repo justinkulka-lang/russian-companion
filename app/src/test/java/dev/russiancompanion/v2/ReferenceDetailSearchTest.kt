@@ -51,6 +51,27 @@ class ReferenceDetailSearchTest {
         assertEquals(before, entries)
     }
 
+    @Test fun curriculumMetadataSearchPreservesTheSameLessonLocksAsCourse() {
+        val p = pack()
+        val unit = p.units[2]
+        val learner = referenceSearchLearner(unit.number).copy(startingPoint = V2StartingPoint.RESUME_FROM_BOOK)
+        val teaching = unit.objectives.first { it.instructionStepIds.isNotEmpty() }
+        val result = searchCurriculum(p, learner, teaching.title).single { it.id == teaching.id }
+        val step = p.step(teaching.instructionStepIds.first())!!
+        assertEquals(step.first.id, result.sessionId)
+        assertEquals(step.first.steps.indexOf(step.second), result.stepIndex)
+        assertTrue(searchCurriculum(p, learner, unit.title).any { it.id == unit.id })
+
+        val locked = searchCurriculum(p, referenceSearchLearner(1), teaching.title).single { it.id == teaching.id }
+        assertEquals(unit.number, locked.unitNumber)
+        assertNull(locked.sessionId)
+        val restoredWithMissingPrerequisites = searchCurriculum(p, referenceSearchLearner(unit.number), teaching.title)
+        assertNull(restoredWithMissingPrerequisites.single { it.id == teaching.id }.sessionId)
+        val unavailable = p.copy(units = p.units.map { if (it.id == unit.id) it.copy(installState = "NOT_INSTALLED") else it })
+        assertFalse(searchCurriculum(unavailable, learner, unit.title).any { it.id == unit.id })
+        assertTrue(searchCurriculum(p, learner, "").isEmpty())
+    }
+
     private fun pack() = V2PackLoader.parse(File(if (File("app").isDirectory) "." else "..",
         "app/src/main/assets/content/v2-curriculum.json").readText())
 }

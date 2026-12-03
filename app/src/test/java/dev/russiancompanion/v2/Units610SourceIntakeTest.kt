@@ -69,7 +69,8 @@ class Units610SourceIntakeTest {
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
         // AF-1b (FS15): 839bfe2f -> 83a04c17 after correcting the Unit 3–5 attribution.
-        assertEquals("83a04c17966a7403f929bb29331b4fe797b985fc8a10f7f92033c5371a9e996c", V2Validator.unitContentReviewDigest(pack, 3))
+        // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
+        assertEquals("94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a", V2Validator.unitContentReviewDigest(pack, 3))
         assertEquals(
             mappingPackageDigest(governedMappingFacts(5)),
             buildUnitReviewPackage(pack, 5).mappingPackageDigest,
@@ -105,7 +106,8 @@ class Units610SourceIntakeTest {
         // T14-A1 (D82a): e1e5bc12 -> 2f6bf690 after required dictation.
         // T14-A1 (D82a): 2f6bf690 -> e06da767 after refreshing dictation feedback.
         // AF-1b (D56f): e06da767 -> d6cbd325 for the new curriculum revision.
-        assertEquals("d6cbd32528144e08409921d55d6ecc1c86fcd7cae721c3186c57b995e7ee2922", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // AF-2 / FS08: Unit 3 review package digest d6cbd325 -> caff7ec7.
+        assertEquals("caff7ec787176d4d3e58f93a420426bccd5956ac47218f53836d3202afd5f16f", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(

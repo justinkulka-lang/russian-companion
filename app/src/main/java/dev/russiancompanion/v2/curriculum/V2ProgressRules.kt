@@ -419,3 +419,46 @@ internal fun searchReferences(entries: List<V2ReferenceEntry>, query: String): L
     }
 }
 
+
+internal data class CurriculumSearchResult(
+    val id: String,
+    val title: String,
+    val description: String,
+    val unitNumber: Int,
+    val sessionId: String? = null,
+    val stepIndex: Int = 0,
+)
+
+internal fun searchCurriculum(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    query: String,
+): List<CurriculumSearchResult> {
+    val needle = query.trim()
+    if (needle.isEmpty()) return emptyList()
+    fun matches(vararg fields: String) = fields.any { it.contains(needle, ignoreCase = true) }
+    return buildList {
+        for (unit in pack.units.filter { it.openable() }) {
+            val canOpenLesson = unitState(pack, unit, learner) != V2UnitState.LOCKED
+            val description = "Unit ${unit.number} · ${unit.title}"
+            if (matches(unit.title, unit.topicLabel(), unit.topicSummary, "Unit ${unit.number}")) {
+                add(CurriculumSearchResult(unit.id, unit.title, unit.topicSummary, unit.number))
+            }
+            for (session in unit.sessions.filter { matches(it.title) }) {
+                add(CurriculumSearchResult(session.id, session.title, description, unit.number,
+                    sessionId = session.id.takeIf { canOpenLesson }))
+            }
+            for (objective in unit.objectives.filter { matches(it.title) }) {
+                val teaching = objective.instructionStepIds.firstNotNullOfOrNull { id ->
+                    unit.sessions.firstNotNullOfOrNull { session ->
+                        session.steps.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { session.id to it }
+                    }
+                }
+                add(CurriculumSearchResult(
+                    objective.id, objective.title, description, unit.number,
+                    sessionId = teaching?.first?.takeIf { canOpenLesson }, stepIndex = teaching?.second ?: 0,
+                ))
+            }
+        }
+    }
+}

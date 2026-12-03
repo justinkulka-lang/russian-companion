@@ -95,7 +95,7 @@ class Aud57CorrectionTest {
 
     @Test
     fun isolatedHeadwordTranslationAndLookupPrefixCannotClearDictionaryUse() {
-        var planted = pack()
+        var planted = withRetiredDictionaryControls(pack())
         planted = retargetCue(planted, "u30-i-dictionary-1", "стол", "DICTIONARY_LOOKUP_TABLE_NOUN")
         planted = retargetCue(planted, "u30-i-dictionary-2", "стоять", "DICTIONARY_LOOKUP_STAND_VERB")
         planted = retargetCue(planted, "u30-i-dictionary-3", "стою", "ENTRY_EXAMPLE_TO_SENSE")
@@ -108,7 +108,7 @@ class Aud57CorrectionTest {
 
     @Test
     fun partOfSpeechLabelAloneCannotClearDictionaryUse() {
-        val planted = onlyChecks(pack(), "obj-u30-dictionary", listOf("u30-i-dictionary-4"))
+        val planted = onlyChecks(withRetiredDictionaryControls(pack()), "obj-u30-dictionary", listOf("u30-i-dictionary-4"))
         val found = errors(planted)
         assertTrue(found, found.contains("field-label recall does not clear dictionary-use"))
         assertTrue(unresolved(planted, 30).contains("dictionary-use"))
@@ -116,7 +116,7 @@ class Aud57CorrectionTest {
 
     @Test
     fun formsRowAloneCannotClearDictionaryUse() {
-        val planted = onlyChecks(pack(), "obj-u30-dictionary", listOf("u30-i-dictionary-5"))
+        val planted = onlyChecks(withRetiredDictionaryControls(pack()), "obj-u30-dictionary", listOf("u30-i-dictionary-5"))
         val found = errors(planted)
         assertTrue(found, found.contains("field-label recall does not clear dictionary-use"))
         assertTrue(unresolved(planted, 30).contains("dictionary-use"))
@@ -382,6 +382,13 @@ class Aud57CorrectionTest {
 
     private fun unresolved(pack: V2CurriculumPack, number: Int): Set<String> =
         V2Validator.unresolvedRequiredSourceCapabilities(pack, number).map { it.claim }.toSet()
+
+    private fun withRetiredDictionaryControls(pack: V2CurriculumPack): V2CurriculumPack {
+        val historical = File(repo(), "app/src/test/resources/unit30-retired-dictionary-controls.json").readText()
+        val retired = kotlinx.serialization.json.Json.decodeFromString<List<dev.russiancompanion.v2.curriculum.V2CheckItem>>(historical)
+        assertTrue(retired.none { old -> pack.items.any { it.id == old.id } })
+        return pack.copy(items = pack.items + retired)
+    }
 
     private fun pack() = V2PackLoader.parse(File(repo(), "app/src/main/assets/content/v2-curriculum.json").readText())
 

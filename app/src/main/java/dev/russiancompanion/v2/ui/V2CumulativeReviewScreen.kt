@@ -46,8 +46,8 @@ internal fun V2CumulativeReviewScreen(pack: V2CurriculumPack, learner: V2Learner
         Text(pack.reviewCopy.text("count", "completed" to state.completed.size, "total" to a.slots.size), Modifier.semantics { testTag = "v2-review-count" })
         a.slots.forEachIndexed { index, slot ->
             val item = pack.item(slot.itemId) ?: return@forEachIndexed
-            Text(item.prompt)
-            if (item.promptLetterRole == "CUE") item.promptLetter?.let { Text(it) }
+            V2LearnerText(item.prompt)
+            if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
             val latest = learner.reviewAnswers.filter { it.assignmentId == a.id && it.slotIndex == index }
                 .maxByOrNull { it.acceptedOrder }
             if (item.isTypedResponse()) {
@@ -58,10 +58,10 @@ internal fun V2CumulativeReviewScreen(pack: V2CurriculumPack, learner: V2Learner
                     tag = "v2-review-option-$index-$option")
             }
             if (latest != null) {
-                Text(if (index in state.completed) pack.reviewCopy.text("correctFeedback", "feedback" to item.feedback) else pack.reviewCopy.text("wrongFeedback", "feedback" to item.feedback),
+                V2LearnerText(if (index in state.completed) pack.reviewCopy.text("correctFeedback", "feedback" to item.feedback) else pack.reviewCopy.text("wrongFeedback", "feedback" to item.feedback),
                     Modifier.semantics { testTag = "v2-review-feedback-$index" })
                 selectedWrongOptionRationale(item, latest.selected)?.let { rationale ->
-                    Text(rationale, Modifier.semantics { testTag = "v2-review-rationale-$index" })
+                    V2LearnerText(rationale, Modifier.semantics { testTag = "v2-review-rationale-$index" })
                 }
                 val objective = pack.unit(slot.ownerUnit)?.objectives?.firstOrNull { it.id == slot.objectiveId }
                 (cumulativeReviewAssignmentPolicy(a)?.pool?.firstOrNull { it.objectiveId == slot.objectiveId }?.remediationStepId
