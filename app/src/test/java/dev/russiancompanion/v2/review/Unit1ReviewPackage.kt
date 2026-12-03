@@ -322,6 +322,9 @@ internal const val AUDIT_WAVE_TWO_UNIT11_COMMIT = "2b9dbab531b2d689166aacbc12642
 // AF-2 / FS08 and FS27: exact learner-voice corrections for Units 4 and 30.
 internal const val AUDIT_WAVE_TWO_LEARNER_VOICE_COMMIT = "58220254ddf5a4a19b61debe621e96979797765b"
 
+// AF-1b CI fix 5 (FS18): accccaf0 -> dc560448 for Unit 17 verbatim clock readings.
+internal const val AUDIT_WAVE_ONE_UNIT17_CLOCK_COMMIT = "dc56044834b46326699ede70721d5326633014b3"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
@@ -330,7 +333,8 @@ internal fun curriculumCommitForUnit(unitNumber: Int): String =
     if (unitNumber == 11) AUDIT_WAVE_TWO_UNIT11_COMMIT
     else if (unitNumber == 4 || unitNumber == 30) AUDIT_WAVE_TWO_LEARNER_VOICE_COMMIT
     else if (unitNumber in setOf(3, 5, 24, 25, 27, 29)) AUDIT_WAVE_TWO_CURRICULUM_COMMIT
-    else if (unitNumber == 17 || unitNumber == 23) AUDIT_WAVE_ONE_SENTENCE_FACTS_COMMIT
+    else if (unitNumber == 17) AUDIT_WAVE_ONE_UNIT17_CLOCK_COMMIT
+    else if (unitNumber == 23) AUDIT_WAVE_ONE_SENTENCE_FACTS_COMMIT
     else if (unitNumber == 26) AUDIT_WAVE_ONE_REMEDIATION_COMMIT
     else if (unitNumber == 29) AUDIT_WAVE_ONE_UNIT29_COMMIT
     else if (unitNumber in 3..30) AUDIT_WAVE_ONE_CURRICULUM_COMMIT

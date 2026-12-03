@@ -77,7 +77,8 @@ class Units1115MappingGapTest {
             // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
             // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
             // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
-            "839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7",
+            // AF-2 (FS08): 839bfe2f -> 94164f1e after revising Unit 3 distractor rationales and the AF-1b attribution.
+            "94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a",
             V2Validator.unitContentReviewDigest(pack, 3),
         )
         val shifted = pack.copy(

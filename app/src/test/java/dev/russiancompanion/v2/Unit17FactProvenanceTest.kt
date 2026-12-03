@@ -134,8 +134,18 @@ class Unit17FactProvenanceTest {
                 .map { id -> pack.provenanceRecords.single { it.itemId == id.jsonPrimitive.content } }
             assertEquals(line, count, cited.count { it.sourceId == "src-readyrussian-grammar24" })
         }
+        // AF-1b CI fix 5 (FS18): quarter-hour hosts -> clock-reading hosts for the four retired items.
+        val replacementOwners = mapOf(
+            "u17-g-quarter-hour-0" to "u17-g-clock-reading-0",
+            "u17-i-quarter-hour-1" to "u17-i-clock-reading-1",
+            "u17-i-quarter-hour-2" to "u17-i-clock-reading-2",
+            "u17-i-quarter-hour-3" to "u17-i-clock-reading-3",
+        )
         dispositions.forEach { disposition ->
-            val owner = disposition.string("ownerId")
+            val originalOwner = disposition.string("ownerId")
+            val replacementOwner = replacementOwners[originalOwner]
+            assertEquals(originalOwner, replacementOwner, disposition["currentOwnerId"]?.jsonPrimitive?.content)
+            val owner = replacementOwner ?: originalOwner
             val matching = hosts.filter { it.ownerId == owner && it.field == disposition.string("field") }
             assertTrue(owner, matching.isNotEmpty())
             val baseline = disposition.string("baselineSentence")
@@ -220,8 +230,8 @@ class Unit17FactProvenanceTest {
         }
         // T17f expectation change (owner decision D50c, CC028): 318 -> 317 markers; u17-i-age-2 became a typed check and its one
         // distractor rationale ("age statements is a section label ...") left with the label distractor.
-        // AF-1b / FS18: 16 full-sentence gloss markers in feedback and remediation.
-        assertTrue(markers >= 333)
+        // AF-1b CI fix 5 (FS18): minimum 333 (334 present) -> exactly 318 after retiring 16 whole-sentence gloss markers.
+        assertEquals(318, markers)
     }
 
     @Test
@@ -237,7 +247,8 @@ class Unit17FactProvenanceTest {
         // T17f-n1 expectation change (owner decisions D53d, D53f), old -> new: 184 -> 185; the redesigned date check marks three
         // English sentences and the date remediation one (the forms sentence), and the old check's three marked sentences left.
         // AF-1b / FS18: 185 -> 201, including 16 frozen-line English glosses.
-        assertEquals(201, needed.size)
+        // AF-1b CI fix 5 (FS18): 201 -> 185 after removing those glosses and preserving the exact clock-reading evidence.
+        assertEquals(185, needed.size)
         assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
         assertEquals(needed.size, reviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }

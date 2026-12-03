@@ -3,6 +3,8 @@ package dev.russiancompanion.v2
 import dev.russiancompanion.v2.audio.*
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
@@ -121,11 +123,27 @@ class ListenCheckSheetTest {
     @Test fun committedRegistryHoldsOnlyListenCheckRecordsAndCatalogFlagsNeverCountAsVerification() {
         val registry = Json.decodeFromString(V2AudioVerificationRegistry.serializer(), File(assets, "content/audio-verification.json").readText())
         assertEquals(AUDIO_VERIFICATION_SCHEMA, registry.schema)
-        // T-AUDIO-1 expectation change (D35, D36d): old: the committed registry was empty (no owner listen-check yet). New:
-        // it holds exactly the OWNER_LISTEN_VERIFIED records the committed block results produce (AudioVerificationBindingTest
-        // pins the equality); every record came from a listen-check sheet, none from a catalog flag.
+        // T-AUDIO-1 (D35, D36d): the committed registry now holds owner-confirmed bindings.
+        // AF-2 (FS21): non-null block sheet -> exactly one cited owner decision, using the global export only for results absent from all sheets.
         assertTrue(registry.records.isNotEmpty())
-        assertTrue(registry.records.all { it.status == OWNER_LISTEN_VERIFIED && it.verifier == "OWNER" && it.sheet != null })
+        val exports = Json { ignoreUnknownKeys = true }
+        val exportDirectory = File(root, "audit/listen-check")
+        val globalResults = exports.parseToJsonElement(File(exportDirectory, "owner-verified-clips.json").readText())
+            .jsonObject.getValue("results").jsonArray.map { exports.decodeFromJsonElement(ListenCheckResult.serializer(), it) }
+        val sheetResults = (1..6).associate { block ->
+            val sheet = "block$block"
+            sheet to exports.decodeFromString<ListenCheckExport>(File(exportDirectory, "$sheet-results.json").readText()).results
+        }
+        for (record in registry.records) {
+            assertEquals(record.targetId, OWNER_LISTEN_VERIFIED, record.status)
+            assertEquals(record.targetId, "OWNER", record.verifier)
+            val decision = ListenCheckResult(record.clipId, record.clipSha256, record.text, "MATCH", record.verifier, record.recordedAt)
+            val citedResults = record.sheet?.let(sheetResults::getValue) ?: globalResults
+            assertEquals("${record.clipId} -> ${record.targetId}", 1, citedResults.count { it == decision })
+            if (record.sheet == null) {
+                assertTrue(record.targetId, sheetResults.values.none { decision in it })
+            }
+        }
         assertEquals(registry.records.groupBy { it.unitNumber }.mapValues { (_, r) -> r.map { it.clipId }.toSet() }, verifiedAudioByUnit(registry))
         // The legacy catalog marks clips matchVerified; that never creates a verification record: catalog-flagged clips that no
         // listen-check result decided (the single-letter clips) have no record.

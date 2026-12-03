@@ -3,7 +3,6 @@ package dev.russiancompanion.v2.ui
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
@@ -31,6 +30,5 @@ internal fun V2LearnerText(
     color: Color = Color.Unspecified,
     style: TextStyle = LocalTextStyle.current,
 ) {
-    val spoken = remember(text) { curriculumSpeechText(text) }
-    Text(spoken, modifier = modifier, color = color, style = style)
+    Text(curriculumSpeechText(text), modifier = modifier, color = color, style = style)
 }
