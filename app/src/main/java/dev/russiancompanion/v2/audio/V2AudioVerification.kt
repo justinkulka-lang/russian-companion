@@ -30,7 +30,7 @@ internal data class V2AudioVerificationRecord(
     val status: String,
     val verifier: String,
     val recordedAt: String,
-    /** The listen-check sheet the decision came from, when it came from one. */
+    /** The exported sheet containing the decision. A null sheet cites owner-verified-clips.json. */
     val sheet: String? = null,
 )
 

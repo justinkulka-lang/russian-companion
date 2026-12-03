@@ -113,10 +113,10 @@ class PracticeRetrievalDigestTest {
         store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 1))
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
         compose.onNodeWithText("Practice").performClick()
-        compose.onNodeWithText("Listening Lab. Mapped audio is not installed.", substring = true)
+        compose.onNodeWithText("Listening Lab. Audio is unavailable right now.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onNodeWithText("Pronunciation Lab. Model audio is not installed.", substring = true)
+        compose.onNodeWithText("Pronunciation Lab. Audio is unavailable right now.", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
         compose.onNodeWithText("Handwriting. Handwriting assets are not installed.", substring = true)

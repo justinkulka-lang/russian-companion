@@ -1,6 +1,9 @@
 package dev.russiancompanion.v2.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -32,6 +35,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -58,7 +63,6 @@ internal val V2ContentInset = 24.dp
 
 internal val LocalV2PersistenceStatus = staticCompositionLocalOf { "" }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun V2Scaffold(
     title: String,
@@ -68,30 +72,10 @@ internal fun V2Scaffold(
     footer: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            // Own safe drawing and keyboard insets once; child bars keep zero insets.
-            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
-            .semantics { testTag = "v2-scaffold" },
-        containerColor = MaterialTheme.colorScheme.background,
-        contentColor = MaterialTheme.colorScheme.onBackground,
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { V2TopBar(title = title, onBack = onBack) },
-        bottomBar = {
-            Column(Modifier.padding(horizontal = V2ContentInset)) {
-                footer?.invoke()
-                if (tab != null) {
-                    V2BottomBar(tab = tab, onTab = onTab)
-                }
-            }
-        },
-    ) { padding ->
+    V2AdaptiveScaffold(title, tab, onTab, onBack, footer) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
-                .consumeWindowInsets(padding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = V2ContentInset, vertical = 12.dp)
                 .semantics { testTag = "v2-content" },
@@ -109,7 +93,6 @@ internal fun V2Scaffold(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun V2LazyScaffold(
     title: String,
@@ -119,31 +102,69 @@ internal fun V2LazyScaffold(
     footer: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit,
 ) {
-    Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
-            .semantics { testTag = "v2-scaffold" },
-        containerColor = MaterialTheme.colorScheme.background,
-        contentColor = MaterialTheme.colorScheme.onBackground,
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { V2TopBar(title = title, onBack = onBack) },
-        bottomBar = {
-            Column(Modifier.padding(horizontal = V2ContentInset)) {
-                footer?.invoke()
-                if (tab != null) V2BottomBar(tab = tab, onTab = onTab)
-            }
-        },
-    ) { padding ->
+    V2AdaptiveScaffold(title, tab, onTab, onBack, footer) {
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .consumeWindowInsets(padding)
-                .semantics { testTag = "v2-content" },
+            modifier = Modifier.fillMaxSize().semantics { testTag = "v2-content" },
             contentPadding = PaddingValues(horizontal = V2ContentInset, vertical = 8.dp),
             content = content,
         )
+    }
+}
+
+@Composable
+private fun V2AdaptiveScaffold(
+    title: String,
+    tab: V2Tab?,
+    onTab: (V2Tab) -> Unit,
+    onBack: (() -> Unit)?,
+    footer: (@Composable () -> Unit)?,
+    content: @Composable () -> Unit,
+) {
+    BoxWithConstraints(
+        Modifier.fillMaxSize()
+            // Own safe drawing and keyboard insets once; child bars keep zero insets.
+            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
+    ) {
+        val expanded = maxWidth >= 600.dp
+        Scaffold(
+            modifier = Modifier.fillMaxSize().semantics { testTag = "v2-scaffold" },
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            topBar = { V2TopBar(title = title, onBack = onBack) },
+            bottomBar = {
+                Column(Modifier.padding(horizontal = V2ContentInset)) {
+                    footer?.invoke()
+                    if (tab != null && !expanded) V2BottomBar(tab = tab, onTab = onTab)
+                }
+            },
+        ) { padding ->
+            Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+                if (tab != null && expanded) V2ExpandedNavigation(tab, onTab)
+                Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                    Box(Modifier.widthIn(max = 840.dp).fillMaxWidth()) { content() }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun V2ExpandedNavigation(tab: V2Tab, onTab: (V2Tab) -> Unit) {
+    NavigationRail(
+        modifier = Modifier.semantics { testTag = "v2-navigation-rail" },
+        containerColor = MaterialTheme.colorScheme.surface,
+        windowInsets = WindowInsets(0, 0, 0, 0),
+    ) {
+        V2Tab.entries.forEach { destination ->
+            NavigationRailItem(
+                selected = destination == tab,
+                onClick = { onTab(destination) },
+                icon = { Text(destination.label.take(1), style = MaterialTheme.typography.labelLarge) },
+                label = { Text(destination.label) },
+                modifier = Modifier.heightIn(min = 48.dp).semantics { role = Role.Tab },
+            )
+        }
     }
 }
 
@@ -220,7 +241,7 @@ internal fun V2PrimaryButton(text: String, onClick: () -> Unit, enabled: Boolean
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .then(if (tag != null) Modifier.semantics { testTag = tag } else Modifier),
-    ) { Text(text) }
+    ) { V2LearnerText(text) }
 }
 
 @Composable
@@ -232,7 +253,7 @@ internal fun V2SecondaryButton(text: String, onClick: () -> Unit, enabled: Boole
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .then(if (tag != null) Modifier.semantics { testTag = tag } else Modifier),
-    ) { Text(text) }
+    ) { V2LearnerText(text) }
 }
 
 @Composable
@@ -253,7 +274,7 @@ internal fun V2Card(
             .then(if (tag != null) Modifier.semantics { testTag = tag } else Modifier),
     ) {
         Column(Modifier.padding(16.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            V2LearnerText(title, style = MaterialTheme.typography.titleMedium)
             if (status != null) {
                 Text(
                     status,
@@ -263,7 +284,7 @@ internal fun V2Card(
                 )
             }
             Spacer(Modifier.height(6.dp))
-            Text(body, style = MaterialTheme.typography.bodyMedium)
+            V2LearnerText(body, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -338,8 +359,8 @@ internal fun V2LetterTile(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(letter.uppercase, style = MaterialTheme.typography.headlineMedium)
-            Text(letter.lowercase, style = MaterialTheme.typography.titleMedium)
+            V2LearnerText(letter.uppercase, style = MaterialTheme.typography.headlineMedium)
+            V2LearnerText(letter.lowercase, style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -404,7 +425,7 @@ internal fun V2ConfusableRow(cyrillic: String, latin: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-            Text(
+            V2LearnerText(
                 cyrillic,
                 style = MaterialTheme.typography.displaySmall,
                 modifier = Modifier.padding(start = 4.dp),

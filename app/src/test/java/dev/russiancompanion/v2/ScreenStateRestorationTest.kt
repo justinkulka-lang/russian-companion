@@ -1,7 +1,15 @@
 package dev.russiancompanion.v2
 
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import dev.russiancompanion.v2.ui.V2Scaffold
+import dev.russiancompanion.v2.ui.V2Tab
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -23,6 +31,28 @@ import org.robolectric.annotation.Config
 class ScreenStateRestorationTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test
+    @Config(qualifiers = "w820dp-h920dp")
+    fun navigationKeepsTheCurrentTabWhenTheWindowWidensAndNarrows() {
+        var width by mutableStateOf(420.dp)
+        var tab by mutableStateOf(V2Tab.TODAY)
+        compose.setContent {
+            Box(Modifier.width(width)) {
+                V2Scaffold("Window", tab, { tab = it }) {}
+            }
+        }
+        compose.onNodeWithTag("v2-bottom-nav").assertIsDisplayed()
+        compose.onNodeWithText("Reference").performClick()
+        compose.runOnIdle { width = 720.dp }
+        compose.onNodeWithTag("v2-navigation-rail").assertIsDisplayed()
+        compose.onNodeWithTag("v2-bottom-nav").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(V2Tab.REFERENCE, tab) }
+        compose.onNodeWithText("Course").performClick()
+        compose.runOnIdle { width = 420.dp }
+        compose.onNodeWithTag("v2-bottom-nav").assertIsDisplayed()
+        compose.runOnIdle { assertEquals(V2Tab.COURSE, tab) }
+    }
+
     @Test fun referenceQuerySurvivesRestoreWithoutOpeningOrWritingAnything() = withStore { store ->
         val p = OptionPresentationFixture.pack
         val before = store.governedLearnerDocument()
@@ -31,10 +61,10 @@ class ScreenStateRestorationTest {
         restore.setContent { V2ReferenceScreen(p, store.v2LearnerView(), {}, { opens++ }) }
         val query = "unmatched-reference-query"
         compose.onNodeWithTag("v2-reference-search").performTextInput(query)
-        compose.onNodeWithText("No installed reference matches that search.").assertIsDisplayed()
+        compose.onNodeWithText("No lessons or reference entries match.").assertIsDisplayed()
         restore.emulateSavedInstanceStateRestore()
         compose.onNodeWithTag("v2-reference-search").assertTextContains(query)
-        compose.onNodeWithText("No installed reference matches that search.").assertIsDisplayed()
+        compose.onNodeWithText("No lessons or reference entries match.").assertIsDisplayed()
         assertEquals(0, opens)
         assertEquals(before, store.governedLearnerDocument())
     }

@@ -48,7 +48,8 @@ class OptionPresentationTest {
         // T19b (D78a): 897 -> 906 items (nine typed Unit 27 checks).
         // T19c integration: 925 / 919 -> 933.
         // T14-A1 (D82a): 933 -> 950 items with dictation.
-        assertEquals(950, p.items.size)
+        // AF-2 / FS19: 950 -> 948 after removal of two retired guided controls.
+        assertEquals(948, p.items.size)
         assertEquals(setOf("u4-g-present-говорить-я", "u4-g-present-видеть-я", "u4-g-present-писать-я", "u4-g-present-идти-я"),
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.
@@ -58,7 +59,8 @@ class OptionPresentationTest {
         // T17f expectation change: 558 -> 557. u17-i-age-2, which led with its answer, is a typed check with no options (CC028,
         // D50c/D50f); the item count is unchanged.
         // T19d: 546 -> 542 after four Unit 29 punctuation items left the corpus.
-        assertEquals(542, p.items.count { it.options.firstOrNull() == it.answer })
+        // AF-2 / FS19: 542 -> 540 because both removed controls stored their key first.
+        assertEquals(540, p.items.count { it.options.firstOrNull() == it.answer })
         val routes = p.units.flatMap { it.sessions }.flatMap { it.steps }
             .flatMap { step -> step.itemIds.map { p.item(it)!! to step.id } }
         for ((name, displays) in listOf(

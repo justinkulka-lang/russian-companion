@@ -105,6 +105,10 @@ class AudioVerificationBindingTest {
             ListenCheckResult(field(result, "clipId"), field(result, "clipSha256"), field(result, "text"),
                 field(result, "decision"), field(result, "verifier"), field(result, "recordedAt"))
         }
+        val decisionSheets = (1..6).map { block ->
+            val file = File(root, "audit/listen-check/block$block-results.json")
+            Json.decodeFromString(ListenCheckExport.serializer(), file.readText())
+        }.flatMap { export -> export.results.map { it to export.sheet } }.groupBy({ it.first }, { it.second })
         val expected = mutableListOf<V2AudioVerificationRecord>()
         for (block in 1..6) {
             val sheet = "block$block"
@@ -125,15 +129,48 @@ class AudioVerificationBindingTest {
             assertEquals(sheet, open.getValue(block), candidates.map { it.clipId }.filter { it !in verified }.toSet())
             assertTrue(export.results.all { it.decision == "MATCH" && it.verifier == "OWNER" && it.recordedAt == d35At &&
                 it.clipSha256 == verified[it.clipId] })
-            expected += ownerWordBindings(sheet, candidates, ownerDecisions)
+            expected += ownerWordBindings(sheet, candidates, ownerDecisions, decisionSheets)
         }
         val registry = Json.decodeFromString(V2AudioVerificationRegistry.serializer(), File(assets, "content/audio-verification.json").readText())
         assertEquals(expected, registry.records)
+        // FS21: every citation identifies an export that actually contains the exact result.
+        registry.records.forEach { record ->
+            val result = ownerDecisions.single {
+                it.clipId == record.clipId && it.clipSha256 == record.clipSha256 &&
+                    it.text == record.text && it.recordedAt == record.recordedAt && it.verifier == record.verifier
+            }
+            if (record.sheet != null) assertTrue(record.targetId, record.sheet in decisionSheets[result].orEmpty())
+            else assertTrue(record.targetId, decisionSheets[result].isNullOrEmpty())
+        }
         assertEquals(emptyList<String>(), audioVerificationDefects(registry, pack, clips.associateBy { it.id }))
         // T14-A1 (D82a): 27 -> 29 bound clips, 7 -> 5 verified without an eligible target.
         assertEquals(verified.keys - unbound.keys, registry.records.map { it.clipId }.toSet())
         assertEquals(29, registry.records.map { it.clipId }.distinct().size)
         assertTrue(registry.records.none { it.targetKind == "LETTER" })
+    }
+
+    @Test fun audioLabsOnlyOfferVerifiedModelsAndDictationsAfterTeaching() {
+        val registry = Json.decodeFromString<V2AudioVerificationRegistry>(
+            File(assets, "content/audio-verification.json").readText(),
+        )
+        val audio = VerifiedWordAudio(registry, pack, clips.associateBy { it.id })
+        val blank = referenceSearchLearner(30).copy(completedUnitNumbers = (1..29).toSet())
+        val learner = blank.copy(completedStepIds = pack.units.flatMap { it.sessions }
+            .flatMap { it.steps }.map { it.id }.toSet())
+        val listening = dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, learner, "listening", audio = audio)
+        assertTrue(listening.offer?.runnable == true)
+        assertEquals(17, listening.items.size)
+        assertTrue(listening.items.all { item ->
+            item.kind == "TYPED_DICTATION" && audio.dictation(item)?.let(audio::verifiedClip) != null
+        })
+        assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, blank, "listening", audio = audio).offer!!.runnable)
+        assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, learner, "listening").offer!!.runnable)
+
+        val pronunciation = pronunciationTargets(pack, learner, audio)
+        assertTrue(pronunciation.isNotEmpty())
+        assertTrue(pronunciation.all { audio.verifiedClip(it.clip.reference) == it.clip })
+        assertTrue(pronunciationTargets(pack, blank, audio).isEmpty())
+        assertTrue(pronunciationTargets(pack, learner, null).isEmpty())
     }
 
     @Test fun firstLetterCaseIsTheOnlyAddedDifference() {

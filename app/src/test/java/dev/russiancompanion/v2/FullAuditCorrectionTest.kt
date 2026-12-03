@@ -96,6 +96,47 @@ class FullAuditCorrectionTest {
         V2PackLoader.parse(File(repo(), "app/src/main/assets/content/v2-curriculum.json").readText())
     }
 
+    @Test
+    fun auditReferenceCardsAndOwnedBookLocatorsStayAvailable() {
+        val refs = pack.references
+        for (unit in listOf(29, 30)) {
+            assertTrue(refs.any { it.introducedInUnit == unit && it.classification == "LINGUISTIC_INSTRUCTION" })
+        }
+        val participles = refs.single { it.id == "ref-ca-participles" }
+        val shortForm = pack.example("ex-u27-passive-3")!!.display
+        assertTrue(shortForm in participles.detail)
+        assertTrue(pack.ownedEditionMappings.single { it.unitNumber == 24 }.topicDescription.orEmpty().contains("24/3 p298"))
+        assertTrue(pack.ownedEditionMappings.single { it.unitNumber == 25 }.topicDescription.orEmpty().contains("25.4 p310"))
+        val retired = setOf("u30-i-dictionary-4", "u30-i-dictionary-5")
+        assertTrue(retired.none { pack.item(it) != null })
+        assertTrue(pack.units.flatMap { it.sessions }.flatMap { it.steps }.flatMap { it.itemIds }.none { it in retired })
+    }
+
+    @Test
+    fun everyRequiredWrongOptionInTheFirstThreeContentUnitsExplainsTheMistake() {
+        val items = pack.units.filter { it.number in 3..5 }.flatMap { it.objectives }
+            .filter { it.gating }.flatMap { it.checkItemIds }.map { pack.item(it)!! }.filter { it.options.isNotEmpty() }
+        assertTrue(items.isNotEmpty())
+        for (item in items) {
+            assertEquals(item.id, item.options.size, item.distractorRationales.size)
+            val explanations = item.options.indices.filter { item.options[it] != item.answer }
+                .map { item.distractorRationales[it] }
+            assertTrue(item.id, explanations.none { it.isBlank() })
+            assertEquals(item.id, explanations.size, explanations.toSet().size)
+        }
+    }
+
+    @Test
+    fun russianSpeechSpanKeepsStressAndLeavesEnglishInTheDefaultVoice() {
+        val word = pack.example("ex-u27-passive-3")!!.display
+        val text = "Read $word aloud."
+        val annotated = dev.russiancompanion.v2.ui.curriculumSpeechText(text)
+        assertEquals(text, annotated.text)
+        val russian = annotated.spanStyles.single()
+        assertEquals(word, text.substring(russian.start, russian.end))
+        assertEquals("ru", russian.item.localeList?.firstOrNull()?.language)
+    }
+
     @After
     fun tearDown() {
         V2UiWork.blockForTests = null

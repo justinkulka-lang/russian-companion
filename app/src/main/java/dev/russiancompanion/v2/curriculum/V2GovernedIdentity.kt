@@ -1,5 +1,7 @@
 package dev.russiancompanion.v2.curriculum
 
+import dev.russiancompanion.v2.audio.LessonAudioClips
+import dev.russiancompanion.v2.audio.pronunciationTargets
 import dev.russiancompanion.v2.data.V2ProfileEntity
 import java.security.MessageDigest
 
@@ -453,7 +455,11 @@ internal fun completedStepCounts(pack: V2CurriculumPack, learner: V2LearnerView,
     return recorded == stepContentDigest(pack, step)
 }
 
-internal fun practiceOffers(pack: V2CurriculumPack, learner: V2LearnerView): List<PracticeOffer> {
+internal fun practiceOffers(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    audio: LessonAudioClips? = null,
+): List<PracticeOffer> {
     val unsupported = pack.schemaVersion != 1
     fun runnable(id: String, title: String, detail: String): PracticeOffer {
         if (unsupported) {
@@ -468,6 +474,20 @@ internal fun practiceOffers(pack: V2CurriculumPack, learner: V2LearnerView): Lis
             "$detail $count closed-response items. Optional practice does not complete a required check."
         }
         return PracticeOffer(id, title, body, true, null)
+    }
+    fun audioOffer(id: String, title: String, description: String, available: Boolean): PracticeOffer {
+        val detail = when {
+            unsupported -> "This curriculum version is not supported."
+            audio == null -> "Audio is unavailable right now."
+            !available -> "No recordings are available for the lessons you have studied."
+            else -> description
+        }
+        val reason = when {
+            unsupported -> "UNSUPPORTED_VERSION"
+            !available -> "V2_MAPPED_AUDIO_ABSENT"
+            else -> null
+        }
+        return PracticeOffer(id, title, detail, reason == null, reason)
     }
     return listOf(
         runnable("spaced", "Due review", "Spaced practice of app-checked items. AnkiDroid remains the default for long-term vocabulary decks."),
@@ -496,19 +516,13 @@ internal fun practiceOffers(pack: V2CurriculumPack, learner: V2LearnerView): Lis
             "Mixed review",
             "Closed responses from units you have already completed, with recent misses first.",
         ),
-        PracticeOffer(
-            "listening",
-            "Listening Lab",
-            "Mapped audio is not installed. Listening practice cannot be completed.",
-            false,
-            "V2_MAPPED_AUDIO_ABSENT",
+        audioOffer(
+            "listening", "Listening Lab",
+            "Listen and type what you hear.", listeningItems(pack, learner, audio).isNotEmpty(),
         ),
-        PracticeOffer(
-            "pronunciation",
-            "Pronunciation Lab",
-            "Model audio is not installed. Pronunciation is not scored.",
-            false,
-            "V2_MAPPED_AUDIO_ABSENT",
+        audioOffer(
+            "pronunciation", "Pronunciation Lab",
+            "Listen, repeat and compare your recording.", pronunciationTargets(pack, learner, audio).isNotEmpty(),
         ),
         PracticeOffer(
             "handwriting",
@@ -523,7 +537,7 @@ internal fun practiceOffers(pack: V2CurriculumPack, learner: V2LearnerView): Lis
 internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId: String,
     spacedIds: List<String>? = null, nowEpochMillis: Long = System.currentTimeMillis()): List<V2CheckItem> {
     if (pack.schemaVersion != 1) return emptyList()
-    if (labId in setOf("listening", "pronunciation", "handwriting")) return emptyList()
+    if (labId in setOf("pronunciation", "handwriting")) return emptyList()
     val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
     if (labId == "spaced") {
         val records = if (spacedIds == null) dueSpacedReviews(pack, learner.spacedReviews, reached, nowEpochMillis)
@@ -539,6 +553,12 @@ internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId
             if (scoreCheckedResponse(item, item.answer) != true) return@mapNotNull null
         } else if (item.options.isEmpty() || item.answer !in item.options) return@mapNotNull null
         if (!itemKindMatchesLab(item.kind, labId, unitNumber, learner, pack)) return@mapNotNull null
+        if (labId == "listening") {
+            val objective = unit.objectives.firstOrNull { it.id == item.objectiveId } ?: return@mapNotNull null
+            if (objective.instructionStepIds.isEmpty() ||
+                !objective.instructionStepIds.all { completedStepCounts(pack, learner, it) }
+            ) return@mapNotNull null
+        }
         if (itemOnlyOnGapSteps(pack, item.id)) return@mapNotNull null
         item
     }
@@ -559,6 +579,14 @@ internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId
     return pool.sortedWith(compareBy({ rank[it.id] ?: Int.MAX_VALUE }, { it.id }))
 }
 
+private fun listeningItems(pack: V2CurriculumPack, learner: V2LearnerView, audio: LessonAudioClips?): List<V2CheckItem> {
+    if (audio == null) return emptyList()
+    return practiceQueue(pack, learner, "listening").filter { item ->
+        val reference = audio.dictation(item)
+        reference != null && audio.verifiedClip(reference) != null
+    }
+}
+
 internal fun practiceStepId(labId: String): String = "practice:$labId"
 
 internal data class PracticeLabSnapshot(
@@ -575,14 +603,16 @@ internal fun practiceLabSnapshot(
     labId: String,
     spacedIds: List<String>? = null,
     nowEpochMillis: Long = System.currentTimeMillis(),
+    audio: LessonAudioClips? = null,
 ): PracticeLabSnapshot {
-    val items = practiceQueue(pack, learner, labId, spacedIds, nowEpochMillis)
+    val items = if (labId == "listening") listeningItems(pack, learner, audio)
+        else practiceQueue(pack, learner, labId, spacedIds, nowEpochMillis)
     val recorded = linkedMapOf<String, GovernedAttemptView>()
     items.forEach { item ->
         optionalPracticeSelection(pack, learner, labId, item.id)?.let { recorded[item.id] = it }
     }
     return PracticeLabSnapshot(
-        offer = practiceOffers(pack, learner).firstOrNull { it.id == labId },
+        offer = practiceOffers(pack, learner, audio).firstOrNull { it.id == labId },
         items = items,
         recordedByItem = recorded,
         storageEpoch = learner.storageEpoch,
@@ -777,6 +807,7 @@ private fun itemKindMatchesLab(kind: String, labId: String, unitNumber: Int, lea
     return when (labId) {
         "alphabet" -> kind in setOf("LETTER_IDENTITY", "CONFUSABLE", "SIGN", "PRINT_PAIR")
         "reading" -> kind == "SOURCE_STRESS"
+        "listening" -> kind == "TYPED_DICTATION"
         "grammar" -> kind in setOf("TYPED_FORM", "TYPED_TRANSFORMATION") || kind in setOf(
             "FORM_SELECTION",
             "CASE_RECOGNITION",

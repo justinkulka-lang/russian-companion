@@ -51,6 +51,20 @@ class ReferenceDetailSearchTest {
         assertEquals(before, entries)
     }
 
+    @Test fun curriculumMetadataSearchOpensOnlyReachedLessonsAndTeaching() {
+        val p = pack()
+        val unit = p.units[2]
+        val learner = referenceSearchLearner(unit.number)
+        val teaching = unit.objectives.first { it.instructionStepIds.isNotEmpty() }
+        val result = searchCurriculum(p, learner, teaching.title).single { it.id == teaching.id }
+        val step = p.step(teaching.instructionStepIds.first())!!
+        assertEquals(step.first.id, result.sessionId)
+        assertEquals(step.first.steps.indexOf(step.second), result.stepIndex)
+        assertTrue(searchCurriculum(p, learner, unit.title).any { it.id == unit.id })
+        assertFalse(searchCurriculum(p, referenceSearchLearner(1), unit.title).any { it.id == unit.id })
+        assertTrue(searchCurriculum(p, learner, "").isEmpty())
+    }
+
     private fun pack() = V2PackLoader.parse(File(if (File("app").isDirectory) "." else "..",
         "app/src/main/assets/content/v2-curriculum.json").readText())
 }

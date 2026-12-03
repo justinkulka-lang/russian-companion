@@ -227,6 +227,10 @@ internal fun V2NavHost(
             val learner = state.learner
             if (pack == null || learner == null) return@composable
             val labId = entry.toRoute<V2LabRoute>().labId
+            if (labId == "pronunciation") {
+                V2PronunciationLabScreen(pack, learner, onBack = { navController.popBackStack() })
+                return@composable
+            }
             androidx.compose.runtime.key(learner.storageEpoch) {
                 V2LabScreen(
                     pack = pack,
@@ -258,6 +262,15 @@ internal fun V2NavHost(
                 learner = learner,
                 onTab = ::goTab,
                 onOpen = { id -> navController.navigate(V2ReferenceEntryRoute(id)) },
+                onOpenCurriculum = { result ->
+                    val sessionId = result.sessionId
+                    if (sessionId == null) {
+                        navController.navigate(V2UnitRoute(result.unitNumber))
+                    } else {
+                        onResumeAt(sessionId, result.stepIndex)
+                        navController.navigate(V2SessionRoute(sessionId, result.stepIndex))
+                    }
+                },
             )
         }
         composable<V2ReferenceEntryRoute> { entry ->

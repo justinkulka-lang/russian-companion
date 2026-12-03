@@ -21,7 +21,9 @@ import dev.russiancompanion.domain.practice.PracticeAudio
 import dev.russiancompanion.v2.audio.LessonAudio
 import dev.russiancompanion.v2.audio.V2ClipSession
 import dev.russiancompanion.v2.audio.VerifiedLessonClip
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import dev.russiancompanion.v2.curriculum.V2CheckItem
 import dev.russiancompanion.v2.curriculum.isDictation
@@ -124,6 +126,7 @@ internal fun V2ListenPanel(
     audio: PracticeAudio,
     saveTake: (String) -> Boolean,
     latestTake: () -> String?,
+    allowLoop: Boolean = false,
 ) {
     val save = androidx.compose.runtime.rememberUpdatedState(saveTake)
     val session = remember(audio, clip) { V2ClipSession(audio, clip.reference, { save.value(it) }, clip.sha256) }
@@ -137,6 +140,7 @@ internal fun V2ListenPanel(
     var phase by remember(session) { mutableStateOf(PlaybackPhase.IDLE) }
     var recordingSequence by remember(session) { mutableStateOf(0) }
     var playbackSequence by remember(session) { mutableStateOf(0) }
+    var looping by remember(session) { mutableStateOf(false) }
     LaunchedEffect(session, active) {
         if (active) {
             val sequence = recordingSequence
@@ -147,15 +151,33 @@ internal fun V2ListenPanel(
             }
         }
     }
-    fun play(start: (() -> Unit, (Boolean) -> Unit) -> Unit) {
+    fun play(
+        onFinished: (Boolean) -> Unit = {},
+        start: (() -> Unit, (Boolean) -> Unit) -> Unit,
+    ) {
         val request = ++playbackSequence
         phase = PlaybackPhase.LOADING
         start(
             { if (request == playbackSequence) phase = PlaybackPhase.PLAYING },
             { success ->
-                if (request == playbackSequence) phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED
+                if (request == playbackSequence) {
+                    if (!success) looping = false
+                    phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED
+                    onFinished(success)
+                }
             },
         )
+    }
+    LaunchedEffect(session, active, looping) {
+        if (!active || !looping) return@LaunchedEffect
+        while (looping) {
+            val result = CompletableDeferred<Boolean>()
+            play(onFinished = { result.complete(it) }) { started, finished ->
+                session.play(1.0f, started, finished)
+            }
+            if (!result.await()) break
+            delay(300)
+        }
     }
     fun startRecording() {
         recordingSequence++
@@ -174,6 +196,7 @@ internal fun V2ListenPanel(
         fun release() {
             if (capturing) message = "Recording stopped. No take was saved."
             active = false
+            looping = false
             playbackSequence++
             phase = PlaybackPhase.IDLE
             permissionPending = false
@@ -196,14 +219,31 @@ internal fun V2ListenPanel(
     }
     message?.let { V2Status(it) }
     PlaybackStatus(phase)
-    val canPlay = active && !capturing && !phase.isBusy
+    val canPlay = active && !capturing && !phase.isBusy && !looping
     V2SecondaryButton("Play model", { play { started, finished -> session.play(1.0f, started, finished) } },
         enabled = canPlay, tag = "v2-play-model")
     V2SecondaryButton("Play slowly", { play { started, finished -> session.play(0.75f, started, finished) } },
         enabled = canPlay, tag = "v2-play-slowly")
+    if (allowLoop) {
+        V2SecondaryButton(
+            if (looping) "Stop loop" else "Loop phrase",
+            {
+                if (looping) {
+                    looping = false
+                    playbackSequence++
+                    audio.stopPlayback()
+                    phase = PlaybackPhase.IDLE
+                } else {
+                    looping = true
+                    phase = PlaybackPhase.IDLE
+                }
+            },
+            enabled = looping || canPlay,
+        )
+    }
     if (!capturing) {
         V2SecondaryButton(
-            "Record",
+            if (allowLoop && takeReady) "Record another take" else "Record",
             {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                     startRecording()
@@ -212,7 +252,7 @@ internal fun V2ListenPanel(
                     permission.launch(Manifest.permission.RECORD_AUDIO)
                 }
             },
-            enabled = active && !permissionPending && !phase.isBusy,
+            enabled = canPlay && !permissionPending,
             tag = "v2-record",
         )
     } else {
