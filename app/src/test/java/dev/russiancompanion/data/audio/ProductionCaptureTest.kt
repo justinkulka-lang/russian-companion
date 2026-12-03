@@ -11,6 +11,8 @@ import dev.russiancompanion.v2.backup.readGovernedBackup
 import dev.russiancompanion.v2.backup.restoreStoreBackup
 import dev.russiancompanion.v2.backup.writeStoreBackup
 import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.curriculum.item
+import dev.russiancompanion.v2.curriculum.unit
 import java.io.ByteArrayOutputStream
 import org.junit.Assert.*
 import org.junit.Test
