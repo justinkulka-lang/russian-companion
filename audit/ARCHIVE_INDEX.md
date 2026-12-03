@@ -11,3 +11,9 @@ The working branch keeps this index. `audit/final-curriculum-audit/` is the dire
 No file under `app/src`, the Gradle build files, or `.github/workflows/build.yml` opens a path that this index archived. `RetainedFinalAudit.kt` still names `audit/final-curriculum-audit`. Phase 2 and Phase 3 claim tests still check that this directory is absent. `LinguisticReleaseGateTest` still rejects a synthetic `audit/other-audit/` identity created in a temporary stage. Packaged curriculum provenance text in `v2-curriculum.json` still names historical directories; it does not open them.
 
 Tests that only checked archived audit evidence or old development schemas were retired with this tree (A2-08, A2-13, A2-14). The T01-n1 names that left the active baseline are listed in `WORK_QUEUE.md`.
+
+## December 2026 sweep archive
+
+AF-2 moved 22 superseded sweep reports and correction logs to  on . The archive commit is . Each archived file was compared byte for byte before removal from the working tree.
+
+The working tree keeps the learner-voice sweep inputs used by catalog scripts, fact and attribution evidence read by tests, the phrase allowlist read by the app, the dispositions ledger, and the listen-check sheets and owner results.
