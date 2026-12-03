@@ -148,7 +148,8 @@ class Units2630SourceIntakeTest {
         26 to "c15db22cc82dcfa6c49d6d0e50beea0f90b16dfc4db90777623e99d540790489",
         27 to "3924f3a8ac211579b4db3e387cb48632d27e9b41925e227b63b004bf652a3bc0",
         28 to "0fb9199bfef05acc54935be340710bd53e19fcd6066349300e09c29fb4b035e8",
-        29 to "a7ebe370698a0dffe4f0311ccfbfff6f217171ffab7dda232447d4b62e2b4071",
+        // AF-1b (FS06): a7ebe370 -> 6e6525b8 for the event-order choices.
+        29 to "6e6525b88c1413ff659093a14ef6f9f1f5e3c54e832d5503a5694ad326547514",
         30 to "97f4c8beeb1d0e6827b94bedc1e379381c763c2c3522013890b75802630440a2",
     )
 
