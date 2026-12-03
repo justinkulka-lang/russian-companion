@@ -62,7 +62,7 @@ A03-017,P1,3,"3,5,8,29",WORD,письмо́,NEEDS_RECORDING,,,,"example,item,ref
 A03-018,P1,3,"3,15,25",WORD,пожа́луйста,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A03-019,P1,3,3,WORD,рабо́та,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A03-020,P1,3,"3,25",WORD,спаси́бо,NEEDS_RECORDING,,,,"example,item,reference,teaching"
-A03-021,P1,3,"3,6,8,9,12,16,30",WORD,сто́л,BOUND,rus-a7afa14d,стол,"owner listen-check MATCH (D35); bound to 18 letter, example or item targets","example,item,reference,teaching"
+A03-021,P1,3,"3,6,8,9,12,16,30",WORD,сто́л,BOUND,rus-a7afa14d,стол,"owner listen-check MATCH (D35); bound to 17 letter, example or item targets","example,item,reference,teaching"
 A03-022,P1,3,"3,6",WORD,учи́тель,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A03-023,P1,3,3,WORD,шко́ла,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A03-024,P1,3,"3,7",WORD,э́то,NEEDS_RECORDING,,,"short: check it is a word, not an ending","example,item,teaching"
