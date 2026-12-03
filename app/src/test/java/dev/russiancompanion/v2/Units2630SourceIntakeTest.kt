@@ -55,7 +55,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): a4d47a9e -> 9f3120b9 after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 9f3120b9 -> 78d721f2 for corrected content and shared attribution.
         // AF-1b / D70: 78d721f2 -> ddcd814c for complete teaching and evidence.
-        17 to "ddcd814cfa1eb5e5612d47f696b2a107322e0b24d593ac83fdfa1d2a5c94a906", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
+        // AF-1b / FS18: ddcd814c -> 33aeab02 with retained fact markers.
+        17 to "33aeab02657a2fa8c3e5ffb7259f90e7f5ed271a107b2e34338bf82df8a361a3", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         18 to "7c01891ccff53132db7fb2d00e691a90f8d0e4869977b6ce5fe41289e5e27668",
@@ -94,7 +95,8 @@ class Units2630SourceIntakeTest {
         // T18cd-fix (D63 correction): c31fc7c5 -> bda97620 after correcting the mapping note.
         // AF-1b (D78a, FS15): bda97620 -> 29894e74 for corrected content and shared attribution.
         // AF-1b / D70: 29894e74 -> 3924e5bc for complete teaching and evidence.
-        23 to "3924e5bce87e771e207c6c6b94574ed26e2ce9b8be1e0fcd871357ea264f186a", // T16c-n2: attribution notice / binder text (was 1a29b09b...)
+        // AF-1b / FS18: 3924e5bc -> 690988df with retained fact markers.
+        23 to "690988dfba5b050777df4b322dcd764fc26211911e1a4861e4c4b10223ff8232", // T16c-n2: attribution notice / binder text (was 1a29b09b...)
         // S1: Unit 24 gains frozen records for the dative and instrumental of nekogo (was 500af59a...).
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 24 was e35b8db2...).
         // T18a-2 expectation change (owner decision D54g), old -> new: d9563eac -> a1917516 (the shared ref-u2125-attribution notice).
