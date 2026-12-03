@@ -172,9 +172,8 @@ internal fun V2LabScreen(
         Spacer(Modifier.height(8.dp))
         V2QuestionCue(item, "v2-lab-cue")
         V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })
-        val audioReady = V2DictationPlayback(item)
         if (item.isTypedResponse()) {
-            V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending && audioReady,
+            V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
                 tag = "v2-lab-typed-${item.id}") { value -> onSubmit(item.id, value) }
         } else labPresentedOptions(item, labId).forEach { option ->
             Row(
