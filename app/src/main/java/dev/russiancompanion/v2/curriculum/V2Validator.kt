@@ -3439,7 +3439,7 @@ internal object V2Validator {
         val allowed = table[cue.shippedText]
         if (
             allowed != null &&
-            answer.shippedText in allowed &&
+            (WholeSentenceTimeGlosses.literalCell(answer) ?: answer.shippedText) in allowed &&
             cue.shippedText != answer.shippedText &&
             group.all { sameFrozenSpan(cue, it) } &&
             group.all { displayedInFrozen(it) } &&
