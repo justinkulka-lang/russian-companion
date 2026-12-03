@@ -141,9 +141,9 @@ internal fun V2ListenPanel(
         if (active) {
             val sequence = recordingSequence
             val saved = withContext(Dispatchers.IO) { runCatching(latestTake).getOrNull() }
-            if (sequence == recordingSequence && !capturing) {
+            if (saved != null && sequence == recordingSequence && !capturing) {
                 session.restoreTake(saved)
-                takeReady = saved != null
+                takeReady = true
             }
         }
     }
@@ -220,6 +220,8 @@ internal fun V2ListenPanel(
         V2SecondaryButton(
             "Stop recording",
             {
+                // A lookup started on resume may have read the previous take.
+                recordingSequence++
                 val kept = session.recordStop()
                 capturing = false
                 takeReady = kept != null
