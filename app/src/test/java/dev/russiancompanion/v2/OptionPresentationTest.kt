@@ -53,7 +53,8 @@ class OptionPresentationTest {
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.
             // T19d: 601 -> 597 after four Unit 29 punctuation items left mid-list.
-            p.items.drop(597).take(4).map { it.id }.toSet())
+            // AF-1b / FS05: the Unit 27 policy check left this part of the corpus, moving the offset 597 -> 596.
+            p.items.drop(596).take(4).map { it.id }.toSet())
         // T17f expectation change: 558 -> 557. u17-i-age-2, which led with its answer, is a typed check with no options (CC028,
         // D50c/D50f); the item count is unchanged.
         // T19d: 546 -> 542 after four Unit 29 punctuation items left the corpus.

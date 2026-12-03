@@ -184,7 +184,6 @@ v2/ui/V2TypedResponseInput.kt	$tag-submit	Compose test tag (Modifier.testTag / t
 v2/ui/V2TypedResponseInput.kt	$tag-retry	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-reveal	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-answer	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2TypedResponseInput.kt	$tag-first-attempt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-prompt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-self-check	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-status	Compose test tag (Modifier.testTag / tag parameter); not shown

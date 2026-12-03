@@ -11458,6 +11458,182 @@
      "quote": "When saying the date, it is usually pronounced using the ordinal number of the day first (in neutral [[grammatical gende"
     }
    ]
+  },
+  {
+   "ownerId": "u17-g-quarter-hour-0",
+   "sentence": "The concert starts at six o'clock.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 224,
+     "quote": "<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-g-quarter-hour-0",
+   "sentence": "I'll come at a quarter past seven.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 230,
+     "quote": "<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-g-quarter-hour-0",
+   "sentence": "Our flight leaves at half past four.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 241,
+     "quote": "<p>Наш рейс уезжает <strong>в половине пятого</strong>. (4.30 – half of the fifth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-1",
+   "sentence": "I'll come at a quarter past seven.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 230,
+     "quote": "<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-1",
+   "sentence": "The concert starts at six o'clock.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 224,
+     "quote": "<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-1",
+   "sentence": "Our flight leaves at half past four.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 241,
+     "quote": "<p>Наш рейс уезжает <strong>в половине пятого</strong>. (4.30 – half of the fifth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-2",
+   "sentence": "Our flight leaves at half past four.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 241,
+     "quote": "<p>Наш рейс уезжает <strong>в половине пятого</strong>. (4.30 – half of the fifth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-2",
+   "sentence": "The concert starts at six o'clock.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 224,
+     "quote": "<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-2",
+   "sentence": "I'll come at a quarter past seven.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 230,
+     "quote": "<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-3",
+   "sentence": "The programme starts at a quarter to three.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 252,
+     "quote": "<p>Передача начинается <strong>без четверти три</strong>. (2.45 – 3 without a quarter)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-3",
+   "sentence": "The concert starts at six o'clock.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 224,
+     "quote": "<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-i-quarter-hour-3",
+   "sentence": "I'll come at a quarter past seven.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 230,
+     "quote": "<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-st-rem-quarter-hour",
+   "sentence": "The concert starts at six o'clock.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 224,
+     "quote": "<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-st-rem-quarter-hour",
+   "sentence": "I'll come at a quarter past seven.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 230,
+     "quote": "<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-st-rem-quarter-hour",
+   "sentence": "Our flight leaves at half past four.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 241,
+     "quote": "<p>Наш рейс уезжает <strong>в половине пятого</strong>. (4.30 – half of the fifth hour)<br>"
+    }
+   ]
+  },
+  {
+   "ownerId": "u17-st-rem-quarter-hour",
+   "sentence": "The programme starts at a quarter to three.",
+   "evidence": [
+    {
+     "file": "catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html",
+     "line": 252,
+     "quote": "<p>Передача начинается <strong>без четверти три</strong>. (2.45 – 3 without a quarter)<br>"
+    }
+   ]
   }
  ],
  "markerReviewsNote": "Each Unit 17 marker with no Cyrillic word names the frozen files and lines of its cited records: a page line by number and exact quote, an OpenRussian row by its bare and accented headwords. Lines are 1-based."

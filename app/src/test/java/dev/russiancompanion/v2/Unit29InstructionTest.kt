@@ -7,7 +7,9 @@ class Unit29InstructionTest {
     @Test fun instructionSeparatesTimeMeaningAndClassifiesTheDisplayedForm() {
         val text = lesson("u29-s-active")
         assertTrue(text.contains("entity performing the action"))
-        assertTrue(text.contains("Classify the displayed form itself"))
+        // AF-1b / FS06: teach the time of the reading directly for each form.
+        assertTrue(text.contains("describes someone who is reading now"))
+        assertTrue(text.contains("describes someone who was reading"))
         assertTrue(text.contains("not a general algorithm"))
         val adjective = lesson("u29-s-short-adjective")
         assertTrue(adjective.contains("invariant colour form"))

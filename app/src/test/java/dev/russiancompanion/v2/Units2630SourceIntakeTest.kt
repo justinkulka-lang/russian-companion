@@ -54,7 +54,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): 2360ec49 -> a4d47a9e after required dictation.
         // T14-A1 (D82a): a4d47a9e -> 9f3120b9 after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 9f3120b9 -> 78d721f2 for corrected content and shared attribution.
-        17 to "78d721f2f36dcdbbae20d8138fb83a7352312e35ba61debe6f205f28312f02eb", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
+        // AF-1b / D70: 78d721f2 -> ddcd814c for complete teaching and evidence.
+        17 to "ddcd814cfa1eb5e5612d47f696b2a107322e0b24d593ac83fdfa1d2a5c94a906", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         18 to "7c01891ccff53132db7fb2d00e691a90f8d0e4869977b6ce5fe41289e5e27668",
@@ -92,7 +93,8 @@ class Units2630SourceIntakeTest {
         // T18d (D62): a3e912f8 -> c31fc7c5 after updating the shared Units 21–25 attribution.
         // T18cd-fix (D63 correction): c31fc7c5 -> bda97620 after correcting the mapping note.
         // AF-1b (D78a, FS15): bda97620 -> 29894e74 for corrected content and shared attribution.
-        23 to "29894e745c727e5cf0fa5e3e7b3f8f67ad0f9464486f006ec162bb54a380f1a2", // T16c-n2: attribution notice / binder text (was 1a29b09b...)
+        // AF-1b / D70: 29894e74 -> 3924e5bc for complete teaching and evidence.
+        23 to "3924e5bce87e771e207c6c6b94574ed26e2ce9b8be1e0fcd871357ea264f186a", // T16c-n2: attribution notice / binder text (was 1a29b09b...)
         // S1: Unit 24 gains frozen records for the dative and instrumental of nekogo (was 500af59a...).
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 24 was e35b8db2...).
         // T18a-2 expectation change (owner decision D54g), old -> new: d9563eac -> a1917516 (the shared ref-u2125-attribution notice).
@@ -122,7 +124,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): ea4e0c6a -> 987b5392 after required dictation.
         // T14-A1 (D82a): 987b5392 -> 82b2432c after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 82b2432c -> da9b40e3 for corrected content and shared attribution.
-        26 to "da9b40e36587d4dee1a714d1d6cac1e6715e6323c9b9060b087ec092becaa56a",
+        // AF-1b / D70: da9b40e3 -> 67870764 for complete teaching and evidence.
+        26 to "67870764b207de4e6220494f278c212b650672e8bd2ac56de345366f0155b6a8",
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
@@ -134,6 +137,8 @@ class Units2630SourceIntakeTest {
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         // AF-1b (D78a, FS15): d5eddf1d -> 364358a0 for corrected content and shared attribution.
         28 to "364358a0fb0bf49ae7d3e621348c0dc983fa3a44b7a445900d6d98d43ffbddad",
+        // AF-1b (FS06): bind Unit 29 event-order choices as content, preserving its structural mapping.
+        29 to "6e6525b88c1413ff659093a14ef6f9f1f5e3c54e832d5503a5694ad326547514",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
         // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
@@ -148,8 +153,7 @@ class Units2630SourceIntakeTest {
         26 to "c15db22cc82dcfa6c49d6d0e50beea0f90b16dfc4db90777623e99d540790489",
         27 to "3924f3a8ac211579b4db3e387cb48632d27e9b41925e227b63b004bf652a3bc0",
         28 to "0fb9199bfef05acc54935be340710bd53e19fcd6066349300e09c29fb4b035e8",
-        // AF-1b (FS06): a7ebe370 -> 6e6525b8 for the event-order choices.
-        29 to "6e6525b88c1413ff659093a14ef6f9f1f5e3c54e832d5503a5694ad326547514",
+        29 to "a7ebe370698a0dffe4f0311ccfbfff6f217171ffab7dda232447d4b62e2b4071",
         30 to "97f4c8beeb1d0e6827b94bedc1e379381c763c2c3522013890b75802630440a2",
     )
 
@@ -310,7 +314,9 @@ class Units2630SourceIntakeTest {
         assertTrue(notice.detail.contains("CC BY-SA 4.0"))
         assertTrue(notice.detail.contains("Application code"))
         assertTrue(notice.detail.contains("user recordings"))
-        assertTrue(notice.detail.contains("No audio"))
+        // AF-1b / FS15: verified lesson recordings are packaged; linked pronunciation media are separate.
+        assertTrue(notice.detail.contains("Some lessons include verified recordings."))
+        assertTrue(notice.detail.contains("Linked media, Phonos, and pronunciation files are not included."))
     }
 
     @Test

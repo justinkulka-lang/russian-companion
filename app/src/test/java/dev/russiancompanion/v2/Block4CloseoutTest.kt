@@ -66,7 +66,8 @@ class Block4CloseoutTest {
         }
         // T17f-n1 expectation change (owner decision D53d), old -> new: Unit 17 [24, 22, 11] -> [24, 22, 12]; the redesigned
         // u17-i-calendar-date-1 has two options and its lesson permutation now shows the key first.
-        assertEquals(mapOf(16 to listOf(12, 12, 3), 17 to listOf(24, 22, 12), 18 to listOf(4, 4, 3), 19 to listOf(8, 8, 4),
+        // AF-1b / FS18: complete English options move the Unit 17 key-first count from 12 to 15.
+        assertEquals(mapOf(16 to listOf(12, 12, 3), 17 to listOf(24, 22, 15), 18 to listOf(4, 4, 3), 19 to listOf(8, 8, 4),
             20 to listOf(8, 8, 4)), measured)
     }
 
