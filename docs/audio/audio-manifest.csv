@@ -476,7 +476,7 @@ A12-021,P2,12,"12,14",PHRASE,Ты бу́дешь говори́ть,NEEDS_RECORD
 A12-022,P2,12,"12,14",PHRASE,Я бу́ду говори́ть,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A12-023,P2,12,"12,14",PHRASE,Я скажу́,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A12-024,P2,12,12,SENTENCE,хорошое письмо,NEEDS_RECORDING,,,course text has no stress mark,"item,reference,teaching"
-A13-001,P2,13,"13,27",WORD,прочита́ть,NEEDS_RECORDING,,,,"example,item,reference,teaching"
+A13-001,P2,13,13,WORD,прочита́ть,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A13-002,P2,13,13,PHRASE,Он сказа́л,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A13-003,P2,13,13,PHRASE,что он англича́нин,NEEDS_RECORDING,,,,"example,item,reference,teaching"
 A13-004,P2,13,13,PHRASE,что он был англича́нином,NEEDS_RECORDING,,,,example
