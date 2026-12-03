@@ -119,6 +119,30 @@ class UnitTestAndBinderTest {
         assertTrue(courseworkDefects(p).isEmpty())
     }
 
+    @Test fun allUnitTestsPermuteChoicesAndScoreSavedText() {
+        val p = pack()
+        assertEquals((1..30).toList(), p.units.map { it.number })
+        var choices = 0
+        var firstCorrect = 0
+        for (unit in p.units) {
+            val plan = checkNotNull(unitTestPlan(p, unit))
+            val attempt = V2UnitTestAttempt("attempt", unit.number, plan.digest, plan.itemIds, plan.passMarkPercent)
+            for ((index, id) in plan.itemIds.withIndex()) {
+                val item = checkNotNull(p.item(id))
+                if (item.isTypedResponse()) continue
+                val presented = unitTestPresentedOptions(item, unit.number)
+                assertEquals(item.options.sorted(), presented.sorted())
+                assertEquals(presented, unitTestPresentedOptions(item.copy(options = item.options.reversed()), unit.number))
+                val wrong = presented.first { it != item.answer }
+                assertEquals(1, scoreUnitTest(p, attempt.copy(answers = listOf(V2UnitTestAnswer(index, item.answer)))))
+                assertEquals(0, scoreUnitTest(p, attempt.copy(answers = listOf(V2UnitTestAnswer(index, wrong)))))
+                choices++
+                if (presented.first() == item.answer) firstCorrect++
+            }
+        }
+        assertTrue("Correct option first in $firstCorrect of $choices choice questions", choices > 0 && firstCorrect * 2 <= choices)
+    }
+
     @Test fun planUsesTenToTwentyUnitItemsWithAtLeastThirtyPercentTypedAndAFixedPassMark() {
         val f = fixture(typed = 6)
         val plan = unitTestPlan(f, f.unit(4)!!)!!

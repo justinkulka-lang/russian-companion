@@ -37,6 +37,24 @@ class TypedResponseTest {
         assertEquals(false, scoreCheckedResponse(item(listOf("test")), "te\u0300st"))
     }
 
+    @Test fun explicitStressMustMatchTheKeyWhileOmissionIsAllowed() {
+        val castle = pack().item("u2-g-type-castle")!!
+        val pairs = listOf(
+            Triple(castle, "\u0437\u0430\u0301\u043c\u043e\u043a", "\u0437\u0430\u043c\u043e\u0301\u043a"),
+            Triple(item(listOf("\u043c\u0443\u0301\u043a\u0430")), "\u043c\u0443\u0301\u043a\u0430", "\u043c\u0443\u043a\u0430\u0301"),
+            Triple(item(listOf("\u043c\u0443\u043a\u0430\u0301")), "\u043c\u0443\u043a\u0430\u0301", "\u043c\u0443\u0301\u043a\u0430"),
+        )
+        for ((question, key, other) in pairs) {
+            assertEquals(true, scoreCheckedResponse(question, key))
+            assertEquals(true, scoreCheckedResponse(question, key.replace("\u0301", "")))
+            assertEquals(false, scoreCheckedResponse(question, other))
+        }
+        val unmarked = item(listOf("\u0434\u043e\u043c"))
+        assertEquals(true, scoreCheckedResponse(unmarked, "\u0434\u043e\u0301\u043c"))
+        val keyWithBoth = item(listOf(pairs[0].second, pairs[0].second.replace("\u0301", "")))
+        assertEquals(false, scoreCheckedResponse(keyWithBoth, pairs[0].third))
+    }
+
     @Test fun leadingAndTrailingWhitespaceAreTrimmedButInnerSpacesAreNotCollapsed() {
         val i = item()
         assertEquals(true, scoreCheckedResponse(i, " Hello"))

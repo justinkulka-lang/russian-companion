@@ -136,10 +136,11 @@ internal fun V2ListenPanel(
     var message by remember(session) { mutableStateOf<String?>(null) }
     var phase by remember(session) { mutableStateOf(PlaybackPhase.IDLE) }
     var recordingSequence by remember(session) { mutableStateOf(0) }
+    var playbackSequence by remember(session) { mutableStateOf(0) }
     LaunchedEffect(session, active) {
         if (active) {
             val sequence = recordingSequence
-            val saved = withContext(Dispatchers.IO) { latestTake() }
+            val saved = withContext(Dispatchers.IO) { runCatching(latestTake).getOrNull() }
             if (sequence == recordingSequence && !capturing) {
                 session.restoreTake(saved)
                 takeReady = saved != null
@@ -147,10 +148,13 @@ internal fun V2ListenPanel(
         }
     }
     fun play(start: (() -> Unit, (Boolean) -> Unit) -> Unit) {
+        val request = ++playbackSequence
         phase = PlaybackPhase.LOADING
         start(
-            { if (active) phase = PlaybackPhase.PLAYING },
-            { success -> if (active) phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED },
+            { if (request == playbackSequence) phase = PlaybackPhase.PLAYING },
+            { success ->
+                if (request == playbackSequence) phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED
+            },
         )
     }
     fun startRecording() {
@@ -170,6 +174,7 @@ internal fun V2ListenPanel(
         fun release() {
             if (capturing) message = "Recording stopped. No take was saved."
             active = false
+            playbackSequence++
             phase = PlaybackPhase.IDLE
             permissionPending = false
             session.release()

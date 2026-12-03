@@ -26,9 +26,9 @@ class V2ClipPlaybackTest {
         val sourceBefore = context.assets.open(model).use { it.readBytes() }
         assertTrue(sourceBefore.isNotEmpty())
         val factory = RecordingPlayerFactory()
-        val engine = AndroidPracticeAudio(context, playerFactory = factory)
+        val engine = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() })
         val audio = TakeAudio(engine, context)
-        val session = V2ClipSession(audio, model)
+        val session = V2ClipSession(audio, model, saveTake = { true })
 
         session.play(1.0f)
         factory.created[0].complete()
@@ -83,6 +83,9 @@ private class TakeAudio(
         captured = "recordings/${file.name}"
         return captured
     }
+
+    override fun saveCapture(persist: (String) -> Boolean): String? =
+        stopCapture(keep = true)?.takeIf(persist)
 
     override fun stopCapture(keep: Boolean): String? {
         val reference = captured

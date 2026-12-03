@@ -73,7 +73,8 @@ class DatabaseMigrationTest {
                 }
                 android.database.sqlite.SQLiteDatabase.openDatabase(context.getDatabasePath(name).path,
                     null, android.database.sqlite.SQLiteDatabase.OPEN_READONLY).use { db ->
-                    assertEquals(15, db.version)
+                    // AF-1a / FS12: schema 15 -> 16 adds the optional lesson recording link.
+                    assertEquals(16, db.version)
                     db.rawQuery("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='retired_dev_rows'",
                         null).use { cursor ->
                         assertTrue(cursor.moveToFirst())
