@@ -3730,6 +3730,9 @@ internal object V2Validator {
         answer: V2ProvenanceRecord,
         distractors: List<V2ProvenanceRecord>,
     ): String? {
+        if (Unit29BookishReading.appliesTo(cue, distractors)) {
+            return "STATED_APPLICATION".takeIf { Unit29BookishReading.matches(cue, answer, distractors) }
+        }
         val audit = contentAuditRelation(cue, answer, distractors)
         if (audit == "") return null
         if (audit != null) return audit
