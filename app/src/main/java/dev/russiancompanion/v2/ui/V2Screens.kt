@@ -676,7 +676,7 @@ internal fun V2SessionScreen(
         OutlinedTextField(
             value = note,
             onValueChange = { onNoteDraft(step.id, it) },
-            label = { Text("Local note — never scored") },
+            label = { Text("Local note") },
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTag = "v2-note-draft" },
@@ -695,13 +695,13 @@ internal fun V2SessionScreen(
         )
         learner.notes.filter { it.targetId == step.id }.forEach { saved ->
             Text(
-                "Saved note, not scored: ${saved.text}",
+                "Saved note: ${saved.text}",
                 modifier = Modifier.semantics { testTag = "v2-saved-note-${saved.id}" },
             )
         }
         learner.tutorItems.filter { it.targetId == step.id }.forEach { saved ->
             Text(
-                "Tutor question, not scored: ${saved.note}",
+                "Tutor question: ${saved.note}",
                 modifier = Modifier.semantics { testTag = "v2-saved-tutor-${saved.id}" },
             )
         }
@@ -929,7 +929,6 @@ internal fun V2SettingsScreen(
         V2Status("Unit 2 reviews Unit 1 letters and does not teach Lesson 3 grammar.")
         Text("Secondary tools", style = MaterialTheme.typography.titleMedium)
         V2SecondaryButton("Attributions and licenses", onAttributions)
-        V2Status("Build identity and storage diagnostics stay here, not on Today.")
         V2Status("Version ${dev.russiancompanion.BuildConfig.VERSION_NAME}")
     }
 }
@@ -957,7 +956,6 @@ internal fun V2AttributionsScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             item { Text(notices.penguinStatement) }
             items(notices.sources, key = { "source:${it.id}" }) { source ->
                 Text(source.creatorOrProject, style = MaterialTheme.typography.titleMedium)
-                Text("Source: ${source.id}")
                 Text("License: ${source.license}")
                 Text(source.attribution)
                 Text("Modification: ${source.modification}")

@@ -161,7 +161,8 @@ class TypedResponseIntegrationTest {
                 if (reveal) {
                     compose.onNodeWithTag("$tag-reveal").performScrollTo().performClick()
                     compose.onNodeWithTag("$tag-answer").assertTextEquals("Answer: Hello")
-                    compose.onNodeWithTag("$tag-first-attempt").assertTextContains("do not earn first-attempt credit", substring = true)
+                    // AF-1b / FS15: the answer now appears without the first-attempt scoring commentary.
+                    compose.onNodeWithTag("$tag-first-attempt").assertDoesNotExist()
                     assertEquals(1, s.v2Attempts().size) // Looking at the answer is never a submission.
                     restoration.emulateSavedInstanceStateRestore()
                     compose.onNodeWithTag("$tag-answer").assertTextEquals("Answer: Hello")

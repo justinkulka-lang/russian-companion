@@ -194,7 +194,6 @@ internal fun V2ListenPanel(
             release()
         }
     }
-    V2Status("Listening is not scored.")
     message?.let { V2Status(it) }
     PlaybackStatus(phase)
     val canPlay = active && !capturing && !phase.isBusy

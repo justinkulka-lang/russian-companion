@@ -141,11 +141,11 @@ private fun licenseAvailability(name: String, files: Map<String, PackagedNoticeF
         "public-domain-notice.txt",
         "shtooka-readme-sakhno.txt",
         "shtooka-readme-streit.txt" ->
-            "Packaged rights archive. Not installed as course audio."
+            "Packaged audio and catalog license information."
         "units-3-5-curriculum-notice.txt",
         "units-6-10-curriculum-notice.txt",
         "units-26-30-curriculum-notice.txt" ->
-            "Curriculum notice for units that are not a release installation."
+            "Packaged curriculum license information."
         else -> if (files[name]?.body.isNullOrBlank()) "Notice text is missing." else "Packaged license text."
     }
 }

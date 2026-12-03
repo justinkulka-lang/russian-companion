@@ -497,12 +497,13 @@ class FullAuditCorrectionTest {
         assertEquals(note, store.v2Notes().single().text)
         assertEquals(question, store.v2TutorQueue().single().note)
         assertTrue(store.v2Attempts().isEmpty())
-        compose.onNodeWithText("Saved note, not scored: $note").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Tutor question, not scored: $question").performScrollTo().assertIsDisplayed()
+        // AF-1b / FS15: saved note and tutor labels omit the scoring aside.
+        compose.onNodeWithText("Saved note: $note").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Tutor question: $question").performScrollTo().assertIsDisplayed()
 
         reloadLearner()
-        compose.onNodeWithText("Saved note, not scored: $note").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Tutor question, not scored: $question").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Saved note: $note").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Tutor question: $question").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithTag("v2-open-saved-work").performScrollTo().performClick()
         compose.onNodeWithText("Not course content and not scored. $note").performScrollTo().assertIsDisplayed()
@@ -511,8 +512,8 @@ class FullAuditCorrectionTest {
             .assertIsDisplayed()
         compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithTag("v2-continue").performClick()
-        compose.onNodeWithText("Saved note, not scored: $note").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Tutor question, not scored: $question").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Saved note: $note").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Tutor question: $question").performScrollTo().assertIsDisplayed()
         assertTrue(store.v2Attempts().isEmpty())
         assertFalse(located.second.id in store.v2StepProgress().map { it.stepId })
     }
