@@ -18,6 +18,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.data.audio.AndroidPracticeAudio
 import dev.russiancompanion.data.audio.RecordingPlayerFactory
 import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.curriculum.V2StartingPoint
 import dev.russiancompanion.v2.curriculum.unit
 import dev.russiancompanion.v2.referenceSearchLearner
 import dev.russiancompanion.v2.ui.LocalLessonAudio
@@ -49,8 +50,10 @@ class V2PronunciationLoopTest {
         val players = RecordingPlayerFactory()
         val audio = AndroidPracticeAudio(context, playerFactory = players, dispatchPlayback = { it() }, dispatchResult = { it() })
         val lessonAudio = LessonAudio(audio, clips, { _, _, _ -> false }, { _, _ -> null })
-        val learner = referenceSearchLearner(2).copy(completedStepIds = pack.unit(2)!!.objectives
-            .flatMap { it.instructionStepIds }.toSet())
+        val learner = referenceSearchLearner(2).copy(
+            startingPoint = V2StartingPoint.RESUME_FROM_BOOK,
+            completedStepIds = pack.unit(2)!!.objectives.flatMap { it.instructionStepIds }.toSet(),
+        )
         val attempts = mutableListOf<Pair<String, String>>()
         compose.setContent {
             CompositionLocalProvider(LocalLessonAudio provides lessonAudio) {

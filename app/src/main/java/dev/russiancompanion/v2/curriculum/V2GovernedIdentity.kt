@@ -553,7 +553,7 @@ internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId
             if (scoreCheckedResponse(item, item.answer) != true) return@mapNotNull null
         } else if (item.options.isEmpty() || item.answer !in item.options) return@mapNotNull null
         if (labId == "listening") {
-            if (!item.isDictation()) return@mapNotNull null
+            if (!item.isDictation() || unitState(pack, unit, learner) == V2UnitState.LOCKED) return@mapNotNull null
             val objective = unit.objectives.firstOrNull { it.id == item.objectiveId } ?: return@mapNotNull null
             if (objective.instructionStepIds.isEmpty() ||
                 !objective.instructionStepIds.all { completedStepCounts(pack, learner, it) }
