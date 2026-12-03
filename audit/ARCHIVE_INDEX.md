@@ -14,6 +14,6 @@ Tests that only checked archived audit evidence or old development schemas were 
 
 ## December 2026 sweep archive
 
-AF-2 moved 22 superseded sweep reports and correction logs to  on . The archive commit is . Each archived file was compared byte for byte before removal from the working tree.
+AF-2 moved 22 superseded sweep reports and correction logs to `audit/december-2026-superseded/` on `archive/audit-history-2026-10-29`. The archive commit is `2a12d8bc7c24936c08ddc03799b2a61f9a0a21cc`. Each archived file was compared byte for byte before removal from the working tree.
 
 The working tree keeps the learner-voice sweep inputs used by catalog scripts, fact and attribution evidence read by tests, the phrase allowlist read by the app, the dispositions ledger, and the listen-check sheets and owner results.
