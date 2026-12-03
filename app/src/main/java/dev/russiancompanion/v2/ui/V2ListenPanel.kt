@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,6 +20,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.russiancompanion.domain.practice.PracticeAudio
 import dev.russiancompanion.v2.audio.LessonAudio
 import dev.russiancompanion.v2.audio.V2ClipSession
+import dev.russiancompanion.v2.audio.VerifiedLessonClip
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import dev.russiancompanion.v2.curriculum.V2CheckItem
 import dev.russiancompanion.v2.curriculum.isDictation
 
@@ -27,21 +31,25 @@ internal val LocalLessonAudio = staticCompositionLocalOf<LessonAudio?> { null }
 @Composable
 internal fun V2WordListen(
     modelReference: String?,
+    stepId: String,
     id: String,
     displayed: String,
     activeWord: String?,
     onSelectWord: (String?) -> Unit,
 ) {
     val audio = LocalLessonAudio.current ?: return
-    val reference = modelReference ?: return
-    if (!audio.engine.modelPlayable(reference)) return
+    val clip = modelReference?.let(audio.clips::verifiedClip) ?: return
     val selected = activeWord == id
     V2SecondaryButton(
         if (selected) "Hide audio controls" else "Listen to $displayed",
         { onSelectWord(if (selected) null else id) },
     )
     // Every clip in this step shares the same player and recorder.
-    if (selected) V2ListenPanel(reference, audio.engine)
+    if (selected) V2ListenPanel(
+        clip, audio.engine,
+        saveTake = { audio.saveTake(stepId, clip.id, it) },
+        latestTake = { audio.latestTake(stepId, clip.id) },
+    )
 }
 
 /** The prompt plays only its verified recording and never exposes its transcription. */
@@ -49,25 +57,76 @@ internal fun V2WordListen(
 internal fun V2DictationPlayback(item: V2CheckItem): Boolean {
     if (!item.isDictation()) return true
     val audio = LocalLessonAudio.current
-    val reference = audio?.clips?.dictation(item)
-    if (audio == null || reference == null || !audio.engine.modelPlayable(reference)) {
+    val clip = audio?.clips?.let { clips -> clips.dictation(item)?.let(clips::verifiedClip) }
+    if (audio == null || clip == null) {
         V2Status("This recording is unavailable.")
         return false
     }
-    DisposableEffect(audio.engine, reference) {
-        onDispose { audio.engine.stopPlayback() }
+    val owner = LocalLifecycleOwner.current
+    var phase by remember(audio, item.id, clip) { mutableStateOf(PlaybackPhase.IDLE) }
+    var heard by remember(audio, item.id, clip) { mutableStateOf(false) }
+    var request by remember(audio, item.id, clip) { mutableStateOf(0) }
+    DisposableEffect(audio.engine, item.id, clip, owner) {
+        fun cancel() {
+            if (phase.isBusy) {
+                request++
+                phase = PlaybackPhase.IDLE
+                audio.engine.stopPlayback()
+            }
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) cancel()
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            cancel()
+        }
     }
-    V2SecondaryButton("Play recording", { audio.engine.playModel(reference) {} })
-    return true
+    PlaybackStatus(phase)
+    V2SecondaryButton("Play recording", {
+        val current = ++request
+        phase = PlaybackPhase.LOADING
+        heard = false
+        audio.engine.playVerifiedModel(
+            clip.reference, clip.sha256, 1.0f,
+            onStarted = { if (current == request) phase = PlaybackPhase.PLAYING },
+            onFinished = { success ->
+                if (current == request) {
+                    heard = success
+                    phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED
+                }
+            },
+        )
+    }, enabled = !phase.isBusy)
+    return heard
+}
+
+private enum class PlaybackPhase {
+    IDLE, LOADING, PLAYING, FAILED;
+
+    val isBusy: Boolean get() = this == LOADING || this == PLAYING
+}
+
+@Composable
+private fun PlaybackStatus(phase: PlaybackPhase) {
+    when (phase) {
+        PlaybackPhase.IDLE -> Unit
+        PlaybackPhase.LOADING -> V2Status("Loading audio")
+        PlaybackPhase.PLAYING -> V2Status("Playing audio")
+        PlaybackPhase.FAILED -> V2Status("This audio can't play right now")
+    }
 }
 
 @Composable
 internal fun V2ListenPanel(
-    modelReference: String,
+    clip: VerifiedLessonClip,
     audio: PracticeAudio,
+    saveTake: (String) -> Boolean,
+    latestTake: () -> String?,
 ) {
-    if (!audio.modelPlayable(modelReference)) return
-    val session = remember(audio, modelReference) { V2ClipSession(audio, modelReference) }
+    val save = androidx.compose.runtime.rememberUpdatedState(saveTake)
+    val session = remember(audio, clip) { V2ClipSession(audio, clip.reference, { save.value(it) }, clip.sha256) }
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     var capturing by remember(session) { mutableStateOf(false) }
@@ -75,7 +134,27 @@ internal fun V2ListenPanel(
     var permissionPending by remember(session) { mutableStateOf(false) }
     var active by remember(session, owner) { mutableStateOf(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
     var message by remember(session) { mutableStateOf<String?>(null) }
+    var phase by remember(session) { mutableStateOf(PlaybackPhase.IDLE) }
+    var recordingSequence by remember(session) { mutableStateOf(0) }
+    LaunchedEffect(session, active) {
+        if (active) {
+            val sequence = recordingSequence
+            val saved = withContext(Dispatchers.IO) { latestTake() }
+            if (sequence == recordingSequence && !capturing) {
+                session.restoreTake(saved)
+                takeReady = saved != null
+            }
+        }
+    }
+    fun play(start: (() -> Unit, (Boolean) -> Unit) -> Unit) {
+        phase = PlaybackPhase.LOADING
+        start(
+            { if (active) phase = PlaybackPhase.PLAYING },
+            { success -> if (active) phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED },
+        )
+    }
     fun startRecording() {
+        recordingSequence++
         takeReady = false
         capturing = session.recordStart()
         message = if (capturing) null else "Recording could not start. Try again."
@@ -91,6 +170,7 @@ internal fun V2ListenPanel(
         fun release() {
             if (capturing) message = "Recording stopped. No take was saved."
             active = false
+            phase = PlaybackPhase.IDLE
             permissionPending = false
             session.release()
             capturing = false
@@ -111,8 +191,12 @@ internal fun V2ListenPanel(
     }
     V2Status("Listening is not scored.")
     message?.let { V2Status(it) }
-    V2SecondaryButton("Play model", { session.play(1.0f) }, tag = "v2-play-model")
-    V2SecondaryButton("Play slowly", { session.play(0.75f) }, tag = "v2-play-slowly")
+    PlaybackStatus(phase)
+    val canPlay = active && !capturing && !phase.isBusy
+    V2SecondaryButton("Play model", { play { started, finished -> session.play(1.0f, started, finished) } },
+        enabled = canPlay, tag = "v2-play-model")
+    V2SecondaryButton("Play slowly", { play { started, finished -> session.play(0.75f, started, finished) } },
+        enabled = canPlay, tag = "v2-play-slowly")
     if (!capturing) {
         V2SecondaryButton(
             "Record",
@@ -124,7 +208,7 @@ internal fun V2ListenPanel(
                     permission.launch(Manifest.permission.RECORD_AUDIO)
                 }
             },
-            enabled = active && !permissionPending,
+            enabled = active && !permissionPending && !phase.isBusy,
             tag = "v2-record",
         )
     } else {
@@ -140,7 +224,9 @@ internal fun V2ListenPanel(
         )
     }
     if (takeReady) {
-        V2SecondaryButton("Replay take", { session.replay() }, tag = "v2-replay-take")
-        V2SecondaryButton("Hear model, then take", { session.compare() }, tag = "v2-compare-take")
+        V2SecondaryButton("Replay take", { play { started, finished -> started(); session.replay(finished) } },
+            enabled = canPlay, tag = "v2-replay-take")
+        V2SecondaryButton("Hear model, then take", { play { started, finished -> session.compare(onStarted = started, onFinished = finished) } },
+            enabled = canPlay, tag = "v2-compare-take")
     }
 }

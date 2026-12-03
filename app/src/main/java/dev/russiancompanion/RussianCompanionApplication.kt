@@ -3,6 +3,7 @@ package dev.russiancompanion
 import android.app.Application
 import android.os.StatFs
 import java.util.concurrent.Executors
+import java.time.LocalDateTime
 import dev.russiancompanion.data.appearance.AppearanceStore
 import dev.russiancompanion.data.audio.AndroidPracticeAudio
 import dev.russiancompanion.data.export.openAppRecording
@@ -73,7 +74,15 @@ class RussianCompanionApplication : Application() {
             if (id !in ids || path != "audio/$id.ogg") null
             else runCatching { assets.open(path).use { it.readBytes() } }.getOrNull()
         }
-        LessonAudio(practiceAudio, VerifiedWordAudio(registry, pack, clips.associateBy { it.id }))
+        val store = checkNotNull(localStore)
+        LessonAudio(
+            practiceAudio, VerifiedWordAudio(registry, pack, clips.associateBy { it.id }),
+            saveTake = { step, clip, reference ->
+                store.saveLessonRecording(step, clip, reference, LocalDateTime.now().toString())
+                true
+            },
+            latestTake = store::latestLessonRecording,
+        )
     }.getOrNull()
 
     internal fun gateway(): NavigationGateway? {

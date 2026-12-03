@@ -252,6 +252,7 @@ internal data class BackupRecording(
     val markedForTutorReview: Boolean,
     val completionState: String,
     val activityLogId: String?,
+    val lessonStepId: String? = null,
 )
 
 internal data class StagedRecording(val recording: BackupRecording, val file: File)

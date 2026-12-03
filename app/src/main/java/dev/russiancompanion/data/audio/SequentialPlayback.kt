@@ -82,9 +82,17 @@ internal class SequentialPlayback(
     private var player: PlaybackPlayer? = null
     private var pendingFinished: ((Boolean) -> Unit)? = null
 
-    fun play(path: String, speed: Float, onFinished: (Boolean) -> Unit) {
+    fun play(
+        path: String, speed: Float, canStart: () -> Boolean,
+        onStarted: () -> Unit, onFinished: (Boolean) -> Unit,
+    ) {
         retireCurrent(succeeded = false)
-        val created = factory.create()
+        val created = try {
+            factory.create()
+        } catch (_: Exception) {
+            onFinished(false)
+            return
+        }
         var callback: ((Boolean) -> Unit)? = onFinished
         player = created
         pendingFinished = onFinished
@@ -107,8 +115,13 @@ internal class SequentialPlayback(
             created.setCompletionListener { complete(true) }
             created.setErrorListener { complete(false) }
             created.prepare()
+            if (!canStart()) {
+                complete(false)
+                return
+            }
             created.setSpeed(speed)
             created.start()
+            onStarted()
         } catch (_: Exception) {
             complete(false)
         }

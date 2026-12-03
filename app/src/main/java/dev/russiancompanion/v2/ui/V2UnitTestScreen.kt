@@ -88,7 +88,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             if (item.promptLetterRole == "CUE") item.promptLetter?.let { Text(it) }
             if (item.isTypedResponse()) {
                 V2TestTypedAnswer(open.id, index, saved, !busy) { value -> onAnswer(open.id, index, value) }
-            } else item.options.forEach { option ->
+            } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
                 V2SecondaryButton(if (option == saved) "Selected: $option" else option, { onAnswer(open.id, index, option) },
                     enabled = !busy, tag = "v2-test-option-$index-$option")
             }

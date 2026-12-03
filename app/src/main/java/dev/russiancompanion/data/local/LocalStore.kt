@@ -495,7 +495,7 @@ internal class LocalStore private constructor(
             completionState = completionState,
         )
         val superseded = database.users().recordingsFor(model.id)
-            .filter { it.completionState != CompletionState.COMPLETED }
+            .filter { it.lessonStepId == null && it.completionState != CompletionState.COMPLETED }
         database.users().insertRecording(record)
         if (superseded.isNotEmpty()) {
             database.users().deleteRecordings(superseded.map { it.id })
@@ -503,6 +503,30 @@ internal class LocalStore private constructor(
         }
         sweepOrphanRecordingFilesLocked()
         record
+    }
+
+    internal fun saveLessonRecording(
+        stepId: String,
+        audioModelId: String,
+        reference: String,
+        recordedAt: String,
+    ): RecordingRecordEntity = call {
+        require(stepId.isNotBlank() && database.bundled().audio(audioModelId) != null)
+        val file = recordingFile(reference)
+        require(file != null && file.isFile && file.length() > 0L)
+        val record = UserRecordRules.recording(
+            audioModelId, reference, recordedAt, markedForTutorReview = false,
+            completionState = CompletionState.NOT_COMPLETED,
+        ).copy(lessonStepId = stepId)
+        database.users().insertRecording(record)
+        record
+    }
+
+    internal fun latestLessonRecording(stepId: String, audioModelId: String): String? = call {
+        database.users().recordingsFor(audioModelId).lastOrNull { record ->
+            record.lessonStepId == stepId &&
+                recordingFile(record.localFileReference)?.let { it.isFile && it.length() > 0L } == true
+        }?.localFileReference
     }
 
     fun setRecordingTutorReview(recordingId: String, marked: Boolean) = call {
@@ -518,7 +542,7 @@ internal class LocalStore private constructor(
     ): Boolean = call {
         val model = database.bundled().audio(audioModelId)
         val recording = model?.let { stored ->
-            database.users().recordings().lastOrNull { it.audioModelId == stored.id }
+            database.users().recordingsFor(stored.id).lastOrNull { it.lessonStepId == null }
         }
         val admission = listenCompletionAccepted(
             modelEligible = model != null && model.eligibilityStatus == EligibilityStatus.ELIGIBLE,
@@ -1760,6 +1784,7 @@ internal class LocalStore private constructor(
                 // Replacement cleanup reserves these suffixes for temporary swap files.
                 val name = File(recording.localFileReference).name
                 bundled.audio(recording.audioModelId) == null ||
+                    recording.lessonStepId?.isBlank() == true ||
                     !known<CompletionState>(recording.completionState) ||
                     (recording.activityLogId != null && recording.activityLogId !in activityIds) ||
                     recording.localFileReference.isBlank() ||
@@ -1878,6 +1903,7 @@ internal class LocalStore private constructor(
                     markedForTutorReview = recording.markedForTutorReview,
                     completionState = CompletionState.valueOf(recording.completionState),
                     activityLogId = recording.activityLogId,
+                    lessonStepId = recording.lessonStepId,
                 ),
             )
         }
@@ -2397,6 +2423,7 @@ internal class LocalStore private constructor(
                     it.markedForTutorReview,
                     it.completionState.name,
                     it.activityLogId,
+                    it.lessonStepId,
                 )
             },
         )
@@ -2449,7 +2476,7 @@ internal class LocalStore private constructor(
         fun open(context: Context): LocalStore {
             val appContext = context.applicationContext
             val database = Room.databaseBuilder(appContext, AppDatabase::class.java, DATABASE_NAME)
-                .addMigrations(MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15)
+                .addMigrations(MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
                 // Pre-acceptance databases before v11 have no supported learner schema.
                 .fallbackToDestructiveMigrationFrom(true, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
                 .build()
@@ -2469,7 +2496,7 @@ internal class LocalStore private constructor(
         fun openNamed(context: Context, name: String): LocalStore {
             val appContext = context.applicationContext
             val database = Room.databaseBuilder(appContext, AppDatabase::class.java, name)
-                .addMigrations(MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15)
+                .addMigrations(MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
                 // Pre-acceptance databases before v11 have no supported learner schema.
                 .fallbackToDestructiveMigrationFrom(true, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
                 .build()

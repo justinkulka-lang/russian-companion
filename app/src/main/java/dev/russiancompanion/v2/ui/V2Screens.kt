@@ -607,7 +607,7 @@ internal fun V2SessionScreen(
             }
             if (step.kind != "CHECK") {
                 val reference = lessonClips?.exampleReference(example.id, example.display)
-                V2WordListen(reference, example.id, example.display, activeListenWord) { activeListenWord = it }
+                V2WordListen(reference, step.id, example.id, example.display, activeListenWord) { activeListenWord = it }
             }
         }
         step.unavailableReason?.let { V2Status("Unavailable: $it") }
@@ -626,7 +626,7 @@ internal fun V2SessionScreen(
                 else item.promptLetter?.takeIf { item.promptLetterRole == "CUE" } ?: selected
             if (displayedWord != null) {
                 val reference = lessonClips?.itemReference(item.id, displayedWord)
-                V2WordListen(reference, item.id, displayedWord, activeListenWord) { activeListenWord = it }
+                V2WordListen(reference, step.id, item.id, displayedWord, activeListenWord) { activeListenWord = it }
             }
             Text(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
             if (item.isTypedResponse()) {

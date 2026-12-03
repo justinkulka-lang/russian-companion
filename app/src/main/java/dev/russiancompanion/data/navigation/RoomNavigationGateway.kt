@@ -91,7 +91,7 @@ internal class RoomNavigationGateway(
         val sources = bundle.sources.associateBy { it.id }
         val texts = bundle.texts.associateBy { it.id }
         val rightsById = bundle.rights.associateBy { it.id }
-        val recordingsByModel = bundle.recordings.groupBy { it.audioModelId }
+        val recordingsByModel = bundle.recordings.filter { it.lessonStepId == null }.groupBy { it.audioModelId }
         val playable = if (includePractice) {
             practiceAudio.playableReferences(bundle.eligibleAudio.map { it.localAudioReference })
         } else {
@@ -379,7 +379,7 @@ internal class RoomNavigationGateway(
         recordedAtLocal: String,
     ): PlanUpdate {
         return update(audioModelId) {
-            val recording = store.recordings().lastOrNull { it.audioModelId == audioModelId }
+            val recording = store.recordings().lastOrNull { it.audioModelId == audioModelId && it.lessonStepId == null }
             if (recording == null || !practiceAudio.recordingReadable(recording.localFileReference)) {
                 throw IllegalArgumentException("A readable recording is required")
             }

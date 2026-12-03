@@ -6,11 +6,18 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaRecorder
 import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.Looper
+import dev.russiancompanion.v2.backup.BackupWorkRegistry
 import dev.russiancompanion.domain.practice.PracticeAudio
 import dev.russiancompanion.domain.progress.sha256File
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
 
 internal class AndroidPracticeAudio(
     private val context: Context,
@@ -18,10 +25,13 @@ internal class AndroidPracticeAudio(
         .getSystemService(Context.AUDIO_SERVICE) as AudioManager,
     playerFactory: PlaybackPlayerFactory = PlaybackPlayerFactory { MediaPlaybackPlayer() },
     private val recorderFactory: () -> MediaRecorder = { createRecorder(context.applicationContext) },
+    private val dispatchPlayback: (() -> Unit) -> Unit = { task -> playbackHandler.post { task() } },
+    private val dispatchResult: (() -> Unit) -> Unit = { task -> mainHandler.post { task() } },
 ) : PracticeAudio {
     private val appContext: Context
         get() = context.applicationContext
     private val playback = SequentialPlayback(playerFactory)
+    private val playbackRequest = AtomicLong()
     private var recorder: MediaRecorder? = null
     private var captureFile: File? = null
     private var hasFocus: Boolean = false
@@ -68,16 +78,43 @@ internal class AndroidPracticeAudio(
     }
 
     override fun playModel(localAudioReference: String, speed: Float, onFinished: (Boolean) -> Unit) {
+        playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, null) }, {}, onFinished)
+    }
+
+    override fun playVerifiedModel(
+        localAudioReference: String, sha256: String, speed: Float,
+        onStarted: () -> Unit, onFinished: (Boolean) -> Unit,
+    ) {
+        playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, sha256) }, onStarted, onFinished)
+    }
+
+    private fun playFile(
+        speed: Float, file: () -> File?, onStarted: () -> Unit, onFinished: (Boolean) -> Unit,
+    ) {
         if (!requestFocus()) {
             onFinished(false)
             return
         }
-        val cached = cacheModel(localAudioReference)
-        if (cached == null) {
-            onFinished(false)
-            return
+        val request = playbackRequest.incrementAndGet()
+        dispatchPlayback {
+            val finish: (Boolean) -> Unit = { succeeded -> dispatchResult { onFinished(succeeded) } }
+            if (request != playbackRequest.get()) {
+                finish(false)
+                return@dispatchPlayback
+            }
+            // Both file I/O and MediaPlayer preparation run on this worker's looper.
+            val available = file()
+            if (request != playbackRequest.get()) {
+                finish(false)
+            } else if (available == null) {
+                playback.stop()
+                finish(false)
+            } else {
+                playback.play(available.absolutePath, speed,
+                    canStart = { request == playbackRequest.get() },
+                    onStarted = { dispatchResult(onStarted) }, onFinished = finish)
+            }
         }
-        playback.play(cached.absolutePath, speed.coerceIn(0.75f, 1.0f), onFinished)
     }
 
     override fun recordingBytes(localFileReference: String): Long? {
@@ -90,20 +127,14 @@ internal class AndroidPracticeAudio(
     }
 
     override fun playRecording(localFileReference: String, onFinished: (Boolean) -> Unit) {
-        if (!requestFocus()) {
-            onFinished(false)
-            return
-        }
-        val file = recordingFile(localFileReference)
-        if (!file.isFile || file.length() == 0L) {
-            onFinished(false)
-            return
-        }
-        playback.play(file.absolutePath, RECORDING_SPEED, onFinished)
+        playFile(RECORDING_SPEED, {
+            recordingFile(localFileReference).takeIf { it.isFile && it.length() > 0L }
+        }, {}, onFinished)
     }
 
     override fun stopPlayback() {
-        playback.stop()
+        playbackRequest.incrementAndGet()
+        dispatchPlayback { playback.stop() }
     }
 
     override fun releaseForBackground() {
@@ -121,6 +152,7 @@ internal class AndroidPracticeAudio(
             return null
         }
         val file = File(directory, "${UUID.randomUUID()}.m4a")
+        BackupWorkRegistry.holdRecordings(listOf(file))
         var mediaRecorder: MediaRecorder? = null
         val created = try {
             mediaRecorder = recorderFactory()
@@ -136,6 +168,7 @@ internal class AndroidPracticeAudio(
         } catch (_: Exception) {
             releaseRecorder(mediaRecorder)
             file.delete()
+            BackupWorkRegistry.releaseRecordings(listOf(file))
             abandonFocus()
             false
         }
@@ -143,28 +176,35 @@ internal class AndroidPracticeAudio(
         return "$RECORDINGS_DIR/${file.name}"
     }
 
-    override fun stopCapture(keep: Boolean): String? {
+    override fun stopCapture(keep: Boolean): String? = finishCapture(keep) { true }
+
+    override fun saveCapture(persist: (String) -> Boolean): String? = finishCapture(true, persist)
+
+    private fun finishCapture(keep: Boolean, persist: (String) -> Boolean): String? {
         val file = captureFile
         val active = recorder
         recorder = null
         captureFile = null
+        var saved = false
         try {
-            active?.stop()
+            // Release the recorder before validating or registering the finished file.
+            try {
+                active?.stop()
+            } finally {
+                releaseRecorder(active)
+            }
+            if (!keep || file == null || !file.isFile || file.length() == 0L) return null
+            val reference = "$RECORDINGS_DIR/${file.name}"
+            saved = persist(reference)
+            return reference.takeIf { saved }
         } catch (_: Exception) {
-            file?.delete()
-            releaseRecorder(active)
             return null
+        } finally {
+            if (file != null) {
+                if (!saved) file.delete()
+                BackupWorkRegistry.releaseRecordings(listOf(file))
+            }
         }
-        releaseRecorder(active)
-        if (file == null || !file.isFile || file.length() == 0L) {
-            file?.delete()
-            return null
-        }
-        if (!keep) {
-            file.delete()
-            return null
-        }
-        return "$RECORDINGS_DIR/${file.name}"
     }
 
     override fun isCapturing(): Boolean = recorder != null
@@ -198,18 +238,31 @@ internal class AndroidPracticeAudio(
         }
     }
 
-    private fun cacheModel(localAudioReference: String): File? {
-        val cached = File(appContext.cacheDir, "models/${localAudioReference.replace('/', '_')}")
-        if (cached.isFile && cached.length() > 0L) return cached
+    private fun cacheModel(reference: String, expectedSha256: String?): File? {
+        val directory = File(appContext.cacheDir, "models")
+        val cached = File(directory, reference.replace('/', '_'))
+        fun valid(file: File): Boolean = if (expectedSha256 == null) {
+            file.isFile && file.length() > 0L
+        } else {
+            sha256File(file) == expectedSha256
+        }
+
+        var temporary: File? = null
         return try {
-            cached.parentFile?.mkdirs()
-            appContext.assets.open(localAudioReference).use { input ->
-                cached.outputStream().use { output -> input.copyTo(output) }
+            if (valid(cached)) return cached
+            directory.mkdirs()
+            val staging = File.createTempFile("clip-", ".tmp", directory)
+            temporary = staging
+            appContext.assets.open(reference).use { input ->
+                staging.outputStream().use { output -> input.copyTo(output) }
             }
-            cached.takeIf { it.isFile && it.length() > 0L }
+            if (!valid(staging)) return null
+            Files.move(staging.toPath(), cached.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            cached
         } catch (_: IOException) {
-            cached.delete()
             null
+        } finally {
+            temporary?.delete()
         }
     }
 
@@ -226,6 +279,12 @@ internal class AndroidPracticeAudio(
     }
 
     private companion object {
+        val playbackHandler: Handler by lazy {
+            val worker = HandlerThread("russian-companion-playback").apply { start() }
+            Handler(worker.looper)
+        }
+        val mainHandler: Handler by lazy { Handler(Looper.getMainLooper()) }
+
         @Suppress("DEPRECATION")
         fun createRecorder(context: Context): MediaRecorder =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(context) else MediaRecorder()

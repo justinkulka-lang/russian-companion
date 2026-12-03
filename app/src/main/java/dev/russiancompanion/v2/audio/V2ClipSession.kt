@@ -1,6 +1,5 @@
 package dev.russiancompanion.v2.audio
 
-import dev.russiancompanion.domain.practice.AbPlaybackDriver
 import dev.russiancompanion.domain.practice.PracticeAudio
 
 /**
@@ -9,7 +8,9 @@ import dev.russiancompanion.domain.practice.PracticeAudio
  */
 internal class V2ClipSession(
     private val audio: PracticeAudio,
-    val modelReference: String,
+    private val modelReference: String,
+    private val saveTake: (String) -> Boolean,
+    private val verifiedSha256: String? = null,
 ) {
     var takeReference: String? = null
         private set
@@ -23,11 +24,15 @@ internal class V2ClipSession(
     var compared: Boolean = false
         private set
 
-    fun play(speed: Float, onFinished: (Boolean) -> Unit = {}) {
-        audio.playModel(modelReference, speed.coerceIn(SLOW_SPEED, NORMAL_SPEED)) { succeeded ->
+    fun play(speed: Float, onStarted: () -> Unit = {}, onFinished: (Boolean) -> Unit = {}) {
+        val boundedSpeed = speed.coerceIn(SLOW_SPEED, NORMAL_SPEED)
+        val finished: (Boolean) -> Unit = { succeeded ->
             if (succeeded) modelHeard = true
             onFinished(succeeded)
         }
+        val digest = verifiedSha256
+        if (digest == null) audio.playModel(modelReference, boundedSpeed, finished)
+        else audio.playVerifiedModel(modelReference, digest, boundedSpeed, onStarted, finished)
     }
 
     fun recordStart(): Boolean {
@@ -38,8 +43,12 @@ internal class V2ClipSession(
     }
 
     fun recordStop(): String? {
-        takeReference = audio.stopCapture(keep = true)?.takeIf(audio::recordingReadable)
+        takeReference = audio.saveCapture(saveTake)
         return takeReference
+    }
+
+    fun restoreTake(reference: String?) {
+        takeReference = reference
     }
 
     fun release() {
@@ -61,19 +70,18 @@ internal class V2ClipSession(
         }
     }
 
-    fun compare(speed: Float = SLOW_SPEED) {
+    fun compare(speed: Float = SLOW_SPEED, onStarted: () -> Unit = {}, onFinished: (Boolean) -> Unit = {}) {
         val take = takeReference ?: return
-        AbPlaybackDriver(
-            audio = audio,
-            modelReference = modelReference,
-            recordingReference = take,
-            modelSpeed = { speed.coerceIn(SLOW_SPEED, NORMAL_SPEED) },
-            onModelHeard = { modelHeard = true },
-            onRecordingHeard = {
-                takeHeard = true
-                compared = true
-            },
-        ).startOnce()
+        play(speed, onStarted) { played ->
+            if (!played || takeReference != take) {
+                onFinished(false)
+            } else {
+                replay { replayed ->
+                    if (replayed) compared = true
+                    onFinished(replayed)
+                }
+            }
+        }
     }
 
     private companion object {

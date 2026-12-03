@@ -113,6 +113,13 @@ internal class VerifiedWordAudio(
         }.groupBy { it.targetKind to it.targetId }
     }
 
+    private val verifiedClips = bindings.values.flatten().associate { record ->
+        val reference = "audio/${record.clipId}.ogg"
+        reference to VerifiedLessonClip(record.clipId, reference, record.clipSha256)
+    }
+
+    override fun verifiedClip(reference: String): VerifiedLessonClip? = verifiedClips[reference]
+
     override fun exampleReference(id: String, displayed: String): String? = reference("EXAMPLE", id, displayed)
 
     override fun itemReference(id: String, displayed: String): String? = reference("ITEM", id, displayed)
