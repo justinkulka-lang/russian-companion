@@ -129,3 +129,5 @@ PR #70 merged into main by owner authorization, merge commit 8d02688d8fed7d474d6
 - Fast-forwarded `cursor/t14a1` through `57f1f485b` to queue note `9f8769353`. PR #71 remains draft. The guard suite now includes the UI string, completion evidence and block closeout tests.
 PR #71 merged into main by owner authorization, merge commit c5a494b5d4fa6faf6e2550b464f1516bbd38d762; T14-A1 complete (D82a).
 Independent full-scope audit of c5a494b5d4fa6faf6e2550b464f1516bbd38d762 completed. Verdict NOT READY with 4 CRITICAL, 15 HIGH, 5 MEDIUM and 3 LOW findings. Report and evidence in audit/full-scope-2026-12/.
+
+- I10 · AF-1a (D83). Keep the saved capture protected against file cleanup while replay is offered. The unchanged replacement-take replay test passed on `ad307d3c` with the guard suite and targeted regressions, 293 passed, 0 failed, 1 physical check skipped. Draft PR #72 is at `ff8e9165`. CI 47107137283 was in progress at handoff to AF-1b.
