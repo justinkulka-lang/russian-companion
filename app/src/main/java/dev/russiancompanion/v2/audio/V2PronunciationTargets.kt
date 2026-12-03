@@ -5,6 +5,7 @@ import dev.russiancompanion.v2.curriculum.V2LearnerView
 import dev.russiancompanion.v2.curriculum.completedStepCounts
 import dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers
 import dev.russiancompanion.v2.curriculum.openable
+import dev.russiancompanion.v2.curriculum.requiredInstructionSteps
 
 internal data class PronunciationTarget(
     val stepId: String,
@@ -22,8 +23,8 @@ internal fun pronunciationTargets(
     val examples = pack.examples.associateBy { it.id }
     return buildList {
         for (unit in pack.units.filter { it.number in reached && it.openable() }) {
-            for (step in unit.sessions.flatMap { it.steps }) {
-                if (step.kind != "TEACH" || !completedStepCounts(pack, learner, step.id)) continue
+            for (step in requiredInstructionSteps(unit)) {
+                if (!completedStepCounts(pack, learner, step.id)) continue
                 for (id in step.exampleIds) {
                     val example = examples[id] ?: continue
                     val reference = audio.exampleReference(example.id, example.display) ?: continue

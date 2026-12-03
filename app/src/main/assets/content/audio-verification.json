@@ -2120,18 +2120,6 @@
       "text": "стол",
       "unitNumber": 30,
       "targetKind": "ITEM",
-      "targetId": "u30-i-dictionary-4",
-      "status": "OWNER_LISTEN_VERIFIED",
-      "verifier": "OWNER",
-      "recordedAt": "2026-11-23T21:22:00Z",
-      "sheet": "block1"
-    },
-    {
-      "clipId": "rus-a7afa14d",
-      "clipSha256": "39c5cfaebc304d2670902228ca76cbc4645bf897ed0229837d5d367102b4ab01",
-      "text": "стол",
-      "unitNumber": 30,
-      "targetKind": "ITEM",
       "targetId": "u30-i-dictation",
       "status": "OWNER_LISTEN_VERIFIED",
       "verifier": "OWNER",

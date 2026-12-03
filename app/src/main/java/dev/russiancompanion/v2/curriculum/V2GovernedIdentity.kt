@@ -552,12 +552,14 @@ internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId
         if (item.isTypedResponse()) {
             if (scoreCheckedResponse(item, item.answer) != true) return@mapNotNull null
         } else if (item.options.isEmpty() || item.answer !in item.options) return@mapNotNull null
-        if (!itemKindMatchesLab(item.kind, labId, unitNumber, learner, pack)) return@mapNotNull null
         if (labId == "listening") {
+            if (!item.isDictation()) return@mapNotNull null
             val objective = unit.objectives.firstOrNull { it.id == item.objectiveId } ?: return@mapNotNull null
             if (objective.instructionStepIds.isEmpty() ||
                 !objective.instructionStepIds.all { completedStepCounts(pack, learner, it) }
             ) return@mapNotNull null
+        } else if (!itemKindMatchesLab(item.kind, labId, unitNumber, learner, pack)) {
+            return@mapNotNull null
         }
         if (itemOnlyOnGapSteps(pack, item.id)) return@mapNotNull null
         item
@@ -807,7 +809,6 @@ private fun itemKindMatchesLab(kind: String, labId: String, unitNumber: Int, lea
     return when (labId) {
         "alphabet" -> kind in setOf("LETTER_IDENTITY", "CONFUSABLE", "SIGN", "PRINT_PAIR")
         "reading" -> kind == "SOURCE_STRESS"
-        "listening" -> kind == "TYPED_DICTATION"
         "grammar" -> kind in setOf("TYPED_FORM", "TYPED_TRANSFORMATION") || kind in setOf(
             "FORM_SELECTION",
             "CASE_RECOGNITION",

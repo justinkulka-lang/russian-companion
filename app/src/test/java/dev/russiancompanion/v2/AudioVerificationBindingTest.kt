@@ -154,23 +154,30 @@ class AudioVerificationBindingTest {
             File(assets, "content/audio-verification.json").readText(),
         )
         val audio = VerifiedWordAudio(registry, pack, clips.associateBy { it.id })
-        val blank = referenceSearchLearner(30).copy(completedUnitNumbers = (1..29).toSet())
-        val learner = blank.copy(completedStepIds = pack.units.flatMap { it.sessions }
-            .flatMap { it.steps }.map { it.id }.toSet())
-        val listening = dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, learner, "listening", audio = audio)
-        assertTrue(listening.offer?.runnable == true)
-        assertEquals(17, listening.items.size)
-        assertTrue(listening.items.all { item ->
-            item.kind == "TYPED_DICTATION" && audio.dictation(item)?.let(audio::verifiedClip) != null
-        })
-        assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, blank, "listening", audio = audio).offer!!.runnable)
-        assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, learner, "listening").offer!!.runnable)
-
-        val pronunciation = pronunciationTargets(pack, learner, audio)
-        assertTrue(pronunciation.isNotEmpty())
-        assertTrue(pronunciation.all { audio.verifiedClip(it.clip.reference) == it.clip })
-        assertTrue(pronunciationTargets(pack, blank, audio).isEmpty())
-        assertTrue(pronunciationTargets(pack, learner, null).isEmpty())
+        val dictations = mutableListOf<String>()
+        val models = mutableListOf<VerifiedLessonClip>()
+        for (unit in pack.units) {
+            val blank = referenceSearchLearner(unit.number)
+            val learner = blank.copy(completedStepIds = unit.sessions.flatMap { it.steps }.map { it.id }.toSet())
+            val listening = dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, learner, "listening", audio = audio)
+            assertEquals(listening.items.isNotEmpty(), listening.offer?.runnable)
+            listening.items.forEach { item ->
+                assertEquals("TYPED_DICTATION", item.kind)
+                assertNotNull(audio.dictation(item)?.let(audio::verifiedClip))
+                dictations += item.id
+            }
+            assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, blank, "listening", audio = audio).offer!!.runnable)
+            assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, learner, "listening").offer!!.runnable)
+            val pronunciation = pronunciationTargets(pack, learner, audio)
+            pronunciation.forEach { target ->
+                assertEquals(target.clip, audio.verifiedClip(target.clip.reference))
+                models += target.clip
+            }
+            assertTrue(pronunciationTargets(pack, blank, audio).isEmpty())
+            assertTrue(pronunciationTargets(pack, learner, null).isEmpty())
+        }
+        assertEquals(17, dictations.distinct().size)
+        assertTrue(models.isNotEmpty())
     }
 
     @Test fun firstLetterCaseIsTheOnlyAddedDifference() {
@@ -223,7 +230,8 @@ class AudioVerificationBindingTest {
         val registry = Json.decodeFromString(V2AudioVerificationRegistry.serializer(), File(assets, "content/audio-verification.json").readText())
         // T18de (D52a, D66): 104 -> 105 target bindings when the owner-verified clip also binds to the typed particle.
         // T14-A1 (D82a): 105 -> 179 bindings with visible cues and dictation.
-        assertEquals(179, registry.records.size)
+        // AF-2 / FS19: 179 -> 178 after removing the binding for the retired dictionary control.
+        assertEquals(178, registry.records.size)
         assertEquals(emptyList<String>(), audioVerificationDefects(registry, pack, clips.associateBy { it.id }))
         val vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯ"
         assertTrue(registry.records.map { it.text }.distinct().all { t -> stressFree(t).count { it in vowels } == 1 })
