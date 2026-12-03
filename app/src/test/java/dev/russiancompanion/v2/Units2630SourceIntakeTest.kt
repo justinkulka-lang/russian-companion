@@ -127,7 +127,8 @@ class Units2630SourceIntakeTest {
         // T14-A1 (D82a): 987b5392 -> 82b2432c after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 82b2432c -> da9b40e3 for corrected content and shared attribution.
         // AF-1b / D70: da9b40e3 -> 67870764 for complete teaching and evidence.
-        26 to "67870764b207de4e6220494f278c212b650672e8bd2ac56de345366f0155b6a8",
+        // AF-1b / FS01: 67870764 -> e24ee25b for the restored typed-retrieval cues.
+        26 to "e24ee25ba98a2113a1ba6785e5f8515b3910d52c24f6bd296281ae976494a66e",
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.

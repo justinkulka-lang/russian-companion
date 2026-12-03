@@ -308,7 +308,7 @@ internal const val AUDIT_WAVE_ONE_CURRICULUM_COMMIT = "67f8570e5cac3c2eb255077a7
 internal const val AUDIT_WAVE_ONE_UNIT29_COMMIT = "6e3cfeb4367e0166a40625a41bde7458fc8dd16b"
 
 // AF-1b (FS01 and FS18): Units 17, 23 and 26 bind the restored teaching and source citations.
-internal const val AUDIT_WAVE_ONE_REMEDIATION_COMMIT = "1e8e8eb6b4cf9e335138b81e8eeb2922f7884c81"
+internal const val AUDIT_WAVE_ONE_REMEDIATION_COMMIT = "2bff19529af2445f6c496c30d7d48cbd808676c2"
 
 // AF-1b / FS18: preserve the existing frozen fact markers alongside the new glosses.
 internal const val AUDIT_WAVE_ONE_SENTENCE_FACTS_COMMIT = "accccaf054d64d5b4ce62a10041c125fad999df3"
