@@ -260,6 +260,8 @@ class RuntimeCorrectionTest {
         awaitTag("v2-continue")
         compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithText("letter draft").performScrollTo().assertIsDisplayed()
+        awaitTag("v2-item-prompt-${check.itemIds[1]}")
+        previousLessonQuestion()
         compose.onNodeWithTag("v2-option-${item.id}-${wrongOption(item)}").performScrollTo().assertIsSelected()
         check.itemIds.drop(1).forEach { id ->
             nextLessonQuestion()
