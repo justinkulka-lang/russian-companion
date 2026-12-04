@@ -133,6 +133,10 @@ class AudioVerificationBindingTest {
         }
         val registry = Json.decodeFromString(V2AudioVerificationRegistry.serializer(), File(assets, "content/audio-verification.json").readText())
         assertEquals(expected, registry.records)
+        // RA-FIX (RA-06): the plan's verified target count was 179; the registry has 178.
+        val plan = File(root, "docs/audio/AUDIO_PLAN.md").readText()
+        val plannedTargets = Regex("The registry has ([0-9]+) targets").findAll(plan).single().groupValues[1].toInt()
+        assertEquals(registry.records.size, plannedTargets)
         // FS21: every citation identifies an export that actually contains the exact result.
         registry.records.forEach { record ->
             val result = ownerDecisions.single {
