@@ -221,7 +221,7 @@ internal fun V2LabScreen(
                     }
                     teaching.flatMap { it.exampleIds }.distinct().forEach { id ->
                         pack.example(id)?.let { example ->
-                            V2LearnerText(example.display, style = MaterialTheme.typography.titleLarge,
+                            V2LearnerText(example.display, style = MaterialTheme.typography.bodyLarge, russianExample = true,
                                 modifier = Modifier.semantics { testTag = "v2-lab-explanation-example-$id" })
                             if (example.note.isNotBlank()) V2LearnerText(example.note)
                         }

@@ -1,6 +1,7 @@
 package dev.russiancompanion.v2.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -104,6 +105,7 @@ private fun V2TestTypedAnswer(attemptId: String, index: Int, saved: String?, ena
     var draft by androidx.compose.runtime.saveable.rememberSaveable(attemptId, index) { androidx.compose.runtime.mutableStateOf(saved.orEmpty()) }
     androidx.compose.material3.OutlinedTextField(
         value = draft, onValueChange = { draft = it }, enabled = enabled, singleLine = true,
+        textStyle = LocalTextStyle.current.copy(fontFamily = RussianReadingFont),
         label = { Text("Your answer") },
         keyboardOptions = RussianAnswerKeyboardOptions,
         modifier = Modifier.semantics { testTag = "v2-test-typed-$index" },

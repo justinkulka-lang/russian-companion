@@ -162,6 +162,7 @@ private fun licenseTitle(name: String): String {
         "units-6-10-curriculum-notice.txt" -> "Units 6-10 curriculum notice"
         "units-26-30-curriculum-notice.txt" -> "Units 26-30 curriculum notice"
         "catalog-notice.txt" -> "Packaged catalog notice"
+        "pt-serif-ofl.txt" -> "PT Serif (ParaType) — SIL Open Font License 1.1"
         else -> name
     }
 }

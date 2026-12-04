@@ -607,7 +607,8 @@ internal fun V2SessionScreen(
             val example = pack.example(exampleId) ?: return@forEach
             V2LearnerText(
                 example.display,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.bodyLarge,
+                russianExample = true,
                 modifier = Modifier.semantics { testTag = "v2-example-$exampleId" },
             )
             if (example.note.isNotBlank()) {
