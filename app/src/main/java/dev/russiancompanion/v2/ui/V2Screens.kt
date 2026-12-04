@@ -554,6 +554,7 @@ internal fun V2SessionScreen(
         tab = null,
         onTab = {},
         onBack = lessonBack,
+        contentModifier = lessonStepMotion(step.id),
         footer = {
             androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
                 if (remedial && guidedIndex < 0 && guidedPractice.isNotEmpty()) {

@@ -37,9 +37,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], qualifiers = "w360dp-h800dp-mdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class UxBAccessibilityTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val pack by lazy {
@@ -132,7 +134,12 @@ class UxBAccessibilityTest {
         assertTrue(layouts.isNotEmpty())
         if (requireRussian) assertTrue(layouts.any { cyrillic.containsMatchIn(it.layoutInput.text.text) })
         layouts.forEach { result ->
-            assertFalse("Text overflow: ${result.layoutInput.text.text}", result.hasVisualOverflow)
+            assertFalse(
+                "Text overflow: ${result.layoutInput.text.text}; size=${result.size}; " +
+                    "constraints=${result.layoutInput.constraints}; " +
+                    "width=${result.didOverflowWidth}; height=${result.didOverflowHeight}",
+                result.hasVisualOverflow,
+            )
         }
     }
 }

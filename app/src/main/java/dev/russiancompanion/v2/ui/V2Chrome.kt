@@ -71,6 +71,7 @@ internal fun V2Scaffold(
     onTab: (V2Tab) -> Unit,
     onBack: (() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
+    contentModifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     V2AdaptiveScaffold(title, tab, onTab, onBack, footer) {
@@ -79,6 +80,7 @@ internal fun V2Scaffold(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = V2ContentInset, vertical = 12.dp)
+                .then(contentModifier)
                 .semantics { testTag = "v2-content" },
         ) {
             val persistenceStatus = LocalV2PersistenceStatus.current
