@@ -2486,28 +2486,28 @@ Which form of the shown noun is instrumental singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-0`
+- MATCH · `prov-ex-or-u16-inst-sg-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-1`
+- MATCH · `prov-ex-or-u16-inst-sg-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столо́м
+столо'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-2`
+- MATCH · `prov-ex-or-u16-inst-sg-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столу́
+столу'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-3`
+- MATCH · `prov-ex-or-u16-inst-sg-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столе́
+столе'
 ```
 
 ### u16-g-inst-pl-0
@@ -2578,28 +2578,28 @@ Which form of the shown noun is instrumental plural?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-1`
+- MATCH · `prov-ex-or-u16-inst-pl-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-1`
+- MATCH · `prov-ex-or-u16-inst-pl-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гами
+кни'гами
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-1`
+- MATCH · `prov-ex-or-u16-inst-pl-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гам
+кни'гам
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-3`
+- MATCH · `prov-ex-or-u16-inst-pl-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гах
+кни'гах
 ```
 
 ### u16-g-inst-adj-0
@@ -2670,28 +2670,28 @@ Which form of the shown adjective is masculine instrumental singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-0`
+- MATCH · `prov-ex-or-u16-inst-adj-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-1`
+- MATCH · `prov-ex-or-u16-inst-adj-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шим
+хоро'шим
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-2`
+- MATCH · `prov-ex-or-u16-inst-adj-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шему
+хоро'шему
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-4`
+- MATCH · `prov-ex-or-u16-inst-adj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шими
+хоро'шими
 ```
 
 ### u16-g-inst-means-0
@@ -2750,22 +2750,22 @@ The accompaniment line describes a meeting with a person, not an instrument used
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-means-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:67`
+- MATCH · `prov-ex-u16-inst-means-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:67` · selection · literal
 
 ```text
-Я написал хорошим новым карандашом
+-letter rule ('''ш, щ, ч, ж, ц''') or the soft ending ('''-ний'''), then the instrumental ending is '''-им'''. For example, 'I wrote with a good new pencil' - '''Я написал хорошим новым карандашом'''.
 ```
 
-- `prov-ex-u16-inst-means-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:69`
+- MATCH · `prov-ex-u16-inst-means-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:69` · selection · literal
 
 ```text
-Я хочу встречу с интересной русской женщиной
+the feminine singular endings for the genitive, dative, and prepositional cases. For example, 'I want a meeting with an interesting Russian woman' - '''Я хочу встречу с интересной русской женщиной'''.
 ```
 
-- `prov-ex-u16-inst-means-2-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:81`
+- MATCH · `prov-ex-u16-inst-means-2-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:81` · selection · literal
 
 ```text
-Я живу́ ме́жду двумя но́выми дома́ми
+:I live between two new houses - '''Я живу́ ме́жду двумя но́выми дома́ми'''
 ```
 
 ### u16-g-inst-prep-0
@@ -2836,10 +2836,10 @@ The over label identifies the meaning of the shown preposition: above something.
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-prep-0-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:13`
+- MATCH · `prov-ex-u16-inst-prep-0-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:13` · selection · literal
 
 ```text
-над
+There are six in total: '''С(о), над, под, за, перед''', and '''между'''.
 ```
 
 ### u16-g-complements-0
@@ -2910,10 +2910,10 @@ to become
 
 #### Russian source spans
 
-- `prov-ex-u16-complements-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48`
+- MATCH · `prov-ex-u16-complements-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48` · selection · literal
 
 ```text
-стать
+associates of connective verbs: {{lang|ru|быть}} 'be', {{lang|ru|стать}} 'became', {{lang|ru|остаться}} 'remain', {{lang|ru|казаться}} 'appear to be', {{lang|ru|оказаться}} 'turn out to be
 ```
 
 ### u16-i-dictation
@@ -2950,10 +2950,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u16-dictation` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48`
+- MATCH · `prov-t14a1-u16-dictation` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48` · selection · literal
 
 ```text
-стать
+associates of connective verbs: {{lang|ru|быть}} 'be', {{lang|ru|стать}} 'became', {{lang|ru|остаться}} 'remain', {{lang|ru|казаться}} 'appear to be', {{lang|ru|оказаться}} 'turn out to be
 ```
 
 ### u16-i-inst-sg-1
@@ -3024,28 +3024,28 @@ Which form of the shown noun is instrumental singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-5`
+- MATCH · `prov-ex-or-u16-inst-sg-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-5`
+- MATCH · `prov-ex-or-u16-inst-sg-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́мом
+до'мом
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-6`
+- MATCH · `prov-ex-or-u16-inst-sg-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́му
+до'му
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-7`
+- MATCH · `prov-ex-or-u16-inst-sg-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́ме
+до'ме
 ```
 
 ### u16-i-inst-sg-2
@@ -3116,28 +3116,28 @@ The shown noun is instrumental singular. Which other instrumental singular noun 
 
 #### Russian source spans
 
-- `prov-u16-inst-sg-x-0` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:26`
+- MATCH · `prov-u16-inst-sg-x-0` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:26` · selection · literal
 
 ```text
-утром
+:: Morning - '''утро''' --> '''утром'''
 ```
 
-- `prov-ex-u16-inst-sg-9-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:27`
+- MATCH · `prov-ex-u16-inst-sg-9-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:27` · selection · literal
 
 ```text
-карандашом
+:: Pencil - '''карандаш''' --> '''карандашом''' - ''ends in '''ш''', but ending syllable is stressed''
 ```
 
-- `prov-ex-u16-inst-sg-8-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:25`
+- MATCH · `prov-ex-u16-inst-sg-8-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:25` · selection · literal
 
 ```text
-поездом
+Train - '''поезд''' --> '''поездом'''
 ```
 
-- `prov-u16-inst-sg-x-1` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:28`
+- MATCH · `prov-u16-inst-sg-x-1` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:28` · selection · literal
 
 ```text
-мужем
+:: Husband - '''муж''' - '''мужем'''
 ```
 
 ### u16-i-type-domom
@@ -3178,16 +3178,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-5`
+- MATCH · `prov-ex-or-u16-inst-sg-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-5`
+- MATCH · `prov-ex-or-u16-inst-sg-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́мом
+до'мом
 ```
 
 ### u16-i-type-stolom
@@ -3228,16 +3228,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-0`
+- MATCH · `prov-ex-or-u16-inst-sg-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-sg-1`
+- MATCH · `prov-ex-or-u16-inst-sg-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столо́м
+столо'м
 ```
 
 ### u16-i-type-karandashom
@@ -3278,16 +3278,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-sg-9-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:27`
+- MATCH · `prov-t17a-u16-i27-bd700a89` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:27` · selection · literal
 
 ```text
-карандаш
+:: Pencil - '''карандаш''' --> '''карандашом''' - ''ends in '''ш''', but ending syllable is stressed''
 ```
 
-- `prov-ex-u16-inst-sg-9-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:27`
+- MATCH · `prov-ex-u16-inst-sg-9-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:27` · selection · literal
 
 ```text
-карандашом
+:: Pencil - '''карандаш''' --> '''карандашом''' - ''ends in '''ш''', but ending syllable is stressed''
 ```
 
 ### u16-i-inst-pl-1
@@ -3358,28 +3358,28 @@ Which form of the shown noun is instrumental plural?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-7`
+- MATCH · `prov-ex-or-u16-inst-pl-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-5`
+- MATCH · `prov-ex-or-u16-inst-pl-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́ми
+дома'ми
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-5`
+- MATCH · `prov-ex-or-u16-inst-pl-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́м
+дома'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-7`
+- MATCH · `prov-ex-or-u16-inst-pl-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́мом
+до'мом
 ```
 
 ### u16-i-inst-pl-2
@@ -3450,28 +3450,28 @@ Which form of the shown noun is instrumental plural?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-8`
+- MATCH · `prov-ex-or-u16-inst-pl-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-9`
+- MATCH · `prov-ex-or-u16-inst-pl-9` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-стола́ми
+стола'ми
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-9`
+- MATCH · `prov-ex-or-u16-inst-pl-10` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-стола́м
+стола'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-11`
+- MATCH · `prov-ex-or-u16-inst-pl-11` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столо́м
+столо'м
 ```
 
 ### u16-i-type-knigami
@@ -3512,16 +3512,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-1`
+- MATCH · `prov-ex-or-u16-inst-pl-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-1`
+- MATCH · `prov-ex-or-u16-inst-pl-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гами
+кни'гами
 ```
 
 ### u16-i-type-domami
@@ -3562,16 +3562,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-4`
+- MATCH · `prov-ex-or-u16-inst-sg-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-5`
+- MATCH · `prov-ex-or-u16-inst-pl-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́ми
+дома'ми
 ```
 
 ### u16-i-type-stolami
@@ -3612,16 +3612,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-8`
+- MATCH · `prov-ex-or-u16-inst-sg-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-pl-9`
+- MATCH · `prov-ex-or-u16-inst-pl-9` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-стола́ми
+стола'ми
 ```
 
 ### u16-i-inst-adj-1
@@ -3692,28 +3692,28 @@ Which form of the shown adjective is plural instrumental?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-3`
+- MATCH · `prov-ex-or-u16-inst-adj-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-4`
+- MATCH · `prov-ex-or-u16-inst-adj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шими
+хоро'шими
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-4`
+- MATCH · `prov-ex-or-u16-inst-adj-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шим
+хоро'шим
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-5`
+- MATCH · `prov-ex-or-u16-inst-adj-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u16-i-inst-adj-2
@@ -3784,28 +3784,28 @@ Which form of the shown adjective is masculine instrumental singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-2`
+- MATCH · `prov-ex-or-u16-inst-adj-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шему
+хоро'шему
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-1`
+- MATCH · `prov-ex-or-u16-inst-adj-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шим
+хоро'шим
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-5`
+- MATCH · `prov-ex-or-u16-inst-adj-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-3`
+- MATCH · `prov-ex-or-u16-inst-adj-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
 ### u16-i-type-khoroshim
@@ -3846,16 +3846,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-0`
+- MATCH · `prov-ex-or-u16-inst-adj-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-1`
+- MATCH · `prov-ex-or-u16-inst-adj-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шим
+хоро'шим
 ```
 
 ### u16-i-type-khoroshimi
@@ -3896,16 +3896,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-0`
+- MATCH · `prov-ex-or-u16-inst-adj-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u16-inst-adj-4`
+- MATCH · `prov-ex-or-u16-inst-adj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шими
+хоро'шими
 ```
 
 ### u16-i-inst-means-1
@@ -3964,22 +3964,22 @@ The means instrumental in the writing sentence names the pencil used as the tool
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-means-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:69`
+- MATCH · `prov-ex-u16-inst-means-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:69` · selection · literal
 
 ```text
-Я хочу встречу с интересной русской женщиной
+the feminine singular endings for the genitive, dative, and prepositional cases. For example, 'I want a meeting with an interesting Russian woman' - '''Я хочу встречу с интересной русской женщиной'''.
 ```
 
-- `prov-ex-u16-inst-means-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:67`
+- MATCH · `prov-ex-u16-inst-means-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:67` · selection · literal
 
 ```text
-Я написал хорошим новым карандашом
+-letter rule ('''ш, щ, ч, ж, ц''') or the soft ending ('''-ний'''), then the instrumental ending is '''-им'''. For example, 'I wrote with a good new pencil' - '''Я написал хорошим новым карандашом'''.
 ```
 
-- `prov-ex-u16-inst-means-2-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:81`
+- MATCH · `prov-ex-u16-inst-means-2-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:81` · selection · literal
 
 ```text
-Я живу́ ме́жду двумя но́выми дома́ми
+:I live between two new houses - '''Я живу́ ме́жду двумя но́выми дома́ми'''
 ```
 
 ### u16-i-inst-means-2
@@ -4038,22 +4038,22 @@ The between line locates the speaker relative to two houses.
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-means-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:67`
+- MATCH · `prov-ex-u16-inst-means-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:67` · selection · literal
 
 ```text
-Я написал хорошим новым карандашом
+-letter rule ('''ш, щ, ч, ж, ц''') or the soft ending ('''-ний'''), then the instrumental ending is '''-им'''. For example, 'I wrote with a good new pencil' - '''Я написал хорошим новым карандашом'''.
 ```
 
-- `prov-ex-u16-inst-means-2-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:81`
+- MATCH · `prov-ex-u16-inst-means-2-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:81` · selection · literal
 
 ```text
-Я живу́ ме́жду двумя но́выми дома́ми
+:I live between two new houses - '''Я живу́ ме́жду двумя но́выми дома́ми'''
 ```
 
-- `prov-ex-u16-inst-means-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:69`
+- MATCH · `prov-ex-u16-inst-means-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:69` · selection · literal
 
 ```text
-Я хочу встречу с интересной русской женщиной
+the feminine singular endings for the genitive, dative, and prepositional cases. For example, 'I want a meeting with an interesting Russian woman' - '''Я хочу встречу с интересной русской женщиной'''.
 ```
 
 ### u16-i-inst-prep-1
@@ -4124,10 +4124,10 @@ The under label identifies the meaning of the shown preposition: below something
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-prep-1-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:13`
+- MATCH · `prov-ex-u16-inst-prep-1-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:13` · selection · literal
 
 ```text
-под
+There are six in total: '''С(о), над, под, за, перед''', and '''между'''.
 ```
 
 ### u16-i-inst-prep-2
@@ -4198,10 +4198,10 @@ The before label identifies the spatial meaning of the shown preposition: in fro
 
 #### Russian source spans
 
-- `prov-ex-u16-inst-prep-2-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:13`
+- MATCH · `prov-ex-u16-inst-prep-2-ru` · `catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt:13` · selection · literal
 
 ```text
-перед
+There are six in total: '''С(о), над, под, за, перед''', and '''между'''.
 ```
 
 ### u16-i-complements-1
@@ -4272,10 +4272,10 @@ remain
 
 #### Russian source spans
 
-- `prov-ex-u16-complements-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48`
+- MATCH · `prov-ex-u16-complements-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48` · selection · literal
 
 ```text
-остаться
+associates of connective verbs: {{lang|ru|быть}} 'be', {{lang|ru|стать}} 'became', {{lang|ru|остаться}} 'remain', {{lang|ru|казаться}} 'appear to be', {{lang|ru|оказаться}} 'turn out to be
 ```
 
 ### u16-i-complements-2
@@ -4346,10 +4346,10 @@ turn out to be
 
 #### Russian source spans
 
-- `prov-ex-u16-complements-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48`
+- MATCH · `prov-ex-u16-complements-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:48` · selection · literal
 
 ```text
-оказаться
+associates of connective verbs: {{lang|ru|быть}} 'be', {{lang|ru|стать}} 'became', {{lang|ru|остаться}} 'remain', {{lang|ru|казаться}} 'appear to be', {{lang|ru|оказаться}} 'turn out to be
 ```
 
 ## 4. A2-24 placement

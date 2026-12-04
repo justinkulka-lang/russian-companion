@@ -1477,16 +1477,16 @@ I will speak for 30 minutes
 
 #### Russian source spans
 
-- `prov-ex-u14-future-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:18`
+- MATCH · `prov-ex-u14-future-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:18` · selection · literal
 
 ```text
-Я поговорю три́дцать мину́т
+:I will speak for 30 minutes - '''Я поговорю три́дцать мину́т'''
 ```
 
-- `prov-ex-u14-future-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:17`
+- MATCH · `prov-ex-u14-future-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:17` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+I will speak - '''Я бу́ду говори́ть'''
 ```
 
 ### u14-g-future-person-0
@@ -1545,16 +1545,16 @@ We will be speaking
 
 #### Russian source spans
 
-- `prov-ex-u14-future-person-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u14-future-person-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Мы бу́дем говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
-- `prov-ex-u14-future-person-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u14-future-person-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u14-g-impersonal-0
@@ -1613,16 +1613,16 @@ He was cold
 
 #### Russian source spans
 
-- `prov-ex-u14-impersonal-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:25`
+- MATCH · `prov-ex-u14-impersonal-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:25` · selection · literal
 
 ```text
-Ему было холодно
+He was cold - '''Ему было холодно'''
 ```
 
-- `prov-ex-u14-impersonal-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:26`
+- MATCH · `prov-ex-u14-impersonal-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:26` · selection · literal
 
 ```text
-Им было скучно
+:They were bored - '''Им было скучно'''
 ```
 
 ### u14-i-dictation
@@ -1659,10 +1659,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u14-dictation` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-t14a1-u14-dictation` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
 ### u14-i-future-aspect-1
@@ -1721,16 +1721,16 @@ I will work for three hours
 
 #### Russian source spans
 
-- `prov-ex-u14-future-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:16`
+- MATCH · `prov-ex-u14-future-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:16` · selection · literal
 
 ```text
-Я порабо́таю три ча́са
+:I will work for three hours - '''Я порабо́таю три ча́са'''
 ```
 
-- `prov-ex-u14-future-aspect-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:15`
+- MATCH · `prov-ex-u14-future-aspect-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:15` · selection · literal
 
 ```text
-Я бу́ду рабо́тать
+I will work - '''Я бу́ду рабо́тать'''
 ```
 
 ### u14-i-future-aspect-2
@@ -1789,16 +1789,16 @@ I will speak
 
 #### Russian source spans
 
-- `prov-ex-u14-future-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:17`
+- MATCH · `prov-ex-u14-future-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:17` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+I will speak - '''Я бу́ду говори́ть'''
 ```
 
-- `prov-ex-u14-future-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:18`
+- MATCH · `prov-ex-u14-future-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:18` · selection · literal
 
 ```text
-Я поговорю три́дцать мину́т
+:I will speak for 30 minutes - '''Я поговорю три́дцать мину́т'''
 ```
 
 ### u14-i-type-pogovoryu
@@ -1839,16 +1839,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-824c5c24-accented`
+- MATCH · `prov-t16d-u14-v-824c5c24-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:245` · formatting · OpenRussian stress apostrophe
 
 ```text
-поговори́ть
+поговори'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u14-future-aspect-5`
+- MATCH · `prov-ex-or-u14-future-aspect-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:245` · formatting · OpenRussian stress apostrophe
 
 ```text
-поговорю́
+поговорю'
 ```
 
 ### u14-i-type-porabotayu
@@ -1889,16 +1889,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-fc53fd76-accented`
+- MATCH · `prov-t16d-u14-v-fc53fd76-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:1485` · formatting · OpenRussian stress apostrophe
 
 ```text
-порабо́тать
+порабо'тать
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u14-future-aspect-7`
+- MATCH · `prov-ex-or-u14-future-aspect-7` · `catalog/sources/units-3-5/openrussian/verbs.csv:1485` · formatting · OpenRussian stress apostrophe
 
 ```text
-порабо́таю
+порабо'таю
 ```
 
 ### u14-i-future-person-1
@@ -1957,22 +1957,22 @@ Which form is the third-person plural future?
 
 #### Russian source spans
 
-- `prov-t16d-u14-f66` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:66`
+- MATCH · `prov-ex-or-u14-future-person-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жет
+ска'жет
 ```
 
-- `prov-t16d-u14-f66` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:66`
+- MATCH · `prov-ex-or-u14-future-person-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жут
+ска'жут
 ```
 
-- `prov-t16d-u14-f53` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:53`
+- MATCH · `prov-ex-or-u14-future-person-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажу́
+скажу'
 ```
 
 ### u14-i-future-person-2
@@ -2031,16 +2031,16 @@ I will be speaking
 
 #### Russian source spans
 
-- `prov-ex-u14-future-person-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u14-future-person-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
-- `prov-ex-u14-future-person-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u14-future-person-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Мы бу́дем говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u14-i-type-budu
@@ -2081,16 +2081,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u14-future-person-rem-r0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-u14-future-person-rem` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
-- `prov-t16d-u14-f41-aec1c8b0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-t16d-u14-f41-aec1c8b0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-бу́ду
+| Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u14-i-type-budem
@@ -2131,16 +2131,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u14-future-person-rem-r0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-u14-future-person-rem` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
-- `prov-t16d-u14-f41-5c31c551` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-t16d-u14-f41-5c31c551` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-бу́дем
+| Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u14-i-type-budesh
@@ -2181,16 +2181,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u14-future-person-rem-r0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-u14-future-person-rem` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
-- `prov-t16d-u14-f44-b6d8d689` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44`
+- MATCH · `prov-t16d-u14-f44-b6d8d689` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44` · selection · literal
 
 ```text
-бу́дешь
+| Ты бу́дешь говори́ть<br>You will be speaking || Вы бу́дете говори́ть<br>You will be speaking
 ```
 
 ### u14-i-type-budete
@@ -2231,16 +2231,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u14-future-person-rem-r0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-u14-future-person-rem` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
-- `prov-t16d-u14-f44-4fb07653` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44`
+- MATCH · `prov-t16d-u14-f44-4fb07653` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44` · selection · literal
 
 ```text
-бу́дете
+| Ты бу́дешь говори́ть<br>You will be speaking || Вы бу́дете говори́ть<br>You will be speaking
 ```
 
 ### u14-i-type-budet
@@ -2281,16 +2281,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u14-future-person-rem-r0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-u14-future-person-rem` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
-- `prov-t16d-u14-f47-2e7d40d0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:47`
+- MATCH · `prov-t16d-u14-f47-2e7d40d0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:47` · selection · literal
 
 ```text
-бу́дет
+| Он бу́дет говори́ть<br>He will be speaking || Они бу́дут говори́ть<br>They will be speaking
 ```
 
 ### u14-i-type-budut
@@ -2331,16 +2331,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u14-future-person-rem-r0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34`
+- MATCH · `prov-u14-future-person-rem` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:34` · selection · literal
 
 ```text
-быть
+So, to conjugate the imperfective future with pronouns, we simply conjugate '''быть''' accordingly:
 ```
 
-- `prov-t16d-u14-f47-d5cd01b0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:47`
+- MATCH · `prov-t16d-u14-f47-d5cd01b0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:47` · selection · literal
 
 ```text
-бу́дут
+| Он бу́дет говори́ть<br>He will be speaking || Они бу́дут говори́ть<br>They will be speaking
 ```
 
 ### u14-i-type-skazhu
@@ -2381,16 +2381,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-44e15ca6-accented`
+- MATCH · `prov-t16d-u14-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u14-future-person-2`
+- MATCH · `prov-ex-or-u14-future-person-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажу́
+скажу'
 ```
 
 ### u14-i-type-skazhem
@@ -2431,16 +2431,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-44e15ca6-accented`
+- MATCH · `prov-t16d-u14-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-59c7abef-presfut_pl1`
+- MATCH · `prov-t16d-u14-v-59c7abef-presfut_pl1` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жем
+ска'жем
 ```
 
 ### u14-i-type-skazhesh
@@ -2481,16 +2481,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-44e15ca6-accented`
+- MATCH · `prov-t16d-u14-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-52ab3b40-presfut_sg2`
+- MATCH · `prov-t16d-u14-v-52ab3b40-presfut_sg2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жешь
+ска'жешь
 ```
 
 ### u14-i-type-skazhete
@@ -2531,16 +2531,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-44e15ca6-accented`
+- MATCH · `prov-t16d-u14-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-68415c11-presfut_pl2`
+- MATCH · `prov-t16d-u14-v-68415c11-presfut_pl2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жете
+ска'жете
 ```
 
 ### u14-i-type-skazhet
@@ -2581,16 +2581,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-44e15ca6-accented`
+- MATCH · `prov-t16d-u14-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u14-future-person-3`
+- MATCH · `prov-ex-or-u14-future-person-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жет
+ска'жет
 ```
 
 ### u14-i-type-skazhut
@@ -2631,16 +2631,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16d-u14-v-44e15ca6-accented`
+- MATCH · `prov-t16d-u14-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u14-future-person-4`
+- MATCH · `prov-ex-or-u14-future-person-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жут
+ска'жут
 ```
 
 ### u14-i-impersonal-1
@@ -2699,16 +2699,16 @@ They were bored
 
 #### Russian source spans
 
-- `prov-ex-u14-impersonal-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:26`
+- MATCH · `prov-ex-u14-impersonal-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:26` · selection · literal
 
 ```text
-Им было скучно
+:They were bored - '''Им было скучно'''
 ```
 
-- `prov-ex-u14-impersonal-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:25`
+- MATCH · `prov-ex-u14-impersonal-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:25` · selection · literal
 
 ```text
-Ему было холодно
+He was cold - '''Ему было холодно'''
 ```
 
 ### u14-i-impersonal-2
@@ -2767,16 +2767,16 @@ she was cold
 
 #### Russian source spans
 
-- `prov-ex-u14-impersonal-2-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:24`
+- MATCH · `prov-ex-u14-impersonal-2-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:24` · selection · literal
 
 ```text
-ей было холодно
+To refer to these states in the past tense, always use '''было'''; 'she was cold'/'to her it was cold' is '''ей было холодно'''.
 ```
 
-- `prov-u14-impersonal-x-0` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:25`
+- MATCH · `prov-u14-impersonal-x-0` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:25` · selection · literal
 
 ```text
-Ему было холодно
+:He was cold - '''Ему было холодно'''
 ```
 
 ## 4. A2-24 placement

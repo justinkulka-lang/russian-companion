@@ -858,10 +858,10 @@ bigger
 
 #### Russian source spans
 
-- `prov-ex-u18-comparison-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-бо́льший
+clined as usual adjectives: большо́й 'big' – бо́льший 'bigger', хоро́ший 'good' – лу́чший 'better'. Most synthetically-derived comparative forms are derived by adding the suffix -е́е or -е́й to the ad
 ```
 
 ### u18-g-type-samyi-dobryi
@@ -902,16 +902,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17c-u18-g303-d8955291` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-d8955291` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-до́брый
+ са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if special comparative forms exist.
 ```
 
-- `prov-t17c-u18-g303-d8955291` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-d8955291` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-са́мый до́брый
+ са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if special comparative forms exist.
 ```
 
 ### u18-g-relative-0
@@ -982,16 +982,16 @@ Which apple is mine?
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое яблоко моё?
+Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
-- `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое яблоко моё
+Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
 ### u18-g-type-kotoryi-chas
@@ -1032,16 +1032,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t17c-u18-q169-ff0eafbf`
 
 ```text
 ___ час?
 ```
 
-- `prov-t17c-u18-q169-ff0eafbf` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-t17c-u18-q169-ff0eafbf` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который
+:What time is it? - '''Который час?'''
 ```
 
 ### u18-i-comparison-1
@@ -1112,10 +1112,10 @@ the biggest
 
 #### Russian source spans
 
-- `prov-ex-u18-comparison-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-наибо́льший
+- or -а́йш- and additionally sometimes the prefix наи-, or using a special comparative form with the prefix наи-: до́брый 'kind' – добре́йший 'the kindest', большо́й 'big' – наибо́льший 'the biggest'.
 ```
 
 ### u18-i-comparison-2
@@ -1186,10 +1186,10 @@ kinder
 
 #### Russian source spans
 
-- `prov-u18-comparison-x-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-u18-comparison-x-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-бо́лее до́брый
+ са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if special comparative forms exist.
 ```
 
 ### u18-i-type-bolshii
@@ -1230,16 +1230,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17c-u18-g301-c6228c62` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-t17c-u18-g301-c6228c62` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-большо́й
+forms that are declined as usual adjectives: большо́й 'big' – бо́льший 'bigger', хоро́ший 'good' – лу́чший 'better'. Most synthetically-derived comparative forms are derived by adding the suffix -е́е 
 ```
 
-- `prov-ex-u18-comparison-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-бо́льший
+clined as usual adjectives: большо́й 'big' – бо́льший 'bigger', хоро́ший 'good' – лу́чший 'better'. Most synthetically-derived comparative forms are derived by adding the suffix -е́е or -е́й to the ad
 ```
 
 ### u18-i-type-luchshii
@@ -1280,16 +1280,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17c-u18-g301-86b3d286` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-t17c-u18-g301-86b3d286` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-хоро́ший
+ectives: большо́й 'big' – бо́льший 'bigger', хоро́ший 'good' – лу́чший 'better'. Most synthetically-derived comparative forms are derived by adding the suffix -е́е or -е́й to the adjective stem: кра́с
 ```
 
-- `prov-ex-u18-comparison-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-лу́чший
+'big' – бо́льший 'bigger', хоро́ший 'good' – лу́чший 'better'. Most synthetically-derived comparative forms are derived by adding the suffix -е́е or -е́й to the adjective stem: кра́сный 'red' – красне
 ```
 
 ### u18-i-type-krasnee
@@ -1330,16 +1330,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17c-u18-g301-e1858d7a` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-t17c-u18-g301-e1858d7a` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-кра́сный
+e suffix -е́е or -е́й to the adjective stem: кра́сный 'red' – красне́е 'redder'; these forms are difficult to distinguish from adverbs, whose comparative forms often coincide with those of their adjec
 ```
 
-- `prov-ex-u18-comparison-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-красне́е
+-е́й to the adjective stem: кра́сный 'red' – красне́е 'redder'; these forms are difficult to distinguish from adverbs, whose comparative forms often coincide with those of their adjectival counterpart
 ```
 
 ### u18-i-type-naibolshii
@@ -1380,16 +1380,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u18-comparison-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-бо́льший
+clined as usual adjectives: большо́й 'big' – бо́льший 'bigger', хоро́ший 'good' – лу́чший 'better'. Most synthetically-derived comparative forms are derived by adding the suffix -е́е or -е́й to the ad
 ```
 
-- `prov-ex-u18-comparison-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301`
+- MATCH · `prov-ex-u18-comparison-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:301` · selection · literal
 
 ```text
-наибо́льший
+- or -а́йш- and additionally sometimes the prefix наи-, or using a special comparative form with the prefix наи-: до́брый 'kind' – добре́йший 'the kindest', большо́й 'big' – наибо́льший 'the biggest'.
 ```
 
 ### u18-i-type-bolee
@@ -1430,16 +1430,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u18-comparison-x-12-r0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-u18-comparison-x-12` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-ме́нее
+he adverbs used for this are бо́лее 'more' / ме́нее 'less' and са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest
 ```
 
-- `prov-t17c-u18-g303-8a953452` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-8a953452` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-бо́лее
+the adjective. The adverbs used for this are бо́лее 'more' / ме́нее 'less' and са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́б
 ```
 
 ### u18-i-type-menee
@@ -1480,16 +1480,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u18-comparison-x-11-r0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-u18-comparison-x-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-бо́лее
+the adjective. The adverbs used for this are бо́лее 'more' / ме́нее 'less' and са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́б
 ```
 
-- `prov-t17c-u18-g303-6310b2a1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-6310b2a1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-ме́нее
+he adverbs used for this are бо́лее 'more' / ме́нее 'less' and са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest
 ```
 
 ### u18-i-type-naimenee
@@ -1530,16 +1530,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17c-u18-g303-de77430a` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-de77430a` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-наибо́лее
+е 'more' / ме́нее 'less' and са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if spec
 ```
 
-- `prov-t17c-u18-g303-6ccd2902` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-6ccd2902` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-наиме́нее
+less' and са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if special comparative for
 ```
 
 ### u18-i-type-bolee-dobryi
@@ -1580,16 +1580,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17c-u18-g303-cab0b993` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-cab0b993` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-до́брый
+ са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if special comparative forms exist.
 ```
 
-- `prov-t17c-u18-g303-cab0b993` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303`
+- MATCH · `prov-t17c-u18-g303-cab0b993` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:303` · selection · literal
 
 ```text
-бо́лее до́брый
+ са́мый 'most' / наибо́лее 'most' / наиме́нее 'least': for example, до́брый 'kind' – бо́лее до́брый 'kinder' – са́мый до́брый 'the kindest'. This way is rarely used if special comparative forms exist.
 ```
 
 ### u18-i-relative-1
@@ -1660,10 +1660,10 @@ The woman (who) I'm friends with
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-2-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172`
+- MATCH · `prov-ex-u18-relative-2-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172` · selection · literal
 
 ```text
-Же́нщина, с кото́рой я дружу́
+:The woman (who) I'm friends with - '''Же́нщина, с кото́рой я дружу́'''
 ```
 
 ### u18-i-relative-2
@@ -1734,10 +1734,10 @@ The man who changed the world
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-3-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173`
+- MATCH · `prov-ex-u18-relative-3-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173` · selection · literal
 
 ```text
-Человек, который изменил мир
+:The man who changed the world - '''Человек, который изменил мир
 ```
 
 ### u18-i-type-apple
@@ -1778,16 +1778,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-1-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170`
+- MATCH · `prov-ex-u18-relative-1-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170` · selection · literal
 
 ```text
-Которую книгу вы хотите?
+:Which book do you want? - '''Которую книгу вы хотите?'''
 ```
 
-- `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое яблоко моё?
+Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
 ### u18-i-type-book
@@ -1828,16 +1828,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-ex-u18-relative-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое яблоко моё?
+Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
-- `prov-ex-u18-relative-1-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170`
+- MATCH · `prov-ex-u18-relative-1-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170` · selection · literal
 
 ```text
-Которую книгу вы хотите?
+:Which book do you want? - '''Которую книгу вы хотите?'''
 ```
 
 ### u18-i-type-woman
@@ -1878,16 +1878,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-3-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173`
+- MATCH · `prov-ex-u18-relative-3-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173` · selection · literal
 
 ```text
-Человек, который изменил мир
+:The man who changed the world - '''Человек, который изменил мир
 ```
 
-- `prov-ex-u18-relative-2-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172`
+- MATCH · `prov-ex-u18-relative-2-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172` · selection · literal
 
 ```text
-Же́нщина, с кото́рой я дружу́
+:The woman (who) I'm friends with - '''Же́нщина, с кото́рой я дружу́'''
 ```
 
 ### u18-i-type-man
@@ -1928,16 +1928,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u18-relative-2-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172`
+- MATCH · `prov-ex-u18-relative-2-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172` · selection · literal
 
 ```text
-Же́нщина, с кото́рой я дружу́
+:The woman (who) I'm friends with - '''Же́нщина, с кото́рой я дружу́'''
 ```
 
-- `prov-ex-u18-relative-3-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173`
+- MATCH · `prov-ex-u18-relative-3-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173` · selection · literal
 
 ```text
-Человек, который изменил мир
+:The man who changed the world - '''Человек, который изменил мир
 ```
 
 ### u18-i-type-kotoroe
@@ -1978,16 +1978,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t17c-u18-q168-d3ac833b`
 
 ```text
 ___ яблоко моё?
 ```
 
-- `prov-t17c-u18-q168-d3ac833b` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-t17c-u18-q168-d3ac833b` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое
+:Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
 ### u18-i-type-kotoruyu
@@ -2028,16 +2028,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t17c-u18-q170-a0ac9036`
 
 ```text
 ___ книгу вы хотите?
 ```
 
-- `prov-t17c-u18-q170-a0ac9036` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170`
+- MATCH · `prov-t17c-u18-q170-a0ac9036` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170` · selection · literal
 
 ```text
-Которую
+:Which book do you want? - '''Которую книгу вы хотите?'''
 ```
 
 ### u18-i-type-kotoroi
@@ -2078,16 +2078,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t17c-u18-q172-6267207e`
 
 ```text
 Же́нщина, с ___ я дружу́
 ```
 
-- `prov-t17c-u18-q172-6267207e` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172`
+- MATCH · `prov-t17c-u18-q172-6267207e` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:172` · selection · literal
 
 ```text
-кото́рой
+:The woman (who) I'm friends with - '''Же́нщина, с кото́рой я дружу́'''
 ```
 
 ### u18-i-type-kotoryi
@@ -2128,16 +2128,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t17c-u18-q173-574a1c6a`
 
 ```text
 Человек, ___ изменил мир
 ```
 
-- `prov-t17c-u18-q173-574a1c6a` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173`
+- MATCH · `prov-t17c-u18-q173-574a1c6a` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:173` · selection · literal
 
 ```text
-который
+:The man who changed the world - '''Человек, который изменил мир'''
 ```
 
 ## 4. A2-24 placement

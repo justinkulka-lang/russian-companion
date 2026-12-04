@@ -1051,10 +1051,10 @@ Reading happens during the rest.
 
 #### Russian source spans
 
-- `prov-t19c-u28-g-imperfective-adverb-0-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-t19c-u28-g-imperfective-adverb-0-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал читая
+лом и писал, устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич»,
 ```
 
 ### u28-g-perfective-adverb-0
@@ -1125,10 +1125,10 @@ He tires of writing before lying down.
 
 #### Russian source spans
 
-- `prov-t19c-u28-g-perfective-adverb-0-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-t19c-u28-g-perfective-adverb-0-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать ложился на диван
+быкновению: сидел за рабочим столом и писал, устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «сам
 ```
 
 ### u28-g-readings-0
@@ -1187,22 +1187,22 @@ He lies down on the sofa after tiring of writing.
 
 #### Russian source spans
 
-- `prov-ex-u28-readings-0-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-0-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
-- `prov-ex-u28-readings-0-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-0-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-ложился на диван
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
-- `prov-ex-u28-readings-1-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-1-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-сложа руки
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
 ### u28-i-imperfective-adverb-1
@@ -1273,10 +1273,10 @@ He reads while he rests.
 
 #### Russian source spans
 
-- `prov-t19c-u28-i-imperfective-adverb-1-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-t19c-u28-i-imperfective-adverb-1-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать ложился на диван и отдыхал читая
+быкновению: сидел за рабочим столом и писал, устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «сам
 ```
 
 ### u28-i-imperfective-adverb-2
@@ -1347,16 +1347,16 @@ The person resting also reads.
 
 #### Russian source spans
 
-- `prov-t19c-u28-i-imperfective-adverb-2-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-t19c-u28-i-imperfective-adverb-2-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать ложился на диван и отдыхал читая
+быкновению: сидел за рабочим столом и писал, устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «сам
 ```
 
-- `prov-u28-timing-native-imperfective-actor` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-timing-native-imperfective-actor` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-Павел Сергеич Вязовский
+ечера в первый четверг декабря нынешней зимы Павел Сергеич Вязовский, человек лет пятидесяти пяти, давнишний житель двух из трех комнат старенького крошечного деревянного домика в одном из глухих угло
 ```
 
 ### u28-i-perfective-adverb-1
@@ -1427,10 +1427,10 @@ Hearing comes before the future acceptance.
 
 #### Russian source spans
 
-- `prov-t19c-u28-i-perfective-adverb-1-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:1139`
+- MATCH · `prov-t19c-u28-i-perfective-adverb-1-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:1139` · selection · literal
 
 ```text
-примете, выслушав его
+— Я надеюсь, примете, выслушав его; но выслушав обдумайте зрело, прежде нежели давать мне ответ. Выгоды будут велики для меня; велики и для вас; а впоследствии, будут велики и для фирмы. Но есть и оче
 ```
 
 ### u28-i-perfective-adverb-2
@@ -1501,10 +1501,10 @@ The addressee does both.
 
 #### Russian source spans
 
-- `prov-t19c-u28-i-perfective-adverb-2-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:1139`
+- MATCH · `prov-t19c-u28-i-perfective-adverb-2-cue` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:1139` · selection · literal
 
 ```text
-примете, выслушав его
+— Я надеюсь, примете, выслушав его; но выслушав обдумайте зрело, прежде нежели давать мне ответ. Выгоды будут велики для меня; велики и для вас; а впоследствии, будут велики и для фирмы. Но есть и оче
 ```
 
 ### u28-i-readings-1
@@ -1575,28 +1575,28 @@ The person is standing with arms folded.
 
 #### Russian source spans
 
-- `prov-ex-u28-readings-1-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-1-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-стоит
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
-- `prov-ex-u28-readings-1-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-1-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-сложа руки
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
-- `prov-u28-readings-rem-r2` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-readings-rem-r2` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал читая
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
-- `prov-ex-u28-readings-0-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-0-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-readings-2
@@ -1667,28 +1667,28 @@ Tiring of writing comes before lying down and resting.
 
 #### Russian source spans
 
-- `prov-u28-readings-rem-r2` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-readings-rem-r2` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал читая
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
-- `prov-ex-u28-readings-0-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-0-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
-- `prov-ex-u28-readings-1-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-1-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-сложа руки
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
-- `prov-ex-u28-readings-0-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-ex-u28-readings-0-en` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-ложился на диван
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-type-1
@@ -1729,10 +1729,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2181`
+- MATCH · `prov-u28-recall-form-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2181` · selection · literal
 
 ```text
-думая
+| думая
 ```
 
 ### u28-i-type-2
@@ -1773,10 +1773,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2190`
+- MATCH · `prov-u28-recall-form-2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2190` · selection · literal
 
 ```text
-учась
+| учась
 ```
 
 ### u28-i-type-3
@@ -1817,10 +1817,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-3` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2186`
+- MATCH · `prov-u28-recall-form-3` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2186` · selection · literal
 
 ```text
-сказав
+| сказав (сказавши)
 ```
 
 ### u28-i-type-4
@@ -1861,10 +1861,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-4` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2195`
+- MATCH · `prov-u28-recall-form-4` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2195` · selection · literal
 
 ```text
-научившись
+| научившись
 ```
 
 ### u28-i-type-5
@@ -1905,10 +1905,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-5` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2198`
+- MATCH · `prov-u28-recall-form-5` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2198` · selection · literal
 
 ```text
-войдя
+| войдя (вошед
 ```
 
 ### u28-i-type-6
@@ -1949,10 +1949,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-6` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-6` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-читая
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-type-7
@@ -1993,10 +1993,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-7` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-7` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-type-8
@@ -2037,10 +2037,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-8` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-8` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-type-9
@@ -2081,10 +2081,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-9` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-9` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-ложился
+идел за рабочим столом и писал, устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла
 ```
 
 ### u28-i-type-10
@@ -2125,10 +2125,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-10` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-10` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-ложился на диван
+идел за рабочим столом и писал, устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла
 ```
 
 ### u28-i-type-11
@@ -2169,10 +2169,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-11` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-11` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-type-12
@@ -2213,10 +2213,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-12` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-12` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал читая
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u28-i-type-13
@@ -2257,10 +2257,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-13` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-13` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-стоит
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
 ### u28-i-type-14
@@ -2301,10 +2301,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u28-recall-form-14` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u28-recall-form-14` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-сложа руки
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
 ## 4. A2-24 placement

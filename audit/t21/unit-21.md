@@ -1169,52 +1169,52 @@ Which Russian sentence keeps the movie object while changing the subject?
 
 #### Russian source spans
 
-- `prov-ex-u21-svoy-0-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:206`
+- MATCH · `prov-ex-u21-svoy-0-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:206` · selection · literal
 
 ```text
-Бо́ря рассказа́л о своём люби́мом фи́льме.
+::Бо́ря рассказа́л о своём люби́мом фи́льме.  (Borya told about his favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-А́нна рассказа́ла о своём люби́мом фи́льме.
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214`
+- MATCH · `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214` · selection · literal
 
 ```text
-Свое́й кни́ги она́ никогда́ не написа́ла.
+::Свое́й кни́ги она́ никогда́ не написа́ла.  (She never wrote her own book.)
 ```
 
-- `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214`
+- MATCH · `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220` · selection · literal
 
 ```text
-Свое́й кни́ги она́ никогда́ не написа́ла
+::Бо́ря наде́л свои́ джи́нсы.  (Borya put on his own jeans.)
 ```
 
-- `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220`
+- MATCH · `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214` · selection · literal
 
 ```text
-Бо́ря наде́л свои́ джи́нсы.
+::Свое́й кни́ги она́ никогда́ не написа́ла.  (She never wrote her own book.)
 ```
 
-- `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220`
+- MATCH · `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220` · selection · literal
 
 ```text
-Бо́ря наде́л свои́ джи́нсы
+::Бо́ря наде́л свои́ джи́нсы.  (Borya put on his own jeans.)
 ```
 
-- `prov-ex-u21-svoy-0-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:206`
+- MATCH · `prov-ex-u21-svoy-0-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:206` · selection · literal
 
 ```text
-Бо́ря рассказа́л о своём люби́мом фи́льме
+::Бо́ря рассказа́л о своём люби́мом фи́льме.  (Borya told about his favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-А́нна рассказа́ла о своём люби́мом фи́льме
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
 ### u21-g-object-reference-0
@@ -1274,10 +1274,10 @@ Compare "Я люблю́ себя́" with "I love myself". In context: "Я лю�
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u21-object-reference-0-ru`
+- MATCH · `prov-ex-u21-object-reference-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:509` · selection · Wikibooks emphasis
 
 ```text
-Я люблю́ себя́
+** ''"Я люблю́ '''себя́''' = I love '''myself'''"''
 ```
 
 ### u21-g-purpose-0
@@ -1348,10 +1348,10 @@ so that
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2479`
+- MATCH · `prov-ex-u21-purpose-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2479` · selection · literal
 
 ```text
-чтобы
+* чтобы {{IPA|[ˈʂtobɨ]}}, дабы {{IPA|[ˈdabɨ]}} (bookish, archaic) 'so that'
 ```
 
 ### u21-i-svoy-1
@@ -1422,52 +1422,52 @@ Which Russian sentence keeps the jeans object while changing the subject?
 
 #### Russian source spans
 
-- `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220`
+- MATCH · `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220` · selection · literal
 
 ```text
-Бо́ря наде́л свои́ джи́нсы.
+::Бо́ря наде́л свои́ джи́нсы.  (Borya put on his own jeans.)
 ```
 
-- `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221`
+- MATCH · `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221` · selection · literal
 
 ```text
-А́нна наде́ла свои́ джи́нсы.
+::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)
 ```
 
-- `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-А́нна рассказа́ла о своём люби́мом фи́льме.
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214` · selection · literal
 
 ```text
-А́нна рассказа́ла о своём люби́мом фи́льме
+::Свое́й кни́ги она́ никогда́ не написа́ла.  (She never wrote her own book.)
 ```
 
-- `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214`
+- MATCH · `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-Свое́й кни́ги она́ никогда́ не написа́ла.
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214`
+- MATCH · `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214` · selection · literal
 
 ```text
-Свое́й кни́ги она́ никогда́ не написа́ла
+::Свое́й кни́ги она́ никогда́ не написа́ла.  (She never wrote her own book.)
 ```
 
-- `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220`
+- MATCH · `prov-ex-u21-svoy-4-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220` · selection · literal
 
 ```text
-Бо́ря наде́л свои́ джи́нсы
+::Бо́ря наде́л свои́ джи́нсы.  (Borya put on his own jeans.)
 ```
 
-- `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221`
+- MATCH · `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221` · selection · literal
 
 ```text
-А́нна наде́ла свои́ джи́нсы
+::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)
 ```
 
 ### u21-i-svoy-2
@@ -1538,52 +1538,52 @@ Which Russian sentence keeps the book object while changing the subject?
 
 #### Russian source spans
 
-- `prov-ex-u21-svoy-3-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:213`
+- MATCH · `prov-ex-u21-svoy-3-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:213` · selection · literal
 
 ```text
-Свое́й кни́ги он никогда́ не написа́л.
+::Свое́й кни́ги он никогда́ не написа́л.  (He never wrote his own book.)
 ```
 
-- `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214`
+- MATCH · `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214` · selection · literal
 
 ```text
-Свое́й кни́ги она́ никогда́ не написа́ла.
+::Свое́й кни́ги она́ никогда́ не написа́ла.  (She never wrote her own book.)
 ```
 
-- `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-А́нна рассказа́ла о своём люби́мом фи́льме.
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221` · selection · literal
 
 ```text
-А́нна рассказа́ла о своём люби́мом фи́льме
+::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)
 ```
 
-- `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221`
+- MATCH · `prov-ex-u21-svoy-1-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-А́нна наде́ла свои́ джи́нсы.
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
-- `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221`
+- MATCH · `prov-ex-u21-svoy-5-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221` · selection · literal
 
 ```text
-А́нна наде́ла свои́ джи́нсы
+::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)
 ```
 
-- `prov-ex-u21-svoy-3-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:213`
+- MATCH · `prov-ex-u21-svoy-3-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:213` · selection · literal
 
 ```text
-Свое́й кни́ги он никогда́ не написа́л
+::Свое́й кни́ги он никогда́ не написа́л.  (He never wrote his own book.)
 ```
 
-- `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214`
+- MATCH · `prov-ex-u21-svoy-2-ru` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:214` · selection · literal
 
 ```text
-Свое́й кни́ги она́ никогда́ не написа́ла
+::Свое́й кни́ги она́ никогда́ не написа́ла.  (She never wrote her own book.)
 ```
 
 ### u21-i-type-svoi
@@ -1624,16 +1624,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-p220-6e312318`
 
 ```text
 Бо́ря наде́л ___ джи́нсы.
 ```
 
-- `prov-t18a2-u21-p220-6e312318` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220`
+- MATCH · `prov-t18a2-u21-p220-6e312318` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:220` · selection · literal
 
 ```text
-свои́
+::Бо́ря наде́л свои́ джи́нсы.  (Borya put on his own jeans.)
 ```
 
 ### u21-i-type-svoem
@@ -1674,16 +1674,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-p206-bc2eb6dc`
 
 ```text
 Бо́ря рассказа́л о ___ люби́мом фи́льме.
 ```
 
-- `prov-t18a2-u21-p206-bc2eb6dc` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:206`
+- MATCH · `prov-t18a2-u21-p206-bc2eb6dc` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:206` · selection · literal
 
 ```text
-своём
+::Бо́ря рассказа́л о своём люби́мом фи́льме.  (Borya told about his favorite movie.)
 ```
 
 ### u21-i-type-svoei
@@ -1724,16 +1724,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-p213-5f797f63`
 
 ```text
 ___ кни́ги он никогда́ не написа́л.
 ```
 
-- `prov-t18a2-u21-p213-5f797f63` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:213`
+- MATCH · `prov-t18a2-u21-p213-5f797f63` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:213` · selection · literal
 
 ```text
-Свое́й
+::Свое́й кни́ги он никогда́ не написа́л.  (He never wrote his own book.)
 ```
 
 ### u21-i-type-rasskazala
@@ -1774,16 +1774,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-p207-cc3a3e2e`
 
 ```text
 А́нна ___ о своём люби́мом фи́льме.
 ```
 
-- `prov-t18a2-u21-p207-cc3a3e2e` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207`
+- MATCH · `prov-t18a2-u21-p207-cc3a3e2e` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:207` · selection · literal
 
 ```text
-рассказа́ла
+::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite movie.)
 ```
 
 ### u21-i-type-nadela
@@ -1824,16 +1824,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-p221-ec75982a`
 
 ```text
 А́нна ___ свои́ джи́нсы.
 ```
 
-- `prov-t18a2-u21-p221-ec75982a` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221`
+- MATCH · `prov-t18a2-u21-p221-ec75982a` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:221` · selection · literal
 
 ```text
-наде́ла
+::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)
 ```
 
 ### u21-i-type-svoy
@@ -1874,16 +1874,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u21-svoy-rem-r1` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203`
+- MATCH · `prov-u21-svoy-rem` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203` · selection · literal
 
 ```text
-своя
+reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё his/her/its own n., свои his/her/its own pl.), as well as all possessive nouns except the 3rd person ones take the gender and
 ```
 
-- `prov-t18a2-u21-p203-33dceb35` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203`
+- MATCH · `prov-t18a2-u21-p203-33dceb35` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203` · selection · literal
 
 ```text
-свой
+The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё his/her/its own n., свои his/her/its own pl.), as well as all possessive nouns except the 3rd person ones take the gender
 ```
 
 ### u21-i-type-svoya
@@ -1924,16 +1924,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u21-svoy-rem-r0` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203`
+- MATCH · `prov-u21-svoy-rem` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203` · selection · literal
 
 ```text
-свой
+The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё his/her/its own n., свои his/her/its own pl.), as well as all possessive nouns except the 3rd person ones take the gender
 ```
 
-- `prov-t18a2-u21-p203-30a3a6d9` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203`
+- MATCH · `prov-t18a2-u21-p203-30a3a6d9` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203` · selection · literal
 
 ```text
-своя
+reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё his/her/its own n., свои his/her/its own pl.), as well as all possessive nouns except the 3rd person ones take the gender and
 ```
 
 ### u21-i-type-svoyo
@@ -1974,16 +1974,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u21-svoy-rem-r3` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203`
+- MATCH · `prov-u21-svoy-rem` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203` · selection · literal
 
 ```text
-свои
+., своя his/her/its own f., своё his/her/its own n., свои his/her/its own pl.), as well as all possessive nouns except the 3rd person ones take the gender and the quantity of the object in possession:
 ```
 
-- `prov-t18a2-u21-p203-552ff98e` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203`
+- MATCH · `prov-t18a2-u21-p203-552ff98e` · `catalog/sources/units-21-25/wikibooks/possessive-pronouns-4220315.txt:203` · selection · literal
 
 ```text
-своё
+his/her/its own m., своя his/her/its own f., своё his/her/its own n., свои his/her/its own pl.), as well as all possessive nouns except the 3rd person ones take the gender and the quantity of the obje
 ```
 
 ### u21-i-object-reference-1
@@ -2043,28 +2043,28 @@ Compare "Я люблю́ (свою́) жену́" with "I love my wife". In cont
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u21-object-reference-1-ru`
+- MATCH · `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508` · selection · Wikibooks emphasis
 
 ```text
-Я люблю́ (свою́) жену́
+** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 ```
 
-- `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508`
+- MATCH · `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508` · selection · literal
 
 ```text
-Я люблю́
+** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 ```
 
-- `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508`
+- MATCH · `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508` · selection · literal
 
 ```text
-свою́
+** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 ```
 
-- `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508`
+- MATCH · `prov-ex-u21-object-reference-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508` · selection · literal
 
 ```text
-жену́
+** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 ```
 
 ### u21-i-object-reference-2
@@ -2123,22 +2123,22 @@ He has wounded himself.
 
 #### Russian source spans
 
-- `prov-u21-object-transfer-native-self` · `catalog/sources/s1-intake/wikipedia/reflexive-pronoun-1374712982.txt:682`
+- MATCH · `prov-u21-object-transfer-native-self` · `catalog/sources/s1-intake/wikipedia/reflexive-pronoun-1374712982.txt:682` · selection · literal
 
 ```text
-Он поранил себя
+* {{lang|ru|Он поранил себя}}. {{lang|ru-latn|On poranil sebya}}. ("He has wounded himself.")
 ```
 
-- `prov-u21-object-transfer-native-other` · `catalog/sources/s1-intake/wikipedia/reflexive-pronoun-1374712982.txt:704`
+- MATCH · `prov-u21-object-transfer-native-other` · `catalog/sources/s1-intake/wikipedia/reflexive-pronoun-1374712982.txt:704` · selection · literal
 
 ```text
-Он поранил его
+* {{lang|ru|Он поранил его}}. {{lang|ru-latn|On poranil ego}}. ("He has wounded him (someone else).")
 ```
 
-- `prov-u21-object-transfer-native-self` · `catalog/sources/s1-intake/wikipedia/reflexive-pronoun-1374712982.txt:678`
+- MATCH · `prov-u21-object-transfer-native-self` · `catalog/sources/s1-intake/wikipedia/reflexive-pronoun-1374712982.txt:678` · selection · literal
 
 ```text
-себя
+an Language|Russian]], the pronoun {{lang|ru|себя}} {{lang|ru-latn|sebya}} universally means "oneself"/"myself"/"himself", etc. It is inflected depending on the [[Grammatical case|case]].<ref>{{Cite b
 ```
 
 ### u21-i-type-sebya
@@ -2179,16 +2179,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-g509-be74c7b2`
 
 ```text
 Я люблю́ ___
 ```
 
-- `prov-t18a2-u21-g509-be74c7b2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:509`
+- MATCH · `prov-t18a2-u21-g509-be74c7b2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:509` · selection · literal
 
 ```text
-себя́
+** ''"Я люблю́ '''себя́''' = I love '''myself'''"''
 ```
 
 ### u21-i-type-svoyu
@@ -2229,16 +2229,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-g508-d1fa3b66`
 
 ```text
 Я люблю́ (___) жену́
 ```
 
-- `prov-t18a2-u21-g508-d1fa3b66` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508`
+- MATCH · `prov-t18a2-u21-g508-d1fa3b66` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508` · selection · literal
 
 ```text
-свою́
+** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 ```
 
 ### u21-i-type-zhenu
@@ -2279,16 +2279,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18a2-u21-g508-1d9857bc`
 
 ```text
 Я люблю́ (свою́) ___
 ```
 
-- `prov-t18a2-u21-g508-1d9857bc` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508`
+- MATCH · `prov-t18a2-u21-g508-1d9857bc` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:508` · selection · literal
 
 ```text
-жену́
+** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 ```
 
 ### u21-i-purpose-1
@@ -2359,10 +2359,10 @@ if
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2476`
+- MATCH · `prov-ex-u21-purpose-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2476` · selection · literal
 
 ```text
-если
+* если {{IPA|[ˈjesʲlʲɪ]}} 'if' (meaning 'in case where' not meaning 'whether');
 ```
 
 ### u21-i-purpose-2
@@ -2433,10 +2433,10 @@ because
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2477`
+- MATCH · `prov-ex-u21-purpose-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2477` · selection · literal
 
 ```text
-потому что
+* потому что {{IPA|[pətɐˈmu ʂtə]}} 'because'
 ```
 
 ### u21-i-type-esli
@@ -2477,16 +2477,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2479`
+- MATCH · `prov-ex-u21-purpose-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2479` · selection · literal
 
 ```text
-чтобы
+* чтобы {{IPA|[ˈʂtobɨ]}}, дабы {{IPA|[ˈdabɨ]}} (bookish, archaic) 'so that'
 ```
 
-- `prov-t18a2-u21-g2476-ee3bddc8` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2476`
+- MATCH · `prov-t18a2-u21-g2476-ee3bddc8` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2476` · selection · literal
 
 ```text
-если
+* если {{IPA|[ˈjesʲlʲɪ]}} 'if' (meaning 'in case where' not meaning 'whether');
 ```
 
 ### u21-i-type-chtoby
@@ -2527,16 +2527,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2476`
+- MATCH · `prov-ex-u21-purpose-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2476` · selection · literal
 
 ```text
-если
+* если {{IPA|[ˈjesʲlʲɪ]}} 'if' (meaning 'in case where' not meaning 'whether');
 ```
 
-- `prov-t18a2-u21-g2479-580b2beb` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2479`
+- MATCH · `prov-t18a2-u21-g2479-580b2beb` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2479` · selection · literal
 
 ```text
-чтобы
+* чтобы {{IPA|[ˈʂtobɨ]}}, дабы {{IPA|[ˈdabɨ]}} (bookish, archaic) 'so that'
 ```
 
 ### u21-i-type-potomu-chto
@@ -2577,16 +2577,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2481`
+- MATCH · `prov-ex-u21-purpose-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2481` · selection · literal
 
 ```text
-хотя
+* хотя {{IPA|[xɐˈtʲa]}} 'although'
 ```
 
-- `prov-t18a2-u21-g2477-b2490c8c` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2477`
+- MATCH · `prov-t18a2-u21-g2477-b2490c8c` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2477` · selection · literal
 
 ```text
-потому что
+* потому что {{IPA|[pətɐˈmu ʂtə]}} 'because'
 ```
 
 ### u21-i-type-khotya
@@ -2627,16 +2627,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u21-purpose-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2477`
+- MATCH · `prov-ex-u21-purpose-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2477` · selection · literal
 
 ```text
-потому что
+* потому что {{IPA|[pətɐˈmu ʂtə]}} 'because'
 ```
 
-- `prov-t18a2-u21-g2481-a7ed3aff` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2481`
+- MATCH · `prov-t18a2-u21-g2481-a7ed3aff` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2481` · selection · literal
 
 ```text
-хотя
+* хотя {{IPA|[xɐˈtʲa]}} 'although'
 ```
 
 ## 4. A2-24 placement

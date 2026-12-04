@@ -1782,28 +1782,28 @@ Which feminine past form (singular) form of the same verb corresponds to the sho
 
 #### Russian source spans
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ла
+чита'ла
 ```
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ло
+чита'ло
 ```
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ли
+чита'ли
 ```
 
 ### u11-g-past-be-0
@@ -1874,28 +1874,28 @@ Which feminine past form (singular) form of the same verb corresponds to the sho
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-2`
+- MATCH · `prov-ex-or-u11-past-be-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́л
+бы'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-1`
+- MATCH · `prov-ex-or-u11-past-be-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-была́
+была'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-2`
+- MATCH · `prov-ex-or-u11-past-be-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́ло
+бы'ло
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-3`
+- MATCH · `prov-ex-or-u11-past-be-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́ли
+бы'ли
 ```
 
 ### u11-g-past-aspect-0
@@ -1954,22 +1954,22 @@ Which neuter past form (singular) of the same verb corresponds to the shown masc
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ло
+прочита'ло
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-3`
+- MATCH · `prov-ex-or-u11-past-aspect-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ла
+прочита'ла
 ```
 
 ### u11-g-reflexive-0
@@ -2040,28 +2040,28 @@ Which feminine past form (singular) form of the same verb corresponds to the sho
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-1`
+- MATCH · `prov-ex-or-u11-reflexive-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:142` · formatting · OpenRussian stress apostrophe
 
 ```text
-улыба́лся
+улыба'лся
 ```
 
-- `prov-t16-u11-p107` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:107`
+- MATCH · `prov-ex-or-u11-reflexive-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:142` · formatting · OpenRussian stress apostrophe
 
 ```text
-улыба́лась
+улыба'лась
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-3`
+- MATCH · `prov-ex-or-u11-reflexive-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:142` · formatting · OpenRussian stress apostrophe
 
 ```text
-улыба́лись
+улыба'лись
 ```
 
-- `prov-t16-u11-p104` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:104`
+- MATCH · `prov-ex-or-u11-reflexive-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:142` · formatting · OpenRussian stress apostrophe
 
 ```text
-улыба́ться
+улыба'ться
 ```
 
 ### u11-i-dictation
@@ -2098,7 +2098,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u11-dictation` · `catalog/sources/units-3-5/openrussian/verbs.csv:2`
+- MATCH · `prov-t14a1-u11-dictation` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · literal
 
 ```text
 быть
@@ -2160,22 +2160,22 @@ Which masculine past form of the same verb corresponds to the shown form?
 
 #### Russian source spans
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ла
+чита'ла
 ```
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
-- `prov-t16-u11-p56` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-or-u11-past-read-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ли
+чита'ли
 ```
 
 ### u11-i-past-read-2
@@ -2234,22 +2234,22 @@ Which line shows the feminine past form with a singular subject?
 
 #### Russian source spans
 
-- `prov-ex-u11-past-read-4-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-u11-past-read-4-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56` · selection · literal
 
 ```text
-Он чита́л
+Он чита́л<br>He was reading || Она чита́ла<br>She was reading || Оно чита́ло<br>It was reading || Они чита́ли<br>They were reading
 ```
 
-- `prov-ex-u11-past-read-5-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-ex-u11-past-read-5-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56` · selection · literal
 
 ```text
-Она чита́ла
+Он чита́л<br>He was reading || Она чита́ла<br>She was reading || Оно чита́ло<br>It was reading || Они чита́ли<br>They were reading
 ```
 
-- `prov-u11-past-read-x-0` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56`
+- MATCH · `prov-u11-past-read-x-0` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:56` · selection · literal
 
 ```text
-Они чита́ли
+Он чита́л<br>He was reading || Она чита́ла<br>She was reading || Оно чита́ло<br>It was reading || Они чита́ли<br>They were reading
 ```
 
 ### u11-i-type-chital
@@ -2290,16 +2290,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-1`
+- MATCH · `prov-ex-or-u11-past-read-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ла
+чита'ла
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-0`
+- MATCH · `prov-ex-or-u11-past-read-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
 ### u11-i-type-chitala
@@ -2340,16 +2340,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-1`
+- MATCH · `prov-ex-or-u11-past-read-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-1`
+- MATCH · `prov-ex-or-u11-past-read-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ла
+чита'ла
 ```
 
 ### u11-i-type-chitalo
@@ -2390,16 +2390,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-2`
+- MATCH · `prov-ex-or-u11-past-read-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-2`
+- MATCH · `prov-ex-or-u11-past-read-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ло
+чита'ло
 ```
 
 ### u11-i-type-chitali
@@ -2440,16 +2440,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-3`
+- MATCH · `prov-ex-or-u11-past-read-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-read-3`
+- MATCH · `prov-ex-or-u11-past-read-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ли
+чита'ли
 ```
 
 ### u11-i-past-be-1
@@ -2508,22 +2508,22 @@ Which plural past form form of the same verb corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-1`
+- MATCH · `prov-ex-or-u11-past-be-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-была́
+была'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-3`
+- MATCH · `prov-ex-or-u11-past-be-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́ли
+бы'ли
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-3`
+- MATCH · `prov-ex-or-u11-past-be-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́л
+бы'л
 ```
 
 ### u11-i-past-be-2
@@ -2594,28 +2594,28 @@ Which masculine past form (singular) belongs to the shown verb?
 
 #### Russian source spans
 
-- `prov-t16-u11-byt-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:2`
+- MATCH · `prov-t16-u11-byt-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · literal
 
 ```text
 быть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-0`
+- MATCH · `prov-ex-or-u11-past-be-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́л
+бы'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-3`
+- MATCH · `prov-ex-or-u11-past-be-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́ли
+бы'ли
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-2`
+- MATCH · `prov-ex-or-u11-past-be-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́ло
+бы'ло
 ```
 
 ### u11-i-type-byl
@@ -2656,16 +2656,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-1`
+- MATCH · `prov-ex-or-u11-past-be-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-была́
+была'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-0`
+- MATCH · `prov-ex-or-u11-past-be-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́л
+бы'л
 ```
 
 ### u11-i-type-byla
@@ -2706,16 +2706,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-0`
+- MATCH · `prov-ex-or-u11-past-be-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́л
+бы'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-be-1`
+- MATCH · `prov-ex-or-u11-past-be-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-была́
+была'
 ```
 
 ### u11-i-past-aspect-1
@@ -2774,22 +2774,22 @@ Which masculine past form (singular) of the same verb corresponds to the shown n
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ло
+прочита'ло
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-2`
+- MATCH · `prov-ex-or-u11-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-3`
+- MATCH · `prov-ex-or-u11-past-aspect-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ла
+прочита'ла
 ```
 
 ### u11-i-past-aspect-2
@@ -2848,22 +2848,22 @@ Which feminine past form (singular) of the same verb corresponds to the shown ma
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-3`
+- MATCH · `prov-ex-or-u11-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-3`
+- MATCH · `prov-ex-or-u11-past-aspect-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ла
+прочита'ла
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ло
+прочита'ло
 ```
 
 ### u11-i-type-prochital
@@ -2904,16 +2904,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ло
+прочита'ло
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-2`
+- MATCH · `prov-ex-or-u11-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
 ### u11-i-type-prochitala
@@ -2954,16 +2954,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-3`
+- MATCH · `prov-ex-or-u11-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-3`
+- MATCH · `prov-ex-or-u11-past-aspect-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ла
+прочита'ла
 ```
 
 ### u11-i-type-prochitalo
@@ -3004,16 +3004,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-past-aspect-4`
+- MATCH · `prov-ex-or-u11-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ло
+прочита'ло
 ```
 
 ### u11-i-reflexive-1
@@ -3072,22 +3072,22 @@ Which line shows the feminine past form with a singular subject?
 
 #### Russian source spans
 
-- `prov-ex-u11-reflexive-4-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:106`
+- MATCH · `prov-ex-u11-reflexive-4-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:106` · selection · literal
 
 ```text
-Он улыба́лся
+He was smiling - '''Он улыба́лся'''
 ```
 
-- `prov-ex-u11-reflexive-5-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:107`
+- MATCH · `prov-ex-u11-reflexive-5-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:107` · selection · literal
 
 ```text
-Она улыба́лась
+:She was smiling - '''Она улыба́лась'''
 ```
 
-- `prov-u11-reflexive-x-0` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:109`
+- MATCH · `prov-u11-reflexive-x-0` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:109` · selection · literal
 
 ```text
-Они улыба́лись
+:They were smiling - '''Они улыба́лись'''
 ```
 
 ### u11-i-reflexive-2
@@ -3146,22 +3146,22 @@ Which feminine past form (singular) form of the same verb corresponds to the sho
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-6`
+- MATCH · `prov-ex-or-u11-reflexive-6` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лся
+учи'лся
 ```
 
-- `prov-t16-u11-p113` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:113`
+- MATCH · `prov-ex-or-u11-reflexive-7` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лась
+учи'лась
 ```
 
-- `prov-t16-u11-p115` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:115`
+- MATCH · `prov-ex-or-u11-reflexive-8` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лись
+учи'лись
 ```
 
 ### u11-i-type-ulybalas
@@ -3202,16 +3202,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-1`
+- MATCH · `prov-ex-or-u11-reflexive-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:142` · formatting · OpenRussian stress apostrophe
 
 ```text
-улыба́лся
+улыба'лся
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-2`
+- MATCH · `prov-ex-or-u11-reflexive-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:142` · formatting · OpenRussian stress apostrophe
 
 ```text
-улыба́лась
+улыба'лась
 ```
 
 ### u11-i-type-uchilsya
@@ -3252,16 +3252,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-7`
+- MATCH · `prov-ex-or-u11-reflexive-7` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лась
+учи'лась
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-6`
+- MATCH · `prov-ex-or-u11-reflexive-6` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лся
+учи'лся
 ```
 
 ### u11-i-type-uchilas
@@ -3302,16 +3302,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-6`
+- MATCH · `prov-ex-or-u11-reflexive-6` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лся
+учи'лся
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u11-reflexive-7`
+- MATCH · `prov-ex-or-u11-reflexive-7` · `catalog/sources/units-3-5/openrussian/verbs.csv:209` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́лась
+учи'лась
 ```
 
 ## 4. A2-24 placement

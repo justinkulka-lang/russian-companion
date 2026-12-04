@@ -1966,40 +1966,40 @@ The modern Russian name of А is а. Choose the Russian name of the shown letter
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-native-name-a-0`
+- MATCH · `prov-u30-language-native-a-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-А
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-native-name-a-1`
+- MATCH · `prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-а
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-native-name-a-2`
+- MATCH · `prov-ex-u30-letter-names-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-бэ
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-b-0`
+- MATCH · `prov-u30-language-native-v-name` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-Б
+yle="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr1708|вѣди}}<br/>{{IPA|[ˈvʲedʲɪ]}} || {{IPAblink|v}} or {{IPA|[vʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-native-name-a-3`
+- MATCH · `prov-u30-language-native-b-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:58` · selection · literal
 
 ```text
-вэ
+! style="text-align: center;" | <big>{{lang|ru|[[Б]]б}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-v-0`
+- MATCH · `prov-u30-language-native-v-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:62` · selection · literal
 
 ```text
-В
+! style="text-align: center;" | <big>{{lang|ru|[[В]]в}}</big>
 ```
 
 ### u30-g-initialism-use
@@ -2058,10 +2058,10 @@ USSR; masculine agreement; the initialism remains unchanged for case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-initialism-use-0`
+- MATCH · `prov-ex-u30-abbrev-examples-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:239` · selection · literal
 
 ```text
-СССР
+** СССР ([ɛs ɛs ɛs ˈɛr] "USSR", masculine);
 ```
 
 ### u30-i-initialism-ussr
@@ -2132,10 +2132,10 @@ USSR; masculine agreement; the initialism remains unchanged for case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-initialism-ussr-0`
+- MATCH · `prov-ex-u30-abbrev-examples-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:239` · selection · literal
 
 ```text
-СССР
+** СССР ([ɛs ɛs ɛs ˈɛr] "USSR", masculine);
 ```
 
 ### u30-i-initialism-usa
@@ -2206,10 +2206,10 @@ USA; plural agreement; the initialism remains unchanged for case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-initialism-usa-0`
+- MATCH · `prov-ex-u30-abbrev-examples-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:240` · selection · literal
 
 ```text
-США
+** США ([sɛ ʂɛ ˈa] or [sɨ ʂ(ɨ) ˈa], "USA", plural).
 ```
 
 ### u30-g-address-marks-0
@@ -2280,10 +2280,10 @@ The lines are marked with abbreviations. This label glosses the mark in the show
 
 #### Russian source spans
 
-- `prov-ex-u30-address-marks-0-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-ex-u30-address-marks-0-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-115114 г. Москва
+115114 г. Москва <br>
 ```
 
 ### u30-g-abbreviation-0
@@ -2354,34 +2354,34 @@ The line classifies the shown form under буквенные аббревиату
 
 #### Russian source spans
 
-- `prov-ex-u30-abbreviation-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-СНГ
+евиатуры и звуковые аббревиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на сог
 ```
 
-- `prov-ex-u30-abbreviation-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-буквенные аббревиатуры и звуковые аббревиатуры на гласную
+ии на согласную (''Гринберг'', ''Засулич''); буквенные аббревиатуры и звуковые аббревиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемы
 ```
 
-- `prov-ex-u30-abbreviation-4-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-4-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-звуковые аббревиатуры на согласную
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
-- `prov-u30-abbreviation-x-2` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-u30-abbreviation-x-0` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-в МИД и в МИДе
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
-- `prov-u30-abbreviation-x-0` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-u30-abbreviation-x-2` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-названия населённых пунктов
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
 ### u30-g-particle-0
@@ -2440,34 +2440,34 @@ The line says Повелительное наклонение can also be expres
 
 #### Russian source spans
 
-- `prov-ex-u30-particle-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Пусть он читает
+мощи частиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность д
 ```
 
-- `prov-ex-u30-particle-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Повелительное наклонение
+Повелительное наклонение может быть выражено также при помощи частиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'
 ```
 
-- `prov-ex-u30-particle-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-предположительность или возможность
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-читал бы
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-читали бы
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
 ### u30-g-capstone-0
@@ -2526,28 +2526,28 @@ The story says a двухле́тняя де́вочка remained, and then he �
 
 #### Russian source spans
 
-- `prov-u30-capstone-x-1` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-u30-capstone-x-1` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-в до́ме оста́лась двухле́тняя де́вочка
+ала же́нщина. Она́ пла́кала и говори́ла, что в до́ме оста́лась двухле́тняя де́вочка. Пожа́рные посла́ли Бо́ба. Боб побежа́л по ле́стнице и скры́лся в ды́ме. Че́рез пять мину́т он вы́бежал из до́ма и в
 ```
 
-- `prov-ex-u30-capstone-0-ru` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-0-ru` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-нёс де́вочку
+н вы́бежал из до́ма и в зуба́х за рубашо́нку нёс де́вочку. Мать бро́силась к до́чери и пла́кала от ра́дости, что дочь была́ жива́. Пожа́рные ласка́ли соба́ку и осма́тривали её - не обгоре́ла ли она́; 
 ```
 
-- `prov-ex-u30-capstone-1-ru` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-1-ru` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-несла́ большу́ю ку́клу
+щё что-нибу́дь живо́е, и пусти́ли его́. Соба́ка побежа́ла в дом и ско́ро вы́бежала с чем-то в зуба́х. Когда́ наро́д рассмотре́л то, что она́ несла́, то все расхохота́лись: она́ несла́ большу́ю ку́клу.
 ```
 
-- `prov-u30-capstone-x-1` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-u30-capstone-x-1` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-двухле́тняя де́вочка
+ пла́кала и говори́ла, что в до́ме оста́лась двухле́тняя де́вочка. Пожа́рные посла́ли Бо́ба. Боб побежа́л по ле́стнице и скры́лся в ды́ме. Че́рез пять мину́т он вы́бежал из до́ма и в зуба́х за рубашо́
 ```
 
 ### u30-g-dictionary-1
@@ -2618,13 +2618,13 @@ this inflected form has the sense table. Forms стол, стола, столу,
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-6`
+- MATCH · `prov-d7b-u30-052` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:190` · selection · literal
 
 ```text
-столом
+| ''столом''
 ```
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-35`
+- SOURCE NOT FOUND · Record unlinked
 
 ```text
 стол, стола, столу, столом, столе
@@ -2664,10 +2664,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u30-dictation` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:130`
+- MATCH · `prov-t14a1-u30-dictation` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:130` · selection · literal
 
 ```text
-стол
+в именительном падеже единственного числа: ''стол'', ''конь''; среднего рода с флексией /''-о''/ (на письме ''-о'' и ''-е''): ''окно'', ''поле''; мужского рода с флексией /''-о''/: ''домишко'', ''волч
 ```
 
 ### u30-i-native-name-b
@@ -2738,40 +2738,40 @@ The modern Russian name of Б is бэ. Choose the Russian name of the shown lett
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-b-0`
+- MATCH · `prov-u30-language-native-b-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:58` · selection · literal
 
 ```text
-Б
+! style="text-align: center;" | <big>{{lang|ru|[[Б]]б}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-b-1`
+- MATCH · `prov-ex-u30-letter-names-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-бэ
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-b-2`
+- MATCH · `prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-а
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-native-name-a-0`
+- MATCH · `prov-u30-language-native-v-name` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-А
+yle="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr1708|вѣди}}<br/>{{IPA|[ˈvʲedʲɪ]}} || {{IPAblink|v}} or {{IPA|[vʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-b-3`
+- MATCH · `prov-u30-language-native-a-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-вэ
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-v-0`
+- MATCH · `prov-u30-language-native-v-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:62` · selection · literal
 
 ```text
-В
+! style="text-align: center;" | <big>{{lang|ru|[[В]]в}}</big>
 ```
 
 ### u30-i-native-name-v
@@ -2842,40 +2842,40 @@ The modern Russian name of В is вэ. Choose the Russian name of the shown lett
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-v-0`
+- MATCH · `prov-u30-language-native-v-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:62` · selection · literal
 
 ```text
-В
+! style="text-align: center;" | <big>{{lang|ru|[[В]]в}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-v-1`
+- MATCH · `prov-u30-language-native-v-name` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-вэ
+yle="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr1708|вѣди}}<br/>{{IPA|[ˈvʲedʲɪ]}} || {{IPAblink|v}} or {{IPA|[vʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-v-2`
+- MATCH · `prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-а
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-g-native-name-a-0`
+- MATCH · `prov-ex-u30-letter-names-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-А
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-v-3`
+- MATCH · `prov-u30-language-native-a-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-бэ
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u30-language-u30-i-native-name-b-0`
+- MATCH · `prov-u30-language-native-b-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:58` · selection · literal
 
 ```text
-Б
+! style="text-align: center;" | <big>{{lang|ru|[[Б]]б}}</big>
 ```
 
 ### u30-i-type-0
@@ -2916,16 +2916,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u30-language-native-b-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:58`
+- MATCH · `prov-u30-language-native-b-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:58` · selection · literal
 
 ```text
-Б
+! style="text-align: center;" | <big>{{lang|ru|[[Б]]б}}</big>
 ```
 
-- `prov-u30-recall-form-0` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59`
+- MATCH · `prov-u30-recall-form-0` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-бэ
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
 ### u30-i-type-1
@@ -2966,16 +2966,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u30-language-native-v-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:62`
+- MATCH · `prov-u30-language-native-v-glyph` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:62` · selection · literal
 
 ```text
-В
+! style="text-align: center;" | <big>{{lang|ru|[[В]]в}}</big>
 ```
 
-- `prov-u30-recall-form-1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63`
+- MATCH · `prov-u30-recall-form-1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-вэ
+yle="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr1708|вѣди}}<br/>{{IPA|[ˈvʲedʲɪ]}} || {{IPAblink|v}} or {{IPA|[vʲ]}} 
 ```
 
 ### u30-i-type-2
@@ -3016,16 +3016,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t19e-u30-letter-Г` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:66`
+- MATCH · `prov-t19e-u30-letter-Г` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:66` · selection · literal
 
 ```text
-Г
+! style="text-align: center;" | <big>{{lang|ru|[[Г]]г}}</big>
 ```
 
-- `prov-u30-recall-form-2` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:67`
+- MATCH · `prov-u30-recall-form-2` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:67` · selection · literal
 
 ```text
-гэ
+ont-family: 'Times New Roman', serif;">''Г г''</span> || {{lang|ru|гэ}}<br/>{{IPA|ru|ɡɛ|}} {{Respell|ghe/gheh}}|| {{lang|ru-petr1708|глаголь}}<br/>{{IPA|[ɡɫɐˈɡolʲ]}} || {{IPAblink|ɡ}} or {{IPA|[gʲ]}} 
 ```
 
 ### u30-i-type-3
@@ -3066,16 +3066,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t19e-u30-letter-Д` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:70`
+- MATCH · `prov-t19e-u30-letter-Д` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:70` · selection · literal
 
 ```text
-Д
+! style="text-align: center;" | <big>{{lang|ru|[[Д]]д}}{{ref|De|†}}</big>
 ```
 
-- `prov-u30-recall-form-3` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:71`
+- MATCH · `prov-u30-recall-form-3` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:71` · selection · literal
 
 ```text
-дэ
+="font-family: 'Times New Roman', serif;">''Д д''</span> || {{lang|ru|дэ}}<br/>{{IPA|ru|dɛ|}} {{Respell|de/deh}}|| {{lang|ru-petr1708|добро}}<br/>{{IPA|[dɐˈbro]}} || {{IPAblink|d̪|d}} or {{IPA|[dʲ]}} 
 ```
 
 ### u30-i-type-4
@@ -3116,16 +3116,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t19e-u30-letter-Ж` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:82`
+- MATCH · `prov-t19e-u30-letter-Ж` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:82` · selection · literal
 
 ```text
-Ж
+! style="text-align: center;" | <big>{{lang|ru|[[Ж]]ж}}</big>
 ```
 
-- `prov-u30-recall-form-4` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:83`
+- MATCH · `prov-u30-recall-form-4` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:83` · selection · literal
 
 ```text
-жэ
+ Roman', serif;">''Ж ж''</span> || {{lang|ru|жэ}}<br/>{{IPA|ru|ʐɛ|| Russian Ж pronunciation.ogg}} || {{lang|ru-petr1708|живѣте}}<br/>{{IPA|[ʐɨˈvʲetʲɪ]}}{{sfn|Ushakov|1935|p=863|loc="живете"}}{{refn|gr
 ```
 
 ### u30-i-type-5
@@ -3166,16 +3166,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t19e-u30-letter-З` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:86`
+- MATCH · `prov-t19e-u30-letter-З` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:86` · selection · literal
 
 ```text
-З
+! style="text-align: center;" | <big>{{lang|ru|[[З]]з}}</big>
 ```
 
-- `prov-u30-recall-form-5` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:87`
+- MATCH · `prov-u30-recall-form-5` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:87` · selection · literal
 
 ```text
-зэ
+e="font-family: 'Times New Roman', serif;">''З з''</span> || {{lang|ru|зэ}}<br/>{{IPA|ru|zɛ|}} {{Respell|ze/zeh}}|| {{lang|ru-petr1708|земля}}<br/>{{IPA|[zʲɪˈmlʲa]}} || {{IPAblink|z}} or {{IPA|[zʲ]}} 
 ```
 
 ### u30-i-type-6
@@ -3216,16 +3216,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t19e-u30-letter-К` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:98`
+- MATCH · `prov-t19e-u30-letter-К` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:98` · selection · literal
 
 ```text
-К
+! style="text-align: center;" | <big>{{lang|ru|[[К]]к}}</big>
 ```
 
-- `prov-u30-recall-form-6` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:99`
+- MATCH · `prov-u30-recall-form-6` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:99` · selection · literal
 
 ```text
-ка
+invert]] || <span style="font-family: 'Times New Roman', serif;">''К к''</span> || {{lang|ru|ка}}<br/>{{IPA|ru|ka|}} || {{lang|ru-petr1708|како}}<br/>{{IPA|[ˈkakə]}} || {{IPAblink|k}} or {{IPA|[kʲ]}} 
 ```
 
 ### u30-i-type-7
@@ -3266,16 +3266,16 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t19e-u30-letter-Л` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:102`
+- MATCH · `prov-t19e-u30-letter-Л` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:102` · selection · literal
 
 ```text
-Л
+! style="text-align: center;" | <big>{{lang|ru|[[Л]]л}}{{ref|El|‡}}</big>
 ```
 
-- `prov-u30-recall-form-7` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:103`
+- MATCH · `prov-u30-recall-form-7` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:103` · selection · literal
 
 ```text
-эль
+nvert]] || <span style="font-family: 'Times New Roman', serif;">''Л л''</span> || {{lang|ru|эль}}<br/>{{IPA|ru|ɛlʲ|}} || {{lang|ru-petr1708|люди}}<br/>{{IPA|[ˈlʲʉdʲɪ]}} || {{IPA|[ɫ]}} or {{IPA|[lʲ]}} 
 ```
 
 ### u30-i-address-marks-1
@@ -3346,10 +3346,10 @@ The lines are marked with abbreviations. This label glosses the first mark in th
 
 #### Russian source spans
 
-- `prov-ex-u30-address-marks-1-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-ex-u30-address-marks-1-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул. Петрова, д. 14, кв. 15
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
 ### u30-i-address-marks-2
@@ -3420,10 +3420,10 @@ The lines are marked with abbreviations. This label is the gloss written for the
 
 #### Russian source spans
 
-- `prov-ex-u30-address-marks-2-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153`
+- MATCH · `prov-ex-u30-address-marks-2-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153` · selection · literal
 
 ```text
-д.
+The lines are marked with abbreviations:  г. (город - city), ул.  (улица - street), д. (дом - building) or бл. (блок - blok), кв. (квартира - apartment) or ап. (апартамент - apartment):
 ```
 
 ### u30-i-abbreviation-1
@@ -3494,46 +3494,46 @@ The shown form belongs with sound abbreviations on a consonant, and both в МИ
 
 #### Russian source spans
 
-- `prov-ex-u30-abbreviation-4-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-4-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-в МИД
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
-- `prov-ex-u30-abbreviation-4-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-4-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-звуковые аббревиатуры на согласную
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
-- `prov-ex-u30-abbreviation-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-буквенные аббревиатуры и звуковые аббревиатуры на гласную
+ии на согласную (''Гринберг'', ''Засулич''); буквенные аббревиатуры и звуковые аббревиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемы
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u30-abbreviation-x-0` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
+
+```text
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
+```
+
+- SOURCE NOT FOUND · Record `prov-ex-u30-abbreviation-4-en`
 
 ```text
 СНГ, ЭВМ, ГАИ
 ```
 
-- `prov-ex-u30-abbreviation-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-гороно
+овые аббревиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работат
 ```
 
-- `prov-u30-abbreviation-x-0` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-5-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-названия населённых пунктов
-```
-
-- `prov-ex-u30-abbreviation-5-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
-
-```text
-в МИДе
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
 ### u30-i-abbreviation-2
@@ -3604,34 +3604,34 @@ The line names сложносокращённые слова as its own category
 
 #### Russian source spans
 
-- `prov-ex-u30-abbreviation-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-гороно
+овые аббревиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работат
 ```
 
-- `prov-ex-u30-abbreviation-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-буквенные аббревиатуры и звуковые аббревиатуры на гласную
+ии на согласную (''Гринберг'', ''Засулич''); буквенные аббревиатуры и звуковые аббревиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемы
 ```
 
-- `prov-ex-u30-abbreviation-4-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-ex-u30-abbreviation-4-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-звуковые аббревиатуры на согласную
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
-- `prov-u30-abbreviation-x-2` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-u30-abbreviation-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-в МИД и в МИДе
+евиатуры на гласную (СНГ, ЭВМ, ГАИ, гороно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и
 ```
 
-- `prov-u30-abbreviation-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319`
+- MATCH · `prov-u30-abbreviation-x-2` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:319` · selection · literal
 
 ```text
-сложносокращённые слова
+роно); сложносокращённые слова типа ''завкафедрой'', ''комроты''. Как склоняемые и несклоняемые употребляются звуковые аббревиатуры на согласную (работать в МИД и в МИДе) и названия населённых пунктов
 ```
 
 ### u30-i-particle-1
@@ -3690,40 +3690,40 @@ The line assigns Повелительное наклонение to Пусть �
 
 #### Russian source spans
 
-- `prov-ex-u30-particle-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-читал бы
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-предположительность или возможность
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Повелительное наклонение
+Повелительное наклонение может быть выражено также при помощи частиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'
 ```
 
-- `prov-ex-u30-particle-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Пусть он читает
+мощи частиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность д
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-ex-u30-particle-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Да будет мир
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-u30-particle-rem` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-u30-particle-rem` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-предположительность или возможность действия
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
 ### u30-i-particle-2
@@ -3782,40 +3782,40 @@ The line assigns предположительность или возможно�
 
 #### Russian source spans
 
-- `prov-ex-u30-particle-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Да будет мир!
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Повелительное наклонение
+Повелительное наклонение может быть выражено также при помощи частиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'
 ```
 
-- `prov-ex-u30-particle-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-предположительность или возможность
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-читал бы
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-читали бы
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
-- `prov-ex-u30-particle-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901`
+- MATCH · `prov-ex-u30-particle-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:901` · selection · literal
 
 ```text
-Да будет мир
+стиц ''пусть (пускай)'' или ''да'': ''Пусть он читает''; ''Да будет мир!''. Формы сослагательного наклонения (''читал бы'', ''читали бы'' и т. д.) выражают предположительность или возможность действия
 ```
 
 ### u30-i-capstone-1
@@ -3874,22 +3874,22 @@ The story says she несла́ большу́ю ку́клу, and then everyone
 
 #### Russian source spans
 
-- `prov-ex-u30-capstone-1-ru` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-1-ru` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-несла́ большу́ю ку́клу
+щё что-нибу́дь живо́е, и пусти́ли его́. Соба́ка побежа́ла в дом и ско́ро вы́бежала с чем-то в зуба́х. Когда́ наро́д рассмотре́л то, что она́ несла́, то все расхохота́лись: она́ несла́ большу́ю ку́клу.
 ```
 
-- `prov-ex-u30-capstone-1-en` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-1-en` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-все расхохота́лись
+щё что-нибу́дь живо́е, и пусти́ли его́. Соба́ка побежа́ла в дом и ско́ро вы́бежала с чем-то в зуба́х. Когда́ наро́д рассмотре́л то, что она́ несла́, то все расхохота́лись: она́ несла́ большу́ю ку́клу.
 ```
 
-- `prov-ex-u30-capstone-0-ru` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-0-ru` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-нёс де́вочку
+н вы́бежал из до́ма и в зуба́х за рубашо́нку нёс де́вочку. Мать бро́силась к до́чери и пла́кала от ра́дости, что дочь была́ жива́. Пожа́рные ласка́ли соба́ку и осма́тривали её - не обгоре́ла ли она́; 
 ```
 
 ### u30-i-capstone-2
@@ -3948,22 +3948,22 @@ The story says he нёс де́вочку and later she несла́ больш�
 
 #### Russian source spans
 
-- `prov-ex-u30-capstone-1-ru` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-1-ru` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-несла́ большу́ю ку́клу
+щё что-нибу́дь живо́е, и пусти́ли его́. Соба́ка побежа́ла в дом и ско́ро вы́бежала с чем-то в зуба́х. Когда́ наро́д рассмотре́л то, что она́ несла́, то все расхохота́лись: она́ несла́ большу́ю ку́клу.
 ```
 
-- `prov-ex-u30-capstone-0-ru` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-0-ru` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-нёс де́вочку
+н вы́бежал из до́ма и в зуба́х за рубашо́нку нёс де́вочку. Мать бро́силась к до́чери и пла́кала от ра́дости, что дочь была́ жива́. Пожа́рные ласка́ли соба́ку и осма́тривали её - не обгоре́ла ли она́; 
 ```
 
-- `prov-ex-u30-capstone-1-en` · `catalog/sources/readyrussian/reading5.html:87`
+- MATCH · `prov-ex-u30-capstone-1-en` · `catalog/sources/readyrussian/reading5.html:87` · readyrussian text extraction · literal
 
 ```text
-все расхохота́лись
+щё что-нибу́дь живо́е, и пусти́ли его́. Соба́ка побежа́ла в дом и ско́ро вы́бежала с чем-то в зуба́х. Когда́ наро́д рассмотре́л то, что она́ несла́, то все расхохота́лись: она́ несла́ большу́ю ку́клу.
 ```
 
 ### u30-i-dictionary-1
@@ -4034,16 +4034,16 @@ on the table
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-14`
+- MATCH · `prov-d7b-u30-057` · `catalog/sources/units-3-5/wikibooks/prepositions-4446858.txt:134` · selection · literal
 
 ```text
-на столе
+;Ваза стоит на столе. :The vase stands on the table.
 ```
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-46`
+- MATCH · `prov-t19e-u30-sel-00` · `catalog/sources/units-3-5/wikibooks/prepositions-4446858.txt:135` · selection · literal
 
 ```text
-Книга и вещи лежат на столе
+;Книга и вещи лежат на столе. :The book and the things are lying on the table.
 ```
 
 ### u30-i-dictionary-2
@@ -4114,28 +4114,28 @@ stand
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-20`
+- MATCH · `prov-d7b-u30-055` · `catalog/sources/units-3-5/wikibooks/prepositions-4446858.txt:134` · selection · literal
 
 ```text
-стоит
+;Ваза стоит на столе. :The vase stands on the table.
 ```
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-54`
+- MATCH · `prov-d7b-u30-057` · `catalog/sources/units-3-5/wikibooks/prepositions-4446858.txt:134` · selection · literal
 
 ```text
-Ваза стоит на столе
+;Ваза стоит на столе. :The vase stands on the table.
 ```
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-50`
+- MATCH · `prov-d7b-u30-054` · `catalog/sources/units-3-5/openrussian/verbs.csv:11` · selection · OpenRussian stress apostrophe
 
 ```text
-стою́
+ halten, anhalten, andauern, sein, herrschen; einstehen, eintreten für, sich einsetzen für	imperfective	постоять	сто'й	сто'йте	стоя'л	стоя'ла	стоя'ло	стоя'ли	стою'	стои'шь	стои'т	стои'м	стои'те	стоя'т
 ```
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-52`
+- MATCH · `prov-d7b-u30-056` · `catalog/sources/units-3-5/openrussian/verbs.csv:11` · selection · OpenRussian stress apostrophe
 
 ```text
-стоя́л
+стоять	стоя'ть	stand	stehen, halten, anhalten, andauern, sein, herrschen; einstehen, eintreten für, sich einsetzen für	imperfective	постоять	сто'й	сто'йте	стоя'л	стоя'ла	стоя'ло	стоя'ли	стою'	стои'шь	
 ```
 
 ### u30-i-dictionary-3
@@ -4206,16 +4206,16 @@ table
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-24`
+- MATCH · `prov-t19e-u30-sel-00` · `catalog/sources/units-3-5/wikibooks/prepositions-4446858.txt:135` · selection · literal
 
 ```text
-Книга и вещи лежат на столе.
+;Книга и вещи лежат на столе. :The book and the things are lying on the table.
 ```
 
-- SOURCE NOT FOUND · Record `prov-obj-u30-dictionary-24`
+- MATCH · `prov-t19e-u30-sel-00` · `catalog/sources/units-3-5/wikibooks/prepositions-4446858.txt:135` · selection · literal
 
 ```text
-Книга и вещи лежат на столе
+;Книга и вещи лежат на столе. :The book and the things are lying on the table.
 ```
 
 ### u30-g-letter-names-0
@@ -4286,10 +4286,10 @@ Optional reference lookup only. This label is the respelling beside the shown na
 
 #### Russian source spans
 
-- `prov-u30-reference-prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54`
+- MATCH · `prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-а
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
 ### u30-i-letter-names-1
@@ -4360,10 +4360,10 @@ Optional reference lookup only. This label is the respelling beside the shown na
 
 #### Russian source spans
 
-- `prov-u30-reference-prov-ex-u30-letter-names-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59`
+- MATCH · `prov-ex-u30-letter-names-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-бэ
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
 ### u30-i-letter-names-2
@@ -4434,10 +4434,10 @@ Optional reference lookup only. This equivalent is written with the shown name. 
 
 #### Russian source spans
 
-- `prov-u30-reference-prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54`
+- MATCH · `prov-ex-u30-letter-names-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:54` · selection · literal
 
 ```text
-а
+! style="text-align: center;" | <big>{{lang|ru|[[А]]а}}</big>
 ```
 
 ### u30-g-abbrev-examples-0
@@ -4508,10 +4508,10 @@ Optional reference-table literacy only. The line lists these examples under Abbr
 
 #### Russian source spans
 
-- `prov-u30-reference-prov-ex-u30-abbrev-examples-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:239`
+- MATCH · `prov-ex-u30-abbrev-examples-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:239` · selection · literal
 
 ```text
-СССР
+** СССР ([ɛs ɛs ɛs ˈɛr] "USSR", masculine);
 ```
 
 ### u30-i-abbrev-examples-1
@@ -4582,10 +4582,10 @@ Optional reference-table literacy only. The line lists these examples under Abbr
 
 #### Russian source spans
 
-- `prov-u30-reference-prov-ex-u30-abbrev-examples-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:240`
+- MATCH · `prov-ex-u30-abbrev-examples-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:240` · selection · literal
 
 ```text
-США
+** США ([sɛ ʂɛ ˈa] or [sɨ ʂ(ɨ) ˈa], "USA", plural).
 ```
 
 ### u30-i-abbrev-examples-2
@@ -4656,10 +4656,10 @@ Optional reference-table literacy only. The line lists these examples under Abbr
 
 #### Russian source spans
 
-- `prov-u30-reference-prov-ex-u30-abbrev-examples-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:239`
+- MATCH · `prov-ex-u30-abbrev-examples-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:239` · selection · literal
 
 ```text
-СССР
+** СССР ([ɛs ɛs ɛs ˈɛr] "USSR", masculine);
 ```
 
 ## 4. A2-24 placement

@@ -1339,10 +1339,10 @@ Passive past participles: сде́ланный has the supplied meaning done/mad
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-0-ru`
+- MATCH · `prov-ex-u27-passive-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1960` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-сде́ланный
+:сде́ла'''нн'''ый – done/made
 ```
 
 ### u27-g-present-passive-0
@@ -1413,10 +1413,10 @@ being discussed
 
 #### Russian source spans
 
-- `prov-ex-u27-present-passive-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882`
+- MATCH · `prov-ex-u27-present-passive-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882` · selection · literal
 
 ```text
-обсужда́емый
+:обсужда́емый (full form), обсужда́ем (short form) – being discussed ''or'' able to be discussed;
 ```
 
 ### u27-g-stress-1
@@ -1487,28 +1487,28 @@ The present passive form is оставля́емый.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-g-stress-1-0`
+- MATCH · `prov-u27-present-passive-x-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1887` · selection · literal
 
 ```text
-оставля́ть
+| оставля́ть (to leave) – оставля́'''ем''' (we leave) – оставля́'''ем'''ый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-g-stress-1-1`
+- MATCH · `prov-ex-u27-stress-ref-0-ru` · `catalog/sources/units-26-30/wiktionary/ostavlyaemyj-74231596.txt:4` · selection · literal
 
 ```text
-оставля́емый
+* {{ru-IPA|оставля́емый}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-g-stress-1-2`
+- MATCH · `prov-ex-u27-present-passive-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882` · selection · literal
 
 ```text
-обсужда́емый
+:обсужда́емый (full form), обсужда́ем (short form) – being discussed ''or'' able to be discussed;
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-g-stress-1-3`
+- MATCH · `prov-ex-u27-passive-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1965` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-напи́санный
+| написа́ть ''(to write)'' – напи́са'''нн'''ый (written) / напи́са'''н''' (short form)
 ```
 
 ### u27-g-comp-1
@@ -1579,10 +1579,10 @@ Ivan is the writer.
 
 #### Russian source spans
 
-- `prov-t19b-obj-u27-comprehension-c14c3c21` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44`
+- MATCH · `prov-t19b-obj-u27-comprehension-c14c3c21` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44` · selection · literal
 
 ```text
-письмо написано Иваном
+logical subject of passive clause: {{lang|ru|письмо написано Иваном}} – 'the letter was written by Ivan
 ```
 
 ### u27-g-stress-past
@@ -1653,28 +1653,28 @@ The written form shown here is напи́санный.
 
 #### Russian source spans
 
-- `prov-t19b-cue-u27-g-stress-past` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:9`
+- MATCH · `prov-t19b-cue-u27-g-stress-past` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:9` · t19b attested selection · literal
 
 ```text
-написа́ть
+# {{participle of|ru|написа́ть||past|pass|pfv}}
 ```
 
-- `prov-t19b-answer-u27-g-stress-past` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:4`
+- MATCH · `prov-t19b-answer-u27-g-stress-past` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:4` · selection · literal
 
 ```text
-напи́санный
+* {{ru-IPA|напи́санный}}
 ```
 
-- `prov-t19b-opt-u27-g-stress-past-fa8af507` · `catalog/sources/units-26-30/wiktionary/prochitannyj-74232159.txt:4`
+- MATCH · `prov-t19b-opt-u27-g-stress-past-fa8af507` · `catalog/sources/units-26-30/wiktionary/prochitannyj-74232159.txt:4` · selection · literal
 
 ```text
-прочи́танный
+* {{ru-IPA|прочи́танный}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-t19b-opt-u27-g-stress-past-c25c0203`
+- MATCH · `prov-t19b-opt-u27-g-stress-past-c25c0203` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1960` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-сде́ланный
+:сде́ла'''нн'''ый – done/made
 ```
 
 ### u27-i-type-done
@@ -1715,10 +1715,10 @@ The form is сде́ланный.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-0-ru`
+- MATCH · `prov-ex-u27-passive-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1960` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-сде́ланный
+:сде́ла'''нн'''ый – done/made
 ```
 
 ### u27-i-type-written
@@ -1759,10 +1759,10 @@ The form is напи́санный.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-1-ru`
+- MATCH · `prov-ex-u27-passive-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1965` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-напи́санный
+| написа́ть ''(to write)'' – напи́са'''нн'''ый (written) / напи́са'''н''' (short form)
 ```
 
 ### u27-i-type-killed
@@ -1803,10 +1803,10 @@ The form is уби́тый.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-2-ru`
+- MATCH · `prov-ex-u27-passive-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1969` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-уби́тый
+| уби́ть ''(to kill)'' – уби́'''т'''ый (killed) / уби́'''т''' (short form)
 ```
 
 ### u27-i-type-short
@@ -1847,10 +1847,10 @@ The form is напи́сан.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-3-ru`
+- MATCH · `prov-ex-u27-passive-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1965` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-напи́сан
+| написа́ть ''(to write)'' – напи́са'''нн'''ый (written) / напи́са'''н''' (short form)
 ```
 
 ### u27-i-type-read
@@ -1891,10 +1891,10 @@ The form is прочи́танный.
 
 #### Russian source spans
 
-- `prov-t19b-obj-u27-passive-fa8af507` · `catalog/sources/units-26-30/wiktionary/prochitannyj-74232159.txt:4`
+- MATCH · `prov-t19b-obj-u27-passive-fa8af507` · `catalog/sources/units-26-30/wiktionary/prochitannyj-74232159.txt:4` · selection · literal
 
 ```text
-прочи́танный
+* {{ru-IPA|прочи́танный}}
 ```
 
 ### u27-i-type-ivan
@@ -1935,10 +1935,10 @@ The form is письмо написано Иваном.
 
 #### Russian source spans
 
-- `prov-ex-u27-passive-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44`
+- MATCH · `prov-ex-u27-passive-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44` · selection · literal
 
 ```text
-письмо написано Иваном
+logical subject of passive clause: {{lang|ru|письмо написано Иваном}} – 'the letter was written by Ivan
 ```
 
 ### u27-i-type-fem
@@ -1979,10 +1979,10 @@ The form is напи́санная.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19b-extract-437fde77`
+- MATCH · `prov-t19b-extract-437fde77` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1981` · selection · htmlVisible
 
 ```text
-напи́санная
+| напи́са<span style="color: #005500;">нн</span><span style="color: #0000BB;">ая</span>|| напи́са<span style="color: #005500;">н</span><span style="color: #0000BB;">а</span>
 ```
 
 ### u27-i-type-neut
@@ -2023,10 +2023,10 @@ The form is напи́санное.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19b-extract-9e75302f`
+- MATCH · `prov-t19b-extract-9e75302f` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1984` · selection · htmlVisible
 
 ```text
-напи́санное
+| напи́са<span style="color: #005500;">нн</span><span style="color: #0000BB;">ое</span>|| напи́са<span style="color: #005500;">н</span><span style="color: #0000BB;">о</span>
 ```
 
 ### u27-i-type-plur
@@ -2067,10 +2067,10 @@ The form is напи́санные.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19b-extract-ecec8791`
+- MATCH · `prov-t19b-extract-ecec8791` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1987` · selection · htmlVisible
 
 ```text
-напи́санные
+| напи́са<span style="color: #005500;">нн</span><span style="color: #0000BB;">ые</span>|| напи́са<span style="color: #005500;">н</span><span style="color: #0000BB;">ы</span>
 ```
 
 ### u27-i-passive-1
@@ -2141,10 +2141,10 @@ Passive past participles: напи́санный has the supplied meaning writte
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-1-ru`
+- MATCH · `prov-ex-u27-passive-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1965` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-напи́санный
+| написа́ть ''(to write)'' – напи́са'''нн'''ый (written) / напи́са'''н''' (short form)
 ```
 
 ### u27-i-passive-2
@@ -2215,10 +2215,10 @@ Passive past participles: уби́тый has the supplied meaning killed. It des
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-passive-2-ru`
+- MATCH · `prov-ex-u27-passive-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1969` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-уби́тый
+| уби́ть ''(to kill)'' – уби́'''т'''ый (killed) / уби́'''т''' (short form)
 ```
 
 ### u27-i-present-passive-1
@@ -2289,10 +2289,10 @@ we leave
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u27-present-passive-1-ru`
+- MATCH · `prov-ex-u27-present-passive-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1887` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-оставля́ем
+| оставля́ть (to leave) – оставля́'''ем''' (we leave) – оставля́'''ем'''ый
 ```
 
 ### u27-i-present-passive-2
@@ -2363,10 +2363,10 @@ to leave
 
 #### Russian source spans
 
-- `prov-u27-present-passive-x-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1887`
+- MATCH · `prov-u27-present-passive-x-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1887` · selection · literal
 
 ```text
-оставля́ть
+| оставля́ть (to leave) – оставля́'''ем''' (we leave) – оставля́'''ем'''ый
 ```
 
 ### u27-i-stress-1
@@ -2437,28 +2437,28 @@ The present passive form is обсужда́емый.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-i-stress-1-0`
+- MATCH · `prov-d7b-u27-045` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1881` · selection · literal
 
 ```text
-обсужда́ть
+:обсужда́ть – to discuss;
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-i-stress-1-1`
+- MATCH · `prov-ex-u27-present-passive-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882` · selection · literal
 
 ```text
-обсужда́емый
+:обсужда́емый (full form), обсужда́ем (short form) – being discussed ''or'' able to be discussed;
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-i-stress-1-2`
+- MATCH · `prov-ex-u27-stress-ref-0-ru` · `catalog/sources/units-26-30/wiktionary/ostavlyaemyj-74231596.txt:4` · selection · literal
 
 ```text
-оставля́емый
+* {{ru-IPA|оставля́емый}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-t19f2-u27-i-stress-1-3`
+- MATCH · `prov-ex-u27-passive-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1965` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-напи́санный
+| написа́ть ''(to write)'' – напи́са'''нн'''ый (written) / напи́са'''н''' (short form)
 ```
 
 ### u27-i-comp-1
@@ -2529,10 +2529,10 @@ Ivan is the writer. The sentence does not name the reader.
 
 #### Russian source spans
 
-- `prov-t19b-obj-u27-comprehension-c14c3c21` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44`
+- MATCH · `prov-t19b-obj-u27-comprehension-c14c3c21` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44` · selection · literal
 
 ```text
-письмо написано Иваном
+logical subject of passive clause: {{lang|ru|письмо написано Иваном}} – 'the letter was written by Ivan
 ```
 
 ### u27-i-comp-2
@@ -2603,10 +2603,10 @@ The reader is not named. The sentence does not name the reader. It does not iden
 
 #### Russian source spans
 
-- `prov-t19b-extract-0bb6aef3` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:86`
+- MATCH · `prov-t19b-extract-0bb6aef3` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:86` · selection · literal
 
 ```text
-книга прочитана
+ния страдательных форм прошедшего времени: ''книга прочитана'' ([[перфект]] настоящего времени), ''дом был построен'' ([[перфект]] прошедшего времени)<ref>{{книга|автор=Князев Ю.П.|заглавие=Грамматиче
 ```
 
 ### u27-i-comp-3
@@ -2677,10 +2677,10 @@ The book had been read. The book had been read. The sentence does not name the r
 
 #### Russian source spans
 
-- `prov-t19b-extract-0bb6aef3` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:86`
+- MATCH · `prov-t19b-extract-0bb6aef3` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:86` · selection · literal
 
 ```text
-книга прочитана
+ния страдательных форм прошедшего времени: ''книга прочитана'' ([[перфект]] настоящего времени), ''дом был построен'' ([[перфект]] прошедшего времени)<ref>{{книга|автор=Князев Ю.П.|заглавие=Грамматиче
 ```
 
 ### u27-i-stress-2
@@ -2751,22 +2751,22 @@ The example has stress on its first syllable. Which choice has stress on the sec
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19b-opt-u27-i-stress-2-c25c0203`
+- MATCH · `prov-t19b-opt-u27-i-stress-2-c25c0203` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1960` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-сде́ланный
+:сде́ла'''нн'''ый – done/made
 ```
 
-- `prov-t19b-stress-span` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:4`
+- MATCH · `prov-t19b-stress-span` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:4` · selection · literal
 
 ```text
-напи́санный
+* {{ru-IPA|напи́санный}}
 ```
 
-- `prov-af1b-stress-2-third` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882`
+- MATCH · `prov-af1b-stress-2-third` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882` · selection · literal
 
 ```text
-обсужда́емый
+:обсужда́емый (full form), обсужда́ем (short form) – being discussed ''or'' able to be discussed;
 ```
 
 ### u27-i-stress-3
@@ -2837,22 +2837,22 @@ The example has stress on its first syllable. Which choice has stress on the sec
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19b-opt-u27-i-stress-3-c25c0203`
+- MATCH · `prov-t19b-opt-u27-i-stress-3-c25c0203` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1960` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-сде́ланный
+:сде́ла'''нн'''ый – done/made
 ```
 
-- `prov-t19b-answer-u27-i-stress-3` · `catalog/sources/units-26-30/wiktionary/prochitannyj-74232159.txt:4`
+- MATCH · `prov-t19b-answer-u27-i-stress-3` · `catalog/sources/units-26-30/wiktionary/prochitannyj-74232159.txt:4` · selection · literal
 
 ```text
-прочи́танный
+* {{ru-IPA|прочи́танный}}
 ```
 
-- `prov-af1b-stress-3-third` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882`
+- MATCH · `prov-af1b-stress-3-third` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882` · selection · literal
 
 ```text
-обсужда́емый
+:обсужда́емый (full form), обсужда́ем (short form) – being discussed ''or'' able to be discussed;
 ```
 
 ### u27-i-stress-first
@@ -2923,22 +2923,22 @@ The example has stress on its second syllable. Which choice has stress on the fi
 
 #### Russian source spans
 
-- `prov-af1b-stress-first-2` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:4`
+- MATCH · `prov-af1b-stress-first-2` · `catalog/sources/units-26-30/wiktionary/napisannyj-74228228.txt:4` · selection · literal
 
 ```text
-напи́санный
+* {{ru-IPA|напи́санный}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-af1b-stress-first-1`
+- MATCH · `prov-af1b-stress-first-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1960` · wikimedia emphasis formatting · Wikibooks emphasis
 
 ```text
-сде́ланный
+:сде́ла'''нн'''ый – done/made
 ```
 
-- `prov-af1b-stress-first-3` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882`
+- MATCH · `prov-af1b-stress-first-3` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1882` · selection · literal
 
 ```text
-обсужда́емый
+:обсужда́емый (full form), обсужда́ем (short form) – being discussed ''or'' able to be discussed;
 ```
 
 ## 4. A2-24 placement

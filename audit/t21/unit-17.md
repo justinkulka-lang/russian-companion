@@ -3231,28 +3231,28 @@ Which form is the first ordinal?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-ordinals-1-ru`
+- MATCH · `prov-ex-u17-ordinals-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:142` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-второ́й
+# втор'''о'''й, втор'''а'''я, втор'''о'''е
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-ordinals-0-ru`
+- MATCH · `prov-ex-u17-ordinals-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:141` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-пе́рвый
+# п'''е'''рвый, п'''е'''рвая, п'''е'''рвое
 ```
 
-- `prov-t17b-u17-g726-ordinals` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-ex-u17-ordinals-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:143` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-тре́тий
+# тр'''е'''тий, тр'''е'''тья, тр'''е'''тье
 ```
 
-- `prov-t17b-u17-g729-ordinals` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-u17-ordinals-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:144` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-четвёртый
+# четв'''ё'''ртый
 ```
 
 ### u17-g-hours-0
@@ -3311,22 +3311,22 @@ Which phrase means one hour?
 
 #### Russian source spans
 
-- `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110`
+- MATCH · `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110` · selection · literal
 
 ```text
-два часа
+* два часа
 ```
 
-- `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
-- `prov-ex-u17-hours-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111`
+- MATCH · `prov-ex-u17-hours-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111` · selection · literal
 
 ```text
-пять часов
+* пять часов 
 ```
 
 ### u17-g-years-0
@@ -3385,22 +3385,22 @@ Which phrase means one year?
 
 #### Russian source spans
 
-- `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118`
+- MATCH · `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118` · selection · literal
 
 ```text
-два года
+* два года
 ```
 
-- `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117`
+- MATCH · `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117` · selection · literal
 
 ```text
-один год
+* один год
 ```
 
-- `prov-ex-u17-years-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121`
+- MATCH · `prov-ex-u17-years-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121` · selection · literal
 
 ```text
-пять лет
+* пять лет
 ```
 
 ### u17-g-minutes-0
@@ -3459,22 +3459,22 @@ Which phrase means one minute?
 
 #### Russian source spans
 
-- `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127`
+- MATCH · `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127` · selection · literal
 
 ```text
-две минуты
+* две минуты
 ```
 
-- `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126`
+- MATCH · `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126` · selection · literal
 
 ```text
-одна минута
+* одна минута
 ```
 
-- `prov-ex-u17-minutes-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130`
+- MATCH · `prov-ex-u17-minutes-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130` · selection · literal
 
 ```text
-пять минут
+* пять минут
 ```
 
 ### u17-g-age-0
@@ -3545,10 +3545,10 @@ I am 20 years old
 
 #### Russian source spans
 
-- `prov-ex-u17-age-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:38`
+- MATCH · `prov-ex-u17-age-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:38` · selection · literal
 
 ```text
-мне двадцать лет
+age statements: {{lang|ru|мне двадцать лет}} – 'I am 20 (years old)', lit. 'to_me (is) 20 years
 ```
 
 ### u17-g-weekdays-0
@@ -3619,10 +3619,10 @@ Monday
 
 #### Russian source spans
 
-- `prov-ex-u17-weekdays-0-ru` · `catalog/sources/units-16-20/wikibooks/days-3594124.txt:23`
+- MATCH · `prov-ex-u17-weekdays-0-ru` · `catalog/sources/units-16-20/wikibooks/days-3594124.txt:23` · selection · literal
 
 ```text
-понедельник
+| понедельник || noun || Monday || ponyedyél'nik
 ```
 
 ### u17-g-months-0
@@ -3693,10 +3693,10 @@ January
 
 #### Russian source spans
 
-- `prov-ex-u17-months-0-ru` · `catalog/sources/units-16-20/wikibooks/months-4376719.txt:19`
+- MATCH · `prov-ex-u17-months-0-ru` · `catalog/sources/units-16-20/wikibooks/months-4376719.txt:19` · selection · literal
 
 ```text
-Январь
+| Январь || January || Yanvár'
 ```
 
 ### u17-g-question-apple
@@ -3767,22 +3767,22 @@ Asks which apple belongs to the speaker.
 
 #### Russian source spans
 
-- `prov-u17-question-native-apple-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-u17-question-native-apple-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое яблоко моё?
+:Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
-- `prov-u17-question-native-apple-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168`
+- MATCH · `prov-u17-question-native-apple-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:168` · selection · literal
 
 ```text
-Которое яблоко моё
+:Which apple is mine? - '''Которое яблоко моё?'''
 ```
 
-- `prov-u17-question-native-clock-word` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:167`
+- MATCH · `prov-u17-question-native-clock-word` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:167` · selection · literal
 
 ```text
-который
+The primary meaning is simply 'which one?', though '''который''' is also used to ask about one particular thing in a sequence of similar things.
 ```
 
 ### u17-g-clock-answers-0
@@ -3853,10 +3853,10 @@ What does the shown form mean in English?
 
 #### Russian source spans
 
-- `prov-ex-u17-clock-answers-0-ru` · `catalog/sources/units-16-20/wikipedia/date-time-country-1366690592.txt:41`
+- MATCH · `prov-ex-u17-clock-answers-0-ru` · `catalog/sources/units-16-20/wikipedia/date-time-country-1366690592.txt:41` · selection · literal
 
 ```text
-четверть восьмого
+uses the same convention: ''четверть восьмого'' ("quarter of the eighth hour"), ''полвосьмого'' ("half of eight"), ''без четверти восемь'' ("eight without a quarter") meaning 7:15, 7:30, 7:45 respecti
 ```
 
 ### u17-g-clock-reading-0
@@ -3927,16 +3927,16 @@ Which English option gives the time in this example?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-0-ru`
+- MATCH · `prov-ex-u17-quarter-hour-0-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:224` · pressbooks markup selection · htmlVisible
 
 ```text
-Концерт начинается в шесть часов.
+<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-0-ru`
+- MATCH · `prov-ex-u17-quarter-hour-0-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:224` · pressbooks markup selection · htmlVisible
 
 ```text
-Концерт начинается в шесть часов
+<p>Концерт начинается <strong>в шесть часов</strong>. (18.00)<br>
 ```
 
 ### u17-g-clock-productive-0
@@ -3995,16 +3995,16 @@ In Russian we can state the number of minutes into the hour which is in progress
 
 #### Russian source spans
 
-- `prov-ex-u17-clock-productive-0-ru` · `catalog/sources/readyrussian/grammar20.html:127`
+- MATCH · `prov-ex-u17-clock-productive-0-ru` · `catalog/sources/readyrussian/grammar20.html:127` · readyrussian text extraction · literal
 
 ```text
-в пятнадцать минут второго
+<p class="P13"><span class="T6" lang="ru">в пятнадцать минут второго</span>—at the fifteenth minute of the second [hour]</p>
 ```
 
-- `prov-u17-clock-productive-x-3` · `catalog/sources/readyrussian/grammar20.html:126`
+- MATCH · `prov-u17-clock-productive-x-3` · `catalog/sources/readyrussian/grammar20.html:126` · readyrussian text extraction · literal
 
 ```text
-в час пятнадцать минут
+<p class="P13"><span class="T6" lang="ru">в час пятнадцать минут</span>—at [one] hour fifteen minutes</p>
 ```
 
 ### u17-g-calendar-date-0
@@ -4075,16 +4075,16 @@ year, the abbreviation
 
 #### Russian source spans
 
-- `prov-ex-u17-calendar-date-1-ru-r1` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10`
+- MATCH · `prov-ex-u17-calendar-date-1-ru-r1` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10` · selection · literal
 
 ```text
-г
+e expanded form (for example "{{lang|ru|28 августа 2017 г.}}"); the trailing "г" is short for "года" (''goda'', "of the year"). Coincidentally, in Polish the word for year is "rok", so a similar date 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-repair-17-10752`
+- MATCH · `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10` · selection · literal
 
 ```text
-г.
+form (for example "{{lang|ru|28 августа 2017 г.}}"); the trailing "г" is short for "года" (''goda'', "of the year"). Coincidentally, in Polish the word for year is "rok", so a similar date format is u
 ```
 
 ### u17-i-dictation
@@ -4121,10 +4121,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u17-dictation` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-t14a1-u17-dictation` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-час
+What time is it? - '''Который час?'''
 ```
 
 ### u17-i-ordinals-1
@@ -4195,28 +4195,28 @@ Which form is the second ordinal?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-ordinals-0-ru`
+- MATCH · `prov-ex-u17-ordinals-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:141` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-пе́рвый
+# п'''е'''рвый, п'''е'''рвая, п'''е'''рвое
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-ordinals-1-ru`
+- MATCH · `prov-ex-u17-ordinals-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:142` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-второ́й
+# втор'''о'''й, втор'''а'''я, втор'''о'''е
 ```
 
-- `prov-t17b-u17-g726-ordinals` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-ex-u17-ordinals-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:143` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-тре́тий
+# тр'''е'''тий, тр'''е'''тья, тр'''е'''тье
 ```
 
-- `prov-t17b-u17-g729-ordinals` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-u17-ordinals-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:144` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-четвёртый
+# четв'''ё'''ртый
 ```
 
 ### u17-i-ordinals-2
@@ -4287,28 +4287,28 @@ Which form is the third ordinal?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-ordinals-0-ru`
+- MATCH · `prov-ex-u17-ordinals-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:141` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-пе́рвый
+# п'''е'''рвый, п'''е'''рвая, п'''е'''рвое
 ```
 
-- `prov-t17b-u17-g726-ordinals` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-ex-u17-ordinals-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:143` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-тре́тий
+# тр'''е'''тий, тр'''е'''тья, тр'''е'''тье
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-ordinals-1-ru`
+- MATCH · `prov-ex-u17-ordinals-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:142` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-второ́й
+# втор'''о'''й, втор'''а'''я, втор'''о'''е
 ```
 
-- `prov-t17b-u17-g729-ordinals` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-u17-ordinals-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:144` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-четвёртый
+# четв'''ё'''ртый
 ```
 
 ### u17-i-type-pervyi
@@ -4349,16 +4349,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17b-u17-ad-db95939e-decl_m_nom`
+- MATCH · `prov-ex-u17-ordinals-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:143` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-тре́тий
+# тр'''е'''тий, тр'''е'''тья, тр'''е'''тье
 ```
 
-- SOURCE NOT FOUND · Record `prov-t17b-u17-ad-2f76d153-decl_m_nom`
+- MATCH · `prov-t17b-u17-ad-2f76d153-decl_m_nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:14` · formatting · OpenRussian stress apostrophe
 
 ```text
-пе́рвый
+пе'рвый
 ```
 
 ### u17-i-type-vtoroi
@@ -4399,16 +4399,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17b-u17-ad-db95939e-decl_m_nom`
+- MATCH · `prov-ex-u17-ordinals-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:143` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-тре́тий
+# тр'''е'''тий, тр'''е'''тья, тр'''е'''тье
 ```
 
-- SOURCE NOT FOUND · Record `prov-t17b-u17-ad-d0336bcd-decl_m_nom`
+- MATCH · `prov-t17b-u17-ad-d0336bcd-decl_m_nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:21` · formatting · OpenRussian stress apostrophe
 
 ```text
-второ́й
+второ'й
 ```
 
 ### u17-i-hours-1
@@ -4467,22 +4467,22 @@ Which phrase means two hours?
 
 #### Russian source spans
 
-- `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
-- `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110`
+- MATCH · `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110` · selection · literal
 
 ```text
-два часа
+* два часа
 ```
 
-- `prov-ex-u17-hours-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111`
+- MATCH · `prov-ex-u17-hours-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111` · selection · literal
 
 ```text
-пять часов
+* пять часов 
 ```
 
 ### u17-i-hours-2
@@ -4541,22 +4541,22 @@ Which phrase means five hours?
 
 #### Russian source spans
 
-- `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
-- `prov-ex-u17-hours-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111`
+- MATCH · `prov-ex-u17-hours-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111` · selection · literal
 
 ```text
-пять часов
+* пять часов 
 ```
 
-- `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110`
+- MATCH · `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110` · selection · literal
 
 ```text
-два часа
+* два часа
 ```
 
 ### u17-i-type-odin-chas
@@ -4597,16 +4597,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110`
+- MATCH · `prov-ex-u17-hours-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110` · selection · literal
 
 ```text
-два часа
+* два часа
 ```
 
-- `prov-ex-u17-hours-0-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-ex-u17-hours-0-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
 ### u17-i-type-dva-chasa
@@ -4647,16 +4647,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
-- `prov-ex-u17-hours-1-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110`
+- MATCH · `prov-ex-u17-hours-1-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110` · selection · literal
 
 ```text
-два часа
+* два часа
 ```
 
 ### u17-i-type-pyat-chasov
@@ -4697,16 +4697,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-ex-u17-hours-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
-- `prov-ex-u17-hours-2-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111`
+- MATCH · `prov-ex-u17-hours-2-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111` · selection · literal
 
 ```text
-пять часов
+* пять часов 
 ```
 
 ### u17-i-years-1
@@ -4765,22 +4765,22 @@ Which phrase means two years?
 
 #### Russian source spans
 
-- `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117`
+- MATCH · `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117` · selection · literal
 
 ```text
-один год
+* один год
 ```
 
-- `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118`
+- MATCH · `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118` · selection · literal
 
 ```text
-два года
+* два года
 ```
 
-- `prov-ex-u17-years-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121`
+- MATCH · `prov-ex-u17-years-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121` · selection · literal
 
 ```text
-пять лет
+* пять лет
 ```
 
 ### u17-i-years-2
@@ -4839,22 +4839,22 @@ Which phrase means five years?
 
 #### Russian source spans
 
-- `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117`
+- MATCH · `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117` · selection · literal
 
 ```text
-один год
+* один год
 ```
 
-- `prov-ex-u17-years-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121`
+- MATCH · `prov-ex-u17-years-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121` · selection · literal
 
 ```text
-пять лет
+* пять лет
 ```
 
-- `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118`
+- MATCH · `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118` · selection · literal
 
 ```text
-два года
+* два года
 ```
 
 ### u17-i-type-odin-god
@@ -4895,16 +4895,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118`
+- MATCH · `prov-ex-u17-years-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118` · selection · literal
 
 ```text
-два года
+* два года
 ```
 
-- `prov-ex-u17-years-0-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117`
+- MATCH · `prov-ex-u17-years-0-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117` · selection · literal
 
 ```text
-один год
+* один год
 ```
 
 ### u17-i-type-dva-goda
@@ -4945,16 +4945,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117`
+- MATCH · `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117` · selection · literal
 
 ```text
-один год
+* один год
 ```
 
-- `prov-ex-u17-years-1-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118`
+- MATCH · `prov-ex-u17-years-1-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:118` · selection · literal
 
 ```text
-два года
+* два года
 ```
 
 ### u17-i-type-pyat-let
@@ -4995,16 +4995,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117`
+- MATCH · `prov-ex-u17-years-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:117` · selection · literal
 
 ```text
-один год
+* один год
 ```
 
-- `prov-ex-u17-years-2-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121`
+- MATCH · `prov-ex-u17-years-2-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121` · selection · literal
 
 ```text
-пять лет
+* пять лет
 ```
 
 ### u17-i-minutes-1
@@ -5063,22 +5063,22 @@ Which phrase means two minutes?
 
 #### Russian source spans
 
-- `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126`
+- MATCH · `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126` · selection · literal
 
 ```text
-одна минута
+* одна минута
 ```
 
-- `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127`
+- MATCH · `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127` · selection · literal
 
 ```text
-две минуты
+* две минуты
 ```
 
-- `prov-ex-u17-minutes-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130`
+- MATCH · `prov-ex-u17-minutes-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130` · selection · literal
 
 ```text
-пять минут
+* пять минут
 ```
 
 ### u17-i-minutes-2
@@ -5137,22 +5137,22 @@ Which phrase means five minutes?
 
 #### Russian source spans
 
-- `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126`
+- MATCH · `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126` · selection · literal
 
 ```text
-одна минута
+* одна минута
 ```
 
-- `prov-ex-u17-minutes-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130`
+- MATCH · `prov-ex-u17-minutes-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130` · selection · literal
 
 ```text
-пять минут
+* пять минут
 ```
 
-- `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127`
+- MATCH · `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127` · selection · literal
 
 ```text
-две минуты
+* две минуты
 ```
 
 ### u17-i-type-odna-minuta
@@ -5193,16 +5193,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127`
+- MATCH · `prov-ex-u17-minutes-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127` · selection · literal
 
 ```text
-две минуты
+* две минуты
 ```
 
-- `prov-ex-u17-minutes-0-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126`
+- MATCH · `prov-ex-u17-minutes-0-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126` · selection · literal
 
 ```text
-одна минута
+* одна минута
 ```
 
 ### u17-i-type-dve-minuty
@@ -5243,16 +5243,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126`
+- MATCH · `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126` · selection · literal
 
 ```text
-одна минута
+* одна минута
 ```
 
-- `prov-ex-u17-minutes-1-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127`
+- MATCH · `prov-ex-u17-minutes-1-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:127` · selection · literal
 
 ```text
-две минуты
+* две минуты
 ```
 
 ### u17-i-type-pyat-minut
@@ -5293,16 +5293,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126`
+- MATCH · `prov-ex-u17-minutes-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:126` · selection · literal
 
 ```text
-одна минута
+* одна минута
 ```
 
-- `prov-ex-u17-minutes-2-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130`
+- MATCH · `prov-ex-u17-minutes-2-en` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:130` · selection · literal
 
 ```text
-пять минут
+* пять минут
 ```
 
 ### u17-i-age-1
@@ -5361,10 +5361,10 @@ I am 20 (years old)
 
 #### Russian source spans
 
-- `prov-ex-u17-age-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:38`
+- MATCH · `prov-ex-u17-age-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:38` · selection · literal
 
 ```text
-мне двадцать лет
+age statements: {{lang|ru|мне двадцать лет}} – 'I am 20 (years old)', lit. 'to_me (is) 20 years
 ```
 
 ### u17-i-age-2
@@ -5405,10 +5405,10 @@ Type the Russian quantity phrase that means 20 years.
 
 #### Russian source spans
 
-- `prov-ex-u17-age-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:38`
+- MATCH · `prov-ex-u17-age-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:38` · selection · literal
 
 ```text
-двадцать лет
+age statements: {{lang|ru|мне двадцать лет}} – 'I am 20 (years old)', lit. 'to_me (is) 20 years
 ```
 
 ### u17-i-weekdays-1
@@ -5479,10 +5479,10 @@ Thursday
 
 #### Russian source spans
 
-- `prov-ex-u17-weekdays-3-ru` · `catalog/sources/units-16-20/wikibooks/days-3594124.txt:41`
+- MATCH · `prov-ex-u17-weekdays-3-ru` · `catalog/sources/units-16-20/wikibooks/days-3594124.txt:41` · selection · literal
 
 ```text
-четверг
+| четверг || noun || Thursday || chetvérg
 ```
 
 ### u17-i-weekdays-2
@@ -5553,10 +5553,10 @@ Sunday
 
 #### Russian source spans
 
-- `prov-u17-weekdays-x-2` · `catalog/sources/units-16-20/wikibooks/days-3594124.txt:59`
+- MATCH · `prov-u17-weekdays-x-2` · `catalog/sources/units-16-20/wikibooks/days-3594124.txt:59` · selection · literal
 
 ```text
-воскресенье
+| воскресенье || noun || Sunday
 ```
 
 ### u17-i-months-1
@@ -5627,10 +5627,10 @@ June
 
 #### Russian source spans
 
-- `prov-u17-months-x-0` · `catalog/sources/units-16-20/wikibooks/months-4376719.txt:39`
+- MATCH · `prov-u17-months-x-0` · `catalog/sources/units-16-20/wikibooks/months-4376719.txt:39` · selection · literal
 
 ```text
-Июнь
+| Июнь || June || Iyún'
 ```
 
 ### u17-i-months-2
@@ -5701,10 +5701,10 @@ December
 
 #### Russian source spans
 
-- `prov-u17-months-x-3` · `catalog/sources/units-16-20/wikibooks/months-4376719.txt:63`
+- MATCH · `prov-u17-months-x-3` · `catalog/sources/units-16-20/wikibooks/months-4376719.txt:63` · selection · literal
 
 ```text
-Декабрь
+| Декабрь || December
 ```
 
 ### u17-i-question-clock
@@ -5775,22 +5775,22 @@ Asks for the current clock time.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u17-question-u17-i-question-clock-0`
+- MATCH · `prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час?
+What time is it? - '''Который час?'''
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u17-question-u17-i-question-clock-0`
+- MATCH · `prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час
+What time is it? - '''Который час?'''
 ```
 
-- `prov-u17-question-native-clock-word` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:167`
+- MATCH · `prov-u17-question-native-clock-word` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:167` · selection · literal
 
 ```text
-который
+The primary meaning is simply 'which one?', though '''который''' is also used to ask about one particular thing in a sequence of similar things.
 ```
 
 ### u17-i-question-book
@@ -5861,22 +5861,22 @@ Asks which book the listener wants.
 
 #### Russian source spans
 
-- `prov-t17b-u17-q170-clock` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170`
+- MATCH · `prov-t17b-u17-q170-clock` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170` · selection · literal
 
 ```text
-Которую книгу вы хотите?
+:Which book do you want? - '''Которую книгу вы хотите?'''
 ```
 
-- `prov-t17b-u17-q170-clock` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170`
+- MATCH · `prov-t17b-u17-q170-clock` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:170` · selection · literal
 
 ```text
-Которую книгу вы хотите
+:Which book do you want? - '''Которую книгу вы хотите?'''
 ```
 
-- `prov-u17-question-native-clock-word` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:167`
+- MATCH · `prov-u17-question-native-clock-word` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:167` · selection · literal
 
 ```text
-который
+The primary meaning is simply 'which one?', though '''который''' is also used to ask about one particular thing in a sequence of similar things.
 ```
 
 ### u17-i-clock-answers-1
@@ -5947,10 +5947,10 @@ What does the shown form mean in English?
 
 #### Russian source spans
 
-- `prov-ex-u17-clock-answers-1-ru` · `catalog/sources/units-16-20/wikipedia/date-time-country-1366690592.txt:41`
+- MATCH · `prov-ex-u17-clock-answers-1-ru` · `catalog/sources/units-16-20/wikipedia/date-time-country-1366690592.txt:41` · selection · literal
 
 ```text
-полвосьмого
+ the same convention: ''четверть восьмого'' ("quarter of the eighth hour"), ''полвосьмого'' ("half of eight"), ''без четверти восемь'' ("eight without a quarter") meaning 7:15, 7:30, 7:45 respectively
 ```
 
 ### u17-i-clock-answers-2
@@ -6021,10 +6021,10 @@ What does the shown form mean in English?
 
 #### Russian source spans
 
-- `prov-ex-u17-clock-answers-2-ru` · `catalog/sources/units-16-20/wikipedia/date-time-country-1366690592.txt:41`
+- MATCH · `prov-ex-u17-clock-answers-2-ru` · `catalog/sources/units-16-20/wikipedia/date-time-country-1366690592.txt:41` · selection · literal
 
 ```text
-без четверти восемь
+ the same convention: ''четверть восьмого'' ("quarter of the eighth hour"), ''полвосьмого'' ("half of eight"), ''без четверти восемь'' ("eight without a quarter") meaning 7:15, 7:30, 7:45 respectively
 ```
 
 ### u17-i-clock-reading-1
@@ -6095,16 +6095,16 @@ Which English option gives the time in this example?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-1-ru`
+- MATCH · `prov-ex-u17-quarter-hour-1-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:230` · pressbooks markup selection · htmlVisible
 
 ```text
-Я приду в четверть восьмого.
+<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-1-ru`
+- MATCH · `prov-ex-u17-quarter-hour-1-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:230` · pressbooks markup selection · htmlVisible
 
 ```text
-Я приду в четверть восьмого
+<p>Я приду <strong>в четверть восьмого</strong>. (7.15 – quarter of the eighth hour)<br>
 ```
 
 ### u17-i-clock-reading-2
@@ -6175,16 +6175,16 @@ Which English option gives the time in this example?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-2-ru`
+- MATCH · `prov-ex-u17-quarter-hour-2-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:241` · pressbooks markup selection · htmlVisible
 
 ```text
-Наш рейс уезжает в половине пятого.
+<p>Наш рейс уезжает <strong>в половине пятого</strong>. (4.30 – half of the fifth hour)<br>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-2-ru`
+- MATCH · `prov-ex-u17-quarter-hour-2-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:241` · pressbooks markup selection · htmlVisible
 
 ```text
-Наш рейс уезжает в половине пятого
+<p>Наш рейс уезжает <strong>в половине пятого</strong>. (4.30 – half of the fifth hour)<br>
 ```
 
 ### u17-i-clock-reading-3
@@ -6255,16 +6255,16 @@ Which English option gives the time in this example?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-3-ru`
+- MATCH · `prov-ex-u17-quarter-hour-3-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:252` · pressbooks markup selection · htmlVisible
 
 ```text
-Передача начинается без четверти три.
+<p>Передача начинается <strong>без четверти три</strong>. (2.45 – 3 without a quarter)<br>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u17-quarter-hour-3-ru`
+- MATCH · `prov-ex-u17-quarter-hour-3-ru` · `catalog/sources/units-16-20/pressbooks/russia-traditions-grammar.html:252` · pressbooks markup selection · htmlVisible
 
 ```text
-Передача начинается без четверти три
+<p>Передача начинается <strong>без четверти три</strong>. (2.45 – 3 without a quarter)<br>
 ```
 
 ### u17-i-clock-productive-1
@@ -6323,16 +6323,16 @@ This is used after the half hour. corresponds to без двадцати пят�
 
 #### Russian source spans
 
-- `prov-ex-u17-clock-productive-1-ru` · `catalog/sources/readyrussian/grammar20.html:151`
+- MATCH · `prov-ex-u17-clock-productive-1-ru` · `catalog/sources/readyrussian/grammar20.html:151` · readyrussian text extraction · literal
 
 ```text
-без двадцати пяти два
+<p class="P13"><span class="T6" lang="ru">без двадцати пяти два</span>—lacking twenty five minutes to the two</p>
 ```
 
-- `prov-u17-clock-productive-x-5` · `catalog/sources/readyrussian/grammar20.html:150`
+- MATCH · `prov-u17-clock-productive-x-5` · `catalog/sources/readyrussian/grammar20.html:150` · readyrussian text extraction · literal
 
 ```text
-в час тридцать пять минут
+<p class="P13"><span class="T6" lang="ru">в час тридцать пять минут</span>—at [one] hour thirty five minutes</p>
 ```
 
 ### u17-i-clock-productive-2
@@ -6391,16 +6391,16 @@ This option is always available. corresponds to в двенадцать часо
 
 #### Russian source spans
 
-- `prov-ex-u17-clock-productive-2-ru` · `catalog/sources/readyrussian/grammar20.html:118`
+- MATCH · `prov-ex-u17-clock-productive-2-ru` · `catalog/sources/readyrussian/grammar20.html:118` · readyrussian text extraction · literal
 
 ```text
-в двенадцать часов десять минут
+<p class="P13"><span class="T6" lang="ru">в двенадцать часов десять минут</span>—at twelve hours ten minutes</p>
 ```
 
-- `prov-u17-clock-productive-x-7` · `catalog/sources/readyrussian/grammar20.html:119`
+- MATCH · `prov-u17-clock-productive-x-7` · `catalog/sources/readyrussian/grammar20.html:119` · readyrussian text extraction · literal
 
 ```text
-в десять минут первого
+<p class="P13"><span class="T6" lang="ru">в десять минут первого</span>—at ten minutes of the first</p>
 ```
 
 ### u17-i-calendar-date-1
@@ -6459,22 +6459,22 @@ the expanded form
 
 #### Russian source spans
 
-- `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10`
+- MATCH · `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10` · selection · literal
 
 ```text
-28 августа 2017 г.
+nd the expanded form (for example "{{lang|ru|28 августа 2017 г.}}"); the trailing "г" is short for "года" (''goda'', "of the year"). Coincidentally, in Polish the word for year is "rok", so a similar 
 ```
 
-- `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10`
+- MATCH · `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10` · selection · literal
 
 ```text
-августа
+the expanded form (for example "{{lang|ru|28 августа 2017 г.}}"); the trailing "г" is short for "года" (''goda'', "of the year"). Coincidentally, in Polish the word for year is "rok", so a similar dat
 ```
 
-- `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10`
+- MATCH · `prov-ex-u17-calendar-date-1-ru` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10` · selection · literal
 
 ```text
-г
+e expanded form (for example "{{lang|ru|28 августа 2017 г.}}"); the trailing "г" is short for "года" (''goda'', "of the year"). Coincidentally, in Polish the word for year is "rok", so a similar date 
 ```
 
 ### u17-i-calendar-date-2
@@ -6545,22 +6545,22 @@ the year abbreviation alone translates one part of the shown date, not the whole
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-repair-17-10761`
+- SOURCE NOT FOUND · Record `prov-d7b-u17-030`
 
 ```text
 15 мая 1996 г.
 ```
 
-- `prov-d7b-u17-030` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:177`
+- MATCH · `prov-d7b-u17-030` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:177` · selection · literal
 
 ```text
-мая
+международной солидарности трудящихся]] ([[1 мая]]). Среди них — имена ''Ноябрина, Октябрина, Первомай, Майеслав, Май, Маина'', «наиболее впечатляющее» в этой категории имя ''Даздраперма'' (Да здравст
 ```
 
-- `prov-ex-u17-calendar-date-1-ru-r1` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10`
+- MATCH · `prov-ex-u17-calendar-date-1-ru-r1` · `catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt:10` · selection · literal
 
 ```text
-г
+e expanded form (for example "{{lang|ru|28 августа 2017 г.}}"); the trailing "г" is short for "года" (''goda'', "of the year"). Coincidentally, in Polish the word for year is "rok", so a similar date 
 ```
 
 ### u17-g-clock-0
@@ -6619,16 +6619,16 @@ What time is it?
 
 #### Russian source spans
 
-- `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час?
+What time is it? - '''Который час?'''
 ```
 
-- `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час
+What time is it? - '''Который час?'''
 ```
 
 ### u17-i-clock-1
@@ -6687,16 +6687,16 @@ What time is it?
 
 #### Russian source spans
 
-- `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час?
+What time is it? - '''Который час?'''
 ```
 
-- `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час
+What time is it? - '''Который час?'''
 ```
 
 ### u17-i-clock-2
@@ -6755,16 +6755,16 @@ What time is it?
 
 #### Russian source spans
 
-- `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час?
+What time is it? - '''Который час?'''
 ```
 
-- `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169`
+- MATCH · `prov-u17-question-vocabulary-prov-ex-u17-clock-0-ru` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:169` · selection · literal
 
 ```text
-Который час
+What time is it? - '''Который час?'''
 ```
 
 ## 4. A2-24 placement

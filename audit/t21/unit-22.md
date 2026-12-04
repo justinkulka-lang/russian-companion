@@ -1929,28 +1929,28 @@ Use the grammatically appropriate form of one. This line is the other example wi
 
 #### Russian source spans
 
-- `prov-ex-u22-noun-forms-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-ex-u22-noun-forms-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-одна девушка
+ not).  For example: один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans).  The plural form of the numeral (1) is a bit of an oddity, but its 
 ```
 
-- `prov-ex-u22-noun-forms-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-ex-u22-noun-forms-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один мальчик
+d, number, believe it or not).  For example: один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans).  The plural form of the numeral (1) is a bi
 ```
 
-- `prov-ex-u22-noun-forms-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90`
+- MATCH · `prov-ex-u22-noun-forms-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90` · selection · literal
 
 ```text
-две девушки
+neuter items and две for feminine items.  After the numeral два, each numeral has only a single form.  See for example:  две девушки (two girls), три кошки (three cats), четыре мальчика (four boys).  
 ```
 
-- `prov-ex-u22-noun-forms-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-ex-u22-noun-forms-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-пять девушек
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
 ### u22-g-compounds-0
@@ -2022,22 +2022,22 @@ When counting in the nominative with numbers above twenty, check the final two d
 
 #### Russian source spans
 
-- `prov-ex-u22-compounds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-тридцать три рюмки
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
-- `prov-ex-u22-compounds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-сорок один год
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
-- `prov-ex-u22-compounds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-шестьдесят девять слов
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
 ### u22-g-declension-0
@@ -2109,34 +2109,34 @@ Compare "двум" with "Дательный".
 
 #### Russian source spans
 
-- `prov-ex-u22-declension-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-declension-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-двум
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
-- `prov-ex-u22-declension-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-declension-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-declension-1-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-declension-1-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-Творительный
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-двумя
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-Предложный
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
 ### u22-g-both-forms-0
@@ -2208,46 +2208,46 @@ Compare "обеим" with "Дательный".
 
 #### Russian source spans
 
-- `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569`
+- MATCH · `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569` · selection · literal
 
 ```text
-обеим
+ | ''двум'' / ''обеим'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-Творительный
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582`
+- MATCH · `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-обеими
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582` · selection · literal
 
 ```text
-обоими
+ | ''двумя'' / ''обеими'' / ''полутора''
 ```
 
-- `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-Предложный
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-обоим
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
 ### u22-g-half-forms-0
@@ -2319,10 +2319,10 @@ Compare "полтора́ рубля́" with "1.5 roubles". In context: "In the 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u22-half-forms-0-ru`
+- MATCH · `prov-ex-u22-half-forms-0-ru` · `catalog/sources/units-21-25/supplemental/poltora-89737719.txt:14` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-полтора́ рубля́
+#: {{uxi|ru|'''полтора́''' [[рубль|рубля́]]|1.5 roubles}}
 ```
 
 ### u22-g-collective-0
@@ -2394,28 +2394,28 @@ Compare "два" with "дво́е". In context: "collective numbers".
 
 #### Russian source spans
 
-- `prov-ex-u22-collective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723`
+- MATCH · `prov-ex-u22-collective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723` · selection · literal
 
 ```text
-два
+| два ({{abbr|m.|masculine}}, {{abbr|n.|neuter}}), две ({{abbr|f.|feminine}}) || второ́й || дво́е
 ```
 
-- `prov-ex-u22-collective-0-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723`
+- MATCH · `prov-ex-u22-collective-0-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723` · selection · literal
 
 ```text
-дво́е
+| два ({{abbr|m.|masculine}}, {{abbr|n.|neuter}}), две ({{abbr|f.|feminine}}) || второ́й || дво́е
 ```
 
-- `prov-u22-collective-x-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723`
+- MATCH · `prov-u22-collective-x-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723` · selection · literal
 
 ```text
-второ́й
+| два ({{abbr|m.|masculine}}, {{abbr|n.|neuter}}), две ({{abbr|f.|feminine}}) || второ́й || дво́е
 ```
 
-- `prov-ex-u22-collective-1-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-ex-u22-collective-1-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726` · selection · literal
 
 ```text
-тро́е
+| три || тре́тий || тро́е
 ```
 
 ### u22-i-noun-forms-1
@@ -2487,28 +2487,28 @@ With two, three and four, use the corresponding form of the following item. This
 
 #### Russian source spans
 
-- `prov-ex-u22-noun-forms-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90`
+- MATCH · `prov-ex-u22-noun-forms-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90` · selection · literal
 
 ```text
-две девушки
+neuter items and две for feminine items.  After the numeral два, each numeral has only a single form.  See for example:  две девушки (two girls), три кошки (three cats), четыре мальчика (four boys).  
 ```
 
-- `prov-ex-u22-noun-forms-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90`
+- MATCH · `prov-ex-u22-noun-forms-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90` · selection · literal
 
 ```text
-три кошки
+neuter items and две for feminine items.  After the numeral два, each numeral has only a single form.  See for example:  две девушки (two girls), три кошки (three cats), четыре мальчика (four boys).  
 ```
 
-- `prov-ex-u22-noun-forms-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-ex-u22-noun-forms-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один мальчик
+d, number, believe it or not).  For example: один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans).  The plural form of the numeral (1) is a bi
 ```
 
-- `prov-ex-u22-noun-forms-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-ex-u22-noun-forms-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-пять девушек
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
 ### u22-i-noun-forms-2
@@ -2580,28 +2580,28 @@ Use the corresponding form of the following item with these numerals. This line 
 
 #### Russian source spans
 
-- `prov-ex-u22-noun-forms-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-ex-u22-noun-forms-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-пять девушек
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
-- `prov-ex-u22-noun-forms-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-ex-u22-noun-forms-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-десять копеек
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
-- `prov-ex-u22-noun-forms-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-ex-u22-noun-forms-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один мальчик
+d, number, believe it or not).  For example: один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans).  The plural form of the numeral (1) is a bi
 ```
 
-- `prov-ex-u22-noun-forms-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90`
+- MATCH · `prov-ex-u22-noun-forms-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90` · selection · literal
 
 ```text
-две девушки
+neuter items and две for feminine items.  After the numeral два, each numeral has only a single form.  See for example:  две девушки (two girls), три кошки (three cats), четыре мальчика (four boys).  
 ```
 
 ### u22-i-compounds-1
@@ -2673,22 +2673,22 @@ When counting in the nominative with numbers above twenty, check the final two d
 
 #### Russian source spans
 
-- `prov-ex-u22-compounds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-сорок один год
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
-- `prov-ex-u22-compounds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-шестьдесят девять слов
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
-- `prov-ex-u22-compounds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-тридцать три рюмки
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
 ### u22-i-compounds-2
@@ -2760,22 +2760,22 @@ When counting in the nominative with numbers above twenty, check the final two d
 
 #### Russian source spans
 
-- `prov-ex-u22-compounds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-шестьдесят девять слов
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
-- `prov-ex-u22-compounds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-тридцать три рюмки
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
-- `prov-ex-u22-compounds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-ex-u22-compounds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-сорок один год
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
 ### u22-i-type-dvum
@@ -2816,16 +2816,16 @@ Compare your answer with the case forms above, then try again. Stress marks are 
 
 #### Russian source spans
 
-- `prov-t18b-u22-m560-b8465580` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:560`
+- MATCH · `prov-ex-u22-collective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723` · selection · literal
 
 ```text
-два
+| два ({{abbr|m.|masculine}}, {{abbr|n.|neuter}}), две ({{abbr|f.|feminine}}) || второ́й || дво́е
 ```
 
-- `prov-t18b-u22-m568-706f0513` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-t18b-u22-m568-706f0513` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-двум
+| ''двум'' / ''обоим'' / ''полутора''
 ```
 
 ### u22-i-type-dvumya
@@ -2866,16 +2866,16 @@ Compare your answer with the case forms above, then try again. Stress marks are 
 
 #### Russian source spans
 
-- `prov-t18b-u22-m560-b8465580` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:560`
+- MATCH · `prov-ex-u22-collective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723` · selection · literal
 
 ```text
-два
+| два ({{abbr|m.|masculine}}, {{abbr|n.|neuter}}), две ({{abbr|f.|feminine}}) || второ́й || дво́е
 ```
 
-- `prov-t18b-u22-m581-08c9014b` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-t18b-u22-m581-08c9014b` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-двумя
+| ''двумя'' / ''обоими'' / ''полутора''
 ```
 
 ### u22-i-declension-1
@@ -2947,34 +2947,34 @@ Compare "двумя" with "Творительный".
 
 #### Russian source spans
 
-- `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-двумя
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
-- `prov-ex-u22-declension-1-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-declension-1-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-Творительный
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-declension-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-declension-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-двум
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-declension-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-Предложный
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
 ### u22-i-declension-2
@@ -3046,70 +3046,70 @@ Compare "(о) двух / (об) обоих / (о) полутора" with "Пре
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u22-declension-2-ru`
+- MATCH · `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:585` · selection · Wikibooks emphasis
 
 ```text
-(о) двух / (об) обоих / (о) полутора
+ | ''(о) двух'' / ''(об) обоих'' / ''(о) полутора''
 ```
 
-- `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-Предложный
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-declension-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-declension-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-declension-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-declension-1-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-двум
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-declension-1-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-declension-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-Творительный
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
-- `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-declension-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-двумя
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
-- `prov-ex-u22-declension-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:585`
+- MATCH · `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:585` · selection · literal
 
 ```text
-о
+ | ''(о) двух'' / ''(об) обоих'' / ''(о) полутора''
 ```
 
-- `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:564`
+- MATCH · `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:564` · selection · literal
 
 ```text
-двух
+ | ''двух'' / ''обоих'' / ''полутора''
 ```
 
-- `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:585`
+- MATCH · `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:585` · selection · literal
 
 ```text
-об
+ | ''(о) двух'' / ''(об) обоих'' / ''(о) полутора''
 ```
 
-- `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:564`
+- MATCH · `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:564` · selection · literal
 
 ```text
-обоих
+ | ''двух'' / ''обоих'' / ''полутора''
 ```
 
-- `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:564`
+- MATCH · `prov-ex-u22-declension-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:564` · selection · literal
 
 ```text
-полутора
+ | ''двух'' / ''обоих'' / ''полутора''
 ```
 
 ### u22-i-type-obeim
@@ -3150,16 +3150,16 @@ Compare your answer with the case forms above, then try again. Stress marks are 
 
 #### Russian source spans
 
-- `prov-t18b-u22-m561-b0c32ca7` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:561`
+- MATCH · `prov-t18b-u22-m561-b0c32ca7` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:561` · selection · literal
 
 ```text
-обе
+| ''две'' / ''обе'' / ''полторы''
 ```
 
-- `prov-t18b-u22-m569-02a3a437` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569`
+- MATCH · `prov-t18b-u22-m569-02a3a437` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569` · selection · literal
 
 ```text
-обеим
+| ''двум'' / ''обеим'' / ''полутора''
 ```
 
 ### u22-i-type-oboim
@@ -3200,16 +3200,16 @@ Compare your answer with the case forms above, then try again. Stress marks are 
 
 #### Russian source spans
 
-- `prov-t18b-u22-m560-4ca28c2b` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:560`
+- MATCH · `prov-t18b-u22-m560-4ca28c2b` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:560` · selection · literal
 
 ```text
-оба
+| ''два'' / ''оба'' / ''полтора''
 ```
 
-- `prov-t18b-u22-m568-19bfdea7` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-t18b-u22-m568-19bfdea7` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-обоим
+| ''двум'' / ''обоим'' / ''полутора''
 ```
 
 ### u22-i-type-obeimi
@@ -3250,16 +3250,16 @@ Compare your answer with the case forms above, then try again. Stress marks are 
 
 #### Russian source spans
 
-- `prov-t18b-u22-m561-b0c32ca7` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:561`
+- MATCH · `prov-t18b-u22-m561-b0c32ca7` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:561` · selection · literal
 
 ```text
-обе
+| ''две'' / ''обе'' / ''полторы''
 ```
 
-- `prov-t18b-u22-m582-28a35d5c` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582`
+- MATCH · `prov-t18b-u22-m582-28a35d5c` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582` · selection · literal
 
 ```text
-обеими
+| ''двумя'' / ''обеими'' / ''полутора''
 ```
 
 ### u22-i-type-oboimi
@@ -3300,16 +3300,16 @@ Compare your answer with the case forms above, then try again. Stress marks are 
 
 #### Russian source spans
 
-- `prov-t18b-u22-m560-4ca28c2b` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:560`
+- MATCH · `prov-t18b-u22-m560-4ca28c2b` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:560` · selection · literal
 
 ```text
-оба
+| ''два'' / ''оба'' / ''полтора''
 ```
 
-- `prov-t18b-u22-m581-83bd80e8` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-t18b-u22-m581-83bd80e8` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-обоими
+| ''двумя'' / ''обоими'' / ''полутора''
 ```
 
 ### u22-i-both-forms-1
@@ -3381,46 +3381,46 @@ Compare "обоим" with "Дательный".
 
 #### Russian source spans
 
-- `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-обоим
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-Творительный
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582`
+- MATCH · `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-обеими
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582` · selection · literal
 
 ```text
-обоими
+ | ''двумя'' / ''обеими'' / ''полутора''
 ```
 
-- `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-Предложный
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569`
+- MATCH · `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569` · selection · literal
 
 ```text
-обеим
+ | ''двум'' / ''обеим'' / ''полутора''
 ```
 
 ### u22-i-both-forms-2
@@ -3492,46 +3492,46 @@ Compare "обеими" with "Творительный".
 
 #### Russian source spans
 
-- `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582`
+- MATCH · `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582` · selection · literal
 
 ```text
-обеими
+ | ''двумя'' / ''обеими'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-Творительный
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569`
+- MATCH · `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-обеим
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569` · selection · literal
 
 ```text
-обоим
+ | ''двум'' / ''обеим'' / ''полутора''
 ```
 
-- `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-Предложный
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-обоими
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
 ### u22-i-both-forms-3
@@ -3603,46 +3603,46 @@ Compare "обоими" with "Творительный".
 
 #### Russian source spans
 
-- `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581`
+- MATCH · `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:581` · selection · literal
 
 ```text
-обоими
+ | ''двумя'' / ''обоими'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580`
+- MATCH · `prov-ex-u22-both-forms-2-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:580` · selection · literal
 
 ```text
-Творительный
+ ! colspan="2"  | Творительный 
 ```
 
-- `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567`
+- MATCH · `prov-ex-u22-both-forms-0-en` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:567` · selection · literal
 
 ```text
-Дательный
+ ! colspan="2"  | Дательный 
 ```
 
-- `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569`
+- MATCH · `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584` · selection · literal
 
 ```text
-обеим
+ ! colspan="2"  | Предложный  
 ```
 
-- `prov-ex-u22-both-forms-3-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568`
+- MATCH · `prov-ex-u22-both-forms-0-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:569` · selection · literal
 
 ```text
-обоим
+ | ''двум'' / ''обеим'' / ''полутора''
 ```
 
-- `prov-u22-both-forms-x-1` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:584`
+- MATCH · `prov-ex-u22-both-forms-1-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:568` · selection · literal
 
 ```text
-Предложный
+ | ''двум'' / ''обоим'' / ''полутора''
 ```
 
-- `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582`
+- MATCH · `prov-ex-u22-both-forms-2-ru` · `catalog/sources/units-21-25/supplemental/morfologiya-148939075.txt:582` · selection · literal
 
 ```text
-обеими
+ | ''двумя'' / ''обеими'' / ''полутора''
 ```
 
 ### u22-i-half-forms-1
@@ -3714,10 +3714,10 @@ Compare "полторы́ мину́ты" with "1.5 minutes". In context: "In th
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u22-half-forms-1-ru`
+- MATCH · `prov-ex-u22-half-forms-1-ru` · `catalog/sources/units-21-25/supplemental/poltora-89737719.txt:15` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-полторы́ мину́ты
+#: {{uxi|ru|[[полторы́]] [[минута|мину́ты]]|1.5 minutes}}
 ```
 
 ### u22-i-half-forms-2
@@ -3789,10 +3789,10 @@ Compare "из полу́тора рубле́й" with "from 1.5 roubles". In con
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u22-half-forms-2-ru`
+- MATCH · `prov-ex-u22-half-forms-2-ru` · `catalog/sources/units-21-25/supplemental/poltora-89737719.txt:16` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-из полу́тора рубле́й
+#: {{uxi|ru|[[из]] '''полу́тора''' [[рубль|рубле́й]]|from 1.5 roubles}}
 ```
 
 ### u22-i-half-forms-3
@@ -3864,10 +3864,10 @@ Compare "к полу́тора рубля́м" with "to 1.5 roubles". In context
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u22-half-forms-3-ru`
+- MATCH · `prov-ex-u22-half-forms-3-ru` · `catalog/sources/units-21-25/supplemental/poltora-89737719.txt:17` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-к полу́тора рубля́м
+#: {{uxi|ru|[[к]] '''полу́тора''' [[рубль|рубля́м]]|to 1.5 roubles}}
 ```
 
 ### u22-i-collective-1
@@ -3939,28 +3939,28 @@ Compare "три" with "тро́е". In context: "collective numbers".
 
 #### Russian source spans
 
-- `prov-ex-u22-collective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-ex-u22-collective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726` · selection · literal
 
 ```text
-три
+| три || тре́тий || тро́е
 ```
 
-- `prov-ex-u22-collective-1-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-ex-u22-collective-1-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726` · selection · literal
 
 ```text
-тро́е
+| три || тре́тий || тро́е
 ```
 
-- `prov-u22-collective-x-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726`
+- MATCH · `prov-u22-collective-x-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:726` · selection · literal
 
 ```text
-тре́тий
+| три || тре́тий || тро́е
 ```
 
-- `prov-ex-u22-collective-2-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-ex-u22-collective-2-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729` · selection · literal
 
 ```text
-че́тверо
+| четы́ре || четвёртый || че́тверо
 ```
 
 ### u22-i-collective-2
@@ -4032,28 +4032,28 @@ Compare "четы́ре" with "че́тверо". In context: "collective number
 
 #### Russian source spans
 
-- `prov-ex-u22-collective-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-ex-u22-collective-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729` · selection · literal
 
 ```text
-четы́ре
+| четы́ре || четвёртый || че́тверо
 ```
 
-- `prov-ex-u22-collective-2-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-ex-u22-collective-2-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729` · selection · literal
 
 ```text
-че́тверо
+| четы́ре || четвёртый || че́тверо
 ```
 
-- `prov-u22-collective-x-2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729`
+- MATCH · `prov-u22-collective-x-2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:729` · selection · literal
 
 ```text
-четвёртый
+| четы́ре || четвёртый || че́тверо
 ```
 
-- `prov-ex-u22-collective-0-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723`
+- MATCH · `prov-ex-u22-collective-0-en` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:723` · selection · literal
 
 ```text
-дво́е
+| два ({{abbr|m.|masculine}}, {{abbr|n.|neuter}}), две ({{abbr|f.|feminine}}) || второ́й || дво́е
 ```
 
 ## 4. A2-24 placement

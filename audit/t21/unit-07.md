@@ -3639,16 +3639,16 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-1`
+- MATCH · `prov-ex-or-u7-default-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-0`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
 ### u7-g-endings-0
@@ -3719,28 +3719,28 @@ Which feminine singular accusative form of the same adjective corresponds to the
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-endings-siniy-decl-f-nom`
+- MATCH · `prov-t15b-u7-endings-siniy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́няя
+си'няя
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-endings-siniy-decl-f-acc`
+- MATCH · `prov-t15b-u7-endings-siniy-decl-f-acc` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́нюю
+си'нюю
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-endings-siniy-decl-n-nom`
+- MATCH · `prov-t15b-u7-endings-siniy-decl-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́нее
+си'нее
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-endings-siniy-decl-pl-nom`
+- MATCH · `prov-t15b-u7-endings-siniy-decl-pl-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́ние
+си'ние
 ```
 
 ### u7-g-spelling-0
@@ -3799,16 +3799,16 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-3`
+- MATCH · `prov-ex-or-u7-spelling-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-4`
+- MATCH · `prov-ex-or-u7-spelling-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
 ### u7-g-question-0
@@ -3867,22 +3867,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-0`
+- MATCH · `prov-ex-or-u7-question-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́й
+како'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-3`
+- MATCH · `prov-ex-or-u7-question-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-каки́е
+каки'е
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-1`
+- MATCH · `prov-ex-or-u7-question-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
 ### u7-g-demonstrative-0
@@ -3941,22 +3941,22 @@ The shown line means these good new students and refers to more than one student
 
 #### Russian source spans
 
-- `prov-ex-u7-demonstrative-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:14`
+- MATCH · `prov-ex-u7-demonstrative-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:14` · selection · literal
 
 ```text
-эти хорошие новые студенты
+these good new students" is '''эти хорошие новые студенты'''
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-3`
+- MATCH · `prov-ex-or-u7-demonstrative-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ти
+э'ти
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-1`
+- MATCH · `prov-ex-or-u7-demonstrative-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́та
+э'та
 ```
 
 ### u7-g-place-0
@@ -4015,22 +4015,22 @@ Which masculine singular prepositional form of the same adjective corresponds to
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-3`
+- MATCH · `prov-ex-or-u7-place-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-4`
+- MATCH · `prov-ex-or-u7-place-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вом
+но'вом
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-5`
+- MATCH · `prov-ex-or-u7-place-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
 ### u7-g-objectadj-0
@@ -4089,22 +4089,22 @@ For a masculine animate object, но́вого is the accusative singular form o
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-4`
+- MATCH · `prov-ex-or-u7-objectadj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-5`
+- MATCH · `prov-ex-or-u7-objectadj-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вого
+но'вого
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-6`
+- MATCH · `prov-ex-or-u7-objectadj-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
 ### u7-g-adverb-0
@@ -4175,28 +4175,28 @@ quickly
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-0-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-0-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-быстро
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-ex-u7-adverb-1-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-1-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-хорошо
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-ex-u7-adverb-2-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-2-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-прекрасно
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
 ### u7-g-adverb-invariance-0
@@ -4255,28 +4255,28 @@ Which expression names the kind of words that adverbs are?
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-invariance-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-ex-u7-adverb-invariance-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-Наречия
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-ex-u7-adverb-invariance-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-ex-u7-adverb-invariance-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-неизменяемые слова
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-u7-adverb-invariance-x-0` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-u7-adverb-invariance-x-0` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-не склоняются
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-u7-adverb-invariance-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-u7-adverb-invariance-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-Наречия — неизменяемые слова
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
 ### u7-g-adverb-pairs-0
@@ -4335,34 +4335,34 @@ Which adverb is formed from the shown adjective?
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-1-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-1-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творчески
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-1-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-1-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творческий
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u7-adverb-pairs-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый — быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
 ### u7-g-manner-1
@@ -4433,34 +4433,34 @@ Which adverb is formed from the shown adjective?
 
 #### Russian source spans
 
-- `prov-t15b-u7-manner-tvorcheskiy` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-t15b-u7-manner-tvorcheskiy` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творческий
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-t15b-u7-manner-tvorcheski` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-t15b-u7-manner-tvorcheski` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творчески
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-t15b-u7-manner-bystro` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-t15b-u7-manner-bystro` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-t15b-u7-manner-bystryy` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-t15b-u7-manner-bystryy` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u7-adverb-pairs-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творческий — творчески
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
 ### u7-i-default-1
@@ -4531,22 +4531,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-2`
+- MATCH · `prov-ex-or-u7-default-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вое
+но'вое
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-0`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-1`
+- MATCH · `prov-ex-or-u7-default-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
 ### u7-i-default-2
@@ -4617,22 +4617,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-5`
+- MATCH · `prov-ex-or-u7-default-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-4`
+- MATCH · `prov-ex-or-u7-default-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-default-khoroshiy-decl-n-nom`
+- MATCH · `prov-t15b-u7-default-khoroshiy-decl-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
 ### u7-i-default-3
@@ -4703,22 +4703,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-7`
+- MATCH · `prov-ex-or-u7-default-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́няя
+си'няя
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-6`
+- MATCH · `prov-ex-or-u7-default-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́ний
+си'ний
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-default-siniy-decl-n-nom`
+- MATCH · `prov-t15b-u7-default-siniy-decl-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́нее
+си'нее
 ```
 
 ### u7-i-default-4
@@ -4789,22 +4789,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-9`
+- MATCH · `prov-ex-or-u7-default-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-8`
+- MATCH · `prov-ex-or-u7-default-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́й
+како'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-default-kakoy-decl-n-nom`
+- MATCH · `prov-t15b-u7-default-kakoy-decl-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́е
+како'е
 ```
 
 ### u7-i-type-novaya
@@ -4845,16 +4845,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-0`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-default-1`
+- MATCH · `prov-ex-or-u7-default-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
 ### u7-i-endings-1
@@ -4925,28 +4925,28 @@ Which neuter singular nominative form of the same adjective corresponds to the s
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-10`
+- MATCH · `prov-ex-or-u7-endings-10` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вые
+но'вые
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-9`
+- MATCH · `prov-ex-or-u7-endings-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вое
+но'вое
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-7`
+- MATCH · `prov-ex-or-u7-endings-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-8`
+- MATCH · `prov-ex-or-u7-endings-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
 ### u7-i-endings-2
@@ -5005,22 +5005,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-7`
+- MATCH · `prov-ex-or-u7-endings-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-10`
+- MATCH · `prov-ex-or-u7-endings-10` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вые
+но'вые
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-8`
+- MATCH · `prov-ex-or-u7-endings-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
 ### u7-i-endings-3
@@ -5079,22 +5079,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-8`
+- MATCH · `prov-ex-or-u7-endings-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-7`
+- MATCH · `prov-ex-or-u7-endings-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-9`
+- MATCH · `prov-ex-or-u7-endings-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вое
+но'вое
 ```
 
 ### u7-i-endings-4
@@ -5165,34 +5165,34 @@ Which nominative form of но́вый agrees with the shown noun?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-7`
+- MATCH · `prov-ex-or-u7-endings-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- `prov-u7-endings-x-1` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:12`
+- MATCH · `prov-u7-endings-x-1` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:12` · selection · literal
 
 ```text
-машина
+"new car" is '''новая машина'''
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-8`
+- MATCH · `prov-ex-or-u7-endings-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-10`
+- MATCH · `prov-ex-or-u7-endings-10` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вые
+но'вые
 ```
 
-- `prov-ex-u7-endings-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:12`
+- MATCH · `prov-ex-u7-endings-1-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:12` · selection · literal
 
 ```text
-новая машина
+"new car" is '''новая машина'''
 ```
 
 ### u7-i-type-novoe
@@ -5233,16 +5233,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-7`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-9`
+- MATCH · `prov-ex-or-u7-endings-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вое
+но'вое
 ```
 
 ### u7-i-type-novye
@@ -5283,16 +5283,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-8`
+- MATCH · `prov-ex-or-u7-default-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-endings-10`
+- MATCH · `prov-ex-or-u7-endings-10` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вые
+но'вые
 ```
 
 ### u7-i-spelling-1
@@ -5363,22 +5363,22 @@ Which neuter singular nominative form of the same adjective corresponds to the s
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-4`
+- MATCH · `prov-ex-or-u7-spelling-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-3`
+- MATCH · `prov-ex-or-u7-spelling-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-2`
+- MATCH · `prov-ex-or-u7-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u7-i-spelling-2
@@ -5437,22 +5437,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-3`
+- MATCH · `prov-ex-or-u7-spelling-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-1`
+- MATCH · `prov-ex-or-u7-spelling-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-4`
+- MATCH · `prov-ex-or-u7-spelling-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
 ### u7-i-spelling-3
@@ -5523,40 +5523,40 @@ Which feminine singular accusative form of the same adjective corresponds to the
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-2`
+- MATCH · `prov-ex-or-u7-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-spelling-khoroshiy-decl-f-acc`
+- MATCH · `prov-t15b-u7-spelling-khoroshiy-decl-f-acc` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шую
+хоро'шую
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-spelling-khoroshiy-decl-m-gen`
+- MATCH · `prov-t15b-u7-spelling-khoroshiy-decl-m-gen` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шего
+хоро'шего
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-4`
+- MATCH · `prov-ex-or-u7-spelling-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-spelling-kniga-sg-nom`
+- MATCH · `prov-t15b-u7-spelling-kniga-sg-nom` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-spelling-kniga-sg-acc`
+- MATCH · `prov-t15b-u7-spelling-kniga-sg-acc` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гу
+кни'гу
 ```
 
 ### u7-i-type-khoroshaya
@@ -5597,16 +5597,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-1`
+- MATCH · `prov-ex-or-u7-default-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-2`
+- MATCH · `prov-ex-or-u7-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u7-i-type-khoroshee
@@ -5647,16 +5647,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-1`
+- MATCH · `prov-ex-or-u7-default-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-3`
+- MATCH · `prov-ex-or-u7-spelling-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
 ### u7-i-type-khoroshie
@@ -5697,16 +5697,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-1`
+- MATCH · `prov-ex-or-u7-default-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-spelling-4`
+- MATCH · `prov-ex-or-u7-spelling-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
 ### u7-i-question-1
@@ -5777,22 +5777,22 @@ Which neuter singular nominative form of the same adjective corresponds to the s
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-0`
+- MATCH · `prov-ex-or-u7-question-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́й
+како'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-2`
+- MATCH · `prov-ex-or-u7-question-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́е
+како'е
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-1`
+- MATCH · `prov-ex-or-u7-question-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
 ### u7-i-question-2
@@ -5851,22 +5851,22 @@ Which feminine singular nominative form of the same adjective corresponds to the
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-0`
+- MATCH · `prov-ex-or-u7-question-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́й
+како'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-1`
+- MATCH · `prov-ex-or-u7-question-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-3`
+- MATCH · `prov-ex-or-u7-question-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-каки́е
+каки'е
 ```
 
 ### u7-i-question-3
@@ -5925,22 +5925,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-1`
+- MATCH · `prov-ex-or-u7-question-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-0`
+- MATCH · `prov-ex-or-u7-question-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́й
+како'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-2`
+- MATCH · `prov-ex-or-u7-question-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́е
+како'е
 ```
 
 ### u7-i-type-kakaya
@@ -5981,16 +5981,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-2`
+- MATCH · `prov-ex-or-u7-question-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́е
+како'е
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-1`
+- MATCH · `prov-ex-or-u7-question-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
 ### u7-i-type-kakoe
@@ -6031,16 +6031,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-1`
+- MATCH · `prov-ex-or-u7-default-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-кака́я
+кака'я
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-question-2`
+- MATCH · `prov-ex-or-u7-question-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́е
+како'е
 ```
 
 ### u7-i-demonstrative-1
@@ -6111,22 +6111,22 @@ Which feminine singular accusative form of the same adjective corresponds to the
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-1`
+- MATCH · `prov-ex-or-u7-demonstrative-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́та
+э'та
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-4`
+- MATCH · `prov-ex-or-u7-demonstrative-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ту
+э'ту
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-3`
+- MATCH · `prov-ex-or-u7-demonstrative-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ти
+э'ти
 ```
 
 ### u7-i-demonstrative-2
@@ -6197,22 +6197,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-2`
+- MATCH · `prov-ex-or-u7-demonstrative-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́то
+э'то
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-3`
+- MATCH · `prov-ex-or-u7-demonstrative-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ти
+э'ти
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-1`
+- MATCH · `prov-ex-or-u7-demonstrative-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́та
+э'та
 ```
 
 ### u7-i-demonstrative-3
@@ -6283,22 +6283,22 @@ Which feminine singular nominative form of the same adjective corresponds to the
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-4`
+- MATCH · `prov-ex-or-u7-demonstrative-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ту
+э'ту
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-1`
+- MATCH · `prov-ex-or-u7-demonstrative-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́та
+э'та
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-3`
+- MATCH · `prov-ex-or-u7-demonstrative-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ти
+э'ти
 ```
 
 ### u7-i-type-eta
@@ -6339,16 +6339,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-demonstrative-etot-decl-m-nom`
+- MATCH · `prov-t15b-u7-demonstrative-etot-decl-m-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́тот
+э'тот
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-1`
+- MATCH · `prov-ex-or-u7-demonstrative-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́та
+э'та
 ```
 
 ### u7-i-type-etu
@@ -6389,16 +6389,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-demonstrative-etot-decl-m-nom`
+- MATCH · `prov-t15b-u7-demonstrative-etot-decl-m-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́тот
+э'тот
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-4`
+- MATCH · `prov-ex-or-u7-demonstrative-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ту
+э'ту
 ```
 
 ### u7-i-type-eti
@@ -6439,16 +6439,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-demonstrative-etot-decl-m-nom`
+- MATCH · `prov-t15b-u7-demonstrative-etot-decl-m-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́тот
+э'тот
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-demonstrative-3`
+- MATCH · `prov-ex-or-u7-demonstrative-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ти
+э'ти
 ```
 
 ### u7-i-place-1
@@ -6507,22 +6507,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-4`
+- MATCH · `prov-ex-or-u7-place-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вом
+но'вом
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-3`
+- MATCH · `prov-ex-or-u7-place-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-5`
+- MATCH · `prov-ex-or-u7-place-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
 ### u7-i-place-2
@@ -6593,22 +6593,22 @@ Which masculine singular prepositional form of the same adjective corresponds to
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-6`
+- MATCH · `prov-ex-or-u7-place-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-7`
+- MATCH · `prov-ex-or-u7-place-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шем
+хоро'шем
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-place-khoroshiy-decl-f-nom`
+- MATCH · `prov-t15b-u7-place-khoroshiy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u7-i-place-3
@@ -6679,22 +6679,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-7`
+- MATCH · `prov-ex-or-u7-place-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шем
+хоро'шем
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-6`
+- MATCH · `prov-ex-or-u7-place-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-place-khoroshiy-decl-f-nom`
+- MATCH · `prov-t15b-u7-place-khoroshiy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u7-i-type-novom
@@ -6735,16 +6735,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-3`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-4`
+- MATCH · `prov-ex-or-u7-place-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вом
+но'вом
 ```
 
 ### u7-i-type-khoroshem
@@ -6785,16 +6785,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-place-khoroshiy-decl-f-nom`
+- MATCH · `prov-ex-or-u7-default-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-place-7`
+- MATCH · `prov-ex-or-u7-place-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шем
+хоро'шем
 ```
 
 ### u7-i-objectadj-1
@@ -6853,22 +6853,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-5`
+- MATCH · `prov-ex-or-u7-objectadj-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вого
+но'вого
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-4`
+- MATCH · `prov-ex-or-u7-objectadj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-6`
+- MATCH · `prov-ex-or-u7-objectadj-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
 ### u7-i-objectadj-2
@@ -6927,22 +6927,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-6`
+- MATCH · `prov-ex-or-u7-objectadj-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-4`
+- MATCH · `prov-ex-or-u7-objectadj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-5`
+- MATCH · `prov-ex-or-u7-objectadj-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вого
+но'вого
 ```
 
 ### u7-i-objectadj-3
@@ -7001,22 +7001,22 @@ Which feminine singular accusative adjective form corresponds to the shown femin
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u7-objectadj-f-nom`
+- MATCH · `prov-ca-u7-objectadj-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вая
+но'вая
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-6`
+- MATCH · `prov-ex-or-u7-objectadj-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-4`
+- MATCH · `prov-ex-or-u7-objectadj-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
 ### u7-i-type-novogo
@@ -7057,16 +7057,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-4`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-5`
+- MATCH · `prov-ex-or-u7-objectadj-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вого
+но'вого
 ```
 
 ### u7-i-type-novuyu
@@ -7107,16 +7107,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-4`
+- MATCH · `prov-ex-or-u7-default-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u7-objectadj-6`
+- MATCH · `prov-ex-or-u7-objectadj-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вую
+но'вую
 ```
 
 ### u7-i-adverb-1
@@ -7187,28 +7187,28 @@ well
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-1-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-1-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-хорошо
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-ex-u7-adverb-0-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-0-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-быстро
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-ex-u7-adverb-2-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-2-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-прекрасно
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-t15b-u7-adverb-khoroshiy` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-t15b-u7-adverb-khoroshiy` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-хороший
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
 ### u7-i-adverb-2
@@ -7279,28 +7279,28 @@ wonderfully
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-2-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-2-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-прекрасно
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-ex-u7-adverb-0-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-0-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-быстро
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-ex-u7-adverb-1-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-ex-u7-adverb-1-ru` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-хорошо
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
-- `prov-t15b-u7-adverb-prekrasnyy` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79`
+- MATCH · `prov-t15b-u7-adverb-prekrasnyy` · `catalog/sources/units-6-10/wikipedia/adverb-1374548415.txt:79` · selection · literal
 
 ```text
-прекрасный
+ "гарно", and "смачно" (quickly, nicely, tastily), while in Russian, "быстрый", "хороший" and "прекрасный" (quick, good, wonderful) become "быстро", "хорошо", "прекрасно" (quickly, well, wonderfully).
 ```
 
 ### u7-i-adverb-invariance-1
@@ -7359,28 +7359,28 @@ Which expression names the kind of words that adverbs are?
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-invariance-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-ex-u7-adverb-invariance-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-Наречия
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-ex-u7-adverb-invariance-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-ex-u7-adverb-invariance-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-неизменяемые слова
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-u7-adverb-invariance-x-1` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-u7-adverb-invariance-x-1` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-не спрягаются
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-u7-adverb-invariance-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-u7-adverb-invariance-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-Наречия — неизменяемые слова
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
 ### u7-i-adverb-invariance-2
@@ -7439,28 +7439,28 @@ Which expression names the kind of words that adverbs are?
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-invariance-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-ex-u7-adverb-invariance-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-Наречия
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-ex-u7-adverb-invariance-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-ex-u7-adverb-invariance-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-неизменяемые слова
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-u7-adverb-invariance-rem-r3` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-u7-adverb-invariance-rem-r3` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-не имеют окончаний
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
-- `prov-u7-adverb-invariance-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8`
+- MATCH · `prov-u7-adverb-invariance-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:8` · selection · literal
 
 ```text
-Наречия — неизменяемые слова
+Наречия — неизменяемые слова: они не склоняются и не спрягаются, не имеют окончаний, не изменяются по родам и числам.
 ```
 
 ### u7-i-adverb-pairs-1
@@ -7519,34 +7519,34 @@ Which adverb is formed from the shown adjective?
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-pairs-1-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-1-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творческий
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-1-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-1-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творчески
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u7-adverb-pairs-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творческий — творчески
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
 ### u7-i-adverb-pairs-2
@@ -7605,28 +7605,28 @@ Which adverb is formed from the shown adjective?
 
 #### Russian source spans
 
-- `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-0-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-0-en` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- `prov-ex-u7-adverb-pairs-1-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-ex-u7-adverb-pairs-1-ru` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-творческий
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u7-adverb-pairs-rem` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстрый — быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
 ### u7-i-manner-1
@@ -7697,22 +7697,22 @@ a documented adjective-to-manner-adverb pair
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-repair-7-11050`
+- SOURCE NOT FOUND · Record `prov-t15b-u7-adverb-paradigm-bystryy-accented`
 
 ```text
 бы́стрый → бы́стро
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-repair-7-11050`
+- MATCH · `prov-t15b-u7-adverb-paradigm-bystryy-accented` · `catalog/sources/units-6-10/openrussian/adjectives.csv:125` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́стрый
+бы'стрый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-repair-7-11050`
+- MATCH · `prov-t15b-u7-adverb-paradigm-bystro-accented` · `catalog/sources/units-3-5/openrussian/others.csv:108` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́стро
+бы'стро
 ```
 
 ### u7-i-manner-2
@@ -7783,16 +7783,16 @@ a manner adverb modifying an action
 
 #### Russian source spans
 
-- `prov-t15b-u7-manner-bystro` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44`
+- MATCH · `prov-t15b-u7-manner-bystro` · `catalog/sources/units-6-10/ruwiki/narechie-152437423.txt:44` · selection · literal
 
 ```text
-быстро
+* '''суффиксальный''': ''быстрый — быстро'', ''творческий — творчески'';
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-adverb-paradigm-bystryy-accented`
+- MATCH · `prov-t15b-u7-adverb-paradigm-bystryy-accented` · `catalog/sources/units-6-10/openrussian/adjectives.csv:125` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́стрый
+бы'стрый
 ```
 
 ### u7-i-manner-3
@@ -7863,16 +7863,16 @@ an adjective describing a noun
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-repair-7-11064`
+- MATCH · `prov-t15b-u7-adverb-paradigm-bystryy-accented` · `catalog/sources/units-6-10/openrussian/adjectives.csv:125` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́стрый
+бы'стрый
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15b-u7-adverb-paradigm-bystro-accented`
+- MATCH · `prov-t15b-u7-adverb-paradigm-bystro-accented` · `catalog/sources/units-3-5/openrussian/others.csv:108` · formatting · OpenRussian stress apostrophe
 
 ```text
-бы́стро
+бы'стро
 ```
 
 ## 4. A2-24 placement

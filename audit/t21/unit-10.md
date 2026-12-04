@@ -3482,10 +3482,10 @@ In this line, the possessor is genitive and the possessed thing is nominative.
 
 #### Russian source spans
 
-- `prov-ex-u10-have-0-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:42`
+- MATCH · `prov-ex-u10-have-0-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:42` · selection · literal
 
 ```text
-У меня есть Х
+ive is in the phrase "I have...". Though Russian does have the verb 'to have' ('''иметь'''), it is rarely used. Instead, Russians use the following construction to say "I have X": '''У меня есть Х'''.
 ```
 
 ### u10-g-absence-0
@@ -3544,10 +3544,10 @@ In this line, the absent thing is in the genitive case.
 
 #### Russian source spans
 
-- `prov-ex-u10-absence-0-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:59`
+- MATCH · `prov-ex-u10-absence-0-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:59` · selection · literal
 
 ```text
-У меня́ нет сы́на
+:No, I don't have a son - '''У меня́ нет сы́на'''
 ```
 
 ### u10-g-pronoun-0
@@ -3606,28 +3606,28 @@ Which genitive form belongs to the shown pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-5-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-5-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Я
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-2-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-2-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Меня́
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Нас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-t15e-u10-g135` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-t15e-u10-g135` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Мы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
 ### u10-g-preposition-0
@@ -3686,16 +3686,16 @@ Which singular genitive form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-11`
+- MATCH · `prov-ex-or-u10-preposition-11` · `catalog/sources/units-3-5/openrussian/nouns.csv:693` · formatting · OpenRussian stress apostrophe
 
 ```text
-молоко́
+молоко'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-12`
+- MATCH · `prov-ex-or-u10-preposition-12` · `catalog/sources/units-3-5/openrussian/nouns.csv:693` · formatting · OpenRussian stress apostrophe
 
 ```text
-молока́
+молока'
 ```
 
 ### u10-g-adjective-0
@@ -3754,22 +3754,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-4`
+- MATCH · `prov-ex-or-u10-adjective-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вого
+но'вого
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-3`
+- MATCH · `prov-ex-or-u10-adjective-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-5`
+- MATCH · `prov-ex-or-u10-adjective-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вой
+но'вой
 ```
 
 ### u10-g-animate-0
@@ -3828,16 +3828,16 @@ Which phrase is the object form of the shown phrase?
 
 #### Russian source spans
 
-- `prov-ex-u10-animate-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:28`
+- MATCH · `prov-ex-u10-animate-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:28` · selection · literal
 
 ```text
-Эти женщины
+These women like me. - '''''Эти женщины'' любят меня.''' - Nom. of an animate, plural, feminine noun
 ```
 
-- `prov-ex-u10-animate-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:29`
+- MATCH · `prov-ex-u10-animate-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:29` · selection · literal
 
 ```text
-этих женщин
+:*I like these women. - '''Я люблю ''этих женщин.
 ```
 
 ### u10-i-dictation
@@ -3874,7 +3874,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u10-dictation` · `catalog/sources/units-3-5/openrussian/others.csv:32`
+- MATCH · `prov-t14a1-u10-dictation` · `catalog/sources/units-3-5/openrussian/others.csv:32` · selection · literal
 
 ```text
 для
@@ -3936,16 +3936,16 @@ In this line, the possessor is genitive and the possessed thing is nominative.
 
 #### Russian source spans
 
-- `prov-t15e-u10-g46` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:46`
+- MATCH · `prov-t15e-u10-g46` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:46` · selection · literal
 
 ```text
-Да, у меня есть сын.
+:Yes, I have a son - '''Да, у меня есть сын.'''
 ```
 
-- `prov-t15e-u10-g46` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:46`
+- MATCH · `prov-t15e-u10-g46` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:46` · selection · literal
 
 ```text
-Да, у меня есть сын
+:Yes, I have a son - '''Да, у меня есть сын.'''
 ```
 
 ### u10-i-have-2
@@ -4004,16 +4004,16 @@ In this line, the possessor is genitive and the possessed thing is nominative.
 
 #### Russian source spans
 
-- `prov-t15e-u10-g45` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:45`
+- MATCH · `prov-t15e-u10-g45` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:45` · selection · literal
 
 ```text
-У вас есть сын?
+:Do you have a son? - '''У вас есть сын?'''
 ```
 
-- `prov-t15e-u10-g45` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:45`
+- MATCH · `prov-t15e-u10-g45` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:45` · selection · literal
 
 ```text
-У вас есть сын
+:Do you have a son? - '''У вас есть сын?'''
 ```
 
 ### u10-i-have-3
@@ -4072,10 +4072,10 @@ In this line, the possessor is genitive and the possessed thing is nominative.
 
 #### Russian source spans
 
-- `prov-ex-u10-have-3-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:70`
+- MATCH · `prov-ex-u10-have-3-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:70` · selection · literal
 
 ```text
-У твоего́ му́жа есть оди́н друг
+Your husband has one friend - '''У твоего́ му́жа есть оди́н друг'''
 ```
 
 ### u10-i-have-4
@@ -4134,10 +4134,10 @@ In this line, the absent thing is in the genitive case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-rule-u10-i-have-4-0`
+- MATCH · `prov-ex-u10-have-6-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:60` · selection · literal
 
 ```text
-У моего́ бра́та нет де́нег
+:My brother doesn't have any money - '''У моего́ бра́та нет де́нег
 ```
 
 ### u10-i-absence-1
@@ -4196,10 +4196,10 @@ In this line, the absent thing is in the genitive case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-rule-u10-i-absence-1-0`
+- MATCH · `prov-ex-u10-absence-1-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:54` · selection · literal
 
 ```text
-Нет рестора́нов
+:There are no restaurants - '''Нет рестора́нов'''
 ```
 
 ### u10-i-absence-2
@@ -4258,10 +4258,10 @@ In this line, the absent thing is in the genitive case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-rule-u10-i-absence-2-0`
+- MATCH · `prov-ex-u10-absence-2-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:55` · selection · literal
 
 ```text
-В Москве́ нет ста́рых зда́ний
+:There are no old buildings in Moscow - '''В Москве́ нет ста́рых зда́ний'''
 ```
 
 ### u10-i-absence-5
@@ -4320,10 +4320,10 @@ In this line, the possessor is genitive and the possessed thing is nominative.
 
 #### Russian source spans
 
-- `prov-t15h-u10-u-nego-est-dom` · `catalog/sources/units-3-5/wikibooks/personal-pronouns-3598527.txt:28`
+- MATCH · `prov-t15h-u10-u-nego-est-dom` · `catalog/sources/units-3-5/wikibooks/personal-pronouns-3598527.txt:28` · selection · literal
 
 ```text
-У него есть дом
+the pronoun's case is called by a preposition, third-person pronouns gain the prefix '''н-''' (e.g., compare 'his' in 'It's his house', '''Это его дом''', and 'He has a house', '''У него есть дом''').
 ```
 
 ### u10-i-pronoun-1
@@ -4382,28 +4382,28 @@ Which genitive form belongs to the shown pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-6-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-6-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Мы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Нас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-2-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-2-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Меня́
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-t15e-u10-g135` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-t15e-u10-g135` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Я
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
 ### u10-i-pronoun-2
@@ -4462,28 +4462,28 @@ Which genitive form belongs to the shown pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-8-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-8-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Ты
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-10-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-10-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Тебя́
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-11-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-11-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Вас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-9-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-9-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Вы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
 ### u10-i-pronoun-3
@@ -4542,28 +4542,28 @@ Which genitive form belongs to the shown pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-9-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-9-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Вы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-11-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-11-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Вас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-10-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-10-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Тебя́
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-8-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-8-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Ты
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
 ### u10-i-pronoun-4
@@ -4622,28 +4622,28 @@ Which genitive form belongs to the shown pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-12-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-12-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Они
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-4-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-4-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Их
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Нас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
-- `prov-t15e-u10-g135` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-t15e-u10-g135` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Мы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
 ### u10-i-type-nas
@@ -4684,16 +4684,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-6-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-6-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Мы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-7-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Нас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
 ### u10-i-type-tebya
@@ -4734,16 +4734,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-8-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-8-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Ты
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-10-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-10-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Тебя́
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
 ### u10-i-type-vas
@@ -4784,16 +4784,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-9-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-9-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Вы
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-11-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-11-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Вас
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
 ### u10-i-type-ikh
@@ -4834,16 +4834,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u10-pronoun-12-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135`
+- MATCH · `prov-ex-u10-pronoun-12-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:135` · selection · literal
 
 ```text
-Они
+| Я || Мы || Ты || Вы || Он/она/оно || Они
 ```
 
-- `prov-ex-u10-pronoun-4-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138`
+- MATCH · `prov-ex-u10-pronoun-4-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:138` · selection · literal
 
 ```text
-Их
+| Меня́ || Нас || Тебя́ || Вас || Его́/её || Их
 ```
 
 ### u10-i-preposition-1
@@ -4914,22 +4914,22 @@ Which singular genitive form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-13`
+- MATCH · `prov-ex-or-u10-preposition-13` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-14`
+- MATCH · `prov-ex-or-u10-preposition-14` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окна́
+окна'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15e-u10-okno-sg-dat`
+- MATCH · `prov-t15e-u10-okno-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окну́
+окну'
 ```
 
 ### u10-i-preposition-2
@@ -5000,22 +5000,22 @@ Which singular genitive form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- `prov-t15g-u10-muzh-sg-nom` · `catalog/sources/units-3-5/openrussian/nouns.csv:127`
+- MATCH · `prov-t15g-u10-muzh-sg-nom` · `catalog/sources/units-3-5/openrussian/nouns.csv:127` · selection · literal
 
 ```text
 муж
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15g-u10-muzh-sg-gen`
+- MATCH · `prov-t15g-u10-muzh-sg-gen` · `catalog/sources/units-3-5/openrussian/nouns.csv:127` · formatting · OpenRussian stress apostrophe
 
 ```text
-му́жа
+му'жа
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15g-u10-muzh-sg-dat`
+- MATCH · `prov-t15g-u10-muzh-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:127` · formatting · OpenRussian stress apostrophe
 
 ```text
-му́жу
+му'жу
 ```
 
 ### u10-i-preposition-3
@@ -5074,22 +5074,22 @@ Which masculine singular genitive form of the same adjective corresponds to the 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-17`
+- MATCH · `prov-ex-or-u10-preposition-17` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-18`
+- MATCH · `prov-ex-or-u10-preposition-18` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моего́
+моего'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-19`
+- MATCH · `prov-ex-or-u10-preposition-19` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моя́
+моя'
 ```
 
 ### u10-i-preposition-4
@@ -5160,22 +5160,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-18`
+- MATCH · `prov-ex-or-u10-preposition-18` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моего́
+моего'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-17`
+- MATCH · `prov-ex-or-u10-preposition-17` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-19`
+- MATCH · `prov-ex-or-u10-preposition-19` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моя́
+моя'
 ```
 
 ### u10-i-type-okna
@@ -5216,16 +5216,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-13`
+- MATCH · `prov-ex-or-u10-preposition-13` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-14`
+- MATCH · `prov-ex-or-u10-preposition-14` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окна́
+окна'
 ```
 
 ### u10-i-type-druga
@@ -5266,16 +5266,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-or-u10-preposition-15` · `catalog/sources/units-3-5/openrussian/nouns.csv:14`
+- MATCH · `prov-ex-u10-have-3-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:70` · selection · literal
 
 ```text
-друг
+Your husband has one friend - '''У твоего́ му́жа есть оди́н друг'''
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-16`
+- MATCH · `prov-ex-or-u10-preposition-16` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · formatting · OpenRussian stress apostrophe
 
 ```text
-дру́га
+дру'га
 ```
 
 ### u10-i-type-moego
@@ -5316,16 +5316,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-17`
+- MATCH · `prov-ex-or-u10-preposition-17` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-preposition-18`
+- MATCH · `prov-ex-or-u10-preposition-18` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моего́
+моего'
 ```
 
 ### u10-i-adjective-1
@@ -5384,22 +5384,22 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-8`
+- MATCH · `prov-ex-or-u10-adjective-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шего
+хоро'шего
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-7`
+- MATCH · `prov-ex-or-u10-adjective-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-9`
+- MATCH · `prov-ex-or-u10-adjective-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шей
+хоро'шей
 ```
 
 ### u10-i-adjective-2
@@ -5470,28 +5470,28 @@ Which masculine singular genitive form of the same adjective corresponds to the 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-3`
+- MATCH · `prov-ex-or-u10-adjective-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-4`
+- MATCH · `prov-ex-or-u10-adjective-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вого
+но'вого
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-5`
+- MATCH · `prov-ex-or-u10-adjective-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вой
+но'вой
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-6`
+- MATCH · `prov-ex-or-u10-adjective-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вых
+но'вых
 ```
 
 ### u10-i-adjective-3
@@ -5550,22 +5550,22 @@ Which masculine singular genitive form of the same adjective corresponds to the 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-7`
+- MATCH · `prov-ex-or-u10-adjective-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-8`
+- MATCH · `prov-ex-or-u10-adjective-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шего
+хоро'шего
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-9`
+- MATCH · `prov-ex-or-u10-adjective-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шей
+хоро'шей
 ```
 
 ### u10-i-type-khoroshego
@@ -5606,16 +5606,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-7`
+- MATCH · `prov-ex-or-u10-adjective-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-adjective-8`
+- MATCH · `prov-ex-or-u10-adjective-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шего
+хоро'шего
 ```
 
 ### u10-i-animate-1
@@ -5686,22 +5686,22 @@ Which nominative plural phrase refers to the same women as the shown phrase?
 
 #### Russian source spans
 
-- `prov-ex-u10-animate-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:29`
+- MATCH · `prov-ex-u10-animate-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:29` · selection · literal
 
 ```text
-этих женщин
+:*I like these women. - '''Я люблю ''этих женщин.
 ```
 
-- `prov-ex-u10-animate-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:28`
+- MATCH · `prov-ex-u10-animate-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:28` · selection · literal
 
 ```text
-Эти женщины
+These women like me. - '''''Эти женщины'' любят меня.''' - Nom. of an animate, plural, feminine noun
 ```
 
-- `prov-t15e-u10-animate-1-c28-lyubyat-menya` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:28`
+- MATCH · `prov-t15e-u10-animate-1-c28-lyubyat-menya` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:28` · selection · literal
 
 ```text
-любят меня
+These women like me. - '''''Эти женщины'' любят меня.''' - Nom. of an animate, plural, feminine noun
 ```
 
 ### u10-i-animate-2
@@ -5772,22 +5772,22 @@ Which plural accusative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-3`
+- MATCH · `prov-ex-or-u10-animate-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщины
+же'нщины
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-2`
+- MATCH · `prov-ex-or-u10-animate-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщин
+же'нщин
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15e-u10-zhenshchina-sg-dat`
+- MATCH · `prov-t15e-u10-zhenshchina-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщине
+же'нщине
 ```
 
 ### u10-i-animate-3
@@ -5858,22 +5858,22 @@ Which plural accusative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-4`
+- MATCH · `prov-ex-or-u10-animate-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́тья
+бра'тья
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-5`
+- MATCH · `prov-ex-or-u10-animate-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́тьев
+бра'тьев
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15e-u10-brat-sg-dat`
+- MATCH · `prov-t15e-u10-brat-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́ту
+бра'ту
 ```
 
 ### u10-i-type-zhenshchin
@@ -5914,16 +5914,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-3`
+- MATCH · `prov-ex-or-u10-animate-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщины
+же'нщины
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-2`
+- MATCH · `prov-ex-or-u10-animate-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщин
+же'нщин
 ```
 
 ### u10-i-type-bratev
@@ -5964,16 +5964,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-4`
+- MATCH · `prov-ex-or-u10-animate-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́тья
+бра'тья
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u10-animate-5`
+- MATCH · `prov-ex-or-u10-animate-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́тьев
+бра'тьев
 ```
 
 ## 4. A2-24 placement

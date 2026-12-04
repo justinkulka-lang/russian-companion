@@ -1953,16 +1953,16 @@ The printed shape can match Latin A. In this course it is the Cyrillic vowel let
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d5161fd7a2f0bdcc` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-Р
+| [[File:18-Russian alphabet-Р р.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-pe
 ```
 
 ### u1-i-м-identity
@@ -2033,22 +2033,22 @@ Cyrillic М
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-768e345b2cd93c8a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:107` · selection · literal
 
 ```text
-М
+| [[File:14-Russian alphabet-М м.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''М м''</span> || {{lang|ru|эм}}<br/>{{IPA|ru|ɛm|}} {{Respell|em/ehm}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d7d9bfb3adffc532` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:111` · selection · literal
 
 ```text
-Н
+| [[File:15-Russian alphabet-Н н.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Н н''</span> || {{lang|ru|эн}}<br/>{{IPA|ru|ɛn|}} {{Respell|en/ehn}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-cbd3483dec438b84` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:131` · selection · literal
 
 ```text
-Т
+| [[File:20-Russian alphabet-Т т.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Т т''</span> || {{lang|ru|тэ}}<br/>{{IPA|ru|tɛ|}} {{Respell|te/teh}}|| {{lang|ru-petr
 ```
 
 ### u1-g-guided-confusable
@@ -2109,16 +2109,16 @@ The Cyrillic letter Р
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d5161fd7a2f0bdcc` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-Р
+| [[File:18-Russian alphabet-Р р.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-pe
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-5805d2a2d914178a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:119` · selection · literal
 
 ```text
-П
+| [[File:17-Russian alphabet-П п.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''П п''</span> || {{lang|ru|пэ}}<br/>{{IPA|ru|pɛ|}} {{Respell|pe/peh}}|| {{lang|ru-petr
 ```
 
 ### u1-i-р-not-p
@@ -2189,16 +2189,16 @@ Shape overlap with Latin P is a recognition trap. This is Cyrillic Р, not Engli
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d5161fd7a2f0bdcc` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-Р
+| [[File:18-Russian alphabet-Р р.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-pe
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-5805d2a2d914178a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:119` · selection · literal
 
 ```text
-П
+| [[File:17-Russian alphabet-П п.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''П п''</span> || {{lang|ru|пэ}}<br/>{{IPA|ru|pɛ|}} {{Respell|pe/peh}}|| {{lang|ru-petr
 ```
 
 ### u1-i-н-not-h
@@ -2269,16 +2269,16 @@ Do not read Н as English H. It is a Cyrillic letter.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d7d9bfb3adffc532` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:111` · selection · literal
 
 ```text
-Н
+| [[File:15-Russian alphabet-Н н.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Н н''</span> || {{lang|ru|эн}}<br/>{{IPA|ru|ɛn|}} {{Respell|en/ehn}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-705d509950b4d833` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:91` · selection · literal
 
 ```text
-И
+| [[File:10-Russian alphabet-И и.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''И и''</span> || {{lang|ru|и}}<br/>{{IPA|ru|i|}} {{Respell|ee}}|| {{lang|ru-petr1708|и
 ```
 
 ### u1-i-с-not-c
@@ -2349,16 +2349,16 @@ Cyrillic С
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8c84551549fc50a1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:127` · selection · literal
 
 ```text
-С
+| [[File:19-Russian alphabet-С с.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''С с''</span> || {{lang|ru|эс}}<br/>{{IPA|ru|ɛs|}} {{Respell|es/ehs}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-0de313037c8ccc9c` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:99` · selection · literal
 
 ```text
-К
+| [[File:12-Russian alphabet-К к.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''К к''</span> || {{lang|ru|ка}}<br/>{{IPA|ru|ka|}} || {{lang|ru-petr1708|како}}<br/>{{
 ```
 
 ### u1-i-в-not-b
@@ -2429,16 +2429,16 @@ Cyrillic В
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-17586234abf95cb6` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-В
+| [[File:03-Russian alphabet-В в.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-361f5ac41d64312c` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-Б
+| [[File:02-Russian alphabet-Б б.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr
 ```
 
 ### u1-i-у-not-y
@@ -2509,16 +2509,16 @@ Cyrillic У
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-55e59de5cf317cde` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:135` · selection · literal
 
 ```text
-У
+| [[File:21-Russian alphabet-У у.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''У у''</span> || {{lang|ru|у}}<br/>{{IPA|ru|u|}} {{Respell|oo}}|| {{lang|ru-petr1708|у
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-705d509950b4d833` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:91` · selection · literal
 
 ```text
-И
+| [[File:10-Russian alphabet-И и.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''И и''</span> || {{lang|ru|и}}<br/>{{IPA|ru|i|}} {{Respell|ee}}|| {{lang|ru-petr1708|и
 ```
 
 ### u1-i-х-not-x
@@ -2589,16 +2589,16 @@ Cyrillic Х
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-5beb265dd502d592` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:143` · selection · literal
 
 ```text
-Х
+| [[File:23-Russian alphabet-Х х.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Х х''</span> || {{lang|ru|ха}}<br/>{{IPA|ru|xa|}} || {{lang|ru-petr1708|хѣръ}}<br/>{{
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-0de313037c8ccc9c` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:99` · selection · literal
 
 ```text
-К
+| [[File:12-Russian alphabet-К к.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''К к''</span> || {{lang|ru|ка}}<br/>{{IPA|ru|ka|}} || {{lang|ru-petr1708|како}}<br/>{{
 ```
 
 ### u1-g-guided-iotated
@@ -2659,22 +2659,22 @@ The Cyrillic letter Я
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-524211f4649f9310` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:183` · selection · literal
 
 ```text
-Я
+| [[File:33-Russian alphabet-Я я.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Я я''</span> || {{lang|ru|я}}<br />{{IPA|ru|ja|}} || {{lang|ru-petr1708|я}}<br />{{IP
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-705d509950b4d833` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:91` · selection · literal
 
 ```text
-И
+| [[File:10-Russian alphabet-И и.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''И и''</span> || {{lang|ru|и}}<br/>{{IPA|ru|i|}} {{Respell|ee}}|| {{lang|ru-petr1708|и
 ```
 
 ### u1-i-е-identity
@@ -2745,22 +2745,22 @@ Cyrillic Е
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-2a2998ac4c2ed0c5` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:75` · selection · literal
 
 ```text
-Е
+| [[File:06-Russian alphabet-Е е.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Е е''</span> || {{lang|ru|е}}<br/>{{IPA|ru|je|}} || {{lang|ru-petr1708|есть}}<br/>{{I
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-dcbefead63d63a99` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:175` · selection · literal
 
 ```text
-Э
+| [[File:31-Russian alphabet-Э э.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Э э''</span> || {{lang|ru|э}}<br/>{{IPA|ru|ɛ|}} {{Respell|e/eh}}|| {{lang|ru-petr1708
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-f152c0aff70f31c2` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:79` · selection · literal
 
 ```text
-Ё
+| [[File:07-Russian alphabet-Ё ё.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Ё ё''</span> || {{lang|ru|ё}}<br/>{{IPA|ru|jo|}} || – || {{IPA|[jo]}} or {{IPA|[&nbsp
 ```
 
 ### u1-i-ё-identity
@@ -2831,22 +2831,22 @@ Cyrillic Ё
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-f152c0aff70f31c2` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:79` · selection · literal
 
 ```text
-Ё
+| [[File:07-Russian alphabet-Ё ё.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Ё ё''</span> || {{lang|ru|ё}}<br/>{{IPA|ru|jo|}} || – || {{IPA|[jo]}} or {{IPA|[&nbsp
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-2a2998ac4c2ed0c5` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:75` · selection · literal
 
 ```text
-Е
+| [[File:06-Russian alphabet-Е е.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Е е''</span> || {{lang|ru|е}}<br/>{{IPA|ru|je|}} || {{lang|ru-petr1708|есть}}<br/>{{I
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-dcbefead63d63a99` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:175` · selection · literal
 
 ```text
-Э
+| [[File:31-Russian alphabet-Э э.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Э э''</span> || {{lang|ru|э}}<br/>{{IPA|ru|ɛ|}} {{Respell|e/eh}}|| {{lang|ru-petr1708
 ```
 
 ### u1-i-ю-identity
@@ -2917,22 +2917,22 @@ Cyrillic Ю
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-a7016514f06266bc` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:179` · selection · literal
 
 ```text
-Ю
+| [[File:32-Russian alphabet-Ю ю.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Ю ю''</span> || {{lang|ru|ю}}<br />{{IPA|ru|ju|}} {{Respell|ew}}|| {{lang|ru-petr1708
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-55e59de5cf317cde` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:135` · selection · literal
 
 ```text
-У
+| [[File:21-Russian alphabet-У у.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''У у''</span> || {{lang|ru|у}}<br/>{{IPA|ru|u|}} {{Respell|oo}}|| {{lang|ru-petr1708|у
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-524211f4649f9310` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:183` · selection · literal
 
 ```text
-Я
+| [[File:33-Russian alphabet-Я я.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Я я''</span> || {{lang|ru|я}}<br />{{IPA|ru|ja|}} || {{lang|ru-petr1708|я}}<br />{{IP
 ```
 
 ### u1-i-я-identity
@@ -3003,22 +3003,22 @@ Cyrillic Я
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-524211f4649f9310` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:183` · selection · literal
 
 ```text
-Я
+| [[File:33-Russian alphabet-Я я.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Я я''</span> || {{lang|ru|я}}<br />{{IPA|ru|ja|}} || {{lang|ru-petr1708|я}}<br />{{IP
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d5161fd7a2f0bdcc` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-Р
+| [[File:18-Russian alphabet-Р р.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-pe
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
 ### u1-g-guided-signs
@@ -3079,16 +3079,16 @@ It marks softness and is not a vowel
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-262dac4d9ea84c2a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:171` · selection · literal
 
 ```text
-Ь
+e="font-family: 'Times New Roman', serif;">''Ь ь''</span> || {{lang|ru|мягкий знак}}{{Break}}'soft sign'<br/>{{IPA|ru|ˈmʲæxʲkʲɪj znak|| Russian Ь pronunciation.ogg}} || {{lang|ru-petr1708|ерь}}<br />{
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-e4183c23fbffd8cb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:163` · selection · literal
 
 ```text
-Ъ
+e="font-family: 'Times New Roman', serif;">''Ъ ъ''</span> || {{lang|ru|твёрдый знак}}{{Break}}'hard sign'<br/>{{IPA|ru|ˈtvʲɵrdɨj znak|| Russian Ъ pronunciation.ogg}} || {{lang|ru-petr1708|еръ}}<br/>{{
 ```
 
 ### u1-i-ь-not-vowel
@@ -3159,16 +3159,16 @@ A mark, not a standalone vowel
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-262dac4d9ea84c2a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:171` · selection · literal
 
 ```text
-Ь
+e="font-family: 'Times New Roman', serif;">''Ь ь''</span> || {{lang|ru|мягкий знак}}{{Break}}'soft sign'<br/>{{IPA|ru|ˈmʲæxʲkʲɪj znak|| Russian Ь pronunciation.ogg}} || {{lang|ru-petr1708|ерь}}<br />{
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-e4183c23fbffd8cb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:163` · selection · literal
 
 ```text
-Ъ
+e="font-family: 'Times New Roman', serif;">''Ъ ъ''</span> || {{lang|ru|твёрдый знак}}{{Break}}'hard sign'<br/>{{IPA|ru|ˈtvʲɵrdɨj znak|| Russian Ъ pronunciation.ogg}} || {{lang|ru-petr1708|еръ}}<br/>{{
 ```
 
 ### u1-i-ъ-not-vowel
@@ -3239,16 +3239,16 @@ The hard sign, not a vowel
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-e4183c23fbffd8cb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:163` · selection · literal
 
 ```text
-Ъ
+e="font-family: 'Times New Roman', serif;">''Ъ ъ''</span> || {{lang|ru|твёрдый знак}}{{Break}}'hard sign'<br/>{{IPA|ru|ˈtvʲɵrdɨj znak|| Russian Ъ pronunciation.ogg}} || {{lang|ru-petr1708|еръ}}<br/>{{
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-262dac4d9ea84c2a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:171` · selection · literal
 
 ```text
-Ь
+e="font-family: 'Times New Roman', serif;">''Ь ь''</span> || {{lang|ru|мягкий знак}}{{Break}}'soft sign'<br/>{{IPA|ru|ˈmʲæxʲkʲɪj znak|| Russian Ь pronunciation.ogg}} || {{lang|ru-petr1708|ерь}}<br />{
 ```
 
 ### u1-i-й-not-vowel
@@ -3319,22 +3319,22 @@ A consonant letter, not a vowel
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-174afb257db7d35d` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:95` · selection · literal
 
 ```text
-Й
+| [[File:11-Russian alphabet-Й й.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Й й''</span> || {{lang|ru|и краткое}}{{Break}}'short i'<br/>{{IPA|ru|ˈi ˈkratkəjə|}} 
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-262dac4d9ea84c2a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:171` · selection · literal
 
 ```text
-И
+e="font-family: 'Times New Roman', serif;">''Ь ь''</span> || {{lang|ru|мягкий знак}}{{Break}}'soft sign'<br/>{{IPA|ru|ˈmʲæxʲkʲɪj znak|| Russian Ь pronunciation.ogg}} || {{lang|ru-petr1708|ерь}}<br />{
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-705d509950b4d833` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:91` · selection · literal
 
 ```text
-Ь
+| [[File:10-Russian alphabet-И и.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''И и''</span> || {{lang|ru|и}}<br/>{{IPA|ru|i|}} {{Respell|ee}}|| {{lang|ru-petr1708|и
 ```
 
 ### u1-g-guided-print
@@ -3395,28 +3395,28 @@ Match the printed uppercase and lowercase pair. Handwriting assets are not insta
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d664329ce89e01ab` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-а
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-7c071f8d53851f50` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-б
+| [[File:02-Russian alphabet-Б б.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-17586234abf95cb6` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-В
+| [[File:03-Russian alphabet-В в.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr
 ```
 
 ### u1-i-print-pair
@@ -3487,10 +3487,10 @@ Print pairs are one letter in two cases. Р / п and Н / и are different lette
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
 - SOURCE NOT FOUND · Record unlinked
@@ -3508,55 +3508,55 @@ Print pairs are one letter in two cases. Р / п and Н / и are different lette
 - SOURCE NOT FOUND · Record unlinked
 
 ```text
-Р
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-р
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-п
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-П
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
 Н / и
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d5161fd7a2f0bdcc` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-Н
+| [[File:18-Russian alphabet-Р р.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-pe
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-655a59442945cfc2` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-н
+| [[File:18-Russian alphabet-Р р.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-pe
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-970b9e760c845d00` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:119` · selection · literal
 
 ```text
-и
+| [[File:17-Russian alphabet-П п.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''П п''</span> || {{lang|ru|пэ}}<br/>{{IPA|ru|pɛ|}} {{Respell|pe/peh}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-5805d2a2d914178a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:119` · selection · literal
 
 ```text
-И
+| [[File:17-Russian alphabet-П п.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''П п''</span> || {{lang|ru|пэ}}<br/>{{IPA|ru|pɛ|}} {{Respell|pe/peh}}|| {{lang|ru-petr
+```
+
+- MATCH · `prov-tval1-u1-d7d9bfb3adffc532` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:111` · selection · literal
+
+```text
+| [[File:15-Russian alphabet-Н н.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Н н''</span> || {{lang|ru|эн}}<br/>{{IPA|ru|ɛn|}} {{Respell|en/ehn}}|| {{lang|ru-petr
+```
+
+- MATCH · `prov-tval1-u1-576c999e0e2ad2bb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:111` · selection · literal
+
+```text
+| [[File:15-Russian alphabet-Н н.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Н н''</span> || {{lang|ru|эн}}<br/>{{IPA|ru|ɛn|}} {{Respell|en/ehn}}|| {{lang|ru-petr
+```
+
+- MATCH · `prov-t15g-u1-name-07` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:95` · selection · literal
+
+```text
+ly: 'Times New Roman', serif;">''Й й''</span> || {{lang|ru|и краткое}}{{Break}}'short i'<br/>{{IPA|ru|ˈi ˈkratkəjə|}} || {{lang|ru-petr1708|и съ краткой}}<br/>{{IPA|[ɪ s ˈkratkəj]}} || {{IPAblink|j}} 
+```
+
+- MATCH · `prov-tval1-u1-705d509950b4d833` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:91` · selection · literal
+
+```text
+| [[File:10-Russian alphabet-И и.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''И и''</span> || {{lang|ru|и}}<br/>{{IPA|ru|i|}} {{Respell|ee}}|| {{lang|ru-petr1708|и
 ```
 
 ### u1-i-print-о
@@ -3627,34 +3627,16 @@ Which pair is the same letter in uppercase and lowercase print?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-b9fb2d5d709ce6c4` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:115` · selection · literal
 
 ```text
-О
+| [[File:16-Russian alphabet-О о.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''О о''</span> || {{lang|ru|о}}<br/>{{IPA|ru|о|}} || {{lang|ru-petr1708|онъ}}<br/>{{IPA
 ```
 
 - SOURCE NOT FOUND · Record unlinked
 
 ```text
 Э / о
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-Э
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-э
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-о
 ```
 
 - SOURCE NOT FOUND · Record unlinked
@@ -3667,6 +3649,24 @@ Which pair is the same letter in uppercase and lowercase print?
 
 ```text
 О / э
+```
+
+- MATCH · `prov-tval1-u1-dcbefead63d63a99` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:175` · selection · literal
+
+```text
+| [[File:31-Russian alphabet-Э э.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Э э''</span> || {{lang|ru|э}}<br/>{{IPA|ru|ɛ|}} {{Respell|e/eh}}|| {{lang|ru-petr1708
+```
+
+- MATCH · `prov-tval1-u1-4376b4e8f9b9d727` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:175` · selection · literal
+
+```text
+| [[File:31-Russian alphabet-Э э.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Э э''</span> || {{lang|ru|э}}<br/>{{IPA|ru|ɛ|}} {{Respell|e/eh}}|| {{lang|ru-petr1708
+```
+
+- MATCH · `prov-tval1-u1-a59c6dbc743acebb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:115` · selection · literal
+
+```text
+| [[File:16-Russian alphabet-О о.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''О о''</span> || {{lang|ru|о}}<br/>{{IPA|ru|о|}} || {{lang|ru-petr1708|онъ}}<br/>{{IPA
 ```
 
 ### u1-i-print-т
@@ -3737,34 +3737,16 @@ Which pair is the same letter in uppercase and lowercase print?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-cbd3483dec438b84` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:131` · selection · literal
 
 ```text
-Т
+| [[File:20-Russian alphabet-Т т.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Т т''</span> || {{lang|ru|тэ}}<br/>{{IPA|ru|tɛ|}} {{Respell|te/teh}}|| {{lang|ru-petr
 ```
 
 - SOURCE NOT FOUND · Record unlinked
 
 ```text
 Т / г
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-т
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-г
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-Г
 ```
 
 - SOURCE NOT FOUND · Record unlinked
@@ -3777,6 +3759,24 @@ Which pair is the same letter in uppercase and lowercase print?
 
 ```text
 Т / т
+```
+
+- MATCH · `prov-tval1-u1-c0d65587d1827305` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:131` · selection · literal
+
+```text
+| [[File:20-Russian alphabet-Т т.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Т т''</span> || {{lang|ru|тэ}}<br/>{{IPA|ru|tɛ|}} {{Respell|te/teh}}|| {{lang|ru-petr
+```
+
+- MATCH · `prov-tval1-u1-1dd550a825669ee6` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:67` · selection · literal
+
+```text
+| [[File:04-Russian alphabet-Г г.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Г г''</span> || {{lang|ru|гэ}}<br/>{{IPA|ru|ɡɛ|}} {{Respell|ghe/gheh}}|| {{lang|ru-pe
+```
+
+- MATCH · `prov-tval1-u1-84f6685522e5941d` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:67` · selection · literal
+
+```text
+| [[File:04-Russian alphabet-Г г.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Г г''</span> || {{lang|ru|гэ}}<br/>{{IPA|ru|ɡɛ|}} {{Respell|ghe/gheh}}|| {{lang|ru-pe
 ```
 
 ### u1-g-guided-decoding
@@ -3837,28 +3837,28 @@ Decode the print pair first. This guided step still does not score a whole word.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-768e345b2cd93c8a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:107` · selection · literal
 
 ```text
-М
+| [[File:14-Russian alphabet-М м.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''М м''</span> || {{lang|ru|эм}}<br/>{{IPA|ru|ɛm|}} {{Respell|em/ehm}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-62203cf551f2c9b7` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:107` · selection · literal
 
 ```text
-м
+| [[File:14-Russian alphabet-М м.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''М м''</span> || {{lang|ru|эм}}<br/>{{IPA|ru|ɛm|}} {{Respell|em/ehm}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-576c999e0e2ad2bb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:111` · selection · literal
 
 ```text
-н
+| [[File:15-Russian alphabet-Н н.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Н н''</span> || {{lang|ru|эн}}<br/>{{IPA|ru|ɛn|}} {{Respell|en/ehn}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-c0d65587d1827305` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:131` · selection · literal
 
 ```text
-т
+| [[File:20-Russian alphabet-Т т.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Т т''</span> || {{lang|ru|тэ}}<br/>{{IPA|ru|tɛ|}} {{Respell|te/teh}}|| {{lang|ru-petr
 ```
 
 ### u1-i-decode-pair
@@ -3929,10 +3929,10 @@ Which line is one letter written in both print cases?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
 - SOURCE NOT FOUND · Record unlinked
@@ -3950,43 +3950,43 @@ Which line is one letter written in both print cases?
 - SOURCE NOT FOUND · Record unlinked
 
 ```text
-О
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
-а
-```
-
-- SOURCE NOT FOUND · Record unlinked
-
-```text
 М / Т
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-b9fb2d5d709ce6c4` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:115` · selection · literal
 
 ```text
-М
+| [[File:16-Russian alphabet-О о.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''О о''</span> || {{lang|ru|о}}<br/>{{IPA|ru|о|}} || {{lang|ru-petr1708|онъ}}<br/>{{IPA
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d664329ce89e01ab` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-Т
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-768e345b2cd93c8a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:107` · selection · literal
 
 ```text
-м
+| [[File:14-Russian alphabet-М м.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''М м''</span> || {{lang|ru|эм}}<br/>{{IPA|ru|ɛm|}} {{Respell|em/ehm}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-cbd3483dec438b84` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:131` · selection · literal
 
 ```text
-т
+| [[File:20-Russian alphabet-Т т.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Т т''</span> || {{lang|ru|тэ}}<br/>{{IPA|ru|tɛ|}} {{Respell|te/teh}}|| {{lang|ru-petr
+```
+
+- MATCH · `prov-tval1-u1-62203cf551f2c9b7` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:107` · selection · literal
+
+```text
+| [[File:14-Russian alphabet-М м.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''М м''</span> || {{lang|ru|эм}}<br/>{{IPA|ru|ɛm|}} {{Respell|em/ehm}}|| {{lang|ru-petr
+```
+
+- MATCH · `prov-tval1-u1-c0d65587d1827305` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:131` · selection · literal
+
+```text
+| [[File:20-Russian alphabet-Т т.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Т т''</span> || {{lang|ru|тэ}}<br/>{{IPA|ru|tɛ|}} {{Respell|te/teh}}|| {{lang|ru-petr
 ```
 
 ### u1-g-name-a
@@ -4047,28 +4047,28 @@ The printed letter А is named а.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-8f9a0b093c293cb1` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-А
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-d664329ce89e01ab` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:55` · selection · literal
 
 ```text
-а
+| [[File:01-Russian alphabet-А а.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''А а''</span> || {{lang|ru|а}}<br/>{{IPA|ru|a|}} {{Respell|ah}}|| {{lang|ru-petr1708|а
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-01` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-бэ
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-13` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:123` · selection · literal
 
 ```text
-эр
+style="font-family: 'Times New Roman', serif;">''Р р''</span> || {{lang|ru|эр}}<br/>{{IPA|ru|ɛr|}} {{Respell|err/ehrr}}|| {{lang|ru-petr1708|рцы}}<br/>{{IPA|[rtsɨ]}} || {{IPAblink|r}} or {{IPA|[rʲ]}} 
 ```
 
 ### u1-i-name-be
@@ -4139,40 +4139,40 @@ The printed letter Б is named бэ.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-361f5ac41d64312c` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-Б
+| [[File:02-Russian alphabet-Б б.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-01` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:59` · selection · literal
 
 ```text
-бэ
+tyle="font-family: 'Times New Roman', serif;">''Б б''</span> || {{lang|ru|бэ}}<br/>{{IPA|ru|bɛ|}} {{Respell|be/beh}}|| {{lang|ru-petr1708|буки}}<br/>{{IPA|[ˈbukʲɪ]}} || {{IPAblink|b}} or {{IPA|[bʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-02` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-вэ
+yle="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr1708|вѣди}}<br/>{{IPA|[ˈvʲedʲɪ]}} || {{IPAblink|v}} or {{IPA|[vʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-12` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:119` · selection · literal
 
 ```text
-В
+yle="font-family: 'Times New Roman', serif;">''П п''</span> || {{lang|ru|пэ}}<br/>{{IPA|ru|pɛ|}} {{Respell|pe/peh}}|| {{lang|ru-petr1708|покой}}<br/>{{IPA|[pɐˈkoj]}} || {{IPAblink|p}} or {{IPA|[pʲ]}} 
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-17586234abf95cb6` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:63` · selection · literal
 
 ```text
-пэ
+| [[File:03-Russian alphabet-В в.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''В в''</span> || {{lang|ru|вэ}}<br/>{{IPA|ru|vɛ|}} {{Respell|ve/veh}}|| {{lang|ru-petr
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-5805d2a2d914178a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:119` · selection · literal
 
 ```text
-П
+| [[File:17-Russian alphabet-П п.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''П п''</span> || {{lang|ru|пэ}}<br/>{{IPA|ru|pɛ|}} {{Respell|pe/peh}}|| {{lang|ru-petr
 ```
 
 ### u1-i-type-й
@@ -4213,22 +4213,22 @@ Type the printed letter that has this name.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-07` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:95` · selection · literal
 
 ```text
-и краткое
+ly: 'Times New Roman', serif;">''Й й''</span> || {{lang|ru|и краткое}}{{Break}}'short i'<br/>{{IPA|ru|ˈi ˈkratkəjə|}} || {{lang|ru-petr1708|и съ краткой}}<br/>{{IPA|[ɪ s ˈkratkəj]}} || {{IPAblink|j}} 
 ```
 
-- `prov-t16cn2-key-u1-i-type-й` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:94`
+- MATCH · `prov-t16cn2-key-u1-i-type-й` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:94` · selection · literal
 
 ```text
-й
+! style="text-align: center;" | <big>{{lang|ru|[[Й]]й}}</big>
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-174afb257db7d35d` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:95` · selection · literal
 
 ```text
-Й
+| [[File:11-Russian alphabet-Й й.svg|class=skin-invert]] || <span style="font-family: 'Times New Roman', serif;">''Й й''</span> || {{lang|ru|и краткое}}{{Break}}'short i'<br/>{{IPA|ru|ˈi ˈkratkəjə|}} 
 ```
 
 ### u1-i-type-ъ
@@ -4269,22 +4269,22 @@ Type the printed letter that has this name.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-22` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:163` · selection · literal
 
 ```text
-твёрдый знак
+ Roman', serif;">''Ъ ъ''</span> || {{lang|ru|твёрдый знак}}{{Break}}'hard sign'<br/>{{IPA|ru|ˈtvʲɵrdɨj znak|| Russian Ъ pronunciation.ogg}} || {{lang|ru-petr1708|еръ}}<br/>{{IPA|[jer]}} ||  {{IPAblink
 ```
 
-- `prov-t16cn2-key-u1-i-type-ъ` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:162`
+- MATCH · `prov-t16cn2-key-u1-i-type-ъ` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:162` · selection · literal
 
 ```text
-ъ
+! style="text-align: center;" | <big>{{lang|ru|[[Ъ]]ъ}}</big>
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-e4183c23fbffd8cb` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:163` · selection · literal
 
 ```text
-Ъ
+e="font-family: 'Times New Roman', serif;">''Ъ ъ''</span> || {{lang|ru|твёрдый знак}}{{Break}}'hard sign'<br/>{{IPA|ru|ˈtvʲɵrdɨj znak|| Russian Ъ pronunciation.ogg}} || {{lang|ru-petr1708|еръ}}<br/>{{
 ```
 
 ### u1-i-type-ь
@@ -4325,22 +4325,22 @@ Type the printed letter that has this name.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-t15g-u1-name-23` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:171` · selection · literal
 
 ```text
-мягкий знак
+ Roman', serif;">''Ь ь''</span> || {{lang|ru|мягкий знак}}{{Break}}'soft sign'<br/>{{IPA|ru|ˈmʲæxʲkʲɪj znak|| Russian Ь pronunciation.ogg}} || {{lang|ru-petr1708|ерь}}<br />{{IPA|[jerʲ]}}</td> || {{IP
 ```
 
-- `prov-t16cn2-key-u1-i-type-ь` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:170`
+- MATCH · `prov-t16cn2-key-u1-i-type-ь` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:170` · selection · literal
 
 ```text
-ь
+! style="text-align: center;" | <big>{{lang|ru|[[Ь]]ь}}</big>
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-tval1-u1-262dac4d9ea84c2a` · `catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt:171` · selection · literal
 
 ```text
-Ь
+e="font-family: 'Times New Roman', serif;">''Ь ь''</span> || {{lang|ru|мягкий знак}}{{Break}}'soft sign'<br/>{{IPA|ru|ˈmʲæxʲkʲɪj znak|| Russian Ь pronunciation.ogg}} || {{lang|ru-petr1708|ерь}}<br />{
 ```
 
 ## 4. A2-24 placement

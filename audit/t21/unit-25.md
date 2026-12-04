@@ -2121,28 +2121,28 @@ first name
 
 #### Russian source spans
 
-- `prov-ex-u25-name-structure-0-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-0-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-имя
+Russians use three names: first name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last nam
 ```
 
-- `prov-ex-u25-name-structure-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-отчество
+ name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. W
 ```
 
-- `prov-ex-u25-name-structure-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-фамилия
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
-- `prov-u25-name-structure-rem-r2` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-u25-name-structure-rem-r2` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-ович
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
 ### u25-g-diminutives-0
@@ -2283,22 +2283,22 @@ please
 
 #### Russian source spans
 
-- `prov-ex-u25-courtesy-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:11`
+- MATCH · `prov-ex-u25-courtesy-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:11` · selection · literal
 
 ```text
-Пожа́луйста
+;Пожа́луйста (''Pozhalusta'') :please; also used for saying "you are welcome" as an abreviation of "please think nothing of it"
 ```
 
-- `prov-ex-u25-courtesy-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:12`
+- MATCH · `prov-ex-u25-courtesy-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:12` · selection · literal
 
 ```text
-Спаси́бо
+;Спаси́бо (''Spasiba'') :thanks
 ```
 
-- `prov-ex-u25-courtesy-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:15`
+- MATCH · `prov-ex-u25-courtesy-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:15` · selection · literal
 
 ```text
-Извини́те
+;Извини́те (''Izvinitye'') :I'm sorry / excuse me (informal)
 ```
 
 ### u25-g-name-question-0
@@ -2369,28 +2369,28 @@ What is your name?
 
 #### Russian source spans
 
-- `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25`
+- MATCH · `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25` · selection · literal
 
 ```text
-Как Вас зову́т?
+;Как Вас зову́т? (''Kak Vas zovut?'') :What is your name? (lit. "What do [they] call you?")
 ```
 
-- `prov-ex-u25-name-question-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:26`
+- MATCH · `prov-ex-u25-name-question-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:26` · selection · literal
 
 ```text
-Меня́ зову́т
+;Меня́ зову́т... (''Menya zovut...'') :My name is...
 ```
 
-- `prov-ex-u25-name-question-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:14`
+- MATCH · `prov-ex-u25-name-question-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:14` · selection · literal
 
 ```text
-Прошу́ проще́ния
+;Прошу́ проще́ния (''Proshu proshcheniya'') :I'm sorry / excuse me (formal)
 ```
 
-- `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25`
+- MATCH · `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25` · selection · literal
 
 ```text
-Как Вас зову́т
+;Как Вас зову́т? (''Kak Vas zovut?'') :What is your name? (lit. "What do [they] call you?")
 ```
 
 ### u25-g-nickname-rule-0
@@ -2461,40 +2461,40 @@ Which classification describes this documented example?
 
 #### Russian source spans
 
-- `prov-ex-u25-nickname-rule-0-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-0-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Марюня
+ия'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, М
 ```
 
-- `prov-ex-u25-nickname-rule-0-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-0-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от полной формы имени
+ы полных имён, так и кратких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша →
 ```
 
-- `prov-ex-u25-nickname-rule-1-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-1-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от краткой формы
+я, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени
 ```
 
-- `prov-ex-u25-nickname-rule-1-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-2-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Машенька
+ванные при помощи суффикса -к-, несут в себе оттенок пренебрежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать
 ```
 
-- `prov-ex-u25-nickname-rule-2-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-ex-u25-nickname-rule-1-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-оттенок пренебрежения
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
-- `prov-ex-u25-nickname-rule-2-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-ex-u25-nickname-rule-2-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Сашка
+брежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать уже упоминавшиеся [[Полуимя|полуимена]] (которые как раз 
 ```
 
 ### u25-g-address-0
@@ -2565,40 +2565,40 @@ Which name-form category describes this example?
 
 #### Russian source spans
 
-- `prov-ex-u25-address-0-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-0-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ирина
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-0-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-0-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-полные имена
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-1-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-1-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-краткие имена
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-1-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-2-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ира
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-2-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-1-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-уменьшительно-ласкательные
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-2-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-2-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ирочка
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
 ### u25-g-name-form-1
@@ -2669,40 +2669,40 @@ How would you classify this name form?
 
 #### Russian source spans
 
-- `prov-t18e-u25-l284-documented-name-form-1` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-1` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Марюня
+ия'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, М
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-2` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-2` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от полной формы имени
+ы полных имён, так и кратких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша →
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-3` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-3` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от краткой формы
+я, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-4` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Машенька
+ванные при помощи суффикса -к-, несут в себе оттенок пренебрежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-4` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-оттенок пренебрежения
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-6` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-6` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Сашка
+брежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать уже упоминавшиеся [[Полуимя|полуимена]] (которые как раз 
 ```
 
 ### u25-i-type-given-name
@@ -2743,10 +2743,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18e-u25-n5-name-structure-38` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-t18e-u25-n5-name-structure-38` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-имя
+Russians use three names: first name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last nam
 ```
 
 ### u25-i-type-patronymic
@@ -2787,10 +2787,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18e-u25-n5-name-structure-39` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-t18e-u25-n5-name-structure-39` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-отчество
+ name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. W
 ```
 
 ### u25-i-type-family-name
@@ -2831,10 +2831,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18e-u25-n5-name-structure-40` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-t18e-u25-n5-name-structure-40` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-фамилия
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
 ### u25-i-type-please
@@ -2875,10 +2875,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18e-u25-u11-courtesy-41` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:11`
+- MATCH · `prov-t18e-u25-u11-courtesy-41` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:11` · selection · literal
 
 ```text
-Пожа́луйста
+;Пожа́луйста (''Pozhalusta'') :please; also used for saying "you are welcome" as an abreviation of "please think nothing of it"
 ```
 
 ### u25-i-type-thanks
@@ -2919,10 +2919,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18e-u25-u12-courtesy-42` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:12`
+- MATCH · `prov-t18e-u25-u12-courtesy-42` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:12` · selection · literal
 
 ```text
-Спаси́бо
+;Спаси́бо (''Spasiba'') :thanks
 ```
 
 ### u25-i-type-polite-apology
@@ -2963,10 +2963,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18e-u25-u15-courtesy-43` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:15`
+- MATCH · `prov-t18e-u25-u15-courtesy-43` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:15` · selection · literal
 
 ```text
-Извини́те
+;Извини́те (''Izvinitye'') :I'm sorry / excuse me (informal)
 ```
 
 ### u25-i-type-familiar-apology
@@ -3007,10 +3007,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t18e-u25-v308-courtesy-14`
+- MATCH · `prov-t18e-u25-v308-courtesy-14` · `catalog/sources/units-3-5/openrussian/verbs.csv:308` · formatting · OpenRussian stress apostrophe
 
 ```text
-извини́
+извини'
 ```
 
 ### u25-i-name-structure-1
@@ -3093,28 +3093,28 @@ patronymic name
 
 #### Russian source spans
 
-- `prov-ex-u25-name-structure-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-отчество
+ name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. W
 ```
 
-- `prov-ex-u25-name-structure-0-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-0-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-имя
+Russians use three names: first name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last nam
 ```
 
-- `prov-ex-u25-name-structure-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-фамилия
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
-- `prov-u25-name-structure-rem-r3` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-u25-name-structure-rem-r3` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-овна
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
 ### u25-i-name-structure-2
@@ -3197,28 +3197,28 @@ family name
 
 #### Russian source spans
 
-- `prov-ex-u25-name-structure-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-фамилия
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
-- `prov-ex-u25-name-structure-0-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-0-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-имя
+Russians use three names: first name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last nam
 ```
 
-- `prov-ex-u25-name-structure-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-ex-u25-name-structure-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-отчество
+ name, or имя; middle or patronymic name, or отчество, which is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. W
 ```
 
-- `prov-u25-name-structure-rem-r2` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5`
+- MATCH · `prov-u25-name-structure-rem-r2` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:5` · selection · literal
 
 ```text
-ович
+is their father's first name plus a suffix meaning "son of" (ович) or "daughter of" (овна); and the last name or family name, or фамилия. Women's last names add an а to the masculine form of the name.
 ```
 
 ### u25-i-diminutives-1
@@ -3289,10 +3289,10 @@ Alyosha — the short form of Alexei.
 
 #### Russian source spans
 
-- `prov-ex-u25-diminutives-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:30`
+- MATCH · `prov-ex-u25-diminutives-1-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:30` · selection · literal
 
 ```text
-Алексей
+|Алексей
 ```
 
 ### u25-i-diminutives-2
@@ -3363,10 +3363,10 @@ Dima — the short form of Dmitri.
 
 #### Russian source spans
 
-- `prov-ex-u25-diminutives-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:46`
+- MATCH · `prov-ex-u25-diminutives-2-ru` · `catalog/sources/units-21-25/wikibooks/names-4660786.txt:46` · selection · literal
 
 ```text
-Дмитрий
+|Дмитрий
 ```
 
 ### u25-i-courtesy-1
@@ -3437,22 +3437,22 @@ thanks
 
 #### Russian source spans
 
-- `prov-ex-u25-courtesy-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:12`
+- MATCH · `prov-ex-u25-courtesy-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:12` · selection · literal
 
 ```text
-Спаси́бо
+;Спаси́бо (''Spasiba'') :thanks
 ```
 
-- `prov-ex-u25-courtesy-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:11`
+- MATCH · `prov-ex-u25-courtesy-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:11` · selection · literal
 
 ```text
-Пожа́луйста
+;Пожа́луйста (''Pozhalusta'') :please; also used for saying "you are welcome" as an abreviation of "please think nothing of it"
 ```
 
-- `prov-ex-u25-courtesy-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:15`
+- MATCH · `prov-ex-u25-courtesy-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:15` · selection · literal
 
 ```text
-Извини́те
+;Извини́те (''Izvinitye'') :I'm sorry / excuse me (informal)
 ```
 
 ### u25-i-courtesy-2
@@ -3511,28 +3511,28 @@ Which apology fits polite address to one person or address to several people?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t18e-u25-v308-courtesy-11`
+- MATCH · `prov-t18e-u25-v308-courtesy-11` · `catalog/sources/units-3-5/openrussian/verbs.csv:308` · formatting · OpenRussian stress apostrophe
 
 ```text
-извини́ть
+извини'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-t18e-u25-v308-courtesy-12`
+- MATCH · `prov-t18e-u25-v308-courtesy-12` · `catalog/sources/units-3-5/openrussian/verbs.csv:308` · formatting · OpenRussian stress apostrophe
 
 ```text
-извини́те
+извини'те
 ```
 
-- SOURCE NOT FOUND · Record `prov-t18e-u25-v308-courtesy-12`
+- MATCH · `prov-t18e-u25-v308-courtesy-13` · `catalog/sources/units-3-5/openrussian/verbs.csv:308` · formatting · OpenRussian stress apostrophe
 
 ```text
-извини́
+извини'
 ```
 
-- `prov-t18e-u25-v308-courtesy-12` · `catalog/sources/units-3-5/openrussian/verbs.csv:308`
+- MATCH · `prov-t18e-u25-g1169-courtesy-23` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1169` · selection · literal
 
 ```text
-те
+ вы'') second-person form is made by adding -те to the singular one: говорю 'I speak' – говори – говорите, забуду 'I shall forget' – забудь – забудьте, клею 'I glue' – клей – клейте. Some perfective v
 ```
 
 ### u25-i-name-question-1
@@ -3603,28 +3603,28 @@ My name is...
 
 #### Russian source spans
 
-- `prov-ex-u25-name-question-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:26`
+- MATCH · `prov-ex-u25-name-question-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:26` · selection · literal
 
 ```text
-Меня́ зову́т
+;Меня́ зову́т... (''Menya zovut...'') :My name is...
 ```
 
-- `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25`
+- MATCH · `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25` · selection · literal
 
 ```text
-Как Вас зову́т?
+;Как Вас зову́т? (''Kak Vas zovut?'') :What is your name? (lit. "What do [they] call you?")
 ```
 
-- `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25`
+- MATCH · `prov-ex-u25-name-question-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:14` · selection · literal
 
 ```text
-Как Вас зову́т
+;Прошу́ проще́ния (''Proshu proshcheniya'') :I'm sorry / excuse me (formal)
 ```
 
-- `prov-ex-u25-name-question-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:14`
+- MATCH · `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25` · selection · literal
 
 ```text
-Прошу́ проще́ния
+;Как Вас зову́т? (''Kak Vas zovut?'') :What is your name? (lit. "What do [they] call you?")
 ```
 
 ### u25-i-name-question-2
@@ -3695,40 +3695,40 @@ Which formula begins an answer to this name question?
 
 #### Russian source spans
 
-- `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25`
+- MATCH · `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25` · selection · literal
 
 ```text
-Как Вас зову́т?
+;Как Вас зову́т? (''Kak Vas zovut?'') :What is your name? (lit. "What do [they] call you?")
 ```
 
-- `prov-ex-u25-name-question-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:26`
+- MATCH · `prov-ex-u25-name-question-1-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:26` · selection · literal
 
 ```text
-Меня́ зову́т
+;Меня́ зову́т... (''Menya zovut...'') :My name is...
 ```
 
-- `prov-ex-u25-name-question-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:14`
+- MATCH · `prov-ex-u25-name-question-2-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:14` · selection · literal
 
 ```text
-Прошу́ проще́ния
+;Прошу́ проще́ния (''Proshu proshcheniya'') :I'm sorry / excuse me (formal)
 ```
 
-- `prov-ex-u25-name-question-3-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:20`
+- MATCH · `prov-ex-u25-name-question-3-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:20` · selection · literal
 
 ```text
-Как дела́?
+;Как дела́? (''Kak dyela?'') :How are you?
 ```
 
-- `prov-ex-u25-name-question-3-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:20`
+- MATCH · `prov-ex-u25-name-question-3-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:20` · selection · literal
 
 ```text
-Как дела́
+;Как дела́? (''Kak dyela?'') :How are you?
 ```
 
-- `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25`
+- MATCH · `prov-ex-u25-name-question-0-ru` · `catalog/sources/units-21-25/wikibooks/useful-words-3353859.txt:25` · selection · literal
 
 ```text
-Как Вас зову́т
+;Как Вас зову́т? (''Kak Vas zovut?'') :What is your name? (lit. "What do [they] call you?")
 ```
 
 ### u25-i-nickname-rule-1
@@ -3799,40 +3799,40 @@ Which classification describes this documented example?
 
 #### Russian source spans
 
-- `prov-ex-u25-nickname-rule-1-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-1-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Машенька
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
-- `prov-ex-u25-nickname-rule-1-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-1-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от краткой формы
+я, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени
 ```
 
-- `prov-ex-u25-nickname-rule-0-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-0-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от полной формы имени
+ы полных имён, так и кратких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша →
 ```
 
-- `prov-ex-u25-nickname-rule-0-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-2-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Марюня
+ванные при помощи суффикса -к-, несут в себе оттенок пренебрежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать
 ```
 
-- `prov-ex-u25-nickname-rule-2-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-ex-u25-nickname-rule-0-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-оттенок пренебрежения
+ия'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, М
 ```
 
-- `prov-ex-u25-nickname-rule-2-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-ex-u25-nickname-rule-2-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Сашка
+брежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать уже упоминавшиеся [[Полуимя|полуимена]] (которые как раз 
 ```
 
 ### u25-i-nickname-rule-2
@@ -3903,40 +3903,40 @@ Which classification describes this documented example?
 
 #### Russian source spans
 
-- `prov-ex-u25-nickname-rule-2-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-ex-u25-nickname-rule-2-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Сашка
+брежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать уже упоминавшиеся [[Полуимя|полуимена]] (которые как раз 
 ```
 
-- `prov-ex-u25-nickname-rule-2-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-ex-u25-nickname-rule-2-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-оттенок пренебрежения
+ванные при помощи суффикса -к-, несут в себе оттенок пренебрежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать
 ```
 
-- `prov-ex-u25-nickname-rule-0-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-0-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от полной формы имени
+ы полных имён, так и кратких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша →
 ```
 
-- `prov-ex-u25-nickname-rule-0-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-1-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Марюня
+я, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени
 ```
 
-- `prov-ex-u25-nickname-rule-1-en` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-0-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от краткой формы
+ия'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, М
 ```
 
-- `prov-ex-u25-nickname-rule-1-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-ex-u25-nickname-rule-1-ru` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Машенька
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
 ### u25-i-address-1
@@ -4007,40 +4007,40 @@ Which name-form category describes this example?
 
 #### Russian source spans
 
-- `prov-ex-u25-address-1-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-1-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ира
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-1-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-1-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-краткие имена
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-0-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-0-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-полные имена
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-0-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-2-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ирина
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-2-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-0-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-уменьшительно-ласкательные
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-2-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-2-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ирочка
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
 ### u25-i-address-2
@@ -4111,40 +4111,40 @@ Which name-form category describes this example?
 
 #### Russian source spans
 
-- `prov-ex-u25-address-2-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-2-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ирочка
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-2-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-2-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-уменьшительно-ласкательные
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-0-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-0-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-полные имена
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-0-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-1-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ирина
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-1-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-0-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-краткие имена
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
-- `prov-ex-u25-address-1-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78`
+- MATCH · `prov-ex-u25-address-1-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:78` · selection · literal
 
 ```text
-Ира
+Есть полные имена — Ирина, Евгения, Александр и др., сокращённые или краткие имена — Ира, Женя, Саша и др., а также уменьшительно-ласкательные — Ирочка, Женечка, Сашенька и др.
 ```
 
 ### u25-i-address-3
@@ -4215,28 +4215,28 @@ Which register can address by the full given-name form convey?
 
 #### Russian source spans
 
-- `prov-ex-u25-address-3-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:80`
+- MATCH · `prov-ex-u25-address-3-ru` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:80` · selection · literal
 
 ```text
-полному имени
+Обращение по [[Полное имя|полному имени]] характерно для отстранённо-официального регистра общения, используется в официальной или полуофициальной обстановке общения, выражает подчёркнуто сдержанное о
 ```
 
-- `prov-ex-u25-address-3-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:80`
+- MATCH · `prov-ex-u25-address-3-en` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:80` · selection · literal
 
 ```text
-отстранённо-официального регистра
+ [[Полное имя|полному имени]] характерно для отстранённо-официального регистра общения, используется в официальной или полуофициальной обстановке общения, выражает подчёркнуто сдержанное отношение к с
 ```
 
-- `prov-u25-address-x-4` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:82`
+- MATCH · `prov-u25-address-x-4` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:82` · selection · literal
 
 ```text
-дружески-неофициальном общении
+Краткие формы имён используются в дружески-неофициальном общении со знакомыми, родственниками одного возраста
 ```
 
-- `prov-u25-address-x-5` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:80`
+- MATCH · `prov-u25-address-x-5` · `catalog/sources/units-21-25/supplemental/obraschenie-153012874.txt:80` · selection · literal
 
 ```text
-полуофициальной обстановке
+стра общения, используется в официальной или полуофициальной обстановке общения, выражает подчёркнуто сдержанное отношение к собеседнику и чаще всего используется, когда предстоит серьёзный разговор, 
 ```
 
 ### u25-i-name-form-1
@@ -4307,40 +4307,40 @@ Which description fits this name form?
 
 #### Russian source spans
 
-- `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Машенька
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-3` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-3` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от краткой формы
+я, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-2` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-2` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от полной формы имени
+ы полных имён, так и кратких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша →
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-1` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-4` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Марюня
+ванные при помощи суффикса -к-, несут в себе оттенок пренебрежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-4` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-1` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-оттенок пренебрежения
+ия'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, М
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-6` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-6` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Сашка
+брежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать уже упоминавшиеся [[Полуимя|полуимена]] (которые как раз 
 ```
 
 ### u25-i-name-form-2
@@ -4411,40 +4411,40 @@ Which classification applies to this form?
 
 #### Russian source spans
 
-- `prov-t18e-u25-l284-documented-name-form-6` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-6` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-Сашка
+брежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать уже упоминавшиеся [[Полуимя|полуимена]] (которые как раз 
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-4` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-4` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:286` · selection · literal
 
 ```text
-оттенок пренебрежения
+ванные при помощи суффикса -к-, несут в себе оттенок пренебрежения, умаления достоинства именуемого (''Сашка, Гришка, Светка'' и т. п.). Исторически это связано с существовавшей традицией использовать
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-2` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-2` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от полной формы имени
+ы полных имён, так и кратких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша →
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-1` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-3` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Марюня
+я, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-3` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-1` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-от краткой формы
+ия'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, М
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Машенька
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
 ### u25-i-name-form-base
@@ -4515,40 +4515,40 @@ Which full given-name form is a base for this derivative?
 
 #### Russian source spans
 
-- `prov-t18e-u25-l284-documented-name-form-7` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-7` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Маруся
+ образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' 
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-8` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-8` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Мария
+тких форм. Например, от полной формы имени ''Мария'' и ''Марья'' образуются уменьшительные ''Марюня, Маруня, Маруся, Марюша'' и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-9` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-9` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Маша
+ и ''Марьюшка, Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-10` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Машенька
+ашка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испытываемого говорящим по отношению к имен
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-10` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-5` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Маня
+ Марьяша''; от краткой формы ''Маша → Машка, Машенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испы
 ```
 
-- `prov-t18e-u25-l284-documented-name-form-37` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284`
+- MATCH · `prov-t18e-u25-l284-documented-name-form-37` · `catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:284` · selection · literal
 
 ```text
-Манечка
+ашенька, Машуля''; от краткой формы ''Маня → Манечка, Манюся, Манюша, Маняша'' и т. п. Выбор [[диминутив]]ной формы имени зависит от полноты чувства, испытываемого говорящим по отношению к именуемому;
 ```
 
 ## 4. A2-24 placement

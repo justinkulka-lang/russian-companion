@@ -2140,16 +2140,16 @@ It was me who went to the shop.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-focus-word-16`
+- MATCH · `prov-ex-u26-word-order-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341` · selection · literal
 
 ```text
-В магазин пошёл я.
+* В магазин пошёл я. (To the shop went I; ''It was me who went to the shop.'')
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-focus-word-16`
+- MATCH · `prov-ex-u26-word-order-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341` · selection · literal
 
 ```text
-В магазин пошёл я
+* В магазин пошёл я. (To the shop went I; ''It was me who went to the shop.'')
 ```
 
 ### u26-g-vy-capital-0
@@ -2220,10 +2220,10 @@ it begins with a capital letter in personal letters and official papers. capital
 
 #### Russian source spans
 
-- `prov-ex-u26-vy-capital-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:419`
+- MATCH · `prov-ex-u26-vy-capital-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:419` · selection · literal
 
 ```text
-Вы
+ral form. It begins with a capital letter: ''Вы'', ''Вас'', ''Вам'', etc., in the following situations: personal letters and official papers (addressee is definite), and questionnaires (addressee is i
 ```
 
 ### u26-g-address-notation-0
@@ -2294,16 +2294,16 @@ The lines are marked with abbreviations. This label is the gloss written for the
 
 #### Russian source spans
 
-- `prov-ex-u26-address-notation-0-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153`
+- MATCH · `prov-ex-u26-address-notation-0-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153` · selection · literal
 
 ```text
-г
+The lines are marked with abbreviations:  г. (город - city), ул.  (улица - street), д. (дом - building) or бл. (блок - blok), кв. (квартира - apartment) or ап. (апартамент - apartment):
 ```
 
-- `prov-ex-u26-address-notation-0-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-ex-u26-address-notation-0-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-115114 г. Москва
+115114 г. Москва <br>
 ```
 
 ### u26-g-indefinite-0
@@ -2375,40 +2375,40 @@ this series expresses референтность и неизвестность �
 
 #### Russian source spans
 
-- `prov-ex-u26-indefinite-0-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130`
+- MATCH · `prov-ex-u26-indefinite-0-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130` · selection · literal
 
 ```text
-В доме действительно кто-то был
+Местоимения данного типа выражают референтность и неизвестность говорящему (''В доме действительно кто-то был'').<br>
 ```
 
-- `prov-ex-u26-indefinite-0-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130`
+- MATCH · `prov-ex-u26-indefinite-0-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130` · selection · literal
 
 ```text
-референтность и неизвестность говорящему
+Местоимения данного типа выражают референтность и неизвестность говорящему (''В доме действительно кто-то был'').<br>
 ```
 
-- `prov-ex-u26-indefinite-1-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:140`
+- MATCH · `prov-ex-u26-indefinite-1-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:140` · selection · literal
 
 ```text
-являются нереферентными
+Местоимения данной категории являются нереферентными. Значения таких местоимений определяются на основании типов контекстов и определённых семантических признаков. В случае местоимений на ''-нибудь'' 
 ```
 
-- `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141`
+- MATCH · `prov-ex-u26-indefinite-2-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146` · selection · literal
 
 ```text
-куда-нибудь
+Местоимения этой серии выражают референтный денотативный статус слабой определённости, то есть соотносятся с индивидуализированным объектом, который известен говорящему, но предполагается неизвестным 
 ```
 
-- `prov-ex-u26-indefinite-2-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146`
+- MATCH · `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141` · selection · literal
 
 ```text
-референтный денотативный статус слабой определённости
+ у ситуации, отнесённой к будущему (не только грамматическое будущее время, но и, например, установка на будущее, как ''Он хочет куда-нибудь поехать летом'', или императив: ''Сделай же что-нибудь!'');
 ```
 
-- `prov-ex-u26-indefinite-2-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146`
+- MATCH · `prov-ex-u26-indefinite-2-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146` · selection · literal
 
 ```text
-кое-какие
+ый статус слабой определённости, то есть соотносятся с индивидуализированным объектом, который известен говорящему, но предполагается неизвестным слушающему. Например, ''Надо сдать кое-какие бумаги''.
 ```
 
 ### u26-g-letter-writing-0
@@ -2525,16 +2525,16 @@ enclosed please find
 
 #### Russian source spans
 
-- `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80`
+- MATCH · `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80` · readyrussian markup selection · literal
 
 ```text
-к настоящему письму прилагается
+к настоящему письму прилагается</span>—enclosed please find</p>
 ```
 
-- `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82`
+- MATCH · `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82` · readyrussian markup selection · literal
 
 ```text
-С уважением
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">С уважением</span>—Respectfully
 ```
 
 ### u26-g-postal-1
@@ -2608,52 +2608,52 @@ This line gives the postcode and city.
 
 #### Russian source spans
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-115114 г. Москва
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155`
+- MATCH · `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155` · selection · literal
 
 ```text
-Борису Иванову
+Борису Иванову <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул. Петрова
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-Петрова, д
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-кв
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-г
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-Москва
+115114 г. Москва <br>
 ```
 
 ### u26-i-dictation
@@ -2690,7 +2690,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u26-dictation` · `catalog/sources/units-3-5/openrussian/others.csv:22`
+- MATCH · `prov-t14a1-u26-dictation` · `catalog/sources/units-3-5/openrussian/others.csv:22` · selection · literal
 
 ```text
 вы
@@ -2734,10 +2734,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-word-order-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341`
+- MATCH · `prov-ex-u26-word-order-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341` · selection · literal
 
 ```text
-В магазин пошёл я.
+* В магазин пошёл я. (To the shop went I; ''It was me who went to the shop.'')
 ```
 
 ### u26-i-type-shop-story
@@ -2778,10 +2778,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-word-order-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2338`
+- MATCH · `prov-ex-u26-word-order-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2338` · selection · literal
 
 ```text
-Пошёл я в магазин.
+* Пошёл я в магазин. (Went I to the shop; two meanings: can be treated as a beginning of a narrated story: ''"Went I to the shop, and something happened."'' or a decision made by someone after a long 
 ```
 
 ### u26-i-type-shop-report
@@ -2822,10 +2822,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-word-order-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2336`
+- MATCH · `prov-ex-u26-word-order-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2336` · selection · literal
 
 ```text
-Я пошёл в магазин.
+* Я пошёл в магазин. (I went to the shop; ''I went to the shop.'')
 ```
 
 ### u26-i-type-boy-new
@@ -2866,10 +2866,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-word-order-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:58`
+- MATCH · `prov-ex-u26-word-order-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:58` · selection · literal
 
 ```text
-В ко́мнату вбежа́л ма́льчик
+rd order may also be used for this purpose; compare {{lang|ru|В ко́мнату вбежа́л ма́льчик}} ("Into the room rushed a boy") and {{lang|ru|Ма́льчик вбежа́л в ко́мнату}} ("The boy rushed into the room").
 ```
 
 ### u26-i-type-boy-known
@@ -2910,10 +2910,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-word-order-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:58`
+- MATCH · `prov-ex-u26-word-order-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:58` · selection · literal
 
 ```text
-Ма́льчик вбежа́л в ко́мнату
+rd order may also be used for this purpose; compare {{lang|ru|В ко́мнату вбежа́л ма́льчик}} ("Into the room rushed a boy") and {{lang|ru|Ма́льчик вбежа́л в ко́мнату}} ("The boy rushed into the room").
 ```
 
 ### u26-i-type-open-destination
@@ -2954,10 +2954,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141`
+- MATCH · `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141` · selection · literal
 
 ```text
-куда-нибудь
+ у ситуации, отнесённой к будущему (не только грамматическое будущее время, но и, например, установка на будущее, как ''Он хочет куда-нибудь поехать летом'', или императив: ''Сделай же что-нибудь!'');
 ```
 
 ### u26-i-type-greeting
@@ -2998,10 +2998,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u26-letter-writing-0-ru`
+- MATCH · `prov-ex-u26-letter-writing-0-ru` · `catalog/sources/readyrussian/letter.html:75` · readyrussian markup selection · htmlVisible
 
 ```text
-Здравствуйте!
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">Здр</span><span class="T9" lang="ru">а</span><span class="T8" lang="ru">вствуйте!</span>—Greetings</p>
 ```
 
 ### u26-i-type-respected
@@ -3042,10 +3042,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u26-letter-writing-1-ru`
+- MATCH · `prov-ex-u26-letter-writing-1-ru` · `catalog/sources/readyrussian/letter.html:76` · readyrussian markup selection · htmlVisible
 
 ```text
-Уважаемый Иван Иванович
+on" lang="en"><span class="T10" lang="ru">Уважаемый</span><span class="T8" lang="ru"> Иван Иван</span><span class="T10" lang="ru">ов</span><span class="T8" lang="ru">ич</span>—Respected Ivan Ivanovich
 ```
 
 ### u26-i-type-enclosure
@@ -3086,10 +3086,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80`
+- MATCH · `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80` · readyrussian markup selection · literal
 
 ```text
-к настоящему письму прилагается
+к настоящему письму прилагается</span>—enclosed please find</p>
 ```
 
 ### u26-i-type-closing
@@ -3130,10 +3130,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82`
+- MATCH · `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82` · readyrussian markup selection · literal
 
 ```text
-С уважением
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">С уважением</span>—Respectfully
 ```
 
 ### u26-i-word-order-1
@@ -3204,16 +3204,16 @@ I went to the shop, and the story continues.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-focus-word-24`
+- MATCH · `prov-ex-u26-word-order-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2338` · selection · literal
 
 ```text
-Пошёл я в магазин.
+* Пошёл я в магазин. (Went I to the shop; two meanings: can be treated as a beginning of a narrated story: ''"Went I to the shop, and something happened."'' or a decision made by someone after a long 
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-focus-word-24`
+- MATCH · `prov-ex-u26-word-order-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2338` · selection · literal
 
 ```text
-Пошёл я в магазин
+* Пошёл я в магазин. (Went I to the shop; two meanings: can be treated as a beginning of a narrated story: ''"Went I to the shop, and something happened."'' or a decision made by someone after a long 
 ```
 
 ### u26-i-word-order-2
@@ -3284,16 +3284,16 @@ I went to the shop.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-focus-word-32`
+- MATCH · `prov-ex-u26-word-order-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2336` · selection · literal
 
 ```text
-Я пошёл в магазин.
+* Я пошёл в магазин. (I went to the shop; ''I went to the shop.'')
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-focus-word-32`
+- MATCH · `prov-ex-u26-word-order-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2336` · selection · literal
 
 ```text
-Я пошёл в магазин
+* Я пошёл в магазин. (I went to the shop; ''I went to the shop.'')
 ```
 
 ### u26-i-vy-capital-1
@@ -3364,10 +3364,10 @@ it begins with a capital letter in personal letters and official papers. capital
 
 #### Russian source spans
 
-- `prov-ex-u26-vy-capital-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:419`
+- MATCH · `prov-ex-u26-vy-capital-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:419` · selection · literal
 
 ```text
-Вас
+. It begins with a capital letter: ''Вы'', ''Вас'', ''Вам'', etc., in the following situations: personal letters and official papers (addressee is definite), and questionnaires (addressee is indefinit
 ```
 
 ### u26-i-vy-capital-2
@@ -3438,10 +3438,10 @@ it begins with a capital letter in personal letters and official papers. capital
 
 #### Russian source spans
 
-- `prov-ex-u26-vy-capital-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:419`
+- MATCH · `prov-ex-u26-vy-capital-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:419` · selection · literal
 
 ```text
-Вам
+ns with a capital letter: ''Вы'', ''Вас'', ''Вам'', etc., in the following situations: personal letters and official papers (addressee is definite), and questionnaires (addressee is indefinite); other
 ```
 
 ### u26-i-address-notation-1
@@ -3512,16 +3512,16 @@ The lines are marked with abbreviations. This label is the gloss written for the
 
 #### Russian source spans
 
-- `prov-ex-u26-address-notation-1-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153`
+- MATCH · `prov-ex-u26-address-notation-1-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153` · selection · literal
 
 ```text
-ул
+The lines are marked with abbreviations:  г. (город - city), ул.  (улица - street), д. (дом - building) or бл. (блок - blok), кв. (квартира - apartment) or ап. (апартамент - apartment):
 ```
 
-- `prov-ex-u26-address-notation-1-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-ex-u26-address-notation-1-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул. Петрова, д. 14, кв. 15
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
 ### u26-i-address-notation-2
@@ -3592,10 +3592,10 @@ The lines are marked with abbreviations. This label is the gloss written for the
 
 #### Russian source spans
 
-- `prov-ex-u26-address-notation-2-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153`
+- MATCH · `prov-ex-u26-address-notation-2-ru` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:153` · selection · literal
 
 ```text
-д.
+The lines are marked with abbreviations:  г. (город - city), ул.  (улица - street), д. (дом - building) or бл. (блок - blok), кв. (квартира - apartment) or ап. (апартамент - apartment):
 ```
 
 ### u26-i-indefinite-1
@@ -3667,40 +3667,40 @@ The series являются нереферентными and gives куда-ни
 
 #### Russian source spans
 
-- `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141`
+- MATCH · `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141` · selection · literal
 
 ```text
-куда-нибудь
+ у ситуации, отнесённой к будущему (не только грамматическое будущее время, но и, например, установка на будущее, как ''Он хочет куда-нибудь поехать летом'', или императив: ''Сделай же что-нибудь!'');
 ```
 
-- `prov-ex-u26-indefinite-1-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:140`
+- MATCH · `prov-ex-u26-indefinite-1-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:140` · selection · literal
 
 ```text
-являются нереферентными
+Местоимения данной категории являются нереферентными. Значения таких местоимений определяются на основании типов контекстов и определённых семантических признаков. В случае местоимений на ''-нибудь'' 
 ```
 
-- `prov-ex-u26-indefinite-0-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130`
+- MATCH · `prov-ex-u26-indefinite-0-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130` · selection · literal
 
 ```text
-референтность и неизвестность говорящему
+Местоимения данного типа выражают референтность и неизвестность говорящему (''В доме действительно кто-то был'').<br>
 ```
 
-- `prov-ex-u26-indefinite-0-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130`
+- MATCH · `prov-ex-u26-indefinite-2-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146` · selection · literal
 
 ```text
-В доме действительно кто-то был
+Местоимения этой серии выражают референтный денотативный статус слабой определённости, то есть соотносятся с индивидуализированным объектом, который известен говорящему, но предполагается неизвестным 
 ```
 
-- `prov-ex-u26-indefinite-2-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146`
+- MATCH · `prov-ex-u26-indefinite-0-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130` · selection · literal
 
 ```text
-референтный денотативный статус слабой определённости
+Местоимения данного типа выражают референтность и неизвестность говорящему (''В доме действительно кто-то был'').<br>
 ```
 
-- `prov-ex-u26-indefinite-2-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146`
+- MATCH · `prov-ex-u26-indefinite-2-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146` · selection · literal
 
 ```text
-кое-какие
+ый статус слабой определённости, то есть соотносятся с индивидуализированным объектом, который известен говорящему, но предполагается неизвестным слушающему. Например, ''Надо сдать кое-какие бумаги''.
 ```
 
 ### u26-i-indefinite-2
@@ -3772,40 +3772,40 @@ this series expresses референтный денотативный стату
 
 #### Russian source spans
 
-- `prov-ex-u26-indefinite-2-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146`
+- MATCH · `prov-ex-u26-indefinite-2-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146` · selection · literal
 
 ```text
-кое-какие
+ый статус слабой определённости, то есть соотносятся с индивидуализированным объектом, который известен говорящему, но предполагается неизвестным слушающему. Например, ''Надо сдать кое-какие бумаги''.
 ```
 
-- `prov-ex-u26-indefinite-2-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146`
+- MATCH · `prov-ex-u26-indefinite-2-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:146` · selection · literal
 
 ```text
-референтный денотативный статус слабой определённости
+Местоимения этой серии выражают референтный денотативный статус слабой определённости, то есть соотносятся с индивидуализированным объектом, который известен говорящему, но предполагается неизвестным 
 ```
 
-- `prov-ex-u26-indefinite-0-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130`
+- MATCH · `prov-ex-u26-indefinite-0-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130` · selection · literal
 
 ```text
-референтность и неизвестность говорящему
+Местоимения данного типа выражают референтность и неизвестность говорящему (''В доме действительно кто-то был'').<br>
 ```
 
-- `prov-ex-u26-indefinite-0-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130`
+- MATCH · `prov-ex-u26-indefinite-1-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:140` · selection · literal
 
 ```text
-В доме действительно кто-то был
+Местоимения данной категории являются нереферентными. Значения таких местоимений определяются на основании типов контекстов и определённых семантических признаков. В случае местоимений на ''-нибудь'' 
 ```
 
-- `prov-ex-u26-indefinite-1-en` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:140`
+- MATCH · `prov-ex-u26-indefinite-0-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:130` · selection · literal
 
 ```text
-являются нереферентными
+Местоимения данного типа выражают референтность и неизвестность говорящему (''В доме действительно кто-то был'').<br>
 ```
 
-- `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141`
+- MATCH · `prov-ex-u26-indefinite-1-ru` · `catalog/sources/units-26-30/ruwiki/neopredelennoe-mestoimenie-149963314.txt:141` · selection · literal
 
 ```text
-куда-нибудь
+ у ситуации, отнесённой к будущему (не только грамматическое будущее время, но и, например, установка на будущее, как ''Он хочет куда-нибудь поехать летом'', или императив: ''Сделай же что-нибудь!'');
 ```
 
 ### u26-i-letter-writing-1
@@ -3876,16 +3876,16 @@ a greeting, not a rule about how close the recipient is
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-letter-label-18`
+- MATCH · `prov-ex-u26-letter-writing-0-ru` · `catalog/sources/readyrussian/letter.html:75` · readyrussian markup selection · htmlVisible
 
 ```text
-Здравствуйте!
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">Здр</span><span class="T9" lang="ru">а</span><span class="T8" lang="ru">вствуйте!</span>—Greetings</p>
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u26-letter-label-18`
+- MATCH · `prov-ex-u26-letter-writing-0-ru` · `catalog/sources/readyrussian/letter.html:75` · readyrussian markup selection · htmlVisible
 
 ```text
-Здравствуйте
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">Здр</span><span class="T9" lang="ru">а</span><span class="T8" lang="ru">вствуйте!</span>—Greetings</p>
 ```
 
 ### u26-i-letter-writing-2
@@ -3956,10 +3956,10 @@ In the supplied layout, Body is followed by Closing and signature. This identifi
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82` · readyrussian markup selection · literal
 
 ```text
-С уважением
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">С уважением</span>—Respectfully
 ```
 
 ### u26-i-correspondence-1
@@ -4018,16 +4018,16 @@ This phrase is the sign-off at the end of the letter.
 
 #### Russian source spans
 
-- `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82`
+- MATCH · `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82` · readyrussian markup selection · literal
 
 ```text
-С уважением
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">С уважением</span>—Respectfully
 ```
 
-- `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80`
+- MATCH · `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80` · readyrussian markup selection · literal
 
 ```text
-к настоящему письму прилагается
+к настоящему письму прилагается</span>—enclosed please find</p>
 ```
 
 ### u26-i-correspondence-2
@@ -4086,16 +4086,16 @@ enclosed please find
 
 #### Russian source spans
 
-- `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80`
+- MATCH · `prov-ex-u26-correspondence-0-ru` · `catalog/sources/readyrussian/letter.html:80` · readyrussian markup selection · literal
 
 ```text
-к настоящему письму прилагается
+к настоящему письму прилагается</span>—enclosed please find</p>
 ```
 
-- `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82`
+- MATCH · `prov-ex-u26-correspondence-1-ru` · `catalog/sources/readyrussian/letter.html:82` · readyrussian markup selection · literal
 
 ```text
-С уважением
+<p class="RuDefinition" lang="en"><span class="T8" lang="ru">С уважением</span>—Respectfully
 ```
 
 ### u26-i-postal-1
@@ -4169,58 +4169,58 @@ This line gives the recipient’s name.
 
 #### Russian source spans
 
-- `prov-t19a-u26-postal-premises-part` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-part` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-кв. 15
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155`
+- MATCH · `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155` · selection · literal
 
 ```text
-Борису Иванову
+Борису Иванову <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-115114 г. Москва
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-г
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-Москва
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-ул. Петрова
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-Петрова, д
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-part` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-кв
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
 ### u26-i-postal-2
@@ -4294,52 +4294,52 @@ This line gives the street, building and apartment.
 
 #### Russian source spans
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-Москва
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул. Петрова
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155`
+- MATCH · `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155` · selection · literal
 
 ```text
-Борису Иванову
+Борису Иванову <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-115114 г. Москва
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-г
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-Петрова, д
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-кв
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
 ### u26-i-postal-3
@@ -4413,58 +4413,58 @@ This line gives the postcode and city.
 
 #### Russian source spans
 
-- `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155`
+- MATCH · `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155` · selection · literal
 
 ```text
-Иванову
+Борису Иванову <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-115114 г. Москва
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155`
+- MATCH · `prov-t19a-u26-postal-recipient` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:155` · selection · literal
 
 ```text
-Борису Иванову
+Борису Иванову <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул. Петрова
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-ул
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-Петрова, д
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157`
+- MATCH · `prov-t19a-u26-postal-premises-line` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:157` · selection · literal
 
 ```text
-кв
+ул. Петрова, д. 14, кв. 15 <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-г
+115114 г. Москва <br>
 ```
 
-- `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156`
+- MATCH · `prov-t19a-u26-postal-locality` · `catalog/sources/units-26-30/wikibooks/various-stuff-3353858.txt:156` · selection · literal
 
 ```text
-Москва
+115114 г. Москва <br>
 ```
 
 ## 4. A2-24 placement

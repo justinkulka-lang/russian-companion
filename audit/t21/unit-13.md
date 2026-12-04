@@ -1546,16 +1546,16 @@ I read
 
 #### Russian source spans
 
-- `prov-ex-u13-past-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4`
+- MATCH · `prov-ex-u13-past-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4` · selection · literal
 
 ```text
-я прочитал
+ssian imperfective ('''я читал'''), since it refers to an action that wasn't completed. Likewise, the English ''simple past'' sentence "I read" corresponds to the Russian perfective ('''я прочитал''')
 ```
 
-- `prov-ex-u13-past-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4`
+- MATCH · `prov-ex-u13-past-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4` · selection · literal
 
 ```text
-я читал
+d correspond to the Russian imperfective ('''я читал'''), since it refers to an action that wasn't completed. Likewise, the English ''simple past'' sentence "I read" corresponds to the Russian perfect
 ```
 
 ### u13-g-tense-keep-0
@@ -1614,10 +1614,10 @@ The same tense label fits this nationality report: we keep the tense the same. �
 
 #### Russian source spans
 
-- `prov-ex-u13-tense-keep-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22`
+- MATCH · `prov-ex-u13-tense-keep-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22` · selection · literal
 
 ```text
-Он сказа́л, что он англича́нин
+ian, however, we keep the tense the same, so the same report is literally, "He said he '''is''' English" - "'''Он сказа́л, что он англича́нин'''", not "'''Он сказа́л, что он ''был'' англича́нином'''".
 ```
 
 ### u13-g-infinitive-0
@@ -1676,22 +1676,22 @@ Which verb is the perfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u13-infinitive-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u13-infinitive-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u13-infinitive-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u13-g-reported-0
@@ -1750,16 +1750,16 @@ Past reporting verb with present nationality statement.
 
 #### Russian source spans
 
-- `prov-ex-u13-reported-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22`
+- MATCH · `prov-ex-u13-reported-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22` · selection · literal
 
 ```text
-Он сказа́л, что он англича́нин
+ian, however, we keep the tense the same, so the same report is literally, "He said he '''is''' English" - "'''Он сказа́л, что он англича́нин'''", not "'''Он сказа́л, что он ''был'' англича́нином'''".
 ```
 
-- `prov-t16c-u13-f22` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22`
+- MATCH · `prov-t16c-u13-f22` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22` · selection · literal
 
 ```text
-был
+ the same report is literally, "He said he '''is''' English" - "'''Он сказа́л, что он англича́нин'''", not "'''Он сказа́л, что он ''был'' англича́нином'''". Whatever tense was used originally is kept.
 ```
 
 ### u13-i-past-aspect-1
@@ -1818,16 +1818,16 @@ I was reading
 
 #### Russian source spans
 
-- `prov-ex-u13-past-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4`
+- MATCH · `prov-ex-u13-past-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4` · selection · literal
 
 ```text
-я читал
+d correspond to the Russian imperfective ('''я читал'''), since it refers to an action that wasn't completed. Likewise, the English ''simple past'' sentence "I read" corresponds to the Russian perfect
 ```
 
-- `prov-ex-u13-past-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4`
+- MATCH · `prov-ex-u13-past-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt:4` · selection · literal
 
 ```text
-я прочитал
+ssian imperfective ('''я читал'''), since it refers to an action that wasn't completed. Likewise, the English ''simple past'' sentence "I read" corresponds to the Russian perfective ('''я прочитал''')
 ```
 
 ### u13-i-past-aspect-2
@@ -1886,22 +1886,22 @@ Which form is the masculine past?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-2`
+- MATCH · `prov-ex-or-u13-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-3`
+- MATCH · `prov-ex-or-u13-past-aspect-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-4`
+- MATCH · `prov-ex-or-u13-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ла
+чита'ла
 ```
 
 ### u13-i-type-chital
@@ -1942,16 +1942,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-2`
+- MATCH · `prov-ex-or-u13-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-3`
+- MATCH · `prov-ex-or-u13-past-aspect-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́л
+чита'л
 ```
 
 ### u13-i-type-chitala
@@ -1992,16 +1992,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-2`
+- MATCH · `prov-ex-or-u13-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-4`
+- MATCH · `prov-ex-or-u13-past-aspect-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ла
+чита'ла
 ```
 
 ### u13-i-type-chitalo
@@ -2042,16 +2042,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-2`
+- MATCH · `prov-ex-or-u13-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-5`
+- MATCH · `prov-ex-or-u13-past-aspect-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ло
+чита'ло
 ```
 
 ### u13-i-type-chitali
@@ -2092,16 +2092,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-2`
+- MATCH · `prov-ex-or-u13-past-aspect-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-6`
+- MATCH · `prov-ex-or-u13-past-aspect-6` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ли
+чита'ли
 ```
 
 ### u13-i-type-prochital
@@ -2142,16 +2142,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-8b4b4bb6-accented`
+- MATCH · `prov-t16c-u13-v-8b4b4bb6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ть
+прочита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-8`
+- MATCH · `prov-ex-or-u13-past-aspect-8` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́л
+прочита'л
 ```
 
 ### u13-i-type-prochitala
@@ -2192,16 +2192,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-8b4b4bb6-accented`
+- MATCH · `prov-t16c-u13-v-8b4b4bb6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ть
+прочита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-9`
+- MATCH · `prov-ex-or-u13-past-aspect-9` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ла
+прочита'ла
 ```
 
 ### u13-i-type-prochitalo
@@ -2242,16 +2242,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-8b4b4bb6-accented`
+- MATCH · `prov-t16c-u13-v-8b4b4bb6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ть
+прочита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u13-past-aspect-10`
+- MATCH · `prov-ex-or-u13-past-aspect-10` · `catalog/sources/units-3-5/openrussian/verbs.csv:353` · formatting · OpenRussian stress apostrophe
 
 ```text
-прочита́ло
+прочита'ло
 ```
 
 ### u13-i-tense-keep-1
@@ -2310,22 +2310,22 @@ Which sentence is the reported evening?
 
 #### Russian source spans
 
-- `prov-ex-u13-tense-keep-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:29`
+- MATCH · `prov-ex-u13-tense-keep-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:29` · selection · literal
 
 ```text
-Я скажу ему ве́чером
+:I will tell him in the evening - '''Я скажу ему ве́чером'''
 ```
 
-- `prov-ex-u13-tense-keep-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30`
+- MATCH · `prov-ex-u13-tense-keep-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30` · selection · literal
 
 ```text
-Она́ сказа́ла, что она́ ска́жет ему́ ве́чером
+:She said that she would speak to him in the evening - '''Она́ сказа́ла, что она́ ска́жет ему́ ве́чером''' - ''perfective past and future as actions completed, definite, etc.''
 ```
 
-- `prov-u13-tense-keep-x-3` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31`
+- MATCH · `prov-u13-tense-keep-x-3` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31` · selection · literal
 
 ```text
-Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски
+:When I'm in Moscow, I'll speak only in Russian - '''Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски'''
 ```
 
 ### u13-i-tense-keep-2
@@ -2384,16 +2384,16 @@ the reported verb changes tense
 
 #### Russian source spans
 
-- `prov-ex-u13-tense-keep-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22`
+- MATCH · `prov-ex-u13-tense-keep-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22` · selection · literal
 
 ```text
-Он сказа́л, что он англича́нин
+ian, however, we keep the tense the same, so the same report is literally, "He said he '''is''' English" - "'''Он сказа́л, что он англича́нин'''", not "'''Он сказа́л, что он ''был'' англича́нином'''".
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-tense-keep-x-past`
+- MATCH · `prov-t16c-u13-tense-keep-x-past` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:22` · selection · Wikibooks emphasis
 
 ```text
-Он сказа́л, что он был англича́нином
+ian, however, we keep the tense the same, so the same report is literally, "He said he '''is''' English" - "'''Он сказа́л, что он англича́нин'''", not "'''Он сказа́л, что он ''был'' англича́нином'''".
 ```
 
 ### u13-i-infinitive-1
@@ -2452,22 +2452,22 @@ Which verb is the perfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u13-infinitive-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u13-infinitive-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u13-infinitive-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u13-i-infinitive-2
@@ -2526,22 +2526,22 @@ Which verb is the imperfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u13-infinitive-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u13-infinitive-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u13-infinitive-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u13-infinitive-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u13-i-type-govorit
@@ -2582,16 +2582,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-44e15ca6-accented`
+- MATCH · `prov-ex-u13-infinitive-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-5149fe34-accented`
+- MATCH · `prov-t16c-u13-v-5149fe34-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́ть
+говори'ть
 ```
 
 ### u13-i-type-skazat
@@ -2632,16 +2632,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-5149fe34-accented`
+- MATCH · `prov-u13-tense-keep-x-3` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31` · selection · literal
 
 ```text
-говори́ть
+:When I'm in Moscow, I'll speak only in Russian - '''Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски'''
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-44e15ca6-accented`
+- MATCH · `prov-t16c-u13-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
 ### u13-i-type-delat
@@ -2682,16 +2682,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-c3925fb3-accented`
+- MATCH · `prov-ex-u13-infinitive-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-3b647b63-accented`
+- MATCH · `prov-t16c-u13-v-3b647b63-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лать
+де'лать
 ```
 
 ### u13-i-type-sdelat
@@ -2732,16 +2732,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-c3925fb3-accented`
+- MATCH · `prov-ex-u13-infinitive-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16c-u13-v-c3925fb3-accented`
+- MATCH · `prov-t16c-u13-v-c3925fb3-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:20` · formatting · OpenRussian stress apostrophe
 
 ```text
-сде́лать
+сде'лать
 ```
 
 ### u13-i-reported-1
@@ -2800,22 +2800,22 @@ Which sentence is the direct evening statement that the shown report retells?
 
 #### Russian source spans
 
-- `prov-ex-u13-reported-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30`
+- MATCH · `prov-ex-u13-reported-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30` · selection · literal
 
 ```text
-Она́ сказа́ла, что она́ ска́жет ему́ ве́чером
+:She said that she would speak to him in the evening - '''Она́ сказа́ла, что она́ ска́жет ему́ ве́чером''' - ''perfective past and future as actions completed, definite, etc.''
 ```
 
-- `prov-ex-u13-reported-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:29`
+- MATCH · `prov-ex-u13-reported-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:29` · selection · literal
 
 ```text
-Я скажу ему ве́чером
+:I will tell him in the evening - '''Я скажу ему ве́чером'''
 ```
 
-- `prov-u13-reported-x-1` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31`
+- MATCH · `prov-u13-reported-x-1` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31` · selection · literal
 
 ```text
-Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски
+:When I'm in Moscow, I'll speak only in Russian - '''Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски'''
 ```
 
 ### u13-i-reported-2
@@ -2874,22 +2874,22 @@ Which sentence is the future plan about Moscow, rather than a report of the show
 
 #### Russian source spans
 
-- `prov-ex-u13-reported-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:29`
+- MATCH · `prov-ex-u13-reported-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:29` · selection · literal
 
 ```text
-Я скажу ему ве́чером
+:I will tell him in the evening - '''Я скажу ему ве́чером'''
 ```
 
-- `prov-u13-reported-x-1` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31`
+- MATCH · `prov-u13-reported-x-1` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:31` · selection · literal
 
 ```text
-Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски
+:When I'm in Moscow, I'll speak only in Russian - '''Когда́ я бу́ду в Москве́, я бу́ду говори́ть то́лько по-ру́сски'''
 ```
 
-- `prov-ex-u13-reported-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30`
+- MATCH · `prov-ex-u13-reported-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30` · selection · literal
 
 ```text
-Она́ сказа́ла, что она́ ска́жет ему́ ве́чером
+:She said that she would speak to him in the evening - '''Она́ сказа́ла, что она́ ска́жет ему́ ве́чером''' - ''perfective past and future as actions completed, definite, etc.''
 ```
 
 ### u13-i-report-frame-time
@@ -2948,10 +2948,10 @@ Past reporting verb with a future embedded action.
 
 #### Russian source spans
 
-- `prov-ex-u13-reported-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30`
+- MATCH · `prov-ex-u13-reported-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:30` · selection · literal
 
 ```text
-Она́ сказа́ла, что она́ ска́жет ему́ ве́чером
+:She said that she would speak to him in the evening - '''Она́ сказа́ла, что она́ ска́жет ему́ ве́чером''' - ''perfective past and future as actions completed, definite, etc.''
 ```
 
 ## 4. A2-24 placement

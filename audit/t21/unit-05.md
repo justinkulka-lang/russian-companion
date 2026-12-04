@@ -1838,40 +1838,40 @@ Which question word has this English meaning: Who?
 
 #### Russian source spans
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
-- `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13`
+- MATCH · `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13` · selection · literal
 
 ```text
-Когда
+| Когда || ''kogdá'' || When
 ```
 
-- `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15`
+- MATCH · `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15` · selection · literal
 
 ```text
-Почему
+| Почему || ''počemú'' || Why
 ```
 
-- `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17`
+- MATCH · `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17` · selection · literal
 
 ```text
-Как
+| Как || ''kak'' || How
 ```
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
 ### u5-i-q-chto
@@ -1953,40 +1953,40 @@ Which question word has this English meaning: What?
 
 #### Russian source spans
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
-- `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13`
+- MATCH · `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13` · selection · literal
 
 ```text
-Когда
+| Когда || ''kogdá'' || When
 ```
 
-- `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15`
+- MATCH · `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15` · selection · literal
 
 ```text
-Почему
+| Почему || ''počemú'' || Why
 ```
 
-- `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17`
+- MATCH · `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17` · selection · literal
 
 ```text
-Как
+| Как || ''kak'' || How
 ```
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
 ### u5-i-pattern-pattern-chto-eto
@@ -2054,10 +2054,10 @@ This means: What is this?. Written punctuation is not listening practice.
 
 #### Russian source spans
 
-- `prov-u5-pattern-chto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:122`
+- MATCH · `prov-u5-pattern-chto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:122` · selection · literal
 
 ```text
-Что это?
+What is this? - '''Что это?'''
 ```
 
 ### u5-i-prep-o-knige
@@ -2125,10 +2125,10 @@ This means: About the book.
 
 #### Russian source spans
 
-- `prov-u5-prep-o-knige` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:42`
+- MATCH · `prov-u5-prep-o-knige` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:42` · selection · literal
 
 ```text
-О книге
+About the book - '''Книга --> О книге'''
 ```
 
 ### u5-i-prep-o-pisme
@@ -2196,10 +2196,10 @@ This means: About the letter.
 
 #### Russian source spans
 
-- `prov-u5-prep-o-pisme` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:40`
+- MATCH · `prov-u5-prep-o-pisme` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:40` · selection · literal
 
 ```text
-О письме
+About the letter - '''Письмо --> О письме'''
 ```
 
 ### u5-i-prep-field-книга
@@ -2253,16 +2253,16 @@ The second form is кни́ге.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-nom-field-книга`
+- MATCH · `prov-u5-nom-field-книга` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-u5-prep-field-книга`
+- MATCH · `prov-u5-prep-field-книга` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ге
+кни'ге
 ```
 
 ### u5-i-prep-field-письмо
@@ -2316,16 +2316,16 @@ The second form is письме́.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-nom-field-письмо`
+- MATCH · `prov-u5-nom-field-письмо` · `catalog/sources/units-3-5/openrussian/nouns.csv:89` · formatting · OpenRussian stress apostrophe
 
 ```text
-письмо́
+письмо'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u5-prep-field-письмо`
+- MATCH · `prov-u5-prep-field-письмо` · `catalog/sources/units-3-5/openrussian/nouns.csv:89` · formatting · OpenRussian stress apostrophe
 
 ```text
-письме́
+письме'
 ```
 
 ### u5-i-indecl-радио
@@ -2379,10 +2379,10 @@ Indeclinable: unchanged for case or number
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-indecl-радио`
+- MATCH · `prov-u5-indecl-радио` · `catalog/sources/units-3-5/openrussian/nouns.csv:927` · formatting · OpenRussian stress apostrophe
 
 ```text
-ра́дио
+ра'дио
 ```
 
 ### u5-i-dictation
@@ -2419,10 +2419,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u5-dictation` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:89`
+- MATCH · `prov-t14a1-u5-dictation` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:89` · selection · literal
 
 ```text
-что
+=== Кто, что, сколько ===
 ```
 
 ### u5-g-type-gde
@@ -2463,10 +2463,10 @@ Where (location)
 
 #### Russian source spans
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
 ### u5-i-q-kogda
@@ -2573,40 +2573,40 @@ The selected word asks where something is. The question needs the word that asks
 
 #### Russian source spans
 
-- `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13`
+- MATCH · `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13` · selection · literal
 
 ```text
-Когда
+| Когда || ''kogdá'' || When
 ```
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
-- `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15`
+- MATCH · `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15` · selection · literal
 
 ```text
-Почему
+| Почему || ''počemú'' || Why
 ```
 
-- `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17`
+- MATCH · `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17` · selection · literal
 
 ```text
-Как
+| Как || ''kak'' || How
 ```
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
 ### u5-i-q-pochemu
@@ -2713,40 +2713,40 @@ The selected word asks where something is. The question needs the word that asks
 
 #### Russian source spans
 
-- `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15`
+- MATCH · `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15` · selection · literal
 
 ```text
-Почему
+| Почему || ''počemú'' || Why
 ```
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
-- `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13`
+- MATCH · `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13` · selection · literal
 
 ```text
-Когда
+| Когда || ''kogdá'' || When
 ```
 
-- `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17`
+- MATCH · `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17` · selection · literal
 
 ```text
-Как
+| Как || ''kak'' || How
 ```
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
 ### u5-i-q-kak
@@ -2853,40 +2853,40 @@ The selected word asks where something is. The question needs the word that asks
 
 #### Russian source spans
 
-- `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17`
+- MATCH · `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17` · selection · literal
 
 ```text
-Как
+| Как || ''kak'' || How
 ```
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
-- `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13`
+- MATCH · `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13` · selection · literal
 
 ```text
-Когда
+| Когда || ''kogdá'' || When
 ```
 
-- `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15`
+- MATCH · `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15` · selection · literal
 
 ```text
-Почему
+| Почему || ''počemú'' || Why
 ```
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
 ### u5-i-q-gde
@@ -2993,40 +2993,40 @@ The selected word asks how something happens. The question needs the word that a
 
 #### Russian source spans
 
-- `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19`
+- MATCH · `prov-u5-q-gde` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:19` · selection · literal
 
 ```text
-Где
+| Где || ''gde'' || Where (location)
 ```
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
-- `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13`
+- MATCH · `prov-u5-q-kogda` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:13` · selection · literal
 
 ```text
-Когда
+| Когда || ''kogdá'' || When
 ```
 
-- `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15`
+- MATCH · `prov-u5-q-pochemu` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:15` · selection · literal
 
 ```text
-Почему
+| Почему || ''počemú'' || Why
 ```
 
-- `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17`
+- MATCH · `prov-u5-q-kak` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:17` · selection · literal
 
 ```text
-Как
+| Как || ''kak'' || How
 ```
 
 ### u5-i-pattern-pattern-kto-eto
@@ -3109,10 +3109,10 @@ This means: Who is this? Written punctuation is not listening practice.
 
 #### Russian source spans
 
-- `prov-u5-pattern-kto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:126`
+- MATCH · `prov-u5-pattern-kto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:126` · selection · literal
 
 ```text
-Кто это?
+Who is this? - '''Кто это?'''
 ```
 
 ### u5-i-pattern-pattern-kak-dela
@@ -3195,10 +3195,10 @@ This means: How do you do?/How're things?. Written punctuation is not listening 
 
 #### Russian source spans
 
-- `prov-u5-pattern-kak-dela` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:143`
+- MATCH · `prov-u5-pattern-kak-dela` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:143` · selection · literal
 
 ```text
-Как дела?
+How do you do?/How're things? - '''Как дела?'''
 ```
 
 ### u5-i-pattern-pattern-gde-zhivete
@@ -3281,10 +3281,10 @@ This means: Where do you live?. Written punctuation is not listening practice.
 
 #### Russian source spans
 
-- `prov-u5-pattern-gde-zhivete` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:162`
+- MATCH · `prov-u5-pattern-gde-zhivete` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:162` · selection · literal
 
 ```text
-Где вы живёте?
+Where do you live? - '''Где вы живёте?'''
 ```
 
 ### u5-i-prep-o-sade
@@ -3367,10 +3367,10 @@ This means: About the garden.
 
 #### Russian source spans
 
-- `prov-u5-prep-o-sade` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:37`
+- MATCH · `prov-u5-prep-o-sade` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:37` · selection · literal
 
 ```text
-О саде
+About the garden - '''Сад --> О саде'''
 ```
 
 ### u5-i-prep-v-moskve
@@ -3453,10 +3453,10 @@ This means: I'm in Moscow.
 
 #### Russian source spans
 
-- `prov-u5-prep-v-moskve` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:14`
+- MATCH · `prov-u5-prep-v-moskve` · `catalog/sources/units-3-5/wikibooks/prepositional-4567336.txt:14` · selection · literal
 
 ```text
-я в Москве
+'I'm in Moscow', '''я в Москве'''
 ```
 
 ### u5-i-indecl-такси
@@ -3515,10 +3515,10 @@ Indeclinable: unchanged for case or number
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-indecl-такси`
+- MATCH · `prov-u5-indecl-такси` · `catalog/sources/units-3-5/openrussian/nouns.csv:1229` · formatting · OpenRussian stress apostrophe
 
 ```text
-такси́
+такси'
 ```
 
 ### u5-i-indecl-метро
@@ -3577,10 +3577,10 @@ Indeclinable: unchanged for case or number
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-indecl-метро`
+- MATCH · `prov-u5-indecl-метро` · `catalog/sources/units-3-5/openrussian/nouns.csv:1078` · formatting · OpenRussian stress apostrophe
 
 ```text
-метро́
+метро'
 ```
 
 ### u5-i-indecl-кино
@@ -3639,10 +3639,10 @@ Indeclinable: unchanged for case or number
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-indecl-кино`
+- MATCH · `prov-u5-indecl-кино` · `catalog/sources/units-3-5/openrussian/nouns.csv:628` · formatting · OpenRussian stress apostrophe
 
 ```text
-кино́
+кино'
 ```
 
 ### u5-i-decl-книга
@@ -3701,10 +3701,10 @@ Declinable: can change for case
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-contrast-книга`
+- MATCH · `prov-u5-nom-field-книга` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
 ### u5-i-decl-окно
@@ -3763,10 +3763,10 @@ Declinable: can change for case
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-contrast-окно`
+- MATCH · `prov-u5-nom-field-окно` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
 ### u5-i-type-kto
@@ -3807,10 +3807,10 @@ Who
 
 #### Russian source spans
 
-- `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9`
+- MATCH · `prov-u5-q-kto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:9` · selection · literal
 
 ```text
-Кто
+| Кто || ''kto'' || Who
 ```
 
 ### u5-i-type-chto
@@ -3851,10 +3851,10 @@ What
 
 #### Russian source spans
 
-- `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11`
+- MATCH · `prov-u5-q-chto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:11` · selection · literal
 
 ```text
-Что
+| Что || ''što'' || What
 ```
 
 ### u5-i-type-kuda
@@ -3900,13 +3900,13 @@ where to
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-key-kuda-stressed`
+- MATCH · `prov-u5-key-kuda-stressed` · `catalog/sources/units-3-5/openrussian/others.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-куда́
+куда'
 ```
 
-- `prov-u5-key-kuda-unstressed` · `catalog/sources/units-3-5/openrussian/others.csv:83`
+- MATCH · `prov-u5-key-kuda-unstressed` · `catalog/sources/units-3-5/openrussian/others.csv:83` · formatting · literal
 
 ```text
 куда
@@ -3955,13 +3955,13 @@ where from
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-key-otkuda-stressed`
+- MATCH · `prov-u5-key-otkuda-stressed` · `catalog/sources/units-3-5/openrussian/others.csv:126` · formatting · OpenRussian stress apostrophe
 
 ```text
-отку́да
+отку'да
 ```
 
-- `prov-u5-key-otkuda-unstressed` · `catalog/sources/units-3-5/openrussian/others.csv:126`
+- MATCH · `prov-u5-key-otkuda-unstressed` · `catalog/sources/units-3-5/openrussian/others.csv:126` · formatting · literal
 
 ```text
 откуда
@@ -4010,13 +4010,13 @@ How much, how many
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-key-skolko-stressed`
+- MATCH · `prov-u5-key-skolko-stressed` · `catalog/sources/units-3-5/openrussian/others.csv:102` · formatting · OpenRussian stress apostrophe
 
 ```text
-ско́лько
+ско'лько
 ```
 
-- `prov-u5-key-skolko-unstressed` · `catalog/sources/units-3-5/openrussian/others.csv:102`
+- MATCH · `prov-u5-key-skolko-unstressed` · `catalog/sources/units-3-5/openrussian/others.csv:102` · formatting · literal
 
 ```text
 сколько
@@ -4065,13 +4065,13 @@ What kind
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u5-key-kakoy-stressed`
+- MATCH · `prov-u5-key-kakoy-stressed` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · OpenRussian stress apostrophe
 
 ```text
-како́й
+како'й
 ```
 
-- `prov-u5-key-kakoy-unstressed` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7`
+- MATCH · `prov-u5-key-kakoy-unstressed` · `catalog/sources/units-6-10/openrussian/adjectives.csv:7` · formatting · literal
 
 ```text
 какой

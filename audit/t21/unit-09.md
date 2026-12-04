@@ -4322,16 +4322,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:34`
+- MATCH · `prov-ex-u9-cardinal-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:34` · selection · literal
 
 ```text
-ноль
+0 ноль
 ```
 
-- `prov-ex-u9-cardinal-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:12`
+- MATCH · `prov-ex-u9-cardinal-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:12` · selection · literal
 
 ```text
-оди́н
+1 оди́н (одна́, одно́, одни́)
 ```
 
 ### u9-g-teens-0
@@ -4390,16 +4390,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:13`
+- MATCH · `prov-ex-u9-teens-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:13` · selection · literal
 
 ```text
-оди́ннадцать
+11 оди́ннадцать
 ```
 
-- `prov-ex-u9-teens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19`
+- MATCH · `prov-ex-u9-teens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19` · selection · literal
 
 ```text
-двена́дцать
+12 двена́дцать
 ```
 
 ### u9-g-tens-0
@@ -4458,16 +4458,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:26`
+- MATCH · `prov-ex-u9-tens-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:26` · selection · literal
 
 ```text
-три́дцать
+30 три́дцать
 ```
 
-- `prov-ex-u9-tens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:32`
+- MATCH · `prov-ex-u9-tens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:32` · selection · literal
 
 ```text
-со́рок
+40 со́рок
 ```
 
 ### u9-g-hundreds-0
@@ -4526,16 +4526,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:15`
+- MATCH · `prov-ex-u9-hundreds-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:15` · selection · literal
 
 ```text
-сто
+100 сто
 ```
 
-- `prov-ex-u9-hundreds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:21`
+- MATCH · `prov-ex-u9-hundreds-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:21` · selection · literal
 
 ```text
-две́сти
+200 две́сти
 ```
 
 ### u9-g-thousands-0
@@ -4594,16 +4594,16 @@ The shorter option gives 20 instead of 21; it omits the final unit.
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:73`
+- MATCH · `prov-ex-u9-thousands-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:73` · selection · literal
 
 ```text
-два́дцать оди́н
+21 два́дцать оди́н
 ```
 
-- `prov-ex-u9-thousands-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:73`
+- MATCH · `prov-ex-u9-thousands-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:73` · selection · literal
 
 ```text
-два́дцать
+21 два́дцать оди́н
 ```
 
 ### u9-g-odindva-0
@@ -4662,22 +4662,22 @@ Which form agrees with the shown word?
 
 #### Russian source spans
 
-- `prov-u9-odindva-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-мальчик
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-5` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-5` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-одна
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
 ### u9-g-quantity-0
@@ -4748,10 +4748,10 @@ The value is 1; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- `prov-t15d-u9-r109` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-t15d-u9-r109` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-один час
+* один час
 ```
 
 ### u9-g-pattern-0
@@ -4822,10 +4822,10 @@ The value is 1; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u9-rule-u9-g-pattern-0-0`
+- MATCH · `prov-ex-u9-pattern-5-ru` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:9` · selection · literal
 
 ```text
-Есть оди́н кот
+There is one cat - '''Есть оди́н кот'''
 ```
 
 ### u9-i-dictation
@@ -4862,10 +4862,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u9-dictation` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:42`
+- MATCH · `prov-t14a1-u9-dictation` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:42` · selection · literal
 
 ```text
-шесть
+6 шесть
 ```
 
 ### u9-i-cardinal-1
@@ -4924,16 +4924,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:12`
+- MATCH · `prov-ex-u9-cardinal-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:12` · selection · literal
 
 ```text
-оди́н
+1 оди́н (одна́, одно́, одни́)
 ```
 
-- `prov-ex-u9-cardinal-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:18`
+- MATCH · `prov-ex-u9-cardinal-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:18` · selection · literal
 
 ```text
-два
+2 два (две)
 ```
 
 ### u9-i-cardinal-2
@@ -4992,16 +4992,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:36`
+- MATCH · `prov-ex-u9-cardinal-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:36` · selection · literal
 
 ```text
-пять
+5 пять
 ```
 
-- `prov-ex-u9-cardinal-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:42`
+- MATCH · `prov-ex-u9-cardinal-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:42` · selection · literal
 
 ```text
-шесть
+6 шесть
 ```
 
 ### u9-i-cardinal-3
@@ -5060,16 +5060,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-10-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:14`
+- MATCH · `prov-ex-u9-cardinal-10-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:14` · selection · literal
 
 ```text
-де́сять
+10 де́сять
 ```
 
-- `prov-ex-u9-cardinal-9-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:60`
+- MATCH · `prov-ex-u9-cardinal-9-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:60` · selection · literal
 
 ```text
-де́вять
+9 де́вять
 ```
 
 ### u9-i-cardinal-4
@@ -5128,16 +5128,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:30`
+- MATCH · `prov-ex-u9-cardinal-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:30` · selection · literal
 
 ```text
-четы́ре
+4 четы́ре
 ```
 
-- `prov-ex-u9-cardinal-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:24`
+- MATCH · `prov-ex-u9-cardinal-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:24` · selection · literal
 
 ```text
-три
+3 три
 ```
 
 ### u9-i-type-1
@@ -5178,10 +5178,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:12`
+- MATCH · `prov-ex-u9-cardinal-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:12` · selection · literal
 
 ```text
-оди́н
+1 оди́н (одна́, одно́, одни́)
 ```
 
 ### u9-i-type-5
@@ -5222,10 +5222,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:36`
+- MATCH · `prov-ex-u9-cardinal-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:36` · selection · literal
 
 ```text
-пять
+5 пять
 ```
 
 ### u9-i-type-10
@@ -5266,10 +5266,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-10-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:14`
+- MATCH · `prov-ex-u9-cardinal-10-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:14` · selection · literal
 
 ```text
-де́сять
+10 де́сять
 ```
 
 ### u9-i-type-4
@@ -5310,10 +5310,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-cardinal-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:30`
+- MATCH · `prov-ex-u9-cardinal-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:30` · selection · literal
 
 ```text
-четы́ре
+4 четы́ре
 ```
 
 ### u9-i-teens-1
@@ -5372,16 +5372,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:31`
+- MATCH · `prov-ex-u9-teens-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:31` · selection · literal
 
 ```text
-четы́рнадцать
+14 четы́рнадцать
 ```
 
-- `prov-ex-u9-teens-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:37`
+- MATCH · `prov-ex-u9-teens-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:37` · selection · literal
 
 ```text
-пятна́дцать
+15 пятна́дцать
 ```
 
 ### u9-i-teens-2
@@ -5440,16 +5440,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:61`
+- MATCH · `prov-ex-u9-teens-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:61` · selection · literal
 
 ```text
-девятна́дцать
+19 девятна́дцать
 ```
 
-- `prov-ex-u9-teens-9-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20`
+- MATCH · `prov-ex-u9-teens-9-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20` · selection · literal
 
 ```text
-два́дцать
+20 два́дцать
 ```
 
 ### u9-i-teens-3
@@ -5508,16 +5508,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19`
+- MATCH · `prov-ex-u9-teens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19` · selection · literal
 
 ```text
-двена́дцать
+12 двена́дцать
 ```
 
-- `prov-ex-u9-teens-9-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20`
+- MATCH · `prov-ex-u9-teens-9-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20` · selection · literal
 
 ```text
-два́дцать
+20 два́дцать
 ```
 
 ### u9-i-type-14
@@ -5558,10 +5558,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:31`
+- MATCH · `prov-ex-u9-teens-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:31` · selection · literal
 
 ```text
-четы́рнадцать
+14 четы́рнадцать
 ```
 
 ### u9-i-type-19
@@ -5602,10 +5602,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:61`
+- MATCH · `prov-ex-u9-teens-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:61` · selection · literal
 
 ```text
-девятна́дцать
+19 девятна́дцать
 ```
 
 ### u9-i-type-12
@@ -5646,10 +5646,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-teens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19`
+- MATCH · `prov-ex-u9-teens-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19` · selection · literal
 
 ```text
-двена́дцать
+12 двена́дцать
 ```
 
 ### u9-i-tens-1
@@ -5708,16 +5708,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:38`
+- MATCH · `prov-ex-u9-tens-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:38` · selection · literal
 
 ```text
-пятьдеся́т
+50 пятьдеся́т
 ```
 
-- `prov-ex-u9-tens-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:44`
+- MATCH · `prov-ex-u9-tens-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:44` · selection · literal
 
 ```text
-шестьдеся́т
+60 шестьдеся́т
 ```
 
 ### u9-i-tens-2
@@ -5776,16 +5776,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:62`
+- MATCH · `prov-ex-u9-tens-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:62` · selection · literal
 
 ```text
-девяно́сто
+90 девяно́сто
 ```
 
-- `prov-ex-u9-tens-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:56`
+- MATCH · `prov-ex-u9-tens-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:56` · selection · literal
 
 ```text
-во́семьдесят
+80 во́семьдесят
 ```
 
 ### u9-i-tens-3
@@ -5844,16 +5844,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20`
+- MATCH · `prov-ex-u9-tens-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20` · selection · literal
 
 ```text
-два́дцать
+20 два́дцать
 ```
 
-- `prov-u9-tens-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19`
+- MATCH · `prov-u9-tens-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:19` · selection · literal
 
 ```text
-двена́дцать
+12 двена́дцать
 ```
 
 ### u9-i-type-50
@@ -5894,10 +5894,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:38`
+- MATCH · `prov-ex-u9-tens-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:38` · selection · literal
 
 ```text
-пятьдеся́т
+50 пятьдеся́т
 ```
 
 ### u9-i-type-90
@@ -5938,10 +5938,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:62`
+- MATCH · `prov-ex-u9-tens-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:62` · selection · literal
 
 ```text
-девяно́сто
+90 девяно́сто
 ```
 
 ### u9-i-type-20
@@ -5982,10 +5982,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-tens-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20`
+- MATCH · `prov-ex-u9-tens-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:20` · selection · literal
 
 ```text
-два́дцать
+20 два́дцать
 ```
 
 ### u9-i-hundreds-1
@@ -6044,16 +6044,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:27`
+- MATCH · `prov-ex-u9-hundreds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:27` · selection · literal
 
 ```text
-три́ста
+300 три́ста
 ```
 
-- `prov-u9-hundreds-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:26`
+- MATCH · `prov-u9-hundreds-x-0` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:26` · selection · literal
 
 ```text
-три́дцать
+30 три́дцать
 ```
 
 ### u9-i-hundreds-2
@@ -6112,16 +6112,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:39`
+- MATCH · `prov-ex-u9-hundreds-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:39` · selection · literal
 
 ```text
-пятьсо́т
+500 пятьсо́т
 ```
 
-- `prov-u9-hundreds-x-1` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:36`
+- MATCH · `prov-u9-hundreds-x-1` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:36` · selection · literal
 
 ```text
-пять
+5 пять
 ```
 
 ### u9-i-hundreds-3
@@ -6180,16 +6180,16 @@ Which form matches the shown number?
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:63`
+- MATCH · `prov-ex-u9-hundreds-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:63` · selection · literal
 
 ```text
-девятьсо́т
+900 девятьсо́т
 ```
 
-- `prov-u9-hundreds-x-2` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:62`
+- MATCH · `prov-u9-hundreds-x-2` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:62` · selection · literal
 
 ```text
-девяно́сто
+90 девяно́сто
 ```
 
 ### u9-i-type-300
@@ -6230,10 +6230,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:27`
+- MATCH · `prov-ex-u9-hundreds-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:27` · selection · literal
 
 ```text
-три́ста
+300 три́ста
 ```
 
 ### u9-i-type-500
@@ -6274,10 +6274,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:39`
+- MATCH · `prov-ex-u9-hundreds-4-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:39` · selection · literal
 
 ```text
-пятьсо́т
+500 пятьсо́т
 ```
 
 ### u9-i-type-900
@@ -6318,10 +6318,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-hundreds-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:63`
+- MATCH · `prov-ex-u9-hundreds-8-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:63` · selection · literal
 
 ```text
-девятьсо́т
+900 девятьсо́т
 ```
 
 ### u9-i-thousands-1
@@ -6380,16 +6380,16 @@ The shorter option gives 100 instead of 101; it omits the final unit.
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:74`
+- MATCH · `prov-ex-u9-thousands-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:74` · selection · literal
 
 ```text
-сто оди́н
+101 сто оди́н
 ```
 
-- `prov-ex-u9-thousands-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:74`
+- MATCH · `prov-ex-u9-thousands-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:74` · selection · literal
 
 ```text
-сто
+101 сто оди́н
 ```
 
 ### u9-i-thousands-2
@@ -6448,16 +6448,16 @@ The shorter option gives 200 instead of 215; it omits the final fifteen.
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:75`
+- MATCH · `prov-ex-u9-thousands-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:75` · selection · literal
 
 ```text
-две́сти пятна́дцать
+215 две́сти пятна́дцать
 ```
 
-- `prov-ex-u9-thousands-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:75`
+- MATCH · `prov-ex-u9-thousands-3-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:75` · selection · literal
 
 ```text
-две́сти
+215 две́сти пятна́дцать
 ```
 
 ### u9-i-thousands-3
@@ -6516,16 +6516,16 @@ The shorter option gives 1,000 instead of 1,984; it omits the remaining 984.
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:77`
+- MATCH · `prov-ex-u9-thousands-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:77` · selection · literal
 
 ```text
-ты́сяча девятьсо́т во́семьдесят четы́ре
+1,984 ты́сяча девятьсо́т во́семьдесят четы́ре
 ```
 
-- `prov-ex-u9-thousands-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:77`
+- MATCH · `prov-ex-u9-thousands-5-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:77` · selection · literal
 
 ```text
-ты́сяча
+1,984 ты́сяча девятьсо́т во́семьдесят четы́ре
 ```
 
 ### u9-i-thousands-4
@@ -6584,16 +6584,16 @@ The shown group counts two, three or four thousands. In these whole-thousand exa
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:78`
+- MATCH · `prov-ex-u9-thousands-6-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:78` · selection · literal
 
 ```text
-две/три/четы́ре ты́сячи
+2,000/3,000/4,000 две/три/четы́ре ты́сячи (use genitive singular, see below)
 ```
 
-- `prov-ex-u9-thousands-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:79`
+- MATCH · `prov-ex-u9-thousands-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:79` · selection · literal
 
 ```text
-пять ~ де́вять ты́сяч
+5,000 ~ 9,000 пять ~ де́вять ты́сяч (use genitive plural, see below)
 ```
 
 ### u9-i-type-21
@@ -6634,10 +6634,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:73`
+- MATCH · `prov-ex-u9-thousands-1-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:73` · selection · literal
 
 ```text
-два́дцать оди́н
+21 два́дцать оди́н
 ```
 
 ### u9-i-type-101
@@ -6678,10 +6678,10 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u9-thousands-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:74`
+- MATCH · `prov-ex-u9-thousands-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:74` · selection · literal
 
 ```text
-сто оди́н
+101 сто оди́н
 ```
 
 ### u9-i-odindva-1
@@ -6740,22 +6740,22 @@ Which form agrees with the shown word?
 
 #### Russian source spans
 
-- `prov-u9-odindva-x-1` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-1` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-девушка
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-5` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-5` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-одна
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
 ### u9-i-odindva-2
@@ -6814,22 +6814,22 @@ Which form agrees with the shown word?
 
 #### Russian source spans
 
-- `prov-u9-odindva-x-2` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-2` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-животное
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-6` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-6` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-одно
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
 ### u9-i-odindva-3
@@ -6888,22 +6888,22 @@ Which form agrees with the shown word?
 
 #### Russian source spans
 
-- `prov-u9-odindva-x-3` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-3` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-джинсы
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-7` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-7` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-одни
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
 ### u9-i-odindva-4
@@ -6962,34 +6962,34 @@ The supplied example один час uses masculine singular один with ча�
 
 #### Russian source spans
 
-- `prov-u9-agreement-transfer-native-noun` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109`
+- MATCH · `prov-u9-agreement-transfer-native-noun` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
-час
+* один час
 ```
 
-- `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-4` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-один
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- `prov-u9-odindva-x-5` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-5` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-одна
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-ex-u9-quantity-0-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:109` · selection · literal
 
 ```text
 один час
 ```
 
-- `prov-u9-odindva-x-1` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88`
+- MATCH · `prov-u9-odindva-x-1` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:88` · selection · literal
 
 ```text
-девушка
+один мальчик (one boy), одна девушка (one girl), одно животное (one animal), одни джинсы (one [pair of] jeans)
 ```
 
 ### u9-i-odindva-5
@@ -7048,22 +7048,22 @@ Which form agrees with the shown word?
 
 #### Russian source spans
 
-- `prov-u9-odindva-x-10` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90`
+- MATCH · `prov-u9-odindva-x-10` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90` · selection · literal
 
 ```text
-девушки
+две девушки (two girls)
 ```
 
-- `prov-ex-u9-odindva-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:18`
+- MATCH · `prov-ex-u9-odindva-7-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:18` · selection · literal
 
 ```text
-две
+2 два (две)
 ```
 
-- `prov-u9-odindva-x-8` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:18`
+- MATCH · `prov-u9-odindva-x-8` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:18` · selection · literal
 
 ```text
-два
+2 два (две)
 ```
 
 ### u9-i-quantity-1
@@ -7134,10 +7134,10 @@ The value is 22; the last two digits do not fall in 11-through14, and the final 
 
 #### Russian source spans
 
-- `prov-t15d-u9-r113` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:113`
+- MATCH · `prov-t15d-u9-r113` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:113` · selection · literal
 
 ```text
-двадцать два часа
+* двадцать два часа
 ```
 
 ### u9-i-quantity-2
@@ -7196,7 +7196,7 @@ The value is 5; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u9-rule-u9-i-quantity-2-0`
+- MATCH · `prov-ex-u9-quantity-2-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:111` · selection · literal
 
 ```text
 пять часов
@@ -7270,10 +7270,10 @@ The value is 21; the last two digits do not fall in 11-through14, and the final 
 
 #### Russian source spans
 
-- `prov-t15d-u9-r112` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:112`
+- MATCH · `prov-t15d-u9-r112` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:112` · selection · literal
 
 ```text
-двадцать один час
+* двадцать один час
 ```
 
 ### u9-i-quantity-4
@@ -7332,10 +7332,10 @@ The value is 16; the last two digits do not fall in 11-through14, and the final 
 
 #### Russian source spans
 
-- `prov-t15d-u9-r92` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-t15d-u9-r92` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-шестнадцать рублей
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
 ### u9-i-quantity-5
@@ -7394,10 +7394,10 @@ The value is 41; the last two digits do not fall in 11-through14, and the final 
 
 #### Russian source spans
 
-- `prov-t15d-u9-r94` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94`
+- MATCH · `prov-t15d-u9-r94` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:94` · selection · literal
 
 ```text
-сорок один год
+t digit.  Think of numerals ending in zero as ending in ten.  For example:  тридцать три рюмки (thirty-three shot glasses), сорок один год (forty-one years), шестьдесят девять слов (sixty-nine words).
 ```
 
 ### u9-i-quantity-6
@@ -7456,10 +7456,10 @@ The value is 213; its last two digits are 13, so the 11-through14 exception take
 
 #### Russian source spans
 
-- `prov-t15d-u9-r96` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:96`
+- MATCH · `prov-t15d-u9-r96` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:96` · selection · literal
 
 ```text
-двести тринадцать собак
+Numerals larger than 99 follow the above rules using the last two digits. For example: двести три собаки (two hundred and three dogs), двести тринадцать собак (two hundred and thirteen dogs).
 ```
 
 ### u9-i-quantity-7
@@ -7518,10 +7518,10 @@ The value is 10; the last two digits do not fall in 11-through14, and the final 
 
 #### Russian source spans
 
-- `prov-t15d-u9-r92` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-t15d-u9-r92` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-десять копеек
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
 ### u9-i-quantity-8
@@ -7580,10 +7580,10 @@ The value is 2; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- `prov-t15d-u9-r110` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110`
+- MATCH · `prov-t15d-u9-r110` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:110` · selection · literal
 
 ```text
-два часа
+* два часа
 ```
 
 ### u9-i-quantity-9
@@ -7642,10 +7642,10 @@ The value is 203; the last two digits do not fall in 11-through14, and the final
 
 #### Russian source spans
 
-- `prov-t15d-u9-r96` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:96`
+- MATCH · `prov-t15d-u9-r96` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:96` · selection · literal
 
 ```text
-двести три собаки
+Numerals larger than 99 follow the above rules using the last two digits. For example: двести три собаки (two hundred and three dogs), двести тринадцать собак (two hundred and thirteen dogs).
 ```
 
 ### u9-i-pattern-1
@@ -7716,10 +7716,10 @@ The value is 3; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- `prov-t15d-u9-r90` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90`
+- MATCH · `prov-t15d-u9-r90` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:90` · selection · literal
 
 ```text
-три кошки
+d neuter items and две for feminine items.  After the numeral два, each numeral has only a single form.  See for example:  две девушки (two girls), три кошки (three cats), четыре мальчика (four boys).
 ```
 
 ### u9-i-pattern-2
@@ -7778,10 +7778,10 @@ The value is 5; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- `prov-t15d-u9-r92` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92`
+- MATCH · `prov-t15d-u9-r92` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:92` · selection · literal
 
 ```text
-пять девушек
+ (5) through двадцать (20) require their attached items in the genitive plural forms, as in these examples:  пять девушек (five girls), десять копеек (ten kopeks), шестнадцать рублей (sixteen rubles).
 ```
 
 ### u9-i-pattern-3
@@ -7852,7 +7852,7 @@ The value is 5; the last two digits do not fall in 11-through14, and the final d
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u9-rule-u9-i-pattern-3-0`
+- MATCH · `prov-ex-u9-quantity-10-ru` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:121` · selection · literal
 
 ```text
 пять лет
@@ -7914,10 +7914,10 @@ The line means I saw two friends. The friends are an animate accusative object. 
 
 #### Russian source spans
 
-- `prov-t15d-u9-r98` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:98`
+- MATCH · `prov-t15d-u9-r98` · `catalog/sources/units-6-10/wikibooks/numbers-4371358.txt:98` · selection · literal
 
 ```text
-Я видел двух друзей
+iscussed here later.  For now, be glad that these forms are relatively uncommon.  Examples follow:  Я видел двух друзей (I saw two friends), Ты не съела ни одной штуки (You didn't eat a single piece).
 ```
 
 ## 4. A2-24 placement

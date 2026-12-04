@@ -2388,16 +2388,16 @@ We will be speaking
 
 #### Russian source spans
 
-- `prov-ex-u12-future-imp-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u12-future-imp-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Мы бу́дем говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
-- `prov-ex-u12-future-imp-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u12-future-imp-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u12-g-future-perf-0
@@ -2456,16 +2456,16 @@ We will speak
 
 #### Russian source spans
 
-- `prov-ex-u12-future-perf-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60`
+- MATCH · `prov-ex-u12-future-perf-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60` · selection · literal
 
 ```text
-Мы ска́жем
+Я скажу́<br>I will speak || Мы ска́жем<br>We will speak
 ```
 
-- `prov-ex-u12-future-perf-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60`
+- MATCH · `prov-ex-u12-future-perf-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60` · selection · literal
 
 ```text
-Я скажу́
+Я скажу́<br>I will speak || Мы ска́жем<br>We will speak
 ```
 
 ### u12-g-aspect-0
@@ -2524,22 +2524,22 @@ For the saying/telling pair shown here, which verb is the perfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u12-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u12-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u12-aspect-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u12-g-dative-0
@@ -2598,22 +2598,22 @@ Which form of the shown noun is the dative singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-0`
+- MATCH · `prov-ex-or-u12-dative-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-1`
+- MATCH · `prov-ex-or-u12-dative-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ге
+кни'ге
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-2`
+- MATCH · `prov-ex-or-u12-dative-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ги
+кни'ги
 ```
 
 ### u12-g-spelling-0
@@ -2672,16 +2672,16 @@ the good letter
 
 #### Russian source spans
 
-- `prov-ex-u12-spelling-3-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26`
+- MATCH · `prov-ex-u12-spelling-3-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26` · selection · literal
 
 ```text
-хорошее письмо
+s in '''ж, ц, ч, ш''', or '''щ''', any unstressed '''o''' in an ending is instead written as '''e'''. For example, 'the good letter' is written '''хорошее письмо''' (and ''not'' '''хорошое письмо''').
 ```
 
-- `prov-u12-spelling-rem-r6` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26`
+- MATCH · `prov-u12-spelling-rem-r6` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26` · selection · literal
 
 ```text
-хорошое письмо
+s in '''ж, ц, ч, ш''', or '''щ''', any unstressed '''o''' in an ending is instead written as '''e'''. For example, 'the good letter' is written '''хорошее письмо''' (and ''not'' '''хорошое письмо''').
 ```
 
 ### u12-g-prep-plural-0
@@ -2740,22 +2740,22 @@ Which form of the shown noun is the prepositional plural?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-0`
+- MATCH · `prov-ex-or-u12-prep-plural-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ги
+кни'ги
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-1`
+- MATCH · `prov-ex-or-u12-prep-plural-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гах
+кни'гах
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-2`
+- MATCH · `prov-ex-or-u12-prep-plural-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ге
+кни'ге
 ```
 
 ### u12-i-dictation
@@ -2792,7 +2792,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u12-dictation` · `catalog/sources/units-3-5/openrussian/nouns.csv:15`
+- MATCH · `prov-t14a1-u12-dictation` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · selection · literal
 
 ```text
 дом
@@ -2854,16 +2854,16 @@ I will be speaking
 
 #### Russian source spans
 
-- `prov-ex-u12-future-imp-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u12-future-imp-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
-- `prov-ex-u12-future-imp-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u12-future-imp-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Мы бу́дем говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u12-i-future-imp-2
@@ -2922,22 +2922,22 @@ Which sentence is the second-person plural future?
 
 #### Russian source spans
 
-- `prov-ex-u12-future-imp-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44`
+- MATCH · `prov-ex-u12-future-imp-2-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44` · selection · literal
 
 ```text
-Ты бу́дешь говори́ть
+Ты бу́дешь говори́ть<br>You will be speaking || Вы бу́дете говори́ть<br>You will be speaking
 ```
 
-- `prov-u12-future-imp-x-0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44`
+- MATCH · `prov-u12-future-imp-x-0` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:44` · selection · literal
 
 ```text
-Вы бу́дете говори́ть
+Ты бу́дешь говори́ть<br>You will be speaking || Вы бу́дете говори́ть<br>You will be speaking
 ```
 
-- `prov-ex-u12-future-imp-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41`
+- MATCH · `prov-ex-u12-future-imp-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:41` · selection · literal
 
 ```text
-Я бу́ду говори́ть
+Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be speaking
 ```
 
 ### u12-i-future-perf-1
@@ -2996,22 +2996,22 @@ Which form of the same verb is the first-person plural future?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-future-perf-2`
+- MATCH · `prov-ex-or-u12-future-perf-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажу́
+скажу'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-future-perf-3`
+- MATCH · `prov-ex-or-u12-future-perf-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жем
+ска'жем
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-future-perf-4`
+- MATCH · `prov-ex-or-u12-future-perf-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жешь
+ска'жешь
 ```
 
 ### u12-i-future-perf-2
@@ -3070,16 +3070,16 @@ I will speak
 
 #### Russian source spans
 
-- `prov-ex-u12-future-perf-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60`
+- MATCH · `prov-ex-u12-future-perf-0-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60` · selection · literal
 
 ```text
-Я скажу́
+Я скажу́<br>I will speak || Мы ска́жем<br>We will speak
 ```
 
-- `prov-ex-u12-future-perf-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60`
+- MATCH · `prov-ex-u12-future-perf-1-ru` · `catalog/sources/units-11-15/wikibooks/future-tense-3353822.txt:60` · selection · literal
 
 ```text
-Мы ска́жем
+Я скажу́<br>I will speak || Мы ска́жем<br>We will speak
 ```
 
 ### u12-i-type-skazhu
@@ -3120,16 +3120,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-ex-u12-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-future-perf-2`
+- MATCH · `prov-ex-or-u12-future-perf-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажу́
+скажу'
 ```
 
 ### u12-i-type-skazhesh
@@ -3170,16 +3170,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-ex-u12-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-future-perf-4`
+- MATCH · `prov-ex-or-u12-future-perf-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-ска́жешь
+ска'жешь
 ```
 
 ### u12-i-aspect-1
@@ -3238,22 +3238,22 @@ For the saying/telling pair shown here, which verb is the imperfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u12-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u12-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u12-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u12-i-aspect-2
@@ -3312,22 +3312,22 @@ For the doing/making pair shown here, which verb is the perfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u12-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u12-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u12-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u12-aspect-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u12-i-dative-1
@@ -3386,22 +3386,22 @@ Which form of the shown noun is the dative singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-3`
+- MATCH · `prov-ex-or-u12-dative-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-4`
+- MATCH · `prov-ex-or-u12-dative-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столу́
+столу'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-5`
+- MATCH · `prov-ex-or-u12-dative-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столы́
+столы'
 ```
 
 ### u12-i-dative-2
@@ -3460,22 +3460,22 @@ Which form of the shown noun is the dative singular?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-7`
+- MATCH · `prov-ex-or-u12-dative-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-7`
+- MATCH · `prov-ex-or-u12-dative-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́му
+до'му
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-8`
+- MATCH · `prov-ex-or-u12-dative-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́
+дома'
 ```
 
 ### u12-i-type-knige
@@ -3516,16 +3516,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-0`
+- MATCH · `prov-ex-or-u12-dative-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-1`
+- MATCH · `prov-ex-or-u12-dative-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ге
+кни'ге
 ```
 
 ### u12-i-type-stolu
@@ -3566,16 +3566,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-3`
+- MATCH · `prov-ex-or-u12-dative-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-4`
+- MATCH · `prov-ex-or-u12-dative-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столу́
+столу'
 ```
 
 ### u12-i-type-domu
@@ -3616,16 +3616,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-7`
+- MATCH · `prov-ex-or-u12-dative-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-dative-7`
+- MATCH · `prov-ex-or-u12-dative-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́му
+до'му
 ```
 
 ### u12-i-spelling-1
@@ -3684,22 +3684,22 @@ Which singular nominative neuter form of the shown adjective is correct?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-spelling-0`
+- MATCH · `prov-ex-or-u12-spelling-0` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-spelling-1`
+- MATCH · `prov-ex-or-u12-spelling-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-spelling-2`
+- MATCH · `prov-ex-or-u12-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u12-i-spelling-2
@@ -3758,16 +3758,16 @@ the good letter
 
 #### Russian source spans
 
-- `prov-u12-spelling-rem-r6` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26`
+- MATCH · `prov-u12-spelling-rem-r6` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26` · selection · literal
 
 ```text
-хорошое письмо
+s in '''ж, ц, ч, ш''', or '''щ''', any unstressed '''o''' in an ending is instead written as '''e'''. For example, 'the good letter' is written '''хорошее письмо''' (and ''not'' '''хорошое письмо''').
 ```
 
-- `prov-ex-u12-spelling-3-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26`
+- MATCH · `prov-ex-u12-spelling-3-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:26` · selection · literal
 
 ```text
-хорошее письмо
+s in '''ж, ц, ч, ш''', or '''щ''', any unstressed '''o''' in an ending is instead written as '''e'''. For example, 'the good letter' is written '''хорошее письмо''' (and ''not'' '''хорошое письмо''').
 ```
 
 ### u12-i-prep-plural-1
@@ -3826,22 +3826,22 @@ Which form of the shown noun is the prepositional plural?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-3`
+- MATCH · `prov-ex-or-u12-prep-plural-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столы́
+столы'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-4`
+- MATCH · `prov-ex-or-u12-prep-plural-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-стола́х
+стола'х
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-5`
+- MATCH · `prov-ex-or-u12-prep-plural-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столу́
+столу'
 ```
 
 ### u12-i-prep-plural-2
@@ -3900,22 +3900,22 @@ Which form of the shown noun is the prepositional plural?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-7`
+- MATCH · `prov-ex-or-u12-prep-plural-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́
+дома'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-7`
+- MATCH · `prov-ex-or-u12-prep-plural-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́х
+дома'х
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-8`
+- MATCH · `prov-ex-or-u12-prep-plural-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́му
+до'му
 ```
 
 ### u12-i-type-knigakh
@@ -3956,16 +3956,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-0`
+- MATCH · `prov-ex-or-u12-dative-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ги
+кни'ги
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-1`
+- MATCH · `prov-ex-or-u12-prep-plural-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гах
+кни'гах
 ```
 
 ### u12-i-type-stolakh
@@ -4006,16 +4006,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-3`
+- MATCH · `prov-ex-or-u12-dative-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столы́
+столы'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-4`
+- MATCH · `prov-ex-or-u12-prep-plural-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-стола́х
+стола'х
 ```
 
 ### u12-i-type-domakh
@@ -4056,16 +4056,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-7`
+- MATCH · `prov-ex-or-u12-dative-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́
+дома'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u12-prep-plural-7`
+- MATCH · `prov-ex-or-u12-prep-plural-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́х
+дома'х
 ```
 
 ## 4. A2-24 placement

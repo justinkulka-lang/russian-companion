@@ -2513,16 +2513,16 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-0`
+- MATCH · `prov-ex-or-u8-plural-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-сто́л
+сто'л
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-1`
+- MATCH · `prov-ex-or-u8-plural-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · formatting · OpenRussian stress apostrophe
 
 ```text
-столы́
+столы'
 ```
 
 ### u8-g-spelling-0
@@ -2593,22 +2593,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-1`
+- MATCH · `prov-ex-or-u8-spelling-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-2`
+- MATCH · `prov-ex-or-u8-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-spelling-khoroshiy-decl-f-nom`
+- MATCH · `prov-t15c-u8-spelling-khoroshiy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u8-g-irregular-0
@@ -2667,16 +2667,16 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- `prov-ex-or-u8-irregular-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:99`
+- MATCH · `prov-ex-or-u8-irregular-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · selection · literal
 
 ```text
 брат
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-2`
+- MATCH · `prov-ex-or-u8-irregular-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́тья
+бра'тья
 ```
 
 ### u8-g-agreement-0
@@ -2735,16 +2735,16 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-agreement-4`
+- MATCH · `prov-ex-or-u8-agreement-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вый
+но'вый
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-agreement-5`
+- MATCH · `prov-ex-or-u8-agreement-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-но́вые
+но'вые
 ```
 
 ### u8-g-availability-0
@@ -2803,10 +2803,10 @@ The supplied line states that Frenchmen exist on this street; it is a statement,
 
 #### Russian source spans
 
-- `prov-t15c-u8-g50` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:50`
+- MATCH · `prov-t15c-u8-g50` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:50` · selection · literal
 
 ```text
-На э́той у́лице есть францу́зы
+:There are Frenchmen on this street - '''На э́той у́лице есть францу́зы'''
 ```
 
 ### u8-i-dictation
@@ -2843,7 +2843,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u8-dictation` · `catalog/sources/units-3-5/openrussian/nouns.csv:99`
+- MATCH · `prov-t14a1-u8-dictation` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · selection · literal
 
 ```text
 брат
@@ -2917,22 +2917,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-2`
+- MATCH · `prov-ex-or-u8-plural-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:24` · formatting · OpenRussian stress apostrophe
 
 ```text
-го́род
+го'род
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-3`
+- MATCH · `prov-ex-or-u8-plural-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:24` · formatting · OpenRussian stress apostrophe
 
 ```text
-города́
+города'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-plural-gorod-sg-dat`
+- MATCH · `prov-t15c-u8-plural-gorod-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:24` · formatting · OpenRussian stress apostrophe
 
 ```text
-го́роду
+го'роду
 ```
 
 ### u8-i-plural-2
@@ -3003,22 +3003,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-6`
+- MATCH · `prov-ex-or-u8-plural-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-7`
+- MATCH · `prov-ex-or-u8-plural-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-о́кна
+о'кна
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-plural-okno-sg-dat`
+- MATCH · `prov-t15c-u8-plural-okno-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окну́
+окну'
 ```
 
 ### u8-i-plural-3
@@ -3089,22 +3089,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-8`
+- MATCH · `prov-ex-or-u8-plural-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́ма
+ма'ма
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-9`
+- MATCH · `prov-ex-or-u8-plural-9` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́мы
+ма'мы
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-plural-mama-sg-dat`
+- MATCH · `prov-t15c-u8-plural-mama-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́ме
+ма'ме
 ```
 
 ### u8-i-plural-4
@@ -3175,22 +3175,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-10`
+- MATCH · `prov-ex-or-u8-plural-10` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-11`
+- MATCH · `prov-ex-or-u8-plural-11` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́
+дома'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-plural-dom-sg-dat`
+- MATCH · `prov-t15c-u8-plural-dom-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́му
+до'му
 ```
 
 ### u8-i-plural-5
@@ -3261,22 +3261,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-12`
+- MATCH · `prov-ex-or-u8-plural-12` · `catalog/sources/units-3-5/openrussian/nouns.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-сло́во
+сло'во
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-13`
+- MATCH · `prov-ex-or-u8-plural-13` · `catalog/sources/units-3-5/openrussian/nouns.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-слова́
+слова'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-plural-slovo-sg-dat`
+- MATCH · `prov-t15c-u8-plural-slovo-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-сло́ву
+сло'ву
 ```
 
 ### u8-i-plural-6
@@ -3347,22 +3347,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-4`
+- MATCH · `prov-ex-or-u8-plural-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-5`
+- MATCH · `prov-ex-or-u8-plural-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ги
+кни'ги
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-plural-kniga-sg-dat`
+- MATCH · `prov-t15c-u8-plural-kniga-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ге
+кни'ге
 ```
 
 ### u8-i-type-goroda
@@ -3403,16 +3403,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-2`
+- MATCH · `prov-ex-or-u8-plural-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:24` · formatting · OpenRussian stress apostrophe
 
 ```text
-го́род
+го'род
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-3`
+- MATCH · `prov-ex-or-u8-plural-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:24` · formatting · OpenRussian stress apostrophe
 
 ```text
-города́
+города'
 ```
 
 ### u8-i-type-okna
@@ -3453,16 +3453,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-6`
+- MATCH · `prov-ex-or-u8-plural-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-7`
+- MATCH · `prov-ex-or-u8-plural-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-о́кна
+о'кна
 ```
 
 ### u8-i-type-mamy
@@ -3503,16 +3503,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-8`
+- MATCH · `prov-ex-or-u8-plural-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́ма
+ма'ма
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-9`
+- MATCH · `prov-ex-or-u8-plural-9` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́мы
+ма'мы
 ```
 
 ### u8-i-type-doma
@@ -3553,16 +3553,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-10`
+- MATCH · `prov-ex-or-u8-plural-10` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-до́м
+до'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-11`
+- MATCH · `prov-ex-or-u8-plural-11` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-дома́
+дома'
 ```
 
 ### u8-i-type-slova
@@ -3603,16 +3603,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-12`
+- MATCH · `prov-ex-or-u8-plural-12` · `catalog/sources/units-3-5/openrussian/nouns.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-сло́во
+сло'во
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-13`
+- MATCH · `prov-ex-or-u8-plural-13` · `catalog/sources/units-3-5/openrussian/nouns.csv:16` · formatting · OpenRussian stress apostrophe
 
 ```text
-слова́
+слова'
 ```
 
 ### u8-i-type-knigi
@@ -3653,16 +3653,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-4`
+- MATCH · `prov-ex-or-u8-plural-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-plural-5`
+- MATCH · `prov-ex-or-u8-plural-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ги
+кни'ги
 ```
 
 ### u8-i-spelling-1
@@ -3733,22 +3733,22 @@ Which singular nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-4`
+- MATCH · `prov-ex-or-u8-spelling-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ги
+кни'ги
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-3`
+- MATCH · `prov-ex-or-u8-spelling-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-spelling-kniga-sg-dat`
+- MATCH · `prov-t15c-u8-spelling-kniga-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́ге
+кни'ге
 ```
 
 ### u8-i-spelling-2
@@ -3819,22 +3819,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-6`
+- MATCH · `prov-ex-or-u8-spelling-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-2`
+- MATCH · `prov-ex-or-u8-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-spelling-khoroshiy-decl-f-nom`
+- MATCH · `prov-t15c-u8-spelling-khoroshiy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u8-i-spelling-3
@@ -3905,22 +3905,22 @@ Which neuter singular nominative form of the same adjective corresponds to the s
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-2`
+- MATCH · `prov-ex-or-u8-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-6`
+- MATCH · `prov-ex-or-u8-spelling-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-1`
+- MATCH · `prov-ex-or-u8-spelling-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
 ### u8-i-spelling-4
@@ -3991,28 +3991,28 @@ Which dictionary form (masculine singular nominative) belongs to the same adject
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-6`
+- MATCH · `prov-ex-or-u8-spelling-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шее
+хоро'шее
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-1`
+- MATCH · `prov-ex-or-u8-spelling-1` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́ший
+хоро'ший
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-spelling-2`
+- MATCH · `prov-ex-or-u8-spelling-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шие
+хоро'шие
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-spelling-khoroshiy-decl-f-nom`
+- MATCH · `prov-t15c-u8-spelling-khoroshiy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:18` · formatting · OpenRussian stress apostrophe
 
 ```text
-хоро́шая
+хоро'шая
 ```
 
 ### u8-i-irregular-1
@@ -4083,22 +4083,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-5`
+- MATCH · `prov-ex-or-u8-irregular-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-челове́к
+челове'к
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-6`
+- MATCH · `prov-ex-or-u8-irregular-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-лю́ди
+лю'ди
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-irregular-chelovek-sg-dat`
+- MATCH · `prov-t15c-u8-irregular-chelovek-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-челове́ку
+челове'ку
 ```
 
 ### u8-i-irregular-2
@@ -4169,22 +4169,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- `prov-ex-or-u8-irregular-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:14`
+- MATCH · `prov-ex-or-u8-irregular-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · selection · literal
 
 ```text
 друг
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-4`
+- MATCH · `prov-ex-or-u8-irregular-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · formatting · OpenRussian stress apostrophe
 
 ```text
-друзья́
+друзья'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-irregular-drug-sg-dat`
+- MATCH · `prov-t15c-u8-irregular-drug-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · formatting · OpenRussian stress apostrophe
 
 ```text
-дру́гу
+дру'гу
 ```
 
 ### u8-i-irregular-3
@@ -4255,22 +4255,22 @@ Which plural nominative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-7`
+- MATCH · `prov-ex-or-u8-irregular-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:74` · formatting · OpenRussian stress apostrophe
 
 ```text
-сы́н
+сы'н
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-8`
+- MATCH · `prov-ex-or-u8-irregular-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:74` · formatting · OpenRussian stress apostrophe
 
 ```text
-сыновья́
+сыновья'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-irregular-syn-sg-dat`
+- MATCH · `prov-t15c-u8-irregular-syn-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:74` · formatting · OpenRussian stress apostrophe
 
 ```text
-сы́ну
+сы'ну
 ```
 
 ### u8-i-type-lyudi
@@ -4311,16 +4311,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-5`
+- MATCH · `prov-ex-or-u8-irregular-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-челове́к
+челове'к
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-6`
+- MATCH · `prov-ex-or-u8-irregular-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:2` · formatting · OpenRussian stress apostrophe
 
 ```text
-лю́ди
+лю'ди
 ```
 
 ### u8-i-type-druzya
@@ -4361,16 +4361,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-or-u8-irregular-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:14`
+- MATCH · `prov-ex-or-u8-irregular-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · selection · literal
 
 ```text
 друг
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-4`
+- MATCH · `prov-ex-or-u8-irregular-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · formatting · OpenRussian stress apostrophe
 
 ```text
-друзья́
+друзья'
 ```
 
 ### u8-i-type-synovya
@@ -4411,16 +4411,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-7`
+- MATCH · `prov-ex-or-u8-irregular-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:74` · formatting · OpenRussian stress apostrophe
 
 ```text
-сы́н
+сы'н
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-irregular-8`
+- MATCH · `prov-ex-or-u8-irregular-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:74` · formatting · OpenRussian stress apostrophe
 
 ```text
-сыновья́
+сыновья'
 ```
 
 ### u8-i-agreement-1
@@ -4491,22 +4491,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-agreement-2`
+- MATCH · `prov-ex-or-u8-agreement-2` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-agreement-3`
+- MATCH · `prov-ex-or-u8-agreement-3` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мои́
+мои'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-agreement-moy-decl-f-nom`
+- MATCH · `prov-t15c-u8-agreement-moy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моя́
+моя'
 ```
 
 ### u8-i-agreement-2
@@ -4577,22 +4577,22 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-agreement-6`
+- MATCH · `prov-ex-or-u8-agreement-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́та
+э'та
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u8-agreement-7`
+- MATCH · `prov-ex-or-u8-agreement-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́ти
+э'ти
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15c-u8-agreement-etot-decl-n-nom`
+- MATCH · `prov-t15c-u8-agreement-etot-decl-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:4` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́то
+э'то
 ```
 
 ### u8-i-agreement-3
@@ -4663,28 +4663,28 @@ Which plural nominative form of the same adjective corresponds to the shown form
 
 #### Russian source spans
 
-- `prov-u8-agreement-transfer-native-singular` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:17`
+- MATCH · `prov-u8-agreement-transfer-native-singular` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:17` · selection · literal
 
 ```text
-синий
+ve rules is if the adjective ends in the so-called 'soft' ending, '''-ний''', such as '''синий''' (dark blue). This doesn't conjugate like usual '''-ий''' endings, and instead has the following rules:
 ```
 
-- `prov-u8-agreement-transfer-native-plural` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:21`
+- MATCH · `prov-u8-agreement-transfer-native-plural` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:21` · selection · literal
 
 ```text
-синие
+# The plural ending is '''-ние''' ('nee-ye'), as per usual. For example, the dark blue books - '''синие книги'''
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u8-agreement-transfer-u8-i-agreement-3-3`
+- MATCH · `prov-t15c-u8-agreement-siniy-decl-f-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:109` · formatting · OpenRussian stress apostrophe
 
 ```text
-си́няя
+си'няя
 ```
 
-- `prov-ex-u8-agreement-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:21`
+- MATCH · `prov-ex-u8-agreement-0-ru` · `catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt:21` · selection · literal
 
 ```text
-синие книги
+the dark blue books - '''синие книги'''
 ```
 
 ### u8-i-availability-1
@@ -4743,10 +4743,10 @@ The supplied line states that old buildings exist in Moscow; it is a statement, 
 
 #### Russian source spans
 
-- `prov-t15c-u8-g51` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:51`
+- MATCH · `prov-t15c-u8-g51` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:51` · selection · literal
 
 ```text
-В Москве́ есть ста́рые зда́ния
+:There are old buildings in Moscow - '''В Москве́ есть ста́рые зда́ния'''
 ```
 
 ### u8-i-availability-2
@@ -4805,10 +4805,10 @@ There are Frenchmen on this street
 
 #### Russian source spans
 
-- `prov-t15c-u8-g50` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:50`
+- MATCH · `prov-t15c-u8-g50` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:50` · selection · literal
 
 ```text
-На э́той у́лице есть францу́зы
+:There are Frenchmen on this street - '''На э́той у́лице есть францу́зы'''
 ```
 
 ### u8-i-availability-3
@@ -4867,10 +4867,10 @@ The noun naming the old buildings is nominative in this positive existence state
 
 #### Russian source spans
 
-- `prov-t15c-u8-g51` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:51`
+- MATCH · `prov-t15c-u8-g51` · `catalog/sources/units-6-10/wikibooks/genitive-4567338.txt:51` · selection · literal
 
 ```text
-В Москве́ есть ста́рые зда́ния
+:There are old buildings in Moscow - '''В Москве́ есть ста́рые зда́ния'''
 ```
 
 ## 4. A2-24 placement

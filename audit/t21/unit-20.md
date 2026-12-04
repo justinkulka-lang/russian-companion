@@ -999,10 +999,10 @@ unidirectional
 
 #### Russian source spans
 
-- `prov-ex-u20-motion-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268`
+- MATCH · `prov-ex-u20-motion-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-идти́
+| to go, walk || идти́ || ходи́ть
 ```
 
 ### u20-g-direction-library
@@ -1073,16 +1073,16 @@ In Мы идём в библиотеку. The supplied context describes motion 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-g-direction-library-0`
+- MATCH · `prov-u20-direction-native-library-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1287` · selection · literal
 
 ```text
-Мы идём в библиотеку.
+* We are headed to the library.<br />Мы идём в библиотеку.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-g-direction-library-0`
+- MATCH · `prov-u20-direction-native-library-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1287` · selection · literal
 
 ```text
-Мы идём в библиотеку
+* We are headed to the library.<br />Мы идём в библиотеку.
 ```
 
 ### u20-g-direction-ability
@@ -1153,16 +1153,16 @@ In Ребёнок ходит шесть месяцев. The supplied child examp
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-g-direction-ability-0`
+- MATCH · `prov-u20-direction-native-ability-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1292` · selection · literal
 
 ```text
-Ребёнок ходит шесть месяцев.
+#* The child has been walking for six months.<br />Ребёнок ходит шесть месяцев.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-g-direction-ability-0`
+- MATCH · `prov-u20-direction-native-ability-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1292` · selection · literal
 
 ```text
-Ребёнок ходит шесть месяцев
+#* The child has been walking for six months.<br />Ребёнок ходит шесть месяцев.
 ```
 
 ### u20-g-type-nosit
@@ -1203,16 +1203,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u20-motion-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276`
+- MATCH · `prov-ex-u20-motion-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276` · selection · literal
 
 ```text
-нести́
+| to carry || нести́ || носи́ть
 ```
 
-- `prov-t17e-u20-g1276-64bbc212` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276`
+- MATCH · `prov-t17e-u20-g1276-64bbc212` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276` · selection · literal
 
 ```text
-носи́ть
+| to carry || нести́ || носи́ть
 ```
 
 ### u20-g-type-vodit
@@ -1253,16 +1253,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u20-motion-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262`
+- MATCH · `prov-ex-u20-motion-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262` · selection · literal
 
 ```text
-вести́
+| to lead || вести́ || води́ть
 ```
 
-- `prov-t17e-u20-g1262-298be778` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262`
+- MATCH · `prov-t17e-u20-g1262-298be778` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262` · selection · literal
 
 ```text
-води́ть
+| to lead || вести́ || води́ть
 ```
 
 ### u20-i-motion-1
@@ -1333,10 +1333,10 @@ to go, walk
 
 #### Russian source spans
 
-- `prov-ex-u20-motion-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268`
+- MATCH · `prov-ex-u20-motion-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-идти́
+| to go, walk || идти́ || ходи́ть
 ```
 
 ### u20-i-motion-2
@@ -1407,10 +1407,10 @@ to carry
 
 #### Russian source spans
 
-- `prov-ex-u20-motion-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276`
+- MATCH · `prov-ex-u20-motion-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276` · selection · literal
 
 ```text
-нести́
+| to carry || нести́ || носи́ть
 ```
 
 ### u20-i-motion-3
@@ -1481,28 +1481,28 @@ he set off toward a friend
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u20-direction-rebind-prov-ca-repair-20-10954`
+- MATCH · `prov-ex-u20-motion-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1305` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-Он пошёл к другу.
+ | He went to a friend's place (and has not returned; unidirectional perfective).<br />Он '''по'''шёл к другу.<br />
 ```
 
-- SOURCE NOT FOUND · Record `prov-u20-direction-rebind-prov-ca-repair-20-10954`
+- MATCH · `prov-ex-u20-motion-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1305` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-Он пошёл к другу
+ | He went to a friend's place (and has not returned; unidirectional perfective).<br />Он '''по'''шёл к другу.<br />
 ```
 
-- `prov-t17e-u20-v-b9f19499-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:27`
+- MATCH · `prov-ex-u20-motion-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1305` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-пошёл
+ | He went to a friend's place (and has not returned; unidirectional perfective).<br />Он '''по'''шёл к другу.<br />
 ```
 
-- `prov-ex-u20-motion-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1305`
+- MATCH · `prov-ex-u20-motion-4-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1305` · wikibooks emphasis formatting · literal
 
 ```text
-к другу
+ | He went to a friend's place (and has not returned; unidirectional perfective).<br />Он '''по'''шёл к другу.<br />
 ```
 
 ### u20-i-motion-4
@@ -1573,10 +1573,10 @@ The boy stepped back from the stranger.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u20-direction-rebind-prov-ca-repair-20-10991`
+- MATCH · `prov-u20-motion-x-9` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1395` · wikibooks emphasis formatting · Wikibooks emphasis
 
 ```text
-Мальчик отошёл от незнакомца
+| The boy stepped back from the stranger who had offered him candy.<br />Мальчик '''ото'''шёл от незнакомца, который предложил ему конфеты.
 ```
 
 ### u20-i-direction-birds
@@ -1647,16 +1647,16 @@ In Птицы летят на юг. The supplied context describes motion in pro
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-birds-0`
+- MATCH · `prov-u20-direction-native-birds-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1289` · selection · literal
 
 ```text
-Птицы летят на юг.
+* The birds are flying south.<br />Птицы летят на юг.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-birds-0`
+- MATCH · `prov-u20-direction-native-birds-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1289` · selection · literal
 
 ```text
-Птицы летят на юг
+* The birds are flying south.<br />Птицы летят на юг.
 ```
 
 ### u20-i-direction-city
@@ -1727,16 +1727,16 @@ In Мы ходили по городу весь день. The supplied city exam
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-city-0`
+- MATCH · `prov-u20-direction-native-city-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1295` · selection · literal
 
 ```text
-Мы ходили по городу весь день.
+#* We walked around the city all day.<br />Мы ходили по городу весь день.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-city-0`
+- MATCH · `prov-u20-direction-native-city-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1295` · selection · literal
 
 ```text
-Мы ходили по городу весь день
+#* We walked around the city all day.<br />Мы ходили по городу весь день.
 ```
 
 ### u20-i-direction-weekly
@@ -1807,16 +1807,16 @@ In Она ходит в супермаркет каждую неделю. The su
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-weekly-0`
+- MATCH · `prov-u20-direction-native-weekly-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1297` · selection · literal
 
 ```text
-Она ходит в супермаркет каждую неделю.
+#* She goes to the supermarket every week.<br />Она ходит в супермаркет каждую неделю.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-weekly-0`
+- MATCH · `prov-u20-direction-native-weekly-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1297` · selection · literal
 
 ```text
-Она ходит в супермаркет каждую неделю
+#* She goes to the supermarket every week.<br />Она ходит в супермаркет каждую неделю.
 ```
 
 ### u20-i-direction-round
@@ -1887,16 +1887,16 @@ In В прошлом году я ездил в Россию. The past example is
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-round-0`
+- MATCH · `prov-u20-direction-native-round-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1299` · selection · literal
 
 ```text
-В прошлом году я ездил в Россию.
+#* I went to Russia (and returned) last year.<br />В прошлом году я ездил в Россию.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u20-direction-u20-i-direction-round-0`
+- MATCH · `prov-u20-direction-native-round-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1299` · selection · literal
 
 ```text
-В прошлом году я ездил в Россию
+#* I went to Russia (and returned) last year.<br />В прошлом году я ездил в Россию.
 ```
 
 ### u20-i-type-idti
@@ -1937,16 +1937,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1268-c17d55e1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268`
+- MATCH · `prov-t17e-u20-g1268-c17d55e1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-ходи́ть
+| to go, walk || идти́ || ходи́ть
 ```
 
-- `prov-t17e-u20-g1268-4344f950` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268`
+- MATCH · `prov-t17e-u20-g1268-4344f950` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-идти́
+| to go, walk || идти́ || ходи́ть
 ```
 
 ### u20-i-type-ekhat
@@ -1987,16 +1987,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1266-14a7083b` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1266`
+- MATCH · `prov-t17e-u20-g1266-14a7083b` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1266` · selection · literal
 
 ```text
-е́здить
+| to go by vehicle, ride || е́хать || е́здить
 ```
 
-- `prov-t17e-u20-g1266-5858294f` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1266`
+- MATCH · `prov-t17e-u20-g1266-5858294f` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1266` · selection · literal
 
 ```text
-е́хать
+| to go by vehicle, ride || е́хать || е́здить
 ```
 
 ### u20-i-type-nesti
@@ -2037,16 +2037,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1276-64bbc212` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276`
+- MATCH · `prov-t17e-u20-g1276-64bbc212` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276` · selection · literal
 
 ```text
-носи́ть
+| to carry || нести́ || носи́ть
 ```
 
-- `prov-t17e-u20-g1276-8a6a8979` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276`
+- MATCH · `prov-t17e-u20-g1276-8a6a8979` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1276` · selection · literal
 
 ```text
-нести́
+| to carry || нести́ || носи́ть
 ```
 
 ### u20-i-type-vesti
@@ -2087,16 +2087,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1262-298be778` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262`
+- MATCH · `prov-t17e-u20-g1262-298be778` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262` · selection · literal
 
 ```text
-води́ть
+| to lead || вести́ || води́ть
 ```
 
-- `prov-t17e-u20-g1262-c55ccc15` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262`
+- MATCH · `prov-t17e-u20-g1262-c55ccc15` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1262` · selection · literal
 
 ```text
-вести́
+| to lead || вести́ || води́ть
 ```
 
 ### u20-i-type-vezti
@@ -2137,16 +2137,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1260-19f71417` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1260`
+- MATCH · `prov-t17e-u20-g1260-19f71417` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1260` · selection · literal
 
 ```text
-вози́ть
+| to convey, transport || везти́ || вози́ть
 ```
 
-- `prov-t17e-u20-g1260-c9652f6b` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1260`
+- MATCH · `prov-t17e-u20-g1260-c9652f6b` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1260` · selection · literal
 
 ```text
-везти́
+| to convey, transport || везти́ || вози́ть
 ```
 
 ### u20-i-type-poshel
@@ -2187,13 +2187,13 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17e-u20-v-94396d1b-accented`
+- MATCH · `prov-t17e-u20-v-94396d1b-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:27` · formatting · OpenRussian stress apostrophe
 
 ```text
-пойти́
+пойти'
 ```
 
-- `prov-t17e-u20-v-b9f19499-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:27`
+- MATCH · `prov-t17e-u20-v-b9f19499-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:27` · formatting · literal
 
 ```text
 пошёл
@@ -2237,13 +2237,13 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17e-u20-v-c6bf74ed-accented`
+- MATCH · `prov-ex-u20-motion-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-идти́
+| to go, walk || идти́ || ходи́ть
 ```
 
-- `prov-t17e-u20-v-c1e67736-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:10`
+- MATCH · `prov-t17e-u20-v-c1e67736-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · literal
 
 ```text
 шёл
@@ -2287,13 +2287,13 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17e-u20-v-253c5fef-accented`
+- MATCH · `prov-t17e-u20-v-253c5fef-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:417` · formatting · OpenRussian stress apostrophe
 
 ```text
-отойти́
+отойти'
 ```
 
-- `prov-t17e-u20-v-694974c1-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:417`
+- MATCH · `prov-t17e-u20-v-694974c1-past_m` · `catalog/sources/units-3-5/openrussian/verbs.csv:417` · formatting · literal
 
 ```text
 отошёл
@@ -2337,13 +2337,13 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17e-u20-v-c6bf74ed-accented`
+- MATCH · `prov-ex-u20-motion-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-идти́
+| to go, walk || идти́ || ходи́ть
 ```
 
-- `prov-t17e-u20-v-c7e0c45d-presfut_pl1` · `catalog/sources/units-3-5/openrussian/verbs.csv:10`
+- MATCH · `prov-t17e-u20-v-c7e0c45d-presfut_pl1` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · literal
 
 ```text
 идём
@@ -2387,16 +2387,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1293-6f42c159` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1293`
+- MATCH · `prov-t17e-u20-g1293-6f42c159` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1293` · selection · literal
 
 ```text
-летают
+#* Birds fly, fish swim, and dogs walk.<br />Птицы летают, рыбы плавают, а собаки ходят.
 ```
 
-- `prov-t17e-u20-g1289-c1fdb9b5` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1289`
+- MATCH · `prov-t17e-u20-g1289-c1fdb9b5` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1289` · selection · literal
 
 ```text
-летят
+* The birds are flying south.<br />Птицы летят на юг.
 ```
 
 ### u20-i-type-khodit
@@ -2437,16 +2437,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1268-c17d55e1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268`
+- MATCH · `prov-t17e-u20-g1268-c17d55e1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1268` · selection · literal
 
 ```text
-ходи́ть
+| to go, walk || идти́ || ходи́ть
 ```
 
-- `prov-t17e-u20-g1292-96c7e33a` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1292`
+- MATCH · `prov-t17e-u20-g1292-96c7e33a` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1292` · selection · literal
 
 ```text
-ходит
+#* The child has been walking for six months.<br />Ребёнок ходит шесть месяцев.
 ```
 
 ### u20-i-type-ezdil
@@ -2487,16 +2487,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17e-u20-g1266-14a7083b` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1266`
+- MATCH · `prov-t17e-u20-g1266-14a7083b` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1266` · selection · literal
 
 ```text
-е́здить
+| to go by vehicle, ride || е́хать || е́здить
 ```
 
-- `prov-t17e-u20-g1299-8929adcb` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1299`
+- MATCH · `prov-t17e-u20-g1299-8929adcb` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1299` · selection · literal
 
 ```text
-ездил
+#* I went to Russia (and returned) last year.<br />В прошлом году я ездил в Россию.
 ```
 
 ## 4. A2-24 placement

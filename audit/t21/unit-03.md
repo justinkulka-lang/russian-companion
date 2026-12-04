@@ -1774,7 +1774,7 @@ This word is masculine.
 
 #### Russian source spans
 
-- `prov-u3-noun-стол` · `catalog/sources/units-3-5/openrussian/nouns.csv:32`
+- MATCH · `prov-u3-noun-стол` · `catalog/sources/units-3-5/openrussian/nouns.csv:32` · selection · literal
 
 ```text
 стол
@@ -1838,7 +1838,7 @@ This word is masculine.
 
 #### Russian source spans
 
-- `prov-u3-noun-дом` · `catalog/sources/units-3-5/openrussian/nouns.csv:15`
+- MATCH · `prov-u3-noun-дом` · `catalog/sources/units-3-5/openrussian/nouns.csv:15` · selection · literal
 
 ```text
 дом
@@ -1902,10 +1902,10 @@ This word is feminine.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-книга`
+- MATCH · `prov-u3-noun-книга` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
 ### u3-i-gender-окно
@@ -1966,10 +1966,10 @@ This word is neuter.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-окно`
+- MATCH · `prov-u3-noun-окно` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
 ### u3-i-gender-мужчина
@@ -2030,10 +2030,10 @@ This word is masculine.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-мужчина`
+- MATCH · `prov-u3-noun-мужчина` · `catalog/sources/units-3-5/openrussian/nouns.csv:118` · formatting · OpenRussian stress apostrophe
 
 ```text
-мужчи́на
+мужчи'на
 ```
 
 ### u3-i-phrase-здравствуйте
@@ -2115,10 +2115,10 @@ This means hello.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-phrase-здравствуйте`
+- MATCH · `prov-u3-phrase-здравствуйте` · `catalog/sources/units-3-5/openrussian/others.csv:2192` · formatting · OpenRussian stress apostrophe
 
 ```text
-здра́вствуйте
+здра'вствуйте
 ```
 
 ### u3-i-phrase-спасибо
@@ -2200,10 +2200,10 @@ This means thank you.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-phrase-спасибо`
+- MATCH · `prov-u3-phrase-спасибо` · `catalog/sources/units-3-5/openrussian/others.csv:192` · formatting · OpenRussian stress apostrophe
 
 ```text
-спаси́бо
+спаси'бо
 ```
 
 ### u3-i-name-moy-stol
@@ -2271,10 +2271,10 @@ This means: my table.
 
 #### Russian source spans
 
-- `prov-u3-phrase-moy-stol` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12`
+- MATCH · `prov-u3-phrase-moy-stol` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12` · selection · literal
 
 ```text
-мой стол
+'my table' ('''мой стол''')
 ```
 
 ### u3-i-dictation
@@ -2311,7 +2311,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u3-dictation` · `catalog/sources/units-3-5/openrussian/nouns.csv:99`
+- MATCH · `prov-t14a1-u3-dictation` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · selection · literal
 
 ```text
 брат
@@ -2355,10 +2355,10 @@ letter (mail)
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-письмо`
+- MATCH · `prov-u3-key-письмо` · `catalog/sources/units-3-5/openrussian/nouns.csv:89` · formatting · OpenRussian stress apostrophe
 
 ```text
-письмо́
+письмо'
 ```
 
 ### u3-i-gender-город
@@ -2429,10 +2429,10 @@ This word is masculine.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-город`
+- MATCH · `prov-u3-noun-город` · `catalog/sources/units-3-5/openrussian/nouns.csv:24` · formatting · OpenRussian stress apostrophe
 
 ```text
-го́род
+го'род
 ```
 
 ### u3-i-gender-друг
@@ -2503,7 +2503,7 @@ This word is masculine.
 
 #### Russian source spans
 
-- `prov-u3-noun-друг` · `catalog/sources/units-3-5/openrussian/nouns.csv:14`
+- MATCH · `prov-u3-noun-друг` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · selection · literal
 
 ```text
 друг
@@ -2577,7 +2577,7 @@ This word is feminine.
 
 #### Russian source spans
 
-- `prov-u3-noun-дверь` · `catalog/sources/units-3-5/openrussian/nouns.csv:22`
+- MATCH · `prov-u3-noun-дверь` · `catalog/sources/units-3-5/openrussian/nouns.csv:22` · selection · literal
 
 ```text
 дверь
@@ -2651,10 +2651,10 @@ This word is neuter.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-море`
+- MATCH · `prov-u3-noun-море` · `catalog/sources/units-3-5/openrussian/nouns.csv:171` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́ре
+мо'ре
 ```
 
 ### u3-i-gender-дядя
@@ -2725,10 +2725,10 @@ This word is masculine.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u3-noun-дядя` · `catalog/sources/units-3-5/openrussian/nouns.csv:139` · formatting · OpenRussian stress apostrophe
 
 ```text
-дя́дя
+дя'дя
 ```
 
 ### u3-i-gender-учитель
@@ -2799,10 +2799,10 @@ This word is masculine.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-учитель`
+- MATCH · `prov-u3-noun-учитель` · `catalog/sources/units-3-5/openrussian/nouns.csv:369` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́тель
+учи'тель
 ```
 
 ### u3-i-gender-мама
@@ -2873,10 +2873,10 @@ This word is feminine.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-noun-мама`
+- MATCH · `prov-u3-noun-мама` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́ма
+ма'ма
 ```
 
 ### u3-i-phrase-пожалуйста
@@ -2983,10 +2983,10 @@ This means please.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-phrase-пожалуйста`
+- MATCH · `prov-u3-phrase-пожалуйста` · `catalog/sources/units-3-5/openrussian/others.csv:197` · formatting · OpenRussian stress apostrophe
 
 ```text
-пожа́луйста
+пожа'луйста
 ```
 
 ### u3-i-phrase-да
@@ -3093,7 +3093,7 @@ This means yes.
 
 #### Russian source spans
 
-- `prov-u3-phrase-да` · `catalog/sources/units-3-5/openrussian/others.csv:37`
+- MATCH · `prov-u3-phrase-да` · `catalog/sources/units-3-5/openrussian/others.csv:37` · selection · literal
 
 ```text
 да
@@ -3203,7 +3203,7 @@ This means no.
 
 #### Russian source spans
 
-- `prov-u3-phrase-нет` · `catalog/sources/units-3-5/openrussian/others.csv:41`
+- MATCH · `prov-u3-phrase-нет` · `catalog/sources/units-3-5/openrussian/others.csv:41` · selection · literal
 
 ```text
 нет
@@ -3313,10 +3313,10 @@ This means this is.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-phrase-это`
+- MATCH · `prov-u3-phrase-это` · `catalog/sources/units-3-5/openrussian/others.csv:11` · formatting · OpenRussian stress apostrophe
 
 ```text
-э́то
+э'то
 ```
 
 ### u3-i-name-moya-sobaka
@@ -3399,10 +3399,10 @@ This means: my dog.
 
 #### Russian source spans
 
-- `prov-u3-phrase-moya-sobaka` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12`
+- MATCH · `prov-u3-phrase-moya-sobaka` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12` · selection · literal
 
 ```text
-моя собака
+'my dog' ('''моя собака''')
 ```
 
 ### u3-i-name-chto-eto
@@ -3485,10 +3485,10 @@ This means: What is this?.
 
 #### Russian source spans
 
-- `prov-u3-phrase-chto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:122`
+- MATCH · `prov-u3-phrase-chto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:122` · selection · literal
 
 ```text
-Что это?
+What is this? - '''Что это?'''
 ```
 
 ### u3-i-name-kto-eto
@@ -3571,10 +3571,10 @@ This means: Who is this?.
 
 #### Russian source spans
 
-- `prov-u3-phrase-kto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:126`
+- MATCH · `prov-u3-phrase-kto-eto` · `catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt:126` · selection · literal
 
 ```text
-Кто это?
+Who is this? - '''Кто это?'''
 ```
 
 ### u3-i-type-вода
@@ -3615,10 +3615,10 @@ water
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-вода`
+- MATCH · `prov-u3-key-вода` · `catalog/sources/units-3-5/openrussian/nouns.csv:30` · formatting · OpenRussian stress apostrophe
 
 ```text
-вода́
+вода'
 ```
 
 ### u3-i-type-работа
@@ -3659,10 +3659,10 @@ work
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-работа`
+- MATCH · `prov-u3-key-работа` · `catalog/sources/units-3-5/openrussian/nouns.csv:21` · formatting · OpenRussian stress apostrophe
 
 ```text
-рабо́та
+рабо'та
 ```
 
 ### u3-i-type-книга
@@ -3703,10 +3703,10 @@ book
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-книга`
+- MATCH · `prov-u3-key-книга` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
 ### u3-i-type-школа
@@ -3747,10 +3747,10 @@ school
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-школа`
+- MATCH · `prov-u3-key-школа` · `catalog/sources/units-3-5/openrussian/nouns.csv:106` · formatting · OpenRussian stress apostrophe
 
 ```text
-шко́ла
+шко'ла
 ```
 
 ### u3-i-type-окно
@@ -3791,10 +3791,10 @@ window
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-окно`
+- MATCH · `prov-u3-key-окно` · `catalog/sources/units-3-5/openrussian/nouns.csv:51` · formatting · OpenRussian stress apostrophe
 
 ```text
-окно́
+окно'
 ```
 
 ### u3-i-type-молоко
@@ -3835,10 +3835,10 @@ milk
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u3-key-молоко`
+- MATCH · `prov-u3-key-молоко` · `catalog/sources/units-3-5/openrussian/nouns.csv:693` · formatting · OpenRussian stress apostrophe
 
 ```text
-молоко́
+молоко'
 ```
 
 ## 4. A2-24 placement

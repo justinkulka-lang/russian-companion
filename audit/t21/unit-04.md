@@ -1947,7 +1947,7 @@ This means I.
 
 #### Russian source spans
 
-- `prov-u4-pronoun-я` · `catalog/sources/units-3-5/openrussian/others.csv:7`
+- MATCH · `prov-u4-pronoun-я` · `catalog/sources/units-3-5/openrussian/others.csv:7` · selection · literal
 
 ```text
 я
@@ -2046,7 +2046,7 @@ This means we.
 
 #### Russian source spans
 
-- `prov-u4-pronoun-мы` · `catalog/sources/units-3-5/openrussian/others.csv:19`
+- MATCH · `prov-u4-pronoun-мы` · `catalog/sources/units-3-5/openrussian/others.csv:19` · selection · literal
 
 ```text
 мы
@@ -2117,34 +2117,34 @@ Which present form goes with you?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-читать`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-читать-ты`
+- MATCH · `prov-u4-form-читать-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ешь
+чита'ешь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-читать-я`
+- MATCH · `prov-u4-form-читать-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ю
+чита'ю
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-читать-он`
+- MATCH · `prov-u4-form-читать-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ет
+чита'ет
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-читать-мы`
+- MATCH · `prov-u4-form-читать-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ем
+чита'ем
 ```
 
 ### u4-i-verb-делать-я
@@ -2212,34 +2212,34 @@ With I: де́лаю.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-делать`
+- MATCH · `prov-u4-verb-делать` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лать
+де'лать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-делать-я`
+- MATCH · `prov-u4-form-делать-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лаю
+де'лаю
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-делать-ты`
+- MATCH · `prov-u4-form-делать-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лаешь
+де'лаешь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-делать-он`
+- MATCH · `prov-u4-form-делать-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лает
+де'лает
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-делать-мы`
+- MATCH · `prov-u4-form-делать-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лаем
+де'лаем
 ```
 
 ### u4-g-present-говорить-я
@@ -2322,34 +2322,34 @@ The supplied I form is говорю́. Compare it with the separately shown we f
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-говорить`
+- MATCH · `prov-u4-verb-говорить` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́ть
+говори'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-мы`
+- MATCH · `prov-u4-form-говорить-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́м
+говори'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-я`
+- MATCH · `prov-u4-form-говорить-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говорю́
+говорю'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-ты`
+- MATCH · `prov-u4-form-говорить-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́шь
+говори'шь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-он`
+- MATCH · `prov-u4-form-говорить-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́т
+говори'т
 ```
 
 ### u4-g-present-видеть-я
@@ -2432,34 +2432,34 @@ The supplied I form is ви́жу. Compare it with the separately shown he form 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-видеть`
+- MATCH · `prov-u4-verb-видеть` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́деть
+ви'деть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-он`
+- MATCH · `prov-u4-form-видеть-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́дит
+ви'дит
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-я`
+- MATCH · `prov-u4-form-видеть-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́жу
+ви'жу
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-ты`
+- MATCH · `prov-u4-form-видеть-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́дишь
+ви'дишь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-мы`
+- MATCH · `prov-u4-form-видеть-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́дим
+ви'дим
 ```
 
 ### u4-g-present-писать-я
@@ -2542,34 +2542,34 @@ The supplied I form is пишу́. Compare it with the separately shown you (plu
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-писать`
+- MATCH · `prov-u4-verb-писать` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-писа́ть
+писа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-вы`
+- MATCH · `prov-u4-form-писать-вы` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пи́шете
+пи'шете
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-я`
+- MATCH · `prov-u4-form-писать-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пишу́
+пишу'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-ты`
+- MATCH · `prov-u4-form-писать-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пи́шешь
+пи'шешь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-он`
+- MATCH · `prov-u4-form-писать-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пи́шет
+пи'шет
 ```
 
 ### u4-g-present-идти-я
@@ -2652,31 +2652,31 @@ The supplied I form is иду́. Compare it with the separately shown they form 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-идти`
+- MATCH · `prov-u4-verb-идти` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · OpenRussian stress apostrophe
 
 ```text
-идти́
+идти'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-идти-они`
+- MATCH · `prov-u4-form-идти-они` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · OpenRussian stress apostrophe
 
 ```text
-иду́т
+иду'т
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-идти-я`
+- MATCH · `prov-u4-form-идти-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · OpenRussian stress apostrophe
 
 ```text
-иду́
+иду'
 ```
 
-- `prov-u4-form-идти-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:10`
+- MATCH · `prov-u4-form-идти-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · selection · literal
 
 ```text
 идёшь
 ```
 
-- `prov-u4-form-идти-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:10`
+- MATCH · `prov-u4-form-идти-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · selection · literal
 
 ```text
 идёт
@@ -2720,34 +2720,34 @@ Practice: type the present form of the shown word that goes with мы.
 
 #### Russian source spans
 
-- `prov-tval1-u4-4c305df7d2200900` · `catalog/sources/units-3-5/openrussian/others.csv:19`
+- MATCH · `prov-u4-pronoun-мы` · `catalog/sources/units-3-5/openrussian/others.csv:19` · selection · literal
 
 ```text
 мы
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-5ee66c5cd36b2b0f`
+- MATCH · `prov-u4-verb-делать` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лать
+де'лать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-делать-мы`
+- MATCH · `prov-u4-key-делать-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лаем
+де'лаем
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-cb08d114070afe20`
+- MATCH · `prov-u4-form-читать-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ем
+чита'ем
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-i-stress-6f15e9f1
@@ -2815,10 +2815,10 @@ The written mark is on vowel 2.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-32ad63b833254594`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-g-nom-role
@@ -2877,10 +2877,10 @@ In this supplied clause, the husband is the subject that the sentence makes a st
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u4-role-u4-g-nom-role-0`
+- MATCH · `prov-u4-nom-muzh` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:26` · selection · literal
 
 ```text
-Муж говорит
+The husband is talking - '''Муж говорит'''
 ```
 
 ### u4-g-nominative-1
@@ -2934,10 +2934,10 @@ The husband is talking
 
 #### Russian source spans
 
-- `prov-tval1-u4-6db26a993416f455` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:26`
+- MATCH · `prov-u4-nom-muzh` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:26` · selection · literal
 
 ```text
-Муж говорит
+The husband is talking - '''Муж говорит'''
 ```
 
 ### u4-i-nom-muzh
@@ -2991,10 +2991,10 @@ This means: The husband is talking.
 
 #### Russian source spans
 
-- `prov-tval1-u4-6db26a993416f455` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:26`
+- MATCH · `prov-u4-nom-muzh` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:26` · selection · literal
 
 ```text
-Муж говорит
+The husband is talking - '''Муж говорит'''
 ```
 
 ### u4-i-nom-poezd
@@ -3048,10 +3048,10 @@ This means: The train is old.
 
 #### Russian source spans
 
-- `prov-tval1-u4-b60c368d5237c856` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:27`
+- MATCH · `prov-u4-nom-poezd` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:27` · selection · literal
 
 ```text
-Поезд старый
+The train is old - '''Поезд старый'''
 ```
 
 ### u4-i-dictation
@@ -3088,7 +3088,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u4-dictation` · `catalog/sources/units-3-5/openrussian/others.csv:19`
+- MATCH · `prov-t14a1-u4-dictation` · `catalog/sources/units-3-5/openrussian/others.csv:19` · selection · literal
 
 ```text
 мы
@@ -3222,7 +3222,7 @@ This means you.
 
 #### Russian source spans
 
-- `prov-u4-pronoun-ты` · `catalog/sources/units-3-5/openrussian/others.csv:21`
+- MATCH · `prov-u4-pronoun-ты` · `catalog/sources/units-3-5/openrussian/others.csv:21` · selection · literal
 
 ```text
 ты
@@ -3356,7 +3356,7 @@ This means you (plural).
 
 #### Russian source spans
 
-- `prov-u4-pronoun-вы` · `catalog/sources/units-3-5/openrussian/others.csv:22`
+- MATCH · `prov-u4-pronoun-вы` · `catalog/sources/units-3-5/openrussian/others.csv:22` · selection · literal
 
 ```text
 вы
@@ -3490,7 +3490,7 @@ This means he.
 
 #### Russian source spans
 
-- `prov-u4-pronoun-он` · `catalog/sources/units-3-5/openrussian/others.csv:5`
+- MATCH · `prov-u4-pronoun-он` · `catalog/sources/units-3-5/openrussian/others.csv:5` · selection · literal
 
 ```text
 он
@@ -3624,10 +3624,10 @@ This means she.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-pronoun-она`
+- MATCH · `prov-u4-pronoun-она` · `catalog/sources/units-3-5/openrussian/others.csv:12` · formatting · OpenRussian stress apostrophe
 
 ```text
-она́
+она'
 ```
 
 ### u4-i-pronoun-оно
@@ -3758,10 +3758,10 @@ This means it.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-pronoun-оно`
+- MATCH · `prov-u4-pronoun-оно` · `catalog/sources/units-3-5/openrussian/others.csv:113` · formatting · OpenRussian stress apostrophe
 
 ```text
-оно́
+оно'
 ```
 
 ### u4-i-pronoun-они
@@ -3892,10 +3892,10 @@ This means they.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-pronoun-они`
+- MATCH · `prov-u4-pronoun-они` · `catalog/sources/units-3-5/openrussian/others.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-они́
+они'
 ```
 
 ### u4-i-verb-говорить-мы
@@ -3978,34 +3978,34 @@ This is the present form of speak for one person referred to in the masculine. U
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-говорить`
+- MATCH · `prov-u4-verb-говорить` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́ть
+говори'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-мы`
+- MATCH · `prov-u4-form-говорить-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́м
+говори'м
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-я`
+- MATCH · `prov-u4-form-говорить-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говорю́
+говорю'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-ты`
+- MATCH · `prov-u4-form-говорить-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́шь
+говори'шь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-говорить-он`
+- MATCH · `prov-u4-form-говорить-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́т
+говори'т
 ```
 
 ### u4-i-verb-видеть-он
@@ -4088,34 +4088,34 @@ This is the present form of see for a group that includes the speaker. Use the f
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-видеть`
+- MATCH · `prov-u4-verb-видеть` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́деть
+ви'деть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-он`
+- MATCH · `prov-u4-form-видеть-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́дит
+ви'дит
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-я`
+- MATCH · `prov-u4-form-видеть-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́жу
+ви'жу
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-ты`
+- MATCH · `prov-u4-form-видеть-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́дишь
+ви'дишь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-видеть-мы`
+- MATCH · `prov-u4-form-видеть-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:9` · formatting · OpenRussian stress apostrophe
 
 ```text
-ви́дим
+ви'дим
 ```
 
 ### u4-i-verb-писать-вы
@@ -4198,34 +4198,34 @@ This is the present form of write for one person referred to in the masculine. U
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-писать`
+- MATCH · `prov-u4-verb-писать` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-писа́ть
+писа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-вы`
+- MATCH · `prov-u4-form-писать-вы` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пи́шете
+пи'шете
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-я`
+- MATCH · `prov-u4-form-писать-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пишу́
+пишу'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-ты`
+- MATCH · `prov-u4-form-писать-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пи́шешь
+пи'шешь
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-писать-он`
+- MATCH · `prov-u4-form-писать-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-пи́шет
+пи'шет
 ```
 
 ### u4-i-verb-идти-они
@@ -4308,31 +4308,31 @@ This is the present form of go on foot for one person referred to in the masculi
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-u4-verb-идти`
+- MATCH · `prov-u4-verb-идти` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · OpenRussian stress apostrophe
 
 ```text
-идти́
+идти'
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-идти-они`
+- MATCH · `prov-u4-form-идти-они` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · OpenRussian stress apostrophe
 
 ```text
-иду́т
+иду'т
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-form-идти-я`
+- MATCH · `prov-u4-form-идти-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · formatting · OpenRussian stress apostrophe
 
 ```text
-иду́
+иду'
 ```
 
-- `prov-u4-form-идти-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:10`
+- MATCH · `prov-u4-form-идти-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · selection · literal
 
 ```text
 идёшь
 ```
 
-- `prov-u4-form-идти-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:10`
+- MATCH · `prov-u4-form-идти-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:10` · selection · literal
 
 ```text
 идёт
@@ -4418,10 +4418,10 @@ The written mark is on vowel 3.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-48147978a2e6e4f9`
+- MATCH · `prov-u4-verb-говорить` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́ть
+говори'ть
 ```
 
 ### u4-i-stress-2114b12f
@@ -4504,10 +4504,10 @@ The written mark is on vowel 2.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-52be27d06b1bef29`
+- MATCH · `prov-u4-verb-писать` · `catalog/sources/units-3-5/openrussian/verbs.csv:43` · formatting · OpenRussian stress apostrophe
 
 ```text
-писа́ть
+писа'ть
 ```
 
 ### u4-i-nom-role-train
@@ -4566,10 +4566,10 @@ In this supplied clause, the train is the subject that the sentence makes a stat
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u4-role-u4-i-nom-role-train-0`
+- MATCH · `prov-u4-nom-poezd` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:27` · selection · literal
 
 ```text
-Поезд старый
+The train is old - '''Поезд старый'''
 ```
 
 ### u4-i-nom-role-student
@@ -4628,10 +4628,10 @@ In this supplied clause, the student is the subject that the sentence makes a st
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u4-role-u4-i-nom-role-student-0`
+- MATCH · `prov-u4-role-native-student` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:28` · selection · literal
 
 ```text
-Студент новый
+:The student is new - '''Студент новый'''
 ```
 
 ### u4-i-type-знать-я
@@ -4672,34 +4672,34 @@ Type the present form of the shown word that goes with я.
 
 #### Russian source spans
 
-- `prov-tval1-u4-ee050d4fe3c54fb8` · `catalog/sources/units-3-5/openrussian/others.csv:7`
+- MATCH · `prov-u4-pronoun-я` · `catalog/sources/units-3-5/openrussian/others.csv:7` · selection · literal
 
 ```text
 я
 ```
 
-- `prov-tval1-u4-d7581bc00e963769` · `catalog/sources/units-3-5/openrussian/verbs.csv:5`
+- MATCH · `prov-u4-verb-знать` · `catalog/sources/units-3-5/openrussian/verbs.csv:5` · selection · literal
 
 ```text
 знать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-знать-я`
+- MATCH · `prov-u4-key-знать-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:5` · formatting · OpenRussian stress apostrophe
 
 ```text
-зна́ю
+зна'ю
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-58f9a669e5d42dec`
+- MATCH · `prov-u4-form-читать-я` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ю
+чита'ю
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-i-type-знать-они
@@ -4740,34 +4740,34 @@ Type the present form of the shown word that goes with они́.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-ff2178878ff62024`
+- MATCH · `prov-u4-pronoun-они` · `catalog/sources/units-3-5/openrussian/others.csv:15` · formatting · OpenRussian stress apostrophe
 
 ```text
-они́
+они'
 ```
 
-- `prov-tval1-u4-d7581bc00e963769` · `catalog/sources/units-3-5/openrussian/verbs.csv:5`
+- MATCH · `prov-u4-verb-знать` · `catalog/sources/units-3-5/openrussian/verbs.csv:5` · selection · literal
 
 ```text
 знать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-знать-они`
+- MATCH · `prov-u4-key-знать-они` · `catalog/sources/units-3-5/openrussian/verbs.csv:5` · formatting · OpenRussian stress apostrophe
 
 ```text
-зна́ют
+зна'ют
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-45455385413aaaf2`
+- MATCH · `prov-u4-form-читать-они` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ют
+чита'ют
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-i-type-работать-мы
@@ -4808,34 +4808,34 @@ Type the present form of the shown word that goes with мы.
 
 #### Russian source spans
 
-- `prov-tval1-u4-4c305df7d2200900` · `catalog/sources/units-3-5/openrussian/others.csv:19`
+- MATCH · `prov-u4-pronoun-мы` · `catalog/sources/units-3-5/openrussian/others.csv:19` · selection · literal
 
 ```text
 мы
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-ac92b679a21052d4`
+- MATCH · `prov-u4-verb-работать` · `catalog/sources/units-3-5/openrussian/verbs.csv:31` · formatting · OpenRussian stress apostrophe
 
 ```text
-рабо́тать
+рабо'тать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-работать-мы`
+- MATCH · `prov-u4-key-работать-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:31` · formatting · OpenRussian stress apostrophe
 
 ```text
-рабо́таем
+рабо'таем
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-cb08d114070afe20`
+- MATCH · `prov-u4-form-читать-мы` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ем
+чита'ем
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-i-type-понимать-ты
@@ -4876,34 +4876,34 @@ Type the present form of the shown word that goes with ты.
 
 #### Russian source spans
 
-- `prov-tval1-u4-448f477d5d639f7a` · `catalog/sources/units-3-5/openrussian/others.csv:21`
+- MATCH · `prov-u4-pronoun-ты` · `catalog/sources/units-3-5/openrussian/others.csv:21` · selection · literal
 
 ```text
 ты
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-5faf09329fe41fc2`
+- MATCH · `prov-u4-verb-понимать` · `catalog/sources/units-3-5/openrussian/verbs.csv:22` · formatting · OpenRussian stress apostrophe
 
 ```text
-понима́ть
+понима'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-понимать-ты`
+- MATCH · `prov-u4-key-понимать-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:22` · formatting · OpenRussian stress apostrophe
 
 ```text
-понима́ешь
+понима'ешь
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-cea2aa9033de718a`
+- MATCH · `prov-u4-form-читать-ты` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ешь
+чита'ешь
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-i-type-слушать-он
@@ -4944,34 +4944,34 @@ Type the present form of the shown word that goes with он.
 
 #### Russian source spans
 
-- `prov-tval1-u4-74b03baa6eb799a3` · `catalog/sources/units-3-5/openrussian/others.csv:5`
+- MATCH · `prov-u4-pronoun-он` · `catalog/sources/units-3-5/openrussian/others.csv:5` · selection · literal
 
 ```text
 он
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-0d703b114d2c03fc`
+- MATCH · `prov-u4-verb-слушать` · `catalog/sources/units-3-5/openrussian/verbs.csv:55` · formatting · OpenRussian stress apostrophe
 
 ```text
-слу́шать
+слу'шать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-слушать-он`
+- MATCH · `prov-u4-key-слушать-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:55` · formatting · OpenRussian stress apostrophe
 
 ```text
-слу́шает
+слу'шает
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-a603201fcc3b01b3`
+- MATCH · `prov-u4-form-читать-он` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ет
+чита'ет
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u4-i-type-слушать-вы
@@ -5012,34 +5012,34 @@ Type the present form of the shown word that goes with вы.
 
 #### Russian source spans
 
-- `prov-tval1-u4-8dd4afd4dd095f7f` · `catalog/sources/units-3-5/openrussian/others.csv:22`
+- MATCH · `prov-u4-pronoun-вы` · `catalog/sources/units-3-5/openrussian/others.csv:22` · selection · literal
 
 ```text
 вы
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-0d703b114d2c03fc`
+- MATCH · `prov-u4-verb-слушать` · `catalog/sources/units-3-5/openrussian/verbs.csv:55` · formatting · OpenRussian stress apostrophe
 
 ```text
-слу́шать
+слу'шать
 ```
 
-- SOURCE NOT FOUND · Record `prov-u4-key-слушать-вы`
+- MATCH · `prov-u4-key-слушать-вы` · `catalog/sources/units-3-5/openrussian/verbs.csv:55` · formatting · OpenRussian stress apostrophe
 
 ```text
-слу́шаете
+слу'шаете
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-839207b450723bad`
+- MATCH · `prov-u4-form-читать-вы` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ете
+чита'ете
 ```
 
-- SOURCE NOT FOUND · Record `prov-tval1-u4-4ae4e2380f9cb3a0`
+- MATCH · `prov-u4-verb-читать` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ## 4. A2-24 placement

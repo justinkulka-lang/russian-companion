@@ -1359,22 +1359,22 @@ Which form is the plural imperative?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-1`
+- MATCH · `prov-ex-or-u15-imperative-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́й
+чита'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-1`
+- MATCH · `prov-ex-or-u15-imperative-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́йте
+чита'йте
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-2`
+- MATCH · `prov-ex-or-u15-imperative-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u15-g-say-request-0
@@ -1433,22 +1433,22 @@ Which form is the plural imperative?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-1`
+- MATCH · `prov-ex-or-u15-say-request-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажи́
+скажи'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-1`
+- MATCH · `prov-ex-or-u15-say-request-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажи́те
+скажи'те
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-2`
+- MATCH · `prov-ex-or-u15-say-request-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
 ### u15-g-aspect-consolidate-0
@@ -1507,22 +1507,22 @@ Which verb is the perfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u15-aspect-consolidate-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u15-aspect-consolidate-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u15-i-dictation
@@ -1559,7 +1559,7 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u15-dictation` · `catalog/sources/units-3-5/openrussian/verbs.csv:30`
+- MATCH · `prov-t14a1-u15-dictation` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · selection · literal
 
 ```text
 дать
@@ -1621,22 +1621,22 @@ Which form is the singular imperative?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-1`
+- MATCH · `prov-ex-or-u15-imperative-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́йте
+чита'йте
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-0`
+- MATCH · `prov-ex-or-u15-imperative-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́й
+чита'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-2`
+- MATCH · `prov-ex-or-u15-imperative-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
 ### u15-i-imperative-2
@@ -1695,22 +1695,22 @@ Which form is the plural imperative of the shown verb?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-2`
+- MATCH · `prov-ex-or-u15-imperative-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-1`
+- MATCH · `prov-ex-or-u15-imperative-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́йте
+чита'йте
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-1`
+- MATCH · `prov-ex-or-u15-imperative-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́й
+чита'й
 ```
 
 ### u15-i-type-chitai
@@ -1751,16 +1751,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-2`
+- MATCH · `prov-ex-or-u15-imperative-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-0`
+- MATCH · `prov-ex-or-u15-imperative-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́й
+чита'й
 ```
 
 ### u15-i-type-chitaite
@@ -1801,16 +1801,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-2`
+- MATCH · `prov-ex-or-u15-imperative-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́ть
+чита'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-imperative-1`
+- MATCH · `prov-ex-or-u15-imperative-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:62` · formatting · OpenRussian stress apostrophe
 
 ```text
-чита́йте
+чита'йте
 ```
 
 ### u15-i-say-request-1
@@ -1869,19 +1869,19 @@ Which form is the plural imperative?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-4`
+- MATCH · `prov-ex-or-u15-say-request-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · formatting · OpenRussian stress apostrophe
 
 ```text
-да́й
+да'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-4`
+- MATCH · `prov-ex-or-u15-say-request-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · formatting · OpenRussian stress apostrophe
 
 ```text
-да́йте
+да'йте
 ```
 
-- `prov-ex-or-u15-say-request-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:30`
+- MATCH · `prov-ex-or-u15-say-request-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · selection · literal
 
 ```text
 дать
@@ -1943,22 +1943,22 @@ Which form is the singular imperative?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-1`
+- MATCH · `prov-ex-or-u15-say-request-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажи́те
+скажи'те
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-0`
+- MATCH · `prov-ex-or-u15-say-request-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажи́
+скажи'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-2`
+- MATCH · `prov-ex-or-u15-say-request-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
 ### u15-i-type-skazhi
@@ -1999,16 +1999,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-2`
+- MATCH · `prov-ex-or-u15-say-request-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-0`
+- MATCH · `prov-ex-or-u15-say-request-0` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажи́
+скажи'
 ```
 
 ### u15-i-type-skazhite
@@ -2049,16 +2049,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-2`
+- MATCH · `prov-ex-or-u15-say-request-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-1`
+- MATCH · `prov-ex-or-u15-say-request-1` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-скажи́те
+скажи'те
 ```
 
 ### u15-i-type-dai
@@ -2099,16 +2099,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-or-u15-say-request-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:30`
+- MATCH · `prov-ex-or-u15-say-request-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · selection · literal
 
 ```text
 дать
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-3`
+- MATCH · `prov-ex-or-u15-say-request-3` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · formatting · OpenRussian stress apostrophe
 
 ```text
-да́й
+да'й
 ```
 
 ### u15-i-type-daite
@@ -2149,16 +2149,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-or-u15-say-request-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:30`
+- MATCH · `prov-ex-or-u15-say-request-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · selection · literal
 
 ```text
 дать
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-say-request-4`
+- MATCH · `prov-ex-or-u15-say-request-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:30` · formatting · OpenRussian stress apostrophe
 
 ```text
-да́йте
+да'йте
 ```
 
 ### u15-i-aspect-consolidate-1
@@ -2217,22 +2217,22 @@ Which verb is the imperfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u15-aspect-consolidate-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сказа́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u15-i-aspect-consolidate-2
@@ -2291,22 +2291,22 @@ Which verb is the perfective partner?
 
 #### Russian source spans
 
-- `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7`
+- MATCH · `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
 ### u15-i-type-govorit
@@ -2347,16 +2347,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-44e15ca6-accented`
+- MATCH · `prov-ex-or-u15-say-request-2` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-5149fe34-accented`
+- MATCH · `prov-t16e-u15-v-5149fe34-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:6` · formatting · OpenRussian stress apostrophe
 
 ```text
-говори́ть
+говори'ть
 ```
 
 ### u15-i-type-skazat
@@ -2397,16 +2397,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-5149fe34-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-говори́ть
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-44e15ca6-accented`
+- MATCH · `prov-t16e-u15-v-44e15ca6-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:3` · formatting · OpenRussian stress apostrophe
 
 ```text
-сказа́ть
+сказа'ть
 ```
 
 ### u15-i-type-delat
@@ -2447,16 +2447,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-c3925fb3-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-3b647b63-accented`
+- MATCH · `prov-t16e-u15-v-3b647b63-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лать
+де'лать
 ```
 
 ### u15-i-type-sdelat
@@ -2497,16 +2497,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-c3925fb3-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-c3925fb3-accented`
+- MATCH · `prov-t16e-u15-v-c3925fb3-accented` · `catalog/sources/units-3-5/openrussian/verbs.csv:20` · formatting · OpenRussian stress apostrophe
 
 ```text
-сде́лать
+сде'лать
 ```
 
 ### u15-i-type-delai
@@ -2547,16 +2547,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-3b647b63-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-aspect-consolidate-4`
+- MATCH · `prov-ex-or-u15-aspect-consolidate-4` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лай
+де'лай
 ```
 
 ### u15-i-type-delaite
@@ -2597,16 +2597,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-3b647b63-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-де́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-aspect-consolidate-5`
+- MATCH · `prov-ex-or-u15-aspect-consolidate-5` · `catalog/sources/units-3-5/openrussian/verbs.csv:19` · formatting · OpenRussian stress apostrophe
 
 ```text
-де́лайте
+де'лайте
 ```
 
 ### u15-i-type-sdelai
@@ -2647,16 +2647,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-c3925fb3-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-aspect-consolidate-6`
+- MATCH · `prov-ex-or-u15-aspect-consolidate-6` · `catalog/sources/units-3-5/openrussian/verbs.csv:20` · formatting · OpenRussian stress apostrophe
 
 ```text
-сде́лай
+сде'лай
 ```
 
 ### u15-i-type-sdelaite
@@ -2697,16 +2697,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t16e-u15-v-c3925fb3-accented`
+- MATCH · `prov-ex-u15-aspect-consolidate-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:7` · selection · literal
 
 ```text
-сде́лать
+Let us take the verbs "to speak" (imperfective: '''говори́ть''', perfective: '''сказа́ть''') and "to do" (imper.: '''де́лать''', per.: '''сде́лать''').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u15-aspect-consolidate-7`
+- MATCH · `prov-ex-or-u15-aspect-consolidate-7` · `catalog/sources/units-3-5/openrussian/verbs.csv:20` · formatting · OpenRussian stress apostrophe
 
 ```text
-сде́лайте
+сде'лайте
 ```
 
 ## 4. A2-24 placement

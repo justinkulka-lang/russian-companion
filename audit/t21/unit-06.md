@@ -2733,28 +2733,28 @@ Which nominative form meaning my agrees with the shown feminine singular noun?
 
 #### Russian source spans
 
-- `prov-u6-possessive-x-0` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12`
+- MATCH · `prov-u6-possessive-x-0` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12` · selection · literal
 
 ```text
-собака
+my dog' ('''моя собака''')
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-5`
+- MATCH · `prov-ex-or-u6-possessive-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моя́
+моя'
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-4`
+- MATCH · `prov-ex-or-u6-possessive-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-7`
+- MATCH · `prov-ex-or-u6-possessive-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мои́
+мои'
 ```
 
 ### u6-g-third-0
@@ -2825,22 +2825,22 @@ masculine and neuter possessive pronouns
 
 #### Russian source spans
 
-- `prov-ex-u6-third-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-его
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
-- `prov-ex-u6-third-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-её
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
-- `prov-ex-u6-third-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-их
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
 ### u6-g-object-0
@@ -2899,16 +2899,16 @@ This option repeats the shown order instead of moving the object before or after
 
 #### Russian source spans
 
-- `prov-ex-u6-object-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6`
+- MATCH · `prov-ex-u6-object-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6` · selection · literal
 
 ```text
-Я люблю тебя
+I love you" as '''Я люблю тебя''' and be grammatically correct, it is more commonly said as '''Я тебя люблю'''
 ```
 
-- `prov-ex-u6-object-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6`
+- MATCH · `prov-ex-u6-object-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6` · selection · literal
 
 ```text
-Я тебя люблю
+I love you" as '''Я люблю тебя''' and be grammatically correct, it is more commonly said as '''Я тебя люблю'''
 ```
 
 ### u6-g-feminine-0
@@ -2967,16 +2967,16 @@ Which singular accusative form of the same noun corresponds to the shown form?
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-0`
+- MATCH · `prov-ex-or-u6-feminine-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-1`
+- MATCH · `prov-ex-or-u6-feminine-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гу
+кни'гу
 ```
 
 ### u6-g-animacy-0
@@ -3035,16 +3035,16 @@ Which singular accusative form is used when the shown masculine animate noun is 
 
 #### Russian source spans
 
-- `prov-ex-or-u6-animacy-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:99`
+- MATCH · `prov-ex-or-u6-animacy-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · selection · literal
 
 ```text
 брат
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-animacy-5`
+- MATCH · `prov-ex-or-u6-animacy-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:99` · formatting · OpenRussian stress apostrophe
 
 ```text
-бра́та
+бра'та
 ```
 
 ### u6-g-pronoun-0
@@ -3103,22 +3103,22 @@ Which object form goes with the shown subject pronoun?
 
 #### Russian source spans
 
-- `prov-u6-pronoun-rem-r0` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:91`
+- MATCH · `prov-u6-pronoun-rem-r0` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:91` · selection · literal
 
 ```text
-Я
+| I/me || Я || Меня
 ```
 
-- `prov-ex-u6-pronoun-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:91`
+- MATCH · `prov-ex-u6-pronoun-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:91` · selection · literal
 
 ```text
-Меня
+| I/me || Я || Меня
 ```
 
-- `prov-ex-u6-pronoun-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:93`
+- MATCH · `prov-ex-u6-pronoun-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:93` · selection · literal
 
 ```text
-Нас
+| We/us || Мы || Нас
 ```
 
 ### u6-g-direction-0
@@ -3177,10 +3177,10 @@ direction
 
 #### Russian source spans
 
-- `prov-ex-u6-direction-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15`
+- MATCH · `prov-ex-u6-direction-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15` · selection · literal
 
 ```text
-Я шёл в дом
+to', as in 'I walked ''into'' the house' ('''Я шёл в дом'''), and '''на''' means 'onto' or 'toward', as in 'I walked ''onto'' the street' ('''Я шёл на улицу'''). However, both prepositions can also us
 ```
 
 ### u6-i-dictation
@@ -3217,10 +3217,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u6-dictation` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8`
+- MATCH · `prov-t14a1-u6-dictation` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · selection · literal
 
 ```text
-мой
+мой	мой	my, mine, my people	mein, meine							мо'й	моего'	моему'	мо'й, моего'	мои'м	моём	моя'	мое'й	мое'й	мою'	мое'й, мое'ю	мое'й	моё	моего'	моему'	моё	мои'м	моём	мои'	мои'х	мои'м	мои', мои'х	мои'ми	м
 ```
 
 ### u6-i-possessive-1
@@ -3279,22 +3279,22 @@ Which nominative form meaning my agrees with the shown masculine singular noun?
 
 #### Russian source spans
 
-- `prov-u6-possessive-x-1` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12`
+- MATCH · `prov-u6-possessive-x-1` · `catalog/sources/units-3-5/wikibooks/gender-4310736.txt:12` · selection · literal
 
 ```text
-стол
+my table' ('''мой стол''')
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-4`
+- MATCH · `prov-ex-or-u6-possessive-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-5`
+- MATCH · `prov-ex-or-u6-possessive-5` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-моя́
+моя'
 ```
 
 ### u6-i-possessive-2
@@ -3365,34 +3365,34 @@ Which form is the direct-object (accusative) form of the shown feminine form of 
 
 #### Russian source spans
 
-- `prov-t15an2-u6-grammar-nasha` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:601`
+- MATCH · `prov-t15an2-u6-grammar-nasha` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:601` · selection · literal
 
 ```text
-на́ша
+| наш || rowspan="2" | на́ше || на́ша || на́ши 
 ```
 
-- `prov-t15an2-u6-grammar-nashu` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:604`
+- MATCH · `prov-t15an2-u6-grammar-nashu` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:604` · selection · literal
 
 ```text
-на́шу
+|''N or G''|| на́шу ||''N or G''
 ```
 
-- `prov-t15an2-u6-grammar-nashego` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:607`
+- MATCH · `prov-t15an2-u6-grammar-nashego` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:607` · selection · literal
 
 ```text
-на́шего
+| colspan="2" | на́шего || rowspan="4" | на́шей || на́ших 
 ```
 
-- `prov-t15an2-u6-grammar-nashi` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:601`
+- MATCH · `prov-t15an2-u6-grammar-nashi` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:601` · selection · literal
 
 ```text
-на́ши
+| наш || rowspan="2" | на́ше || на́ша || на́ши 
 ```
 
-- `prov-t15an2-u6-grammar-nash` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:592`
+- MATCH · `prov-t15an2-u6-grammar-nash` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:592` · selection · literal
 
 ```text
-наш
+|+наш (our, ours)
 ```
 
 ### u6-i-possessive-3
@@ -3463,22 +3463,22 @@ This is the plural nominative form instead, so it does not agree with a feminine
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-8`
+- MATCH · `prov-ex-or-u6-possessive-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:23` · formatting · OpenRussian stress apostrophe
 
 ```text
-тво́й
+тво'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-9`
+- MATCH · `prov-ex-or-u6-possessive-9` · `catalog/sources/units-6-10/openrussian/adjectives.csv:23` · formatting · OpenRussian stress apostrophe
 
 ```text
-твоя́
+твоя'
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15a-u6-tvoy-pl-nom`
+- MATCH · `prov-t15a-u6-tvoy-pl-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:23` · formatting · OpenRussian stress apostrophe
 
 ```text
-твои́
+твои'
 ```
 
 ### u6-i-type-moy-neuter
@@ -3519,13 +3519,13 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-4`
+- MATCH · `prov-ex-or-u6-possessive-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- `prov-ex-or-u6-possessive-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8`
+- MATCH · `prov-ex-or-u6-possessive-6` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · selection · literal
 
 ```text
 моё
@@ -3569,16 +3569,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-4`
+- MATCH · `prov-ex-or-u6-possessive-4` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мо́й
+мо'й
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-7`
+- MATCH · `prov-ex-or-u6-possessive-7` · `catalog/sources/units-6-10/openrussian/adjectives.csv:8` · formatting · OpenRussian stress apostrophe
 
 ```text
-мои́
+мои'
 ```
 
 ### u6-i-type-tvoy-neuter
@@ -3619,13 +3619,13 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-possessive-8`
+- MATCH · `prov-ex-or-u6-possessive-8` · `catalog/sources/units-6-10/openrussian/adjectives.csv:23` · formatting · OpenRussian stress apostrophe
 
 ```text
-тво́й
+тво'й
 ```
 
-- `prov-t15a-u6-tvoy-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:23`
+- MATCH · `prov-t15a-u6-tvoy-n-nom` · `catalog/sources/units-6-10/openrussian/adjectives.csv:23` · formatting · literal
 
 ```text
 твоё
@@ -3699,22 +3699,22 @@ The feminine
 
 #### Russian source spans
 
-- `prov-ex-u6-third-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-её
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
-- `prov-ex-u6-third-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-его
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
-- `prov-ex-u6-third-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-их
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
 ### u6-i-third-2
@@ -3785,22 +3785,22 @@ third-person plural
 
 #### Russian source spans
 
-- `prov-ex-u6-third-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-их
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
-- `prov-ex-u6-third-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-0-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-его
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
-- `prov-ex-u6-third-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129`
+- MATCH · `prov-ex-u6-third-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:129` · selection · literal
 
 ```text
-её
+onouns are the same as the personal pronouns: '''его'''. The feminine is '''её''', and the third-person plural is '''их'''. These do not decline according to the gender or number of the modified noun.
 ```
 
 ### u6-i-object-2
@@ -3859,10 +3859,10 @@ In this sentence the dogs are the subject and the cats are the accusative object
 
 #### Russian source spans
 
-- `prov-ex-u6-object-3-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:52`
+- MATCH · `prov-ex-u6-object-3-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:52` · selection · literal
 
 ```text
-Собаки ненавидят котов.
+Dogs hate cats. - '''Собаки ненавидят котов.'''
 ```
 
 ### u6-i-object-3
@@ -3921,10 +3921,10 @@ In this sentence the cats are the subject and the dogs are the accusative object
 
 #### Russian source spans
 
-- `prov-ex-u6-object-4-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:53`
+- MATCH · `prov-ex-u6-object-4-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:53` · selection · literal
 
 ```text
-Коты ненавидят собак.
+:* Cats hate dogs. - '''Коты ненавидят собак.'''
 ```
 
 ### u6-i-type-object-order
@@ -3965,16 +3965,16 @@ Type the same sentence with the object after the verb.
 
 #### Russian source spans
 
-- `prov-ex-u6-object-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6`
+- MATCH · `prov-ex-u6-object-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6` · selection · literal
 
 ```text
-Я тебя люблю
+I love you" as '''Я люблю тебя''' and be grammatically correct, it is more commonly said as '''Я тебя люблю'''
 ```
 
-- `prov-ex-u6-object-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6`
+- MATCH · `prov-ex-u6-object-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:6` · selection · literal
 
 ```text
-Я люблю тебя
+I love you" as '''Я люблю тебя''' and be grammatically correct, it is more commonly said as '''Я тебя люблю'''
 ```
 
 ### u6-i-feminine-1
@@ -4045,22 +4045,22 @@ This is the singular genitive form instead, not the singular accusative form.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-2`
+- MATCH · `prov-ex-or-u6-feminine-2` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́ма
+ма'ма
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-3`
+- MATCH · `prov-ex-or-u6-feminine-3` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́му
+ма'му
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15a-u6-mama-sg-gen`
+- MATCH · `prov-t15a-u6-mama-sg-gen` · `catalog/sources/units-3-5/openrussian/nouns.csv:83` · formatting · OpenRussian stress apostrophe
 
 ```text
-ма́мы
+ма'мы
 ```
 
 ### u6-i-type-kniga-acc
@@ -4101,16 +4101,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-0`
+- MATCH · `prov-ex-or-u6-feminine-0` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́га
+кни'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-1`
+- MATCH · `prov-ex-or-u6-feminine-1` · `catalog/sources/units-3-5/openrussian/nouns.csv:60` · formatting · OpenRussian stress apostrophe
 
 ```text
-кни́гу
+кни'гу
 ```
 
 ### u6-i-type-zhenshchina-acc
@@ -4151,16 +4151,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-4`
+- MATCH · `prov-ex-or-u6-feminine-4` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщина
+же'нщина
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-feminine-5`
+- MATCH · `prov-ex-or-u6-feminine-5` · `catalog/sources/units-3-5/openrussian/nouns.csv:36` · formatting · OpenRussian stress apostrophe
 
 ```text
-же́нщину
+же'нщину
 ```
 
 ### u6-i-animacy-1
@@ -4231,22 +4231,22 @@ This is the singular dative form instead, not the singular accusative form.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-animacy-6`
+- MATCH · `prov-ex-or-u6-animacy-6` · `catalog/sources/units-3-5/openrussian/nouns.csv:369` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́тель
+учи'тель
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-animacy-7`
+- MATCH · `prov-ex-or-u6-animacy-7` · `catalog/sources/units-3-5/openrussian/nouns.csv:369` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́теля
+учи'теля
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15a-u6-uchitel-sg-dat`
+- MATCH · `prov-t15a-u6-uchitel-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:369` · formatting · OpenRussian stress apostrophe
 
 ```text
-учи́телю
+учи'телю
 ```
 
 ### u6-i-animacy-2
@@ -4317,22 +4317,22 @@ This is the singular dative form instead, not the singular accusative form.
 
 #### Russian source spans
 
-- `prov-ex-or-u6-animacy-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:14`
+- MATCH · `prov-ex-or-u6-animacy-8` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · selection · literal
 
 ```text
 друг
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-or-u6-animacy-9`
+- MATCH · `prov-ex-or-u6-animacy-9` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · formatting · OpenRussian stress apostrophe
 
 ```text
-дру́га
+дру'га
 ```
 
-- SOURCE NOT FOUND · Record `prov-t15a-u6-drug-sg-dat`
+- MATCH · `prov-t15a-u6-drug-sg-dat` · `catalog/sources/units-3-5/openrussian/nouns.csv:14` · selection · OpenRussian stress apostrophe
 
 ```text
-дру́гу
+дру'гу
 ```
 
 ### u6-i-animacy-3
@@ -4391,10 +4391,10 @@ In the supplied chair clause, the direct object is masculine singular and inanim
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u6-animacy-transfer-item-0`
+- MATCH · `prov-u6-animacy-transfer-native-chair` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:25` · selection · Wikibooks emphasis
 
 ```text
-Я де́лал стул.
+:*I made a chair. - '''Я де́лал ''стул.''''' - Accusative of the noun
 ```
 
 ### u6-i-pronoun-2
@@ -4453,22 +4453,22 @@ Which object form goes with the shown subject pronoun?
 
 #### Russian source spans
 
-- `prov-u6-pronoun-x-2` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:101`
+- MATCH · `prov-u6-pronoun-x-2` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:101` · selection · literal
 
 ```text
-Она
+| She/her || Она || Её
 ```
 
-- `prov-ex-u6-pronoun-5-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:101`
+- MATCH · `prov-ex-u6-pronoun-5-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:101` · selection · literal
 
 ```text
-Её
+| She/her || Она || Её
 ```
 
-- `prov-ex-u6-pronoun-4-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:99`
+- MATCH · `prov-ex-u6-pronoun-4-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:99` · selection · literal
 
 ```text
-Его
+| He/him || Он || Его
 ```
 
 ### u6-i-type-pronoun-my
@@ -4509,16 +4509,16 @@ Type the object form of the shown subject pronoun.
 
 #### Russian source spans
 
-- `prov-u6-pronoun-x-1` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:93`
+- MATCH · `prov-u6-pronoun-x-1` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:93` · selection · literal
 
 ```text
-Мы
+| We/us || Мы || Нас
 ```
 
-- `prov-ex-u6-pronoun-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:93`
+- MATCH · `prov-ex-u6-pronoun-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:93` · selection · literal
 
 ```text
-Нас
+| We/us || Мы || Нас
 ```
 
 ### u6-i-type-pronoun-oni
@@ -4559,16 +4559,16 @@ Type the object form of the shown subject pronoun.
 
 #### Russian source spans
 
-- `prov-u6-pronoun-x-3` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:105`
+- MATCH · `prov-u6-pronoun-x-3` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:105` · selection · literal
 
 ```text
-Они
+| They/them || Они || Их
 ```
 
-- `prov-ex-u6-pronoun-6-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:105`
+- MATCH · `prov-ex-u6-pronoun-6-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:105` · selection · literal
 
 ```text
-Их
+| They/them || Они || Их
 ```
 
 ### u6-i-direction-1
@@ -4627,10 +4627,10 @@ location
 
 #### Russian source spans
 
-- `prov-ex-u6-direction-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15`
+- MATCH · `prov-ex-u6-direction-1-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15` · selection · literal
 
 ```text
-Я жил в Лондоне
+ 'in' or 'at', as in 'I lived in London' ('''Я жил в Лондоне'''), and '''на''' + ''prep'' means 'upon' or 'at', as in 'It's on the table' ('''Оно на столе'''). The accusative and prepositional uses ar
 ```
 
 ### u6-i-direction-2
@@ -4689,10 +4689,10 @@ direction
 
 #### Russian source spans
 
-- `prov-ex-u6-direction-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15`
+- MATCH · `prov-ex-u6-direction-2-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15` · selection · literal
 
 ```text
-Я шёл на улицу
+d', as in 'I walked ''onto'' the street' ('''Я шёл на улицу'''). However, both prepositions can also use the [[Russian/Grammar/Prepositional case|prepositional case]]: '''в''' + ''prep'' means 'in' or
 ```
 
 ### u6-i-direction-3
@@ -4751,10 +4751,10 @@ location
 
 #### Russian source spans
 
-- `prov-ex-u6-direction-3-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15`
+- MATCH · `prov-ex-u6-direction-3-ru` · `catalog/sources/units-6-10/wikibooks/accusative-4330404.txt:15` · selection · literal
 
 ```text
-Оно на столе
+upon' or 'at', as in 'It's on the table' ('''Оно на столе'''). The accusative and prepositional uses are similar, though generally the accusative case denotes ''direction'' ('I walked ''towards'' the 
 ```
 
 ## 4. A2-24 placement

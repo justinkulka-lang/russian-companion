@@ -1296,10 +1296,10 @@ to dissuade
 
 #### Russian source spans
 
-- `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговорить
+'''говорить''' to make the new perfective '''отговорить''', meaning 'to dissuade'. From this, we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''
 ```
 
 ### u19-g-type-skazat
@@ -1340,16 +1340,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17d-u19-va26-5c03b441` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:26`
+- MATCH · `prov-t17d-u19-va26-5c03b441` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:26` · selection · literal
 
 ```text
-говорить
+: '''говорить''' (impf.) and '''сказать''' (pf.)
 ```
 
-- `prov-t17d-u19-va26-b876f3f4` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:26`
+- MATCH · `prov-t17d-u19-va26-b876f3f4` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:26` · selection · literal
 
 ```text
-сказать
+: '''говорить''' (impf.) and '''сказать''' (pf.)
 ```
 
 ### u19-g-conditional-0
@@ -1420,10 +1420,10 @@ Choose a male speaker. a male speaker is marked by the masculine past form, not 
 
 #### Russian source spans
 
-- `prov-ex-u19-conditional-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я спал бы
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-g-obligation-0
@@ -1494,10 +1494,10 @@ Choose I have to. The first-person phrase expresses obligation with masculine si
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-0-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-0-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-я должен
+"I have to" translates to я должен (pronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. I
 ```
 
 ### u19-g-type-dolzhen
@@ -1538,16 +1538,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-3-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-3-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должны
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
-- `prov-ex-u19-obligation-0-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-0-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-я должен
+"I have to" translates to я должен (pronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. I
 ```
 
 ### u19-g-probability-0
@@ -1606,28 +1606,28 @@ Choose Затме́ние должно́ наступи́ть в три часа
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u19-probability-0-ru`
+- MATCH · `prov-ex-u19-probability-0-ru` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:41` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Затме́ние должно́ наступи́ть в три часа́.
+#: {{uxi|ru|[[затмение|Затме́ние]] '''должно́''' [[наступи́ть]] [[в]] [[три]] [[час|часа́]].|The eclipse should occur at three o'clock.}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u19-probability-1-ru`
+- MATCH · `prov-ex-u19-probability-1-ru` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:38` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Слу́жащие должны́ во́время явля́ться на рабо́ту.
+#: {{uxi|ru|[[служащие|Слу́жащие]] '''должны́''' [[во́время]] [[явля́ться]] [[на]] [[работа|рабо́ту]].|Employees must report to work on time.}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u19-probability-1-ru`
+- MATCH · `prov-ex-u19-probability-1-ru` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:38` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Слу́жащие должны́ во́время явля́ться на рабо́ту
+#: {{uxi|ru|[[служащие|Слу́жащие]] '''должны́''' [[во́время]] [[явля́ться]] [[на]] [[работа|рабо́ту]].|Employees must report to work on time.}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-ex-u19-probability-0-ru`
+- MATCH · `prov-ex-u19-probability-0-ru` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:41` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Затме́ние должно́ наступи́ть в три часа́
+#: {{uxi|ru|[[затмение|Затме́ние]] '''должно́''' [[наступи́ть]] [[в]] [[три]] [[час|часа́]].|The eclipse should occur at three o'clock.}}
 ```
 
 ### u19-i-prefix-caution-1
@@ -1698,10 +1698,10 @@ to agree
 
 #### Russian source spans
 
-- `prov-ex-u19-prefix-caution-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-договориться
+варивать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree". So we have three pairs derived using prefixes:
 ```
 
 ### u19-i-prefix-caution-2
@@ -1772,28 +1772,28 @@ Which Russian verb is the perfective partner of the shown imperfective?
 
 #### Russian source spans
 
-- `prov-u1920-prefix-imperfective` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-u1920-prefix-imperfective` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговаривать
+ we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree
 ```
 
-- `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговорить
+'''говорить''' to make the new perfective '''отговорить''', meaning 'to dissuade'. From this, we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''
 ```
 
-- `prov-ex-u19-prefix-caution-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-договориться
+варивать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree". So we have three pairs derived using prefixes:
 ```
 
-- `prov-ex-u19-prefix-caution-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23`
+- MATCH · `prov-ex-u19-prefix-caution-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23` · selection · literal
 
 ```text
-сделать
+Many verbs come in pairs like '''делать/сделать''', with the perfective variant simply being the imperfective with a prefix. For instance, '''написать''' is the perfective of '''писать''' ('to write')
 ```
 
 ### u19-i-type-otgovorit
@@ -1834,16 +1834,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-u1920-prefix-imperfective` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-u1920-prefix-imperfective` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговаривать
+ we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree
 ```
 
-- `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговорить
+'''говорить''' to make the new perfective '''отговорить''', meaning 'to dissuade'. From this, we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''
 ```
 
 ### u19-i-type-otgovarivat
@@ -1884,16 +1884,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-0-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговорить
+'''говорить''' to make the new perfective '''отговорить''', meaning 'to dissuade'. From this, we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''
 ```
 
-- `prov-t17d-u19-va25-f9000060` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-t17d-u19-va25-f9000060` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-отговаривать
+ we can derive a new imperfective aspect, '''отговаривать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree
 ```
 
 ### u19-i-type-dogovoritsya
@@ -1934,16 +1934,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-t17d-u19-va25-838de933` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-t17d-u19-va25-838de933` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-договариваться
+варивать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree". So we have three pairs derived using prefixes:
 ```
 
-- `prov-ex-u19-prefix-caution-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25`
+- MATCH · `prov-ex-u19-prefix-caution-1-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:25` · selection · literal
 
 ```text
-договориться
+варивать'''. Another aspectual pair we can derive from '''говорить''' is '''договариваться''' (impf.) and '''договориться''' (perf.), meaning "to agree". So we have three pairs derived using prefixes:
 ```
 
 ### u19-i-type-napisat
@@ -1984,16 +1984,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-prefix-caution-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23`
+- MATCH · `prov-t17d-u19-va23-73610514` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23` · selection · literal
 
 ```text
-писать
+perfective with a prefix. For instance, '''написать''' is the perfective of '''писать''' ('to write'), '''посмотреть''' is the perfective of '''смотреть''' ('to watch'), and we've already seen the imp
 ```
 
-- `prov-ex-u19-prefix-caution-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23`
+- MATCH · `prov-ex-u19-prefix-caution-2-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23` · selection · literal
 
 ```text
-написать
+imperfective with a prefix. For instance, '''написать''' is the perfective of '''писать''' ('to write'), '''посмотреть''' is the perfective of '''смотреть''' ('to watch'), and we've already seen the i
 ```
 
 ### u19-i-type-sdelat
@@ -2034,16 +2034,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-prefix-caution-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23`
+- MATCH · `prov-t17d-u19-va23-560aff1f` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23` · selection · literal
 
 ```text
-делать
+Many verbs come in pairs like '''делать/сделать''', with the perfective variant simply being the imperfective with a prefix. For instance, '''написать''' is the perfective of '''писать''' ('to write')
 ```
 
-- `prov-ex-u19-prefix-caution-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23`
+- MATCH · `prov-ex-u19-prefix-caution-3-ru` · `catalog/sources/units-11-15/wikibooks/verbal-aspect-4059032.txt:23` · selection · literal
 
 ```text
-сделать
+Many verbs come in pairs like '''делать/сделать''', with the perfective variant simply being the imperfective with a prefix. For instance, '''написать''' is the perfective of '''писать''' ('to write')
 ```
 
 ### u19-i-conditional-1
@@ -2114,10 +2114,10 @@ Choose a female speaker. a female speaker is marked by the feminine past form; t
 
 #### Russian source spans
 
-- `prov-ex-u19-conditional-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я спала́ бы
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-i-conditional-2
@@ -2188,10 +2188,10 @@ Choose the speaker is marked feminine. The first-person pronoun identifies the s
 
 #### Russian source spans
 
-- `prov-t17d-u19-g1215-conditional` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-t17d-u19-g1215-conditional` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я бы поспала́
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-i-type-spal-by
@@ -2232,16 +2232,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-conditional-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я спала́ бы
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
-- `prov-ex-u19-conditional-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я спал бы
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-i-type-spala-by
@@ -2282,16 +2282,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-conditional-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я спал бы
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
-- `prov-ex-u19-conditional-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я спала́ бы
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-i-type-by-pospal
@@ -2332,16 +2332,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-conditional-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я бы поспала́
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
-- `prov-ex-u19-conditional-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я бы поспа́л
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-i-type-by-pospala
@@ -2382,16 +2382,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-conditional-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я бы поспа́л
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
-- `prov-ex-u19-conditional-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215`
+- MATCH · `prov-ex-u19-conditional-3-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1215` · selection · literal
 
 ```text
-я бы поспала́
+ tense. Thus, to say "I would (hypothetically) sleep" or "I would like to sleep", a male speaker would say я спал бы (or я бы поспа́л), while a female speaker would say я спала́ бы (or я бы поспала́).
 ```
 
 ### u19-i-obligation-1
@@ -2462,10 +2462,10 @@ Choose If the subject is feminine. This is the subject-agreement label for the f
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-1-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-1-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должна
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
 ### u19-i-obligation-2
@@ -2536,10 +2536,10 @@ Choose If the subject is plural. This is the subject-agreement label for the plu
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-3-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-3-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должны
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
 ### u19-i-type-dolzhna
@@ -2580,16 +2580,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-0-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-0-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-я должен
+"I have to" translates to я должен (pronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. I
 ```
 
-- `prov-ex-u19-obligation-1-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-1-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должна
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
 ### u19-i-type-dolzhno
@@ -2630,16 +2630,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-1-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-1-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должна
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
-- `prov-ex-u19-obligation-2-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-2-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должно
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
 ### u19-i-type-dolzhny
@@ -2680,16 +2680,16 @@ Compare your answer with the worked examples for this form, then try again. Stre
 
 #### Russian source spans
 
-- `prov-ex-u19-obligation-2-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-2-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должно
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
-- `prov-ex-u19-obligation-3-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723`
+- MATCH · `prov-ex-u19-obligation-3-ru` · `catalog/sources/units-16-20/wikibooks/lesson3-4460699.txt:723` · selection · literal
 
 ```text
-должны
+ronounced "dol-zhen," sort of like "dolphin")&#x2014;if the subject is masculine! If the subject is feminine, it's должна. If the subject is neuter, it's должно. If the subject is plural, it's должны.
 ```
 
 ### u19-i-probability-1
@@ -2760,10 +2760,10 @@ Choose The eclipse should occur at three o'clock. The complete sentence gives an
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ex-u19-probability-0-ru`
+- MATCH · `prov-ex-u19-probability-0-ru` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:41` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Затме́ние должно́ наступи́ть в три часа́.
+#: {{uxi|ru|[[затмение|Затме́ние]] '''должно́''' [[наступи́ть]] [[в]] [[три]] [[час|часа́]].|The eclipse should occur at three o'clock.}}
 ```
 
 ### u19-i-probability-2
@@ -2834,16 +2834,16 @@ obligation
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t17d-u19-w38-6ceedb1b`
+- MATCH · `prov-t17d-u19-w38-6ceedb1b` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:38` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Слу́жащие должны́ во́время явля́ться на рабо́ту.
+#: {{uxi|ru|[[служащие|Слу́жащие]] '''должны́''' [[во́время]] [[явля́ться]] [[на]] [[работа|рабо́ту]].|Employees must report to work on time.}}
 ```
 
-- SOURCE NOT FOUND · Record `prov-t17d-u19-w38-6ceedb1b`
+- MATCH · `prov-t17d-u19-w38-6ceedb1b` · `catalog/sources/units-16-20/wiktionary/dolzhen-84965088.txt:38` · wiktionary template selection · unfoldWikiLabels
 
 ```text
-Слу́жащие должны́ во́время явля́ться на рабо́ту
+#: {{uxi|ru|[[служащие|Слу́жащие]] '''должны́''' [[во́время]] [[явля́ться]] [[на]] [[работа|рабо́ту]].|Employees must report to work on time.}}
 ```
 
 ## 4. A2-24 placement

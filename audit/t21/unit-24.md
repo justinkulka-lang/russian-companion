@@ -2004,34 +2004,34 @@ Which complete reply negates the speaking action in the shown affirmative reply?
 
 #### Russian source spans
 
-- `prov-ex-u24-verbal-ne-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28`
+- MATCH · `prov-ex-u24-verbal-ne-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28` · selection · literal
 
 ```text
-Да, говорю́
+:Yes, I'm speaking - '''Да, говорю́''' - ''da, ga-vuh-<small>RYOO</small>''
 ```
 
-- `prov-ex-u24-verbal-ne-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29`
+- MATCH · `prov-ex-u24-verbal-ne-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29` · selection · literal
 
 ```text
-Нет, не говорю́
+:No, I'm not speaking - '''Нет, не говорю́''' - ''nyet, nye ga-vuh-<small>RYOO</small>''
 ```
 
-- `prov-ex-u24-verbal-ne-3-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:30`
+- MATCH · `prov-ex-u24-verbal-ne-3-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:30` · selection · literal
 
 ```text
-Он не студент
+:He's not a student - '''Он не студент''' - ''on nye stoo-<small>DYENT</small>'' - as '''быть''' is omitted in the present tense, that '''не''' is used on its own
 ```
 
-- `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27`
+- MATCH · `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27` · selection · literal
 
 ```text
-Вы говори́те?
+:Are you speaking? - '''Вы говори́те?''' - ''vi ga-vuh-<small>REE</small>-tye?''
 ```
 
-- `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27`
+- MATCH · `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27` · selection · literal
 
 ```text
-Вы говори́те
+:Are you speaking? - '''Вы говори́те?''' - ''vi ga-vuh-<small>REE</small>-tye?''
 ```
 
 ### u24-g-absence-0
@@ -2102,31 +2102,31 @@ Which form expresses absence instead of the shown positive expression?
 
 #### Russian source spans
 
-- `prov-ex-u24-absence-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33`
+- MATCH · `prov-ex-u24-absence-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33` · selection · literal
 
 ```text
-есть
+The phrase '''У меня есть + ''nom''''' means 'I have...' (literally, 'by me exists...'), using the infinitive of the verb '''есть''' to mean 'exists'. To negate this and say 'I don't have...', we repl
 ```
 
-- `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33`
+- MATCH · `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33` · selection · literal
 
 ```text
-нет
+on't have...', we replace '''есть''' with '''нет''', and place the following object in the [[Russian/Grammar/Genitive case|''genitive case'']].  '''Нет''' is a contraction of '''не есть''', and has a 
 ```
 
-- `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:26`
+- MATCH · `prov-ex-u24-absence-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:26` · selection · literal
 
 ```text
-не
+To negate a verb, simply add '''не''' (''nye'') before the verb:
 ```
 
-- `prov-u24-absence-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28`
+- MATCH · `prov-u24-absence-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28` · selection · literal
 
 ```text
-Да
+:Yes, I'm speaking - '''Да, говорю́''' - ''da, ga-vuh-<small>RYOO</small>''
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18d-u24-or4992-accented`
 
 ```text
 есть — нет
@@ -2188,10 +2188,10 @@ I don't see any books
 
 #### Russian source spans
 
-- `prov-ex-u24-alternation-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55`
+- MATCH · `prov-ex-u24-alternation-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55` · selection · literal
 
 ```text
-Я не ви́жу кни́ги
+ in negation signifies that the noun is indefinite, compare: {{lang|ru|Я не ви́жу кни́ги}} ("I don't see a book" or "I don't see any books") and {{lang|ru|Я не ви́жу кни́гу}} ("I don't see the book").
 ```
 
 ### u24-g-stand-ins-0
@@ -2262,31 +2262,31 @@ Which form means "nobody"?
 
 #### Russian source spans
 
-- `prov-ex-u24-stand-ins-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:15`
+- MATCH · `prov-ex-u24-stand-ins-0-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:15` · selection · literal
 
 ```text
-кто
+|кто
 ```
 
-- `prov-ex-u24-stand-ins-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16`
+- MATCH · `prov-ex-u24-stand-ins-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16` · selection · literal
 
 ```text
-никто́
+|никто́
 ```
 
-- `prov-ex-u24-stand-ins-1-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20`
+- MATCH · `prov-ex-u24-stand-ins-1-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20` · selection · literal
 
 ```text
-ничто́
+|ничто́
 ```
 
-- `prov-ex-u24-stand-ins-2-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:17`
+- MATCH · `prov-ex-u24-stand-ins-2-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:17` · selection · literal
 
 ```text
-не́кто
+|не́кто
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-ex-u24-stand-ins-0-en`
 
 ```text
 кто — никто́
@@ -2360,37 +2360,37 @@ Which particle does the stated concord rule require in the predicate?
 
 #### Russian source spans
 
-- `prov-ex-u24-concord-0-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-ex-u24-concord-0-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-никто́
+м правильного использования местоимений '''''никто́''''', '''''ничто́''''' является [[обязательное отрицательное согласование]], то есть местоимение с префиксом ''ни-'' либо группа местоимений с префи
 ```
 
-- `prov-ex-u24-concord-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-ex-u24-concord-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-не
+ние с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требует наличия отрицательной частицы не в сказуемом.<ref>{{Книга|заглавие=Морфология русского языка 1: имена существительные, имена
 ```
 
-- `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-ни-
+сование]], то есть местоимение с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требует наличия отрицательной частицы не в сказуемом.<ref>{{Книга|заглавие=Морфология русского языка 1: и
 ```
 
-- `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:100` · selection · literal
 
 ```text
-ни
+* Никто никому '''''ничего не''''' сказал.
 ```
 
-- `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:100`
+- MATCH · `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-никому
+Основным правилом правильного использования местоимений '''''никто́''''', '''''ничто́''''' является [[обязательное отрицательное согласование]], то есть местоимение с префиксом ''ни-'' либо группа мес
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-u24-stand-ins-rem`
 
 ```text
 никто́ — не
@@ -2452,16 +2452,16 @@ It was me who went to the shop.
 
 #### Russian source spans
 
-- `prov-u24-context-transfer-native-guide-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341`
+- MATCH · `prov-u24-context-transfer-native-guide-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341` · selection · literal
 
 ```text
-В магазин пошёл я.
+* В магазин пошёл я. (To the shop went I; ''It was me who went to the shop.'')
 ```
 
-- `prov-u24-context-transfer-native-guide-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341`
+- MATCH · `prov-u24-context-transfer-native-guide-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2341` · selection · literal
 
 ```text
-В магазин пошёл я
+* В магазин пошёл я. (To the shop went I; ''It was me who went to the shop.'')
 ```
 
 ### u24-g-placement-0
@@ -2520,16 +2520,16 @@ To me it is not cold.
 
 #### Russian source spans
 
-- `prov-ex-u24-placement-0-ru` · `catalog/sources/readyrussian/langgen3.html:217`
+- MATCH · `prov-ex-u24-placement-0-ru` · `catalog/sources/readyrussian/langgen3.html:217` · readyrussian markup selection · literal
 
 ```text
-Мне не холодно.
+<td><p class="P13" lang="ru">Мне не холодно.</p></td>
 ```
 
-- `prov-ex-u24-placement-0-ru` · `catalog/sources/readyrussian/langgen3.html:217`
+- MATCH · `prov-ex-u24-placement-0-ru` · `catalog/sources/readyrussian/langgen3.html:217` · readyrussian markup selection · literal
 
 ```text
-Мне не холодно
+<td><p class="P13" lang="ru">Мне не холодно.</p></td>
 ```
 
 ### u24-i-dictation
@@ -2566,10 +2566,10 @@ Compare your answer with the worked examples for this form, then try again.
 
 #### Russian source spans
 
-- `prov-t14a1-u24-dictation` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:7`
+- MATCH · `prov-t14a1-u24-dictation` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:7` · selection · literal
 
 ```text
-что
+* Аплодисментов ждать пока что '''''неоткуда'''''…<ref>{{Книга|автор=Сергей Довлатов|заглавие=Наши|год=1983}}</ref>
 ```
 
 ### u24-i-type-predicate-ne
@@ -2610,7 +2610,7 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-or4-accented` · `catalog/sources/units-3-5/openrussian/others.csv:4`
+- MATCH · `prov-t18d-u24-or4-accented` · `catalog/sources/units-3-5/openrussian/others.csv:4` · formatting · literal
 
 ```text
 не
@@ -2654,7 +2654,7 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-or41-accented` · `catalog/sources/units-3-5/openrussian/others.csv:41`
+- MATCH · `prov-t18d-u24-or41-accented` · `catalog/sources/units-3-5/openrussian/others.csv:41` · formatting · literal
 
 ```text
 нет
@@ -2698,7 +2698,7 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-or4992-accented` · `catalog/sources/units-3-5/openrussian/others.csv:4992`
+- MATCH · `prov-t18d-u24-or4992-accented` · `catalog/sources/units-3-5/openrussian/others.csv:4992` · formatting · literal
 
 ```text
 есть
@@ -2742,10 +2742,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-g55-book-accusative` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55`
+- MATCH · `prov-t18d-u24-g55-book-accusative` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55` · selection · literal
 
 ```text
-кни́гу
+ in negation signifies that the noun is indefinite, compare: {{lang|ru|Я не ви́жу кни́ги}} ("I don't see a book" or "I don't see any books") and {{lang|ru|Я не ви́жу кни́гу}} ("I don't see the book").
 ```
 
 ### u24-i-type-nobody
@@ -2786,10 +2786,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-o16-nobody` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16`
+- MATCH · `prov-t18d-u24-o16-nobody` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16` · selection · literal
 
 ```text
-никто́
+|никто́
 ```
 
 ### u24-i-type-nothing
@@ -2830,10 +2830,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-o20-nothing` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20`
+- MATCH · `prov-t18d-u24-o20-nothing` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20` · selection · literal
 
 ```text
-ничто́
+|ничто́
 ```
 
 ### u24-i-type-nobody-available
@@ -2874,10 +2874,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-o55-nobody-available` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:55`
+- MATCH · `prov-t18d-u24-o55-nobody-available` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:55` · selection · literal
 
 ```text
-не́кого
+* У местоимений '''''не́кого''''', '''''не́чего''''', [[Субстантивация|субстантивных]], дефектная парадигма — они не имеют именительного падежа.<ref>{{Книга|автор=Розенталь Д.Э., Теленкова М.А.|заглав
 ```
 
 ### u24-i-type-someone
@@ -2918,10 +2918,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18d-u24-o17-someone` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:17`
+- MATCH · `prov-t18d-u24-o17-someone` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:17` · selection · literal
 
 ```text
-не́кто
+|не́кто
 ```
 
 ### u24-i-verbal-ne-1
@@ -2992,34 +2992,34 @@ Which supplied sentence negates a noun predicate with the usual omitted present-
 
 #### Russian source spans
 
-- `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27`
+- MATCH · `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27` · selection · literal
 
 ```text
-Вы говори́те?
+:Are you speaking? - '''Вы говори́те?''' - ''vi ga-vuh-<small>REE</small>-tye?''
 ```
 
-- `prov-ex-u24-verbal-ne-3-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:30`
+- MATCH · `prov-ex-u24-verbal-ne-3-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:30` · selection · literal
 
 ```text
-Он не студент
+:He's not a student - '''Он не студент''' - ''on nye stoo-<small>DYENT</small>'' - as '''быть''' is omitted in the present tense, that '''не''' is used on its own
 ```
 
-- `prov-ex-u24-verbal-ne-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29`
+- MATCH · `prov-ex-u24-verbal-ne-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29` · selection · literal
 
 ```text
-Нет, не говорю́
+:No, I'm not speaking - '''Нет, не говорю́''' - ''nyet, nye ga-vuh-<small>RYOO</small>''
 ```
 
-- `prov-ex-u24-verbal-ne-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28`
+- MATCH · `prov-ex-u24-verbal-ne-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28` · selection · literal
 
 ```text
-Да, говорю́
+:Yes, I'm speaking - '''Да, говорю́''' - ''da, ga-vuh-<small>RYOO</small>''
 ```
 
-- `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27`
+- MATCH · `prov-ex-u24-verbal-ne-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:27` · selection · literal
 
 ```text
-Вы говори́те
+:Are you speaking? - '''Вы говори́те?''' - ''vi ga-vuh-<small>REE</small>-tye?''
 ```
 
 ### u24-i-verbal-ne-2
@@ -3090,28 +3090,28 @@ Which complete sentence negates Boris's coming?
 
 #### Russian source spans
 
-- `prov-ex-u24-verbal-ne-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29`
+- MATCH · `prov-ex-u24-verbal-ne-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29` · selection · literal
 
 ```text
-Нет, не говорю́
+:No, I'm not speaking - '''Нет, не говорю́''' - ''nyet, nye ga-vuh-<small>RYOO</small>''
 ```
 
-- `prov-ex-u24-verbal-ne-4-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:31`
+- MATCH · `prov-ex-u24-verbal-ne-4-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:31` · selection · literal
 
 ```text
-Борис не приходит
+:Boris isn't coming - '''Борис не приходит''' - ''borees nye pree-KHO-<small>deet</small>''
 ```
 
-- `prov-u24-verbal-ne-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:30`
+- MATCH · `prov-u24-verbal-ne-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:30` · selection · literal
 
 ```text
-не студент
+:He's not a student - '''Он не студент''' - ''on nye stoo-<small>DYENT</small>'' - as '''быть''' is omitted in the present tense, that '''не''' is used on its own
 ```
 
-- `prov-ex-u24-verbal-ne-1-ru-r1` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29`
+- MATCH · `prov-ex-u24-verbal-ne-1-ru-r1` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:29` · selection · literal
 
 ```text
-не говорю́
+:No, I'm not speaking - '''Нет, не говорю́''' - ''nyet, nye ga-vuh-<small>RYOO</small>''
 ```
 
 ### u24-i-absence-1
@@ -3182,31 +3182,31 @@ Which form asserts existence instead of the shown negative expression?
 
 #### Russian source spans
 
-- `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33`
+- MATCH · `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33` · selection · literal
 
 ```text
-нет
+on't have...', we replace '''есть''' with '''нет''', and place the following object in the [[Russian/Grammar/Genitive case|''genitive case'']].  '''Нет''' is a contraction of '''не есть''', and has a 
 ```
 
-- `prov-ex-u24-absence-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33`
+- MATCH · `prov-ex-u24-absence-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33` · selection · literal
 
 ```text
-есть
+The phrase '''У меня есть + ''nom''''' means 'I have...' (literally, 'by me exists...'), using the infinitive of the verb '''есть''' to mean 'exists'. To negate this and say 'I don't have...', we repl
 ```
 
-- `prov-ex-u24-absence-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:26`
+- MATCH · `prov-ex-u24-absence-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:26` · selection · literal
 
 ```text
-не
+To negate a verb, simply add '''не''' (''nye'') before the verb:
 ```
 
-- `prov-u24-absence-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28`
+- MATCH · `prov-u24-absence-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28` · selection · literal
 
 ```text
-Да
+:Yes, I'm speaking - '''Да, говорю́''' - ''da, ga-vuh-<small>RYOO</small>''
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18d-u24-or4992-accented`
 
 ```text
 нет — есть
@@ -3280,31 +3280,31 @@ Which form expresses absence rather than merely negating the next predicate?
 
 #### Russian source spans
 
-- `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:26`
+- MATCH · `prov-ex-u24-absence-2-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:26` · selection · literal
 
 ```text
-не
+To negate a verb, simply add '''не''' (''nye'') before the verb:
 ```
 
-- `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33`
+- MATCH · `prov-ex-u24-absence-1-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33` · selection · literal
 
 ```text
-нет
+on't have...', we replace '''есть''' with '''нет''', and place the following object in the [[Russian/Grammar/Genitive case|''genitive case'']].  '''Нет''' is a contraction of '''не есть''', and has a 
 ```
 
-- `prov-ex-u24-absence-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33`
+- MATCH · `prov-ex-u24-absence-0-ru` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:33` · selection · literal
 
 ```text
-есть
+The phrase '''У меня есть + ''nom''''' means 'I have...' (literally, 'by me exists...'), using the infinitive of the verb '''есть''' to mean 'exists'. To negate this and say 'I don't have...', we repl
 ```
 
-- `prov-u24-absence-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28`
+- MATCH · `prov-u24-absence-x-0` · `catalog/sources/units-3-5/wikibooks/verbs-4233876.txt:28` · selection · literal
 
 ```text
-Да
+:Yes, I'm speaking - '''Да, говорю́''' - ''da, ga-vuh-<small>RYOO</small>''
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18d-u24-or41-accented`
 
 ```text
 не — нет
@@ -3366,10 +3366,10 @@ I don't see the book
 
 #### Russian source spans
 
-- `prov-ex-u24-alternation-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55`
+- MATCH · `prov-ex-u24-alternation-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55` · selection · literal
 
 ```text
-Я не ви́жу кни́гу
+ in negation signifies that the noun is indefinite, compare: {{lang|ru|Я не ви́жу кни́ги}} ("I don't see a book" or "I don't see any books") and {{lang|ru|Я не ви́жу кни́гу}} ("I don't see the book").
 ```
 
 ### u24-i-alternation-genitive
@@ -3428,10 +3428,10 @@ I don't see any books
 
 #### Russian source spans
 
-- `prov-ex-u24-alternation-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55`
+- MATCH · `prov-ex-u24-alternation-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:55` · selection · literal
 
 ```text
-Я не ви́жу кни́ги
+ in negation signifies that the noun is indefinite, compare: {{lang|ru|Я не ви́жу кни́ги}} ("I don't see a book" or "I don't see any books") and {{lang|ru|Я не ви́жу кни́гу}} ("I don't see the book").
 ```
 
 ### u24-i-stand-ins-1
@@ -3502,31 +3502,31 @@ Which form means "nothing"?
 
 #### Russian source spans
 
-- `prov-ex-u24-stand-ins-1-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:7`
+- MATCH · `prov-ex-u24-stand-ins-1-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:7` · selection · literal
 
 ```text
-что
+* Аплодисментов ждать пока что '''''неоткуда'''''…<ref>{{Книга|автор=Сергей Довлатов|заглавие=Наши|год=1983}}</ref>
 ```
 
-- `prov-ex-u24-stand-ins-1-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20`
+- MATCH · `prov-ex-u24-stand-ins-1-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20` · selection · literal
 
 ```text
-ничто́
+|ничто́
 ```
 
-- `prov-u24-stand-ins-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:21`
+- MATCH · `prov-u24-stand-ins-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:21` · selection · literal
 
 ```text
-не́что
+|не́что
 ```
 
-- `prov-ex-u24-stand-ins-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16`
+- MATCH · `prov-ex-u24-stand-ins-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16` · selection · literal
 
 ```text
-никто́
+|никто́
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-ex-u24-stand-ins-1-en`
 
 ```text
 что — ничто́
@@ -3600,31 +3600,31 @@ Which form means "nobody"?
 
 #### Russian source spans
 
-- `prov-t18de-u24-stand-ins-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:15`
+- MATCH · `prov-t18de-u24-stand-ins-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:15` · selection · literal
 
 ```text
-кто
+|кто
 ```
 
-- `prov-t18de-u24-stand-ins-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16`
+- MATCH · `prov-t18de-u24-stand-ins-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:16` · selection · literal
 
 ```text
-никто́
+|никто́
 ```
 
-- `prov-t18de-u24-stand-ins-2` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20`
+- MATCH · `prov-t18de-u24-stand-ins-2` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:20` · selection · literal
 
 ```text
-ничто́
+|ничто́
 ```
 
-- `prov-t18de-u24-stand-ins-3` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:55`
+- MATCH · `prov-t18de-u24-stand-ins-3` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:55` · selection · literal
 
 ```text
-не́кого
+* У местоимений '''''не́кого''''', '''''не́чего''''', [[Субстантивация|субстантивных]], дефектная парадигма — они не имеют именительного падежа.<ref>{{Книга|автор=Розенталь Д.Э., Теленкова М.А.|заглав
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-t18de-u24-stand-ins-1`
 
 ```text
 кто — никто́
@@ -3698,37 +3698,37 @@ Which separate particle goes before the verb with this negative pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u24-concord-1-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-ex-u24-concord-1-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-ничто́
+льзования местоимений '''''никто́''''', '''''ничто́''''' является [[обязательное отрицательное согласование]], то есть местоимение с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требу
 ```
 
-- `prov-ex-u24-concord-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-ex-u24-concord-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-не
+ние с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требует наличия отрицательной частицы не в сказуемом.<ref>{{Книга|заглавие=Морфология русского языка 1: имена существительные, имена
 ```
 
-- `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-ни-
+сование]], то есть местоимение с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требует наличия отрицательной частицы не в сказуемом.<ref>{{Книга|заглавие=Морфология русского языка 1: и
 ```
 
-- `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:100` · selection · literal
 
 ```text
-ни
+* Никто никому '''''ничего не''''' сказал.
 ```
 
-- `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:100`
+- MATCH · `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-никому
+Основным правилом правильного использования местоимений '''''никто́''''', '''''ничто́''''' является [[обязательное отрицательное согласование]], то есть местоимение с префиксом ''ни-'' либо группа мес
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-u24-stand-ins-rem`
 
 ```text
 ничто́ — не
@@ -3802,37 +3802,37 @@ Which separate particle goes before the verb with this negative pronoun?
 
 #### Russian source spans
 
-- `prov-ex-u24-concord-0-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-ex-u24-concord-0-ru` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-никто́
+м правильного использования местоимений '''''никто́''''', '''''ничто́''''' является [[обязательное отрицательное согласование]], то есть местоимение с префиксом ''ни-'' либо группа местоимений с префи
 ```
 
-- `prov-ex-u24-concord-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-ex-u24-concord-0-en` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-не
+ние с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требует наличия отрицательной частицы не в сказуемом.<ref>{{Книга|заглавие=Морфология русского языка 1: имена существительные, имена
 ```
 
-- `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:100`
+- MATCH · `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:100` · selection · literal
 
 ```text
-никому
+* Никто никому '''''ничего не''''' сказал.
 ```
 
-- `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-ни-
+сование]], то есть местоимение с префиксом ''ни-'' либо группа местоимений с префиксом ''ни-'' требует наличия отрицательной частицы не в сказуемом.<ref>{{Книга|заглавие=Морфология русского языка 1: и
 ```
 
-- `prov-u24-concord-x-1` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97`
+- MATCH · `prov-u24-concord-x-0` · `catalog/sources/units-21-25/supplemental/otritsatelnye-141256493.txt:97` · selection · literal
 
 ```text
-ни
+Основным правилом правильного использования местоимений '''''никто́''''', '''''ничто́''''' является [[обязательное отрицательное согласование]], то есть местоимение с префиксом ''ни-'' либо группа мес
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- SOURCE NOT FOUND · Record `prov-u24-stand-ins-rem`
 
 ```text
 никто́ — не
@@ -3894,16 +3894,16 @@ There is no need to persuade me
 
 #### Russian source spans
 
-- `prov-ex-u24-word-order-contrast-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2348`
+- MATCH · `prov-ex-u24-word-order-contrast-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2348` · selection · literal
 
 ```text
-Меня не надо уговаривать.
+* Меня не надо уговаривать. ("Me no need [to] persuade" → There is no need to persuade me [''as I will do it anyway''].)
 ```
 
-- `prov-ex-u24-word-order-contrast-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2348`
+- MATCH · `prov-ex-u24-word-order-contrast-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2348` · selection · literal
 
 ```text
-Меня не надо уговаривать
+* Меня не надо уговаривать. ("Me no need [to] persuade" → There is no need to persuade me [''as I will do it anyway''].)
 ```
 
 ### u24-i-word-order-contrast-2
@@ -3962,16 +3962,16 @@ One should not persuade me
 
 #### Russian source spans
 
-- `prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347`
+- MATCH · `prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347` · selection · literal
 
 ```text
-Не надо меня уговаривать.
+* Не надо меня уговаривать. ("No need me [to] persuade" → One should not persuade me [''as I would never agree to do something''].)
 ```
 
-- `prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347`
+- MATCH · `prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347` · selection · literal
 
 ```text
-Не надо меня уговаривать
+* Не надо меня уговаривать. ("No need me [to] persuade" → One should not persuade me [''as I would never agree to do something''].)
 ```
 
 ### u24-i-placement-1
@@ -4030,16 +4030,16 @@ It is not to me that it is cold.
 
 #### Russian source spans
 
-- `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221`
+- MATCH · `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221` · readyrussian markup selection · literal
 
 ```text
-Не мне холодно.
+<td><p class="P13" lang="ru">Не мне холодно.</p></td>
 ```
 
-- `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221`
+- MATCH · `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221` · readyrussian markup selection · literal
 
 ```text
-Не мне холодно
+<td><p class="P13" lang="ru">Не мне холодно.</p></td>
 ```
 
 ### u24-i-placement-2
@@ -4098,16 +4098,16 @@ It is not to me that it is cold.
 
 #### Russian source spans
 
-- `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221`
+- MATCH · `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221` · readyrussian markup selection · literal
 
 ```text
-Не мне холодно.
+<td><p class="P13" lang="ru">Не мне холодно.</p></td>
 ```
 
-- `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221`
+- MATCH · `prov-ex-u24-placement-1-ru` · `catalog/sources/readyrussian/langgen3.html:221` · readyrussian markup selection · literal
 
 ```text
-Не мне холодно
+<td><p class="P13" lang="ru">Не мне холодно.</p></td>
 ```
 
 ### u24-g-word-order-contrast-0
@@ -4166,16 +4166,16 @@ One should not persuade me
 
 #### Russian source spans
 
-- `prov-u24-context-transfer-native-reference-prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347`
+- MATCH · `prov-u24-context-transfer-native-reference-prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347` · selection · literal
 
 ```text
-Не надо меня уговаривать.
+* Не надо меня уговаривать. ("No need me [to] persuade" → One should not persuade me [''as I would never agree to do something''].)
 ```
 
-- `prov-u24-context-transfer-native-reference-prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347`
+- MATCH · `prov-u24-context-transfer-native-reference-prov-ex-u24-word-order-contrast-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2347` · selection · literal
 
 ```text
-Не надо меня уговаривать
+* Не надо меня уговаривать. ("No need me [to] persuade" → One should not persuade me [''as I would never agree to do something''].)
 ```
 
 ## 4. A2-24 placement

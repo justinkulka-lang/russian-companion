@@ -1493,10 +1493,10 @@ in the 1960s
 
 #### Russian source spans
 
-- `prov-ex-u23-ranges-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:215`
+- MATCH · `prov-ex-u23-ranges-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:215` · pressbooks markup selection · literal
 
 ```text
-В шестидесятых годах
+<li>В шестидесятых годах – in the 1960s</li>
 ```
 
 ### u23-g-beginning-0
@@ -1555,10 +1555,10 @@ at the end of the year
 
 #### Russian source spans
 
-- `prov-ex-u23-beginning-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:309`
+- MATCH · `prov-ex-u23-beginning-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:309` · pressbooks markup selection · literal
 
 ```text
-В конце года
+<li>В конце года – at the end of the year</li>
 ```
 
 ### u23-g-during-event-0
@@ -1617,16 +1617,16 @@ She was born during the war.
 
 #### Russian source spans
 
-- `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317`
+- MATCH · `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317` · pressbooks markup selection · literal
 
 ```text
-Она родилась во время войны.
+<li>Она родилась во время войны. –&nbsp; She was born during the war.</li>
 ```
 
-- `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317`
+- MATCH · `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317` · pressbooks markup selection · literal
 
 ```text
-Она родилась во время войны
+<li>Она родилась во время войны. –&nbsp; She was born during the war.</li>
 ```
 
 ### u23-g-duration-0
@@ -1685,16 +1685,16 @@ Throughout the lesson, the students worked on the project.
 
 #### Russian source spans
 
-- `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324`
+- MATCH · `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324` · pressbooks markup selection · literal
 
 ```text
-В течение урока ученики работали над проектом.
+<li>В течение урока ученики работали над проектом. – Throughout the lesson, the students worked on the project.</li>
 ```
 
-- `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324`
+- MATCH · `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324` · pressbooks markup selection · literal
 
 ```text
-В течение урока ученики работали над проектом
+<li>В течение урока ученики работали над проектом. – Throughout the lesson, the students worked on the project.</li>
 ```
 
 ### u23-g-elapsed-0
@@ -1755,16 +1755,16 @@ We went to the park before dinner.
 
 #### Russian source spans
 
-- `prov-ex-u23-elapsed-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:390`
+- MATCH · `prov-ex-u23-elapsed-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:390` · pressbooks markup selection · literal
 
 ```text
-Перед ужином мы ходили в парк.
+<td style="width: 41.4712%;height: 15px">Перед ужином мы ходили в парк.</td>
 ```
 
-- `prov-ex-u23-elapsed-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:390`
+- MATCH · `prov-ex-u23-elapsed-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:390` · pressbooks markup selection · literal
 
 ```text
-Перед ужином мы ходили в парк
+<td style="width: 41.4712%;height: 15px">Перед ужином мы ходили в парк.</td>
 ```
 
 ### u23-i-type-sixties
@@ -1805,10 +1805,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u215-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:215`
+- MATCH · `prov-t18c2-u23-u215-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:215` · pressbooks markup selection · literal
 
 ```text
-В шестидесятых годах
+<li>В шестидесятых годах – in the 1960s</li>
 ```
 
 ### u23-i-type-nineties
@@ -1849,10 +1849,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u216-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:216`
+- MATCH · `prov-t18c2-u23-u216-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:216` · pressbooks markup selection · literal
 
 ```text
-В девяностых годах
+<li>В девяностых годах – in the 1990s</li>
 ```
 
 ### u23-i-type-end-year
@@ -1893,10 +1893,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u309-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:309`
+- MATCH · `prov-t18c2-u23-u309-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:309` · pressbooks markup selection · literal
 
 ```text
-В конце года
+<li>В конце года – at the end of the year</li>
 ```
 
 ### u23-i-type-start-century
@@ -1937,10 +1937,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u310-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:310`
+- MATCH · `prov-t18c2-u23-u310-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:310` · pressbooks markup selection · literal
 
 ```text
-В начале века
+<li>В начале века – at the beginning of the century</li>
 ```
 
 ### u23-i-type-middle-week
@@ -1981,10 +1981,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u311-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:311`
+- MATCH · `prov-t18c2-u23-u311-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:311` · pressbooks markup selection · literal
 
 ```text
-В середине недели
+<li>В середине недели – in the middle of the week</li>
 ```
 
 ### u23-i-type-during-war
@@ -2025,10 +2025,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u317-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317`
+- MATCH · `prov-t18c2-u23-u317-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317` · pressbooks markup selection · literal
 
 ```text
-во время войны
+<li>Она родилась во время войны. –&nbsp; She was born during the war.</li>
 ```
 
 ### u23-i-type-before-dinner
@@ -2069,10 +2069,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u390-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:390`
+- MATCH · `prov-t18c2-u23-u390-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:390` · pressbooks markup selection · literal
 
 ```text
-Перед ужином
+<td style="width: 41.4712%;height: 15px">Перед ужином мы ходили в парк.</td>
 ```
 
 ### u23-i-type-after-work
@@ -2113,10 +2113,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u396-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:396`
+- MATCH · `prov-t18c2-u23-u396-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:396` · pressbooks markup selection · literal
 
 ```text
-После работы
+<td style="width: 41.4712%;height: 15px">После работы я смотрела фильм.</td>
 ```
 
 ### u23-i-type-in-year
@@ -2157,10 +2157,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u402-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:402`
+- MATCH · `prov-t18c2-u23-u402-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:402` · pressbooks markup selection · literal
 
 ```text
-через год
+<td style="width: 41.4712%;height: 31px">Мы едем в Латвию через год.</td>
 ```
 
 ### u23-i-type-year-ago
@@ -2201,10 +2201,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-t18c2-u23-u408-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:408`
+- MATCH · `prov-t18c2-u23-u408-key` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:408` · pressbooks markup selection · literal
 
 ```text
-год назад
+<td style="width: 41.4712%;height: 15px">Мы ездили в Казахстан год назад.</td>
 ```
 
 ### u23-i-ranges-1
@@ -2263,10 +2263,10 @@ in the 1990s
 
 #### Russian source spans
 
-- `prov-ex-u23-ranges-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:216`
+- MATCH · `prov-ex-u23-ranges-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:216` · pressbooks markup selection · literal
 
 ```text
-В девяностых годах
+<li>В девяностых годах – in the 1990s
 ```
 
 ### u23-i-ranges-2
@@ -2325,10 +2325,10 @@ in the 1960s
 
 #### Russian source spans
 
-- `prov-ex-u23-ranges-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:215`
+- MATCH · `prov-ex-u23-ranges-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:215` · pressbooks markup selection · literal
 
 ```text
-В шестидесятых годах
+<li>В шестидесятых годах – in the 1960s</li>
 ```
 
 ### u23-i-beginning-1
@@ -2387,10 +2387,10 @@ at the beginning of the century
 
 #### Russian source spans
 
-- `prov-ex-u23-beginning-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:310`
+- MATCH · `prov-ex-u23-beginning-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:310` · pressbooks markup selection · literal
 
 ```text
-В начале века
+<li>В начале века – at the beginning of the century</li>
 ```
 
 ### u23-i-beginning-2
@@ -2449,10 +2449,10 @@ in the middle of the week
 
 #### Russian source spans
 
-- `prov-ex-u23-beginning-2-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:311`
+- MATCH · `prov-ex-u23-beginning-2-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:311` · pressbooks markup selection · literal
 
 ```text
-В середине недели
+<li>В середине недели – in the middle of the week
 ```
 
 ### u23-i-during-event-1
@@ -2511,16 +2511,16 @@ During the trip I met new friends.
 
 #### Russian source spans
 
-- `prov-ex-u23-during-event-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:318`
+- MATCH · `prov-ex-u23-during-event-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:318` · pressbooks markup selection · literal
 
 ```text
-Во время поездки я познакомился с новыми друзьями.
+<li>Во время поездки я познакомился с новыми друзьями.&nbsp; – During the trip I met new friends.
 ```
 
-- `prov-ex-u23-during-event-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:318`
+- MATCH · `prov-ex-u23-during-event-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:318` · pressbooks markup selection · literal
 
 ```text
-Во время поездки я познакомился с новыми друзьями
+<li>Во время поездки я познакомился с новыми друзьями.&nbsp; – During the trip I met new friends.
 ```
 
 ### u23-i-during-event-2
@@ -2579,16 +2579,16 @@ She was born during the war.
 
 #### Russian source spans
 
-- `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317`
+- MATCH · `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317` · pressbooks markup selection · literal
 
 ```text
-Она родилась во время войны.
+<li>Она родилась во время войны. –&nbsp; She was born during the war.</li>
 ```
 
-- `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317`
+- MATCH · `prov-ex-u23-during-event-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:317` · pressbooks markup selection · literal
 
 ```text
-Она родилась во время войны
+<li>Она родилась во время войны. –&nbsp; She was born during the war.</li>
 ```
 
 ### u23-i-duration-1
@@ -2647,16 +2647,16 @@ During the course of the day, the weather changed several times.
 
 #### Russian source spans
 
-- `prov-ex-u23-duration-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:325`
+- MATCH · `prov-ex-u23-duration-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:325` · pressbooks markup selection · literal
 
 ```text
-В течение дня погода менялась несколько раз.
+<li>В течение дня погода менялась несколько раз. – During the course of the day, the weather changed several times.
 ```
 
-- `prov-ex-u23-duration-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:325`
+- MATCH · `prov-ex-u23-duration-1-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:325` · pressbooks markup selection · literal
 
 ```text
-В течение дня погода менялась несколько раз
+<li>В течение дня погода менялась несколько раз. – During the course of the day, the weather changed several times.
 ```
 
 ### u23-i-duration-2
@@ -2715,16 +2715,16 @@ Throughout the lesson, the students worked on the project.
 
 #### Russian source spans
 
-- `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324`
+- MATCH · `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324` · pressbooks markup selection · literal
 
 ```text
-В течение урока ученики работали над проектом.
+<li>В течение урока ученики работали над проектом. – Throughout the lesson, the students worked on the project.</li>
 ```
 
-- `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324`
+- MATCH · `prov-ex-u23-duration-0-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:324` · pressbooks markup selection · literal
 
 ```text
-В течение урока ученики работали над проектом
+<li>В течение урока ученики работали над проектом. – Throughout the lesson, the students worked on the project.</li>
 ```
 
 ### u23-i-elapsed-1
@@ -2785,16 +2785,16 @@ We're going to Latvia in a year.
 
 #### Russian source spans
 
-- `prov-ex-u23-elapsed-2-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:402`
+- MATCH · `prov-ex-u23-elapsed-2-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:402` · pressbooks markup selection · literal
 
 ```text
-Мы едем в Латвию через год.
+<td style="width: 41.4712%;height: 31px">Мы едем в Латвию через год.</td>
 ```
 
-- `prov-ex-u23-elapsed-2-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:402`
+- MATCH · `prov-ex-u23-elapsed-2-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:402` · pressbooks markup selection · literal
 
 ```text
-Мы едем в Латвию через год
+<td style="width: 41.4712%;height: 31px">Мы едем в Латвию через год.</td>
 ```
 
 ### u23-i-elapsed-2
@@ -2855,16 +2855,16 @@ We went to Kazakhstan a year ago.
 
 #### Russian source spans
 
-- `prov-ex-u23-elapsed-3-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:408`
+- MATCH · `prov-ex-u23-elapsed-3-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:408` · pressbooks markup selection · literal
 
 ```text
-Мы ездили в Казахстан год назад.
+<td style="width: 41.4712%;height: 15px">Мы ездили в Казахстан год назад.
 ```
 
-- `prov-ex-u23-elapsed-3-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:408`
+- MATCH · `prov-ex-u23-elapsed-3-ru` · `catalog/sources/units-21-25/pressbooks/usa-grammar.html:408` · pressbooks markup selection · literal
 
 ```text
-Мы ездили в Казахстан год назад
+<td style="width: 41.4712%;height: 15px">Мы ездили в Казахстан год назад.
 ```
 
 ## 4. A2-24 placement

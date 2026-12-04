@@ -2214,10 +2214,10 @@ the form indicates actions that happened in the past. This label is written on t
 
 #### Russian source spans
 
-- `prov-ex-u29-active-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1722`
+- MATCH · `prov-ex-u29-active-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1722` · selection · literal
 
 ```text
-чита́вшая
+:Де́вушка, '''чита́вшая''' тут кни́гу, забы́ла свой телефо́н – The girl '''that read''' this book here forgot her phone (the girl read the book '''in the past''').
 ```
 
 ### u29-g-adjective-form-0
@@ -2288,10 +2288,10 @@ Invariant colour adjective, unchanged for case, gender and number.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-adjective-u29-g-adjective-form-0-0`
+- MATCH · `prov-ex-u29-short-adjective-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-беж
+such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жевый}}) or {{lang|ru|ха́ки}} ('khaki-colored'), most adjectives follow one of a small number of regular declension pattern
 ```
 
 ### u29-g-short-agreement-m
@@ -2362,22 +2362,22 @@ One masculine singular subject is described as new. Choose the short adjective.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-short-agreement-m-1`
+- MATCH · `prov-ex-u29-short-adjective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нов
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-short-agreement-m-2`
+- MATCH · `prov-u29-adjective-native-f-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нова́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-short-agreement-m-3`
+- MATCH · `prov-u29-adjective-native-n-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-но́во
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-g-short-agreement-n
@@ -2448,22 +2448,22 @@ One neuter singular subject is described as new. Choose the short adjective.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-short-agreement-n-1`
+- MATCH · `prov-u29-adjective-native-n-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-но́во
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-short-agreement-n-2`
+- MATCH · `prov-u29-adjective-native-pl-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-новы́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-short-agreement-n-3`
+- MATCH · `prov-u29-adjective-native-f-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нова́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-g-adjective-function-p
@@ -2522,10 +2522,10 @@ The whole clause says the train is old. The long adjective predicates a property
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-adjective-function-p-0`
+- MATCH · `prov-u29-adjective-native-train-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:27` · selection · literal
 
 ```text
-Поезд старый
+:The train is old - '''Поезд старый'''
 ```
 
 ### u29-g-adjective-function-a
@@ -2584,10 +2584,10 @@ The supplied phrase means new pencil. The long adjective modifies pencil inside 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-g-adjective-function-a-0`
+- MATCH · `prov-u29-adjective-native-pencil-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:72` · selection · literal
 
 ```text
-новый карандаш
+Adjectives modifying masculine nouns in the nominative case keep their default endings: 'new pencil' is '''новый карандаш'''.
 ```
 
 ### u29-g-bookish-note-0
@@ -2646,10 +2646,10 @@ An opening adverbial participle is characteristic of bookish speech in this comp
 
 #### Russian source spans
 
-- `prov-ex-u29-bookish-note-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169`
+- MATCH · `prov-ex-u29-bookish-note-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169` · selection · literal
 
 ```text
-Пообедав, я пошёл гулять
+usually replaced with single adjectival participles or constructions with verbs: Пообедав, я пошёл гулять ("Having eaten, I went for a walk") → Я пообедал и пошёл гулять ("I ate and went for a walk").
 ```
 
 ### u29-g-punctuation-0
@@ -2720,46 +2720,46 @@ a phrase after the determined word выделяется запятыми с дв
 
 #### Russian source spans
 
-- `prov-ex-u29-punctuation-0-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:97`
+- MATCH · `prov-ex-u29-punctuation-0-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:97` · selection · literal
 
 ```text
-Программа, написанная в спешке, выполнила недопустимую операцию.
+* ''Программа, написанная в спешке, выполнила недопустимую операцию.''
 ```
 
-- `prov-ex-u29-punctuation-0-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-0-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-выделяется запятыми с двух сторон
+й оборот стоит после определяемого слова, он выделяется запятыми с двух сторон. Когда причастный оборот стоит перед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слов
 ```
 
-- `prov-ex-u29-punctuation-1-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-1-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-запятые не ставятся
+тный оборот стоит перед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастн
 ```
 
-- `prov-ex-u29-punctuation-2-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-2-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-кроме тех случаев
+ед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастного оборота конец пре
 ```
 
-- `prov-ex-u29-punctuation-2-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-2-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-личным местоимением
+х случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастного оборота конец предложения, то запятая ставится только перед причастным
 ```
 
-- `prov-u29-punctuation-x-0` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-u29-punctuation-rem` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-обозначает причину
+ когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастного оборота конец предложения, то запятая ставится только перед причастным оборотом.
 ```
 
-- `prov-ex-u29-punctuation-0-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:97`
+- MATCH · `prov-ex-u29-punctuation-0-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:97` · selection · literal
 
 ```text
-Программа, написанная в спешке, выполнила недопустимую операцию
+* ''Программа, написанная в спешке, выполнила недопустимую операцию.''
 ```
 
 ### u29-g-register-1
@@ -2830,10 +2830,10 @@ the adverbial word opens the bookish sentence
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19d-bookish-register-f12073a1a3`
+- MATCH · `prov-ex-u29-bookish-note-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169` · selection · literal
 
 ```text
-Пообедав
+usually replaced with single adjectival participles or constructions with verbs: Пообедав, я пошёл гулять ("Having eaten, I went for a walk") → Я пообедал и пошёл гулять ("I ate and went for a walk").
 ```
 
 ### u29-g-reading-1
@@ -2904,10 +2904,10 @@ the named man performs the quoted routine
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u29-reading-8`
+- MATCH · `prov-t19d-u29-actor-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-Павел Сергеич Вязовский
+ечера в первый четверг декабря нынешней зимы Павел Сергеич Вязовский, человек лет пятидесяти пяти, давнишний житель двух из трех комнат старенького крошечного деревянного домика в одном из глухих угло
 ```
 
 ### u29-i-reading-1
@@ -2978,10 +2978,10 @@ he grows tired of writing before he lies down
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u29-reading-16`
+- MATCH · `prov-u29-recall-form-5` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u29-i-reading-2
@@ -3052,10 +3052,10 @@ he rests and reads together
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-t19d-bookish-reading-0e8aed1a19`
+- MATCH · `prov-u29-recall-form-6` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал читая
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u29-i-reading-3
@@ -3126,10 +3126,10 @@ he sits down to write again afterward
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u29-reading-5`
+- MATCH · `prov-t19d-u29-resume-ru` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-потом опять садился писать
+тав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «бла
 ```
 
 ### u29-i-type-0
@@ -3165,10 +3165,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2181`
+- MATCH · `prov-u29-recall-form-0` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2181` · selection · literal
 
 ```text
-думая
+| думая
 ```
 
 ### u29-i-type-1
@@ -3204,10 +3204,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2190`
+- MATCH · `prov-u29-recall-form-1` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2190` · selection · literal
 
 ```text
-учась
+| учась
 ```
 
 ### u29-i-type-2
@@ -3243,10 +3243,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2186`
+- MATCH · `prov-u29-recall-form-2` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2186` · selection · literal
 
 ```text
-сказав
+| сказав (сказавши)
 ```
 
 ### u29-i-type-3
@@ -3282,10 +3282,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-3` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2195`
+- MATCH · `prov-u29-recall-form-3` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2195` · selection · literal
 
 ```text
-научившись
+| научившись
 ```
 
 ### u29-i-type-4
@@ -3321,10 +3321,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-4` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2198`
+- MATCH · `prov-u29-recall-form-4` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2198` · selection · literal
 
 ```text
-войдя
+| войдя (вошед
 ```
 
 ### u29-i-type-5
@@ -3360,10 +3360,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-5` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u29-recall-form-5` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-устав писать
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u29-i-type-6
@@ -3399,10 +3399,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-6` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u29-recall-form-6` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-отдыхал читая
+устав писать ложился на диван и отдыхал читая, потом опять садился писать, и урывками между этих занятий услышал утром голос старушки, хозяйки домика: «самовар принесла, Павел Сергеевич», сказал ей «б
 ```
 
 ### u29-i-type-7
@@ -3438,10 +3438,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-7` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u29-recall-form-7` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-стоит
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
 ### u29-i-type-8
@@ -3477,10 +3477,10 @@ Compare your spelling with the answer.
 
 #### Russian source spans
 
-- `prov-u29-recall-form-8` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47`
+- MATCH · `prov-u29-recall-form-8` · `catalog/sources/units-26-30/wikisource/vechera-5336197.txt:47` · selection · literal
 
 ```text
-сложа руки
+ал «благодарю вас, Анна Даниловна», — но тут произошло отступление от ежедневного порядка: встав положить чаю в чайник, и налить кипятком, Павел Сергеич увидел, что старушка не ушла, стоит, сложа руки
 ```
 
 ### u29-i-active-1
@@ -3539,10 +3539,10 @@ The form describes someone who is reading in the present.
 
 #### Russian source spans
 
-- `prov-ex-u29-active-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1725`
+- MATCH · `prov-ex-u29-active-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1725` · selection · literal
 
 ```text
-чита́ющая
+:Де́вушка, '''чита́ющая''' тут кни́гу, – моя́ сестра́ – The girl '''reading''' this book here is my sister (she is reading the book now, '''in the present''').
 ```
 
 ### u29-i-active-2
@@ -3613,10 +3613,10 @@ in the present
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-time-u29-i-active-2-0`
+- MATCH · `prov-ex-u29-active-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:1582` · selection · literal
 
 ```text
-живу́щие
+Лю́ди, '''живу́щие''' в э́том го́роде, о́чень до́брые и отве́тственные – The people '''living''' in this city are very kind and responsible.
 ```
 
 ### u29-i-adjective-form-1
@@ -3687,10 +3687,10 @@ Short adjective form, used predicatively and not declined for case.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-adjective-u29-i-adjective-form-1-0`
+- MATCH · `prov-ex-u29-short-adjective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нов
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-adjective-form-2
@@ -3761,10 +3761,10 @@ Long adjective form, with case, gender and number inflection.
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-adjective-u29-i-adjective-form-2-0`
+- MATCH · `prov-ex-u29-short-adjective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-но́вый
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-short-agreement-f
@@ -3835,28 +3835,28 @@ Which supplied short adjective meaning new would agree with the head noun of thi
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-f-0`
+- MATCH · `prov-u29-adjective-native-book-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:73` · selection · literal
 
 ```text
-новая книга
+For feminine nouns, the adjective takes on the ending '''-ая''': 'new book' is '''новая книга'''.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-f-1`
+- MATCH · `prov-u29-adjective-native-f-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нова́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-f-2`
+- MATCH · `prov-u29-adjective-native-n-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-но́во
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-f-3`
+- MATCH · `prov-u29-adjective-native-pl-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-новы́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-short-agreement-n
@@ -3927,28 +3927,28 @@ Which supplied short adjective meaning new would agree with the head noun of thi
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-n-0`
+- MATCH · `prov-u29-adjective-native-letter-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:74` · selection · literal
 
 ```text
-новое письмо
+For neuter nouns, the ending is '''-ое''': 'new letter' is '''новое письмо'''.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-n-1`
+- MATCH · `prov-u29-adjective-native-n-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-но́во
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-n-2`
+- MATCH · `prov-u29-adjective-native-f-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нова́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-n-2`
+- MATCH · `prov-ex-u29-short-adjective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нов
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-short-agreement-pl
@@ -4019,28 +4019,28 @@ Which supplied short adjective meaning new would agree with the head noun of thi
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-pl-0`
+- MATCH · `prov-u29-adjective-native-books-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:76` · selection · literal
 
 ```text
-новые книги
+according to number, so when modifying a plural noun, regardless of gender, they have the ending '''-ые''': 'new books' is '''новые книги'''. However, like nouns, they obey the 7-letter spelling rule.
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-pl-1`
+- MATCH · `prov-u29-adjective-native-pl-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-новы́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-pl-1`
+- MATCH · `prov-ex-u29-short-adjective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нов
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-short-agreement-pl-3`
+- MATCH · `prov-u29-adjective-native-f-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нова́
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-adjective-function-p
@@ -4099,10 +4099,10 @@ The whole clause says the student is new. The long adjective predicates a proper
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-adjective-function-p-0`
+- MATCH · `prov-u29-adjective-native-student-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:28` · selection · literal
 
 ```text
-Студент новый
+:The student is new - '''Студент новый'''
 ```
 
 ### u29-i-adjective-function-a
@@ -4161,10 +4161,10 @@ The supplied phrase means new letter. The long adjective modifies letter inside 
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-ca-u29-application-u29-i-adjective-function-a-0`
+- MATCH · `prov-u29-adjective-native-letter-ru` · `catalog/sources/units-3-5/wikibooks/nominative-4213267.txt:74` · selection · literal
 
 ```text
-новое письмо
+For neuter nouns, the ending is '''-ое''': 'new letter' is '''новое письмо'''.
 ```
 
 ### u29-i-bookish-note-1
@@ -4223,10 +4223,10 @@ The version with two joined verbs is characteristic of colloquial language.
 
 #### Russian source spans
 
-- `prov-ex-u29-bookish-note-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169`
+- MATCH · `prov-ex-u29-bookish-note-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169` · selection · literal
 
 ```text
-Я пообедал и пошёл гулять
+usually replaced with single adjectival participles or constructions with verbs: Пообедав, я пошёл гулять ("Having eaten, I went for a walk") → Я пообедал и пошёл гулять ("I ate and went for a walk").
 ```
 
 ### u29-i-bookish-note-2
@@ -4297,10 +4297,10 @@ Having eaten, I went for a walk. The speaker ate before going for a walk.
 
 #### Russian source spans
 
-- `prov-ex-u29-bookish-note-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169`
+- MATCH · `prov-ex-u29-bookish-note-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169` · selection · literal
 
 ```text
-Пообедав, я пошёл гулять
+usually replaced with single adjectival participles or constructions with verbs: Пообедав, я пошёл гулять ("Having eaten, I went for a walk") → Я пообедал и пошёл гулять ("I ate and went for a walk").
 ```
 
 ### u29-i-punctuation-1
@@ -4371,40 +4371,40 @@ a phrase before the determined word has запятые не ставятся and
 
 #### Russian source spans
 
-- `prov-ex-u29-punctuation-1-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:98`
+- MATCH · `prov-ex-u29-punctuation-1-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:98` · selection · literal
 
 ```text
-Написанная в спешке программа выполнила недопустимую операцию.
+* ''Написанная в спешке программа выполнила недопустимую операцию.
 ```
 
-- `prov-ex-u29-punctuation-1-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-1-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-запятые не ставятся
+тный оборот стоит перед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастн
 ```
 
-- `prov-ex-u29-punctuation-0-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-0-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-выделяется запятыми с двух сторон
+й оборот стоит после определяемого слова, он выделяется запятыми с двух сторон. Когда причастный оборот стоит перед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слов
 ```
 
-- SOURCE NOT FOUND · Record unlinked
+- MATCH · `prov-u29-punctuation-x-1` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-Программа, написанная в спешке, выполнила недопустимую операцию
+ когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастного оборота конец предложения, то запятая ставится только перед причастным оборотом.
 ```
 
-- `prov-u29-punctuation-x-1` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-0-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:97` · selection · literal
 
 ```text
-запятая ставится только перед причастным оборотом
+* ''Программа, написанная в спешке, выполнила недопустимую операцию.''
 ```
 
-- `prov-ex-u29-punctuation-1-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:98`
+- MATCH · `prov-ex-u29-punctuation-1-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:98` · selection · literal
 
 ```text
-Написанная в спешке программа выполнила недопустимую операцию
+* ''Написанная в спешке программа выполнила недопустимую операцию.
 ```
 
 ### u29-i-register-1
@@ -4475,10 +4475,10 @@ the adverbial opening is the bookish option in this pair
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u29-register-4`
+- MATCH · `prov-ex-u29-bookish-note-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169` · selection · literal
 
 ```text
-Пообедав, я пошёл гулять
+usually replaced with single adjectival participles or constructions with verbs: Пообедав, я пошёл гулять ("Having eaten, I went for a walk") → Я пообедал и пошёл гулять ("I ate and went for a walk").
 ```
 
 ### u29-i-register-2
@@ -4549,10 +4549,10 @@ the finite coordination is the ordinary option in this pair
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u29-register-38`
+- MATCH · `prov-ex-u29-bookish-note-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:2169` · selection · literal
 
 ```text
-Я пообедал и пошёл гулять
+usually replaced with single adjectival participles or constructions with verbs: Пообедав, я пошёл гулять ("Having eaten, I went for a walk") → Я пообедал и пошёл гулять ("I ate and went for a walk").
 ```
 
 ### u29-i-register-3
@@ -4623,10 +4623,10 @@ a passive participle is outside this bookish pair
 
 #### Russian source spans
 
-- SOURCE NOT FOUND · Record `prov-obj-u29-register-23`
+- MATCH · `prov-t19d-u29-passive-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:44` · selection · literal
 
 ```text
-письмо написано Иваном
+** logical subject of passive clause: {{lang|ru|письмо написано Иваном}} – 'the letter was written by Ivan';
 ```
 
 ### u29-i-register-4
@@ -4837,10 +4837,10 @@ new
 
 #### Russian source spans
 
-- `prov-u29-vocabulary-prov-ex-u29-short-adjective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249`
+- MATCH · `prov-ex-u29-short-adjective-0-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-но́вый
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-short-adjective-1
@@ -4911,10 +4911,10 @@ new
 
 #### Russian source spans
 
-- `prov-u29-vocabulary-prov-ex-u29-short-adjective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249`
+- MATCH · `prov-ex-u29-short-adjective-1-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-нов
+form appears only in the nominative and is used when the adjective is in a [[predicate (grammar)|predicative]] role: {{lang|ru|нов, нова́, но́во, новы́}} are short forms of {{lang|ru|но́вый}} ('new').
 ```
 
 ### u29-i-short-adjective-2
@@ -4985,10 +4985,10 @@ beige
 
 #### Russian source spans
 
-- `prov-u29-vocabulary-prov-ex-u29-short-adjective-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249`
+- MATCH · `prov-ex-u29-short-adjective-2-ru` · `catalog/sources/units-26-30/wikipedia/russian-grammar-1369617627.txt:249` · selection · literal
 
 ```text
-беж
+such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жевый}}) or {{lang|ru|ха́ки}} ('khaki-colored'), most adjectives follow one of a small number of regular declension pattern
 ```
 
 ### u29-i-punctuation-2
@@ -5059,28 +5059,28 @@ Optional wording only; this category/connective answer is not a comma decision. 
 
 #### Russian source spans
 
-- `prov-u29-punctuation-reference-prov-ex-u29-punctuation-2-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-2-ru` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-личным местоимением
+х случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастного оборота конец предложения, то запятая ставится только перед причастным
 ```
 
-- `prov-u29-punctuation-reference-prov-ex-u29-punctuation-2-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-2-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-кроме тех случаев
+ед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастного оборота конец пре
 ```
 
-- `prov-u29-punctuation-reference-prov-ex-u29-punctuation-1-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-1-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-запятые не ставятся
+тный оборот стоит перед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слово выражено личным местоимением или причастный оборот обозначает причину. Если после причастн
 ```
 
-- `prov-u29-punctuation-reference-prov-ex-u29-punctuation-0-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94`
+- MATCH · `prov-ex-u29-punctuation-0-en` · `catalog/sources/units-26-30/ruwiki/prichastie-153078996.txt:94` · selection · literal
 
 ```text
-выделяется запятыми с двух сторон
+й оборот стоит после определяемого слова, он выделяется запятыми с двух сторон. Когда причастный оборот стоит перед определяемым словом, запятые не ставятся, кроме тех случаев, когда определяемое слов
 ```
 
 ## 4. A2-24 placement
