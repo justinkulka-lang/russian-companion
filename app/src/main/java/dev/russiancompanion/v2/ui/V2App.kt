@@ -28,11 +28,13 @@ import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2StartingPoint
 import dev.russiancompanion.v2.curriculum.V2PackIdentityIndex
 import dev.russiancompanion.v2.curriculum.governedStepCompletionDigest
+import dev.russiancompanion.v2.curriculum.item
 import dev.russiancompanion.v2.curriculum.lastGovernedIdentityThreadForTests
 import dev.russiancompanion.v2.curriculum.recordGovernedIdentityForTests
 import dev.russiancompanion.v2.curriculum.prepareGovernedAttempt
 import dev.russiancompanion.v2.curriculum.practiceStepId
 import dev.russiancompanion.v2.curriculum.resumePositionDigest
+import dev.russiancompanion.v2.curriculum.scoreCheckedResponse
 import dev.russiancompanion.v2.curriculum.targetContentDigest
 import dev.russiancompanion.v2.curriculum.unit
 import kotlinx.coroutines.Dispatchers
@@ -149,6 +151,7 @@ internal fun V2App(
     var appearance by remember(appearanceStore) { mutableStateOf(defaultAppearancePreference()) }
     var appearanceSaveFailed by remember { mutableStateOf(false) }
     val activity = androidx.compose.ui.platform.LocalContext.current.findActivity()
+    val answerView = androidx.compose.ui.platform.LocalView.current
     val writes = remember(persistence?.bindingKey) {
         persistence?.let { V2WriteCoordinator.get(activity, it) }
     }
@@ -280,9 +283,13 @@ internal fun V2App(
                         }
                         val epoch = store.learnerMutationEpoch()
                         val at = recordedAt()
+                        var correct = false
                         writes.submit(
                             key = "attempt:$stepId:$itemId:$selected",
-                            onCommitted = { writes.confirmSelection(stepId, itemId, selected) },
+                            onCommitted = {
+                                writes.confirmSelection(stepId, itemId, selected)
+                                answerView.performAnswerHapticFeedback(correct)
+                            },
                         ) {
                             val write = withContext(Dispatchers.Default) {
                                 lastGovernedIdentityThreadForTests = Thread.currentThread()
@@ -290,6 +297,7 @@ internal fun V2App(
                                 prepareGovernedAttempt(pack, itemId, selected, PRESCRIBED_CHECK, stepId, at)
                             } ?: error("unverified attempt")
                             withCapturedLearnerEpoch(epoch) { api.recordAttempt(write) }
+                            correct = write.correct
                         }
                     },
                     onOpenCumulativeReview = { targetUnit ->
@@ -302,7 +310,15 @@ internal fun V2App(
                     },
                     onCumulativeAnswer = { assignment, slot, selected ->
                         val epoch = store.learnerMutationEpoch()
-                        writes.submit("review:answer:$assignment:$slot") {
+                        val itemId = learner.reviewAssignments.firstOrNull { it.id == assignment }?.slots?.getOrNull(slot)?.itemId
+                        val last = learner.reviewAnswers.filter { it.assignmentId == assignment && it.slotIndex == slot }
+                            .maxByOrNull { it.acceptedOrder }
+                        writes.submit("review:answer:$assignment:$slot", onCommitted = {
+                            if (last?.selected != selected) {
+                                itemId?.let { pack.item(it) }?.let { scoreCheckedResponse(it, selected) }
+                                    ?.let(answerView::performAnswerHapticFeedback)
+                            }
+                        }) {
                             withCapturedLearnerEpoch(epoch) { api.answerCumulativeReview(pack, assignment, slot, selected) }
                         }
                         Unit
@@ -313,7 +329,11 @@ internal fun V2App(
                         }
                         val epoch = store.learnerMutationEpoch()
                         val at = recordedAt()
-                        writes.submit(key = "practice:$labId:$itemId:$selected") {
+                        var correct = false
+                        writes.submit(
+                            key = "practice:$labId:$itemId:$selected",
+                            onCommitted = { answerView.performAnswerHapticFeedback(correct) },
+                        ) {
                             val write = withContext(Dispatchers.Default) {
                                 lastGovernedIdentityThreadForTests = Thread.currentThread()
                                 V2PackIdentityIndex.warm(pack)
@@ -327,6 +347,7 @@ internal fun V2App(
                                 )
                             } ?: error("unverified attempt")
                             withCapturedLearnerEpoch(epoch) { api.recordAttempt(write) }
+                            correct = write.correct
                         }
                     },
                     onBookmark = { targetId, kind ->

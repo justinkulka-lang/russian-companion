@@ -3,10 +3,42 @@ package dev.russiancompanion.acceptance
 import dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuard.text
 import dev.russiancompanion.v2.curriculum.V2Validator
 import kotlinx.serialization.json.*
+import java.io.File
 import org.junit.Assert.*
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 class ReviewedCurriculumSourceGuardTest {
+    @get:Rule val temporaryFolder = TemporaryFolder()
+
+    @Test fun binaryFontExclusionKeepsCyrillicTextInResourcesGuarded() {
+        val app = temporaryFolder.newFolder("app")
+        val text = "<resources><string name=\"fixture\">${0x0410.toChar()}</string></resources>"
+        val guarded = listOf(
+            "src/main/res/values/fixture.xml",
+            "src/main/res/font/fixture.xml",
+            "src/main/res/font/nested/fixture.ttf",
+            "src/main/res/font-v26/fixture.otf",
+        )
+        val excluded = listOf("src/main/res/font/fixture.ttf", "src/main/res/font/fixture.otf")
+        (guarded + excluded).forEach { path ->
+            val file = File(app, path)
+            file.parentFile.mkdirs()
+            file.writeText(text)
+        }
+
+        val fixtures = ReviewedCurriculumSourceGuard.sources(app)
+        assertEquals(guarded.toSet(), fixtures.keys)
+        assertEquals(
+            guarded.sorted(),
+            ReviewedCurriculumSourceGuard.offenders(
+                ReviewedCurriculumSourceGuard.sources() + fixtures,
+                ReviewedCurriculumSourceGuard.pack(),
+            ),
+        )
+    }
+
     @Test fun exactComparisonFilesKeepAllLiteralBindingsAndPendingResearchStatus() {
         val pack = ReviewedCurriculumSourceGuard.pack()
         val entries = ReviewedCurriculumSourceGuard.entries

@@ -12,14 +12,18 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 
-private val russianSpeechStyle = SpanStyle(localeList = LocaleList(Locale("ru")))
+private val russianSpeechStyle = SpanStyle(
+    localeList = LocaleList(Locale("ru")),
+    fontFamily = RussianReadingFont,
+)
+private val russianExampleStyle = russianSpeechStyle.copy(fontSize = RussianExampleSize)
 // Keep stress, punctuation within a word, and spaces between Russian words in the same speech span.
 private val russianSpeechRuns = Regex("\\p{IsCyrillic}[\\p{IsCyrillic}\\p{M}]*(?:[ \\u00a0'’\\-‑]+\\p{IsCyrillic}[\\p{IsCyrillic}\\p{M}]*)*")
 
-internal fun curriculumSpeechText(text: String): AnnotatedString = buildAnnotatedString {
+internal fun curriculumSpeechText(text: String, russianExample: Boolean = false): AnnotatedString = buildAnnotatedString {
     append(text)
     russianSpeechRuns.findAll(text).forEach { match ->
-        addStyle(russianSpeechStyle, match.range.first, match.range.last + 1)
+        addStyle(if (russianExample) russianExampleStyle else russianSpeechStyle, match.range.first, match.range.last + 1)
     }
 }
 
@@ -29,6 +33,7 @@ internal fun V2LearnerText(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
     style: TextStyle = LocalTextStyle.current,
+    russianExample: Boolean = false,
 ) {
-    Text(curriculumSpeechText(text), modifier = modifier, color = color, style = style)
+    Text(curriculumSpeechText(text, russianExample), modifier = modifier, color = color, style = style)
 }

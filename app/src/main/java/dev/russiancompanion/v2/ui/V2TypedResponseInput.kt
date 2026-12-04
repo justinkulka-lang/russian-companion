@@ -2,6 +2,7 @@ package dev.russiancompanion.v2.ui
 
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,7 +53,8 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
     val canSubmit = enabled && available && draft.isNotBlank() && draft != recorded
     val submit = { if (canSubmit) onSubmit(draft) }
     OutlinedTextField(value = draft, onValueChange = { draft = it },
-        label = { Text("Your answer") }, singleLine = true,
+        textStyle = LocalTextStyle.current.copy(fontFamily = RussianReadingFont),
+        label = { Text("Your answer") },
         enabled = enabled && available,
         keyboardOptions = RussianAnswerKeyboardOptions,
         keyboardActions = KeyboardActions(onDone = { submit() }),
@@ -68,7 +70,7 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
         if (!item.isDictation()) V2SecondaryButton("Show answer", { revealed = true }, enabled = enabled, tag = "$tag-reveal")
     }
     if (available && revealed && !item.isDictation()) {
-        Text("Answer: ${item.typedAnswerKey!!.acceptedAnswers.first()}", Modifier.semantics { testTag = "$tag-answer" })
+        V2LearnerText("Answer: ${item.typedAnswerKey!!.acceptedAnswers.first()}", Modifier.semantics { testTag = "$tag-answer" })
     }
     if (playbackAvailable && !available) V2Status("Answer checking is unavailable for this item.")
 }

@@ -13,8 +13,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import dev.russiancompanion.R
 import dev.russiancompanion.domain.appearance.AppearancePreference
+
+internal val RussianReadingFont = FontFamily(
+    Font(R.font.pt_serif_regular),
+    Font(R.font.pt_serif_bold, FontWeight.Bold),
+)
+
+internal val RussianExampleSize = 28.sp
 
 internal val CompanionDarkColors = darkColorScheme(
     primary = Color(0xFFE4D6C0),

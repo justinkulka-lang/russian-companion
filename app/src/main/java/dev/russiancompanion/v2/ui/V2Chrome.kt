@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
@@ -35,6 +34,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -70,6 +71,7 @@ internal fun V2Scaffold(
     onTab: (V2Tab) -> Unit,
     onBack: (() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
+    contentModifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     V2AdaptiveScaffold(title, tab, onTab, onBack, footer) {
@@ -78,6 +80,7 @@ internal fun V2Scaffold(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = V2ContentInset, vertical = 12.dp)
+                .then(contentModifier)
                 .semantics { testTag = "v2-content" },
         ) {
             val persistenceStatus = LocalV2PersistenceStatus.current
@@ -175,7 +178,7 @@ private fun V2TopBar(title: String, onBack: (() -> Unit)?) {
         modifier = Modifier.padding(horizontal = V2ContentInset),
         windowInsets = WindowInsets(0, 0, 0, 0),
         title = {
-            Text(
+            V2LearnerText(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.semantics { heading() },
@@ -201,6 +204,12 @@ private fun V2TopBar(title: String, onBack: (() -> Unit)?) {
 
 @Composable
 internal fun V2BottomBar(tab: V2Tab, onTab: (V2Tab) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val itemColors = NavigationBarItemDefaults.colors(
+        selectedIconColor = scheme.onSurface,
+        selectedTextColor = scheme.onSurface,
+        indicatorColor = scheme.outline.copy(alpha = 0.85f).compositeOver(scheme.surface),
+    )
     NavigationBar(
         modifier = Modifier.semantics { testTag = "v2-bottom-nav" },
         containerColor = MaterialTheme.colorScheme.surface,
@@ -208,6 +217,7 @@ internal fun V2BottomBar(tab: V2Tab, onTab: (V2Tab) -> Unit) {
     ) {
         V2Tab.entries.forEach { destination ->
             NavigationBarItem(
+                colors = itemColors,
                 selected = destination == tab,
                 onClick = { onTab(destination) },
                 icon = { Text(destination.label.take(1), style = MaterialTheme.typography.labelLarge) },
@@ -320,7 +330,7 @@ internal fun V2UnitRow(
                 modifier = Modifier.semantics { heading() },
             )
             Column(Modifier.weight(1f)) {
-                Text("Unit $number · $topic", style = MaterialTheme.typography.titleSmall)
+                V2LearnerText("Unit $number · $topic", style = MaterialTheme.typography.titleSmall)
                 Text(
                     "$state · $progress",
                     style = MaterialTheme.typography.labelMedium,
@@ -348,14 +358,15 @@ internal fun V2LetterTile(
             MaterialTheme.colorScheme.surfaceVariant
         },
         modifier = Modifier
-            .size(width = 64.dp, height = 72.dp)
+            .widthIn(min = 64.dp)
+            .heightIn(min = 72.dp)
             .semantics {
                 testTag = "v2-letter-${letter.uppercase}"
                 if (onClick != null) this.selected = selected
             },
     ) {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -405,7 +416,7 @@ internal fun V2PrintPairGrid(letters: List<V2Letter>) {
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(
+                V2LearnerText(
                     "${letter.uppercase}  ${letter.lowercase}",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

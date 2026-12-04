@@ -221,7 +221,7 @@ internal fun V2LabScreen(
                     }
                     teaching.flatMap { it.exampleIds }.distinct().forEach { id ->
                         pack.example(id)?.let { example ->
-                            V2LearnerText(example.display, style = MaterialTheme.typography.titleLarge,
+                            V2LearnerText(example.display, style = MaterialTheme.typography.bodyLarge, russianExample = true,
                                 modifier = Modifier.semantics { testTag = "v2-lab-explanation-example-$id" })
                             if (example.note.isNotBlank()) V2LearnerText(example.note)
                         }
@@ -270,6 +270,7 @@ internal fun V2PronunciationLabScreen(
                 saveTake = { audio.saveTake(target.stepId, target.clip.id, it) },
                 latestTake = { audio.latestTake(target.stepId, target.clip.id) },
                 allowLoop = true,
+                spokenTarget = target.phrase,
             )
             if (position > 0) V2SecondaryButton("Previous phrase", { position-- })
             if (position < targets.lastIndex) V2SecondaryButton("Next phrase", { position++ })
