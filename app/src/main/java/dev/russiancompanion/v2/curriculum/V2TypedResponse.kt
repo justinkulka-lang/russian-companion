@@ -31,9 +31,19 @@ internal fun typedAnswerKeyContent(key: V2TypedAnswerKey): String = canonicalPar
 
 internal fun typedAnswerKeyDigest(key: V2TypedAnswerKey): String = reviewHash(typedAnswerKeyContent(key))
 
-internal fun typedResponseRuleDigest(): String = reviewHash(canonicalParts(listOf(
+/** The original identity remains available for recognizing historical review presentation. */
+internal fun typedResponseRuleV2Digest(): String = reviewHash(canonicalParts(listOf(
     "closed-typed-response-v2", "finite reviewed versioned key; exact membership; trim response leading/trailing whitespace before comparison",
     "only first-letter simple case, combining acute U+0301 removal, and U+0401/U+0451 to U+0415/U+0435",
+    "no inner-whitespace, punctuation, other-letter case, Unicode decomposition, spelling, synonym or fuzzy normalization",
+)))
+
+internal fun typedResponseRuleDigest(): String = reviewHash(canonicalParts(listOf(
+    "closed-typed-response-v3",
+    "finite reviewed versioned key; trim response leading and trailing whitespace before comparison",
+    "compare exact spelling with only first-letter simple case, U+0401/U+0451 to U+0415/U+0435, and U+0301 ignored",
+    "when the response contains U+0301 and a key of the matching spelling is marked, require an exact stress match to a marked key",
+    "when the response omits U+0301 or all keys of the matching spelling are unmarked, compare spelling alone",
     "no inner-whitespace, punctuation, other-letter case, Unicode decomposition, spelling, synonym or fuzzy normalization",
 )))
 

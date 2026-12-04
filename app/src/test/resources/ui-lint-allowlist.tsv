@@ -321,6 +321,7 @@ v2/curriculum/V2TypedResponse.kt	TYPED_TRANSLATION	enum or status identifier (st
 v2/curriculum/V2TypedResponse.kt	typed-answer-key	record, route, schema or rule identifier; not shown
 v2/curriculum/V2TypedResponse.kt	a2-21-owner-trim-v2	record, route, schema or rule identifier; not shown
 v2/curriculum/V2TypedResponse.kt	closed-typed-response-v2	record, route, schema or rule identifier; not shown
+v2/curriculum/V2TypedResponse.kt	closed-typed-response-v3	record, route, schema or rule identifier; not shown
 v2/curriculum/V2UnitTest.kt	SELF_CHECK	enum or status identifier (stored, compared or when label); not shown
 v2/curriculum/V2UnitTest.kt	unit-test	record, route, schema or rule identifier; not shown
 v2/notices/V2OfflineNotices.kt	licenses/$name	asset or file path
