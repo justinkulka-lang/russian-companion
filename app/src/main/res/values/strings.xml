@@ -278,4 +278,6 @@
     <string name="lesson_discard_message">Your unfinished answer will be lost if you leave this lesson.</string>
     <string name="lesson_discard_confirm">Discard</string>
     <string name="lesson_discard_cancel">Keep editing</string>
+    <string name="answer_correct">Correct</string>
+    <string name="answer_incorrect">Incorrect</string>
 </resources>

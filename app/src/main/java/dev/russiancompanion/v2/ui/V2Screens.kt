@@ -685,7 +685,8 @@ internal fun V2SessionScreen(
             }
             if (selected != null) {
                 val correct = scoreCheckedResponse(item, selected) == true
-                V2LearnerText(
+                V2AnswerOutcome(
+                    correct,
                     if (correct) "Recorded as correct. ${item.feedback}" else "Not quite. Try again. ${item.feedback}",
                     modifier = Modifier.semantics { testTag = "v2-item-feedback-${item.id}" },
                 )

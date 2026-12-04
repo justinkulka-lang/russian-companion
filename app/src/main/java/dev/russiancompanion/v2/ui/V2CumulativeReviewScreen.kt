@@ -58,7 +58,8 @@ internal fun V2CumulativeReviewScreen(pack: V2CurriculumPack, learner: V2Learner
                     tag = "v2-review-option-$index-$option")
             }
             if (latest != null) {
-                V2LearnerText(if (index in state.completed) pack.reviewCopy.text("correctFeedback", "feedback" to item.feedback) else pack.reviewCopy.text("wrongFeedback", "feedback" to item.feedback),
+                val correct = index in state.completed
+                V2AnswerOutcome(correct, if (correct) pack.reviewCopy.text("correctFeedback", "feedback" to item.feedback) else pack.reviewCopy.text("wrongFeedback", "feedback" to item.feedback),
                     Modifier.semantics { testTag = "v2-review-feedback-$index" })
                 selectedWrongOptionRationale(item, latest.selected)?.let { rationale ->
                     V2LearnerText(rationale, Modifier.semantics { testTag = "v2-review-rationale-$index" })

@@ -195,7 +195,8 @@ internal fun V2LabScreen(
             }
         }
         if (recorded != null) {
-            V2LearnerText(
+            V2AnswerOutcome(
+                recorded.correct,
                 if (recorded.correct) {
                     "Recorded as correct. ${item.feedback}"
                 } else {
