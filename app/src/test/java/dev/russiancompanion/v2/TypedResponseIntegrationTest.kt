@@ -72,6 +72,10 @@ class TypedResponseIntegrationTest {
                 assertFalse(id in creditItemIds(fixture(2), s.v2LearnerView()))
                 val last = s.v2LearnerView().governedAttempts!!.last()
                 assertFalse(attemptGrantsPrescribedCredit(last.copy(ruleDigest = closedResponseRuleDigest()), p))
+                // RA-FIX C (D87b): the original typed identity cannot supply credit under the explicit-stress rule.
+                val previousRule = last.copy(ruleDigest = typedResponseRuleV2Digest())
+                assertFalse(attemptGrantsPrescribedCredit(previousRule, p))
+                assertFalse(attemptSuppliesStepSelection(previousRule, p, check(p).id))
                 val forged = last.copy(selected = "Wrong", correct = true)
                 assertFalse(attemptGrantsPrescribedCredit(forged, p))
                 assertFalse(attemptSuppliesStepSelection(forged, p, check(p).id))

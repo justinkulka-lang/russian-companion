@@ -55,6 +55,28 @@ class TypedResponseTest {
         assertEquals(false, scoreCheckedResponse(keyWithBoth, pairs[0].third))
     }
 
+    @Test fun explicitStressHasADistinctRuleIdentityAndKeepsHistoricalResults() {
+        // RA-FIX C (D87b): 9fe02564 -> c778d697 identifies the explicit-stress rule.
+        val previous = "9fe02564bf35eefede46615f7634b709d57db65ffdae222135abeb625fd79bfb"
+        assertEquals(previous, typedResponseRuleV2Digest())
+        assertEquals("c778d697595dc3ed3c6bc5bb43cd0617d4ca4f77f5ea319d9b8365c5be2e8350", typedResponseRuleDigest())
+        val p = pack()
+        val castle = p.item("u2-g-type-castle")!!
+        val key = castle.typedAnswerKey!!
+        val oldKeyDigest = reviewHash(typedAnswerKeyContent(key).replace(typedResponseRuleDigest(), previous))
+        assertNotEquals(oldKeyDigest, key.review!!.reviewedDigest)
+        assertEquals(typedAnswerKeyDigest(key), key.review.reviewedDigest)
+
+        val plan = unitTestPlan(p, p.unit(2)!!)!!
+        // RA-FIX C (D87b): the old Unit 2 plan predates the stress-aware rule identity.
+        val historical = V2UnitTestAttempt("historical", 2,
+            "31b73ff52db9e27bf272f73cf1ab2879226dcaa1df24e34e623745a95e345bfd", plan.itemIds, plan.passMarkPercent,
+            listOf(V2UnitTestAnswer(0, p.item(plan.itemIds.first())!!.answer)), submittedOrder = 1, correctCount = 1)
+        val restored = Json.decodeFromString(V2UnitTestAttempt.serializer(), Json.encodeToString(V2UnitTestAttempt.serializer(), historical))
+        assertEquals(historical, restored)
+        assertFalse(unitTestAttemptCurrent(p, restored))
+    }
+
     @Test fun leadingAndTrailingWhitespaceAreTrimmedButInnerSpacesAreNotCollapsed() {
         val i = item()
         assertEquals(true, scoreCheckedResponse(i, " Hello"))

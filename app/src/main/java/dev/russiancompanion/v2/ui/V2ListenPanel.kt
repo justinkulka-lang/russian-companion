@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -27,10 +28,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -42,8 +45,11 @@ import dev.russiancompanion.v2.audio.LessonAudio
 import dev.russiancompanion.v2.audio.V2ClipSession
 import dev.russiancompanion.v2.audio.VerifiedLessonClip
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import dev.russiancompanion.v2.curriculum.V2CheckItem
 import dev.russiancompanion.v2.curriculum.isDictation
@@ -148,13 +154,15 @@ private fun V2AudioButton(
     spokenTarget: String? = null,
 ) {
     val playbackState = stringResource(if (playing) R.string.audio_state_playing else R.string.audio_state_stopped)
-    val description = if (spokenTarget.isNullOrBlank()) text else stringResource(R.string.audio_target_description, text, spokenTarget)
+    val spokenLabel = spokenTarget?.takeIf { it.isNotBlank() }?.let {
+        curriculumSpeechText(stringResource(R.string.audio_target_description, text, it))
+    }
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
             stateDescription = playbackState
-            contentDescription = description
+            if (spokenLabel == null) contentDescription = text else this.text = spokenLabel
             if (tag != null) testTag = tag
         },
     ) {
@@ -174,7 +182,7 @@ private fun V2AudioButton(
             }
         }
         Spacer(Modifier.width(8.dp))
-        V2LearnerText(text)
+        V2LearnerText(text, modifier = if (spokenLabel == null) Modifier else Modifier.clearAndSetSemantics {})
         if (playing) {
             Spacer(Modifier.width(8.dp))
             CircularProgressIndicator(Modifier.size(16.dp), color = color, strokeWidth = 2.dp)
@@ -197,7 +205,9 @@ internal fun V2ListenPanel(
     val session = remember(audio, clip) { V2ClipSession(audio, clip.reference, { save.value(it) }, clip.sha256) }
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
+    val scope = rememberCoroutineScope()
     var capturing by remember(session) { mutableStateOf(false) }
+    var saving by remember(session) { mutableStateOf(false) }
     var takeReady by remember(session) { mutableStateOf(false) }
     var permissionPending by remember(session) { mutableStateOf(false) }
     var active by remember(session, owner) { mutableStateOf(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
@@ -211,7 +221,7 @@ internal fun V2ListenPanel(
         if (active) {
             val sequence = recordingSequence
             val saved = withContext(Dispatchers.IO) { runCatching(latestTake).getOrNull() }
-            if (saved != null && sequence == recordingSequence && !capturing) {
+            if (saved != null && sequence == recordingSequence && !capturing && !saving) {
                 session.restoreTake(saved)
                 takeReady = true
             }
@@ -288,8 +298,10 @@ internal fun V2ListenPanel(
         }
     }
     message?.let { V2Status(it) }
+    if (saving) V2Status(stringResource(R.string.audio_saving_take))
+    val savedMessage = stringResource(R.string.audio_take_saved)
     PlaybackStatus(phase)
-    val canPlay = active && !capturing && !phase.isBusy && !looping
+    val canPlay = active && !capturing && !saving && !phase.isBusy && !looping
     fun playing(action: ListenAction) = phase == PlaybackPhase.PLAYING && playingAction == action
     V2AudioButton("Play model", playing(ListenAction.MODEL), {
         play(ListenAction.MODEL) { started, finished, interrupted -> session.play(1.0f, started, finished, interrupted) }
@@ -334,12 +346,22 @@ internal fun V2ListenPanel(
         V2SecondaryButton(
             "Stop recording",
             {
+                if (saving) return@V2SecondaryButton
                 // A lookup started on resume may have read the previous take.
                 recordingSequence++
-                val kept = session.recordStop()
+                val finish = audio.prepareCaptureSave(saveTake)
                 capturing = false
-                takeReady = kept != null
-                message = if (takeReady) null else "No recording was saved. Try again."
+                saving = true
+                scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                    // A stopped take must finish saving even if this panel closes.
+                    val kept = withContext(Dispatchers.IO + NonCancellable) { runCatching(finish).getOrNull() }
+                    saving = false
+                    message = if (kept != null) savedMessage else "No recording was saved. Try again."
+                    if (active) {
+                        session.restoreTake(kept)
+                        takeReady = kept != null
+                    }
+                }
             },
             tag = "v2-stop-recording",
         )

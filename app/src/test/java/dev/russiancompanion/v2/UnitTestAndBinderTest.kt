@@ -275,11 +275,29 @@ class UnitTestAndBinderTest {
             attempt.itemIds.forEachIndexed { index, id ->
                 val item = f.item(id)!!
                 val value = if (index < 5) wrong(f, id) else right(f, id)
+                if (index < attempt.itemIds.lastIndex) {
+                    val next = f.item(attempt.itemIds[index + 1])!!
+                    compose.onNodeWithText("${index + 2}. ${next.prompt}", useUnmergedTree = true).assertDoesNotExist()
+                }
                 if (item.isTypedResponse()) {
                     compose.onNodeWithTag("v2-test-typed-$index").performScrollTo().performTextReplacement(value)
+                    if (index == 0) {
+                        compose.onNodeWithText("Practice").performClick()
+                        compose.onNodeWithText("Discard your answer?").assertIsDisplayed()
+                        compose.onNodeWithText("Keep editing").performClick()
+                        compose.onNodeWithTag("v2-test-typed-0").assertTextContains(value)
+                    }
                     compose.onNodeWithTag("v2-test-typed-save-$index").performScrollTo().performClick()
                 } else compose.onNodeWithTag("v2-test-option-$index-$value").performScrollTo().performClick()
                 compose.waitUntil(30_000) { s.v2LearnerView().unitTestAttempts.single().answers.size == index + 1 }
+                if (index < attempt.itemIds.lastIndex) {
+                    compose.onNodeWithText("Next question").performScrollTo().performClick()
+                }
+                if (index == 0) {
+                    compose.onNodeWithText("Previous question").performScrollTo().performClick()
+                    compose.onNodeWithTag("v2-test-typed-0").assertTextContains(value)
+                    compose.onNodeWithText("Next question").performScrollTo().performClick()
+                }
             }
             assertTrue(compose.onAllNodesWithText("Not quite. Try again.", substring = true).fetchSemanticsNodes().isEmpty())
             compose.onNodeWithTag("v2-unit-test-submit").performScrollTo().assertIsEnabled().performClick()
@@ -290,6 +308,27 @@ class UnitTestAndBinderTest {
             compose.onNodeWithTag("v2-unit-test-retake").performScrollTo().performClick()
             compose.waitUntil(30_000) { s.v2LearnerView().unitTestAttempts.count { it.submittedOrder == 0L } == 1 }
             waitTag("v2-unit-test-count")
+        }
+    }
+
+    @Test fun unit27TypedQuestionOmitsTheStressQuestionsAndTheirRussianCues() {
+        val p = pack()
+        val plan = unitTestPlan(p, p.unit(27)!!)!!
+        val typedId = "u27-i-type-done"
+        val index = plan.itemIds.indexOf(typedId)
+        val earlier = plan.itemIds.take(index).mapIndexed { n, id -> V2UnitTestAnswer(n, right(p, id)) }
+        val attempt = V2UnitTestAttempt("fixture", 27, plan.digest, plan.itemIds, plan.passMarkPercent, earlier)
+        val key = right(p, typedId)
+        val stress = plan.itemIds.mapNotNull(p::item).filter { it.id.startsWith("u27-i-stress-") }
+        assertTrue(stress.any { it.promptLetter == key })
+        LocalStore.openInMemory(context()).use { store ->
+            val learner = store.v2LearnerView().copy(unitTestAttempts = listOf(attempt))
+            compose.setContent { V2UnitTestScreen(p, learner, 27, false, {}, {}, {}, { _, _, _ -> }, {}, {}) }
+            compose.onNodeWithTag("v2-test-typed-$index").assertExists()
+            compose.onNodeWithText(key, substring = true, useUnmergedTree = true).assertDoesNotExist()
+            stress.forEach { item ->
+                compose.onNodeWithText(item.prompt, substring = true, useUnmergedTree = true).assertDoesNotExist()
+            }
         }
     }
 

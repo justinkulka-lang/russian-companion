@@ -22,6 +22,7 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 internal class AndroidPracticeAudio(
     private val context: Context,
@@ -48,8 +49,10 @@ internal class AndroidPracticeAudio(
     }
     private var noisyReceiverRegistered = false
     private val playbackRequest = AtomicLong()
-    private var recorder: MediaRecorder? = null
-    private var captureFile: File? = null
+    private val captureLock = Any()
+    private data class Capture(val recorder: MediaRecorder, val file: File, val replayGeneration: Long)
+    private var capture: Capture? = null
+    private var replayGeneration = 0L
     private var replayTake: File? = null
     private var hasFocus: Boolean = false
     private val packagedAssets: Set<String> by lazy { listPackagedAssets() }
@@ -222,15 +225,15 @@ internal class AndroidPracticeAudio(
         BackupWorkRegistry.holdRecordings(listOf(file))
         var mediaRecorder: MediaRecorder? = null
         val created = try {
-            mediaRecorder = recorderFactory()
-            mediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC)
-            mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            mediaRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-            mediaRecorder.setOutputFile(file.absolutePath)
-            mediaRecorder.prepare()
-            mediaRecorder.start()
-            recorder = mediaRecorder
-            captureFile = file
+            val active = recorderFactory()
+            mediaRecorder = active
+            active.setAudioSource(MediaRecorder.AudioSource.MIC)
+            active.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            active.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            active.setOutputFile(file.absolutePath)
+            active.prepare()
+            active.start()
+            synchronized(captureLock) { capture = Capture(active, file, replayGeneration) }
             true
         } catch (_: Exception) {
             releaseRecorder(mediaRecorder)
@@ -243,56 +246,70 @@ internal class AndroidPracticeAudio(
         return "$RECORDINGS_DIR/${file.name}"
     }
 
-    override fun stopCapture(keep: Boolean): String? = finishCapture(keep) { true }
+    override fun stopCapture(keep: Boolean): String? =
+        takeCapture()?.let { finishCapture(it, keep) { true } }
 
     override fun saveCapture(persist: (String) -> Boolean): String? =
-        finishCapture(keep = true, retainForReplay = true, persist = persist)
+        prepareCaptureSave(persist)()
+
+    override fun prepareCaptureSave(persist: (String) -> Boolean): () -> String? {
+        // Detach the take before leaving the click handler. Panel/background cleanup can no longer stop it.
+        val pending = AtomicReference(takeCapture())
+        return { pending.getAndSet(null)?.let { finishCapture(it, keep = true, retainForReplay = true, persist = persist) } }
+    }
+
+    private fun takeCapture(): Capture? = synchronized(captureLock) {
+        capture.also { capture = null }
+    }
 
     private fun finishCapture(
+        capture: Capture,
         keep: Boolean,
         retainForReplay: Boolean = false,
         persist: (String) -> Boolean,
     ): String? {
-        val file = captureFile
-        val active = recorder
-        recorder = null
-        captureFile = null
+        val file = capture.file
         var saved = false
         try {
             // Release the recorder before validating or registering the finished file.
             try {
-                active?.stop()
+                capture.recorder.stop()
             } finally {
-                releaseRecorder(active)
+                releaseRecorder(capture.recorder)
             }
-            if (!keep || file == null || !file.isFile || file.length() == 0L) return null
+            if (!keep || !file.isFile || file.length() == 0L) return null
             val reference = "$RECORDINGS_DIR/${file.name}"
             saved = persist(reference)
             return reference.takeIf { saved }
         } catch (_: Exception) {
             return null
         } finally {
-            if (file != null) {
-                if (saved && retainForReplay) {
-                    // A sweep may already be working from a snapshot taken before the save.
-                    // Transfer the capture's lease to the take offered by the active panel.
-                    releaseReplayTake()
-                    replayTake = file
-                } else {
-                    if (!saved) file.delete()
-                    BackupWorkRegistry.releaseRecordings(listOf(file))
-                }
+            if (!saved) file.delete()
+            if (!saved || !retainForReplay || !retainReplayTake(capture)) {
+                BackupWorkRegistry.releaseRecordings(listOf(file))
             }
         }
     }
 
-    private fun releaseReplayTake() {
-        val file = replayTake ?: return
-        replayTake = null
-        BackupWorkRegistry.releaseRecordings(listOf(file))
+    private fun retainReplayTake(capture: Capture): Boolean {
+        val previous = synchronized(captureLock) {
+            if (capture.replayGeneration != replayGeneration) return false
+            // Transfer the active capture's lease to the take the panel can replay.
+            replayTake.also { replayTake = capture.file }
+        }
+        previous?.let { BackupWorkRegistry.releaseRecordings(listOf(it)) }
+        return true
     }
 
-    override fun isCapturing(): Boolean = recorder != null
+    private fun releaseReplayTake() {
+        val file = synchronized(captureLock) {
+            replayGeneration++
+            replayTake.also { replayTake = null }
+        }
+        file?.let { BackupWorkRegistry.releaseRecordings(listOf(it)) }
+    }
+
+    override fun isCapturing(): Boolean = synchronized(captureLock) { capture != null }
 
     private fun requestFocus(): Boolean {
         val granted = audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED

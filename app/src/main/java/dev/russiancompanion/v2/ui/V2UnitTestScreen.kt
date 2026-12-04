@@ -5,10 +5,16 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
+import dev.russiancompanion.R
 import dev.russiancompanion.v2.curriculum.*
 
 /** A2-32/33/34 on the unit screen: binder self-check, optional tutor task, unit-test entry. */
@@ -56,55 +62,77 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
     onBack: () -> Unit, onTab: (V2Tab) -> Unit, onStart: () -> Unit,
     onAnswer: (String, Int, String) -> Unit, onSubmit: (String) -> Unit, onRemediate: (String) -> Unit) {
     val unit = pack.unit(unitNumber) ?: return
-    V2Scaffold("Unit $unitNumber test", V2Tab.COURSE, onTab, onBack) {
-        val plan = unitTestPlan(pack, unit)
-        if (plan == null) {
-            Text(unitTestUnavailableReason(pack, unit) ?: "Unit test not yet available.",
-                modifier = Modifier.semantics { testTag = "v2-unit-test-unavailable" })
-            return@V2Scaffold
+    val plan = unitTestPlan(pack, unit)
+    val attempts = learner.unitTestAttempts.filter { it.unitNumber == unitNumber }
+    val open = attempts.singleOrNull { it.submittedOrder == 0L && unitTestAttemptCurrent(pack, it) }
+    var index by rememberSaveable(open?.id) {
+        val firstUnanswered = open?.let { attempt ->
+            attempt.itemIds.indices.firstOrNull { n -> attempt.answers.none { it.index == n } }
         }
-        Text(unitTestSummary(plan), modifier = Modifier.semantics { testTag = "v2-unit-test-passmark" })
-        val attempts = learner.unitTestAttempts.filter { it.unitNumber == unitNumber }
-        val open = attempts.singleOrNull { it.submittedOrder == 0L && unitTestAttemptCurrent(pack, it) }
-        if (open == null) {
-            val last = attempts.filter { it.submittedOrder > 0 }.maxByOrNull { it.submittedOrder }
-            if (last != null) {
-                Text(unitTestResult(last), modifier = Modifier.semantics { testTag = "v2-unit-test-result" })
-                if (!last.passed) {
-                    Text("Review these objectives, then retake the test.")
-                    unitTestRemediation(pack, last).forEach { (objective, step) ->
-                        V2SecondaryButton("Review: ${objective.title}", { onRemediate(step) }, tag = "v2-unit-test-remediate-${objective.id}")
+        mutableIntStateOf(firstUnanswered ?: 0)
+    }
+    var drafts by rememberSaveable(open?.id) { mutableStateOf<Map<Int, String>>(emptyMap()) }
+    val answers = open?.answers.orEmpty().associate { it.index to it.selected }
+    val hasDraft = drafts.any { (question, answer) -> answer.isNotBlank() && answer != answers[question] }
+    val exit = V2LessonBackAction("unit-test:$unitNumber", hasDraft, onBack, onTab, R.string.assessment_discard_message)
+    key(open?.id, index) {
+        V2Scaffold("Unit $unitNumber test", V2Tab.COURSE, exit.tab, exit.back) {
+            if (plan == null) {
+                Text(unitTestUnavailableReason(pack, unit) ?: "Unit test not yet available.",
+                    modifier = Modifier.semantics { testTag = "v2-unit-test-unavailable" })
+                return@V2Scaffold
+            }
+            Text(unitTestSummary(plan), modifier = Modifier.semantics { testTag = "v2-unit-test-passmark" })
+            if (open == null) {
+                val last = attempts.filter { it.submittedOrder > 0 }.maxByOrNull { it.submittedOrder }
+                if (last != null) {
+                    Text(unitTestResult(last), modifier = Modifier.semantics { testTag = "v2-unit-test-result" })
+                    if (!last.passed) {
+                        Text("Review these objectives, then retake the test.")
+                        unitTestRemediation(pack, last).forEach { (objective, step) ->
+                            V2SecondaryButton("Review: ${objective.title}", { onRemediate(step) }, tag = "v2-unit-test-remediate-${objective.id}")
+                        }
                     }
                 }
+                V2PrimaryButton(if (last == null) "Start unit test" else "Retake unit test", onStart, enabled = !busy,
+                    tag = if (last == null) "v2-unit-test-start" else "v2-unit-test-retake")
+                return@V2Scaffold
             }
-            V2PrimaryButton(if (last == null) "Start unit test" else "Retake unit test", onStart, enabled = !busy,
-                tag = if (last == null) "v2-unit-test-start" else "v2-unit-test-retake")
-            return@V2Scaffold
-        }
-        Text("${open.answers.size} of ${open.itemIds.size} answered", modifier = Modifier.semantics { testTag = "v2-unit-test-count" })
-        open.itemIds.forEachIndexed { index, id ->
-            val item = pack.item(id) ?: return@forEachIndexed
-            val saved = open.answers.lastOrNull { it.index == index }?.selected
+            Text("${open.answers.size} of ${open.itemIds.size} answered", modifier = Modifier.semantics { testTag = "v2-unit-test-count" })
+            val item = open.itemIds.getOrNull(index)?.let(pack::item) ?: return@V2Scaffold
+            val saved = answers[index]
             V2LearnerText("${index + 1}. ${item.prompt}")
             if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
             if (item.isTypedResponse()) {
-                V2TestTypedAnswer(open.id, index, saved, !busy) { value -> onAnswer(open.id, index, value) }
+                val draft = drafts[index] ?: saved.orEmpty()
+                V2TestTypedAnswer(index, saved, draft, !busy, { drafts = drafts + (index to it) }) { value ->
+                    onAnswer(open.id, index, value)
+                }
             } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
                 V2SecondaryButton(if (option == saved) "Selected: $option" else option, { onAnswer(open.id, index, option) },
                     enabled = !busy, tag = "v2-test-option-$index-$option")
             }
+            if (index > 0) {
+                V2SecondaryButton(stringResource(R.string.assessment_previous_question), { index -= 1 }, enabled = !busy)
+            }
+            if (index < open.itemIds.lastIndex) {
+                V2PrimaryButton(stringResource(R.string.assessment_next_question), { index += 1 }, enabled = !busy)
+            } else {
+                if (hasDraft) Text(stringResource(R.string.assessment_save_edited_answers))
+                V2PrimaryButton("Submit unit test", { onSubmit(open.id) }, enabled = !busy && !hasDraft && answers.size == open.itemIds.size,
+                    tag = "v2-unit-test-submit")
+            }
         }
-        V2PrimaryButton("Submit unit test", { onSubmit(open.id) }, enabled = !busy && open.answers.size == open.itemIds.size,
-            tag = "v2-unit-test-submit")
     }
 }
 
 /** Typed test answer: saves the raw text only; no correctness, retry or reveal until submission. */
 @Composable
-private fun V2TestTypedAnswer(attemptId: String, index: Int, saved: String?, enabled: Boolean, onSave: (String) -> Unit) {
-    var draft by androidx.compose.runtime.saveable.rememberSaveable(attemptId, index) { androidx.compose.runtime.mutableStateOf(saved.orEmpty()) }
+private fun V2TestTypedAnswer(
+    index: Int, saved: String?, draft: String, enabled: Boolean, onDraftChange: (String) -> Unit, onSave: (String) -> Unit,
+) {
     androidx.compose.material3.OutlinedTextField(
-        value = draft, onValueChange = { draft = it }, enabled = enabled,
+        value = draft, onValueChange = onDraftChange, enabled = enabled,
         textStyle = LocalTextStyle.current.copy(fontFamily = RussianReadingFont),
         label = { Text("Your answer") },
         keyboardOptions = RussianAnswerKeyboardOptions,

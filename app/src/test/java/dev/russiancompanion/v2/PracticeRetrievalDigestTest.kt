@@ -217,12 +217,19 @@ class PracticeRetrievalDigestTest {
         compose.onNodeWithTag("v2-continue").performClick()
         val firstOption = first.options.first { it != first.answer }
         val secondOption = second.options.first { it != second.answer }
+        // RA-FIX A (D87a): the questions now have separate screens, so revisit each answer to verify persistence.
         compose.onNodeWithTag("v2-option-${first.id}-$firstOption").performScrollTo().performClick()
+        compose.onNodeWithTag("v2-item-feedback-${first.id}").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("v2-session-continue").performClick()
         compose.onNodeWithTag("v2-option-${second.id}-$secondOption").performScrollTo().performClick()
+        compose.onNodeWithTag("v2-item-feedback-${second.id}").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Previous question").performScrollTo().performClick()
         compose.onNodeWithTag("v2-option-${first.id}-$firstOption").performScrollTo().assertIsSelected()
+        compose.onNodeWithTag("v2-session-continue").performClick()
         compose.onNodeWithTag("v2-option-${second.id}-$secondOption").performScrollTo().assertIsSelected()
         assertEquals(firstOption, governedSessionSelections(pack, store.v2LearnerView())[governedSelectionKey(step.id, first.id)])
         assertEquals(secondOption, governedSessionSelections(pack, store.v2LearnerView())[governedSelectionKey(step.id, second.id)])
+        compose.onNodeWithTag("v2-session-continue").performClick()
         compose.onNodeWithTag("v2-session-continue").assertIsNotEnabled()
     }
 

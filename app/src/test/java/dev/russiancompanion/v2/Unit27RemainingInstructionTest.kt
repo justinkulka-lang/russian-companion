@@ -85,6 +85,23 @@ class Unit27RemainingInstructionTest {
         assertTrue(result.errors.joinToString("\n"), result.ok)
     }
 
+    @Test fun stressLessonRemediationAndBinderCompareTheThreeAssessedForms() {
+        val p = pack()
+        val unit = p.unit(27)!!
+        val check = p.step("u27-stress-check")!!.second
+        val teach = p.step("u27-stress-teach-1")!!.second
+        val assessed = check.itemIds.map { p.item(it)!!.answer }.toSet()
+        assertEquals(assessed, teach.exampleIds.map { p.example(it)!!.display }.toSet())
+        val remediation = p.step(check.remediationStepId!!)!!.second
+        assertEquals(teach.exampleIds, remediation.exampleIds)
+        assertEquals(listOf(teach.body, p.step("u27-stress-teach-2")!!.second.body).joinToString("\n\n"), remediation.body)
+        assertTrue("ref-ca-participles" in check.referenceIds)
+        val model = unit.binderTask!!.modelAnswer!!
+        assertTrue(model.contains(p.example("ex-u27-passive-0")!!.note))
+        assertTrue(model.contains(p.item("u27-i-type-written")!!.answer))
+        assertTrue(model.contains(p.item("u27-i-type-read")!!.answer))
+    }
+
     @Test fun mutableApplicationMetadataCannotRebindTheAlreadyReadCheckToTheWritingCue() {
         // T19b (D75b): old mutated the content-audit synthesis on the live comprehension capability.
         // The live claim is the frozen Ivan sentence. The Anna reading stays in the historical fixture.

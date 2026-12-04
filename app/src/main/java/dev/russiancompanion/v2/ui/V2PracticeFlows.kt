@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -26,6 +27,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
+import dev.russiancompanion.R
 import dev.russiancompanion.v2.audio.pronunciationTargets
 import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
@@ -110,12 +112,17 @@ internal fun V2LabScreen(
     val recorded = item?.let { snapshot?.recordedByItem[it.id] }?.takeIf { labId != "spaced" || it.acceptedOrder > boundary }
     val itemId = item?.id
     var explanationOpen by rememberSaveable(labId, learner.storageEpoch, index, itemId) { mutableStateOf(false) }
+    var typedDraft by remember(labId, learner.storageEpoch, index, itemId) { mutableStateOf(false) }
+    val labExit = V2LessonBackAction(
+        labId, typedDraft || (chosen != null && chosen != recorded?.selected), onBack,
+        message = R.string.assessment_discard_message,
+    )
     val pending = itemId != null && pendingKeys.any { it.startsWith("practice:$labId:$itemId:") }
     V2Scaffold(
         title = offer?.title ?: "Practice",
         tab = null,
         onTab = {},
-        onBack = onBack,
+        onBack = labExit.back,
         footer = {
             Box(Modifier.padding(16.dp)) {
                 val differentAnswer = chosen != null && chosen != recorded?.selected
@@ -130,7 +137,7 @@ internal fun V2LabScreen(
                         },
                         onClick = {
                             if (items.isNotEmpty() && index < items.lastIndex) index += 1
-                            else onBack()
+                            else labExit.back()
                         },
                         tag = "v2-lab-next",
                         enabled = item?.isTypedResponse() != true || (item?.isDictation() == true || recorded != null) && !pending,
@@ -174,7 +181,7 @@ internal fun V2LabScreen(
         V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })
         if (item.isTypedResponse()) {
             V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
-                tag = "v2-lab-typed-${item.id}") { value -> onSubmit(item.id, value) }
+                tag = "v2-lab-typed-${item.id}", onDraftChanged = { typedDraft = it }) { value -> onSubmit(item.id, value) }
         } else labPresentedOptions(item, labId).forEach { option ->
             Row(
                 modifier = Modifier

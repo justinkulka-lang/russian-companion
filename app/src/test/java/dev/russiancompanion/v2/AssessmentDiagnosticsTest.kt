@@ -72,7 +72,7 @@ class AssessmentDiagnosticsTest {
         assertTrue(signals.all { it.unit == 3 })
     }
 
-    @Test fun exactKeyInTeachingFlagsOnlyThePrecedingStepOrTheSameSession() {
+    @Test fun exactKeyInTeachingFlagsOnlyEarlierTeachingInTheSameSession() {
         val item = choice("item")
         fun placed(vararg sessions: List<V2Step>): V2CurriculumPack {
             val objective = V2Objective("objective", 3, "Engineering fixture", "PRODUCTION",
@@ -89,14 +89,31 @@ class AssessmentDiagnosticsTest {
         val check = V2Step("check", "CHECK", "Check", "Independent check.", itemIds = listOf("item"))
         // Same session: the teaching step states the key.
         assertEquals(listOf("teach"), flagged(placed(listOf(teach, check))))
-        // Directly preceding step, across a session boundary.
-        assertEquals(listOf("teach"), flagged(placed(listOf(teach), listOf(check))))
+        // RA-FIX (D87a): the course can recall a key after a session boundary.
+        assertEquals(emptyList<String>(), flagged(placed(listOf(teach), listOf(check))))
+        assertEquals(emptyList<String>(), flagged(placed(listOf(check, teach))))
         // Taught in an earlier session and recalled after other work: no signal.
         assertEquals(emptyList<String>(), flagged(placed(listOf(teach), listOf(book, check))))
         // Teaching in the same session that does not state the key: no signal.
         assertEquals(emptyList<String>(), flagged(placed(listOf(teach), listOf(other, book, check))))
         // An item no step presents is not disclosed by any teaching step.
         assertEquals(emptyList<String>(), flagged(placed(listOf(teach, book))))
+    }
+
+    @Test fun packValidatorRejectsNormalizedKeyInSharedCheckFields() {
+        val unit = current.unit(7)!!
+        val item = current.item("u7-i-type-novaya")!!
+        val modified = current.copy(units = current.units.map { u ->
+            if (u != unit) u else u.copy(sessions = u.sessions.map { session ->
+                session.copy(steps = session.steps.map { step ->
+                    if (item.id !in step.itemIds) step else step.copy(body = normalizeTypedResponse(item.answer).uppercase())
+                })
+            })
+        })
+        val disclosure = V2AssessmentDiagnostics.keyDisclosures(modified).single()
+        assertEquals("A2_24_KEY_ON_CHECK_SCREEN", disclosure.rule)
+        assertEquals(listOf(item.id), disclosure.entityIds)
+        assertTrue(V2Validator.validate(modified).errors.any { it.startsWith(disclosure.rule) && item.id in it })
     }
 
     @Test fun hiddenCueExtraDistractorAndSubstringDoNotGiveFalseMechanicalDisclosure() {
@@ -142,6 +159,8 @@ class AssessmentDiagnosticsTest {
         val report = V2DesignDiagnostics.audit(current)
         assertEquals((1..30).toList(), report.unitAssessments.map { it.unit })
         assertTrue(report.signals.filter { it.rule.startsWith("A2_") }.all { it.unit != null })
+        assertTrue(V2AssessmentDiagnostics.keyDisclosures(current).isEmpty())
+        assertFalse(report.signals.any { it.rule == "A2_23_CHECKED_MINIMUM" || it.rule == "A2_23_TYPED_MINIMUM" })
         assertTrue(V2Validator.validate(current).ok)
         assertEquals(before, current.items.map { it.id to it.answer })
     }

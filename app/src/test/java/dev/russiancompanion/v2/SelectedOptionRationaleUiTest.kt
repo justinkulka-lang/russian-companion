@@ -32,7 +32,7 @@ class SelectedOptionRationaleUiTest {
         }
         val index = located.steps.indexOfFirst { item.id in it.itemIds && it.kind == "CHECK" }
         val step = located.steps[index]
-        val selected = mutableStateOf<Map<String,String>>(emptyMap())
+        val selected = mutableStateOf(selectionsBefore(p, step, item.id))
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 7))
             compose.setContent {
@@ -40,7 +40,7 @@ class SelectedOptionRationaleUiTest {
                     emptySet(), emptySet(), emptyMap(), {}, { _, _ -> }, { id, value, stepId ->
                         store.v2RecordGovernedAttempt(prepareGovernedAttempt(p, id, value,
                             PRESCRIBED_CHECK, stepId, "rationale-host")!!)
-                        selected.value = mapOf(governedSelectionKey(stepId, id) to value)
+                        selected.value = selected.value + (governedSelectionKey(stepId, id) to value)
                         true
                     }, { _, _ -> }, { _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}, {}, { _, _ -> }, {})
             }
@@ -186,12 +186,12 @@ class SelectedOptionRationaleUiTest {
         val item = p.item("u7-i-endings-4")!!
         val session = p.units.flatMap { it.sessions }.first { s -> s.steps.any { item.id in it.itemIds && it.kind == "CHECK" } }
         val index = session.steps.indexOfFirst { item.id in it.itemIds && it.kind == "CHECK" }
-        val selected = mutableStateOf<Map<String,String>>(emptyMap())
+        val selected = mutableStateOf(selectionsBefore(p, session.steps[index], item.id))
         LocalStore.openInMemory(context()).use { store ->
             compose.setContent {
                 V2SessionScreen(p, store.v2LearnerView(), session.id, index, false, selected.value,
                     emptySet(), emptySet(), emptyMap(), {}, { _, _ -> }, { id, value, stepId ->
-                        selected.value = mapOf(governedSelectionKey(stepId, id) to value); true
+                        selected.value = selected.value + (governedSelectionKey(stepId, id) to value); true
                     }, { _, _ -> }, { _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}, {}, { _, _ -> }, {})
             }
             for (option in item.options) {

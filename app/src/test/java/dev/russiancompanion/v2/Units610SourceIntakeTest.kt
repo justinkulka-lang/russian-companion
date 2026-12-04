@@ -70,7 +70,8 @@ class Units610SourceIntakeTest {
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
         // AF-1b (FS15): 839bfe2f -> 83a04c17 after correcting the Unit 3–5 attribution.
         // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
-        assertEquals("94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a", V2Validator.unitContentReviewDigest(pack, 3))
+        // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
+        assertEquals("2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda", V2Validator.unitContentReviewDigest(pack, 3))
         assertEquals(
             mappingPackageDigest(governedMappingFacts(5)),
             buildUnitReviewPackage(pack, 5).mappingPackageDigest,
@@ -107,7 +108,8 @@ class Units610SourceIntakeTest {
         // T14-A1 (D82a): 2f6bf690 -> e06da767 after refreshing dictation feedback.
         // AF-1b (D56f): e06da767 -> d6cbd325 for the new curriculum revision.
         // AF-2 / FS08: Unit 3 review package digest d6cbd325 -> caff7ec7.
-        assertEquals("caff7ec787176d4d3e58f93a420426bccd5956ac47218f53836d3202afd5f16f", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // RA-FIX C (D87b): caff7ec7 -> b3d12308 because the Unit 3 review package binds the new key and source commit.
+        assertEquals("b3d123080d61bad8fa9a73e86ae4164544ecf90d4317abec6ef389c6f42fae1e", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(

@@ -67,6 +67,9 @@ internal interface PracticeAudio {
     fun saveCapture(persist: (String) -> Boolean): String? =
         stopCapture(keep = true)?.takeIf { recordingReadable(it) && persist(it) }
 
+    /** Claim the current capture and return work that can finish it on a worker thread. */
+    fun prepareCaptureSave(persist: (String) -> Boolean): () -> String? = { saveCapture(persist) }
+
     fun isCapturing(): Boolean = false
 }
 

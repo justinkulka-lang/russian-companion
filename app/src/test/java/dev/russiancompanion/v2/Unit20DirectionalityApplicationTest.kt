@@ -59,6 +59,7 @@ class Unit20DirectionalityApplicationTest {
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true,currentUnitNumber = 20,startingPoint = "RESUME_FROM_BOOK",
                 currentSessionId = owner.first.id,currentStepIndex = owner.first.steps.indexOf(step)).verifiedResume(p))
+            store.recordAnswersBefore(p, step, id)
             compose.setContent { V2App(store = store,pack = p,onRetryOpen = {}) }
             compose.onNodeWithTag("v2-continue").performClick()
             compose.onNodeWithTag("v2-option-$id-$answer").performScrollTo().performClick()

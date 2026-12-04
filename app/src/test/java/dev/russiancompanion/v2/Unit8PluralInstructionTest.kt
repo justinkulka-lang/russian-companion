@@ -45,6 +45,7 @@ class Unit8PluralInstructionTest {
   val p=pack();val i=p.item("u8-i-plural-5")!!;val step=p.unit(8)!!.sessions.flatMap{it.steps}.single{i.id in it.itemIds};val owner=p.step(step.id)!!
   LocalStore.openInMemory(context()).use { store ->
    store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted=true,currentUnitNumber=8,startingPoint="RESUME_FROM_BOOK",currentSessionId=owner.first.id,currentStepIndex=owner.first.steps.indexOf(step)).verifiedResume(p))
+   store.recordAnswersBefore(p, step, i.id)
    compose.setContent { V2App(store=store,pack=p,onRetryOpen={}) };compose.onNodeWithTag("v2-continue").performClick()
    compose.onNodeWithTag("v2-option-${i.id}-${i.promptLetter}").performScrollTo().performClick();compose.onNodeWithTag("v2-item-feedback-${i.id}").performScrollTo().assertTextEquals("Not quite. Try again. ${i.feedback}")
    assertFalse(i.id in creditItemIds(p,store.v2LearnerView()))

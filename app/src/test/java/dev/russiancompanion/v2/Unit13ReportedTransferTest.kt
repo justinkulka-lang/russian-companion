@@ -48,8 +48,8 @@ class Unit13ReportedTransferTest {
   val p=pack();val i=p.item("u13-i-report-frame-time")!!;val step=p.unit(13)!!.sessions.flatMap{it.steps}.single{i.id in it.itemIds};val owner=p.step(step.id)!!
   LocalStore.openInMemory(context()).use { store ->
    store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted=true,currentUnitNumber=13,startingPoint="RESUME_FROM_BOOK",currentSessionId=owner.first.id,currentStepIndex=owner.first.steps.indexOf(step)).verifiedResume(p))
+   store.recordAnswersBefore(p, step, i.id)
    compose.setContent { V2App(store=store,pack=p,onRetryOpen={}) };compose.onNodeWithTag("v2-continue").performClick()
-   // The existing direct/Moscow checks share this step; the final item remains reachable.
    compose.onNodeWithTag("v2-option-${i.id}-${i.options[1]}").performScrollTo().performClick()
    compose.onNodeWithTag("v2-item-feedback-${i.id}").performScrollTo().assertTextEquals("Not quite. Try again. ${i.feedback}")
    assertFalse(i.id in creditItemIds(p,store.v2LearnerView()))

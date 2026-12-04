@@ -78,7 +78,8 @@ class Units1115MappingGapTest {
             // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
             // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
             // AF-2 (FS08): 839bfe2f -> 94164f1e after revising Unit 3 distractor rationales and the AF-1b attribution.
-            "94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a",
+            // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
+            "2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda",
             V2Validator.unitContentReviewDigest(pack, 3),
         )
         val shifted = pack.copy(

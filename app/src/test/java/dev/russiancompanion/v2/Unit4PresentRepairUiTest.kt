@@ -32,6 +32,7 @@ class Unit4PresentRepairUiTest {
             s.v2SaveProfile(s.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 4,
                 startingPoint = "RESUME_FROM_BOOK", currentSessionId = check.first.id,
                 currentStepIndex = check.first.steps.indexOf(check.second)).verifiedResume(p))
+            s.recordAnswersBefore(p, check.second, id)
             compose.setContent { V2App(s, p, {}) }
             tag("v2-continue").performClick()
             val wrong = item.options.first { it != item.answer }

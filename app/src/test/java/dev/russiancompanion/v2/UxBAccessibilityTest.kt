@@ -10,10 +10,12 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.intl.LocaleList
@@ -28,6 +30,7 @@ import dev.russiancompanion.v2.curriculum.V2Step
 import dev.russiancompanion.v2.curriculum.governedSelectionKey
 import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.ui.V2SessionScreen
+import dev.russiancompanion.v2.ui.V2PracticeScreen
 import dev.russiancompanion.v2.ui.V2TodayScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -55,6 +58,22 @@ class UxBAccessibilityTest {
         correctItemIds = emptySet(), bookAttestedUnits = emptySet(), completedUnitNumbers = emptySet(),
     )
     private val cyrillic = Regex("\\p{IsCyrillic}")
+
+    @Test fun compactPracticeHasOneRecommendedAction() = assertPracticeRecommendation("v2-bottom-nav")
+
+    @Test
+    @Config(qualifiers = "w900dp-h800dp-mdpi")
+    fun expandedPracticeHasOneRecommendedAction() = assertPracticeRecommendation("v2-navigation-rail")
+
+    private fun assertPracticeRecommendation(navigationTag: String) {
+        compose.setContent { V2PracticeScreen(pack, learner, {}, {}, {}, {}) }
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag("v2-practice-recommended").fetchSemanticsNodes().size == 1
+        }
+        compose.onAllNodesWithTag("v2-practice-recommended").assertCountEquals(1)
+        compose.onNodeWithTag("v2-practice-recommended").assertIsDisplayed()
+        compose.onNodeWithTag(navigationTag).assertIsDisplayed()
+    }
 
     @Test fun todayAndNavigationLabelsWrapAt200Percent() {
         val target = V2ContinueTarget("Continue the lesson", "Resume your current work", null, 0, 2)

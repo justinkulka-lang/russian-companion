@@ -9,7 +9,7 @@ The table below reflects the manifest regenerated for the 2026-12-03 audit fixes
 ## 1. Where things stand
 
 - The app plays verified model recordings and supports slow playback, local recording, replay and comparison. Seventeen units have a dictation tied to a verified clip and an exact frozen key.
-- The APK bundles 1,000 licensed Shtooka clips. The owner's 2026-11-23 listen-check confirmed 34 matches. The registry has 179 targets tied to 29 verified clips. 5 verified clips have no eligible target. Block exports and the global owner results remain in `audit/listen-check/`.
+- The APK bundles 1,000 licensed Shtooka clips. The owner's 2026-11-23 listen-check confirmed 34 matches. The registry has 178 targets tied to 29 verified clips. 5 verified clips have no eligible target. Block exports and the global owner results remain in `audit/listen-check/`.
 - D48 allows a stress mark to differ only for a word with exactly one vowel letter. Other words must match the stress exactly. Matching permits initial-letter case differences and trims only outside whitespace. Yo and ye remain distinct.
 - The seven single-letter clips still await the T13-O-n1 tutor recordings. T-AUDIO-2 has not started.
 - The source audio is recorded by a native speaker.

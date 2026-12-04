@@ -149,6 +149,7 @@ v2/ui/V2Screens.kt	v2-tutor	Compose test tag (Modifier.testTag / tag parameter);
 v2/ui/V2Screens.kt	v2-saved-note-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-saved-tutor-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-practice-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-practice-recommended	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-confusable	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-print-pairs	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-alphabet-recognition	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -188,6 +189,7 @@ v2/ui/V2TypedResponseInput.kt	$tag-submit	Compose test tag (Modifier.testTag / t
 v2/ui/V2TypedResponseInput.kt	$tag-retry	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-reveal	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-answer	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	unit-test:$unitNumber	storage, identity or route key; not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-prompt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-self-check	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-status	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -321,6 +323,7 @@ v2/curriculum/V2TypedResponse.kt	TYPED_TRANSLATION	enum or status identifier (st
 v2/curriculum/V2TypedResponse.kt	typed-answer-key	record, route, schema or rule identifier; not shown
 v2/curriculum/V2TypedResponse.kt	a2-21-owner-trim-v2	record, route, schema or rule identifier; not shown
 v2/curriculum/V2TypedResponse.kt	closed-typed-response-v2	record, route, schema or rule identifier; not shown
+v2/curriculum/V2TypedResponse.kt	closed-typed-response-v3	record, route, schema or rule identifier; not shown
 v2/curriculum/V2UnitTest.kt	SELF_CHECK	enum or status identifier (stored, compared or when label); not shown
 v2/curriculum/V2UnitTest.kt	unit-test	record, route, schema or rule identifier; not shown
 v2/notices/V2OfflineNotices.kt	licenses/$name	asset or file path

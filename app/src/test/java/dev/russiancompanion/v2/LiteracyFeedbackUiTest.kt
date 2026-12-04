@@ -29,14 +29,14 @@ class LiteracyFeedbackUiTest {
         val p = Unit8PresentFixtures.pack; val item = p.item(id)!!
         val located = p.units.flatMap { it.sessions }.first { session -> session.steps.any { it.kind == "CHECK" && id in it.itemIds } }
         val index = located.steps.indexOfFirst { it.kind == "CHECK" && id in it.itemIds }
-        val selected = mutableStateOf<Map<String, String>>(emptyMap())
+        val selected = mutableStateOf(selectionsBefore(p, located.steps[index], id))
         LocalStore.openInMemory(context).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = unit))
             compose.setContent {
                 V2SessionScreen(p, store.v2LearnerView(), located.id, index, false, selected.value,
                     emptySet(), emptySet(), emptyMap(), {}, { _, _ -> }, { itemId, value, stepId ->
                         store.v2RecordGovernedAttempt(prepareGovernedAttempt(p, itemId, value, PRESCRIBED_CHECK, stepId, "literacy-ui")!!)
-                        selected.value = mapOf(governedSelectionKey(stepId, itemId) to value); true
+                        selected.value = selected.value + (governedSelectionKey(stepId, itemId) to value); true
                     }, { _, _ -> }, { _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}, {}, { _, _ -> }, {})
             }
             val wrongs = item.options.filter { it != item.answer }

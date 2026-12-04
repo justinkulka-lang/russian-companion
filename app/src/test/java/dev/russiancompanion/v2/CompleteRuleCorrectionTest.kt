@@ -32,19 +32,26 @@ class CompleteRuleCorrectionTest {
                 currentSessionId = owner.first.id, currentStepIndex = owner.first.steps.indexOf(step)).verifiedResume(p))
             compose.setContent { V2App(store = store, pack = p, onRetryOpen = {}) }
             compose.onNodeWithTag("v2-continue").performClick()
-            // Multiple distinct questions can legitimately use the same Russian cue.
-            // Check every expected instance and its own prompt/options; selecting first()
-            // would hide a missing or duplicated question.
+            // RA-FIX A (D87a): questions sharing a cue are checked on their own screens.
             val cueItems=step.itemIds.mapNotNull { p.item(it) }.filter {
                 it.promptLetterRole=="CUE" && it.promptLetter==item.promptLetter
             }
             assertTrue(cueItems.any { it.id==item.id })
             val cue=hasTestTag("v2-prompt-letter") and hasText(item.promptLetter!!)
-            compose.onAllNodes(cue).assertCountEquals(cueItems.size)
-            cueItems.forEachIndexed { index,cued ->
-                compose.onAllNodes(cue)[index].performScrollTo().assertIsDisplayed()
-                compose.onNodeWithTag("v2-item-prompt-${cued.id}").performScrollTo().assertIsDisplayed().assertTextEquals(cued.prompt)
-                cued.options.forEach { option -> compose.onNodeWithTag("v2-option-${cued.id}-$option").performScrollTo().assertIsDisplayed() }
+            val last = step.itemIds.indexOf(cueItems.last().id)
+            for (index in 0..last) {
+                val current = p.item(step.itemIds[index])!!
+                if (current in cueItems) {
+                    compose.onAllNodes(cue).assertCountEquals(1)
+                    compose.onNode(cue).performScrollTo().assertIsDisplayed()
+                    compose.onNodeWithTag("v2-item-prompt-${current.id}").performScrollTo().assertTextEquals(current.prompt)
+                    current.options.forEach { option -> compose.onNodeWithTag("v2-option-${current.id}-$option").performScrollTo().assertIsDisplayed() }
+                }
+                if (index < last) {
+                    compose.onNodeWithTag("v2-option-${current.id}-${current.answer}").performScrollTo().performClick()
+                    compose.waitUntil(30_000) { compose.onAllNodesWithTag("v2-item-feedback-${current.id}").fetchSemanticsNodes().isNotEmpty() }
+                    compose.onNodeWithTag("v2-session-continue").performClick()
+                }
             }
         }
     }
