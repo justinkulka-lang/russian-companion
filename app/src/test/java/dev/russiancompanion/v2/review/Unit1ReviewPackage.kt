@@ -325,12 +325,16 @@ internal const val AUDIT_WAVE_TWO_LEARNER_VOICE_COMMIT = "58220254ddf5a4a19b61de
 // AF-1b CI fix 5 (FS18): accccaf0 -> dc560448 for Unit 17 verbatim clock readings.
 internal const val AUDIT_WAVE_ONE_UNIT17_CLOCK_COMMIT = "dc56044834b46326699ede70721d5326633014b3"
 
+// RA-FIX A (D56f): replace the five previous unit bindings with the exact disclosure-repair commit for the seven changed units.
+internal const val RA_FIX_ASSESSMENT_CURRICULUM_COMMIT = "8e649c2a8a0e32ce3dfa3fca753ecac343f5dae7"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber == 11) AUDIT_WAVE_TWO_UNIT11_COMMIT
+    if (unitNumber in setOf(1, 2, 4, 6, 19, 29, 30)) RA_FIX_ASSESSMENT_CURRICULUM_COMMIT
+    else if (unitNumber == 11) AUDIT_WAVE_TWO_UNIT11_COMMIT
     else if (unitNumber == 4 || unitNumber == 30) AUDIT_WAVE_TWO_LEARNER_VOICE_COMMIT
     else if (unitNumber in setOf(3, 5, 24, 25, 27, 29)) AUDIT_WAVE_TWO_CURRICULUM_COMMIT
     else if (unitNumber == 17) AUDIT_WAVE_ONE_UNIT17_CLOCK_COMMIT

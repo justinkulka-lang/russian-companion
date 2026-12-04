@@ -84,7 +84,8 @@ class Units2125SourceIntakeTest {
         // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
         // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
         // AF-1b (D78a, FS15): 9c77d059 -> 8c7f7f0a for corrected content and shared attribution.
-        19 to "8c7f7f0a357f774f7edfe34915683334851bc9249fecce5169d8b3274cbd8f43",
+        // RA-FIX A (D56f): 8c7f7f0a -> e8631146 after removing answer disclosure.
+        19 to "e863114678b859fabd4cf3a0943d78b7ee2605a1cc5e989ac209a125d01769da",
         // T17a: the shared ref-u1620-attribution notice (was 380eb131...).
         // T17g expectation change, old -> new: 68d42e6e -> e0876766 (Unit 20 column phrasings, D51b).
         // T17f-n1 expectation change, old -> new: e0876766 -> b61e9d0d (T17f-n1: u20-i-motion-3 names the shown sentence, D53f).

@@ -66,7 +66,8 @@ class Units2630SourceIntakeTest {
         // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
         // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
         // AF-1b (D78a, FS15): 9c77d059 -> 8c7f7f0a for corrected content and shared attribution.
-        19 to "8c7f7f0a357f774f7edfe34915683334851bc9249fecce5169d8b3274cbd8f43",
+        // RA-FIX A (D56f): 8c7f7f0a -> e8631146 after removing answer disclosure.
+        19 to "e863114678b859fabd4cf3a0943d78b7ee2605a1cc5e989ac209a125d01769da",
         // T17a: the shared ref-u1620-attribution notice (was 380eb131...).
         // T17g expectation change, old -> new: 68d42e6e -> e0876766 (Unit 20 column phrasings, D51b).
         // T17f-n1 expectation change, old -> new: e0876766 -> b61e9d0d (T17f-n1: u20-i-motion-3 names the shown sentence, D53f).
@@ -147,7 +148,8 @@ class Units2630SourceIntakeTest {
         28 to "364358a0fb0bf49ae7d3e621348c0dc983fa3a44b7a445900d6d98d43ffbddad",
         // AF-1b (FS06): bind Unit 29 event-order choices as content, preserving its structural mapping.
         // AF-2 / D56f: 6e6525b8 -> d1ec6312 for the corrected Unit 29 content.
-        29 to "d1ec63123f3cce7ec04ebc12ecc0e64846ab662f42266c1968db6730861dd4ba",
+        // RA-FIX A (D56f): d1ec6312 -> ff0196ed after removing answer disclosure.
+        29 to "ff0196ed7873bef3763861736d9f6d385c33be5ba4adacc1b11bb98dee038590",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
         // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
@@ -157,7 +159,8 @@ class Units2630SourceIntakeTest {
         // AF-1b (D78a, FS15): edad7ef2 -> b3e47552 for corrected content and shared attribution.
         // AF-2 / D56f: b3e47552 -> fa3c73d4 for the corrected Unit 30 content.
         // AF-2 / FS27: fa3c73d4 -> 477fe0e5 for the learner-facing direction.
-        30 to "477fe0e5a7d58f6cdbf673e6424f11b7ba2e8efbf0b1da7ff491d1aad0586e68",
+        // RA-FIX A (D56f): 477fe0e5 -> 132adf78 after removing answer disclosure.
+        30 to "132adf78d7e1ab5698d210074dd095f129ac122ed0b831c47744c93809a5310b",
     )
 
     private val preservedMappingDigests = mapOf(
