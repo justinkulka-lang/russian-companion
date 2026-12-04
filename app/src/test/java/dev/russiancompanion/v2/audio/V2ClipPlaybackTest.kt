@@ -30,17 +30,19 @@ class V2ClipPlaybackTest {
         val audio = TakeAudio(engine, context)
         val session = V2ClipSession(audio, model, saveTake = { true })
 
+        // UX-A (D85): old: new player per tap; new: shared player reused and reset.
         session.play(1.0f)
-        factory.created[0].complete()
+        val player = factory.created.single()
+        assertEquals(1.0f, player.appliedSpeed)
+        player.complete()
         session.play(0.75f)
-        factory.created[1].complete()
+        assertEquals(0.75f, player.appliedSpeed)
+        player.complete()
 
         val sourceAfter = context.assets.open(model).use { it.readBytes() }
         assertTrue(sourceBefore.contentEquals(sourceAfter))
         val cached = File(context.cacheDir, "models/${model.replace('/', '_')}")
         assertTrue(cached.readBytes().contentEquals(sourceBefore))
-        assertEquals(1.0f, factory.created[0].appliedSpeed)
-        assertEquals(0.75f, factory.created[1].appliedSpeed)
         assertTrue(session.modelHeard)
 
         assertTrue(session.recordStart())
@@ -48,17 +50,18 @@ class V2ClipPlaybackTest {
         assertNotNull(take)
         assertTrue(engine.recordingReadable(take!!))
         session.replay()
-        factory.created[2].complete()
+        player.complete()
         assertTrue(session.takeHeard)
-        assertTrue(factory.created[2].path!!.endsWith("v2-take.m4a"))
+        assertTrue(player.path!!.endsWith("v2-take.m4a"))
 
         session.compare(0.75f)
-        assertEquals(0.75f, factory.created[3].appliedSpeed)
-        factory.created[3].complete()
-        factory.created[4].complete()
+        assertEquals(0.75f, player.appliedSpeed)
+        player.complete()
+        player.complete()
         assertTrue(session.compared)
         assertTrue(session.takeHeard)
-        assertEquals(1.0f, factory.created[4].appliedSpeed)
+        assertEquals(1.0f, player.appliedSpeed)
+        assertEquals(1, factory.created.size)
         val sourceAfterCompare = context.assets.open(model).use { it.readBytes() }
         assertTrue(sourceBefore.contentEquals(sourceAfterCompare))
         assertTrue(cached.readBytes().contentEquals(sourceBefore))

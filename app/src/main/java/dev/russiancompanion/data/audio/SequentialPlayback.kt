@@ -1,5 +1,6 @@
 package dev.russiancompanion.data.audio
 
+import android.media.AudioAttributes
 import android.media.MediaPlayer
 
 internal fun interface PlaybackPlayerFactory {
@@ -7,140 +8,175 @@ internal fun interface PlaybackPlayerFactory {
 }
 
 internal interface PlaybackPlayer {
+    fun reset()
     fun setDataSource(path: String)
     fun setCompletionListener(listener: (() -> Unit)?)
     fun setErrorListener(listener: (() -> Unit)?)
-    fun prepare()
+    fun prepareAsync(onPrepared: () -> Unit)
     fun setSpeed(speed: Float)
     fun start()
+    fun pause()
     fun release()
 }
 
 internal class MediaPlaybackPlayer(
     private val player: MediaPlayer = MediaPlayer(),
 ) : PlaybackPlayer {
-    private var released: Boolean = false
+    override fun reset() {
+        player.reset()
+    }
 
     override fun setDataSource(path: String) {
+        player.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build(),
+        )
         player.setDataSource(path)
     }
 
     override fun setCompletionListener(listener: (() -> Unit)?) {
-        if (listener == null) {
-            player.setOnCompletionListener(null)
-        } else {
-            player.setOnCompletionListener { listener() }
-        }
+        player.setOnCompletionListener(listener?.let { callback -> MediaPlayer.OnCompletionListener { callback() } })
     }
 
     override fun setErrorListener(listener: (() -> Unit)?) {
-        if (listener == null) {
-            player.setOnErrorListener(null)
-        } else {
-            player.setOnErrorListener { _, _, _ ->
-                listener()
-                true
-            }
-        }
+        player.setOnErrorListener(listener?.let { callback ->
+            MediaPlayer.OnErrorListener { _, _, _ -> callback(); true }
+        })
     }
 
-    override fun prepare() {
-        player.prepare()
+    override fun prepareAsync(onPrepared: () -> Unit) {
+        player.setOnPreparedListener {
+            player.setOnPreparedListener(null)
+            onPrepared()
+        }
+        player.prepareAsync()
     }
 
     override fun setSpeed(speed: Float) {
-        if (speed != 1.0f) {
-            player.playbackParams = player.playbackParams.setSpeed(speed)
-        }
+        player.playbackParams = player.playbackParams.setSpeed(speed)
     }
 
-    override fun start() {
-        player.start()
-    }
-
-    override fun release() {
-        if (released) return
-        released = true
-        try {
-            player.setOnCompletionListener(null)
-            player.setOnErrorListener(null)
-            player.release()
-        } catch (_: Exception) {
-            // The player is already unusable.
-        }
-    }
+    override fun start() = player.start()
+    override fun pause() = player.pause()
+    override fun release() = player.release()
 }
 
-/**
- * Owns at most one player. A completion or error listener always detaches and
- * releases the exact instance that finished before invoking a callback that may
- * synchronously start the next player.
- */
+/** Owns a reusable player on the playback looper. Callbacks and timeouts belong to one attempt. */
 internal class SequentialPlayback(
-    private val factory: PlaybackPlayerFactory = PlaybackPlayerFactory { MediaPlaybackPlayer() },
+    private val factory: PlaybackPlayerFactory,
+    private val scheduleTimeout: (() -> Unit) -> (() -> Unit),
 ) {
+    private class Attempt(
+        val finished: (Boolean) -> Unit,
+        val interrupted: () -> Unit,
+    ) {
+        var started = false
+        var cancelTimeout: (() -> Unit)? = null
+    }
+
     private var player: PlaybackPlayer? = null
-    private var pendingFinished: ((Boolean) -> Unit)? = null
+    private var active: Attempt? = null
 
     fun play(
-        path: String, speed: Float, canStart: () -> Boolean,
-        onStarted: () -> Unit, onFinished: (Boolean) -> Unit,
+        path: String,
+        speed: Float,
+        canStart: () -> Boolean,
+        onStarted: () -> Unit,
+        onFinished: (Boolean) -> Unit,
+        onInterrupted: () -> Unit,
     ) {
-        retireCurrent(succeeded = false)
-        val created = try {
-            factory.create()
-        } catch (_: Exception) {
-            onFinished(false)
+        stop()
+        if (!canStart()) {
+            onInterrupted()
             return
         }
-        var callback: ((Boolean) -> Unit)? = onFinished
-        player = created
-        pendingFinished = onFinished
-        fun complete(succeeded: Boolean) {
-            created.setCompletionListener(null)
-            created.setErrorListener(null)
-            if (player === created) {
-                player = null
-            }
-            if (pendingFinished === onFinished) {
-                pendingFinished = null
-            }
-            created.release()
-            val toNotify = callback
-            callback = null
-            toNotify?.invoke(succeeded)
-        }
+        val attempt = Attempt(onFinished, onInterrupted)
+        active = attempt
         try {
-            created.setDataSource(path)
-            created.setCompletionListener { complete(true) }
-            created.setErrorListener { complete(false) }
-            created.prepare()
-            if (!canStart()) {
-                complete(false)
-                return
+            val current = player?.also { it.reset() } ?: factory.create().also { player = it }
+            current.setDataSource(path)
+            current.setCompletionListener {
+                if (active === attempt) finish(attempt, succeeded = true)
             }
-            created.setSpeed(speed)
-            created.start()
-            onStarted()
+            current.setErrorListener { fail(attempt) }
+            attempt.cancelTimeout = scheduleTimeout { fail(attempt) }
+            current.prepareAsync {
+                if (active === attempt && !attempt.started) {
+                    if (!canStart()) {
+                        stop()
+                    } else {
+                        try {
+                            attempt.cancelTimeout?.invoke()
+                            attempt.cancelTimeout = null
+                            current.setSpeed(speed)
+                            current.start()
+                            attempt.started = true
+                            onStarted()
+                        } catch (_: Exception) {
+                            fail(attempt)
+                        }
+                    }
+                }
+            }
         } catch (_: Exception) {
-            complete(false)
+            fail(attempt)
         }
+    }
+
+    fun pause() {
+        val attempt = active ?: return
+        if (attempt.started) {
+            if (runCatching { player?.pause() }.isFailure) releasePlayer()
+        } else {
+            resetPlayer()
+        }
+        interrupt(attempt)
     }
 
     fun stop() {
-        retireCurrent(succeeded = false)
+        val attempt = active ?: return
+        resetPlayer()
+        interrupt(attempt)
     }
 
-    private fun retireCurrent(succeeded: Boolean) {
-        val active = player
+    fun release() {
+        val attempt = active
+        releasePlayer()
+        if (attempt != null) interrupt(attempt)
+    }
+
+    private fun fail(attempt: Attempt) {
+        if (active !== attempt) return
+        releasePlayer()
+        finish(attempt, succeeded = false)
+    }
+
+    private fun finish(attempt: Attempt, succeeded: Boolean) {
+        deactivate(attempt)
+        attempt.finished(succeeded)
+    }
+
+    private fun interrupt(attempt: Attempt) {
+        deactivate(attempt)
+        attempt.interrupted()
+    }
+
+    private fun deactivate(attempt: Attempt) {
+        active = null
+        attempt.cancelTimeout?.invoke()
+        player?.setCompletionListener(null)
+        player?.setErrorListener(null)
+    }
+
+    private fun resetPlayer() {
+        if (runCatching { player?.reset() }.isFailure) releasePlayer()
+    }
+
+    private fun releasePlayer() {
+        val current = player
         player = null
-        val callback = pendingFinished
-        pendingFinished = null
-        if (active != null) {
-            active.setCompletionListener(null)
-            active.setErrorListener(null)
-            active.release()
-        }
-        callback?.invoke(succeeded)
+        runCatching { current?.release() }
     }
 }

@@ -3,6 +3,7 @@ package dev.russiancompanion.data.audio
 import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.os.Looper
 import android.media.AudioManager
 import androidx.test.core.app.ApplicationProvider
@@ -58,7 +59,7 @@ class AndroidPracticeAudioTest {
     }
 
     @Test
-    fun completingTheModelDoesNotReleaseTheRecordingPlayer() {
+    fun completingTheModelReusesThePlayerAndIgnoresRetiredCallbacks() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val factory = RecordingPlayerFactory()
         val audio = preparedAudio(context, factory)
@@ -70,31 +71,35 @@ class AndroidPracticeAudioTest {
         )
 
         driver.startOnce()
-        assertEquals(1, factory.created.size)
-        assertTrue(factory.created[0].started)
-        assertEquals(0.75f, factory.created[0].appliedSpeed)
+        val player = factory.created.single()
+        assertTrue(player.started)
+        assertEquals(0.75f, player.appliedSpeed)
+        val retiredCompletion = player.completionCallback!!
+        val retiredError = player.errorCallback!!
 
-        factory.created[0].complete()
-        assertEquals(2, factory.created.size)
-        assertTrue(factory.created[0].released)
-        assertFalse("the model listener must not release the recording player", factory.created[1].released)
-        assertTrue(factory.created[1].started)
-        assertEquals(1.0f, factory.created[1].appliedSpeed)
+        player.complete()
+        // UX-A (D85): two created players -> one reset and reused across the model and recording.
+        assertEquals(1, factory.created.size)
+        assertFalse(player.released)
+        assertTrue(player.started)
+        assertEquals(1.0f, player.appliedSpeed)
         assertEquals(AbSessionStatus.PLAYING_RECORDING, driver.session().status)
 
-        factory.created[0].complete()
-        factory.created[0].error()
-        assertFalse(factory.created[1].released)
-        assertEquals(1, factory.created[0].notifiedCount)
+        retiredCompletion()
+        retiredError()
+        assertFalse(player.released)
+        assertEquals(1, player.notifiedCount)
 
-        factory.created[1].complete()
-        assertTrue(factory.created[1].released)
+        player.complete()
+        assertFalse(player.released)
         assertEquals(1, driver.session().cyclesCompleted)
         assertFalse(driver.session().active)
+        audio.releaseForBackground()
+        assertTrue(player.released)
     }
 
     @Test
-    fun loopingRecordingCompletionDoesNotReleaseTheNextModelPlayer() {
+    fun loopingRecordingCompletionResetsTheSamePlayerForTheNextModel() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val factory = RecordingPlayerFactory()
         val audio = preparedAudio(context, factory)
@@ -106,13 +111,43 @@ class AndroidPracticeAudioTest {
         )
 
         driver.startLoop()
-        factory.created[0].complete()
-        factory.created[1].complete()
-        assertEquals(3, factory.created.size)
-        assertTrue(factory.created[1].released)
-        assertFalse(factory.created[2].released)
+        val player = factory.created.single()
+        val modelPath = player.path
+        player.complete()
+        assertEquals(File(context.filesDir, RECORDING_REF).absolutePath, player.path)
+        player.complete()
+        // UX-A (D85): three created players -> one, with the original model replayed after the take.
+        assertEquals(1, factory.created.size)
+        assertEquals(modelPath, player.path)
+        assertTrue(player.started)
+        assertFalse(player.released)
         assertEquals(AbSessionStatus.PLAYING_MODEL, driver.session().status)
         assertTrue(driver.session().looping)
+        audio.releaseForBackground()
+    }
+
+    @Test
+    fun disconnectBroadcastPausesPlaybackAndTheNextTapReusesThePlayer() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val factory = RecordingPlayerFactory()
+        val audio = preparedAudio(context, factory)
+        val results = mutableListOf<Boolean>()
+        audio.playModel(MODEL_REF) { results += it }
+        val player = factory.created.single()
+        assertTrue(player.started)
+
+        context.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(1, player.pauses)
+        assertEquals(listOf(false), results)
+        assertFalse(player.released)
+
+        audio.playModel(MODEL_REF) { results += it }
+        assertEquals(1, factory.created.size)
+        assertTrue(player.started)
+        player.complete()
+        assertEquals(listOf(false, true), results)
+        audio.releaseForBackground()
     }
 
     @Test
@@ -156,7 +191,10 @@ class AndroidPracticeAudioTest {
             }
         }
         val player = object : PlaybackPlayer by FakePlaybackPlayer() {
-            override fun prepare() { decoder.set(Thread.currentThread()) }
+            override fun prepareAsync(onPrepared: () -> Unit) {
+                decoder.set(Thread.currentThread())
+                onPrepared()
+            }
             override fun start() { started.countDown() }
         }
         val audio = AndroidPracticeAudio(observed, playerFactory = PlaybackPlayerFactory { player })
@@ -219,37 +257,62 @@ class AndroidPracticeAudioTest {
 
 internal class RecordingPlayerFactory : PlaybackPlayerFactory {
     var failPrepare = false
+    var deferPreparation = false
     val created = mutableListOf<FakePlaybackPlayer>()
 
     override fun create(): PlaybackPlayer {
-        return FakePlaybackPlayer().also { it.failPrepare = failPrepare; created += it }
+        return FakePlaybackPlayer().also {
+            it.failPrepare = failPrepare
+            it.deferPreparation = deferPreparation
+            created += it
+        }
     }
 }
 
 internal class FakePlaybackPlayer : PlaybackPlayer {
     var failPrepare = false
+    var deferPreparation = false
     var path: String? = null
     var appliedSpeed: Float = 1.0f
+    var starts: Int = 0
+        private set
     var started: Boolean = false
     var released: Boolean = false
     var notifiedCount: Int = 0
-    private var onComplete: (() -> Unit)? = null
-    private var onError: (() -> Unit)? = null
+    var pauses: Int = 0
+        private set
+    var completionCallback: (() -> Unit)? = null
+        private set
+    var errorCallback: (() -> Unit)? = null
+        private set
+    var preparedCallback: (() -> Unit)? = null
+        private set
+
+    override fun reset() {
+        check(!released)
+        path = null
+        started = false
+        appliedSpeed = 1.0f
+        completionCallback = null
+        errorCallback = null
+        preparedCallback = null
+    }
 
     override fun setDataSource(path: String) {
         this.path = path
     }
 
     override fun setCompletionListener(listener: (() -> Unit)?) {
-        onComplete = listener
+        completionCallback = listener
     }
 
     override fun setErrorListener(listener: (() -> Unit)?) {
-        onError = listener
+        errorCallback = listener
     }
 
-    override fun prepare() {
+    override fun prepareAsync(onPrepared: () -> Unit) {
         check(!failPrepare) { "Decoder could not prepare" }
+        if (deferPreparation) preparedCallback = onPrepared else onPrepared()
     }
 
     override fun setSpeed(speed: Float) {
@@ -257,23 +320,30 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
     }
 
     override fun start() {
+        starts++
         started = true
+    }
+
+    override fun pause() {
+        pauses++
+        started = false
     }
 
     override fun release() {
         released = true
-        onComplete = null
-        onError = null
+        completionCallback = null
+        errorCallback = null
+        preparedCallback = null
     }
 
     fun complete() {
-        val listener = onComplete ?: return
+        val listener = completionCallback ?: return
         notifiedCount += 1
         listener()
     }
 
     fun error() {
-        val listener = onError ?: return
+        val listener = errorCallback ?: return
         notifiedCount += 1
         listener()
     }

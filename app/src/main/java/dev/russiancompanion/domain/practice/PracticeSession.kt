@@ -21,15 +21,31 @@ internal interface PracticeAudio {
         speed: Float,
         onStarted: () -> Unit,
         onFinished: (Boolean) -> Unit,
+        onInterrupted: () -> Unit = { onFinished(false) },
     ) = onFinished(false)
 
     fun playRecording(localFileReference: String, onFinished: (Boolean) -> Unit)
+
+    fun playRecordingWithStatus(
+        localFileReference: String,
+        onStarted: () -> Unit,
+        onFinished: (Boolean) -> Unit,
+        onInterrupted: () -> Unit,
+    ) {
+        onStarted()
+        playRecording(localFileReference, onFinished)
+    }
 
     fun recordingBytes(localFileReference: String): Long? = null
 
     fun recordingDigest(localFileReference: String): String? = null
 
     fun stopPlayback()
+
+    fun endPanelSession() {
+        stopPlayback()
+        stopCapture(keep = false)
+    }
 
     fun releaseForBackground() {
         stopPlayback()
