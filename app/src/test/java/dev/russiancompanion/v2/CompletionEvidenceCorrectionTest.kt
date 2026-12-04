@@ -36,19 +36,30 @@ class CompletionEvidenceCorrectionTest {
 
     @Test fun hashCorrectRestoredUnsupportedCompletionIsHistoricalAndCannotUnlock() {
         val p=pack()
-        LocalStore.openInMemory(context()).use { source ->
-            source.v2CompleteUnit(6,"2026-10-12T19:00")
-            val bytes=ByteArrayOutputStream().also { writeStoreBackup(source,it,"dev.russiancompanion",p.packId,p.packVersion,"DARK") }.toByteArray()
-            val temp=File(context().cacheDir,"completion-restore-test").apply { mkdirs() }
-            val read=readGovernedBackup(bytes.inputStream(),"dev.russiancompanion",p.packId,p.packVersion,temp)
-            assertTrue("The archive hashes are valid; this is a semantic completion test",read is BackupReadResult.Valid)
-            LocalStore.openInMemory(context()).use { restored ->
-                assertEquals(GovernedReplaceOutcome.REPLACED,restoreStoreBackup(restored,(read as BackupReadResult.Valid).backup,temp))
-                val learner=restored.v2LearnerView()
-                assertTrue(6 in learner.completedUnitNumbers)
-                assertNotEquals(V2UnitState.COMPLETED,unitState(p,p.unit(6)!!,learner))
-                assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(7)!!,learner))
+        val ctx = context()
+        val databaseName = "historical-completion-${System.nanoTime()}.db"
+        val temp = kotlin.io.path.createTempDirectory(ctx.cacheDir.toPath(), "completion-restore").toFile()
+        try {
+            LocalStore.openInMemory(ctx).use { source ->
+                source.v2CompleteUnit(6, "2026-10-12T19:00")
+                val bytes = ByteArrayOutputStream().also {
+                    writeStoreBackup(source, it, "dev.russiancompanion", p.packId, p.packVersion, "DARK")
+                }.toByteArray()
+                val read = readGovernedBackup(bytes.inputStream(), "dev.russiancompanion", p.packId, p.packVersion, temp)
+                assertTrue("The archive hashes are valid; this is a semantic completion test", read is BackupReadResult.Valid)
+                // AF-1a: The restore has its own recording directory, as on a fresh install.
+                // Startup can clean abandoned replacement work in the live app directory concurrently.
+                LocalStore.openNamed(ctx, databaseName).use { restored ->
+                    assertEquals(GovernedReplaceOutcome.REPLACED, restoreStoreBackup(restored, (read as BackupReadResult.Valid).backup, temp))
+                    val learner = restored.v2LearnerView()
+                    assertTrue(6 in learner.completedUnitNumbers)
+                    assertNotEquals(V2UnitState.COMPLETED, unitState(p, p.unit(6)!!, learner))
+                    assertEquals(V2UnitState.LOCKED, unitState(p, p.unit(7)!!, learner))
+                }
             }
+        } finally {
+            ctx.deleteDatabase(databaseName)
+            File(ctx.filesDir, "recordings-$databaseName").deleteRecursively()
             temp.deleteRecursively()
         }
     }

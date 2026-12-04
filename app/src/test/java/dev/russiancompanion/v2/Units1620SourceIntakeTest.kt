@@ -1,11 +1,13 @@
 package dev.russiancompanion.v2
 
+import dev.russiancompanion.v2.curriculum.BatchARemainingSources
 import dev.russiancompanion.v2.curriculum.V2LearnerView
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2ProvenanceRecord
 import dev.russiancompanion.v2.curriculum.V2StartingPoint
 import dev.russiancompanion.v2.curriculum.V2Validator
 import dev.russiancompanion.v2.curriculum.advancementDecision
+import dev.russiancompanion.v2.curriculum.item
 import dev.russiancompanion.v2.curriculum.unit
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.review.governedMappingFacts
@@ -175,6 +177,28 @@ class Units1620SourceIntakeTest {
         assertEquals(0, pack.admissions.penguinProseAssets)
         assertEquals(0, pack.audioAssets.size)
         assertTrue(pack.provenanceRecords.any { it.unitNumber in setOf(18, 20) && it.shippedText.any { char -> char.code in 0x0400..0x04FF } })
+    }
+
+    // AF-1b CI fix 5 (FS18): whole-sentence gloss checks -> distinct clock-reading checks whose keys equal cited frozen text.
+    @Test
+    fun unitSeventeenClockChecksUseTheVerbatimReadingFromTheFrozenTable() {
+        val pack = pack()
+        val objective = pack.unit(17)!!.objectives.single { it.id == "obj-u17-quarter-hour" }
+        val required = (1..3).map { "u17-i-clock-reading-$it" }
+        val clockItems = listOf("u17-g-clock-reading-0") + required
+        assertEquals(required, objective.checkItemIds)
+        assertNull(pack.item("u17-g-quarter-hour-0"))
+        (1..3).forEach { assertNull(pack.item("u17-i-quarter-hour-$it")) }
+        for (id in clockItems) {
+            val item = pack.item(id)!!
+            val recordId = item.assessment!!.answerSourceIds.single()
+            val record = pack.provenanceRecords.single { it.itemId == recordId }
+            assertEquals(id, "Which English option gives the time in this example?", item.prompt)
+            assertEquals(id, item.answer, record.shippedText)
+            assertEquals(id, "pressbooks markup selection", record.transformation)
+            assertTrue(id, V2Validator.isFrozenSourceRecord(pack, record))
+            assertTrue(id, BatchARemainingSources.htmlVisible(record.originalSourceText).contains(item.answer))
+        }
     }
 
     @Test

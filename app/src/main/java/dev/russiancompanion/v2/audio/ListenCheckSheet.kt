@@ -41,6 +41,7 @@ internal fun ownerWordBindings(
     sheet: String,
     candidates: List<ListenCheckCandidate>,
     results: List<ListenCheckResult>,
+    decisionSheets: Map<ListenCheckResult, List<String>>,
 ): List<V2AudioVerificationRecord> {
     val matches = results.filter { it.decision == "MATCH" && it.verifier == "OWNER" && it.recordedAt.isNotBlank() }
         .groupBy { it.clipId to it.clipSha256 }
@@ -49,7 +50,8 @@ internal fun ownerWordBindings(
         if (decision?.text != clip.text || !isWordClip(clip.text)) return@flatMap emptyList()
         clip.uses.filter { it.targetKind in setOf("EXAMPLE", "ITEM") }.map { use ->
             V2AudioVerificationRecord(clip.clipId, clip.clipSha256, clip.text, use.unitNumber, use.targetKind,
-                use.targetId, OWNER_LISTEN_VERIFIED, decision.verifier, decision.recordedAt, sheet)
+                use.targetId, OWNER_LISTEN_VERIFIED, decision.verifier, decision.recordedAt,
+                decisionSheets[decision]?.let { if (sheet in it) sheet else it.firstOrNull() })
         }
     }
 }

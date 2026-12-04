@@ -68,7 +68,9 @@ class Unit27RemainingInstructionTest {
         }
         assertFalse(unit.objectives.single { it.id == "obj-u27-present-passive" }.gating)
         assertTrue(unit.objectives.single { it.id == "obj-u27-comprehension" }.gating)
-        assertEquals(listOf("u27-i-stress-2", "u27-i-stress-3", "u27-i-stress-4"), unit.objectives.single { it.id == "obj-u27-stress" }.checkItemIds)
+        // AF-1b / FS05: the English policy item is replaced by an independent first-syllable check.
+        assertNull(p.item("u27-i-stress-4"))
+        assertEquals(listOf("u27-i-stress-2", "u27-i-stress-3", "u27-i-stress-first"), unit.objectives.single { it.id == "obj-u27-stress" }.checkItemIds)
         assertEquals("DEVELOPMENT", unit.installState)
         assertEquals("CONTENT_COMPLETE_REVIEW_PENDING", unit.readiness)
     }

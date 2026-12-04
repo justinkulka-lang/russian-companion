@@ -15,6 +15,14 @@ internal interface PracticeAudio {
         playModel(localAudioReference, onFinished)
     }
 
+    fun playVerifiedModel(
+        localAudioReference: String,
+        sha256: String,
+        speed: Float,
+        onStarted: () -> Unit,
+        onFinished: (Boolean) -> Unit,
+    ) = onFinished(false)
+
     fun playRecording(localFileReference: String, onFinished: (Boolean) -> Unit)
 
     fun recordingBytes(localFileReference: String): Long? = null
@@ -36,6 +44,10 @@ internal interface PracticeAudio {
      * When [keep] is true and the file is readable, returns that file reference.
      */
     fun stopCapture(keep: Boolean): String?
+
+    /** Finish a capture and publish its reference only if persistence succeeds. */
+    fun saveCapture(persist: (String) -> Boolean): String? =
+        stopCapture(keep = true)?.takeIf { recordingReadable(it) && persist(it) }
 
     fun isCapturing(): Boolean = false
 }

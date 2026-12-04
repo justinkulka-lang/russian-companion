@@ -4,6 +4,16 @@ import android.content.Context
 import android.media.MediaRecorder
 import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.v2.audio.V2ClipSession
+import dev.russiancompanion.data.local.LocalStore
+import dev.russiancompanion.v2.backup.BackupReadResult
+import dev.russiancompanion.v2.backup.GovernedReplaceOutcome
+import dev.russiancompanion.v2.backup.readGovernedBackup
+import dev.russiancompanion.v2.backup.restoreStoreBackup
+import dev.russiancompanion.v2.backup.writeStoreBackup
+import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.curriculum.item
+import dev.russiancompanion.v2.curriculum.unit
+import java.io.ByteArrayOutputStream
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,8 +31,9 @@ class ProductionCaptureTest {
     @Test fun productionCaptureConfiguresRecorderKeepsReplacementAndReplaysTheLatestTake() {
         val probe = RecorderProbe(context)
         val players = RecordingPlayerFactory()
-        val audio = AndroidPracticeAudio(context, playerFactory = players, recorderFactory = probe::create)
-        val session = V2ClipSession(audio, "audio/model.ogg")
+        val audio = AndroidPracticeAudio(context, playerFactory = players, recorderFactory = probe::create,
+            dispatchPlayback = { it() }, dispatchResult = { it() })
+        val session = V2ClipSession(audio, "audio/model.ogg", saveTake = { true })
         assertTrue(session.recordStart())
         assertTrue(audio.isCapturing())
         assertNull(session.takeReference)
@@ -60,6 +71,63 @@ class ProductionCaptureTest {
         audio.releaseForBackground()
     }
 
+    @Test fun everySavedLessonTakeAndItsStepSurviveCleanRestore() {
+        val pack = V2PackLoader.parse(V2PackLoader.readAsset(context)!!)
+        val item = pack.item("u2-i-dictation")!!
+        val clip = item.dictationAudioAssetId!!
+        val step = pack.unit(2)!!.sessions.flatMap { it.steps }.single { item.id in it.itemIds }.id
+        val seed = LocalStore.readPackagedSeed(context)
+        val probe = RecorderProbe(context)
+        val audio = AndroidPracticeAudio(context, recorderFactory = probe::create)
+        val archive = ByteArrayOutputStream()
+        val contents = listOf(byteArrayOf(1, 2), byteArrayOf(3, 4, 5))
+        val refs = LocalStore.openInMemory(context).use { original ->
+            original.applySeed(seed)
+            var sequence = 0
+            val session = V2ClipSession(audio, "audio/$clip.ogg", saveTake = { reference ->
+                original.saveLessonRecording(step, clip, reference, "2026-12-02T18:00:0${++sequence}")
+                true
+            })
+            val saved = contents.map { bytes ->
+                assertTrue(session.recordStart())
+                probe.writeTake(bytes)
+                original.sweepOrphanRecordingFiles()
+                checkNotNull(session.recordStop())
+            }
+            val records = original.recordings()
+            assertEquals(saved, records.map { it.localFileReference })
+            assertFalse(records.first().markedForTutorReview)
+            original.setRecordingTutorReview(records.last().id, true)
+            session.release()
+            writeStoreBackup(original, archive, "dev.russiancompanion", pack.packId, pack.packVersion, "DARK")
+            saved
+        }
+        val isolatedName = "lesson-restore-${System.nanoTime()}.db"
+        val work = kotlin.io.path.createTempDirectory(context.cacheDir.toPath(), "lesson-restore").toFile()
+        try {
+            val input = readGovernedBackup(archive.toByteArray().inputStream(), "dev.russiancompanion",
+                pack.packId, pack.packVersion, work) as BackupReadResult.Valid
+            LocalStore.openNamed(context, isolatedName).use { fresh ->
+                fresh.applySeed(seed)
+                assertTrue(fresh.recordings().isEmpty())
+                assertEquals(GovernedReplaceOutcome.REPLACED, restoreStoreBackup(fresh, input.backup, work))
+                assertEquals(refs.last(), fresh.latestLessonRecording(step, clip))
+                val restored = fresh.recordings()
+                assertEquals(refs, restored.map { it.localFileReference })
+                assertEquals(listOf(step, step), restored.map { it.lessonStepId })
+                assertTrue(restored.last().markedForTutorReview)
+                for ((reference, bytes) in refs.zip(contents)) {
+                    assertArrayEquals(bytes, fresh.recordingFile(reference)!!.readBytes())
+                }
+                fresh.recordingDirectory()!!.deleteRecursively()
+            }
+        } finally {
+            context.deleteDatabase(isolatedName)
+            refs.forEach { File(context.filesDir, it).delete() }
+            work.deleteRecursively()
+        }
+    }
+
     @Test fun prepareAndStartFailuresReleaseThePartlyCreatedRecorderAndAllowRetry() {
         for (failure in listOf("prepare", "start")) {
             val probe = RecorderProbe(context).also { it.failure = failure }
@@ -81,7 +149,7 @@ class ProductionCaptureTest {
         for (failure in listOf("stop", "empty")) {
             val probe = RecorderProbe(context).also { it.failure = failure }
             val audio = AndroidPracticeAudio(context, recorderFactory = probe::create)
-            val session = V2ClipSession(audio, "audio/model.ogg")
+            val session = V2ClipSession(audio, "audio/model.ogg", saveTake = { true })
             assertTrue(session.recordStart())
             probe.writeTake(if (failure == "empty") byteArrayOf() else byteArrayOf(1, 2))
             val failed = probe.output()

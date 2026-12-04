@@ -1,0 +1,116 @@
+[
+  {
+    "id": "u30-i-dictionary-4",
+    "kind": "CONTRAST_SELECTION",
+    "language": "en",
+    "prompt": "The headword shown is a noun. Which English statement follows?",
+    "promptLetter": "стол",
+    "options": [
+      "a part-of-speech label does not state the furniture sense",
+      "table",
+      "stand"
+    ],
+    "answer": "a part-of-speech label does not state the furniture sense",
+    "feedback": "a part-of-speech label does not state the furniture sense The cue alone does not state the sense.",
+    "objectiveId": "obj-u30-dictionary",
+    "sourceId": "src-original-research-synthesis",
+    "reviewStatus": "IMPLEMENTED_PENDING_FINAL_AUDIT",
+    "containsGeneratedRussian": false,
+    "distractorRationales": [
+      "",
+      "table belongs to the furniture noun sense, not this standing reading.",
+      "stand belongs to the standing verb sense, not this furniture reading."
+    ],
+    "assessment": {
+      "testedFeature": "POS_LABEL_INSUFFICIENT",
+      "evidenceMode": "STATED_APPLICATION",
+      "contrastSetId": "u30-i-dictionary-4",
+      "cueLanguage": "ru",
+      "independent": true,
+      "answerSourceIds": [
+        "prov-obj-u30-dictionary-11"
+      ],
+      "distractorSourceIds": [
+        "",
+        "prov-obj-u30-dictionary-7",
+        "prov-obj-u30-dictionary-9"
+      ],
+      "distractorDifference": [
+        "",
+        "table belongs to the furniture noun sense, not this standing reading.",
+        "stand belongs to the standing verb sense, not this furniture reading."
+      ],
+      "whyAnswerDemonstratesObjective": "a part-of-speech label does not state the furniture sense The cue alone does not state the sense.",
+      "contrastMembers": [
+        "a part-of-speech label does not state the furniture sense",
+        "table",
+        "stand"
+      ],
+      "relationKind": "STATED_APPLICATION",
+      "relationParticipantIds": [
+        "prov-obj-u30-dictionary-32",
+        "prov-obj-u30-dictionary-11",
+        "prov-obj-u30-dictionary-7",
+        "prov-obj-u30-dictionary-9"
+      ],
+      "responseKind": "ENGLISH_CLASSIFICATION"
+    }
+  },
+  {
+    "id": "u30-i-dictionary-5",
+    "kind": "CONTRAST_SELECTION",
+    "language": "en",
+    "prompt": "Which English reading follows when only a row of forms is shown?",
+    "promptLetter": "стол, стола, столу, столом, столе",
+    "options": [
+      "a row of forms does not state the furniture sense",
+      "table",
+      "stand"
+    ],
+    "answer": "a row of forms does not state the furniture sense",
+    "feedback": "a row of forms does not state the furniture sense The cue alone does not state the sense.",
+    "objectiveId": "obj-u30-dictionary",
+    "sourceId": "src-original-research-synthesis",
+    "reviewStatus": "IMPLEMENTED_PENDING_FINAL_AUDIT",
+    "containsGeneratedRussian": false,
+    "distractorRationales": [
+      "",
+      "table belongs to the furniture noun sense, not this standing reading.",
+      "stand belongs to the standing verb sense, not this furniture reading."
+    ],
+    "assessment": {
+      "testedFeature": "FORMS_ROW_INSUFFICIENT",
+      "evidenceMode": "STATED_APPLICATION",
+      "contrastSetId": "u30-i-dictionary-5",
+      "cueLanguage": "ru",
+      "independent": true,
+      "answerSourceIds": [
+        "prov-obj-u30-dictionary-t19e-53f4d0f9f0a8"
+      ],
+      "distractorSourceIds": [
+        "",
+        "prov-obj-u30-dictionary-7",
+        "prov-obj-u30-dictionary-9"
+      ],
+      "distractorDifference": [
+        "",
+        "table belongs to the furniture noun sense, not this standing reading.",
+        "stand belongs to the standing verb sense, not this furniture reading."
+      ],
+      "whyAnswerDemonstratesObjective": "a row of forms does not state the furniture sense The cue alone does not state the sense.",
+      "contrastMembers": [
+        "a row of forms does not state the furniture sense",
+        "table",
+        "stand"
+      ],
+      "relationKind": "STATED_APPLICATION",
+      "relationParticipantIds": [
+        "prov-obj-u30-dictionary-35",
+        "prov-obj-u30-dictionary-t19e-53f4d0f9f0a8",
+        "prov-obj-u30-dictionary-7",
+        "prov-obj-u30-dictionary-9"
+      ],
+      "responseKind": "ENGLISH_CLASSIFICATION"
+    }
+  }
+]

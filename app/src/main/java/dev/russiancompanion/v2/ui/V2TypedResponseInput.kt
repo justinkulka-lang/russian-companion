@@ -56,7 +56,6 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
     }
     if (available && revealed && !item.isDictation()) {
         Text("Answer: ${item.typedAnswerKey!!.acceptedAnswers.first()}", Modifier.semantics { testTag = "$tag-answer" })
-        Text("Answers submitted after revealing do not earn first-attempt credit.", Modifier.semantics { testTag = "$tag-first-attempt" })
     }
-    if (!available) V2Status("Answer checking is unavailable for this item.")
+    if (playbackAvailable && !available) V2Status("Answer checking is unavailable for this item.")
 }

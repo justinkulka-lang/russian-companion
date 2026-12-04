@@ -162,14 +162,27 @@ class V2RebuildTest {
             File(assets, "content/audio-verification.json").readText(),
         )
         val audio = VerifiedWordAudio(registry, pack, loadCatalogClips(assets).associateBy { it.id })
-        fun hasCue(item: V2CheckItem): Boolean = !item.promptLetter.isNullOrBlank() ||
-            (item.kind == "TYPED_DICTATION" && audio.dictation(item) != null)
+        // AF-1b (FS04): cue field -> distinct English prompt for the nine named Unit 29 typed forms.
+        // T14-A1 (D82a): cue field or verified clip -> verified clip required for every dictation.
+        val unit29PromptCues = (0..8).map { "u29-i-type-$it" }.toSet()
+        fun hasCue(item: V2CheckItem): Boolean = when {
+            item.kind == "TYPED_DICTATION" -> audio.dictation(item) != null
+            item.id in unit29PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u29-bookish-note" ->
+                item.prompt.isNotBlank()
+            else -> !item.promptLetter.isNullOrBlank()
+        }
         val missingCues = pack.items.filterNot(::hasCue)
         assertTrue(missingCues.joinToString { it.id }, missingCues.isEmpty())
+        val promptedForms = pack.items.filter { it.id in unit29PromptCues }
+        assertEquals(unit29PromptCues, promptedForms.map { it.id }.toSet())
+        assertEquals(unit29PromptCues.size, promptedForms.map { it.prompt }.distinct().size)
+        assertTrue(promptedForms.all { it.promptLetter.isNullOrBlank() && it.answer !in it.prompt })
+        assertFalse(hasCue(promptedForms.first().copy(prompt = "")))
 
         val dictation = pack.items.single { it.id == "u6-i-dictation" }
         assertFalse(hasCue(dictation.copy(dictationAudioAssetId = null, dictationClipSha256 = null)))
         assertFalse(hasCue(dictation.copy(dictationClipSha256 = "0".repeat(64))))
+        assertFalse(hasCue(dictation.copy(dictationClipSha256 = "0".repeat(64), promptLetter = "Audio cue")))
         assertFalse(hasCue(dictation.copy(kind = "TYPED_FORM")))
         assertTrue(pack.references.all { it.classification.isNotBlank() })
         assertEquals("LINGUISTIC_INSTRUCTION", pack.references.first { it.id == "ref-stress" }.classification)
@@ -958,7 +971,8 @@ class V2RebuildTest {
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
-        assertEquals("839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7", V2Validator.unitContentReviewDigest(pack, 3))
+        // AF-2 (FS08): 839bfe2f -> 94164f1e after revising Unit 3 distractor rationales and the AF-1b attribution.
+        assertEquals("94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a", V2Validator.unitContentReviewDigest(pack, 3))
         val seed = File(repo(), "app/src/main/assets/content/v2-curriculum.json").readText()
         assertFalse(seed.contains("The New Penguin Russian Course"))
         assertEquals(0, pack.admissions.penguinProseAssets)

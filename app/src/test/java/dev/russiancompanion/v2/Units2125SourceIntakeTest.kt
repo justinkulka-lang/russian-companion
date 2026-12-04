@@ -53,7 +53,9 @@ class Units2125SourceIntakeTest {
         // T17g expectation change, old -> new: 81f65bc5 -> c5166e9b (Unit 3 binder task own-table wording (column lint)).
         // T14-A1 (D82a): c5166e9b -> cbb66b25 after required dictation.
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
-        3 to "839bfe2f0c4ade09f5c4659a3a7c83a62762fb17f9826d9f85dd3657f06797a7",
+        // AF-1b (D78a, FS15): 839bfe2f -> 83a04c17 for corrected content and shared attribution.
+        // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
+        3 to "94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
@@ -62,25 +64,33 @@ class Units2125SourceIntakeTest {
         // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
         // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
         // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
-        16 to "c1715357fcc6c710fd7a9f6ae670cd5ddf10272e302a545b3547586d26f5daab",
+        // AF-1b (D78a, FS15): c1715357 -> fb9b239d for corrected content and shared attribution.
+        16 to "fb9b239d0ab0e9d032c02ba243a3b41fd4f49aea6b23fda5a92701dac4777b61",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
         // T-VAL-1b-2 (D80): 197ee50a -> 2360ec49 after the frozen bindings.
         // T14-A1 (D82a): 2360ec49 -> a4d47a9e after required dictation.
         // T14-A1 (D82a): a4d47a9e -> 9f3120b9 after refreshing dictation feedback.
-        17 to "9f3120b92d469ca6841f8baf92883eb03e0b6d6220f05bc297ad4c0435c09810", // T17b: Unit 17 content (was 2b8138570602b6022e7230f7ef786d6f61dfaaa3f6ceba7e6603f90ebae425e3) // T16c-n2 (was b48912f2...)
+        // AF-1b (D78a, FS15): 9f3120b9 -> 78d721f2 for corrected content and shared attribution.
+        // AF-1b / D70: 78d721f2 -> ddcd814c for complete teaching and evidence.
+        // AF-1b / FS18: ddcd814c -> 33aeab02 with retained fact markers.
+        // AF-1b CI fix 5 (FS18): 33aeab02 -> 5806dd83 after restoring verbatim clock readings.
+        17 to "5806dd83fd1a667b9678021024be45b24db3bd23962da2c672d959f0d946fa5f",
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
-        18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
+        // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
+        18 to "7c01891ccff53132db7fb2d00e691a90f8d0e4869977b6ce5fe41289e5e27668",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
         // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
         // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
-        19 to "9c77d05953d64aea7ae4fd4d047501542f9fb6237a9eb3fa90f39e4a20ab79b8",
+        // AF-1b (D78a, FS15): 9c77d059 -> 8c7f7f0a for corrected content and shared attribution.
+        19 to "8c7f7f0a357f774f7edfe34915683334851bc9249fecce5169d8b3274cbd8f43",
         // T17a: the shared ref-u1620-attribution notice (was 380eb131...).
         // T17g expectation change, old -> new: 68d42e6e -> e0876766 (Unit 20 column phrasings, D51b).
         // T17f-n1 expectation change, old -> new: e0876766 -> b61e9d0d (T17f-n1: u20-i-motion-3 names the shown sentence, D53f).
         // T-VAL-1b-2 (D80): b61e9d0d -> 181d9f69 after the frozen bindings.
-        20 to "181d9f69a2462cd37b21a2afcf9adb171796dc054a8a4811115ec6c49103bd53", // T17e: Unit 20 content (was cd1ef77d...)
+        // AF-1b (D78a, FS15): 181d9f69 -> e820bdc2 for corrected content and shared attribution.
+        20 to "e820bdc2540fbb250a40b24c2fc053f2b1594d52f6245f798778f5ac8608b28c", // T17e: Unit 20 content (was cd1ef77d...)
     )
 
     private val preservedMappingDigests = mapOf(

@@ -2057,7 +2057,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-g-clock-reading-0"
   },
   {
    "entry": "U17-E124",
@@ -2083,7 +2084,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-g-clock-reading-0"
   },
   {
    "entry": "U17-E125",
@@ -2109,7 +2111,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives a time on the hour.\" (was \"15 – quarter of the eighth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives a time on the hour.\" (was \"15 – quarter of the eighth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-g-clock-reading-0"
   },
   {
    "entry": "U17-E126",
@@ -2135,7 +2138,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"30 – half of the fifth hour counts half of the hour in progress; the shown sentence gives a time on the hour.\" (was \"30 – half of the fifth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"30 – half of the fifth hour counts half of the hour in progress; the shown sentence gives a time on the hour.\" (was \"30 – half of the fifth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-g-clock-reading-0"
   },
   {
    "entry": "U17-E127",
@@ -2575,7 +2579,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-1"
   },
   {
    "entry": "U17-E145",
@@ -2600,7 +2605,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-1"
   },
   {
    "entry": "U17-E146",
@@ -2626,7 +2632,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-1"
   },
   {
    "entry": "U17-E147",
@@ -2652,7 +2659,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"00 is a time on the hour; the shown sentence gives a quarter of the eighth hour.\" (was \"00 is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"00 is a time on the hour; the shown sentence gives a quarter of the eighth hour.\" (was \"00 is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-i-clock-reading-1"
   },
   {
    "entry": "U17-E148",
@@ -2678,7 +2686,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"30 – half of the fifth hour counts half of the hour in progress; the shown sentence gives a quarter of the eighth hour.\" (was \"30 – half of the fifth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"30 – half of the fifth hour counts half of the hour in progress; the shown sentence gives a quarter of the eighth hour.\" (was \"30 – half of the fifth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-i-clock-reading-1"
   },
   {
    "entry": "U17-E149",
@@ -2703,7 +2712,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-2"
   },
   {
    "entry": "U17-E150",
@@ -2728,7 +2738,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-2"
   },
   {
    "entry": "U17-E151",
@@ -2754,7 +2765,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-2"
   },
   {
    "entry": "U17-E152",
@@ -2780,7 +2792,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"00 is a time on the hour; the shown sentence gives half of the fifth hour.\" (was \"00 is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"00 is a time on the hour; the shown sentence gives half of the fifth hour.\" (was \"00 is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-i-clock-reading-2"
   },
   {
    "entry": "U17-E153",
@@ -2806,7 +2819,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives half of the fifth hour.\" (was \"15 – quarter of the eighth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives half of the fifth hour.\" (was \"15 – quarter of the eighth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-i-clock-reading-2"
   },
   {
    "entry": "U17-E154",
@@ -2831,7 +2845,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-3"
   },
   {
    "entry": "U17-E155",
@@ -2856,7 +2871,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-3"
   },
   {
    "entry": "U17-E156",
@@ -2882,7 +2898,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records.",
+   "currentOwnerId": "u17-i-clock-reading-3"
   },
   {
    "entry": "U17-E157",
@@ -2908,7 +2925,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"00 is a time on the hour; the shown sentence gives 3 without a quarter.\" (was \"00 is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"00 is a time on the hour; the shown sentence gives 3 without a quarter.\" (was \"00 is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-i-clock-reading-3"
   },
   {
    "entry": "U17-E158",
@@ -2934,7 +2952,8 @@
     "prov-t17b-u17-t180-quarter-hour",
     "prov-t17b-u17-t182-quarter-hour"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives 3 without a quarter.\" (was \"15 – quarter of the eighth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives 3 without a quarter.\" (was \"15 – quarter of the eighth hour is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records.",
+   "currentOwnerId": "u17-i-clock-reading-3"
   },
   {
    "entry": "U17-E159",
@@ -5677,7 +5696,7 @@
    ]
   },
   {
-   "ownerId": "u17-g-quarter-hour-0",
+   "ownerId": "u17-g-clock-reading-0",
    "sentence": "corresponds to 18.",
    "evidence": [
     {
@@ -5753,7 +5772,7 @@
    ]
   },
   {
-   "ownerId": "u17-g-quarter-hour-0",
+   "ownerId": "u17-g-clock-reading-0",
    "sentence": "Interpret the whole event-time expression in context; a bare hour alone does not specify AM or PM.",
    "evidence": [
     {
@@ -5829,7 +5848,7 @@
    ]
   },
   {
-   "ownerId": "u17-g-quarter-hour-0",
+   "ownerId": "u17-g-clock-reading-0",
    "sentence": "15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives a time on the hour.",
    "evidence": [
     {
@@ -5905,7 +5924,7 @@
    ]
   },
   {
-   "ownerId": "u17-g-quarter-hour-0",
+   "ownerId": "u17-g-clock-reading-0",
    "sentence": "30 – half of the fifth hour counts half of the hour in progress; the shown sentence gives a time on the hour.",
    "evidence": [
     {
@@ -5981,7 +6000,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-1",
+   "ownerId": "u17-i-clock-reading-1",
    "sentence": "corresponds to 7.",
    "evidence": [
     {
@@ -6057,7 +6076,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-1",
+   "ownerId": "u17-i-clock-reading-1",
    "sentence": "15 – quarter of the eighth hour.",
    "evidence": [
     {
@@ -6133,7 +6152,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-1",
+   "ownerId": "u17-i-clock-reading-1",
    "sentence": "Interpret the whole event-time expression in context; a bare hour alone does not specify AM or PM.",
    "evidence": [
     {
@@ -6209,7 +6228,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-1",
+   "ownerId": "u17-i-clock-reading-1",
    "sentence": "00 is a time on the hour; the shown sentence gives a quarter of the eighth hour.",
    "evidence": [
     {
@@ -6285,7 +6304,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-1",
+   "ownerId": "u17-i-clock-reading-1",
    "sentence": "30 – half of the fifth hour counts half of the hour in progress; the shown sentence gives a quarter of the eighth hour.",
    "evidence": [
     {
@@ -6361,7 +6380,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-2",
+   "ownerId": "u17-i-clock-reading-2",
    "sentence": "corresponds to 4.",
    "evidence": [
     {
@@ -6437,7 +6456,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-2",
+   "ownerId": "u17-i-clock-reading-2",
    "sentence": "30 – half of the fifth hour.",
    "evidence": [
     {
@@ -6513,7 +6532,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-2",
+   "ownerId": "u17-i-clock-reading-2",
    "sentence": "Interpret the whole event-time expression in context; a bare hour alone does not specify AM or PM.",
    "evidence": [
     {
@@ -6589,7 +6608,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-2",
+   "ownerId": "u17-i-clock-reading-2",
    "sentence": "00 is a time on the hour; the shown sentence gives half of the fifth hour.",
    "evidence": [
     {
@@ -6665,7 +6684,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-2",
+   "ownerId": "u17-i-clock-reading-2",
    "sentence": "15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives half of the fifth hour.",
    "evidence": [
     {
@@ -6741,7 +6760,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-3",
+   "ownerId": "u17-i-clock-reading-3",
    "sentence": "corresponds to 2.",
    "evidence": [
     {
@@ -6817,7 +6836,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-3",
+   "ownerId": "u17-i-clock-reading-3",
    "sentence": "45 – 3 without a quarter.",
    "evidence": [
     {
@@ -6893,7 +6912,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-3",
+   "ownerId": "u17-i-clock-reading-3",
    "sentence": "Interpret the whole event-time expression in context; a bare hour alone does not specify AM or PM.",
    "evidence": [
     {
@@ -6969,7 +6988,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-3",
+   "ownerId": "u17-i-clock-reading-3",
    "sentence": "00 is a time on the hour; the shown sentence gives 3 without a quarter.",
    "evidence": [
     {
@@ -7045,7 +7064,7 @@
    ]
   },
   {
-   "ownerId": "u17-i-quarter-hour-3",
+   "ownerId": "u17-i-clock-reading-3",
    "sentence": "15 – quarter of the eighth hour counts a quarter into the hour in progress; the shown sentence gives 3 without a quarter.",
    "evidence": [
     {

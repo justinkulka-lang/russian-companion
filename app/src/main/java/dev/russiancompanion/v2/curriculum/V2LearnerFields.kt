@@ -6,8 +6,8 @@ package dev.russiancompanion.v2.curriculum
  * given its field kind, and attributed to the unit that shows it.
  *
  * The set is every pack field the app renders to a learner (RENDERED, with the UI file and expression that renders it;
- * V2LearnerFieldsTest derives the rendered fields from the UI code and checks them against this table), plus the two
- * unit field the owner directed to keep scanning although no screen renders it now (DECLARED_NOT_RENDERED). T15h (D25e) adds
+ * V2LearnerFieldsTest derives the rendered fields from the UI code and checks them against this table), plus the fields
+ * still scanned when no screen renders them (DECLARED_NOT_RENDERED). T15h (D25e) adds
  * step.kind, reference.reviewStatus and the offline notice fields, and declares shortLabel rendered.
  *
  * Attribution: unit fields, binder and tutor tasks, objectives, sessions and steps to their unit; every item to its
@@ -55,8 +55,7 @@ internal object V2LearnerFields {
         "letter.group" to ("V2Screens.kt" to "letter.group"),
         "letter.latinLookalike" to ("V2Screens.kt" to "letter.latinLookalike"),
         // T15h (D25e): the offline notices (V2OfflineNotices.sourceNotice -> V2Screens notices list) show each pack source's
-        // ID, title, licence, attribution and modification, and its provenance records' licence URLs and share-alike text.
-        "notice.sourceId" to ("V2Screens.kt" to "source.id"),
+        // title, licence, attribution and modification, and its provenance records' licence URLs and share-alike text.
         "notice.title" to ("V2Screens.kt" to "source.creatorOrProject"),
         "notice.license" to ("V2Screens.kt" to "source.license"),
         "notice.attribution" to ("V2Screens.kt" to "source.attribution"),
@@ -76,7 +75,8 @@ internal object V2LearnerFields {
     // for it (V2ReviewStatusLabels). The field stays scanned here (was RENDERED via V2Screens.kt entry.reviewStatus).
     // T16c-n2 (owner decisions D37a/D37b): the step status line shows a plain label for the step kind (stepStatus), not the raw
     // value, so step.kind moves from RENDERED to declared-but-scanned (it is still scanned).
-    val DECLARED_NOT_RENDERED: Set<String> = setOf("unit.topicSummary", "item.answer", "reference.reviewStatus", "step.kind")
+    // AF-1b (FS15): attribution IDs are list keys. Their text stays in the scan.
+    val DECLARED_NOT_RENDERED: Set<String> = setOf("unit.topicSummary", "item.answer", "reference.reviewStatus", "step.kind", "notice.sourceId")
 
     val KINDS: Set<String> get() = RENDERED.keys + DECLARED_NOT_RENDERED
 

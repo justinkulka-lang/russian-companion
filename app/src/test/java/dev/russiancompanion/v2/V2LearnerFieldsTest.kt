@@ -217,7 +217,8 @@ class V2LearnerFieldsTest {
                     val local = Regex("val ${Regex.escape(expr.trim())} = ([\\s\\S]*?)\\n    (?:val|return)").find(builder)?.groupValues?.get(1).orEmpty()
                     val used = Regex("\\b(\\w+)\\.isNotEmpty\\(\\)|\\b(\\w+)\\.joinToString").findAll(local).flatMap { it.groupValues.drop(1) }.filter { it.isNotEmpty() }
                     val chain = local + used.joinToString("\n") { v -> Regex("val $v = (.*)").find(builder)?.groupValues?.get(1).orEmpty() }
-                    Regex("\\bit\\.(\\w+)").findAll(chain).map { it.groupValues[1] }.filter { it in textProperties(V2ProvenanceRecord::class.java) }.forEach {
+                    // AF-1b (FS15): all property reads -> value reads here. The source-ID comparison selects records for the notice.
+                    Regex("\\bit\\.(\\w+)\\b(?!\\s*[!=]=)").findAll(chain).map { it.groupValues[1] }.filter { it in textProperties(V2ProvenanceRecord::class.java) }.forEach {
                         derived += when (it) { "licenseUrl" -> "notice.licenseUrl"; "shareAlikeTreatment" -> "notice.shareAlike"; else -> "notice.$it" }
                     }
                 }
@@ -242,12 +243,17 @@ class V2LearnerFieldsTest {
         assertFalse("unit.topicSummary" in renderedByDataflow(mapOf("Probe.kt" to probe)))
         val shown = "@Composable\ninternal fun ProbeScreen(unit: V2Unit) {\n    Text(probeLabel(unit))\n}\ninternal fun probeLabel(unit: V2Unit): String = \"About: \${unit.topicSummary}\"\n"
         assertTrue("unit.topicSummary" in renderedByDataflow(mapOf("Probe.kt" to shown)))
+        val spoken = "@Composable\ninternal fun ProbeScreen(unit: V2Unit) {\n    V2LearnerText(unit.topicSummary)\n}\n"
+        assertTrue("unit.topicSummary" in renderedByDataflow(mapOf("Probe.kt" to spoken)))
+        val sourceIdShown = ui.getValue("V2Screens.kt").replace("Text(source.attribution)", "Text(source.id)\n                Text(source.attribution)")
+        assertTrue("notice.sourceId" in renderedByDataflow(mapOf("V2Screens.kt" to sourceIdShown)))
         // 3. The shared set is the rendered set plus the declared, scanned fields no screen renders; nothing else.
         // T16-n2 (D31b): reference.reviewStatus is shown only through its plain label, so it moves from RENDERED to the
         // declared, scanned set (was setOf("unit.topicSummary", "item.answer")).
         // T16c-n2 (D37a/D37b): step.kind is no longer rendered raw (stepStatus shows a plain label); it stays scanned as a declared
         // field (was: the first three only, with step.kind in RENDERED).
-        assertEquals(setOf("unit.topicSummary", "item.answer", "reference.reviewStatus", "step.kind"), V2LearnerFields.DECLARED_NOT_RENDERED)
+        // AF-1b (FS15): notice.sourceId rendered -> declared and scanned after the attribution screen drops the visible ID.
+        assertEquals(setOf("unit.topicSummary", "item.answer", "reference.reviewStatus", "step.kind", "notice.sourceId"), V2LearnerFields.DECLARED_NOT_RENDERED)
         assertTrue(V2LearnerFields.DECLARED_NOT_RENDERED.none { it in renderedByDataflow() })
         // Every kind the shared set emits for the current pack is declared; step.unavailableReason has no value in the
         // current pack, and the regression below shows it is scanned. T15i (WC011): the Units 6-10 binder tasks give

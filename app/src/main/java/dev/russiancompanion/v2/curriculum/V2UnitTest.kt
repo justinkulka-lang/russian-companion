@@ -101,6 +101,9 @@ internal fun unitTestAttemptCurrent(pack: V2CurriculumPack, attempt: V2UnitTestA
         attempt.itemIds == plan.itemIds && attempt.passMarkPercent == plan.passMarkPercent
 }
 
+internal fun unitTestPresentedOptions(item: V2CheckItem, unitNumber: Int): List<String> =
+    presentedOptions(item, canonicalParts(listOf("unit-test", unitNumber.toString())))
+
 /** Scores every answered index against the current reviewed items; unanswered items count as wrong. */
 internal fun scoreUnitTest(pack: V2CurriculumPack, attempt: V2UnitTestAttempt): Int =
     attempt.itemIds.indices.count { index ->

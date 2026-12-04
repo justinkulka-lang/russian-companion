@@ -38,12 +38,12 @@ internal fun typedResponseRuleDigest(): String = reviewHash(canonicalParts(listO
 )))
 
 /** Only A2-21's three permitted changes; preserve every other character. */
-internal fun normalizeTypedResponse(value: String): String {
+internal fun normalizeTypedResponse(value: String, keepStress: Boolean = false): String {
     val text = buildString {
         value.forEach { c ->
             // Unicode scalar operations on the entered response, not authored curriculum text.
             when (c.code) {
-                0x0301 -> Unit
+                0x0301 -> if (keepStress) append(c) else Unit
                 0x0401 -> append(0x0415.toChar())
                 0x0451 -> append(0x0435.toChar())
                 else -> append(c)
@@ -100,6 +100,13 @@ internal fun scoreCheckedResponse(item: V2CheckItem, response: String): Boolean?
         return response == item.answer
     }
     if (typedItemDefects(item).isNotEmpty()) return null
-    val submitted = normalizeTypedResponse(response.trim())
-    return item.typedAnswerKey!!.acceptedAnswers.any { normalizeTypedResponse(it) == submitted }
+    val input = response.trim()
+    val plain = normalizeTypedResponse(input)
+    val matchingSpelling = item.typedAnswerKey!!.acceptedAnswers.filter { normalizeTypedResponse(it) == plain }
+    if ('\u0301' !in input) return matchingSpelling.isNotEmpty()
+    val markedKeys = matchingSpelling.filter { '\u0301' in it }
+    // A source that supplies only the unmarked spelling establishes no particular stress.
+    if (markedKeys.isEmpty()) return matchingSpelling.isNotEmpty()
+    val marked = normalizeTypedResponse(input, keepStress = true)
+    return markedKeys.any { normalizeTypedResponse(it, keepStress = true) == marked }
 }

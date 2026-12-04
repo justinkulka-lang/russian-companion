@@ -2923,6 +2923,10 @@ internal object V2Validator {
     internal fun displayedInFrozen(record: V2ProvenanceRecord): Boolean {
         val original = record.originalSourceText
         val shipped = record.shippedText
+        if (record.transformation == WholeSentenceTimeGlosses.TRANSFORMATION) {
+            val literal = WholeSentenceTimeGlosses.literalCell(record) ?: return false
+            return verifiedFrozen(record) && containsWhole(BatchARemainingSources.htmlVisible(original), literal)
+        }
         if (record.transformation == "wiktionary template selection") {
             return shipped.isNotEmpty() && containsWhole(BatchARemainingSources.unfoldWiktionary(original), shipped)
         }
@@ -3198,7 +3202,7 @@ internal object V2Validator {
         val allowed = table[cue.shippedText]
         if (
             allowed != null &&
-            answer.shippedText in allowed &&
+            (WholeSentenceTimeGlosses.literalCell(answer) ?: answer.shippedText) in allowed &&
             cue.shippedText != answer.shippedText &&
             group.all { sameFrozenSpan(cue, it) } &&
             group.all { displayedInFrozen(it) } &&
@@ -3435,7 +3439,7 @@ internal object V2Validator {
         val allowed = table[cue.shippedText]
         if (
             allowed != null &&
-            answer.shippedText in allowed &&
+            (WholeSentenceTimeGlosses.literalCell(answer) ?: answer.shippedText) in allowed &&
             cue.shippedText != answer.shippedText &&
             group.all { sameFrozenSpan(cue, it) } &&
             group.all { displayedInFrozen(it) } &&
@@ -3501,7 +3505,7 @@ internal object V2Validator {
         val competing = cue.originalSourceText == BatchARemainingSources.LIKELIHOOD_SPAN
         if (
             allowed != null &&
-            answer.shippedText in allowed &&
+            (WholeSentenceTimeGlosses.literalCell(answer) ?: answer.shippedText) in allowed &&
             cue.shippedText != answer.shippedText &&
             sameFrozenSpan(cue, answer) &&
             distractors.all { sameFrozenSpan(cue, it) || (competing && frozenCompetingMeaning(it, answer)) } &&
@@ -3726,6 +3730,9 @@ internal object V2Validator {
         answer: V2ProvenanceRecord,
         distractors: List<V2ProvenanceRecord>,
     ): String? {
+        if (Unit29BookishReading.appliesTo(cue, distractors)) {
+            return "STATED_APPLICATION".takeIf { Unit29BookishReading.matches(cue, answer, distractors) }
+        }
         val audit = contentAuditRelation(cue, answer, distractors)
         if (audit == "") return null
         if (audit != null) return audit

@@ -491,7 +491,8 @@ class BackupLicenseTest {
             it.availability.contains("not a release installation") || it.availability.contains("Not referenced")
         })
         assertTrue(catalog.licenses.any { it.body.contains("Creative Commons Corporation") })
-        assertTrue(catalog.licenses.any { it.availability.contains("Not installed as course audio") })
+        // AF-1b / FS15: the current notice describes packaged audio and catalog licenses.
+        assertTrue(catalog.licenses.any { it.availability == "Packaged audio and catalog license information." })
         assertTrue(catalog.sources.any { it.attribution.contains("Badestrand/russian-dictionary contributors") })
     }
 

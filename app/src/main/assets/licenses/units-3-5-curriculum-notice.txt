@@ -9,6 +9,6 @@ Admitted text sources, frozen on 2026-09-23:
 
 The selection, stress-mark formatting, English arrangement, and exercise structure are modifications of those sources. Learner-facing dictionary glosses are delimited sense selections; the full source field stays in the provenance record. Those selections are pending qualified review. The adapted curriculum data, selection, and arrangement are distributed under CC BY-SA 4.0.
 
-Application code, user data, and user recordings are outside that curriculum-data statement. No audio is included in this proposed curriculum. Where an exact admitted recording is not matched, listening and speaking stay with the book the learner owns.
+Application code, user data, and user recordings are outside that curriculum-data statement. Some lessons include separately licensed verified recordings. Where an exact admitted recording is not matched, listening and speaking stay with the book the learner owns.
 
 Reviewer identity, qualification, date, and signature are blank. Qualified review is still pending.

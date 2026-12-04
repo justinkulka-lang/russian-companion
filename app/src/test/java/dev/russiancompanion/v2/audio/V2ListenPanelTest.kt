@@ -43,7 +43,8 @@ class V2ListenPanelTest {
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val probe = RecorderProbe(context)
     private val players = RecordingPlayerFactory()
-    private val audio = AndroidPracticeAudio(context, playerFactory = players, recorderFactory = probe::create)
+    private val audio = AndroidPracticeAudio(context, playerFactory = players, recorderFactory = probe::create,
+        dispatchPlayback = { it() }, dispatchResult = { it() })
     private val registry = PermissionRegistry(context)
     private val owner = PanelLifecycle()
     private val visible = mutableStateOf(true)
@@ -61,12 +62,13 @@ class V2ListenPanelTest {
         val bytes = context.assets.open("audio/$clipId.ogg").use { it.readBytes() }
         val clips = mapOf(clipId to V2CatalogClip(clipId, item.answer, sha256Hex(bytes)))
         val verified = VerifiedWordAudio(registry, pack, clips)
+        var attempts = 0
         compose.setContent {
-            CompositionLocalProvider(LocalLessonAudio provides LessonAudio(audio, verified)) {
+            CompositionLocalProvider(LocalLessonAudio provides LessonAudio(audio, verified, { _, _, _ -> false }, { _, _ -> null })) {
                 Column {
                     val unbound = verified.itemReference("unbound-word", item.answer)
-                    V2WordListen(unbound, "unbound-word", item.answer, null) {}
-                    V2TypedResponseInput(item, "check", "wrong", true) {}
+                    V2WordListen(unbound, "check", "unbound-word", item.answer, null) {}
+                    V2TypedResponseInput(item, "check", "wrong", true) { attempts++ }
                 }
             }
         }
@@ -74,20 +76,42 @@ class V2ListenPanelTest {
         compose.onNodeWithTag("v2-play-model").assertDoesNotExist()
         compose.onNodeWithText(item.answer).assertDoesNotExist()
         compose.onNodeWithTag("v2-typed-${item.id}-reveal").assertDoesNotExist()
+        val answerField = compose.onNodeWithTag("v2-typed-${item.id}-input")
+        val submit = compose.onNodeWithTag("v2-typed-${item.id}-submit")
+        answerField.assertIsNotEnabled()
+        compose.runOnIdle { players.failPrepare = true }
         compose.onNodeWithText("Play recording").performClick()
+        compose.onNodeWithText("This audio can't play right now").assertIsDisplayed()
+        submit.assertIsNotEnabled()
+        compose.runOnIdle { players.failPrepare = false }
+        compose.onNodeWithText("Play recording").performClick()
+        compose.onNodeWithText("Playing audio").assertIsDisplayed()
+        submit.assertIsNotEnabled()
         compose.runOnIdle {
-            val player = players.created.single()
+            val player = players.created.last()
             assertTrue(player.started)
             assertArrayEquals(bytes, java.io.File(player.path!!).readBytes())
+            player.error()
         }
+        compose.onNodeWithText("This audio can't play right now").assertIsDisplayed()
+        answerField.assertIsNotEnabled()
+        submit.assertIsNotEnabled()
+        assertEquals(0, attempts)
+        compose.onNodeWithText("Play recording").performClick()
+        compose.runOnIdle { players.created.last().complete() }
+        answerField.assertIsEnabled().performTextReplacement(item.answer)
+        submit.assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(1, attempts) }
     }
 
     private fun show(granted: Boolean = true) {
         if (granted) shadowOf(context).grantPermissions(Manifest.permission.RECORD_AUDIO)
-        val model = "audio/" + context.assets.list("audio")!!.first { it.endsWith(".ogg") }
+        val id = context.assets.list("audio")!!.first { it.endsWith(".ogg") }.removeSuffix(".ogg")
+        val model = "audio/$id.ogg"
+        val clip = VerifiedLessonClip(id, model, context.assets.open(model).use { sha256Hex(it.readBytes()) })
         compose.setContent {
             CompositionLocalProvider(LocalActivityResultRegistryOwner provides registryOwner, LocalLifecycleOwner provides owner) {
-                Column { if (visible.value) V2ListenPanel(model, audio) }
+                Column { if (visible.value) V2ListenPanel(clip, audio, saveTake = { true }, latestTake = { null }) }
             }
         }
     }

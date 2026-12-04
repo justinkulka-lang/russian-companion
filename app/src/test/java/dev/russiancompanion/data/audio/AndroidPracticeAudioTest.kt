@@ -2,6 +2,8 @@ package dev.russiancompanion.data.audio
 
 import android.app.Application
 import android.content.Context
+import android.content.ContextWrapper
+import android.os.Looper
 import android.media.AudioManager
 import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.domain.practice.AbPlaybackDriver
@@ -19,6 +21,9 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
@@ -26,7 +31,7 @@ class AndroidPracticeAudioTest {
     @Test
     fun backgroundReleaseStopsCaptureAndZeroLengthFilesAreRejected() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val audio = AndroidPracticeAudio(context)
+        val audio = AndroidPracticeAudio(context, dispatchPlayback = { it() }, dispatchResult = { it() })
         audio.releaseForBackground()
         assertFalse(audio.isCapturing())
         val empty = File(context.filesDir, "recordings/empty.m4a")
@@ -133,6 +138,42 @@ class AndroidPracticeAudioTest {
     }
 
     @Test
+    fun verifiedPlaybackRepairsCorruptCacheAndPerformsDiskAndDecoderWorkOffMain() {
+        val real = ApplicationProvider.getApplicationContext<Context>()
+        val reference = "audio/" + real.assets.list("audio")!!.first { it.endsWith(".ogg") }
+        val source = real.assets.open(reference).use { it.readBytes() }
+        val cache = File(real.cacheDir, "models/${reference.replace('/', '_')}")
+        cache.parentFile!!.mkdirs()
+        cache.writeBytes(byteArrayOf(9, 8, 7))
+        val disk = AtomicReference<Thread>()
+        val decoder = AtomicReference<Thread>()
+        val started = CountDownLatch(1)
+        val observed = object : ContextWrapper(real) {
+            override fun getApplicationContext(): Context = this
+            override fun getCacheDir(): File {
+                disk.set(Thread.currentThread())
+                return real.cacheDir
+            }
+        }
+        val player = object : PlaybackPlayer by FakePlaybackPlayer() {
+            override fun prepare() { decoder.set(Thread.currentThread()) }
+            override fun start() { started.countDown() }
+        }
+        val audio = AndroidPracticeAudio(observed, playerFactory = PlaybackPlayerFactory { player })
+        try {
+            audio.playVerifiedModel(reference, sha256Hex(source), 1f, {}, {})
+            assertTrue("Verified clip never started", started.await(10, TimeUnit.SECONDS))
+            val main = Looper.getMainLooper().thread
+            assertTrue(disk.get() != null && disk.get() != main)
+            assertEquals(disk.get(), decoder.get())
+            assertTrue(cache.readBytes().contentEquals(source))
+        } finally {
+            audio.releaseForBackground()
+            cache.delete()
+        }
+    }
+
+    @Test
     fun streamedRecordingDigestMatchesStandardSha256AndLeavesMissingFilesNull() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val audio = AndroidPracticeAudio(context)
@@ -155,7 +196,7 @@ class AndroidPracticeAudioTest {
     private fun preparedAudio(context: Context, factory: RecordingPlayerFactory): AndroidPracticeAudio {
         writeModelCache(context, MODEL_REF)
         writeRecording(context, RECORDING_REF)
-        return AndroidPracticeAudio(context, playerFactory = factory)
+        return AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() })
     }
 
     private fun writeModelCache(context: Context, reference: String) {
@@ -177,14 +218,16 @@ class AndroidPracticeAudioTest {
 }
 
 internal class RecordingPlayerFactory : PlaybackPlayerFactory {
+    var failPrepare = false
     val created = mutableListOf<FakePlaybackPlayer>()
 
     override fun create(): PlaybackPlayer {
-        return FakePlaybackPlayer().also { created += it }
+        return FakePlaybackPlayer().also { it.failPrepare = failPrepare; created += it }
     }
 }
 
 internal class FakePlaybackPlayer : PlaybackPlayer {
+    var failPrepare = false
     var path: String? = null
     var appliedSpeed: Float = 1.0f
     var started: Boolean = false
@@ -205,7 +248,9 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
         onError = listener
     }
 
-    override fun prepare() = Unit
+    override fun prepare() {
+        check(!failPrepare) { "Decoder could not prepare" }
+    }
 
     override fun setSpeed(speed: Float) {
         appliedSpeed = speed

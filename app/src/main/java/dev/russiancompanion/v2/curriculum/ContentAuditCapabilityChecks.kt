@@ -139,9 +139,31 @@ internal fun correctedCapabilityDefects(pack: V2CurriculumPack, cap: V2SourceCap
             fail(if (pin.unit == 28) "is missing its exact guided and independent contextual applications" else "is missing its exact independent contextual applications")
         }
     }
+    val newWording = correctedUnit26InstructionHashes[pin.objective].orEmpty()
     (objective.instructionStepIds + objective.remediationStepIds).forEach { id ->
         val step = pack.step(id)?.second
-        if (step == null || step.body.isBlank() || step.body !in cap.exactSpan) fail("has an unbound teaching or remediation step $id")
+        val expectedHash = newWording[id]
+        val bound = step != null && step.body.isNotBlank() &&
+            if (expectedHash == null) step.body in cap.exactSpan else RemainingSources.sha256(step.body) == expectedHash
+        if (!bound) fail("has an unbound teaching or remediation step $id")
     }
     return errors.distinct()
 }
+
+// FS01 corrects English that presented wrong interpretations as valid. Each revised body
+// remains an exact binding to a named objective and step. The underlying capability pin
+// and every other teaching and remediation span still use the frozen corpus above.
+private val correctedUnit26InstructionHashes = mapOf(
+    "obj-u26-word-order" to mapOf(
+        "u26-st-teach-word-order-1" to "2234f3f062896251caf13f361b3b80db8d3d38542050ce17d7e06a3993e5cdaa",
+        "u26-st-teach-word-order-2" to "75108ff0ca8008beeb37af93d152614c7ff0e1d96b86bda57effeca60bcd351e",
+        "u26-st-teach-word-order-3" to "ca761667d85bae109b44e6732e70061531ade05c5a677959b2b7bb7d6e747a12",
+        "u26-st-teach-word-order-4" to "5f49f8d73d5712ba3c219f1ed4b8955d9b47e0d14c096d07800585dcdc4cd1bd",
+        "u26-st-rem-word-order" to "f4c22f886932ccfb1eedb653bffa5e20e1569b7ea55fc7dd31ec99c62a1d75b6",
+    ),
+    "obj-u26-letter-writing" to mapOf(
+        "u26-st-teach-letter-writing-1" to "8fd815e6dc9e78cd22cd80b22a440a3401b2cb718ffe5c38b1283404ad2e8160",
+        "u26-st-teach-letter-writing-2" to "e5cec18014e4b61f04322652bbd15309d6de800d7eab133f4701da6fe6ef3d3a",
+        "u26-st-rem-letter-writing" to "d1816c6414f53a4de5e6a34a71b77b44aa38874e6ed482ddc799e3f75927fbfe",
+    ),
+)

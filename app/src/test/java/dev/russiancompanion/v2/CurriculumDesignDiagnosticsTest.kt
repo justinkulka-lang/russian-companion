@@ -19,7 +19,8 @@ class CurriculumDesignDiagnosticsTest {
         // T19a standard: 887 -> 897 items (ten typed Unit 26 checks).
         // T19c integration: 925 / 919 -> 933.
         // T14-A1 (D82a): 933 -> 950 items with dictation.
-        assertEquals(950, report.counts["items"])
+        // AF-2 / FS19: two retired dictionary controls leave the live pack.
+        assertEquals(948, report.counts["items"])
         assertEquals(30, report.counts["units"])
         // T19c integration: 717 / 709 -> 723.
         // T14-A1 (D82a): 723 -> 740 required checks with dictation.

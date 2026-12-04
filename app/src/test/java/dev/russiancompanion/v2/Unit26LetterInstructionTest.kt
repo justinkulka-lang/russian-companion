@@ -39,5 +39,19 @@ class Unit26LetterInstructionTest {
         val legacy=records.first().copy(sourceId="src-readyrussian-letter");assertFalse(V2Validator.validate(p.copy(provenanceRecords=p.provenanceRecords.map { if(it.itemId==legacy.itemId)legacy else it })).ok)
         assertEquals("DEVELOPMENT",p.unit(26)!!.installState);assertTrue(V2Validator.validate(p).errors.joinToString("\n"),V2Validator.validate(p).ok)
     }
+    @Test fun correctedLetterRemediationRetainsItsExactEvidenceBinding() {
+        val pack = pack()
+        val capability = pack.sourceCapabilities.single { it.id == "cap-obj-u26-letter-writing" }
+        val remediation = "u26-st-rem-letter-writing"
+        val forged = pack.copy(units = pack.units.map { unit ->
+            unit.copy(sessions = unit.sessions.map { session ->
+                session.copy(steps = session.steps.map { step ->
+                    if (step.id == remediation) step.copy(body = step.body + " Every letter uses this structure.") else step
+                })
+            })
+        })
+        assertTrue(correctedCapabilityDefects(forged, capability).any { it.contains(remediation) })
+    }
+
     private fun pack():V2CurriculumPack=V2PackLoader.parse((System.getProperty("unit26.letter.baseline")?.let(::File)?:File(if(File("app").isDirectory) "." else "..","app/src/main/assets/content/v2-curriculum.json")).readText())
 }

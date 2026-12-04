@@ -78,7 +78,15 @@ class Phase3BoundedClaimsTest {
                 assertEquals(REVIEW, record.reviewStatus)
             }
             val checks = subject.items.filter { it.objectiveId == admission.objectiveId && it.assessment?.independent == true }
-            assertTrue(checks.map { it.assessment!!.testedFeature }.containsAll(ContentAuditCapabilityPins.all.firstOrNull { it.claim == admission.claim }?.features ?: admission.independentFeatures))
+            val expectedFeatures = ContentAuditCapabilityPins.all.firstOrNull { it.claim == admission.claim }?.features
+                ?: admission.independentFeatures
+            val liveFeatures = checks.map { it.assessment!!.testedFeature }.toSet()
+            if (admission.claim == "participle-stress") {
+                // AF-1b / FS05: the retired English policy feature is replaced by attested first-syllable stress.
+                assertEquals((expectedFeatures - "REJECTED_PRODUCTIVE_STRESS") + "STRESS_SDELANNY", liveFeatures)
+            } else {
+                assertTrue(liveFeatures.containsAll(expectedFeatures))
+            }
             // T19b/T19d: live Unit 27 stress/comprehension checks are frozen recognition, not phase3 applications.
             val liveUnit27 = admission.claim == "participle-stress" || admission.claim == "participle-comprehension"
             if (!liveUnit27) {

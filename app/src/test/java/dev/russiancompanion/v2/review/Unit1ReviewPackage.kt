@@ -301,12 +301,44 @@ internal const val UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT = "50ce4e6dbc2e7592681ba
 // T14-A1 (D82a): 203ea54a -> 41f6a7eb after refreshing the dictation feedback.
 internal const val AUDIO_DICTATION_CURRICULUM_COMMIT = "41f6a7eba4e7d4d9ad165010953a23516ada77fe"
 
+// AF-1b (D78a): Units 3–30 bind the corrected lesson and shared attribution revision.
+internal const val AUDIT_WAVE_ONE_CURRICULUM_COMMIT = "67f8570e5cac3c2eb255077a7e1920b1f1ff6f08"
+
+// AF-1b (FS06): pin the Unit 29 event-order follow-up.
+internal const val AUDIT_WAVE_ONE_UNIT29_COMMIT = "6e3cfeb4367e0166a40625a41bde7458fc8dd16b"
+
+// AF-1b (FS01 and FS18): Units 17, 23 and 26 bind the restored teaching and source citations.
+internal const val AUDIT_WAVE_ONE_REMEDIATION_COMMIT = "2bff19529af2445f6c496c30d7d48cbd808676c2"
+
+// AF-1b / FS18: preserve the existing frozen fact markers alongside the new glosses.
+internal const val AUDIT_WAVE_ONE_SENTENCE_FACTS_COMMIT = "accccaf054d64d5b4ce62a10041c125fad999df3"
+
+// AF-2 / D78a: the exact content commit for audit corrections in these nine units.
+internal const val AUDIT_WAVE_TWO_CURRICULUM_COMMIT = "267c8c17f7e9bd66ca48426b74e1edd879406b10"
+
+// AF-2 / FS27: the restored explicit masculine-past cue has its own content revision.
+internal const val AUDIT_WAVE_TWO_UNIT11_COMMIT = "2b9dbab531b2d689166aacbc12642466011cc307"
+
+// AF-2 / FS08 and FS27: exact learner-voice corrections for Units 4 and 30.
+internal const val AUDIT_WAVE_TWO_LEARNER_VOICE_COMMIT = "58220254ddf5a4a19b61debe621e96979797765b"
+
+// AF-1b CI fix 5 (FS18): accccaf0 -> dc560448 for Unit 17 verbatim clock readings.
+internal const val AUDIT_WAVE_ONE_UNIT17_CLOCK_COMMIT = "dc56044834b46326699ede70721d5326633014b3"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in setOf(2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 24, 26, 30)) AUDIO_DICTATION_CURRICULUM_COMMIT
+    if (unitNumber == 11) AUDIT_WAVE_TWO_UNIT11_COMMIT
+    else if (unitNumber == 4 || unitNumber == 30) AUDIT_WAVE_TWO_LEARNER_VOICE_COMMIT
+    else if (unitNumber in setOf(3, 5, 24, 25, 27, 29)) AUDIT_WAVE_TWO_CURRICULUM_COMMIT
+    else if (unitNumber == 17) AUDIT_WAVE_ONE_UNIT17_CLOCK_COMMIT
+    else if (unitNumber == 23) AUDIT_WAVE_ONE_SENTENCE_FACTS_COMMIT
+    else if (unitNumber == 26) AUDIT_WAVE_ONE_REMEDIATION_COMMIT
+    else if (unitNumber == 29) AUDIT_WAVE_ONE_UNIT29_COMMIT
+    else if (unitNumber in 3..30) AUDIT_WAVE_ONE_CURRICULUM_COMMIT
+    else if (unitNumber in setOf(2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 24, 26, 30)) AUDIO_DICTATION_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B3_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B2_CURRICULUM_COMMIT
     else if (unitNumber in 1..30) UNITS_1_30_TVAL1B1_CURRICULUM_COMMIT

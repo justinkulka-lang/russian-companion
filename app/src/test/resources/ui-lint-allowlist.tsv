@@ -45,6 +45,7 @@ v2/ui/V2Chrome.kt	v2-content	Compose test tag (Modifier.testTag / tag parameter)
 v2/ui/V2Chrome.kt	v2-persistence-state	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-back	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-bottom-nav	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Chrome.kt	v2-navigation-rail	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-unit-row-$number	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-letter-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-letter-board	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -76,6 +77,7 @@ v2/ui/V2PracticeFlows.kt	saved-work	record, route, schema or rule identifier; no
 v2/ui/V2PracticeFlows.kt	v2-saved-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2PracticeFlows.kt	v2-saved-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2PracticeFlows.kt	practice-lab	record, route, schema or rule identifier; not shown
+v2/ui/V2PracticeFlows.kt	pronunciation-lab	record, route, schema or rule identifier; not shown
 v2/ui/V2PracticeFlows.kt	practice:$labId:$itemId:	storage, identity or route key; not shown
 v2/ui/V2PracticeFlows.kt	v2-lab-next	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2PracticeFlows.kt	v2-lab-submit	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -151,6 +153,8 @@ v2/ui/V2Screens.kt	v2-section-confusable	Compose test tag (Modifier.testTag / ta
 v2/ui/V2Screens.kt	v2-section-print-pairs	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-alphabet-recognition	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-reference-search	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-curriculum-search-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	curriculum-search	record, route, schema or rule identifier; not shown
 v2/ui/V2Screens.kt	v2-reference-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	REFERENCE	enum or status identifier (stored, compared or when label); not shown
 v2/ui/V2Screens.kt	v2-progress-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -184,7 +188,6 @@ v2/ui/V2TypedResponseInput.kt	$tag-submit	Compose test tag (Modifier.testTag / t
 v2/ui/V2TypedResponseInput.kt	$tag-retry	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-reveal	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-answer	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2TypedResponseInput.kt	$tag-first-attempt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-prompt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-self-check	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-status	Compose test tag (Modifier.testTag / tag parameter); not shown

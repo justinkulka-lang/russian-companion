@@ -517,6 +517,7 @@ class Aud44CorrectionTest {
     private fun repo(): File = listOf(File("."), File("..")).first { File(it, "app/src/main").isDirectory }
 
     private companion object {
+        // AF-1b / FS15: shared attribution wording changed these three baseline digests.
         val PRIOR_CONTENT_DIGESTS = mapOf(
             // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
             // T17a: Unit 16 content (was 7db670f5...).
@@ -526,13 +527,13 @@ class Aud44CorrectionTest {
             // T-VAL-1b-2 (D80): 4cc55e2d -> c6184e1e after the frozen bindings.
             // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
             // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
-            16 to "c1715357fcc6c710fd7a9f6ae670cd5ddf10272e302a545b3547586d26f5daab",
+            16 to "fb9b239d0ab0e9d032c02ba243a3b41fd4f49aea6b23fda5a92701dac4777b61",
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
-            18 to "114c6675620c872dd6a5599a00336c5102c59a2d74df1116daad9aa44f9ce431",
+            18 to "7c01891ccff53132db7fb2d00e691a90f8d0e4869977b6ce5fe41289e5e27668",
             // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
             // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
             // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
-            19 to "9c77d05953d64aea7ae4fd4d047501542f9fb6237a9eb3fa90f39e4a20ab79b8",
+            19 to "8c7f7f0a357f774f7edfe34915683334851bc9249fecce5169d8b3274cbd8f43",
         )
     }
 }

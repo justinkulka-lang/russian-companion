@@ -123,6 +123,7 @@ internal data class RecordingRecordEntity(
     val markedForTutorReview: Boolean,
     val completionState: CompletionState,
     val activityLogId: String? = null,
+    val lessonStepId: String? = null,
 )
 
 @Entity(
