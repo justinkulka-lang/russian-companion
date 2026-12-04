@@ -55,7 +55,8 @@ class Units2125SourceIntakeTest {
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
         // AF-1b (D78a, FS15): 839bfe2f -> 83a04c17 for corrected content and shared attribution.
         // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
-        3 to "94164f1e4f156d2538a49571f06eb4c1d0b41022c8e46f887bc4a4c312ecd08a",
+        // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
+        3 to "2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning
@@ -65,7 +66,8 @@ class Units2125SourceIntakeTest {
         // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
         // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
         // AF-1b (D78a, FS15): c1715357 -> fb9b239d for corrected content and shared attribution.
-        16 to "fb9b239d0ab0e9d032c02ba243a3b41fd4f49aea6b23fda5a92701dac4777b61",
+        // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
+        16 to "44a5d6098fa2a091b0b36d27374afbfabfc2e06271b2c900839d9504b52bbeb7",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
@@ -76,22 +78,26 @@ class Units2125SourceIntakeTest {
         // AF-1b / D70: 78d721f2 -> ddcd814c for complete teaching and evidence.
         // AF-1b / FS18: ddcd814c -> 33aeab02 with retained fact markers.
         // AF-1b CI fix 5 (FS18): 33aeab02 -> 5806dd83 after restoring verbatim clock readings.
-        17 to "5806dd83fd1a667b9678021024be45b24db3bd23962da2c672d959f0d946fa5f",
+        // RA-FIX C (D87b): 5806dd83 -> 6af94962 because unit content binds the explicit-stress rule.
+        17 to "6af949620e95f08e026323f9fc18190fddc851457b1c799a9f9ce8cf0ba90524",
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
-        18 to "7c01891ccff53132db7fb2d00e691a90f8d0e4869977b6ce5fe41289e5e27668",
+        // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
+        18 to "a765929014046ede7e72fd6e12b18c6516eacd9b77ab8857358985b37bba7486",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
         // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
         // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
         // AF-1b (D78a, FS15): 9c77d059 -> 8c7f7f0a for corrected content and shared attribution.
         // RA-FIX A (D56f): 8c7f7f0a -> e8631146 after removing answer disclosure.
-        19 to "e863114678b859fabd4cf3a0943d78b7ee2605a1cc5e989ac209a125d01769da",
+        // RA-FIX C (D87b): e8631146 -> 4c77cb28 because unit content binds the explicit-stress rule.
+        19 to "4c77cb28fd3f7118bf39541d5946eea152149f8ae6aeaf33fee372db527e93d9",
         // T17a: the shared ref-u1620-attribution notice (was 380eb131...).
         // T17g expectation change, old -> new: 68d42e6e -> e0876766 (Unit 20 column phrasings, D51b).
         // T17f-n1 expectation change, old -> new: e0876766 -> b61e9d0d (T17f-n1: u20-i-motion-3 names the shown sentence, D53f).
         // T-VAL-1b-2 (D80): b61e9d0d -> 181d9f69 after the frozen bindings.
         // AF-1b (D78a, FS15): 181d9f69 -> e820bdc2 for corrected content and shared attribution.
-        20 to "e820bdc2540fbb250a40b24c2fc053f2b1594d52f6245f798778f5ac8608b28c", // T17e: Unit 20 content (was cd1ef77d...)
+        // RA-FIX C (D87b): e820bdc2 -> e685eb52 because unit content binds the explicit-stress rule.
+        20 to "e685eb52c44656f4bba3bb05795a34e329738a1c4cfe755d163637af16db3c81", // T17e: Unit 20 content (was cd1ef77d...)
     )
 
     private val preservedMappingDigests = mapOf(
