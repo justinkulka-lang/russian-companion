@@ -133,7 +133,8 @@ class Units2630SourceIntakeTest {
         // AF-1b (D78a, FS15): 82b2432c -> da9b40e3 for corrected content and shared attribution.
         // AF-1b / D70: da9b40e3 -> 67870764 for complete teaching and evidence.
         // AF-1b / FS01: 67870764 -> e24ee25b for the restored typed-retrieval cues.
-        26 to "e24ee25ba98a2113a1ba6785e5f8515b3910d52c24f6bd296281ae976494a66e",
+        // RA-FIX B (D56f): e24ee25b -> 0b678fd1 after the learner-facing correction.
+        26 to "0b678fd1880f5283af42886bf266afa6e976e7e9b85cb4560f76d38363897b37",
         // T19b (D78a): Unit 27 instructional content after claim removal and CA rewrite.
         // T19b selection-boundary fix: 529c9669 -> b6640a02 after cue/option provenance retype.
         // T19c integration: b6640a02 / 2ab81f62 -> 2ab81f62.
@@ -142,7 +143,8 @@ class Units2630SourceIntakeTest {
         // T-VAL-1b-3 (D80): 9d5c8b92 -> b2c2e0f8 after the frozen bindings.
         // AF-1b (D78a, FS15): b2c2e0f8 -> 04dddb02 for corrected content and shared attribution.
         // AF-2 / D56f: 04dddb02 -> d3b75298 for the corrected Unit 27 content.
-        27 to "d3b752986b4985f9ff84db60cf1a7f909838eaf0320ee18c3e204fbd11fb6467",
+        // RA-FIX B (D56f): d3b75298 -> 96030946 after the learner-facing correction.
+        27 to "96030946455e375b37a4cca6ac4babb2cfeff83c9cc8653a57c81cb40cbc2a4c",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         // AF-1b (D78a, FS15): d5eddf1d -> 364358a0 for corrected content and shared attribution.
         28 to "364358a0fb0bf49ae7d3e621348c0dc983fa3a44b7a445900d6d98d43ffbddad",
