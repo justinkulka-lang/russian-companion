@@ -3145,3 +3145,4 @@ D53e is CLOSED for Units 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 17, 24 and 26. The
 
 Targeted tests and the guard suite passed on `163db0251`. Draft PR #71 awaits exact-commit CI.
 AF-1/AF-2 (PR #72) merged c99f3a25dc946b20f77d17c4e665196338689701; CI run 47223242899 green
+UX-A (PR #73) merged f1cf673f2e0e41d969a0ad821b0120c72164b782
