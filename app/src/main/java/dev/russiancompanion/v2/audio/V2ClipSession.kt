@@ -24,7 +24,10 @@ internal class V2ClipSession(
     var compared: Boolean = false
         private set
 
-    fun play(speed: Float, onStarted: () -> Unit = {}, onFinished: (Boolean) -> Unit = {}) {
+    fun play(
+        speed: Float, onStarted: () -> Unit = {}, onFinished: (Boolean) -> Unit = {},
+        onInterrupted: () -> Unit = { onFinished(false) },
+    ) {
         val boundedSpeed = speed.coerceIn(SLOW_SPEED, NORMAL_SPEED)
         val finished: (Boolean) -> Unit = { succeeded ->
             if (succeeded) modelHeard = true
@@ -32,7 +35,7 @@ internal class V2ClipSession(
         }
         val digest = verifiedSha256
         if (digest == null) audio.playModel(modelReference, boundedSpeed, finished)
-        else audio.playVerifiedModel(modelReference, digest, boundedSpeed, onStarted, finished)
+        else audio.playVerifiedModel(modelReference, digest, boundedSpeed, onStarted, finished, onInterrupted)
     }
 
     fun recordStart(): Boolean {
@@ -51,37 +54,43 @@ internal class V2ClipSession(
         takeReference = reference
     }
 
-    fun release() {
-        audio.releaseForBackground()
+    fun release(background: Boolean = true) {
+        if (background) audio.releaseForBackground() else audio.endPanelSession()
         takeReference = null
         takeHeard = false
         compared = false
     }
 
-    fun replay(onFinished: (Boolean) -> Unit = {}) {
+    fun replay(
+        onStarted: () -> Unit = {}, onInterrupted: (() -> Unit)? = null,
+        onFinished: (Boolean) -> Unit = {},
+    ) {
         val reference = takeReference
         if (reference == null) {
             onFinished(false)
             return
         }
-        audio.playRecording(reference) { succeeded ->
+        audio.playRecordingWithStatus(reference, onStarted, { succeeded ->
             if (succeeded) takeHeard = true
             onFinished(succeeded)
-        }
+        }, onInterrupted ?: { onFinished(false) })
     }
 
-    fun compare(speed: Float = SLOW_SPEED, onStarted: () -> Unit = {}, onFinished: (Boolean) -> Unit = {}) {
+    fun compare(
+        speed: Float = SLOW_SPEED, onStarted: () -> Unit = {}, onFinished: (Boolean) -> Unit = {},
+        onInterrupted: () -> Unit = { onFinished(false) },
+    ) {
         val take = takeReference ?: return
-        play(speed, onStarted) { played ->
+        play(speed, onStarted, onFinished = { played ->
             if (!played || takeReference != take) {
                 onFinished(false)
             } else {
-                replay { replayed ->
+                replay(onFinished = { replayed ->
                     if (replayed) compared = true
                     onFinished(replayed)
-                }
+                }, onInterrupted = onInterrupted)
             }
-        }
+        }, onInterrupted = onInterrupted)
     }
 
     private companion object {

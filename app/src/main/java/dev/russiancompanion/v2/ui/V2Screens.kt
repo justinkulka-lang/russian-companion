@@ -23,6 +23,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -521,8 +522,16 @@ internal fun V2SessionScreen(
     val routeStep = session.steps[index]
     var shownStepId by rememberSaveable(routeStep.id) { mutableStateOf(routeStep.id) }
     val step = if (remedial) pack.step(shownStepId)?.second ?: routeStep else routeStep
-    val lessonClips = LocalLessonAudio.current?.clips
+    val lessonAudio = LocalLessonAudio.current
+    val lessonClips = lessonAudio?.clips
+    LaunchedEffect(lessonAudio, pack, step.id) {
+        withContext(Dispatchers.IO) {
+            lessonAudio?.preloadStep(pack, step, includeWordClips = step.kind != "CHECK")
+        }
+    }
     var activeListenWord by remember(step.id) { mutableStateOf<String?>(null) }
+    val answerDrafts = remember(step.id) { mutableStateMapOf<String, Boolean>() }
+    val lessonBack = V2LessonBackAction(step.id, answerDrafts.values.any { it }, onBack)
     val requiredItemIds = remember(pack, step.id) { stepCompletionItemIds(pack, step.id).toSet() }
     fun selectedAnswer(stepId: String, itemId: String): String? {
         return selections[governedSelectionKey(stepId, itemId)]
@@ -544,7 +553,7 @@ internal fun V2SessionScreen(
         title = session.title,
         tab = null,
         onTab = {},
-        onBack = onBack,
+        onBack = lessonBack,
         footer = {
             androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
                 if (remedial && guidedIndex < 0 && guidedPractice.isNotEmpty()) {
@@ -632,7 +641,8 @@ internal fun V2SessionScreen(
             }
             V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
             if (item.isTypedResponse()) {
-                V2TypedResponseInput(item, step.id, selected, !locked) { value -> onAttempt(item.id, value, step.id) }
+                V2TypedResponseInput(item, step.id, selected, !locked,
+                    onDraftChanged = { answerDrafts[item.id] = it }) { value -> onAttempt(item.id, value, step.id) }
             } else lessonPresentedOptions(item, step.id).forEach { option ->
                 androidx.compose.foundation.layout.Row(
                     modifier = Modifier
@@ -654,7 +664,8 @@ internal fun V2SessionScreen(
             }
             if (selected != null) {
                 val correct = scoreCheckedResponse(item, selected) == true
-                V2LearnerText(
+                V2AnswerOutcome(
+                    correct,
                     if (correct) "Recorded as correct. ${item.feedback}" else "Not quite. Try again. ${item.feedback}",
                     modifier = Modifier.semantics { testTag = "v2-item-feedback-${item.id}" },
                 )

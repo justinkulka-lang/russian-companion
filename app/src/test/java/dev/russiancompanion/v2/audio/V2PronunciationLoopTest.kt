@@ -85,12 +85,16 @@ class V2PronunciationLoopTest {
             Column { V2ListenPanel(clip, audio, saveTake = { false }, latestTake = { null }, allowLoop = true) }
         }
         compose.onNodeWithText("Loop phrase").performClick()
-        compose.runOnIdle { players.created.single().complete() }
-        compose.waitUntil(timeoutMillis = 5_000) { players.created.size == 2 }
-        compose.runOnIdle { assertEquals(players.created[0].path, players.created[1].path) }
+        // UX-A (D85): second player created -> second start on the same player, for the same clip.
+        val firstPath = compose.runOnIdle {
+            val player = players.created.single()
+            player.path.also { player.complete() }
+        }
+        compose.waitUntil(timeoutMillis = 5_000) { players.created.single().starts == 2 }
+        compose.runOnIdle { assertEquals(firstPath, players.created.single().path) }
         compose.onNodeWithText("Stop loop").performClick()
         compose.onNodeWithText("Loop phrase").assertIsDisplayed()
         compose.mainClock.advanceTimeBy(600)
-        compose.runOnIdle { assertEquals(2, players.created.size) }
+        compose.runOnIdle { assertEquals(2, players.created.single().starts) }
     }
 }

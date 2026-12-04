@@ -1,0 +1,34 @@
+package dev.russiancompanion.v2.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import dev.russiancompanion.R
+
+@Composable
+internal fun V2LessonBackAction(stepId: String, hasDraft: Boolean, onBack: () -> Unit): () -> Unit {
+    var confirming by rememberSaveable(stepId) { mutableStateOf(false) }
+    BackHandler(enabled = hasDraft) { confirming = true }
+    if (confirming) {
+        AlertDialog(
+            onDismissRequest = { confirming = false },
+            title = { Text(stringResource(R.string.lesson_discard_title)) },
+            text = { Text(stringResource(R.string.lesson_discard_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirming = false
+                    onBack()
+                }) { Text(stringResource(R.string.lesson_discard_confirm)) }
+            },
+            dismissButton = { TextButton(onClick = { confirming = false }) { Text(stringResource(R.string.lesson_discard_cancel)) } },
+        )
+    }
+    return { if (hasDraft) confirming = true else onBack() }
+}

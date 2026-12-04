@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.core.app.ActivityOptionsCompat
@@ -43,8 +44,14 @@ class V2ListenPanelTest {
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val probe = RecorderProbe(context)
     private val players = RecordingPlayerFactory()
+    private var timeout: (() -> Unit)? = null
     private val audio = AndroidPracticeAudio(context, playerFactory = players, recorderFactory = probe::create,
-        dispatchPlayback = { it() }, dispatchResult = { it() })
+        dispatchPlayback = { it() }, dispatchResult = { it() },
+        schedulePreparationTimeout = { action ->
+            timeout = action
+            val cancel: () -> Unit = { if (timeout === action) timeout = null }
+            cancel
+        })
     private val registry = PermissionRegistry(context)
     private val owner = PanelLifecycle()
     private val visible = mutableStateOf(true)
@@ -60,8 +67,12 @@ class V2ListenPanelTest {
         )
         val clipId = item.dictationAudioAssetId!!
         val bytes = context.assets.open("audio/$clipId.ogg").use { it.readBytes() }
-        val clips = mapOf(clipId to V2CatalogClip(clipId, item.answer, sha256Hex(bytes)))
-        val verified = VerifiedWordAudio(registry, pack, clips)
+        // UX-A (D85): startup byte digest -> catalog metadata, with the real packaged bytes checked on play.
+        val clips = listOf(CatalogAudioMetadata(clipId, "audio/$clipId.ogg", item.answer))
+        val verified = VerifiedWordAudio.fromCatalogMetadata(registry, pack, clips)
+        val atStartup = verified.dictation(item)
+        assertEquals("audio/$clipId.ogg", atStartup)
+        assertNull(VerifiedWordAudio.fromCatalogMetadata(registry.copy(records = emptyList()), pack, clips).dictation(item))
         var attempts = 0
         compose.setContent {
             CompositionLocalProvider(LocalLessonAudio provides LessonAudio(audio, verified, { _, _, _ -> false }, { _, _ -> null })) {
@@ -102,6 +113,49 @@ class V2ListenPanelTest {
         answerField.assertIsEnabled().performTextReplacement(item.answer)
         submit.assertIsEnabled().performClick()
         compose.runOnIdle { assertEquals(1, attempts) }
+    }
+
+    @Test fun delayedPreparationTimesOutWithTheExistingFailureAndIgnoresALateCallback() {
+        players.deferPreparation = true
+        show()
+        compose.onNodeWithTag("v2-play-model").performClick()
+        compose.onNodeWithText("Loading audio").assertIsDisplayed()
+        compose.runOnIdle {
+            val player = players.created.single()
+            val prepared = player.preparedCallback!!
+            timeout!!.invoke()
+            prepared()
+            assertFalse(player.started)
+            assertTrue(player.released)
+        }
+        compose.onNodeWithText("This audio can't play right now").assertIsDisplayed()
+        compose.onNodeWithTag("v2-play-model").assertIsEnabled()
+    }
+
+    @Test fun onlyThePlayingButtonReportsPlayingAndReplayReusesThePlayer() {
+        show()
+        val model = compose.onNodeWithTag("v2-play-model")
+        val slow = compose.onNodeWithTag("v2-play-slowly")
+        val playing = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Playing")
+        val stopped = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Stopped")
+
+        model.assert(stopped).performClick()
+        model.assert(playing)
+        slow.assert(stopped)
+        compose.runOnIdle { players.created.single().complete() }
+        model.assert(stopped).performClick()
+        model.assert(playing)
+        compose.runOnIdle { players.created.single().complete() }
+        slow.performClick().assert(playing)
+        model.assert(stopped)
+        compose.runOnIdle {
+            players.created.single().complete()
+            visible.value = false
+        }
+        model.assertDoesNotExist()
+        compose.runOnIdle { visible.value = true }
+        model.performClick().assert(playing)
+        compose.runOnIdle { players.created.single().complete() }
     }
 
     private fun show(granted: Boolean = true) {

@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,6 +19,8 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import dev.russiancompanion.v2.curriculum.V2CheckItem
 import dev.russiancompanion.v2.curriculum.typedItemDefects
@@ -25,14 +28,25 @@ import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.curriculum.isTypedResponse
 import dev.russiancompanion.v2.curriculum.scoreCheckedResponse
 
+internal val RussianAnswerKeyboardOptions = KeyboardOptions(
+    capitalization = KeyboardCapitalization.None,
+    autoCorrectEnabled = false,
+    imeAction = ImeAction.Done,
+    hintLocales = LocaleList(Locale("ru")),
+)
+
 /** Reveal requires a recorded wrong attempt; retries never erase that first-attempt history. */
 @Composable
 internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: String?, enabled: Boolean,
-    tag: String = "v2-typed-${item.id}", onSubmit: (String) -> Unit) {
+    tag: String = "v2-typed-${item.id}",
+    onDraftChanged: ((Boolean) -> Unit)? = null,
+    onSubmit: (String) -> Unit,
+) {
     var draft by rememberSaveable(context, item.id, item.prompt, item.promptLetter,
         item.typedAnswerKey?.version, item.typedAnswerKey?.review?.reviewedDigest) { mutableStateOf(recorded.orEmpty()) }
     var revealed by rememberSaveable(context, item.id, item.typedAnswerKey?.version,
         item.typedAnswerKey?.review?.reviewedDigest) { mutableStateOf(false) }
+    if (onDraftChanged != null) SideEffect { onDraftChanged(draft.isNotEmpty() && draft != recorded) }
     val playbackAvailable = V2DictationPlayback(item)
     val available = playbackAvailable && item.isTypedResponse() && typedItemDefects(item).isEmpty()
     val canSubmit = enabled && available && draft.isNotBlank() && draft != recorded
@@ -40,8 +54,7 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
     OutlinedTextField(value = draft, onValueChange = { draft = it },
         label = { Text("Your answer") }, singleLine = true,
         enabled = enabled && available,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false,
-            imeAction = ImeAction.Done),
+        keyboardOptions = RussianAnswerKeyboardOptions,
         keyboardActions = KeyboardActions(onDone = { submit() }),
         modifier = Modifier.onPreviewKeyEvent { event ->
             if (event.key == Key.Enter || event.key == Key.NumPadEnter) {

@@ -105,6 +105,7 @@ private fun V2TestTypedAnswer(attemptId: String, index: Int, saved: String?, ena
     androidx.compose.material3.OutlinedTextField(
         value = draft, onValueChange = { draft = it }, enabled = enabled, singleLine = true,
         label = { Text("Your answer") },
+        keyboardOptions = RussianAnswerKeyboardOptions,
         modifier = Modifier.semantics { testTag = "v2-test-typed-$index" },
     )
     V2SecondaryButton(if (saved != null && saved == draft) "Saved" else "Save answer", { if (draft.isNotBlank()) onSave(draft) },
