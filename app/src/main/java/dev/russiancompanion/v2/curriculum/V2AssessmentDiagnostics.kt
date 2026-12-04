@@ -34,7 +34,7 @@ internal object V2AssessmentDiagnostics {
         }
     }
 
-    fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
+    private fun sameScreenAndTeachingDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
         val items = pack.items.associateBy { it.id }
         val examples = pack.examples.associateBy { it.id }
         val references = pack.references.associateBy { it.id }
@@ -84,6 +84,68 @@ internal object V2AssessmentDiagnostics {
         }
     }
 
+    private fun sequenceKeys(item: V2CheckItem): Set<String> =
+        (if (item.isTypedResponse()) item.typedAnswerKey?.acceptedAnswers.orEmpty() else listOf(item.answer))
+            .map(::normalizeDisclosure).filter(String::isNotEmpty).toSet()
+
+    private fun rememberDisplay(texts: List<String>, itemId: String, display: MutableMap<String, String>) {
+        for (text in texts) {
+            val normalized = normalizeDisclosure(text)
+            if (normalized.isNotEmpty()) display.putIfAbsent(normalized, itemId)
+        }
+    }
+
+    internal const val SEQUENCE_DISCLOSURE = "A2_24_KEY_EARLIER_IN_SEQUENCE"
+
+    fun sequenceDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
+        val items = pack.items.associateBy { it.id }
+        for (unit in pack.units) {
+            fun inspect(sequence: List<String>, field: String, showsFeedback: Boolean, stepIds: List<String> = emptyList()) {
+                val promptsAndCues = mutableMapOf<String, String>()
+                val optionsAndFeedback = mutableMapOf<String, String>()
+                for (item in sequence.mapNotNull(items::get)) {
+                    val earlierItems = sequenceKeys(item).flatMap { key ->
+                        listOfNotNull(promptsAndCues[key], optionsAndFeedback[key].takeIf { item.isTypedResponse() })
+                    }.distinct().sorted()
+                    if (earlierItems.isNotEmpty()) {
+                        add(V2DesignSignal(SEQUENCE_DISCLOSURE, V2DesignSignalKind.STRUCTURAL_ERROR,
+                            unit.number, listOf(item.id), field, stepIds,
+                            "An earlier item displayed an accepted key: ${earlierItems.joinToString()}."))
+                    }
+                    val cue = item.promptLetter?.takeIf { item.promptLetterRole == "CUE" }
+                    rememberDisplay(listOfNotNull(item.prompt, cue), item.id, promptsAndCues)
+                    val responses = if (showsFeedback) item.options + item.feedback + item.distractorRationales else item.options
+                    rememberDisplay(responses, item.id, optionsAndFeedback)
+                }
+            }
+
+            for (session in unit.sessions) {
+                val checks = session.steps.filter { it.kind == "CHECK" }
+                inspect(checks.flatMap { it.itemIds }, "CHECK sequence", showsFeedback = true, stepIds = checks.map { it.id })
+            }
+            unitTestPlan(pack, unit)?.let { inspect(it.itemIds, "unit test", showsFeedback = false) }
+            cumulativeReviewDeclaredPolicy(pack, unit.number)?.let { policy ->
+                // Review assignments select from these candidates according to the learner's history.
+                // Inspect the authored pool sequence before any candidates are omitted.
+                val candidates = policy.pool.flatMap { pool ->
+                    val objective = pack.units.asSequence().flatMap { it.objectives.asSequence() }
+                        .firstOrNull { it.id == pool.objectiveId && it.gating }
+                    pool.candidateItemIds.filter { it in objective?.checkItemIds.orEmpty() }
+                }
+                inspect(candidates, "cumulative review", showsFeedback = true)
+            }
+        }
+    }
+
+    fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> =
+        sameScreenAndTeachingDisclosures(pack)
+
+    fun enforcedPacketRules(pack: V2CurriculumPack): List<V2DesignSignal> =
+        packetRules(pack).filter { (it.unit ?: 0) in 1..15 }
+
+    fun packetRules(pack: V2CurriculumPack): List<V2DesignSignal> =
+        sequenceDisclosures(pack) + V2DesignDiagnostics.checkPlacements(pack)
+
     fun audit(pack: V2CurriculumPack, verifiedAudioByUnit: Map<Int, Set<String>> = emptyMap()):
         Pair<List<V2UnitAssessmentSummary>, List<V2DesignSignal>> {
         val signals = mutableListOf<V2DesignSignal>()
@@ -130,6 +192,6 @@ internal object V2AssessmentDiagnostics {
                     "Prompt refers to a label or position; review whether it checks retrieval rather than Russian.")
             }
         }
-        return summaries to (signals + keyDisclosures(pack))
+        return summaries to (signals + sameScreenAndTeachingDisclosures(pack) + packetRules(pack))
     }
 }
