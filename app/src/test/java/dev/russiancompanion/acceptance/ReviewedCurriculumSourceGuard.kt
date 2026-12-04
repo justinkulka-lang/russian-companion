@@ -20,11 +20,17 @@ internal object ReviewedCurriculumSourceGuard {
             require(rows.map { it.text("path") }.distinct().size == rows.size)
         }
     }
-    fun sources(): Map<String, String> = listOf("src/main/java", "src/main/res").flatMap { relative ->
-        File(root(), "app/$relative").walkTopDown().filter { it.isFile && it.extension != "ogg" }.map {
-            it.relativeTo(File(root(), "app")).invariantSeparatorsPath to it.readText()
-        }.toList()
-    }.toMap()
+    fun sources(appDirectory: File = File(root(), "app")): Map<String, String> {
+        val fontDirectory = File(appDirectory, "src/main/res/font")
+        return listOf("src/main/java", "src/main/res").flatMap { relative ->
+            File(appDirectory, relative).walkTopDown().filter { file ->
+                file.isFile && file.extension != "ogg" &&
+                    !(file.parentFile == fontDirectory && (file.extension == "ttf" || file.extension == "otf"))
+            }.map { file ->
+                file.relativeTo(appDirectory).invariantSeparatorsPath to file.readText()
+            }.toList()
+        }.toMap()
+    }
 
     fun offenders(sources: Map<String, String>, pack: V2CurriculumPack,
         catalogText: (String) -> String? = { path -> File(root(), path).takeIf { it.isFile }?.readText() },
