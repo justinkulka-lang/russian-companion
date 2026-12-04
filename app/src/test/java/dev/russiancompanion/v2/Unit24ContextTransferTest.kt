@@ -49,6 +49,7 @@ class Unit24ContextTransferTest {
         val p=pack();val i=p.item("u24-i-word-order-contrast-2")!!;val step=p.unit(24)!!.sessions.flatMap { it.steps }.first { i.id in it.itemIds };val owner=p.step(step.id)!!
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted=true,currentUnitNumber=24,startingPoint="RESUME_FROM_BOOK",currentSessionId=owner.first.id,currentStepIndex=owner.first.steps.indexOf(step)).verifiedResume(p))
+            store.recordAnswersBefore(p, step, i.id)
             compose.setContent { V2App(store=store,pack=p,onRetryOpen={}) };compose.onNodeWithTag("v2-continue").performClick()
             compose.onNodeWithTag("v2-option-${i.id}-There is no need to persuade me").performScrollTo().performClick()
             compose.onNodeWithTag("v2-item-feedback-${i.id}").performScrollTo().assertTextEquals("Not quite. Try again. ${i.feedback}")

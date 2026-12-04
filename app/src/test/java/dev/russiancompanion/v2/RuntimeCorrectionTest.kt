@@ -34,6 +34,7 @@ import dev.russiancompanion.v2.curriculum.verifiedResume
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2LearnerView
 import dev.russiancompanion.v2.curriculum.V2PackLoader
+import dev.russiancompanion.v2.curriculum.V2Step
 import dev.russiancompanion.v2.curriculum.advancementDecision
 import dev.russiancompanion.v2.curriculum.continueTarget
 import dev.russiancompanion.v2.curriculum.example
@@ -132,13 +133,18 @@ class RuntimeCorrectionTest {
         compose.onNodeWithText("Not quite. Try again. ${first.feedback}", substring = true).assertIsDisplayed()
         assertDoesNotExist("v2-item-feedback-${second.id}")
         assertDoesNotExist("v2-item-feedback-${third.id}")
+        // RA-FIX A (D87a): only the current question's feedback is visible. Saved selections survive paging.
+        nextLessonQuestion()
         choose(second, wrong = false)
-        compose.onNodeWithTag("v2-item-feedback-${first.id}").performScrollTo().assertIsDisplayed()
+        assertDoesNotExist("v2-item-feedback-${first.id}")
         compose.onNodeWithTag("v2-item-feedback-${second.id}").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Recorded as correct. ${second.feedback}", substring = true).assertIsDisplayed()
         assertDoesNotExist("v2-item-feedback-${third.id}")
-        compose.onNodeWithTag("v2-option-${first.id}-${wrongOption(first)}").assertIsSelected()
         compose.onNodeWithTag("v2-option-${second.id}-${second.answer}").assertIsSelected()
+        previousLessonQuestion()
+        compose.onNodeWithTag("v2-option-${first.id}-${wrongOption(first)}").assertIsSelected()
+        nextLessonQuestion()
+        nextLessonQuestion()
         compose.onNodeWithTag("v2-option-${third.id}-${third.options.first()}").assertIsNotSelected()
     }
 
@@ -256,6 +262,7 @@ class RuntimeCorrectionTest {
         compose.onNodeWithText("letter draft").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("v2-option-${item.id}-${wrongOption(item)}").performScrollTo().assertIsSelected()
         check.itemIds.drop(1).forEach { id ->
+            nextLessonQuestion()
             val other = pack.item(id)!!
             choose(other, wrong = true)
             awaitTag("v2-item-feedback-$id")
@@ -315,12 +322,15 @@ class RuntimeCorrectionTest {
             }
         }
         showStep(store, pack, step.id, persistence = persistence)
+        previousLessonQuestion()
         compose.onNodeWithTag("v2-item-feedback-${kept.id}").performScrollTo().assertIsDisplayed()
+        nextLessonQuestion()
         choose(failed, wrong = true)
         awaitText("Not saved. The previous record is unchanged.")
         assertEquals(1, compose.onAllNodesWithText("Not saved. The previous record is unchanged.").fetchSemanticsNodes().size)
-        compose.onNodeWithTag("v2-item-feedback-${kept.id}").performScrollTo().assertIsDisplayed()
         assertDoesNotExist("v2-item-feedback-${failed.id}")
+        previousLessonQuestion()
+        compose.onNodeWithTag("v2-item-feedback-${kept.id}").performScrollTo().assertIsDisplayed()
         val saved = store.v2LearnerView()
         val selections = governedSessionSelections(pack, saved)
         assertEquals(kept.answer, selections[governedSelectionKey(step.id, kept.id)])
@@ -396,8 +406,9 @@ class RuntimeCorrectionTest {
             0,
             compose.onAllNodesWithText("Not saved. The previous record is unchanged.").fetchSemanticsNodes().size,
         )
-        compose.onNodeWithTag("v2-item-feedback-${kept.id}").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("v2-item-feedback-${added.id}").performScrollTo().assertIsDisplayed()
+        previousLessonQuestion()
+        compose.onNodeWithTag("v2-item-feedback-${kept.id}").performScrollTo().assertIsDisplayed()
         assertEquals(setOf(kept.id, added.id), store.v2Attempts().map { it.itemId }.toSet())
         gate.failRefresh = false
         compose.onNodeWithTag("v2-back").performClick()
@@ -406,7 +417,9 @@ class RuntimeCorrectionTest {
         awaitTag("v2-step-title")
         awaitQuiet(gate)
         compose.onNodeWithText("Saved. The screen could not reload the new record.").assertIsDisplayed()
+        returnToFirstLessonQuestion(step)
         compose.onNodeWithTag("v2-option-${kept.id}-${kept.answer}").performScrollTo().assertIsSelected()
+        nextLessonQuestion()
         compose.onNodeWithTag("v2-option-${added.id}-${wrongOption(added)}").performScrollTo().assertIsSelected()
     }
 
@@ -424,13 +437,15 @@ class RuntimeCorrectionTest {
         gate.armStaleRefresh = true
         choose(first, wrong = true)
         awaitEntered(gate.entered)
+        nextLessonQuestion()
         choose(second, wrong = false)
         awaitText("Saved")
         gate.release.countDown()
         awaitQuiet(gate)
-        compose.onNodeWithTag("v2-item-feedback-${first.id}").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("v2-item-feedback-${second.id}").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("v2-option-${second.id}-${second.answer}").assertIsSelected()
+        previousLessonQuestion()
+        compose.onNodeWithTag("v2-item-feedback-${first.id}").performScrollTo().assertIsDisplayed()
         assertEquals(setOf(first.id, second.id), store.v2Attempts().map { it.itemId }.toSet())
     }
 
@@ -450,6 +465,7 @@ class RuntimeCorrectionTest {
             }
         }
         showStep(store, pack, step.id, persistence = persistence)
+        previousLessonQuestion()
         compose.onNodeWithTag("v2-item-feedback-${item.id}").performScrollTo().assertIsDisplayed()
         val before = store.v2Attempts().size
         choose(item, wrong = true)
@@ -856,6 +872,20 @@ class RuntimeCorrectionTest {
     private fun choose(item: V2CheckItem, wrong: Boolean) {
         val option = if (wrong) wrongOption(item) else item.answer
         compose.onNodeWithTag("v2-option-${item.id}-$option").performScrollTo().performClick()
+    }
+
+    private fun nextLessonQuestion() {
+        awaitEnabled("v2-session-continue")
+        compose.onNodeWithText("Next question").performClick()
+    }
+
+    private fun previousLessonQuestion() = compose.onNodeWithText("Previous question").performScrollTo().performClick()
+
+    private fun returnToFirstLessonQuestion(step: V2Step) {
+        repeat(step.itemIds.lastIndex) {
+            if (compose.onAllNodesWithText("Previous question").fetchSemanticsNodes().isEmpty()) return
+            previousLessonQuestion()
+        }
     }
 
     private fun completeRemediationPractice(pack: V2CurriculumPack, targetId: String) {

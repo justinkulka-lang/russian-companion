@@ -26,6 +26,7 @@ class RepeatedTaskRepairUiTest {
         val check = p.step("u$number-st-check-$stem")!!
         LocalStore.openInMemory(context()).use { store ->
             resume(store, p, number, check)
+            store.recordAnswersBefore(p, check.second, id)
             compose.setContent { V2App(store, p, {}) }
             tag("v2-continue").performClick()
             val wrong = item.options.first { it != item.answer }

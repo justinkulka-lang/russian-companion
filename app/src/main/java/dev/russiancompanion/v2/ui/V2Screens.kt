@@ -597,11 +597,8 @@ internal fun V2SessionScreen(
                     val requiredBeforeContinuing = if (nextQuestion) visibleItemIds.filter { it in requiredItemIds } else requiredItemIds
                     val unanswered = requiredBeforeContinuing.any { selectedAnswer(step.id, it) == null }
                     V2PrimaryButton(
-                        text = when {
-                            nextQuestion -> stringResource(R.string.assessment_next_question)
-                            index == session.steps.lastIndex -> "Finish session"
-                            else -> step.dominantAction
-                        },
+                        text = if (nextQuestion) stringResource(R.string.assessment_next_question)
+                            else if (index == session.steps.lastIndex) "Finish session" else step.dominantAction,
                         onClick = {
                             if (unanswered) return@V2PrimaryButton
                             if (nextQuestion) {

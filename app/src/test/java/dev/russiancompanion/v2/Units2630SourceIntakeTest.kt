@@ -157,7 +157,8 @@ class Units2630SourceIntakeTest {
         // AF-2 / D56f: 04dddb02 -> d3b75298 for the corrected Unit 27 content.
         // RA-FIX B (D56f): d3b75298 -> 96030946 after the learner-facing correction.
         // RA-FIX C (D87b): 96030946 -> 0aa3f9ad because unit content binds the explicit-stress rule.
-        27 to "0aa3f9add0099732be8cceb69bd21dfdc026aaec97b276cff10c2ac93dc683d6",
+        // RA-FIX verification (D56f, D78a): 0aa3f9ad -> 4050b47f after retiring the superseded title records.
+        27 to "4050b47f2422dd230c5b972921cc49e23cfa65c00eae46769d8e23ff07efae3f",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         // AF-1b (D78a, FS15): d5eddf1d -> 364358a0 for corrected content and shared attribution.
         // RA-FIX C (D87b): 364358a0 -> 2f151215 because unit content binds the explicit-stress rule.
