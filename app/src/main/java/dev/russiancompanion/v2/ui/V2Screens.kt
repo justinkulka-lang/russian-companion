@@ -27,8 +27,10 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -37,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
+import dev.russiancompanion.R
 import dev.russiancompanion.domain.appearance.AppearancePreference
 import dev.russiancompanion.v2.curriculum.V2ContinueTarget
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
@@ -536,6 +539,18 @@ internal fun V2SessionScreen(
     fun selectedAnswer(stepId: String, itemId: String): String? {
         return selections[governedSelectionKey(stepId, itemId)]
     }
+    val isolatedQuestions = remember(pack, step.id) {
+        step.kind == "CHECK" || pack.units.any { unit -> unit.objectives.any { objective ->
+            objective.gating && objective.checkItemIds.any { it in step.itemIds }
+        } }
+    }
+    var questionIndex by rememberSaveable(step.id) {
+        val unanswered = step.itemIds.indexOfFirst { selectedAnswer(step.id, it) == null }
+        mutableIntStateOf(if (unanswered >= 0) unanswered else step.itemIds.lastIndex.coerceAtLeast(0))
+    }
+    val visibleItemIds = if (isolatedQuestions) listOfNotNull(step.itemIds.getOrNull(questionIndex)) else step.itemIds
+    val nextQuestion = isolatedQuestions && questionIndex < step.itemIds.lastIndex
+    val questionState = rememberSaveableStateHolder()
     val guidedPractice = if (remedial) reviewedGuidedPractice(pack, routeStep.id) else emptyList()
     val guidedIndex = guidedPractice.indexOf(step.id)
     val navigationOpen = remember { mutableStateOf(true) }
@@ -557,7 +572,10 @@ internal fun V2SessionScreen(
         contentModifier = lessonStepMotion(step.id),
         footer = {
             androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
-                if (remedial && guidedIndex < 0 && guidedPractice.isNotEmpty()) {
+                if (remedial && nextQuestion) {
+                    V2PrimaryButton(stringResource(R.string.assessment_next_question), { questionIndex += 1 },
+                        tag = "v2-next-practice")
+                } else if (remedial && guidedIndex < 0 && guidedPractice.isNotEmpty()) {
                     V2PrimaryButton(
                         text = "Review the guided practice",
                         onClick = { shownStepId = guidedPractice.first() },
@@ -576,11 +594,20 @@ internal fun V2SessionScreen(
                         tag = "v2-return-to-check",
                     )
                 } else {
-                    val unanswered = requiredItemIds.any { selectedAnswer(step.id, it) == null }
+                    val requiredBeforeContinuing = if (nextQuestion) visibleItemIds.filter { it in requiredItemIds } else requiredItemIds
+                    val unanswered = requiredBeforeContinuing.any { selectedAnswer(step.id, it) == null }
                     V2PrimaryButton(
-                        text = if (index == session.steps.lastIndex) "Finish session" else step.dominantAction,
+                        text = when {
+                            nextQuestion -> stringResource(R.string.assessment_next_question)
+                            index == session.steps.lastIndex -> "Finish session"
+                            else -> step.dominantAction
+                        },
                         onClick = {
-                            if (requiredItemIds.any { selectedAnswer(step.id, it) == null }) return@V2PrimaryButton
+                            if (unanswered) return@V2PrimaryButton
+                            if (nextQuestion) {
+                                questionIndex += 1
+                                return@V2PrimaryButton
+                            }
                             val stepId = step.id
                             onCompleteStep(stepId) {
                                 if (!navigationOpen.value || !consumedSteps.add(stepId)) return@onCompleteStep
@@ -629,58 +656,63 @@ internal fun V2SessionScreen(
         step.referenceIds.forEach { id ->
             V2SecondaryButton(pack.reference(id)?.title ?: id, { onOpenReference(id) })
         }
-        step.itemIds.forEach { itemId ->
+        if (isolatedQuestions && questionIndex > 0) {
+            V2SecondaryButton(stringResource(R.string.assessment_previous_question), { questionIndex -= 1 })
+        }
+        visibleItemIds.forEach { itemId ->
             val item = pack.item(itemId) ?: return@forEach
-            if (itemId !in requiredItemIds) V2Status("Optional practice · not required to complete this step")
-            val selected = selectedAnswer(step.id, item.id)
-            val locked = item.id in lockedItemIds
-            V2QuestionCue(item, "v2-prompt-letter")
-            val displayedWord = if (step.kind == "CHECK") null
-                else item.promptLetter?.takeIf { item.promptLetterRole == "CUE" } ?: selected
-            if (displayedWord != null) {
-                val reference = lessonClips?.itemReference(item.id, displayedWord)
-                V2WordListen(reference, step.id, item.id, displayedWord, activeListenWord) { activeListenWord = it }
-            }
-            V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
-            if (item.isTypedResponse()) {
-                V2TypedResponseInput(item, step.id, selected, !locked,
-                    onDraftChanged = { answerDrafts[item.id] = it }) { value -> onAttempt(item.id, value, step.id) }
-            } else lessonPresentedOptions(item, step.id).forEach { option ->
-                androidx.compose.foundation.layout.Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .selectable(selected = selected == option, enabled = !locked,
-                            role = Role.RadioButton,
-                            onClick = { if (selected != option) onAttempt(item.id, option, step.id) })
-                        .semantics { testTag = "v2-option-${item.id}-$option" },
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                ) {
-                    RadioButton(
-                        selected = selected == option,
-                        enabled = !locked,
-                        onClick = null,
-                    )
-                    V2LearnerText(option)
+            questionState.SaveableStateProvider(governedSelectionKey(step.id, itemId)) {
+                if (itemId !in requiredItemIds) V2Status("Optional practice · not required to complete this step")
+                val selected = selectedAnswer(step.id, item.id)
+                val locked = item.id in lockedItemIds
+                V2QuestionCue(item, "v2-prompt-letter")
+                val displayedWord = if (step.kind == "CHECK") null
+                    else item.promptLetter?.takeIf { item.promptLetterRole == "CUE" } ?: selected
+                if (displayedWord != null) {
+                    val reference = lessonClips?.itemReference(item.id, displayedWord)
+                    V2WordListen(reference, step.id, item.id, displayedWord, activeListenWord) { activeListenWord = it }
                 }
-            }
-            if (selected != null) {
-                val correct = scoreCheckedResponse(item, selected) == true
-                V2AnswerOutcome(
-                    correct,
-                    if (correct) "Recorded as correct. ${item.feedback}" else "Not quite. Try again. ${item.feedback}",
-                    modifier = Modifier.semantics { testTag = "v2-item-feedback-${item.id}" },
-                )
-                selectedWrongOptionRationale(item, selected)?.let { rationale ->
-                    V2LearnerText(rationale, Modifier.semantics { testTag = "v2-item-rationale-${item.id}" })
-                }
-                if (!correct) {
-                    step.remediationStepId?.let { target ->
-                        V2SecondaryButton(
-                            "Open the explanation",
-                            { onRemediate(target) },
-                            tag = "v2-remediation-${item.id}",
+                V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
+                if (item.isTypedResponse()) {
+                    V2TypedResponseInput(item, step.id, selected, !locked,
+                        onDraftChanged = { answerDrafts[item.id] = it }) { value -> onAttempt(item.id, value, step.id) }
+                } else lessonPresentedOptions(item, step.id).forEach { option ->
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = selected == option, enabled = !locked,
+                                role = Role.RadioButton,
+                                onClick = { if (selected != option) onAttempt(item.id, option, step.id) })
+                            .semantics { testTag = "v2-option-${item.id}-$option" },
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = selected == option,
+                            enabled = !locked,
+                            onClick = null,
                         )
+                        V2LearnerText(option)
+                    }
+                }
+                if (selected != null) {
+                    val correct = scoreCheckedResponse(item, selected) == true
+                    V2AnswerOutcome(
+                        correct,
+                        if (correct) "Recorded as correct. ${item.feedback}" else "Not quite. Try again. ${item.feedback}",
+                        modifier = Modifier.semantics { testTag = "v2-item-feedback-${item.id}" },
+                    )
+                    selectedWrongOptionRationale(item, selected)?.let { rationale ->
+                        V2LearnerText(rationale, Modifier.semantics { testTag = "v2-item-rationale-${item.id}" })
+                    }
+                    if (!correct) {
+                        step.remediationStepId?.let { target ->
+                            V2SecondaryButton(
+                                "Open the explanation",
+                                { onRemediate(target) },
+                                tag = "v2-remediation-${item.id}",
+                            )
+                        }
                     }
                 }
             }

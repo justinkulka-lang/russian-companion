@@ -36,12 +36,50 @@ class Unit7AgreementTeachingTest {
     }
     @Test fun wrongNeuterNominativeChoiceRestoresCompleteRepairAndRequiresFreshIndependentAnswer() = repairUi("u7-i-endings-1") // T15i (CC031): was wrongGenitiveChoice...; u7-i-endings-1 now asks for the neuter nominative
     @Test fun wrongNominativeChoiceRestoresCompleteRepairAndRequiresFreshIndependentAnswer() = repairUi("u7-i-endings-4")
+
+    @Test fun requiredTypedCheckDoesNotDisplayTheNeighboringChoiceOrItsFeedback() {
+        val p = pack()
+        val (session, step) = p.step("u7-st-check-default")!!
+        val typed = p.item("u7-i-type-novaya")!!
+        val earlier = step.itemIds.takeWhile { it != typed.id }.map { p.item(it)!! }
+        assertTrue(typed.answer in earlier.first().options)
+        LocalStore.openInMemory(context()).use { store ->
+            store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 7,
+                startingPoint = "RESUME_FROM_BOOK", currentSessionId = session.id,
+                currentStepIndex = session.steps.indexOf(step)).verifiedResume(p))
+            compose.setContent { V2App(store, p, {}) }
+            awaitTag("v2-continue")
+            compose.onNodeWithTag("v2-continue").performClick()
+            for (item in earlier) {
+                val option = "v2-option-${item.id}-${item.answer}"
+                awaitTag(option)
+                compose.onNodeWithTag("v2-typed-${typed.id}-input", useUnmergedTree = true).assertDoesNotExist()
+                compose.onNodeWithTag("v2-session-continue").assertIsNotEnabled()
+                compose.onNodeWithTag(option).performScrollTo().performClick()
+                awaitTag("v2-item-feedback-${item.id}")
+                compose.onNodeWithTag("v2-session-continue").performClick()
+            }
+            awaitTag("v2-typed-${typed.id}-input")
+            compose.onNodeWithText(typed.answer, substring = true, useUnmergedTree = true).assertDoesNotExist()
+            earlier.forEach { item ->
+                compose.onNodeWithTag("v2-item-prompt-${item.id}", useUnmergedTree = true).assertDoesNotExist()
+                compose.onNodeWithTag("v2-item-feedback-${item.id}", useUnmergedTree = true).assertDoesNotExist()
+            }
+        }
+    }
+
     private fun repairUi(itemId: String) {
         val p = pack(); val item = p.item(itemId)!!; val check = p.step("u7-st-check-endings")!!
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 7,
                 startingPoint = "RESUME_FROM_BOOK", currentSessionId = check.first.id,
                 currentStepIndex = check.first.steps.indexOf(check.second)).verifiedResume(p))
+            for (earlier in check.second.itemIds.takeWhile { it != itemId }) {
+                val previous = p.item(earlier)!!
+                val wrong = previous.options.first { it != previous.answer }
+                store.v2RecordGovernedAttempt(prepareGovernedAttempt(p, earlier, wrong, PRESCRIBED_CHECK,
+                    check.second.id, "2026-12-04T10:00")!!)
+            }
             compose.setContent { V2App(store, p, {}) }
             awaitTag("v2-continue"); compose.onNodeWithTag("v2-continue").performClick()
             val wrong = item.options.first { it != item.answer }

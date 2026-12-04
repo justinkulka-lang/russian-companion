@@ -18,6 +18,9 @@ internal object V2Validator {
             }
         }
         errors += typedFloorDefects(pack)
+        errors += V2AssessmentDiagnostics.keyDisclosures(pack).map { signal ->
+            "${signal.rule} in unit ${signal.unit} for ${signal.entityIds.joinToString()} (${signal.field}): ${signal.explanation} ${signal.relatedStepIds.joinToString()}".trimEnd()
+        }
         if (pack.schemaVersion != 1) errors += "Unsupported curriculum schema ${pack.schemaVersion}"
         if (pack.units.size != 30) errors += "The map must contain exactly 30 Penguin-aligned units"
         if (pack.units.map { it.number } != (1..30).toList()) {
