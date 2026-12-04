@@ -7,6 +7,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,6 +20,16 @@ import kotlinx.coroutines.currentCoroutineContext
 
 @Composable
 internal fun lessonStepMotion(stepId: String): Modifier {
+    val progress = rememberLessonStepProgress(stepId)
+    // Animate the current content only. Keeping the previous step composed would keep its audio and actions active.
+    return Modifier.graphicsLayer {
+        alpha = progress.value
+        translationY = 8.dp.toPx() * (1f - progress.value)
+    }
+}
+
+@Composable
+internal fun rememberLessonStepProgress(stepId: String): State<Float> {
     val progress = remember { Animatable(1f) }
     var previousStep by remember { mutableStateOf(stepId) }
     LaunchedEffect(stepId) {
@@ -31,11 +42,7 @@ internal fun lessonStepMotion(stepId: String): Modifier {
             progress.animateTo(1f, tween(durationMillis = 200))
         }
     }
-    // Animate the current content only. Keeping the previous step composed would keep its audio and actions active.
-    return Modifier.graphicsLayer {
-        alpha = progress.value
-        translationY = 8.dp.toPx() * (1f - progress.value)
-    }
+    return progress.asState()
 }
 
 internal fun View.performAnswerHapticFeedback(correct: Boolean) {

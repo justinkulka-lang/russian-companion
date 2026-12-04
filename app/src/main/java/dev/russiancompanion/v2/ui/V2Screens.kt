@@ -305,7 +305,7 @@ internal fun V2TodayScreen(
             }
         },
     ) {
-        Text(
+        V2LearnerText(
             "Unit ${learner.currentUnitNumber} · ${unit?.topicLabel() ?: "Unavailable"}",
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-today-unit" },
@@ -313,12 +313,12 @@ internal fun V2TodayScreen(
         V2Status(unit?.let { installLabel(it) } ?: "Unavailable")
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
-        Text(target.title, style = MaterialTheme.typography.titleLarge)
+        V2LearnerText(target.title, style = MaterialTheme.typography.titleLarge)
         Text(target.reason)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
-            Text("${today.title} · ${today.estimatedMinutes} min of a ${learner.dailyMinutes}-minute commitment")
+            V2LearnerText("${today.title} · ${today.estimatedMinutes} min of a ${learner.dailyMinutes}-minute commitment")
         } else {
             Text("Today’s session is complete for this unit.")
         }
@@ -906,7 +906,7 @@ internal fun V2GradebookSection(pack: V2CurriculumPack, learner: V2LearnerView) 
     if (book == null) { V2Status("Preparing gradebook"); return }
     book.forEach { unit ->
         Column(Modifier.padding(vertical = 6.dp).semantics(mergeDescendants = true) { testTag = "v2-gradebook-unit-${unit.unitNumber}" }) {
-            Text("Unit ${unit.unitNumber} · ${unit.title}", style = MaterialTheme.typography.titleSmall)
+            V2LearnerText("Unit ${unit.unitNumber} · ${unit.title}", style = MaterialTheme.typography.titleSmall)
             Text("Check attempts: ${unit.attempts.label()}")
             Text("Unit test: " + (unit.unitTests.lastOrNull()?.let { last ->
                 "${unitTestResult(last)} ${unit.unitTests.size} ${if (unit.unitTests.size == 1) "attempt" else "attempts"}."
@@ -915,7 +915,7 @@ internal fun V2GradebookSection(pack: V2CurriculumPack, learner: V2LearnerView) 
             Text("Items in review queue: ${unit.queueItems}")
         }
         unit.objectives.forEach { o ->
-            Text("${o.title}: ${o.stateLabel}. Attempts ${o.attempts.label()}. Review ${o.review.label()}. Queue ${o.queueItems}.",
+            V2LearnerText("${o.title}: ${o.stateLabel}. Attempts ${o.attempts.label()}. Review ${o.review.label()}. Queue ${o.queueItems}.",
                 modifier = Modifier.padding(start = 12.dp).semantics { testTag = "v2-gradebook-objective-${o.objectiveId}" })
         }
     }
@@ -981,9 +981,9 @@ internal fun V2AttributionsScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
         } else {
             item { Text(notices.penguinStatement) }
             items(notices.sources, key = { "source:${it.id}" }) { source ->
-                Text(source.creatorOrProject, style = MaterialTheme.typography.titleMedium)
+                V2LearnerText(source.creatorOrProject, style = MaterialTheme.typography.titleMedium)
                 Text("License: ${source.license}")
-                Text(source.attribution)
+                V2LearnerText(source.attribution)
                 Text("Modification: ${source.modification}")
                 Text("Share-alike: ${source.shareAlike}")
                 source.licenseUrls.forEach { url -> Text(url) }

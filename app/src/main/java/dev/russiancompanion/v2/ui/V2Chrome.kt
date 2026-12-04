@@ -178,7 +178,7 @@ private fun V2TopBar(title: String, onBack: (() -> Unit)?) {
         modifier = Modifier.padding(horizontal = V2ContentInset),
         windowInsets = WindowInsets(0, 0, 0, 0),
         title = {
-            Text(
+            V2LearnerText(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.semantics { heading() },
@@ -330,7 +330,7 @@ internal fun V2UnitRow(
                 modifier = Modifier.semantics { heading() },
             )
             Column(Modifier.weight(1f)) {
-                Text("Unit $number · $topic", style = MaterialTheme.typography.titleSmall)
+                V2LearnerText("Unit $number · $topic", style = MaterialTheme.typography.titleSmall)
                 Text(
                     "$state · $progress",
                     style = MaterialTheme.typography.labelMedium,
@@ -416,7 +416,7 @@ internal fun V2PrintPairGrid(letters: List<V2Letter>) {
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(
+                V2LearnerText(
                     "${letter.uppercase}  ${letter.lowercase}",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

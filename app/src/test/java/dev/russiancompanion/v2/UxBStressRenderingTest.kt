@@ -58,8 +58,10 @@ class UxBStressRenderingTest {
                 word.findAll(text).filter { it.value.length <= 11 }.map { Sample(item.id, it.value) }
             }
         }.distinctBy { it.word }.toList()
-        val stress = candidates.filter { '\u0301' in it.word }.take(12)
-        val diaeresis = candidates.filter { '\u0451' in it.word.lowercase() && it !in stress }.take(3)
+        val stress = candidates.filter { sample -> sample.word.any { it.code == 0x0301 } }.take(12)
+        val diaeresis = candidates.filter { sample ->
+            sample !in stress && sample.word.any { it.lowercaseChar().code == 0x0451 }
+        }.take(3)
         check(stress.size == 12 && diaeresis.size == 3)
         return stress + diaeresis
     }

@@ -134,11 +134,17 @@ class UxBAccessibilityTest {
         assertTrue(layouts.isNotEmpty())
         if (requireRussian) assertTrue(layouts.any { cyrillic.containsMatchIn(it.layoutInput.text.text) })
         layouts.forEach { result ->
+            // Plain Text may report the full available paragraph width through semantics even
+            // when its measured width fits every glyph. Check actual line bounds as well.
+            val clippedLine = (0 until result.lineCount).any { line ->
+                result.isLineEllipsized(line) ||
+                    result.getLineRight(line) - result.getLineLeft(line) > result.size.width + 1f
+            }
             assertFalse(
                 "Text overflow: ${result.layoutInput.text.text}; size=${result.size}; " +
                     "constraints=${result.layoutInput.constraints}; " +
                     "width=${result.didOverflowWidth}; height=${result.didOverflowHeight}",
-                result.hasVisualOverflow,
+                result.didOverflowHeight || clippedLine,
             )
         }
     }
