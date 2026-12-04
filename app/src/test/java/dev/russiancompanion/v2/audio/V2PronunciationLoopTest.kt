@@ -19,12 +19,14 @@ import dev.russiancompanion.data.audio.AndroidPracticeAudio
 import dev.russiancompanion.data.audio.RecordingPlayerFactory
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2StartingPoint
+import dev.russiancompanion.v2.curriculum.example
 import dev.russiancompanion.v2.curriculum.unit
 import dev.russiancompanion.v2.referenceSearchLearner
 import dev.russiancompanion.v2.ui.LocalLessonAudio
 import dev.russiancompanion.v2.ui.V2LabScreen
 import dev.russiancompanion.v2.ui.V2ListenPanel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,9 +57,10 @@ class V2PronunciationLoopTest {
             completedStepIds = pack.unit(2)!!.objectives.flatMap { it.instructionStepIds }.toSet(),
         )
         val attempts = mutableListOf<Pair<String, String>>()
+        var exits = 0
         compose.setContent {
             CompositionLocalProvider(LocalLessonAudio provides lessonAudio) {
-                V2LabScreen(pack, learner, "listening", emptySet(), {}) { id, answer ->
+                V2LabScreen(pack, learner, "listening", emptySet(), { exits++ }) { id, answer ->
                     attempts.add(id to answer)
                     true
                 }
@@ -70,8 +73,30 @@ class V2PronunciationLoopTest {
         compose.onNodeWithText("Play recording").performClick()
         compose.runOnIdle { players.created.single().complete() }
         answer.performScrollTo().assertIsEnabled().performTextInput(item.answer)
+        compose.onNodeWithTag("v2-back").performClick()
+        compose.onNodeWithText("Discard your answer?").assertIsDisplayed()
+        compose.onNodeWithText("Keep editing").performClick()
+        assertEquals(0, exits)
         compose.onNodeWithTag("v2-lab-typed-${item.id}-submit").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf(item.id to item.answer), attempts) }
+    }
+
+    @Test fun anExactlyMatchingVerifiedPhraseIsEligibleAndAChangedSpellingIsUnavailable() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val pack = V2PackLoader.parse(V2PackLoader.readAsset(context)!!)
+        val example = pack.example("ex-u26-word-order-2")!!
+        val clip = V2CatalogClip("verified-phrase-fixture", example.display, "1".repeat(64))
+        val record = V2AudioVerificationRecord(clip.id, clip.sha256, clip.text, 26, "EXAMPLE", example.id,
+            OWNER_LISTEN_VERIFIED, "OWNER", "2026-12-04T16:00:00Z")
+        val verified = VerifiedWordAudio(V2AudioVerificationRegistry(records = listOf(record)), pack, mapOf(clip.id to clip))
+        val learner = referenceSearchLearner(26).copy(
+            startingPoint = V2StartingPoint.RESUME_FROM_BOOK,
+            completedStepIds = pack.unit(26)!!.objectives.flatMap { it.instructionStepIds }.toSet(),
+        )
+        val target = pronunciationTargets(pack, learner, verified).single()
+        assertEquals(example.display, target.phrase)
+        assertEquals(clip.sha256, target.clip.sha256)
+        assertNull(verified.exampleReference(example.id, example.display.replaceFirstChar { it.lowercase() }))
     }
 
     @Test fun loopsTheSameVerifiedModelAndStopsOnRequest() {

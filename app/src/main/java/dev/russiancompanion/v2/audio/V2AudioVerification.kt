@@ -95,6 +95,15 @@ internal fun isWordClip(text: String): Boolean {
     return plain.length > 1 && plain.all { it.isLetter() && Character.UnicodeScript.of(it.code) == Character.UnicodeScript.CYRILLIC }
 }
 
+private val phraseSeparator = Regex("[\\s\\p{Zs}]+")
+
+private fun playableTextMatches(displayed: String, recorded: String): Boolean {
+    if (isWordClip(recorded)) return audioMatchKey(displayed) == audioMatchKey(recorded)
+    if (displayed != recorded) return false
+    return recorded.split(phraseSeparator).count { word -> word.any(Char::isLetter) } > 1 &&
+        recorded.filter(Char::isLetter).all { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.CYRILLIC }
+}
+
 /** Owner-bound clip references. The playback engine checks the expected SHA-256 before opening a player. */
 internal class VerifiedWordAudio private constructor(
     registry: V2AudioVerificationRegistry,
@@ -131,9 +140,8 @@ internal class VerifiedWordAudio private constructor(
             validSha256.matches(record.clipSha256) && matchesCatalog(record) &&
                 record.status == OWNER_LISTEN_VERIFIED && record.verifier == "OWNER" && record.recordedAt.isNotBlank() &&
                 record.targetKind in setOf("EXAMPLE", "ITEM") &&
-                isWordClip(record.text) &&
                 audioTargetTexts(pack, record.targetKind, record.targetId).orEmpty()
-                    .any { audioMatchKey(it) == audioMatchKey(record.text) }
+                    .any { playableTextMatches(it, record.text) }
         }.groupBy { it.targetKind to it.targetId }
     }
 
@@ -149,7 +157,7 @@ internal class VerifiedWordAudio private constructor(
     override fun itemReference(id: String, displayed: String): String? = reference("ITEM", id, displayed)
 
     private fun reference(kind: String, id: String, displayed: String): String? =
-        bindings[kind to id]?.firstOrNull { audioMatchKey(displayed) == audioMatchKey(it.text) }
+        bindings[kind to id]?.firstOrNull { playableTextMatches(displayed, it.text) }
             ?.let { "audio/${it.clipId}.ogg" }
 
     override fun dictation(item: V2CheckItem): String? =

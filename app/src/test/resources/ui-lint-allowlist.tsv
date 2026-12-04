@@ -149,6 +149,7 @@ v2/ui/V2Screens.kt	v2-tutor	Compose test tag (Modifier.testTag / tag parameter);
 v2/ui/V2Screens.kt	v2-saved-note-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-saved-tutor-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-practice-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-practice-recommended	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-confusable	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-print-pairs	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-alphabet-recognition	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -188,6 +189,7 @@ v2/ui/V2TypedResponseInput.kt	$tag-submit	Compose test tag (Modifier.testTag / t
 v2/ui/V2TypedResponseInput.kt	$tag-retry	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-reveal	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TypedResponseInput.kt	$tag-answer	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	unit-test:$unitNumber	storage, identity or route key; not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-prompt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-self-check	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-binder-status	Compose test tag (Modifier.testTag / tag parameter); not shown

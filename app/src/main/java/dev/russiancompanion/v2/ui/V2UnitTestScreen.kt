@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -71,9 +71,12 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
         }
         mutableIntStateOf(firstUnanswered ?: 0)
     }
-    val answerState = rememberSaveableStateHolder()
+    var drafts by rememberSaveable(open?.id) { mutableStateOf<Map<Int, String>>(emptyMap()) }
+    val answers = open?.answers.orEmpty().associate { it.index to it.selected }
+    val hasDraft = drafts.any { (question, answer) -> answer.isNotBlank() && answer != answers[question] }
+    val exit = V2LessonBackAction("unit-test:$unitNumber", hasDraft, onBack, onTab, R.string.assessment_discard_message)
     key(open?.id, index) {
-        V2Scaffold("Unit $unitNumber test", V2Tab.COURSE, onTab, onBack) {
+        V2Scaffold("Unit $unitNumber test", V2Tab.COURSE, exit.tab, exit.back) {
             if (plan == null) {
                 Text(unitTestUnavailableReason(pack, unit) ?: "Unit test not yet available.",
                     modifier = Modifier.semantics { testTag = "v2-unit-test-unavailable" })
@@ -97,16 +100,17 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             }
             Text("${open.answers.size} of ${open.itemIds.size} answered", modifier = Modifier.semantics { testTag = "v2-unit-test-count" })
             val item = open.itemIds.getOrNull(index)?.let(pack::item) ?: return@V2Scaffold
-            answerState.SaveableStateProvider(open.id to index) {
-                val saved = open.answers.lastOrNull { it.index == index }?.selected
-                V2LearnerText("${index + 1}. ${item.prompt}")
-                if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
-                if (item.isTypedResponse()) {
-                    V2TestTypedAnswer(open.id, index, saved, !busy) { value -> onAnswer(open.id, index, value) }
-                } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
-                    V2SecondaryButton(if (option == saved) "Selected: $option" else option, { onAnswer(open.id, index, option) },
-                        enabled = !busy, tag = "v2-test-option-$index-$option")
+            val saved = answers[index]
+            V2LearnerText("${index + 1}. ${item.prompt}")
+            if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
+            if (item.isTypedResponse()) {
+                val draft = drafts[index] ?: saved.orEmpty()
+                V2TestTypedAnswer(index, saved, draft, !busy, { drafts = drafts + (index to it) }) { value ->
+                    onAnswer(open.id, index, value)
                 }
+            } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
+                V2SecondaryButton(if (option == saved) "Selected: $option" else option, { onAnswer(open.id, index, option) },
+                    enabled = !busy, tag = "v2-test-option-$index-$option")
             }
             if (index > 0) {
                 V2SecondaryButton(stringResource(R.string.assessment_previous_question), { index -= 1 }, enabled = !busy)
@@ -114,7 +118,8 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             if (index < open.itemIds.lastIndex) {
                 V2PrimaryButton(stringResource(R.string.assessment_next_question), { index += 1 }, enabled = !busy)
             } else {
-                V2PrimaryButton("Submit unit test", { onSubmit(open.id) }, enabled = !busy && open.answers.size == open.itemIds.size,
+                if (hasDraft) Text(stringResource(R.string.assessment_save_edited_answers))
+                V2PrimaryButton("Submit unit test", { onSubmit(open.id) }, enabled = !busy && !hasDraft && answers.size == open.itemIds.size,
                     tag = "v2-unit-test-submit")
             }
         }
@@ -123,10 +128,11 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
 
 /** Typed test answer: saves the raw text only; no correctness, retry or reveal until submission. */
 @Composable
-private fun V2TestTypedAnswer(attemptId: String, index: Int, saved: String?, enabled: Boolean, onSave: (String) -> Unit) {
-    var draft by androidx.compose.runtime.saveable.rememberSaveable(attemptId, index) { androidx.compose.runtime.mutableStateOf(saved.orEmpty()) }
+private fun V2TestTypedAnswer(
+    index: Int, saved: String?, draft: String, enabled: Boolean, onDraftChange: (String) -> Unit, onSave: (String) -> Unit,
+) {
     androidx.compose.material3.OutlinedTextField(
-        value = draft, onValueChange = { draft = it }, enabled = enabled,
+        value = draft, onValueChange = onDraftChange, enabled = enabled,
         textStyle = LocalTextStyle.current.copy(fontFamily = RussianReadingFont),
         label = { Text("Your answer") },
         keyboardOptions = RussianAnswerKeyboardOptions,

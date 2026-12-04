@@ -3,6 +3,7 @@ package dev.russiancompanion.v2.audio
 import android.Manifest
 import android.app.Application
 import android.content.Context
+import android.os.Looper
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
@@ -11,8 +12,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.core.app.ActivityOptionsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -22,6 +26,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.data.audio.AndroidPracticeAudio
 import dev.russiancompanion.data.audio.RecorderProbe
 import dev.russiancompanion.data.audio.RecordingPlayerFactory
+import dev.russiancompanion.v2.backup.BackupWorkRegistry
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.ui.LocalLessonAudio
 import dev.russiancompanion.v2.ui.V2ListenPanel
@@ -36,6 +41,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowMediaRecorder
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
@@ -164,13 +173,56 @@ class V2ListenPanelTest {
         val pack = V2PackLoader.parse(requireNotNull(V2PackLoader.readAsset(context)))
         val word = pack.items.first { it.id == "u2-i-dictation" }.answer
         show(spokenTarget = word)
-        compose.onNodeWithTag("v2-play-model")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Play model: $word")))
-        compose.onNodeWithTag("v2-play-slowly")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Play slowly: $word")))
+        // RA-FIX (FS22): replace the flattened content description with locale-aware spoken text.
+        for ((tag, label) in listOf("v2-play-model" to "Play model", "v2-play-slowly" to "Play slowly")) {
+            val semantics = compose.onNodeWithTag(tag).fetchSemanticsNode().config
+            val spoken = semantics[SemanticsProperties.Text].single()
+            assertNull(semantics.getOrNull(SemanticsProperties.ContentDescription))
+            assertEquals("$label: $word", spoken.text)
+            assertTrue(spoken.spanStyles.any {
+                it.start == label.length + 2 && it.end == spoken.length &&
+                    it.item.localeList == LocaleList(Locale("ru"))
+            })
+        }
     }
 
-    private fun show(granted: Boolean = true, spokenTarget: String? = null) {
+    @Test fun stopImmediatelyShowsSavingAndKeepsTheFileLeasedUntilTheWorkerFinishes() {
+        val entered = CountDownLatch(1)
+        val resume = CountDownLatch(1)
+        val saves = AtomicInteger()
+        val saveThread = AtomicReference<Thread>()
+        show(saveTake = {
+            saves.incrementAndGet()
+            saveThread.set(Thread.currentThread())
+            entered.countDown()
+            resume.await(15, TimeUnit.SECONDS)
+        })
+        compose.onNodeWithTag("v2-record").performClick()
+        compose.runOnIdle { probe.writeTake() }
+        val output = probe.output()
+        try {
+            compose.onNodeWithTag("v2-stop-recording").performClick()
+            assertTrue(entered.await(10, TimeUnit.SECONDS))
+            assertNotEquals(Looper.getMainLooper().thread, saveThread.get())
+            compose.onNodeWithText("Saving recording").assertIsDisplayed()
+            compose.onNodeWithTag("v2-record").assertIsNotEnabled()
+            compose.onNodeWithTag("v2-stop-recording").assertDoesNotExist()
+            compose.onNodeWithTag("v2-replay-take").assertDoesNotExist()
+            assertEquals(1, saves.get())
+            assertTrue(BackupWorkRegistry.recordingHeld(output))
+        } finally {
+            resume.countDown()
+        }
+        awaitMessage("Recording saved")
+        compose.onNodeWithTag("v2-replay-take").assertIsEnabled()
+        assertTrue(BackupWorkRegistry.recordingHeld(output))
+        compose.runOnIdle { visible.value = false }
+        compose.waitForIdle()
+        assertFalse(BackupWorkRegistry.recordingHeld(output))
+        assertTrue(output.isFile)
+    }
+
+    private fun show(granted: Boolean = true, spokenTarget: String? = null, saveTake: (String) -> Boolean = { true }) {
         if (granted) shadowOf(context).grantPermissions(Manifest.permission.RECORD_AUDIO)
         val id = context.assets.list("audio")!!.first { it.endsWith(".ogg") }.removeSuffix(".ogg")
         val model = "audio/$id.ogg"
@@ -179,7 +231,7 @@ class V2ListenPanelTest {
             CompositionLocalProvider(LocalActivityResultRegistryOwner provides registryOwner, LocalLifecycleOwner provides owner) {
                 Column {
                     if (visible.value) V2ListenPanel(
-                        clip, audio, saveTake = { true }, latestTake = { null }, spokenTarget = spokenTarget,
+                        clip, audio, saveTake = saveTake, latestTake = { null }, spokenTarget = spokenTarget,
                     )
                 }
             }
@@ -220,6 +272,7 @@ class V2ListenPanelTest {
         compose.runOnIdle { probe.writeTake(if (failure == "empty") byteArrayOf() else byteArrayOf(1, 2)) }
         val output = probe.output()
         compose.onNodeWithTag("v2-stop-recording").performClick()
+        awaitMessage("No recording was saved. Try again.")
         compose.onNodeWithTag("v2-record").assertIsEnabled()
         compose.onNodeWithTag("v2-replay-take").assertDoesNotExist()
         compose.onNodeWithTag("v2-compare-take").assertDoesNotExist()
@@ -284,12 +337,17 @@ class V2ListenPanelTest {
         compose.runOnIdle { probe.writeTake() }
         val output = probe.output()
         compose.onNodeWithTag("v2-stop-recording").performClick()
+        awaitMessage("Recording saved")
         assertFalse(audio.isCapturing())
         compose.onNodeWithTag("v2-record").assertIsEnabled()
         compose.onNodeWithTag("v2-replay-take").assertIsDisplayed().performClick()
         assertEquals(output.absolutePath, players.created.last().path)
         compose.runOnIdle { players.created.last().complete() }
         compose.onNodeWithTag("v2-compare-take").assertIsDisplayed()
+    }
+
+    private fun awaitMessage(text: String) = compose.waitUntil(10_000) {
+        compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
     }
 }
 

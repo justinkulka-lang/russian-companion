@@ -23,7 +23,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -64,6 +63,7 @@ import dev.russiancompanion.v2.curriculum.isTypedResponse
 import dev.russiancompanion.v2.curriculum.scoreCheckedResponse
 import dev.russiancompanion.v2.curriculum.objectiveState
 import dev.russiancompanion.v2.curriculum.practiceOffers
+import dev.russiancompanion.v2.curriculum.practiceQueue
 import dev.russiancompanion.v2.curriculum.readinessLabel
 import dev.russiancompanion.v2.curriculum.reviewedGuidedPractice
 import dev.russiancompanion.v2.curriculum.stepCompletionItemIds
@@ -533,7 +533,7 @@ internal fun V2SessionScreen(
         }
     }
     var activeListenWord by remember(step.id) { mutableStateOf<String?>(null) }
-    val answerDrafts = remember(step.id) { mutableStateMapOf<String, Boolean>() }
+    var answerDrafts by rememberSaveable(step.id) { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
     val lessonBack = V2LessonBackAction(step.id, answerDrafts.values.any { it }, onBack)
     val requiredItemIds = remember(pack, step.id) { stepCompletionItemIds(pack, step.id).toSet() }
     fun selectedAnswer(stepId: String, itemId: String): String? {
@@ -568,7 +568,7 @@ internal fun V2SessionScreen(
         title = session.title,
         tab = null,
         onTab = {},
-        onBack = lessonBack,
+        onBack = lessonBack.back,
         contentModifier = lessonStepMotion(step.id),
         footer = {
             androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
@@ -675,7 +675,7 @@ internal fun V2SessionScreen(
                 V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
                 if (item.isTypedResponse()) {
                     V2TypedResponseInput(item, step.id, selected, !locked,
-                        onDraftChanged = { answerDrafts[item.id] = it }) { value -> onAttempt(item.id, value, step.id) }
+                        onDraftChanged = { answerDrafts = answerDrafts + (item.id to it) }) { value -> onAttempt(item.id, value, step.id) }
                 } else lessonPresentedOptions(item, step.id).forEach { option ->
                     androidx.compose.foundation.layout.Row(
                         modifier = Modifier
@@ -766,21 +766,31 @@ internal fun V2PracticeScreen(
 ) {
     val minute = rememberReviewMinute()
     val audio = LocalLessonAudio.current?.clips
-    val offers = rememberGoverned(pack, learner, label = "practice", refreshKey = minute to audio) {
-        practiceOffers(pack, learner, audio)
+    val choices = rememberGoverned(pack, learner, label = "practice", refreshKey = minute to audio) {
+        val offers = practiceOffers(pack, learner, audio)
+        val recommended = offers.firstOrNull { offer ->
+            offer.runnable && (offer.id in setOf("listening", "pronunciation") || practiceQueue(pack, learner, offer.id).isNotEmpty())
+        }
+        offers to recommended
     }
+    val recommended = choices?.second
+    val alphabetDetail = "Letter board, print pairs, and confusable forms."
     V2Scaffold(title = "Practice", tab = V2Tab.PRACTICE, onTab = onTab) {
         Text(
-            "Alphabet Lab is the visual practice surface for printed letters.",
+            recommended?.detail ?: alphabetDetail,
             modifier = Modifier.semantics { testTag = "v2-practice-heading" },
         )
-        V2Card("Alphabet Lab", "Letter board, print pairs, and confusable forms.", "Available", onAlphabet)
+        V2PrimaryButton(recommended?.title ?: "Alphabet Lab", {
+            if (recommended == null) onAlphabet() else onLab(recommended.id)
+        }, tag = "v2-practice-recommended")
+        if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
+        val offers = choices?.first
         if (offers == null) {
             V2Status("Preparing practice")
             return@V2Scaffold
         }
-        offers.forEach { offer ->
+        offers.filterNot { it.id == recommended?.id }.forEach { offer ->
             if (offer.runnable) {
                 V2Card(offer.title, offer.detail, "Optional", { onLab(offer.id) })
             } else {

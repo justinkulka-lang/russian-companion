@@ -281,6 +281,12 @@ class UnitTestAndBinderTest {
                 }
                 if (item.isTypedResponse()) {
                     compose.onNodeWithTag("v2-test-typed-$index").performScrollTo().performTextReplacement(value)
+                    if (index == 0) {
+                        compose.onNodeWithText("Practice").performClick()
+                        compose.onNodeWithText("Discard your answer?").assertIsDisplayed()
+                        compose.onNodeWithText("Keep editing").performClick()
+                        compose.onNodeWithTag("v2-test-typed-0").assertTextContains(value)
+                    }
                     compose.onNodeWithTag("v2-test-typed-save-$index").performScrollTo().performClick()
                 } else compose.onNodeWithTag("v2-test-option-$index-$value").performScrollTo().performClick()
                 compose.waitUntil(30_000) { s.v2LearnerView().unitTestAttempts.single().answers.size == index + 1 }
