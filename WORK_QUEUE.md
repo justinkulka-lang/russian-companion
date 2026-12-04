@@ -3147,3 +3147,4 @@ Targeted tests and the guard suite passed on `163db0251`. Draft PR #71 awaits ex
 AF-1/AF-2 (PR #72) merged c99f3a25dc946b20f77d17c4e665196338689701; CI run 47223242899 green
 UX-A (PR #73) merged f1cf673f2e0e41d969a0ad821b0120c72164b782
 UX-B (PR #74) merged ddea326c0a50d1a8db0c33ce773ecc048d41aec2
+RA-FIX merged dd0ead9bd5a68990fe31f35cbee1b0706c538c74
