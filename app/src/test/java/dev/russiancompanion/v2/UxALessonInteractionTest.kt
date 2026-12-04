@@ -48,10 +48,13 @@ class UxALessonInteractionTest {
         }
         val step = session.steps.first { step -> step.itemIds.any { items.getValue(it).kind == "TYPED_FORM" } }
         val item = items.getValue(step.itemIds.first { items.getValue(it).kind == "TYPED_FORM" })
+        // RA-FIX A (D87a): the typed question opens after the preceding questions have saved answers.
+        val priorAnswers = step.itemIds.takeWhile { it != item.id }
+            .associate { id -> governedSelectionKey(step.id, id) to items.getValue(id).answer }
         var exits = 0
         compose.setContent {
             BackHandler { exits++ }
-            V2SessionScreen(pack, learner, session.id, session.steps.indexOf(step), false, emptyMap(),
+            V2SessionScreen(pack, learner, session.id, session.steps.indexOf(step), false, priorAnswers,
                 emptySet(), emptySet(), emptyMap(), { exits++ }, { _, _ -> }, { _, _, _ -> false },
                 { _, _ -> }, { _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}, {}, { _, _ -> }, {})
         }
