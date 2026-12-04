@@ -274,6 +274,7 @@
     <string name="export_recording_unreadable">This recording is unreadable: %1$s</string>
     <string name="audio_state_playing">Playing</string>
     <string name="audio_state_stopped">Stopped</string>
+    <string name="audio_target_description">%1$s: %2$s</string>
     <string name="lesson_discard_title">Discard your answer?</string>
     <string name="lesson_discard_message">Your unfinished answer will be lost if you leave this lesson.</string>
     <string name="lesson_discard_confirm">Discard</string>

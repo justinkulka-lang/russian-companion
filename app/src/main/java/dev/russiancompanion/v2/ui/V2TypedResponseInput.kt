@@ -54,7 +54,7 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
     val submit = { if (canSubmit) onSubmit(draft) }
     OutlinedTextField(value = draft, onValueChange = { draft = it },
         textStyle = LocalTextStyle.current.copy(fontFamily = RussianReadingFont),
-        label = { Text("Your answer") }, singleLine = true,
+        label = { Text("Your answer") },
         enabled = enabled && available,
         keyboardOptions = RussianAnswerKeyboardOptions,
         keyboardActions = KeyboardActions(onDone = { submit() }),

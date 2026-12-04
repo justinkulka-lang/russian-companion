@@ -311,7 +311,7 @@ internal fun V2TodayScreen(
             modifier = Modifier.semantics { heading(); testTag = "v2-today-unit" },
         )
         V2Status(unit?.let { installLabel(it) } ?: "Unavailable")
-        Text(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
+        V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
         Text(target.title, style = MaterialTheme.typography.titleLarge)
         Text(target.reason)

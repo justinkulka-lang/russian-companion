@@ -270,6 +270,7 @@ internal fun V2PronunciationLabScreen(
                 saveTake = { audio.saveTake(target.stepId, target.clip.id, it) },
                 latestTake = { audio.latestTake(target.stepId, target.clip.id) },
                 allowLoop = true,
+                spokenTarget = target.phrase,
             )
             if (position > 0) V2SecondaryButton("Previous phrase", { position-- })
             if (position < targets.lastIndex) V2SecondaryButton("Next phrase", { position++ })

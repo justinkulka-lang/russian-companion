@@ -27,6 +27,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
@@ -70,6 +71,7 @@ internal fun V2WordListen(
         clip, audio.engine,
         saveTake = { audio.saveTake(stepId, clip.id, it) },
         latestTake = { audio.latestTake(stepId, clip.id) },
+        spokenTarget = displayed,
     )
 }
 
@@ -143,13 +145,16 @@ private fun PlaybackStatus(phase: PlaybackPhase) {
 @Composable
 private fun V2AudioButton(
     text: String, playing: Boolean, onClick: () -> Unit, enabled: Boolean, tag: String? = null,
+    spokenTarget: String? = null,
 ) {
     val playbackState = stringResource(if (playing) R.string.audio_state_playing else R.string.audio_state_stopped)
+    val description = if (spokenTarget.isNullOrBlank()) text else stringResource(R.string.audio_target_description, text, spokenTarget)
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
             stateDescription = playbackState
+            contentDescription = description
             if (tag != null) testTag = tag
         },
     ) {
@@ -186,6 +191,7 @@ internal fun V2ListenPanel(
     saveTake: (String) -> Boolean,
     latestTake: () -> String?,
     allowLoop: Boolean = false,
+    spokenTarget: String? = null,
 ) {
     val save = androidx.compose.runtime.rememberUpdatedState(saveTake)
     val session = remember(audio, clip) { V2ClipSession(audio, clip.reference, { save.value(it) }, clip.sha256) }
@@ -287,10 +293,10 @@ internal fun V2ListenPanel(
     fun playing(action: ListenAction) = phase == PlaybackPhase.PLAYING && playingAction == action
     V2AudioButton("Play model", playing(ListenAction.MODEL), {
         play(ListenAction.MODEL) { started, finished, interrupted -> session.play(1.0f, started, finished, interrupted) }
-    }, enabled = canPlay, tag = "v2-play-model")
+    }, enabled = canPlay, tag = "v2-play-model", spokenTarget = spokenTarget)
     V2AudioButton("Play slowly", playing(ListenAction.SLOW), {
         play(ListenAction.SLOW) { started, finished, interrupted -> session.play(0.75f, started, finished, interrupted) }
-    }, enabled = canPlay, tag = "v2-play-slowly")
+    }, enabled = canPlay, tag = "v2-play-slowly", spokenTarget = spokenTarget)
     if (allowLoop) {
         V2AudioButton(
             if (looping) "Stop loop" else "Loop phrase",
@@ -307,6 +313,7 @@ internal fun V2ListenPanel(
                 }
             },
             enabled = looping || canPlay,
+            spokenTarget = spokenTarget,
         )
     }
     if (!capturing) {
@@ -340,11 +347,11 @@ internal fun V2ListenPanel(
     if (takeReady) {
         V2AudioButton("Replay take", playing(ListenAction.REPLAY), {
             play(ListenAction.REPLAY) { started, finished, interrupted -> session.replay(onStarted = started, onFinished = finished, onInterrupted = interrupted) }
-        }, enabled = canPlay, tag = "v2-replay-take")
+        }, enabled = canPlay, tag = "v2-replay-take", spokenTarget = spokenTarget)
         V2AudioButton("Hear model, then take", playing(ListenAction.COMPARE), {
             play(ListenAction.COMPARE) { started, finished, interrupted ->
                 session.compare(onStarted = started, onFinished = finished, onInterrupted = interrupted)
             }
-        }, enabled = canPlay, tag = "v2-compare-take")
+        }, enabled = canPlay, tag = "v2-compare-take", spokenTarget = spokenTarget)
     }
 }

@@ -23,11 +23,11 @@ internal fun V2UnitCourseworkSection(pack: V2CurriculumPack, learner: V2LearnerV
             V2SecondaryButton("I did this in my binder", onBinderSelfCheck, tag = "v2-binder-self-check")
         } else {
             Text("Self-check recorded. Marking this done records your own check; it is not scored.", modifier = Modifier.semantics { testTag = "v2-binder-status" })
-            task.modelAnswer?.let { Text("Model answer for comparison: $it", modifier = Modifier.semantics { testTag = "v2-binder-model" }) }
+            task.modelAnswer?.let { V2LearnerText("Model answer for comparison: $it", modifier = Modifier.semantics { testTag = "v2-binder-model" }) }
         }
     }
     unit.tutorTask?.let { task ->
-        Text("Optional tutor task: bring ${task.bring}", modifier = Modifier.semantics { testTag = "v2-tutor-task" })
+        V2LearnerText("Optional tutor task: bring ${task.bring}", modifier = Modifier.semantics { testTag = "v2-tutor-task" })
     }
     Text("Unit test", style = MaterialTheme.typography.titleMedium)
     val plan = unitTestPlan(pack, unit)
@@ -104,7 +104,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
 private fun V2TestTypedAnswer(attemptId: String, index: Int, saved: String?, enabled: Boolean, onSave: (String) -> Unit) {
     var draft by androidx.compose.runtime.saveable.rememberSaveable(attemptId, index) { androidx.compose.runtime.mutableStateOf(saved.orEmpty()) }
     androidx.compose.material3.OutlinedTextField(
-        value = draft, onValueChange = { draft = it }, enabled = enabled, singleLine = true,
+        value = draft, onValueChange = { draft = it }, enabled = enabled,
         textStyle = LocalTextStyle.current.copy(fontFamily = RussianReadingFont),
         label = { Text("Your answer") },
         keyboardOptions = RussianAnswerKeyboardOptions,

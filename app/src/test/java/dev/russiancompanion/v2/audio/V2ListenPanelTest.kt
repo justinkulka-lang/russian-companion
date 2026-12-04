@@ -84,6 +84,8 @@ class V2ListenPanelTest {
             }
         }
         compose.onNodeWithText("Listen to ${item.answer}").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Play recording").assertExists()
+        compose.onNodeWithContentDescription(item.answer, substring = true).assertDoesNotExist()
         compose.onNodeWithTag("v2-play-model").assertDoesNotExist()
         compose.onNodeWithText(item.answer).assertDoesNotExist()
         compose.onNodeWithTag("v2-typed-${item.id}-reveal").assertDoesNotExist()
@@ -158,14 +160,28 @@ class V2ListenPanelTest {
         compose.runOnIdle { players.created.single().complete() }
     }
 
-    private fun show(granted: Boolean = true) {
+    @Test fun modelPlayButtonsDescribeThePackWordAndPlaybackSpeed() {
+        val pack = V2PackLoader.parse(requireNotNull(V2PackLoader.readAsset(context)))
+        val word = pack.items.first { it.id == "u2-i-dictation" }.answer
+        show(spokenTarget = word)
+        compose.onNodeWithTag("v2-play-model")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Play model: $word")))
+        compose.onNodeWithTag("v2-play-slowly")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Play slowly: $word")))
+    }
+
+    private fun show(granted: Boolean = true, spokenTarget: String? = null) {
         if (granted) shadowOf(context).grantPermissions(Manifest.permission.RECORD_AUDIO)
         val id = context.assets.list("audio")!!.first { it.endsWith(".ogg") }.removeSuffix(".ogg")
         val model = "audio/$id.ogg"
         val clip = VerifiedLessonClip(id, model, context.assets.open(model).use { sha256Hex(it.readBytes()) })
         compose.setContent {
             CompositionLocalProvider(LocalActivityResultRegistryOwner provides registryOwner, LocalLifecycleOwner provides owner) {
-                Column { if (visible.value) V2ListenPanel(clip, audio, saveTake = { true }, latestTake = { null }) }
+                Column {
+                    if (visible.value) V2ListenPanel(
+                        clip, audio, saveTake = { true }, latestTake = { null }, spokenTarget = spokenTarget,
+                    )
+                }
             }
         }
     }
