@@ -13,7 +13,15 @@ internal fun loadCatalogClips(assets: File): List<V2CatalogClip> =
         File(assets, path).takeIf { it.isFile }?.readBytes()
     }
 
-internal fun readCatalogClips(content: String, readClip: (String, String) -> ByteArray?): List<V2CatalogClip> {
+internal fun readCatalogClips(content: String, readClip: (String, String) -> ByteArray?): List<V2CatalogClip> =
+    readCatalogAudioMetadata(content).mapNotNull { clip ->
+        val bytes = readClip(clip.id, clip.path) ?: return@mapNotNull null
+        V2CatalogClip(clip.id, clip.text, sha256Hex(bytes))
+    }
+
+internal data class CatalogAudioMetadata(val id: String, val path: String, val text: String)
+
+internal fun readCatalogAudioMetadata(content: String): List<CatalogAudioMetadata> {
     val root = Json.parseToJsonElement(content).jsonObject
     val texts = root.getValue("sourceTexts").jsonArray.associate {
         it.jsonObject.getValue("id").jsonPrimitive.content to it.jsonObject.getValue("stressMarkedText").jsonPrimitive.content
@@ -21,8 +29,7 @@ internal fun readCatalogClips(content: String, readClip: (String, String) -> Byt
     return root.getValue("audioModels").jsonArray.map { it.jsonObject }.mapNotNull { model ->
         val id = model.getValue("id").jsonPrimitive.content
         val text = texts[model.getValue("sourceTextId").jsonPrimitive.content] ?: return@mapNotNull null
-        val bytes = readClip(id, model.getValue("localAudioReference").jsonPrimitive.content) ?: return@mapNotNull null
-        V2CatalogClip(id, text, sha256Hex(bytes))
+        CatalogAudioMetadata(id, model.getValue("localAudioReference").jsonPrimitive.content, text)
     }
 }
 

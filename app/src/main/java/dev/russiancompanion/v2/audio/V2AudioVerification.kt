@@ -95,16 +95,40 @@ internal fun isWordClip(text: String): Boolean {
     return plain.length > 1 && plain.all { it.isLetter() && Character.UnicodeScript.of(it.code) == Character.UnicodeScript.CYRILLIC }
 }
 
-/** Playback only uses owner-matched word records whose original clip bytes are present. */
-internal class VerifiedWordAudio(
+/** Owner-bound clip references. The playback engine checks the expected SHA-256 before opening a player. */
+internal class VerifiedWordAudio private constructor(
     registry: V2AudioVerificationRegistry,
     pack: V2CurriculumPack,
-    clips: Map<String, V2CatalogClip>,
+    matchesCatalog: (V2AudioVerificationRecord) -> Boolean,
 ) : LessonAudioClips {
+    constructor(registry: V2AudioVerificationRegistry, pack: V2CurriculumPack, clips: Map<String, V2CatalogClip>) :
+        this(registry, pack, { record ->
+            val clip = clips[record.clipId]
+            clip != null && clip.sha256 == record.clipSha256 && clip.text == record.text
+        })
+
+    companion object {
+        /** Resolve the same owner bindings at startup using catalog metadata alone. */
+        fun fromCatalogMetadata(
+            registry: V2AudioVerificationRegistry,
+            pack: V2CurriculumPack,
+            clips: List<CatalogAudioMetadata>,
+        ): VerifiedWordAudio {
+            val byId = clips.groupBy { it.id }
+            val digests = registry.records.groupBy { it.clipId }
+                .mapValues { (_, records) -> records.map { it.clipSha256 }.distinct().singleOrNull() }
+            return VerifiedWordAudio(registry, pack) { record ->
+                val clip = byId[record.clipId]?.singleOrNull()
+                clip?.path == "audio/${record.clipId}.ogg" && clip.text == record.text &&
+                    digests[record.clipId] == record.clipSha256
+            }
+        }
+    }
+
+    private val validSha256 = Regex("[0-9a-f]{64}")
     private val bindings = if (registry.schema != AUDIO_VERIFICATION_SCHEMA) emptyMap() else {
         registry.records.filter { record ->
-            val clip = clips[record.clipId]
-            clip != null && clip.sha256 == record.clipSha256 && clip.text == record.text &&
+            validSha256.matches(record.clipSha256) && matchesCatalog(record) &&
                 record.status == OWNER_LISTEN_VERIFIED && record.verifier == "OWNER" && record.recordedAt.isNotBlank() &&
                 record.targetKind in setOf("EXAMPLE", "ITEM") &&
                 isWordClip(record.text) &&

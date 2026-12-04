@@ -151,6 +151,27 @@ class AndroidPracticeAudioTest {
     }
 
     @Test
+    fun verifiedPlaybackRefusesMismatchedPackagedBytesEvenWithAMatchingCacheFile() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val factory = RecordingPlayerFactory()
+        val audio = preparedAudio(context, factory)
+        val reference = "audio/" + context.assets.list("audio")!!.first { it.endsWith(".ogg") }
+        val cache = File(context.cacheDir, "models/${reference.replace('/', '_')}")
+        val impostor = byteArrayOf(11, 12, 13, 14)
+        cache.writeBytes(impostor)
+        try {
+            audio.preloadVerifiedModel(reference, sha256Hex(impostor))
+            val results = mutableListOf<Boolean>()
+            audio.playVerifiedModel(reference, sha256Hex(impostor), 1f, {}, { results += it })
+            assertEquals(listOf(false), results)
+            assertEquals(0, factory.created.size)
+        } finally {
+            audio.releaseForBackground()
+            cache.delete()
+        }
+    }
+
+    @Test
     fun errorCleanupReleasesOnlyTheFailedPlayer() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val factory = RecordingPlayerFactory()

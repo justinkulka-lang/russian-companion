@@ -36,6 +36,8 @@ internal class AndroidPracticeAudio(
     private val appContext: Context
         get() = context.applicationContext
     private val playback = SequentialPlayback(playerFactory, schedulePreparationTimeout)
+    // Accessed only on the playback looper. Cache reuse still checks the file's digest.
+    private val verifiedAssets = mutableSetOf<Pair<String, String>>()
     private val noisyReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action != AudioManager.ACTION_AUDIO_BECOMING_NOISY) return
@@ -102,6 +104,10 @@ internal class AndroidPracticeAudio(
     ) {
         playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, sha256) },
             onStarted, onFinished, onInterrupted)
+    }
+
+    override fun preloadVerifiedModel(localAudioReference: String, sha256: String) {
+        dispatchPlayback { cacheModel(localAudioReference, sha256) }
     }
 
     private fun playFile(
@@ -328,7 +334,9 @@ internal class AndroidPracticeAudio(
 
         var temporary: File? = null
         return try {
-            if (valid(cached)) return cached
+            val verifiedAsset = expectedSha256?.let { reference to it }
+            // On first use check the packaged bytes even when a cache file already exists.
+            if ((verifiedAsset == null || verifiedAsset in verifiedAssets) && valid(cached)) return cached
             directory.mkdirs()
             val staging = File.createTempFile("clip-", ".tmp", directory)
             temporary = staging
@@ -337,6 +345,7 @@ internal class AndroidPracticeAudio(
             }
             if (!valid(staging)) return null
             Files.move(staging.toPath(), cached.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            if (verifiedAsset != null) verifiedAssets += verifiedAsset
             cached
         } catch (_: IOException) {
             null

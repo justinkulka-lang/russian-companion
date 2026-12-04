@@ -1,5 +1,6 @@
 package dev.russiancompanion.v2.ui
 
+import dev.russiancompanion.v2.audio.audioItemTexts
 import dev.russiancompanion.v2.curriculum.cumulativeReviewPolicy
 import dev.russiancompanion.v2.curriculum.cumulativeReviewTitle
 import dev.russiancompanion.v2.curriculum.currentCumulativeAssignment
@@ -56,6 +57,7 @@ import dev.russiancompanion.v2.curriculum.currentObjective
 import dev.russiancompanion.v2.curriculum.installLabel
 import dev.russiancompanion.v2.curriculum.item
 import dev.russiancompanion.v2.curriculum.lessonPresentedOptions
+import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.curriculum.isTypedResponse
 import dev.russiancompanion.v2.curriculum.scoreCheckedResponse
 import dev.russiancompanion.v2.curriculum.objectiveState
@@ -521,7 +523,32 @@ internal fun V2SessionScreen(
     val routeStep = session.steps[index]
     var shownStepId by rememberSaveable(routeStep.id) { mutableStateOf(routeStep.id) }
     val step = if (remedial) pack.step(shownStepId)?.second ?: routeStep else routeStep
-    val lessonClips = LocalLessonAudio.current?.clips
+    val lessonAudio = LocalLessonAudio.current
+    val lessonClips = lessonAudio?.clips
+    LaunchedEffect(lessonAudio, pack, step.id) {
+        val audio = lessonAudio ?: return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            val references = buildSet {
+                val showsWordAudio = step.kind != "CHECK"
+                if (showsWordAudio) {
+                    step.exampleIds.mapNotNull(pack::example).forEach { example ->
+                        audio.clips.exampleReference(example.id, example.display)?.let(::add)
+                    }
+                }
+                step.itemIds.mapNotNull(pack::item).forEach { item ->
+                    if (item.isDictation()) audio.clips.dictation(item)?.let(::add)
+                    if (showsWordAudio) {
+                        val cue = item.promptLetter?.takeIf { item.promptLetterRole == "CUE" }
+                        val displayed = if (cue != null) listOf(cue) else audioItemTexts(item)
+                        displayed.mapNotNull { audio.clips.itemReference(item.id, it) }.forEach(::add)
+                    }
+                }
+            }
+            references.mapNotNull(audio.clips::verifiedClip).forEach { clip ->
+                audio.engine.preloadVerifiedModel(clip.reference, clip.sha256)
+            }
+        }
+    }
     var activeListenWord by remember(step.id) { mutableStateOf<String?>(null) }
     val requiredItemIds = remember(pack, step.id) { stepCompletionItemIds(pack, step.id).toSet() }
     fun selectedAnswer(stepId: String, itemId: String): String? {

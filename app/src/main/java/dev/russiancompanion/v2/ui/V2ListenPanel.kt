@@ -4,6 +4,15 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -12,11 +21,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import dev.russiancompanion.R
 import dev.russiancompanion.domain.practice.PracticeAudio
 import dev.russiancompanion.v2.audio.LessonAudio
 import dev.russiancompanion.v2.audio.V2ClipSession
@@ -86,7 +105,7 @@ internal fun V2DictationPlayback(item: V2CheckItem): Boolean {
         }
     }
     PlaybackStatus(phase)
-    V2SecondaryButton("Play recording", {
+    V2AudioButton("Play recording", playing = phase == PlaybackPhase.PLAYING, onClick = {
         val current = ++request
         phase = PlaybackPhase.LOADING
         heard = false
@@ -99,6 +118,7 @@ internal fun V2DictationPlayback(item: V2CheckItem): Boolean {
                     phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED
                 }
             },
+            onInterrupted = { if (current == request) phase = PlaybackPhase.IDLE },
         )
     }, enabled = !phase.isBusy)
     return heard
@@ -121,6 +141,45 @@ private fun PlaybackStatus(phase: PlaybackPhase) {
 }
 
 @Composable
+private fun V2AudioButton(
+    text: String, playing: Boolean, onClick: () -> Unit, enabled: Boolean, tag: String? = null,
+) {
+    val playbackState = stringResource(if (playing) R.string.audio_state_playing else R.string.audio_state_stopped)
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
+            stateDescription = playbackState
+            if (tag != null) testTag = tag
+        },
+    ) {
+        val color = LocalContentColor.current
+        Canvas(Modifier.size(16.dp)) {
+            if (playing) {
+                drawRect(color, Offset(size.width * .16f, size.height * .35f), Size(size.width * .16f, size.height * .3f))
+                drawRect(color, Offset(size.width * .42f, size.height * .15f), Size(size.width * .16f, size.height * .7f))
+                drawRect(color, Offset(size.width * .68f, size.height * .28f), Size(size.width * .16f, size.height * .44f))
+            } else {
+                drawPath(Path().apply {
+                    moveTo(size.width * .28f, size.height * .15f)
+                    lineTo(size.width * .82f, size.height * .5f)
+                    lineTo(size.width * .28f, size.height * .85f)
+                    close()
+                }, color)
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        V2LearnerText(text)
+        if (playing) {
+            Spacer(Modifier.width(8.dp))
+            CircularProgressIndicator(Modifier.size(16.dp), color = color, strokeWidth = 2.dp)
+        }
+    }
+}
+
+private enum class ListenAction { MODEL, SLOW, LOOP, REPLAY, COMPARE }
+
+@Composable
 internal fun V2ListenPanel(
     clip: VerifiedLessonClip,
     audio: PracticeAudio,
@@ -140,6 +199,7 @@ internal fun V2ListenPanel(
     var phase by remember(session) { mutableStateOf(PlaybackPhase.IDLE) }
     var recordingSequence by remember(session) { mutableStateOf(0) }
     var playbackSequence by remember(session) { mutableStateOf(0) }
+    var playingAction by remember(session) { mutableStateOf<ListenAction?>(null) }
     var looping by remember(session) { mutableStateOf(false) }
     LaunchedEffect(session, active) {
         if (active) {
@@ -152,28 +212,32 @@ internal fun V2ListenPanel(
         }
     }
     fun play(
+        action: ListenAction,
         onFinished: (Boolean) -> Unit = {},
-        start: (() -> Unit, (Boolean) -> Unit) -> Unit,
+        start: (() -> Unit, (Boolean) -> Unit, () -> Unit) -> Unit,
     ) {
         val request = ++playbackSequence
+        playingAction = action
         phase = PlaybackPhase.LOADING
+        fun finish(success: Boolean, next: PlaybackPhase) {
+            if (request != playbackSequence) return
+            if (!success) looping = false
+            playingAction = null
+            phase = next
+            onFinished(success)
+        }
         start(
             { if (request == playbackSequence) phase = PlaybackPhase.PLAYING },
-            { success ->
-                if (request == playbackSequence) {
-                    if (!success) looping = false
-                    phase = if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED
-                    onFinished(success)
-                }
-            },
+            { success -> finish(success, if (success) PlaybackPhase.IDLE else PlaybackPhase.FAILED) },
+            { finish(false, PlaybackPhase.IDLE) },
         )
     }
     LaunchedEffect(session, active, looping) {
         if (!active || !looping) return@LaunchedEffect
         while (looping) {
             val result = CompletableDeferred<Boolean>()
-            play(onFinished = { result.complete(it) }) { started, finished ->
-                session.play(1.0f, started, finished)
+            play(ListenAction.LOOP, onFinished = { result.complete(it) }) { started, finished, interrupted ->
+                session.play(1.0f, started, finished, interrupted)
             }
             if (!result.await()) break
             delay(300)
@@ -193,40 +257,44 @@ internal fun V2ListenPanel(
         }
     }
     DisposableEffect(session, owner) {
-        fun release() {
+        fun release(background: Boolean) {
             if (capturing) message = "Recording stopped. No take was saved."
             active = false
             looping = false
             playbackSequence++
             phase = PlaybackPhase.IDLE
             permissionPending = false
-            session.release()
+            session.release(background)
             capturing = false
             takeReady = false
         }
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> active = true
-                Lifecycle.Event.ON_STOP, Lifecycle.Event.ON_DESTROY -> release()
+                Lifecycle.Event.ON_STOP, Lifecycle.Event.ON_DESTROY -> release(background = true)
                 else -> Unit
             }
         }
         owner.lifecycle.addObserver(observer)
         onDispose {
             owner.lifecycle.removeObserver(observer)
-            release()
+            release(background = false)
         }
     }
     message?.let { V2Status(it) }
     PlaybackStatus(phase)
     val canPlay = active && !capturing && !phase.isBusy && !looping
-    V2SecondaryButton("Play model", { play { started, finished -> session.play(1.0f, started, finished) } },
-        enabled = canPlay, tag = "v2-play-model")
-    V2SecondaryButton("Play slowly", { play { started, finished -> session.play(0.75f, started, finished) } },
-        enabled = canPlay, tag = "v2-play-slowly")
+    fun playing(action: ListenAction) = phase == PlaybackPhase.PLAYING && playingAction == action
+    V2AudioButton("Play model", playing(ListenAction.MODEL), {
+        play(ListenAction.MODEL) { started, finished, interrupted -> session.play(1.0f, started, finished, interrupted) }
+    }, enabled = canPlay, tag = "v2-play-model")
+    V2AudioButton("Play slowly", playing(ListenAction.SLOW), {
+        play(ListenAction.SLOW) { started, finished, interrupted -> session.play(0.75f, started, finished, interrupted) }
+    }, enabled = canPlay, tag = "v2-play-slowly")
     if (allowLoop) {
-        V2SecondaryButton(
+        V2AudioButton(
             if (looping) "Stop loop" else "Loop phrase",
+            playing(ListenAction.LOOP),
             {
                 if (looping) {
                     looping = false
@@ -270,9 +338,13 @@ internal fun V2ListenPanel(
         )
     }
     if (takeReady) {
-        V2SecondaryButton("Replay take", { play { started, finished -> started(); session.replay(finished) } },
-            enabled = canPlay, tag = "v2-replay-take")
-        V2SecondaryButton("Hear model, then take", { play { started, finished -> session.compare(onStarted = started, onFinished = finished) } },
-            enabled = canPlay, tag = "v2-compare-take")
+        V2AudioButton("Replay take", playing(ListenAction.REPLAY), {
+            play(ListenAction.REPLAY) { started, finished, interrupted -> session.replay(onStarted = started, onFinished = finished, onInterrupted = interrupted) }
+        }, enabled = canPlay, tag = "v2-replay-take")
+        V2AudioButton("Hear model, then take", playing(ListenAction.COMPARE), {
+            play(ListenAction.COMPARE) { started, finished, interrupted ->
+                session.compare(onStarted = started, onFinished = finished, onInterrupted = interrupted)
+            }
+        }, enabled = canPlay, tag = "v2-compare-take")
     }
 }

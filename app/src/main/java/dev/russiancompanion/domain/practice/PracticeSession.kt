@@ -24,6 +24,8 @@ internal interface PracticeAudio {
         onInterrupted: () -> Unit = { onFinished(false) },
     ) = onFinished(false)
 
+    fun preloadVerifiedModel(localAudioReference: String, sha256: String) = Unit
+
     fun playRecording(localFileReference: String, onFinished: (Boolean) -> Unit)
 
     fun playRecordingWithStatus(
