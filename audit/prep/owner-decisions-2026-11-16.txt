@@ -547,3 +547,19 @@ D99 (2026-12-05, PM; amends T21-35). Retiring u24-i-placement-2 breaks the Batch
 - options are the shipped Russian sentences Не мне холодно. and Мне не холодно.;
 - key Не мне холодно.
 It is ordered BEFORE u24-i-placement-1 in the check sequence, so neither key appears earlier as a cue or prompt (rule 1), and it does not duplicate the guided item (rule 2). Unit 24 keeps its checked count. The CurriculumDesign 942->937 and EnglishProvenanceRuling fixture (retired u30-i-letter-names-1) updates are accepted as expectation-only (D98d).
+
+D100 (2026-12-05, PM under D6). T21-FIX-B1 resume 3 stopped on wip/t21-fix-b-stop4 at 202c76d0. Step C is mostly applied. D99's u24-i-placement-2 fails five validator rules (response shape, prompt letter, contrast provenance, rule-label cue, feature validity). Several Block 5-6 fixes are blocked by existing validator design rules, and nothing has been re-run since the fix-pass edits. Rulings, made so that T21-FIX-B1 can close without weakening any validator rule:
+D100a. D99 is withdrawn, and so is T21-35. u24-i-placement-2 is restored exactly as shipped at a38719c3 (cue Не мне холодно.; options "It is not to me that it is cold." / "I am not cold."). It differs from u24-i-placement-1 in its distractor, so it is accepted as a near-duplicate (LOW).
+D100b. Findings, or parts of findings, that conflict with existing validator design rules are withdrawn for S1 and recorded as OWNER_ACCEPTED S2 deferrals; no validator rule is weakened:
+- T21-36: the duplicated U25 name-form objective stays.
+- T21-41: the U29 register checks stay, because the objective needs checks.
+- T21-42: the options and keys stay as Russian labels; the false sentence "...can also be used with a meaning of куда-нибудь" is still deleted.
+- T21-43: the postal and capital-letter items stay.
+- The parts of T21-47 that are not feature-valid: the letter-writing, dictionary and initialism items, and u27-g-comp-1.
+- The Unit 22 half-forms feedback and the u21-*-object-reference-0/1 rewrites.
+- T21-30, for the short-adjective, abbreviation-example and u24-g-word-order-contrast-0 orphans.
+Every other Step C fix that validates stays.
+D100c. Unit 27: its unit-test plan has 17 checked items (the 3 optional present-passive checks are not in the plan). This is the same as at the audit pin dd0ead9b, which already placed 20 checked items. It is not a regression; A2-23 is counted on placed checked items (20). Accepted as is.
+D100d. Accepted: the T21-39 short-form typed items under obj-u29-bookish-note with six copied selection records; the Unit 30 6->3 and 45->44 changes; the Unit 29 punctuation changes; the V2Rebuild Unit 29 cue set; the Unit26Written change; the two script regression fixes (Unit 22 option sentence kept; Unit 27 "to discuss" stays taught). The Unit 23 and Unit 24 counts are re-pinned from the final pack.
+D100e. WORK_QUEUE.md is on the edit list. All OWNER_ACCEPTED rows and S2 deferrals of T21-FIX-B, D100b included, go in the T21-FIX-B entry.
+D100f. Because Step C is nearly finished, T21-FIX-B1 resume 4 completes B1: D100 fixes, the full targeted run, Group 4 (enforcement for all 30 units with the 4 D96c exemptions, plus the D95a replay), the digest, the push to codex/t21-fix and the CI dispatch. T21-FIX-B2 (CI wait and gated merge) follows.
