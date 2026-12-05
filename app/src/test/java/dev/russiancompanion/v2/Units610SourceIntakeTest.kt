@@ -71,7 +71,9 @@ class Units610SourceIntakeTest {
         // AF-1b (FS15): 839bfe2f -> 83a04c17 after correcting the Unit 3–5 attribution.
         // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
         // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
-        assertEquals("2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda", V2Validator.unitContentReviewDigest(pack, 3))
+        // T21-FIX (D90): 2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda -> 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c
+        // T21-FIX (D90): 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c -> 917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34 after retiring superseded Unit 3 wording.
+        assertEquals("917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34", V2Validator.unitContentReviewDigest(pack, 3))
         assertEquals(
             mappingPackageDigest(governedMappingFacts(5)),
             buildUnitReviewPackage(pack, 5).mappingPackageDigest,
@@ -109,7 +111,9 @@ class Units610SourceIntakeTest {
         // AF-1b (D56f): e06da767 -> d6cbd325 for the new curriculum revision.
         // AF-2 / FS08: Unit 3 review package digest d6cbd325 -> caff7ec7.
         // RA-FIX C (D87b): caff7ec7 -> b3d12308 because the Unit 3 review package binds the new key and source commit.
-        assertEquals("b3d123080d61bad8fa9a73e86ae4164544ecf90d4317abec6ef389c6f42fae1e", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
+        // T21-FIX (D90): b3d123080d61bad8fa9a73e86ae4164544ecf90d4317abec6ef389c6f42fae1e -> 64e839b443487a9d893e1e7fca1b759390bcbb07351fa7fb5e07260671e55707
+        // T21-FIX (D90): 64e839b443487a9d893e1e7fca1b759390bcbb07351fa7fb5e07260671e55707 -> b032aca949982e522e15fba1a07ef722d6eb9af1454d7c67838d1f5a1af108a9 after retiring superseded Unit 3 wording.
+        assertEquals("b032aca949982e522e15fba1a07ef722d6eb9af1454d7c67838d1f5a1af108a9", buildUnitReviewPackage(pack, 3).reviewPackageDigest)
         val unitSix = V2Validator.unitContentReviewDigest(pack, 6)
         val unitSeven = V2Validator.unitContentReviewDigest(pack, 7)
         val localSix = pack.copy(
@@ -175,8 +179,8 @@ class Units610SourceIntakeTest {
         val quantityTeaching = pack.unit(9)!!.sessions.single { it.id == "u9-s-quantity" }.steps.filter { it.kind == "TEACH" }
         assertTrue(quantityTeaching.any { it.body.contains("last two digits first") &&
             it.body.contains("11, 12, 13 or 14") && it.body.contains("genitive plural") })
-        assertTrue(joined.contains("not a statement of a present-day amount"))
-        assertTrue(joined.contains("do not decline"))
+        assertFalse(joined.contains("not a statement of a present-day amount"))
+        assertTrue(joined.contains("keep the same form across case, gender, and number"))
         assertTrue(joined.contains("Я хочу нового кролика."))
         assertTrue(joined.contains("У меня есть Х"))
         assertTrue(joined.contains("У меня́ нет сы́на"))

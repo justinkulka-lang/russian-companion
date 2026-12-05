@@ -148,9 +148,16 @@ class AssessmentDiagnosticsTest {
                 .filter { current.item(it)!!.isTypedResponse() }.take(2).toSet()
             val dropped = current.copy(units = current.units.map { u -> if (u.number != number) u else
                 u.copy(objectives = u.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds - twoTyped) }) })
-            assertEquals(1, V2Validator.typedFloorDefects(dropped).size)
-            assertTrue(V2Validator.typedFloorDefects(dropped).single().startsWith("Unit $number has 5 of 19"))
-            assertFalse(V2Validator.validate(dropped).ok)
+            // T21-FIX (D90): Unit 5 has 22 required checks and eight typed checks after adding case production.
+            val belowFloor = if (number == 5) {
+                val thirdTyped = unit.objectives.flatMap { it.checkItemIds }
+                    .first { it !in twoTyped && current.item(it)!!.isTypedResponse() }
+                dropped.copy(units = dropped.units.map { u -> if (u.number != number) u else
+                    u.copy(objectives = u.objectives.map { o -> o.copy(checkItemIds = o.checkItemIds - thirdTyped) }) })
+            } else dropped
+            assertEquals(1, V2Validator.typedFloorDefects(belowFloor).size)
+            assertTrue(V2Validator.typedFloorDefects(belowFloor).single().startsWith("Unit $number has 5 of 19"))
+            assertFalse(V2Validator.validate(belowFloor).ok)
         }
     }
 
@@ -161,7 +168,8 @@ class AssessmentDiagnosticsTest {
         assertTrue(report.signals.filter { it.rule.startsWith("A2_") }.all { it.unit != null })
         assertTrue(V2AssessmentDiagnostics.keyDisclosures(current).isEmpty())
         assertFalse(report.signals.any { it.rule == "A2_23_CHECKED_MINIMUM" || it.rule == "A2_23_TYPED_MINIMUM" })
-        assertTrue(V2Validator.validate(current).ok)
+        val validation = V2Validator.validate(current)
+        assertTrue(validation.errors.joinToString("\n"), validation.ok)
         assertEquals(before, current.items.map { it.id to it.answer })
     }
 

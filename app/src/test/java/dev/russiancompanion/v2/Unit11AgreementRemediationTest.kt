@@ -35,6 +35,7 @@ class Unit11AgreementRemediationTest {
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 11,
                 startingPoint = "RESUME_FROM_BOOK", currentSessionId = check.first.id,
                 currentStepIndex = check.first.steps.indexOf(check.second)).verifiedResume(p))
+            store.recordAnswersBefore(p, check.second, item.id)
             compose.setContent { V2App(store, p, {}) }
             awaitTag("v2-continue"); compose.onNodeWithTag("v2-continue").performClick()
             val wrong = item.options.single { it != item.answer }

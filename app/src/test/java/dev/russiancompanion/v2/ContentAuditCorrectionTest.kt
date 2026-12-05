@@ -124,25 +124,28 @@ class ContentAuditCorrectionTest {
         assertEquals((1..teachingCount).map { "u$number-st-teach-$topic-$it" } + additionalTeachingIds,
             session.steps.take(guidedIndex).map { it.id })
         val objectiveForCheck = unit.objectives.single { it.id == "obj-u$number-$topic" }
-        // T14-A1 (D82a): topic application checks still share their step. Dictation is checked on its own step.
+        // T21-FIX (D90): CHECK steps may split to keep a later key out of an earlier question.
         val topicChecks = objectiveForCheck.checkItemIds.filter { pack.item(it)?.kind != "TYPED_DICTATION" }
-        val checkStep = unit.sessions.flatMap { it.steps }.single { it.kind == "CHECK" && topicChecks.any { id -> id in it.itemIds } }
+        val checkSteps = unit.sessions.flatMap { it.steps }.filter { it.kind == "CHECK" && topicChecks.any { id -> id in it.itemIds } }
+        assertTrue(checkSteps.isNotEmpty())
         // The topic session holds GUIDED then REMEDIATE, and the topic's CHECK follows both in the unit's step order:
         // at the end of that session or in a later end-of-unit check session (A2-24, T15a; T15a-n1 order rule).
         val topicTail = session.steps.drop(guidedIndex).map { it.kind }
-        assertEquals(if (checkStep in session.steps) listOf("GUIDED", "REMEDIATE", "CHECK") else listOf("GUIDED", "REMEDIATE"), topicTail)
+        assertEquals(if (checkSteps.any { it in session.steps }) listOf("GUIDED", "REMEDIATE", "CHECK") else listOf("GUIDED", "REMEDIATE"), topicTail)
         val order = unit.sessions.flatMap { it.steps }.map { it.id }
         val guidedAt = order.indexOf(session.steps[guidedIndex].id)
         val remediationAt = order.indexOf(session.steps.single { it.kind == "REMEDIATE" }.id)
         val teachingAt = session.steps.take(guidedIndex).map { order.indexOf(it.id) }
-        val checkAt = order.indexOf(checkStep.id)
-        assertTrue("${checkStep.id} must follow ${session.id} guided practice and remediation", checkAt > guidedAt && checkAt > remediationAt)
-        assertTrue("${checkStep.id} must follow the topic teaching", teachingAt.all { checkAt > it })
+        for (checkStep in checkSteps) {
+            val checkAt = order.indexOf(checkStep.id)
+            assertTrue("${checkStep.id} must follow ${session.id} guided practice and remediation", checkAt > guidedAt && checkAt > remediationAt)
+            assertTrue("${checkStep.id} must follow the topic teaching", teachingAt.all { checkAt > it })
+        }
         assertEquals(listOf("u$number-g-$topic-0"), session.steps[guidedIndex].itemIds)
         val objective = unit.objectives.single { it.id == "obj-u$number-$topic" }
         assertTrue(objective.gating)
         assertTrue(objective.checkItemIds.isNotEmpty())
-        assertTrue(topicChecks.all { id -> checkStep.itemIds.contains(id) })
+        assertTrue(topicChecks.all { id -> checkSteps.any { id in it.itemIds } })
     }
 
     @Test
@@ -151,7 +154,7 @@ class ContentAuditCorrectionTest {
         val pack = pack()
         val unit = pack.unit(7)!!
         val objective = unit.objectives.single { it.id == "obj-u7-spelling" }
-        val check = unit.sessions.flatMap { it.steps }.single { it.kind == "CHECK" && objective.checkItemIds.any { id -> id in it.itemIds } }
+        val check = unit.sessions.flatMap { it.steps }.first { it.kind == "CHECK" && objective.checkItemIds.any { id -> id in it.itemIds } }
         val first = unit.sessions.first()
         val moved = pack.copy(units = pack.units.map { u ->
             if (u.number != 7) u else u.copy(sessions = u.sessions.map { s ->
@@ -221,7 +224,12 @@ class ContentAuditCorrectionTest {
     fun possessiveWorkedExplanationRecordsStayPendingAndRejectAChangedHash() {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u6-worked-") }
-        assertEquals("New explanations need exact pending coverage records", 23, records.size)
+        // T21-FIX (D90): 23 -> 22 old coverage records after the scripted choices are removed.
+        assertEquals(22, records.size)
+        val revised = pack.step("u6-st-teach-possessive-4")!!.second
+        assertTrue(pack.provenanceRecords.any {
+            it.itemId.startsWith("prov-ca-t21a-u6-") && it.objectiveId == "obj-u6-possessive" && it.shippedText == revised.body
+        })
         records.forEach { record ->
             assertContentAuditResearch(record)
             assertEquals(6, record.unitNumber)
@@ -409,13 +417,13 @@ class ContentAuditCorrectionTest {
     @Test
     fun unitTwelveAspectFeedbackExplainsBothOptionsAndRemediationRetainsThePairs() {
         val pack = pack()
-        val ids = listOf("u12-g-aspect-0", "u12-i-aspect-1", "u12-i-aspect-2")
-        val answers = listOf("сказа́ть", "говори́ть", "сде́лать")
-        val differences = listOf("де́лать is imperfective", "сде́лать is perfective", "говори́ть is imperfective")
+        val ids = listOf("u12-g-aspect-0", "u12-i-aspect-2")
+        val answers = listOf("сказа́ть", "сде́лать")
+        val differences = listOf("де́лать is imperfective", "говори́ть is imperfective")
         ids.forEachIndexed { index, id ->
             val item = pack.item(id)!!
             assertEquals(answers[index], item.answer)
-            assertTrue(item.prompt.contains(if (index < 2) "saying/telling pair shown here" else "doing/making pair shown here"))
+            assertTrue(item.prompt.contains(if (index == 0) "saying/telling pair shown here" else "doing/making pair shown here"))
             assertTrue(item.feedback.contains("partner of"))
             assertTrue(item.distractorRationales[1].contains(differences[index]))
             assertEquals(item.feedback, item.assessment!!.whyAnswerDemonstratesObjective)
@@ -423,6 +431,17 @@ class ContentAuditCorrectionTest {
             assertEquals("SOURCE_SUPPLIED_PAIR", item.assessment!!.relationKind)
             assertEquals(index != 0, item.assessment!!.independent)
         }
+        // T21-FIX (D90): apply the same speaking pair in the other direction to clear cumulative disclosure.
+        val speaking = pack.item("u12-i-aspect-1")!!
+        val imperfective = pack.provenanceRecords.single { it.itemId == "prov-ex-u12-aspect-0-ru" }.shippedText
+        val perfective = pack.provenanceRecords.single { it.itemId == "prov-ex-u12-aspect-1-ru" }.shippedText
+        assertEquals(imperfective, speaking.promptLetter)
+        assertEquals(perfective, speaking.answer)
+        assertTrue(speaking.feedback.contains("perfective partner"))
+        assertEquals(speaking.feedback, speaking.assessment!!.whyAnswerDemonstratesObjective)
+        assertEquals(speaking.distractorRationales, speaking.assessment.distractorDifference)
+        assertEquals("STATED_APPLICATION", speaking.assessment.relationKind)
+        assertTrue(speaking.assessment.independent)
         val unit = pack.unit(12)!!
         val session = unit.sessions.single { it.id == "u12-s-aspect" }
         val remediation = session.steps.single { it.kind == "REMEDIATE" }
@@ -436,7 +455,12 @@ class ContentAuditCorrectionTest {
     fun unitTwelveAspectCoverageResolvesOriginalPairsAndRejectsTamperedHashes() {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u12-worked-") }
-        assertEquals(20, records.size)
+        // T21-FIX (D90): 20 -> 17 old coverage records after the speaking pair's check is reversed.
+        assertEquals(17, records.size)
+        val feedback = pack.item("u12-i-aspect-1")!!.feedback
+        assertTrue(pack.provenanceRecords.any {
+            it.itemId.startsWith("prov-ca-t21a-u12-") && it.objectiveId == "obj-u12-aspect" && it.shippedText == feedback
+        })
         records.forEach { record ->
             assertContentAuditResearch(record)
             assertEquals(12, record.unitNumber)

@@ -20,11 +20,14 @@ class CurriculumDesignDiagnosticsTest {
         // T19c integration: 925 / 919 -> 933.
         // T14-A1 (D82a): 933 -> 950 items with dictation.
         // AF-2 / FS19: two retired dictionary controls leave the live pack.
-        assertEquals(948, report.counts["items"])
+        // T21-FIX (D90): 948 -> 950 after adding guided print practice and typed prepositional production.
+        // T21-FIX (D90): 950 -> 946 after retiring the three Unit 7 checks and their guided wording quiz.
+        assertEquals(946, report.counts["items"])
         assertEquals(30, report.counts["units"])
         // T19c integration: 717 / 709 -> 723.
         // T14-A1 (D82a): 723 -> 740 required checks with dictation.
-        assertEquals(740, report.counts["requiredChecks"])
+        // T21-FIX (D90): 740 -> 737 required checks.
+        assertEquals(737, report.counts["requiredChecks"])
         assertEquals("NEEDS_CORRECTION_OR_REVIEW", report.verdict)
         // T16d: the wiki emphasis left u14-st-teach-impersonal-2 (prep section 5), so the finding is gone (was assertTrue).
         assertFalse(report.signals.any { it.rule == "LEARNER_MARKUP" && "u14-st-teach-impersonal-2" in it.entityIds })

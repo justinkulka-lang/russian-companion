@@ -186,6 +186,50 @@ internal object V2DesignDiagnostics {
         val options: List<String>, val key: String,
     )
 
+    internal const val GUIDED_CHECK_DUPLICATE = "T21_33_GUIDED_CHECK_DUPLICATE"
+    internal const val ITEM_REUSED_ACROSS_STEPS = "T21_46_ITEM_REUSED_ACROSS_STEPS"
+
+    private data class CheckDisplay(val cue: String, val keys: List<String>, val options: List<String>)
+
+    private fun checkDisplay(item: V2CheckItem): CheckDisplay {
+        val keys = if (item.isTypedResponse()) item.typedAnswerKey?.acceptedAnswers.orEmpty() else listOf(item.answer)
+        return CheckDisplay(text(cue(item)), keys.map(::text).distinct().sorted(), item.options.map(::text).sorted())
+    }
+
+    fun checkPlacements(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
+        val items = pack.items.associateBy { it.id }
+        val ownerByObjective = pack.units.flatMap { unit -> unit.objectives.map { it.id to unit.number } }.toMap()
+        val placements = mutableMapOf<String, MutableList<Pair<Int, String>>>()
+
+        for (unit in pack.units) {
+            val steps = unit.sessions.flatMap { it.steps }
+            val guidedByDisplay = steps.filter { it.kind == "GUIDED" }.flatMap { step ->
+                step.itemIds.mapNotNull(items::get).map { checkDisplay(it) to step.id }
+            }.groupBy({ it.first }, { it.second })
+            val required = unit.objectives.filter { it.gating }.flatMap { it.checkItemIds }.distinct()
+            for (item in required.mapNotNull(items::get)) {
+                val duplicates = guidedByDisplay[checkDisplay(item)].orEmpty().distinct()
+                if (duplicates.isNotEmpty()) {
+                    add(V2DesignSignal(GUIDED_CHECK_DUPLICATE, V2DesignSignalKind.STRUCTURAL_ERROR,
+                        unit.number, listOf(item.id), "cue/key/options", duplicates,
+                        "A guided item displays the same cue, key and options as this required check."))
+                }
+            }
+            for (step in steps) {
+                if (unit.number == 1 && step.id == "u1-st-cumul") continue
+                for (id in step.itemIds.distinct()) {
+                    placements.getOrPut(id, ::mutableListOf) += unit.number to step.id
+                }
+            }
+        }
+        for ((id, steps) in placements) {
+            if (steps.size < 2) continue
+            val unit = items[id]?.let { ownerByObjective[it.objectiveId] } ?: steps.first().first
+            add(V2DesignSignal(ITEM_REUSED_ACROSS_STEPS, V2DesignSignalKind.STRUCTURAL_ERROR,
+                unit, listOf(id), "itemIds", steps.map { it.second }, "This item is placed in multiple steps."))
+        }
+    }
+
     fun audit(pack: V2CurriculumPack, verifiedAudioByUnit: Map<Int, Set<String>> = emptyMap()): V2DesignReport {
         val signals = mutableListOf<V2DesignSignal>()
         val items = pack.items.associateBy { it.id }

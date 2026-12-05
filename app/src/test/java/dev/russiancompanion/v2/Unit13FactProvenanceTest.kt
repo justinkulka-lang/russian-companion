@@ -17,6 +17,9 @@ import kotlinx.serialization.json.*
 class Unit13FactProvenanceTest {
     private val fields = setOf("item feedback", "item distractor rationale", "remediation body")
     private val reviewedNonFacts = setOf(
+        // T21-FIX (D90): the reworded instructions direct learners to the examples and verb forms.
+        "Compare the examples.", "Learn the infinitives.",
+        "Learn the forms rather than inferring an unfamiliar ending or stress pattern.", "Use the examples.",
         "Compare the entire supplied forms.",
         "Compare the supplied direct and reported evening examples.",
         "Compare the supplied examples.",
@@ -106,6 +109,12 @@ class Unit13FactProvenanceTest {
         }
         dispositions.forEach { disposition ->
             val owner = disposition.string("ownerId")
+            val retiredSentence = disposition["currentSentence"]?.jsonPrimitive?.content
+                ?: disposition["replacement"]?.jsonPrimitive?.content ?: disposition.string("baselineSentence")
+            if (t21RetiredFact(owner, retiredSentence)) {
+                assertFalse(retiredSentence, hosts.any { it.ownerId == owner && retiredSentence in it.text })
+                return@forEach
+            }
             val matching = hosts.filter { it.ownerId == owner && it.field == disposition.string("field") }
             assertTrue(owner, matching.isNotEmpty())
             val baseline = disposition.string("baselineSentence")
@@ -115,7 +124,7 @@ class Unit13FactProvenanceTest {
                 "MARK" -> {
                     // A marked sentence is kept; where the report also drops governance narration or the owner-directed
                     // prompt wording changes, currentSentence is the marked learner wording.
-                    val marked = disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline
+                    val marked = t21FactWording(disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline)
                     if (marked != baseline) assertFalse("Replaced sentence survives: $baseline", baseline in current)
                     assertTrue(marked, marked in current)
                     assertTrue(marked, matching.any { marked in it.russianFacts })
@@ -124,7 +133,7 @@ class Unit13FactProvenanceTest {
                 }
                 "REWORD" -> {
                     assertFalse("Reworded sentence survives: $baseline", baseline in current)
-                    val replacement = disposition.string("replacement")
+                    val replacement = t21FactWording(disposition.string("replacement"))
                     assertTrue(replacement, replacement in current)
                     when (disposition.string("replacementKind")) {
                         "MARKED" -> {
@@ -191,13 +200,33 @@ class Unit13FactProvenanceTest {
         val reviews = Json.parseToJsonElement(File(repo(), "app/src/test/resources/unit13-fact-dispositions.json").readText())
             .jsonObject.getValue("markerReviews").jsonArray.map { it.jsonObject }
         fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+        val currentReviews = reviews.mapNotNull { review ->
+            val owner = review.string("ownerId")
+            val sentence = review.string("sentence")
+            val currentSentence = t21FactWording(sentence)
+            if (t21RetiredFact(owner, sentence) || currentSentence.any { it.code in 0x0400..0x04FF }) null
+            else JsonObject(review + ("sentence" to JsonPrimitive(currentSentence)))
+        }
         val owners = owners(pack)
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
-        assertEquals(51, needed.size)
-        assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
-        assertEquals(needed.size, reviews.size)
+        // T21-FIX (D90): 51 -> 46 English-only marked sentences after the learner copy changes.
+        assertEquals(46, needed.size)
+        // T21-FIX (D90): the new explanations cite the named frozen lines.
+        val authoredReviews = mapOf(
+            ("u13-g-tense-keep-0" to "The original nationality statement is in the present, and the report uses the same tense.") to listOf("prov-t16c-u13-f22"),
+            ("u13-g-tense-keep-0" to "The reporting verb itself is past.") to listOf("prov-ex-u13-tense-keep-0-ru"),
+            ("u13-g-tense-keep-0" to "The other answer describes a change in tense.") to listOf("prov-t16c-u13-f22"),
+            ("u13-g-tense-keep-0" to "The nationality statement stays in the present.") to listOf("prov-t16c-u13-f22"),
+            ("u13-st-rem-tense-keep" to "In Russian reported speech, the verb keeps the tense of the original words.") to listOf("prov-t16c-u13-f22", "prov-t16c-u13-f29", "prov-t16c-u13-f30"),
+        )
+        authoredReviews.forEach { (key, citations) ->
+            assertTrue(key in needed)
+            assertEquals(citations, factSources(pack, key.first).getValue(key.second))
+        }
+        assertEquals(needed.toSet() - authoredReviews.keys, currentReviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
+        assertEquals(needed.size - authoredReviews.size, currentReviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }
-        reviews.forEach { review ->
+        currentReviews.forEach { review ->
             val owner = review.string("ownerId")
             val sentence = review.string("sentence")
             val cited = owners.single { it.first == owner }.third.getValue(sentence).map { records.getValue(it) }
