@@ -458,7 +458,9 @@ class ContentAuditCorrectionTest {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u12-worked-") }
         // T21-FIX (D90): 20 -> 17 old coverage records after the speaking pair's check is reversed.
-        assertEquals(17, records.size)
+        // T21-FIX-B (D98a) expectation change, 17 -> 14: reversing the guided item u12-g-aspect-0 retires its three
+        // prov-ca-u12-worked-u12-g-aspect-0-* coverage records; prov-ca-t21a-u12-* records cover the restored wording.
+        assertEquals(14, records.size)
         val feedback = pack.item("u12-i-aspect-1")!!.feedback
         assertTrue(pack.provenanceRecords.any {
             it.itemId.startsWith("prov-ca-t21a-u12-") && it.objectiveId == "obj-u12-aspect" && it.shippedText == feedback
