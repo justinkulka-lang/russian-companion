@@ -343,6 +343,9 @@ internal const val T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT = "9f48a84717c0c92289e5
 // T21-FIX (D90): Units 6–10, 946059b4e78de171db4549130e2cce4a57d11917 -> 57f78fda9f7eda7a18bd79397bb1d438f939c730.
 internal const val T21_FIX_A_UNITS_6_10_CURRICULUM_COMMIT = "57f78fda9f7eda7a18bd79397bb1d438f939c730"
 
+// T21-FIX (D90): Units 11–15, 946059b4e78de171db4549130e2cce4a57d11917 -> 23da803ecb71301e8113740ab60b9957c76bedd0.
+internal const val T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT = "23da803ecb71301e8113740ab60b9957c76bedd0"
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
@@ -350,6 +353,7 @@ internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
     if (unitNumber in 1..5) T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT
     else if (unitNumber in 6..10) T21_FIX_A_UNITS_6_10_CURRICULUM_COMMIT
+    else if (unitNumber in 11..15) T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT
     else if (unitNumber == 4 || unitNumber == 27) RA_FIX_LESSON_PROVENANCE_COMMIT
     else if (unitNumber in 1..30) RA_FIX_TYPED_RULE_CURRICULUM_COMMIT
     else if (unitNumber in 26..27) RA_FIX_LESSON_CURRICULUM_COMMIT
