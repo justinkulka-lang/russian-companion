@@ -533,3 +533,10 @@ D97f. Sequencing, no overnight runs:
 - T21-FIX-B1 resume 2 (morning): fix the 11 FIX-A CI failures and the Group 2 failures, then do Group 3; checkpoint on wip.
 - T21-FIX-B1 final: Groups 4-5, push to codex/t21-fix, dispatch CI.
 - T21-FIX-B2: CI wait and gated merge.
+
+D98 (2026-12-05, PM). T21-FIX-B1 resume 2 stopped after Steps A-B on wip/t21-fix-b-stop3 at 15dfcb6d. All 11 T21-FIX-A CI failures and all Group 2 failures now pass locally. One test still failed after the fix pass: ContentAuditCorrectionTest.unitTwelveAspectCoverageResolvesOriginalPairsAndRejectsTamperedHashes (expected 17, got 14). ReleaseSourceDigestTest and DeviceAcceptancePackageTest fail only on the candidate digest, which is refreshed last. Rulings:
+D98a. Accepted: the 17->14 expectation update. Reversing u12-g-aspect-0 retired three prov-ca-u12-worked- coverage records, which are replaced by prov-ca-t21a-u12- records; the tamper-rejection assertions stay intact.
+D98b. Accepted: u12-g-aspect-0 restored to the wording u12-i-aspect-1 shipped before T21-FIX-A (d316f07b). This fixes the guided-check duplicate that T21-FIX-A created, with no new Russian.
+D98c. Accepted: update_t21_fix_b_fact_resources.py edits the Unit 16 and 17 fact resources in place, because the Unit 17 builder has been stale since AF-1b; the T21-31 wording "The matching expression is X."; the Unit 16 marker floor lowered from 140 to 134, caused by the intended T21-27, T21-04 and T21-33 deletions.
+D98d. Fix-once amendment: after the one fix pass, a step may make a second pass limited to expectation-only updates. Each such update must follow directly from a content change named in that step, carry an expectation-change comment and be listed in the report. Any content or logic change in a second pass is still a STOP.
+D98e. Next: T21-FIX-B1 resume 3 (D98a, then Step C, then the digest refresh; checkpoint on wip). After it: T21-FIX-B1 final (Groups 4-5, push to PR #76, CI dispatch) and T21-FIX-B2 (CI wait, gated merge).
