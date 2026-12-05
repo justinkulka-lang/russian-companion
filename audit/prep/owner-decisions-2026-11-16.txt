@@ -540,3 +540,10 @@ D98b. Accepted: u12-g-aspect-0 restored to the wording u12-i-aspect-1 shipped be
 D98c. Accepted: update_t21_fix_b_fact_resources.py edits the Unit 16 and 17 fact resources in place, because the Unit 17 builder has been stale since AF-1b; the T21-31 wording "The matching expression is X."; the Unit 16 marker floor lowered from 140 to 134, caused by the intended T21-27, T21-04 and T21-33 deletions.
 D98d. Fix-once amendment: after the one fix pass, a step may make a second pass limited to expectation-only updates. Each such update must follow directly from a content change named in that step, carry an expectation-change comment and be listed in the report. Any content or logic change in a second pass is still a STOP.
 D98e. Next: T21-FIX-B1 resume 3 (D98a, then Step C, then the digest refresh; checkpoint on wip). After it: T21-FIX-B1 final (Groups 4-5, push to PR #76, CI dispatch) and T21-FIX-B2 (CI wait, gated merge).
+
+D99 (2026-12-05, PM; amends T21-35). Retiring u24-i-placement-2 breaks the BatchB rule that obj-u24-placement needs at least 2 checks, and reverting would leave the exact duplicate. Instead, u24-i-placement-2 is reworked into the reverse direction:
+- prompt "Which sentence means that it is not the speaker who is cold?";
+- no cue;
+- options are the shipped Russian sentences Не мне холодно. and Мне не холодно.;
+- key Не мне холодно.
+It is ordered BEFORE u24-i-placement-1 in the check sequence, so neither key appears earlier as a cue or prompt (rule 1), and it does not duplicate the guided item (rule 2). Unit 24 keeps its checked count. The CurriculumDesign 942->937 and EnglishProvenanceRuling fixture (retired u30-i-letter-names-1) updates are accepted as expectation-only (D98d).
