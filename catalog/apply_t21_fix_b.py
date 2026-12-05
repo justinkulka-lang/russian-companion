@@ -498,6 +498,9 @@ class PacketB(Packet):
             self.set(step, "exampleIds", [f"ex-u17-quarter-hour-{n}" for n in examples] or None)
             if step["exampleIds"] is None:
                 step.pop("exampleIds")
+        # The remediation repeats the teaching, so its examples follow the new teaching order.
+        teach_order = [e for n in (1, 2, 3, 4, 5) for e in self.steps[f"u17-st-teach-quarter-hour-{n}"].get("exampleIds") or []]
+        self.set(self.steps["u17-st-rem-quarter-hour"], "exampleIds", list(dict.fromkeys(teach_order)))
         # T21-30: the three unplaced clock-question items are unreachable and uncounted.
         for identity in ("u17-g-clock-0", "u17-i-clock-1", "u17-i-clock-2"):
             self.retire_item(identity)
@@ -687,6 +690,33 @@ class PacketB(Packet):
             self.typed_citations[item["id"]] = item
         self.typed_retired = getattr(self, "typed_retired", set()) | set(old)
 
+    def fix_unit12_guided_aspect(self):
+        """Step A (Unit13CumulativeReviewTest): T21-FIX-A turned the check u12-i-aspect-1 into the perfective-partner question,
+        so it repeated the guided item u12-g-aspect-0 word for word, and the review's guided practice repeated the reviewed
+        check. The guided item takes the other direction of the taught pair, restoring the imperfective-partner wording that
+        u12-i-aspect-1 shipped before T21-FIX-A (d316f07b); no Russian is new."""
+        item = self.items["u12-g-aspect-0"]
+        objective = item["objectiveId"]
+        if (item["promptLetter"], item["answer"]) != ("говори́ть", "сказа́ть"):
+            raise SystemExit("u12-g-aspect-0 changed")
+        imperfective, perfective, distractor = "говори́ть", "сказа́ть", "сде́лать"
+        feedback = f"{imperfective} is the imperfective partner of {perfective} in the saying/telling pair shown here."
+        rationale = f"{distractor} is perfective and concerns doing/making, not this saying/telling partner."
+        self.copy(item, "prompt", "For the saying/telling pair shown here, which verb is the imperfective partner?", objective)
+        self.set(item, "promptLetter", perfective)
+        self.set(item, "options", [imperfective, distractor])
+        self.set(item, "answer", imperfective)
+        self.copy(item, "feedback", feedback, objective)
+        self.set(item, "distractorRationales", ["", rationale])
+        self.reworded[12][rationale] = (None, objective)
+        self.set(item, "assessment", dict(
+            item["assessment"], testedFeature="IMPERFECTIVE_PARTNER", answerSourceIds=["prov-ex-u12-aspect-0-ru"],
+            distractorSourceIds=["", "prov-ex-u12-aspect-3-ru"], distractorDifference=["", rationale],
+            whyAnswerDemonstratesObjective=feedback, contrastMembers=[imperfective, distractor],
+            relationParticipantIds=["prov-ex-u12-aspect-1-ru", "prov-ex-u12-aspect-0-ru", "prov-ex-u12-aspect-3-ru"]))
+        self.set(item, "russianFacts", [feedback, rationale])
+        self.set(item, "russianFactSources", {feedback: ["prov-ex-u12-aspect-0-ru"], rationale: ["prov-ex-u12-aspect-0-ru"]})
+
     def fix_units_21_30_part1(self):
         # T21-35: the duplicate placement check leaves Unit 24.
         self.retire_item("u24-i-placement-2")
@@ -808,6 +838,7 @@ def main():
     packet.fix_duplicated_guided_items()
     packet.fix_stress_cycle()
     packet.fix_units_16_20()
+    packet.fix_unit12_guided_aspect()
     # GROUP3 packet.fix_units_21_30_part1()
     # GROUP3 packet.fix_units_21_30_part2()
     packet.separate_unit30_typed_checks()
