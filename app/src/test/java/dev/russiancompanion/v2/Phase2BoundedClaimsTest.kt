@@ -1,5 +1,6 @@
 package dev.russiancompanion.v2
 
+import dev.russiancompanion.v2.curriculum.BatchARemainingSources
 import dev.russiancompanion.v2.curriculum.Phase2Sources
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.V2LearnerView
@@ -179,12 +180,16 @@ class Phase2BoundedClaimsTest {
         }
 
         val pack = current
-        val invariance = pack.sourceCapabilities.single { it.supportedClaim == "adverb-invariance" }
+        val invariance = pack.provenanceRecords.first {
+            it.objectiveId == "obj-u7-adverb-invariance" && it.originalSourceText == BatchARemainingSources.INVARIANCE_SPAN
+        }
         val manner = pack.sourceCapabilities.single { it.supportedClaim == "bounded-manner-adverb-formation" }
         val relabeledManner = replace(
-            retarget(pack, invariance.exactSpan, manner.objectiveId),
+            retarget(pack, invariance.originalSourceText, manner.objectiveId),
             manner.id,
-            invariance.copy(id = manner.id, objectiveId = manner.objectiveId, supportedClaim = manner.supportedClaim),
+            manner.copy(sourceId = invariance.sourceId, sourceRevision = invariance.sourceRevision,
+                sourceRecordId = invariance.sourceRecordId, sourceHash = invariance.sourceHash,
+                exactSpan = invariance.originalSourceText),
         )
         val mannerErrors = errors(relabeledManner)
         assertTrue(mannerErrors, mannerErrors.contains("bounded adverb evidence does not clear bounded-manner-adverb-formation"))
@@ -218,7 +223,7 @@ class Phase2BoundedClaimsTest {
     fun duplicateChecksMissingChainAndLayoutRecallDoNotClearTheClaim() {
         val pack = pack()
         val duplicated = pack.copy(items = pack.items.map { item ->
-            if (item.id == "u7-i-manner-2") pack.items.first { it.id == "u7-i-manner-1" }.copy(id = item.id) else item
+            if (item.id == "u7-i-manner-2") pack.items.first { it.id == "u7-i-manner-3" }.copy(id = item.id) else item
         })
         val duplicateErrors = errors(duplicated)
         assertTrue(duplicateErrors, duplicateErrors.contains("duplicate assessment checks do not clear bounded-manner-adverb-formation") || duplicateErrors.contains("duplicates its independent check"))

@@ -41,7 +41,8 @@ class FragmentGlossUiTest {
 
     private fun repair(number: Int, stem: String, id: String) {
         val p = FragmentGlossFixture.current; val item = p.item(id)!!
-        val check = p.step("u$number-st-check-$stem")!!
+        val checkStep = p.unit(number)!!.sessions.flatMap { it.steps }.single { id in it.itemIds }
+        val check = p.step(checkStep.id)!!
         LocalStore.openInMemory(context()).use { store ->
             resume(store, p, number, check)
             store.recordAnswersBefore(p, check.second, id)

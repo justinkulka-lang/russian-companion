@@ -42,18 +42,18 @@ u6-i-type-zhenshchina-acc	Type the singular accusative form of the shown noun.	�
 u6-i-type-object-order	Type the same sentence with the object after the verb.	Я люблю тебя	prov-ex-u6-object-2-ru	src-wikibooks-russian-cc-by-sa	accusative:I love you" as '''Я люблю тебя''' and be grammatically correct, it is more commo
 u6-i-type-pronoun-my	Type the object form of the shown subject pronoun.	Нас	prov-ex-u6-pronoun-1-ru	src-wikibooks-russian-cc-by-sa	accusative:| We/us || Мы || Нас
 u6-i-type-pronoun-oni	Type the object form of the shown subject pronoun.	Их	prov-ex-u6-pronoun-6-ru	src-wikibooks-russian-cc-by-sa	accusative:| They/them || Они || Их
-u7-i-type-novaya	Type the feminine singular nominative form of the shown adjective.	но́вая	prov-ex-or-u7-default-1	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_nom
-u7-i-type-novoe	Type the neuter singular nominative form of the shown adjective.	но́вое	prov-ex-or-u7-endings-9	src-openrussian-50e210c4	adjectives.csv:новый#decl_n_nom
-u7-i-type-novye	Type the plural nominative form of the shown adjective.	но́вые	prov-ex-or-u7-endings-10	src-openrussian-50e210c4	adjectives.csv:новый#decl_pl_nom
-u7-i-type-novogo	Type the masculine singular genitive form of the shown adjective.	но́вого	prov-ex-or-u7-objectadj-5	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_gen
-u7-i-type-novuyu	Type the feminine singular accusative form of the shown adjective.	но́вую	prov-ex-or-u7-objectadj-6	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_acc
-u7-i-type-novom	Type the masculine singular prepositional form of the shown adjective.	но́вом	prov-ex-or-u7-place-4	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_prep
-u7-i-type-khoroshaya	Type the feminine singular nominative form of the shown adjective.	хоро́шая	prov-ex-or-u7-spelling-2	src-openrussian-50e210c4	adjectives.csv:хороший#decl_f_nom
-u7-i-type-khoroshee	Type the neuter singular nominative form of the shown adjective.	хоро́шее	prov-ex-or-u7-spelling-3	src-openrussian-50e210c4	adjectives.csv:хороший#decl_n_nom
-u7-i-type-khoroshie	Type the plural nominative form of the shown adjective.	хоро́шие	prov-ex-or-u7-spelling-4	src-openrussian-50e210c4	adjectives.csv:хороший#decl_pl_nom
-u7-i-type-khoroshem	Type the masculine singular prepositional form of the shown adjective.	хоро́шем	prov-ex-or-u7-place-7	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_prep
-u7-i-type-kakaya	Type the feminine singular nominative form of the shown adjective.	кака́я	prov-ex-or-u7-question-1	src-openrussian-50e210c4	adjectives.csv:какой#decl_f_nom
-u7-i-type-kakoe	Type the neuter singular nominative form of the shown adjective.	како́е	prov-ex-or-u7-question-2	src-openrussian-50e210c4	adjectives.csv:какой#decl_n_nom
+u7-i-type-novaya	Type the feminine singular nominative form of the adjective with this meaning.	но́вая	prov-ex-or-u7-default-1	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_nom
+u7-i-type-novoe	Type the neuter singular nominative form of the adjective with this meaning.	но́вое	prov-ex-or-u7-endings-9	src-openrussian-50e210c4	adjectives.csv:новый#decl_n_nom
+u7-i-type-novye	Type the plural nominative form of the adjective with this meaning.	но́вые	prov-ex-or-u7-endings-10	src-openrussian-50e210c4	adjectives.csv:новый#decl_pl_nom
+u7-i-type-novogo	Type the accusative form that agrees with a masculine singular animate noun (the same form as the genitive).	но́вого	prov-ex-or-u7-objectadj-5	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_gen
+u7-i-type-novuyu	Type the feminine singular accusative form of the adjective with this meaning.	но́вую	prov-ex-or-u7-objectadj-6	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_acc
+u7-i-type-novom	Type the masculine singular prepositional form of the adjective with this meaning.	но́вом	prov-ex-or-u7-place-4	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_prep
+u7-i-type-khoroshaya	Type the feminine singular nominative form of the adjective with this meaning.	хоро́шая	prov-ex-or-u7-spelling-2	src-openrussian-50e210c4	adjectives.csv:хороший#decl_f_nom
+u7-i-type-khoroshee	Type the neuter singular nominative form of the adjective with this meaning.	хоро́шее	prov-ex-or-u7-spelling-3	src-openrussian-50e210c4	adjectives.csv:хороший#decl_n_nom
+u7-i-type-khoroshie	Type the plural nominative form of the adjective with this meaning.	хоро́шие	prov-ex-or-u7-spelling-4	src-openrussian-50e210c4	adjectives.csv:хороший#decl_pl_nom
+u7-i-type-khoroshem	Type the masculine singular prepositional form of the adjective with this meaning.	хоро́шем	prov-ex-or-u7-place-7	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_prep
+u7-i-type-kakaya	Type the feminine singular nominative form of the adjective with this meaning.	кака́я	prov-ex-or-u7-question-1	src-openrussian-50e210c4	adjectives.csv:какой#decl_f_nom
+u7-i-type-kakoe	Type the neuter singular nominative form of the adjective with this meaning.	како́е	prov-ex-or-u7-question-2	src-openrussian-50e210c4	adjectives.csv:какой#decl_n_nom
 u7-i-type-eta	Type the feminine singular nominative form of the shown demonstrative.	э́та	prov-ex-or-u7-demonstrative-1	src-openrussian-50e210c4	adjectives.csv:этот#decl_f_nom
 u7-i-type-etu	Type the feminine singular accusative form of the shown demonstrative.	э́ту	prov-ex-or-u7-demonstrative-4	src-openrussian-50e210c4	adjectives.csv:этот#decl_f_acc
 u7-i-type-eti	Type the plural nominative form of the shown demonstrative.	э́ти	prov-ex-or-u7-demonstrative-3	src-openrussian-50e210c4	adjectives.csv:этот#decl_pl_nom
@@ -62,7 +62,7 @@ u8-i-type-okna	Type the plural nominative form of the shown noun.	о́кна	pro
 u8-i-type-mamy	Type the plural nominative form of the shown noun.	ма́мы	prov-ex-or-u8-plural-9	src-openrussian-50e210c4	nouns.csv:мама#pl_nom
 u8-i-type-doma	Type the plural nominative form of the shown noun.	дома́	prov-ex-or-u8-plural-11	src-openrussian-50e210c4	nouns.csv:дом#pl_nom
 u8-i-type-slova	Type the plural nominative form of the shown noun.	слова́	prov-ex-or-u8-plural-13	src-openrussian-50e210c4	nouns.csv:слово#pl_nom
-u8-i-type-knigi	Type the plural nominative form of the shown noun.	кни́ги	prov-ex-or-u8-plural-5	src-openrussian-50e210c4	nouns.csv:книга#pl_nom
+u8-i-type-knigi	Type the nominative plural of the Russian word with this meaning.	кни́ги	prov-ex-or-u8-plural-5	src-openrussian-50e210c4	nouns.csv:книга#pl_nom
 u8-i-type-lyudi	Type the plural nominative form of the shown noun.	лю́ди	prov-ex-or-u8-irregular-6	src-openrussian-50e210c4	nouns.csv:человек#pl_nom
 u8-i-type-druzya	Type the plural nominative form of the shown noun.	друзья́	prov-ex-or-u8-irregular-4	src-openrussian-50e210c4	nouns.csv:друг#pl_nom
 u8-i-type-synovya	Type the plural nominative form of the shown noun.	сыновья́	prov-ex-or-u8-irregular-8	src-openrussian-50e210c4	nouns.csv:сын#pl_nom
@@ -89,7 +89,7 @@ u10-i-type-okna	Type the singular genitive form of the shown noun.	окна́	pr
 u10-i-type-druga	Type the singular genitive form of the shown noun.	дру́га	prov-ex-or-u10-preposition-16	src-openrussian-50e210c4	nouns.csv:друг#sg_gen
 u10-i-type-moego	Type the masculine singular genitive form of the shown adjective.	моего́	prov-ex-or-u10-preposition-18	src-openrussian-50e210c4	adjectives.csv:мой#decl_m_gen
 u10-i-type-zhenshchin	Type the plural accusative form of the shown noun.	же́нщин	prov-ex-or-u10-animate-2	src-openrussian-50e210c4	nouns.csv:женщина#pl_acc
-u10-i-type-khoroshego	Type the masculine singular genitive form of the shown adjective.	хоро́шего	prov-ex-or-u10-adjective-8	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_gen
+u10-i-type-khoroshego	Type the masculine singular genitive form of the adjective with this meaning.	хоро́шего	prov-ex-or-u10-adjective-8	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_gen
 u10-i-type-bratev	Type the plural accusative form of the shown noun.	бра́тьев	prov-ex-or-u10-animate-5	src-openrussian-50e210c4	nouns.csv:брат#pl_acc
 u11-i-type-chital	Type the masculine singular past form of the shown verb.	чита́л	prov-ex-or-u11-past-read-0	src-openrussian-50e210c4	verbs.csv:чита'ть#past_m
 u11-i-type-chitala	Type the feminine singular past form of the shown verb.	чита́ла	prov-ex-or-u11-past-read-1	src-openrussian-50e210c4	verbs.csv:чита'ть#past_f

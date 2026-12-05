@@ -4,9 +4,11 @@ import argparse
 from collections import defaultdict
 from copy import deepcopy
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from curriculum_storage import dumps, loads
@@ -39,6 +41,16 @@ def key_digest(key):
     ]))
     return digest(canonical(["typed-answer-key", str(key.get("schema", 1)), key["id"], str(key["version"]),
                              "a2-21-owner-trim-v2", rules, canonical(key["acceptedAnswers"])]))
+
+
+def normalized(text):
+    """Compare display text as the sequence-aware assessment diagnostic does."""
+    text = unicodedata.normalize("NFC", text).replace("\u0301", "").replace("ё", "е").replace("Ё", "Е")
+    first_letter = re.search(r"[^\W\d_]", text)
+    if first_letter:
+        index = first_letter.start()
+        text = text[:index] + text[index].lower() + text[index + 1:]
+    return " ".join(text.split())
 
 
 class Packet:
@@ -131,6 +143,8 @@ class Packet:
                 if records:
                     continue
                 evidence = frozen[(unit, objective)]
+                if not evidence and self.objectives[objective]["kind"] == "SELF_ATTESTATION":
+                    continue
                 if not evidence:
                     raise ValueError(f"No frozen evidence for {objective} wording {text!r}")
                 # Preserve the source lineage of the old wording when that record exists.
@@ -237,6 +251,7 @@ class Packet:
         tuple_text = f"tuple-v1:1;{field(cue)}{field(key)}1;{field(other)}"
         original = f"Wikibooks Russian Personal pronouns, revision 3598527.\n{span}\n{feedback}\nTuple-v1:{tuple_text}"
         if new_ids[0] not in self.records:
+            print(f"{NOTE}: {item['id']} context pin dda4489bc809c77929b0faf6781fd81d77c3205eafbb0d60fcb1cb61c91523c7 -> {digest(original)}")
             for old_id, new_id, text in zip(previous_ids, new_ids, [cue, key, other]):
                 row = deepcopy(self.records[old_id])
                 row.update(itemId=new_id, shippedText=text, originalSourceText=original,
@@ -281,7 +296,6 @@ class Packet:
             self.copy(last, "body", f"{last['body']}\n\n{contrast}", objective)
         remediation = self.steps["u4-st-rem-nominative"]
         self.copy(remediation, "body", "\n\n".join(step["body"] for step in teaching), objective)
-        print(f"{NOTE}: {item['id']} context pin dda4489bc809c77929b0faf6781fd81d77c3205eafbb0d60fcb1cb61c91523c7 -> {digest(original)}")
 
     def fix_prepositional(self):
         objective = "obj-u5-prepositional"
@@ -382,6 +396,654 @@ class Packet:
             self.patch(item, item["objectiveId"], [(old, new), (old.title(), new.title())], ("feedback", "distractorRationales"))
 
 
+    def native_selection(self, unit, objective, text, template, span, suffix):
+        record = deepcopy(template)
+        record.update(itemId=f"prov-t21a-u{unit}-{suffix}", unitNumber=unit, objectiveId=objective,
+                      sourceRecordId=f"t21a:{template['sourceRevision']}:{suffix}",
+                      shippedText=text, originalSourceText=span, sourceHash=digest(span), contentHash=digest(text))
+        if text not in re.sub(r"'{2,}", "", span):
+            raise ValueError(f"Frozen evidence for {record['itemId']} does not contain the selection")
+        self.add_record(record)
+        return record
+
+    def render_rule(self, step_id, objective, sentence, title=None):
+        step = self.steps[step_id]
+        if sentence not in step["body"]:
+            self.copy(step, "body", f"{step['body'].strip()}\n\n{sentence}", objective)
+        if title is not None:
+            self.set(step, "title", title)
+
+    def revise_cue(self, identity, record_id, description=None, answer_description=None):
+        item = self.items[identity]
+        objective = item["objectiveId"]
+        record = self.records[record_id]
+        if item.get("promptLetter") == record["shippedText"]:
+            return
+        if record["objectiveId"] != objective and item.get("assessment"):
+            record = dict(record, itemId=f"prov-t21a-{identity}-cue", objectiveId=objective)
+            self.add_record(record)
+        self.copy(item, "promptLetter", record["shippedText"], objective)
+        if not item.get("assessment"):
+            return
+        a = item["assessment"]
+        feedback = f"{record['shippedText']} is {description}. {item['answer']} is {answer_description} of the same word."
+        old = item["feedback"]
+        self.copy(item, "feedback", feedback, objective)
+        updated = dict(a, whyAnswerDemonstratesObjective=feedback,
+                       relationParticipantIds=[record["itemId"], *a["relationParticipantIds"][1:]])
+        self.set(item, "assessment", updated)
+        if old in item.get("russianFacts", []):
+            sentences = re.findall(r"[^.!?]+[.!?]+", feedback)
+            sentences = [sentence.strip() for sentence in sentences]
+            self.set(item, "russianFacts", [fact for fact in item["russianFacts"] if fact != old] + sentences)
+            sources = dict(item["russianFactSources"])
+            del sources[old]
+            unit = self.objectives[objective]["unitNumber"]
+            for sentence in sentences:
+                sources[sentence] = [record["itemId"], *a["answerSourceIds"]]
+                self.reworded[unit][sentence] = (old, objective)
+            self.set(item, "russianFactSources", sources)
+
+    def use_english_cue(self, identity, cue, prompt):
+        item = self.items[identity]
+        self.copy(item, "promptLetter", cue, item["objectiveId"])
+        self.set(item, "prompt", prompt)
+
+    def english_application(self, identity, cue, distractor_reason=None):
+        item = self.items[identity]
+        a = item["assessment"]
+        if item.get("promptLetter") == cue:
+            return
+        objective = item["objectiveId"]
+        base = self.records[a["relationParticipantIds"][0]]
+        note = f"Application wording authored for {NOTE}; frozen evidence: {base['itemId']}."
+        distractors = [text for text in item["options"] if text != item["answer"]]
+        texts = [cue, item["answer"], *distractors]
+        original = "\n".join([base["originalSourceText"], note, *texts])
+        template = self.records["prov-t15an1-u6-possessive-our-your"]
+        participants = []
+        for i, text in enumerate(texts):
+            record = deepcopy(template)
+            record.update(itemId=f"prov-ca-t21a-{identity}-{i}", unitNumber=base["unitNumber"], objectiveId=objective,
+                          recordType="label", sourceRecordId=f"t21a-application:{identity}",
+                          shippedText=text, originalSourceText=original, contentHash=digest(text), sourceHash=digest(original),
+                          synthesis={"bibliography": note, "authorshipDeclaration": note,
+                                     "objectiveOrClaimBinding": f"{objective}:{identity}",
+                                     "sourceDateOrVersion": "2026-10-08",
+                                     "applications": [{"cue": cue, "answer": item["answer"], "distractors": distractors}]})
+            record.pop("audioAssetId", None)
+            self.add_record(record)
+            participants.append(record["itemId"])
+        wrongs = dict(zip(distractors, participants[2:]))
+        self.set(item, "promptLetter", cue)
+        replacement = dict(a, evidenceMode="STATED_APPLICATION", relationKind="STATED_APPLICATION",
+                           relationParticipantIds=participants, answerSourceIds=participants[1:2],
+                           distractorSourceIds=[wrongs.get(option, "") for option in item["options"]])
+        if distractor_reason:
+            differences = ["" if option == item["answer"] else distractor_reason for option in item["options"]]
+            self.set(item, "distractorRationales", differences)
+            replacement.update(distractorDifference=differences,
+                               whyAnswerDemonstratesObjective=item["feedback"], contrastMembers=item["options"])
+            item.pop("russianFacts", None)
+            item.pop("russianFactSources", None)
+        self.set(item, "assessment", replacement)
+
+    def reorder_checks(self, unit_number):
+        unit = self.units[unit_number]
+        for session in unit["sessions"]:
+            steps = [step for step in session["steps"] if step["kind"] == "CHECK"]
+            if len(steps) < 2 or any(step["kind"] == "TEACH" for step in session["steps"]):
+                continue
+            origin = {item_id: step for step in steps for item_id in step["itemIds"]}
+            ids = list(origin)
+            keys = {}
+            displays = {}
+            for identity in ids:
+                item = self.items[identity]
+                review_key = item.get("typedAnswerKey")
+                keys[identity] = {normalized(text) for text in review_key["acceptedAnswers"] if text} if review_key else {normalized(item["answer"])}
+                cue = item.get("promptLetter") if item.get("promptLetterRole", "CUE") == "CUE" else None
+                prompts = {normalized(text) for text in (item["prompt"], cue) if text}
+                feedback = {normalized(text) for text in item["options"] + [item["feedback"]] + item.get("distractorRationales", []) if text}
+                displays[identity] = (prompts, feedback)
+            blocked = {identity: set() for identity in ids}
+            for following in ids:
+                for earlier, (prompts, feedback) in displays.items():
+                    if following == earlier:
+                        continue
+                    visible = prompts | feedback if self.items[following].get("typedAnswerKey") else prompts
+                    if keys[following] & visible:
+                        blocked[earlier].add(following)
+            ordered = []
+            while blocked:
+                ready = [item_id for item_id in ids if item_id in blocked and not blocked[item_id]]
+                if not ready:
+                    raise ValueError(f"Disclosure cycle in {session['id']}: {blocked}")
+                next_id = ready[0]
+                ordered.append(next_id)
+                del blocked[next_id]
+                for needs in blocked.values():
+                    needs.discard(next_id)
+            if ids == ordered and len(origin) == sum(len(step["itemIds"]) for step in steps):
+                continue
+            rows = []
+            runs = defaultdict(int)
+            for item_id in ordered:
+                step = origin[item_id]
+                if not rows or rows[-1][0] != step["id"]:
+                    runs[step["id"]] += 1
+                    suffix = runs[step["id"]]
+                    copy = dict(step, itemIds=[])
+                    if suffix != 1:
+                        copy["id"] = f"{step['id']}-continuation-{suffix}"
+                        self.steps[copy["id"]] = copy
+                        self.updated.add(copy["id"])
+                    rows.append((step["id"], copy))
+                rows[-1][1]["itemIds"].append(item_id)
+            before = session["steps"].index(steps[0])
+            others = [step for step in session["steps"] if step["kind"] != "CHECK"]
+            others[before:before] = [row for _, row in rows]
+            self.set(session, "steps", others)
+
+    def original_teaching_repairs(self, first, last):
+        matching = []
+        for objective in self.objectives.values():
+            if not first <= objective["unitNumber"] <= last:
+                continue
+            steps = [self.steps[x] for x in objective.get("instructionStepIds", [])]
+            teaching = [step for step in steps if step["kind"] == "TEACH"]
+            if not teaching:
+                continue
+            text = "\n\n".join(step["body"] for step in teaching)
+            for identity in objective.get("remediationStepIds", []):
+                repair = self.steps[identity]
+                if repair["body"] == text:
+                    matching.append((objective["id"], repair, teaching))
+        return matching
+
+    def restore_matching_repairs(self, repairs):
+        for objective, repair, teaching in repairs:
+            if self.objectives[objective]["kind"] == "GUIDANCE":
+                continue
+            self.copy(repair, "body", "\n\n".join(step["body"] for step in teaching), objective)
+            self.patch_claim_markers(repair, objective, ())
+
+    def fix_units_6_10(self):
+        matching_repairs = self.original_teaching_repairs(6, 10)
+        steps, items = self.steps, self.items
+        for identity, cue in (
+            ("u6-g-third-0", "a masculine or neuter singular possessor (his, its)"),
+            ("u6-i-third-1", "a feminine singular possessor (her)"),
+            ("u6-i-third-2", "several possessors (their)"),
+        ):
+            self.english_application(identity, cue)
+        possessives = self.objectives["obj-u6-possessive"]
+        checks = possessives["checkItemIds"]
+        closed = "u6-i-possessive-1"
+        self.set(possessives, "checkItemIds", [identity for identity in checks if identity != closed] + [closed])
+        self.revise_genitive_dictionary_check()
+
+        for identity in ("u6-st-teach-possessive-4", "u6-st-rem-possessive"):
+            step = steps[identity]
+            self.copy(step, "body", re.sub(r" For [^.]+ choose [^.]+\.", "", step["body"]), "obj-u6-possessive")
+            self.patch_claim_markers(step, "obj-u6-possessive", ())
+        for ending, former_gloss, meaning in (
+            ("1", "the house", "I was walking into the house"),
+            ("3", "the street", "I was walking onto the street"),
+        ):
+            step = steps[f"u6-st-teach-direction-{ending}"]
+            example = self.examples[step["exampleIds"][0]]
+            self.copy(example, "note", meaning, "obj-u6-direction")
+            phrase = example["display"]
+            for target in (step, steps["u6-st-rem-direction"]):
+                body = target["body"]
+                self.copy(target, "body", body.replace(f"{phrase} — {former_gloss}", f"{phrase} — {meaning}"), "obj-u6-direction")
+        self.render_rule("u6-st-teach-object-2", "obj-u6-object", "Use the accusative case for the direct object of a verb.", "Direct objects")
+
+        for identity, source, description, key_description in (
+            ("u7-i-default-1", "prov-ex-or-u7-place-4", "a masculine or neuter singular prepositional form", "the masculine singular nominative form"),
+            ("u7-i-default-4", "prov-ex-or-u7-question-3", "the plural nominative form", "the masculine singular nominative form"),
+            ("u7-i-question-3", "prov-ex-or-u7-question-3", "the plural nominative form", "the masculine singular nominative form"),
+            ("u7-i-demonstrative-3", "prov-ex-or-u7-demonstrative-2", "the neuter singular nominative form", "the feminine singular nominative form"),
+            ("u7-i-place-2", "prov-t15b-u7-place-khoroshiy-decl-f-nom", "the feminine singular nominative form", "the masculine singular prepositional form"),
+            ("u8-i-plural-6", "prov-t15c-u8-plural-kniga-sg-dat", "the singular dative form", "the plural nominative form"),
+            ("u8-i-spelling-3", "prov-t15c-u8-spelling-khoroshiy-decl-f-nom", "the feminine singular nominative form", "the neuter singular nominative form"),
+            ("u10-i-adjective-3", "prov-ex-or-u10-adjective-9", "the feminine singular genitive form", "the masculine singular genitive form"),
+        ):
+            self.revise_cue(identity, source, description, key_description)
+        groups = {
+            "novo": ("new", ["novaya", "novoe", "novye", "novogo", "novuyu", "novom"]),
+            "khorosho": ("good", ["khoroshaya", "khoroshee", "khoroshie", "khoroshem"]),
+            "kak": ("what kind of", ["kakaya", "kakoe"]),
+        }
+        for meaning, ids in groups.values():
+            for suffix in ids:
+                identity = f"u7-i-type-{suffix}"
+                item = items[identity]
+                prompt = item["prompt"].replace("the shown adjective", "the adjective with this meaning")
+                if suffix == "novogo":
+                    prompt = "Type the accusative form that agrees with a masculine singular animate noun (the same form as the genitive)."
+                self.use_english_cue(identity, meaning, prompt)
+        for identity, cue, prompt in (
+            ("u8-i-type-knigi", "book", "Type the nominative plural of the Russian word with this meaning."),
+            ("u10-i-type-khoroshego", "good", "Type the masculine singular genitive form of the adjective with this meaning."),
+        ):
+            self.use_english_cue(identity, cue, prompt)
+
+        objective = self.objectives["obj-u7-adverb-invariance"]
+        self.set(objective, "kind", "GUIDANCE")
+        self.set(objective, "gating", False)
+        self.set(objective, "practiceStepIds", [])
+        self.set(objective, "exampleIds", [])
+        for cap in list(self.pack["sourceCapabilities"]):
+            if cap["id"] == "cap-u7-adverb-invariance":
+                self.pack["sourceCapabilities"].remove(cap)
+                self.retired.add(cap["id"])
+        for identity in ("u7-i-adverb-invariance-1", "u7-i-adverb-invariance-2", "u7-i-manner-1", "u7-g-adverb-invariance-0"):
+            if identity not in items:
+                continue
+            item = items.pop(identity)
+            self.pack["items"].remove(item)
+            self.retired.add(identity)
+            for obj in self.objectives.values():
+                if identity in obj.get("checkItemIds", []):
+                    self.set(obj, "checkItemIds", [i for i in obj["checkItemIds"] if i != identity])
+            for session in self.sessions.values():
+                for step in list(session["steps"]):
+                    if identity in step.get("itemIds", []):
+                        ids = [i for i in step["itemIds"] if i != identity]
+                        if ids:
+                            self.set(step, "itemIds", ids)
+                        else:
+                            self.set(session, "steps", [st for st in session["steps"] if st != step])
+                            self.retired.add(step["id"])
+        quick, well = (items[f"u7-i-{n}"]["promptLetter"] for n in ("manner-2", "adverb-1"))
+        rule = f"Adverbs such as {quick} and {well} keep the same form across case, gender, and number."
+        for identity, title, text in (
+            ("u7-st-teach-adverb-invariance-1", "Adverbs keep their form", rule),
+            ("u7-st-teach-adverb-invariance-2", "How an action is done", "An adverb can describe how someone does something."),
+            ("u7-st-teach-adverb-invariance-english", "Adverbs and agreement", "The gender and number of the subject do not change the adverb."),
+            ("u7-st-rem-adverb-invariance", "Adverbs keep their form", rule),
+            ("u7-st-teach-manner-1", "How an action is done", "An adjective describes a noun. A manner adverb describes how an action is done."),
+            ("u7-st-teach-manner-3", "Compare an adjective and an adverb", f"The adjective means fast. The adverb {quick} means quickly."),
+        ):
+            step = steps[identity]
+            obj = "obj-u7-adverb-paradigm" if "manner" in identity else objective["id"]
+            self.copy(step, "body", text, obj)
+            self.set(step, "title", title)
+            if "invariance" in identity:
+                self.set(step, "exampleIds", [])
+                for marker in ("russianFacts", "russianFactSources"):
+                    if marker in step:
+                        del step[marker]
+        self.fix_ending_rules_and_glosses()
+        self.restore_matching_repairs(matching_repairs)
+        self.mark_middle_unit_rules(rule)
+        self.update_manner_evidence()
+        for number in range(6, 11):
+            self.reorder_checks(number)
+
+    def revise_genitive_dictionary_check(self):
+        item = self.items["u10-i-preposition-4"]
+        objective = item["objectiveId"]
+        cue = self.records["prov-ex-or-u10-preposition-19"]
+        self.revise_cue(item["id"], cue["itemId"], "the feminine singular nominative form", "the masculine singular nominative form")
+        distractors = []
+        for source, form in (("prov-ex-or-u6-possessive-6", "neuter singular"), ("prov-ex-or-u6-possessive-7", "plural")):
+            record = dict(self.records[source], itemId=f"prov-t21a-u10-possessive-{form.replace(' ', '-')}",
+                          unitNumber=10, objectiveId=objective)
+            self.add_record(record)
+            text = record["shippedText"]
+            distractors.append((record["itemId"], text, f"{text} is the {form} nominative form."))
+        options = [item["answer"], *(text for _, text, _ in distractors)]
+        reasons = ["", *(reason for _, _, reason in distractors)]
+        a = item["assessment"]
+        self.set(item, "options", options)
+        self.copy(item, "distractorRationales", reasons, objective)
+        self.set(item, "assessment", dict(a, contrastMembers=options, distractorDifference=reasons,
+                                          distractorSourceIds=["", *(id for id, _, _ in distractors)],
+                                          relationParticipantIds=[cue["itemId"], *a["answerSourceIds"],
+                                                                  *(id for id, _, _ in distractors)]))
+        self.patch_claim_markers(item, objective, ())
+        facts = dict(item["russianFactSources"])
+        for identity, _, reason in distractors:
+            facts[reason] = [identity]
+        self.set(item, "russianFacts", list(facts))
+        self.set(item, "russianFactSources", facts)
+
+    def fix_ending_rules_and_glosses(self):
+        steps = self.steps
+        for step_id, objective, title, rule in (
+            ("u7-st-teach-demonstrative-2", "obj-u7-demonstrative", "Demonstratives and agreement",
+             "A demonstrative agrees with the noun in gender, number, and case."),
+            ("u7-st-teach-place-2", "obj-u7-place", "Masculine and neuter prepositional endings",
+             "In the prepositional singular, masculine and neuter adjectives usually end in -ом. Soft adjectives and adjectives with the five-letter spelling pattern can take -ем."),
+            ("u7-st-teach-objectadj-2", "obj-u7-objectadj", "Accusative adjective endings",
+             "A feminine singular adjective takes -ую or -юю in the accusative. With a masculine singular animate noun, the adjective takes the same form as in the genitive."),
+            ("u8-st-teach-plural-2", "obj-u8-plural", "Nominative plural noun endings",
+             "Many masculine and feminine nouns take -ы or -и in the nominative plural. Many neuter nouns and some masculine nouns take -а."),
+            ("u10-st-teach-preposition-2", "obj-u10-preposition", "Genitive singular noun endings",
+             "Many masculine and neuter nouns end in -а in the genitive singular. Feminine nouns ending in -а usually take -ы, with -и after a consonant covered by the spelling rule."),
+            ("u10-st-teach-adjective-2", "obj-u10-adjective", "Genitive adjective endings",
+             "In the genitive singular, masculine and neuter adjectives use -ого or -его. In the genitive singular, feminine adjectives use -ой or -ей. In the genitive plural, adjectives use -ых or -их."),
+        ):
+            self.render_rule(step_id, objective, rule, title)
+
+        genitive = ROOT / "catalog/sources/units-6-10/wikibooks/genitive-4567338.txt"
+        adjectives = ROOT / "catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt"
+        accusative = ROOT / "catalog/sources/units-6-10/wikibooks/accusative-4330404.txt"
+        feminine_rule = adjectives.read_text(encoding="utf-8").splitlines()[32]
+        self.native_selection(7, "obj-u7-objectadj", "юю", self.records["prov-t15b-u7-a33"],
+                              feminine_rule, "soft-accusative-ending")
+        self.freeze_endings(8, "obj-u8-plural", "prov-t15g-u8-064", accusative, 37, ("ы", "и", "а"))
+        self.freeze_endings(10, "obj-u10-preposition", "prov-t15g-u10-114", genitive, 90, ("а", "ы", "и"))
+        self.freeze_endings(10, "obj-u10-adjective", "prov-t15g-u10-114", adjectives, 45, ("ого", "его"))
+        self.freeze_endings(10, "obj-u10-adjective", "prov-t15g-u10-116", adjectives, 47, ("ой", "ей"))
+        self.freeze_endings(10, "obj-u10-adjective", "prov-t15g-u10-117", adjectives, 49, ("ых", "их"))
+        counting_rule = genitive.read_text(encoding="utf-8").splitlines()[13]
+        genitive_source = next(record for record in self.records.values() if record["sourceRevision"] == "4567338")
+        self.native_selection(8, "obj-u8-irregular", re.sub(r"'{2,}", "", counting_rule),
+                              genitive_source, counting_rule, "count-five")
+
+        for identity, note in (
+            ("ex-or-u6-feminine-1", "book (accusative singular)"),
+            ("ex-or-u6-feminine-3", "mom (accusative singular)"),
+            ("ex-or-u6-feminine-5", "woman (accusative singular)"),
+            ("ex-u9-pattern-0", "one hour"),
+        ):
+            example = self.examples[identity]
+            former = example["note"]
+            self.copy(example, "note", note, example["objectiveId"])
+            if identity.startswith("ex-or-u6"):
+                for target in self.steps.values():
+                    if target["id"].startswith(("u6-st-teach-feminine", "u6-st-rem-feminine")):
+                        self.copy(target, "body", target["body"].replace(f"{example['display']} — {former}", f"{example['display']} — {note}"),
+                                  example["objectiveId"])
+        notes = {"столы́": "tables", "стола́": "table (genitive singular)", "столо́в": "tables (genitive plural)",
+                 "же́нщин": "women (genitive or accusative plural)", "же́нщины": "women (nominative plural)",
+                 "бра́тья": "brothers", "бра́тьев": "brothers (genitive or accusative plural)"}
+        for example in self.examples.values():
+            unit = self.objectives[example["objectiveId"]]["unitNumber"]
+            if unit not in (8, 9, 10) or example["display"] not in notes:
+                continue
+            display, former, objective = example["display"], example["note"], example["objectiveId"]
+            note = notes[display]
+            self.copy(example, "note", note, objective)
+            replacement = ((f"{display} — {former}.", f"{display} — {note}."),)
+            for step in self.steps.values():
+                if example["id"] in step.get("exampleIds", []):
+                    self.patch(step, objective, replacement, ("body",))
+                    self.patch_claim_markers(step, objective, replacement)
+
+
+        self.render_rule("u8-st-teach-irregular-2", "obj-u8-irregular",
+                         "The phrase uses the genitive plural after the number five. Unit 9 explains the counting pattern.",
+                         "Preview the form after five")
+        self.regroup_examples("u8-st-teach-irregular-", "obj-u8-irregular",
+                              [(3, ("ex-or-u8-irregular-1", "ex-or-u8-irregular-2"), "Brother and brothers"),
+                               (4, ("ex-or-u8-irregular-3", "ex-or-u8-irregular-4"), "Friend and friends"),
+                               (5, ("ex-or-u8-irregular-5", "ex-or-u8-irregular-6"), "Person and people"),
+                               (6, ("ex-or-u8-irregular-7", "ex-or-u8-irregular-8"), "Son and sons")])
+        counting_example = self.examples["ex-u8-irregular-0"]
+        self.copy(counting_example, "note", "Table, five tables (genitive plural after five, explained in Unit 9)", "obj-u8-irregular")
+        table_preview = steps["u8-st-teach-irregular-1"]
+        self.copy(table_preview, "body", "Here is a preview of how a noun changes after five.", "obj-u8-irregular")
+        self.set(table_preview, "exampleIds", ["ex-u8-irregular-0"])
+        self.set(table_preview, "title", "Counting preview")
+
+        earlier = steps["u9-st-teach-quantity-3"]
+        later = steps["u9-st-teach-quantity-1"]
+        pair_id = "ex-u9-quantity-3"
+        if pair_id in earlier["exampleIds"]:
+            example = self.examples[pair_id]
+            line = f"{example['display']} — {example['note']}."
+            self.copy(earlier, "body", earlier["body"].replace(f" {line}", ""), "obj-u9-quantity")
+            self.copy(later, "body", f"{later['body'].strip()} {line}", "obj-u9-quantity")
+            self.set(earlier, "exampleIds", [x for x in earlier["exampleIds"] if x != pair_id])
+            self.set(later, "exampleIds", [*later["exampleIds"], pair_id])
+        quantity_teaching = [step for step in self.sessions["u9-s-quantity"]["steps"] if step["kind"] == "TEACH"]
+        teaching_examples = dict.fromkeys(identity for step in quantity_teaching for identity in step.get("exampleIds", []))
+        self.set(steps["u9-st-rem-quantity"], "exampleIds", list(teaching_examples))
+
+        women = [re.sub(r"'{2,}", "", line.split(" - ", 1)[1]).split(" - ", 1)[0].rstrip(".")
+                 for line in accusative.read_text(encoding="utf-8").splitlines()
+                 if line.lstrip(":*").startswith(("These women like me.", "I like these women."))]
+        evidence = next(r for r in self.records.values() if r["objectiveId"] == "obj-u10-animate" and
+                        r["sourceRevision"] == "4330404")
+        for index, (sentence, gloss) in enumerate(zip(women, ("These women like me.", "I like these women.")), 28):
+            span = accusative.read_text(encoding="utf-8").splitlines()[index-1]
+            self.native_selection(10, "obj-u10-animate", sentence, evidence, span, f"women-{index}")
+            self.render_rule("u10-st-teach-animate-1", "obj-u10-animate", f"{sentence} — {gloss}", "Subjects and direct objects")
+        for identity, replacement in (
+            ("u7-st-teach-adverb-2", "Adverbs in sentences"),
+            ("u7-st-teach-adverb-pairs-2", "Adjective and adverb pairs"),
+            ("u10-st-teach-pronoun-2", "A genitive pronoun after a preposition"),
+        ):
+            self.set(steps[identity], "title", replacement)
+        self.regroup_examples("u10-st-teach-preposition-", "obj-u10-preposition",
+                              [(7, ("ex-or-u10-preposition-10",), "Possession and location"),
+                               (8, ("ex-or-u10-preposition-11", "ex-or-u10-preposition-12"), "Milk in two cases"),
+                               (9, ("ex-or-u10-preposition-13", "ex-or-u10-preposition-14"), "Window in two cases"),
+                               (10, ("ex-or-u10-preposition-15", "ex-or-u10-preposition-16"), "Friend in two cases")])
+
+        self.regroup_examples("u7-st-teach-place-", "obj-u7-place", [
+            (3, ("ex-u7-place-2",), "A prepositional phrase for location"),
+            (4, ("ex-or-u7-place-3", "ex-or-u7-place-4"), "The adjective for new in two cases"),
+            (5, ("ex-or-u7-place-6", "ex-or-u7-place-7"), "The adjective for good in two cases"),
+        ])
+        self.regroup_examples("u10-st-teach-pronoun-", "obj-u10-pronoun", [
+            (3, ("ex-u10-pronoun-5", "ex-u10-pronoun-2"), "First-person singular pronouns"),
+            (4, ("ex-u10-pronoun-6", "ex-u10-pronoun-7"), "First-person plural pronouns"),
+            (5, ("ex-u10-pronoun-8", "ex-u10-pronoun-10"), "Second-person singular pronouns"),
+            (6, ("ex-u10-pronoun-9", "ex-u10-pronoun-11"), "Second-person plural pronouns"),
+            (7, ("ex-u10-pronoun-3", "ex-or-u10-pronoun-13", "ex-or-u10-pronoun-14"), "Third-person singular genitives"),
+            (8, ("ex-u10-pronoun-12", "ex-u10-pronoun-4"), "Third-person plural pronouns"),
+            (9, ("ex-or-u10-pronoun-15",), "The form for their"),
+        ])
+        self.regroup_examples("u10-st-teach-adjective-", "obj-u10-adjective", [
+            (3, ("ex-u10-adjective-2",), "Genitive adjectives in a sentence"),
+            (4, ("ex-or-u10-adjective-3", "ex-or-u10-adjective-4", "ex-or-u10-adjective-5", "ex-or-u10-adjective-6"), "The genitive forms for new"),
+            (5, ("ex-or-u10-adjective-7", "ex-or-u10-adjective-8"), "The masculine genitive form for good"),
+            (6, ("ex-or-u10-adjective-9",), "The feminine genitive form for good"),
+        ])
+        self.regroup_examples("u10-st-teach-animate-", "obj-u10-animate", [
+            (3, ("ex-or-u10-animate-3", "ex-or-u10-animate-2"), "Women as subject and object"),
+            (4, ("ex-or-u10-animate-4", "ex-or-u10-animate-5"), "Brothers as subject and object"),
+            (5, ("ex-or-u10-animate-6",), "The object form for friends"),
+        ])
+        self.set(steps["u10-st-teach-animate-2"], "title", "The animate plural direct object")
+        self.set(steps["u7-st-teach-manner-2"], "title", "Adverbs keep their form")
+        self.set(steps["u6-st-teach-feminine-2"], "title", "Singular direct objects ending in a or ya")
+        self.set(steps["u6-st-teach-pronoun-2"], "title", "The first-person singular object pronoun")
+        self.set(steps["u6-st-teach-direction-2"], "title", "Direction takes the accusative")
+
+        replacements = (
+            ("the supplied ", "the "), ("The supplied ", "The "), ("these supplied ", "these "), ("this supplied ", "this "),
+            ("In the selected table sense, the plural refers to tables. ", ""),
+            (" within the taught scope", ""), (" Use this taught pair for the item.", ""),
+            ("The quantity examples here are not a statement of a present-day amount.", ""),
+            ("11 through19", "11 through 19"), ("11-through14", "11 through 14"),
+            ("kopeks", "kopecks"), ("Kopeks", "Kopecks"),
+        )
+        for number in range(6, 11):
+            unit = self.units[number]
+            links = {id: obj["id"] for obj in unit["objectives"]
+                     for id in obj.get("instructionStepIds", []) + obj.get("remediationStepIds", [])}
+            for session in unit["sessions"]:
+                for step in session["steps"]:
+                    obj = links.get(step["id"], unit["objectives"][0]["id"])
+                    self.patch(step, obj, replacements, ("title", "body", "bookDirection", "companionDirection"))
+                    self.patch_claim_markers(step, obj, replacements)
+        for item in self.items.values():
+            objective = item["objectiveId"]
+            if self.objectives[objective]["unitNumber"] not in range(6, 11):
+                continue
+            changes = replacements
+            if item["id"] == "u7-i-objectadj-1":
+                changes = (*changes, ("is the masculine singular genitive form", "is used in the accusative with a masculine singular animate noun (the form is the same as the genitive)"))
+            self.patch(item, objective, changes, ("prompt", "feedback", "distractorRationales"))
+            self.patch_claim_markers(item, objective, changes)
+        for example in self.examples.values():
+            objective = example["objectiveId"]
+            if self.objectives[objective]["unitNumber"] in range(6, 11):
+                self.patch(example, objective, replacements, ("note",))
+
+    def mark_middle_unit_rules(self, invariance_rule):
+        def ending(unit, text):
+            return next(record["itemId"] for record in self.records.values()
+                        if record["unitNumber"] == unit and record["shippedText"] == text
+                        and record["sourceId"] != "src-content-audit-research")
+
+        by_step = {
+            "u7-st-rem-adverb-invariance": {
+                invariance_rule: ["prov-u7-adverb-invariance-rem", "prov-ex-u7-adverb-0-ru", "prov-ex-u7-adverb-1-ru"],
+            },
+            "u7-st-rem-objectadj": {
+                "A feminine singular adjective takes -ую or -юю in the accusative.":
+                    ["prov-t15b-u7-a33", "prov-t21a-u7-soft-accusative-ending"],
+                "With a masculine singular animate noun, the adjective takes the same form as in the genitive.": ["prov-t15b-u7-a31"],
+            },
+            "u8-st-rem-irregular": {
+                "The phrase uses the genitive plural after the number five.": ["prov-ex-u8-irregular-0-ru", "prov-t21a-u8-count-five"],
+            },
+            "u8-st-rem-plural": {
+                "Many masculine and feminine nouns take -ы or -и in the nominative plural.": [ending(8, "ы"), ending(8, "и")],
+                "Many neuter nouns and some masculine nouns take -а.": [ending(8, "а"), "prov-ex-or-u8-plural-1"],
+            },
+            "u10-st-rem-preposition": {
+                "Many masculine and neuter nouns end in -а in the genitive singular.": [ending(10, "а")],
+                "Feminine nouns ending in -а usually take -ы, with -и after a consonant covered by the spelling rule.":
+                    [ending(10, text) for text in ("а", "ы", "и")],
+            },
+            "u10-st-rem-adjective": {
+                "In the genitive singular, masculine and neuter adjectives use -ого or -его.": [ending(10, "ого"), ending(10, "его")],
+                "In the genitive singular, feminine adjectives use -ой or -ей.": [ending(10, "ой"), ending(10, "ей")],
+                "In the genitive plural, adjectives use -ых or -их.": [ending(10, "ых"), ending(10, "их")],
+            },
+        }
+        for number, gloss in ((28, "These women like me."), (29, "I like these women.")):
+            record = self.records[f"prov-t21a-u10-women-{number}"]
+            by_step.setdefault("u10-st-rem-animate", {})[f"{record['shippedText']} — {gloss}"] = [record["itemId"]]
+        for identity, sources in by_step.items():
+            step = self.steps[identity]
+            objective = next(obj["id"] for obj in self.objectives.values() if identity in obj.get("remediationStepIds", []))
+            unit = self.objectives[objective]["unitNumber"]
+            facts = dict(step.get("russianFactSources", {}))
+            for sentence, citations in sources.items():
+                if sentence not in step["body"]:
+                    continue
+                for citation in citations:
+                    if citation not in self.records:
+                        raise ValueError(f"Missing frozen evidence for {identity}: {citation}")
+                facts[sentence] = citations
+                self.reworded[unit][sentence] = (None, objective)
+            self.set(step, "russianFacts", list(facts))
+            self.set(step, "russianFactSources", facts)
+
+    def freeze_endings(self, unit, objective, template_id, path, preferred_line, endings):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        preferred = lines[preferred_line - 1]
+        for ending in endings:
+            if any(r["unitNumber"] == unit and r["shippedText"] == ending and r["sourceId"] != "src-content-audit-research"
+                   for r in self.records.values()):
+                continue
+            pattern = re.compile(r"(?<![\w])" + ending + r"(?![\w])")
+            span = preferred if pattern.search(preferred) else next(line for line in lines if pattern.search(line))
+            suffix = "ending-" + digest(ending)[:8]
+            revision = path.stem.rsplit("-", 1)[1]
+            info = json.loads(path.with_suffix(".revision.json").read_text(encoding="utf-8"))
+            url = info.get("url") or info.get("source_url") or info.get("revision_url")
+            template = dict(self.records[template_id], sourceRevision=revision)
+            if url:
+                template["sourceUrl"] = url
+            else:
+                source_name = {"genitive": "Genitive_case", "accusative": "Accusative_case", "adjectives": "Adjectives"}[path.stem.rsplit("-", 1)[0]]
+                template["sourceUrl"] = f"https://en.wikibooks.org/wiki/Russian/Grammar/{source_name}?oldid={revision}"
+            self.native_selection(unit, objective, ending, template, span, suffix)
+
+    def regroup_examples(self, prefix, objective, groups):
+        for index, identities, title in groups:
+            rows = [self.examples[identity] for identity in identities]
+            step = self.steps[f"{prefix}{index}"]
+            text = " ".join(f"{row['display']} — {row['note'].rstrip('.')}." for row in rows)
+            self.copy(step, "body", text, objective)
+            self.set(step, "title", title)
+            self.set(step, "exampleIds", list(identities))
+
+    def update_manner_evidence(self):
+        identity = "cap-u7-bounded-manner-adverb"
+        cap = next(cap for cap in self.pack["sourceCapabilities"] if cap["id"] == identity)
+        if cap["sourceRecordId"].endswith("-t21a"):
+            return
+        objective = self.objectives[cap["objectiveId"]]
+        applications = []
+        steps = [self.steps[id]["body"] for id in objective["instructionStepIds"] + objective["remediationStepIds"]]
+        records = {}
+        for identity in objective["checkItemIds"]:
+            item = self.items[identity]
+            ids = item["assessment"]["relationParticipantIds"]
+            participants = [self.records[id] for id in ids]
+            records.update((record["itemId"], record) for record in participants)
+            applications.append({"cue": item["promptLetter"], "answer": item["answer"],
+                                 "distractors": [option for option in item["options"] if option != item["answer"]]})
+        note = f"{NOTE}. Adjective and adverb functions in the retained frozen lexical examples."
+        span = "\n".join([cap["exactSpan"].splitlines()[0], note, *steps,
+                          *(record["shippedText"] for record in records.values())])
+        ids = {}
+        old_hash = cap["sourceHash"]
+        for i, (identity, old) in enumerate(records.items()):
+            new_id = f"prov-ca-t21a-u7-manner-claim-{i}"
+            ids[identity] = new_id
+            record = deepcopy(old)
+            record.update(itemId=new_id, sourceRecordId=cap["sourceRecordId"] + "-t21a",
+                          originalSourceText=span, sourceHash=digest(span))
+            record["synthesis"]["applications"] = applications
+            self.add_record(record)
+        for identity in objective["checkItemIds"]:
+            item = self.items[identity]
+            assessment = deepcopy(item["assessment"])
+            for field_name in ("relationParticipantIds", "answerSourceIds", "distractorSourceIds"):
+                assessment[field_name] = [ids.get(value, value) for value in assessment[field_name]]
+            self.set(item, "assessment", assessment)
+        cap["exactSpan"] = span
+        cap["sourceRecordId"] += "-t21a"
+        cap["sourceHash"] = digest(span)
+        self.updated.add(cap["id"])
+        print(f"{NOTE}: {cap['id']} {old_hash} -> {cap['sourceHash']}")
+
+    def patch_claim_markers(self, row, objective, replacements):
+        def revise(text):
+            for old, new in replacements:
+                text = text.replace(old, new)
+            return text
+        assessment = row.get("assessment")
+        if assessment:
+            updated = dict(assessment)
+            for name in ("whyAnswerDemonstratesObjective", "distractorDifference"):
+                if name in assessment:
+                    before = assessment[name]
+                    after = [revise(text) for text in before] if isinstance(before, list) else revise(before)
+                    updated[name] = after
+                    for old, new in zip(before if isinstance(before, list) else [before],
+                                        after if isinstance(after, list) else [after]):
+                        if old != new and new:
+                            unit = self.objectives[objective]["unitNumber"]
+                            self.reworded[unit][new] = (old, objective)
+            self.set(row, "assessment", updated)
+        if not row.get("russianFacts"):
+            return
+        context = "\n".join([row.get("body", ""), row.get("feedback", ""), *row.get("distractorRationales", [])])
+        revised = {revise(fact): row.get("russianFactSources", {}).get(fact, []) for fact in row["russianFacts"]}
+        present = {fact: source for fact, source in revised.items() if fact and fact in context and source}
+        unit = self.objectives[objective]["unitNumber"]
+        for previous in row["russianFacts"]:
+            fact = revise(previous)
+            if fact != previous and fact in present:
+                self.reworded[unit][fact] = (previous, objective)
+        self.set(row, "russianFacts", list(present))
+        self.set(row, "russianFactSources", present)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -391,16 +1053,17 @@ def main():
     packet.fix_case_role()
     packet.fix_prepositional()
     packet.fix_english_1_5()
+    packet.fix_units_6_10()
     packet.cover_wording()
     new = dumps(packet.pack)
-    if new != old:
-        ASSET.write_text(new, encoding="utf-8")
+    if new == old:
+        print("No changes.")
+        return
+    ASSET.write_text(new, encoding="utf-8")
     for identity in sorted(packet.updated):
         print(f"Updated {identity}")
     for identity in sorted(packet.retired):
         print(f"OWNER_ACCEPTED retirement {identity}")
-    if new == old:
-        print("No changes.")
 
 
 if __name__ == "__main__":

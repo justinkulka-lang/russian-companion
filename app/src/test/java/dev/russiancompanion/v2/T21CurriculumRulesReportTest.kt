@@ -61,3 +61,28 @@ class T21CurriculumRulesReportTest {
         }
     }
 }
+
+/** Keep the frozen review rows while applying the approved T21 learner wording. */
+internal fun t21FactWording(text: String): String = text
+    .replace("the supplied ", "the ")
+    .replace("The supplied ", "The ")
+    .replace("these supplied ", "these ")
+    .replace("this supplied ", "this ")
+    .replace("11 through19", "11 through 19")
+    .replace("11-through14", "11 through 14")
+    .replace("kopeks", "kopecks")
+    .replace("Kopeks", "Kopecks")
+
+/** T21-FIX (D90): these exact review rows belonged to removed or replaced learner text. */
+internal fun t21RetiredFact(owner: String, sentence: String): Boolean = when (owner) {
+    "u7-i-manner-1", "u7-g-adverb-invariance-0", "u7-i-adverb-invariance-1", "u7-i-adverb-invariance-2" -> true
+    "u7-st-rem-adverb-invariance" -> sentence in setOf(
+        "Adverbs do not decline or conjugate: they do not change for case, gender or number agreement.",
+        "This grammatical invariance does not mean that comparative forms cannot exist.",
+    )
+    "u8-st-rem-plural" -> sentence in setOf(
+        "In the selected table sense, the plural refers to tables.",
+        "Use this taught pair for the item.",
+    )
+    else -> false
+}

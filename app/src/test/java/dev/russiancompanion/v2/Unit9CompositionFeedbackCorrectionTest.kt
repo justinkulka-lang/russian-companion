@@ -37,7 +37,7 @@ class Unit9CompositionFeedbackCorrectionTest {
                 assertEquals(listOf("один", "одна"), item.options)
                 assertEquals("один", item.answer)
                 assertEquals("ODIN_MASCULINE", item.assessment.testedFeature)
-                assertEquals(listOf("", "одна is the feminine singular form; the supplied example with час uses masculine singular один."), item.distractorRationales)
+                assertEquals(listOf("", "одна is the feminine singular form; the example with час uses masculine singular один."), item.distractorRationales)
             } else {
                 assertTrue(item.id, item.distractorRationales.filter { it.isNotBlank() }.all { it.contains("instead") || it.contains("omits") })
             }

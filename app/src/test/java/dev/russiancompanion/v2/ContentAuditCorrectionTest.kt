@@ -124,25 +124,28 @@ class ContentAuditCorrectionTest {
         assertEquals((1..teachingCount).map { "u$number-st-teach-$topic-$it" } + additionalTeachingIds,
             session.steps.take(guidedIndex).map { it.id })
         val objectiveForCheck = unit.objectives.single { it.id == "obj-u$number-$topic" }
-        // T14-A1 (D82a): topic application checks still share their step. Dictation is checked on its own step.
+        // T21-FIX (D90): CHECK steps may split to keep a later key out of an earlier question.
         val topicChecks = objectiveForCheck.checkItemIds.filter { pack.item(it)?.kind != "TYPED_DICTATION" }
-        val checkStep = unit.sessions.flatMap { it.steps }.single { it.kind == "CHECK" && topicChecks.any { id -> id in it.itemIds } }
+        val checkSteps = unit.sessions.flatMap { it.steps }.filter { it.kind == "CHECK" && topicChecks.any { id -> id in it.itemIds } }
+        assertTrue(checkSteps.isNotEmpty())
         // The topic session holds GUIDED then REMEDIATE, and the topic's CHECK follows both in the unit's step order:
         // at the end of that session or in a later end-of-unit check session (A2-24, T15a; T15a-n1 order rule).
         val topicTail = session.steps.drop(guidedIndex).map { it.kind }
-        assertEquals(if (checkStep in session.steps) listOf("GUIDED", "REMEDIATE", "CHECK") else listOf("GUIDED", "REMEDIATE"), topicTail)
+        assertEquals(if (checkSteps.any { it in session.steps }) listOf("GUIDED", "REMEDIATE", "CHECK") else listOf("GUIDED", "REMEDIATE"), topicTail)
         val order = unit.sessions.flatMap { it.steps }.map { it.id }
         val guidedAt = order.indexOf(session.steps[guidedIndex].id)
         val remediationAt = order.indexOf(session.steps.single { it.kind == "REMEDIATE" }.id)
         val teachingAt = session.steps.take(guidedIndex).map { order.indexOf(it.id) }
-        val checkAt = order.indexOf(checkStep.id)
-        assertTrue("${checkStep.id} must follow ${session.id} guided practice and remediation", checkAt > guidedAt && checkAt > remediationAt)
-        assertTrue("${checkStep.id} must follow the topic teaching", teachingAt.all { checkAt > it })
+        for (checkStep in checkSteps) {
+            val checkAt = order.indexOf(checkStep.id)
+            assertTrue("${checkStep.id} must follow ${session.id} guided practice and remediation", checkAt > guidedAt && checkAt > remediationAt)
+            assertTrue("${checkStep.id} must follow the topic teaching", teachingAt.all { checkAt > it })
+        }
         assertEquals(listOf("u$number-g-$topic-0"), session.steps[guidedIndex].itemIds)
         val objective = unit.objectives.single { it.id == "obj-u$number-$topic" }
         assertTrue(objective.gating)
         assertTrue(objective.checkItemIds.isNotEmpty())
-        assertTrue(topicChecks.all { id -> checkStep.itemIds.contains(id) })
+        assertTrue(topicChecks.all { id -> checkSteps.any { id in it.itemIds } })
     }
 
     @Test
@@ -151,7 +154,7 @@ class ContentAuditCorrectionTest {
         val pack = pack()
         val unit = pack.unit(7)!!
         val objective = unit.objectives.single { it.id == "obj-u7-spelling" }
-        val check = unit.sessions.flatMap { it.steps }.single { it.kind == "CHECK" && objective.checkItemIds.any { id -> id in it.itemIds } }
+        val check = unit.sessions.flatMap { it.steps }.first { it.kind == "CHECK" && objective.checkItemIds.any { id -> id in it.itemIds } }
         val first = unit.sessions.first()
         val moved = pack.copy(units = pack.units.map { u ->
             if (u.number != 7) u else u.copy(sessions = u.sessions.map { s ->

@@ -413,7 +413,7 @@ class Units610InstructionalValidityTest {
         val pack = pack()
         val replacement = "a different frozen span that keeps the truncated record id"
         val hash = sha256(replacement)
-        listOf("u6-i-third-1" to "SOURCE_SUPPLIED_PAIR", "u8-i-availability-2" to "STATED_APPLICATION").forEach { (itemId, kind) ->
+        listOf("u9-i-odindva-1" to "SOURCE_SUPPLIED_PAIR", "u8-i-availability-2" to "STATED_APPLICATION").forEach { (itemId, kind) ->
             val seed = pack.items.first { it.id == itemId }
             assertEquals(kind, seed.assessment!!.relationKind)
             val answerId = seed.assessment.relationParticipantIds[1]
@@ -551,7 +551,8 @@ class Units610InstructionalValidityTest {
         val lesson = unit7.sessions.flatMap { it.steps }.joinToString("\n") { it.body + (it.bookDirection ?: "") }
         // T15f (owner decision D8): what the unit does not teach leaves the book direction.
         assertFalse(lesson.contains("short-form adjective section stays out"))
-        assertTrue(lesson.contains("the correspondence is not a universal generator"))
+        // T21-FIX (D90): the reviewer aside gives way to the noun and action distinction.
+        assertTrue(lesson.contains("A manner adverb describes how an action is done."))
         assertFalse(lesson.contains("most adverbs are formed"))
         assertFalse(lesson.contains("хорошое"))
     }

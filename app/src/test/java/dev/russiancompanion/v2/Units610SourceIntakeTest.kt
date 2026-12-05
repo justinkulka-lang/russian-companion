@@ -177,8 +177,8 @@ class Units610SourceIntakeTest {
         val quantityTeaching = pack.unit(9)!!.sessions.single { it.id == "u9-s-quantity" }.steps.filter { it.kind == "TEACH" }
         assertTrue(quantityTeaching.any { it.body.contains("last two digits first") &&
             it.body.contains("11, 12, 13 or 14") && it.body.contains("genitive plural") })
-        assertTrue(joined.contains("not a statement of a present-day amount"))
-        assertTrue(joined.contains("do not decline"))
+        assertFalse(joined.contains("not a statement of a present-day amount"))
+        assertTrue(joined.contains("keep the same form across case, gender, and number"))
         assertTrue(joined.contains("Я хочу нового кролика."))
         assertTrue(joined.contains("У меня есть Х"))
         assertTrue(joined.contains("У меня́ нет сы́на"))
