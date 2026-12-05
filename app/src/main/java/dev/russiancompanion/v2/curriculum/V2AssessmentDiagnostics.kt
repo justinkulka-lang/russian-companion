@@ -137,8 +137,9 @@ internal object V2AssessmentDiagnostics {
         }
     }
 
+    /** V2Validator applies the packet-A rules to Units 1–15 through this diagnostics entry point. */
     fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> =
-        sameScreenAndTeachingDisclosures(pack)
+        sameScreenAndTeachingDisclosures(pack) + enforcedPacketRules(pack)
 
     fun enforcedPacketRules(pack: V2CurriculumPack): List<V2DesignSignal> =
         packetRules(pack).filter { (it.unit ?: 0) in 1..15 }

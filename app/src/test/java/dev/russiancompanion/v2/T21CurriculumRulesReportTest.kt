@@ -6,6 +6,7 @@ import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2Session
 import dev.russiancompanion.v2.curriculum.V2Step
 import dev.russiancompanion.v2.curriculum.V2TypedAnswerKey
+import dev.russiancompanion.v2.curriculum.V2Validator
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -18,21 +19,52 @@ class T21CurriculumRulesReportTest {
         V2DesignDiagnostics.ITEM_REUSED_ACROSS_STEPS,
     )
 
+    // T21-FIX (D90), before the fixes. Column order matches rules above. Units 16–30 are the FIX-B baseline.
+    private val before = listOf(
+        "1/3/0", "5/1/2", "0/0/0", "0/0/0", "2/0/0",
+        "2/0/0", "31/0/0", "12/0/0", "14/0/0", "12/0/0",
+        "18/0/0", "6/0/0", "13/0/0", "4/0/0", "17/0/0",
+        "7/0/0", "18/0/0", "10/0/0", "13/0/0", "3/0/0",
+        "9/0/0", "1/0/0", "9/3/0", "6/2/0", "1/0/0",
+        "3/0/0", "7/0/0", "1/0/0", "1/0/0", "5/0/8",
+    )
+
     @Test fun reportPerUnitCounts() {
         val signals = V2AssessmentDiagnostics.packetRules(pack).groupBy { it.unit }
         assertEquals((1..30).toList(), pack.units.map { it.number })
         for (unit in pack.units) {
             val findings = signals[unit.number].orEmpty()
             val counts = rules.map { rule -> findings.count { it.rule == rule } }
-            println("T21 Unit ${unit.number}: ${counts.joinToString("/")}")
+            println("T21 Unit ${unit.number}: ${before[unit.number - 1]} -> ${counts.joinToString("/")}")
             findings.forEach { println("  ${it.rule} ${it.entityIds.joinToString()} ${it.field} ${it.explanation}") }
         }
     }
 
-    @Test fun phaseAOnlySelectsFindingsInUnitsOneThroughFifteen() {
+    @Test fun phaseAEnforcesZeroFindingsInUnitsOneThroughFifteen() {
         val signals = V2AssessmentDiagnostics.packetRules(pack)
         assertTrue(signals.any { (it.unit ?: 0) in 16..30 })
-        assertEquals(signals.filter { (it.unit ?: 0) in 1..15 }, V2AssessmentDiagnostics.enforcedPacketRules(pack))
+        val early = signals.filter { (it.unit ?: 0) in 1..15 }
+        assertEquals(early.toString(), 0, early.size)
+        assertEquals(0, V2AssessmentDiagnostics.enforcedPacketRules(pack).size)
+    }
+
+    @Test fun validatorRejectsAnEarlyRepeatedPlacement() {
+        val unit = pack.units.first()
+        val checks = unit.sessions.flatMap { it.steps }
+            .filter { it.kind == "CHECK" && it.id != "u1-st-cumul" && it.itemIds.isNotEmpty() }
+        val source = checks.first()
+        val destination = checks[1]
+        val duplicate = source.itemIds.first()
+        val changedUnit = unit.copy(sessions = unit.sessions.map { session ->
+            session.copy(steps = session.steps.map { step ->
+                if (step.id == destination.id) step.copy(itemIds = step.itemIds + duplicate) else step
+            })
+        })
+        val changed = pack.copy(units = listOf(changedUnit) + pack.units.drop(1))
+        val errors = V2Validator.validate(changed).errors
+        assertTrue(errors.toString(), errors.any {
+            it.startsWith(V2DesignDiagnostics.ITEM_REUSED_ACROSS_STEPS) && "in unit 1 for $duplicate" in it
+        })
     }
 
     @Test fun sharedOptionsOnlyDiscloseTypedKeysWhilePromptsAndCuesCanDiscloseAnyKey() {

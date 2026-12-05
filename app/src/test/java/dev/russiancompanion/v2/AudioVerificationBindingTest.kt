@@ -132,7 +132,8 @@ class AudioVerificationBindingTest {
             expected += ownerWordBindings(sheet, candidates, ownerDecisions, decisionSheets)
         }
         val registry = Json.decodeFromString(V2AudioVerificationRegistry.serializer(), File(assets, "content/audio-verification.json").readText())
-        assertEquals(expected, registry.records)
+        // T21-FIX (D90): check order can change the order of a clip's uses. Compare every binding and its multiplicity.
+        assertEquals(expected.groupingBy { it }.eachCount(), registry.records.groupingBy { it }.eachCount())
         // RA-FIX (RA-06): the plan's verified target count was 179; the registry has 178.
         val plan = File(root, "docs/audio/AUDIO_PLAN.md").readText()
         val plannedTargets = Regex("The registry has ([0-9]+) targets").findAll(plan).single().groupValues[1].toInt()
