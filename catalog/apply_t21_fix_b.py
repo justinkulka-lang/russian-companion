@@ -1080,9 +1080,9 @@ class PacketB(Packet):
                                "Here the speaker is the person in focus.": "This is the speaker is the person in focus."})
         # T21-04 (extended), Unit 22 reviewer voice.
         for sentence in ("Find another counting phrase in the two-through-four group, rather than translating the cue.",
-                         "Here, че́тверо is a collective but has the wrong quantity for three.",
-                         "The alternative translation one and a half hours / an hour and a half names hours, not roubles or "
-                         "minutes."):
+                         "Here, че́тверо is a collective but has the wrong quantity for three."):
+            # The half-forms sentence naming one and a half hours / an hour and a half stays: it teaches a shown option
+            # (Unit22NumberInstructionTest).
             self.delete_sentence(22, sentence)
 
     def fix_units_21_30_part3(self):
