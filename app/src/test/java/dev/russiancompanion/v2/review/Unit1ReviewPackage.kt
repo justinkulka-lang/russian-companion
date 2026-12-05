@@ -359,12 +359,18 @@ internal val T21_FIX_B_GROUP_1_UNITS = setOf(16, 17, 18, 19, 20, 21, 23, 24, 26,
 internal const val T21_FIX_B_GROUP_2_CURRICULUM_COMMIT = "b3ea3733aa85dbc05e50c4882e547f5fd167cfce"
 internal val T21_FIX_B_GROUP_2_UNITS = setOf(16, 17, 19, 20)
 
+// T21-FIX (D90): T21-FIX-B Steps A-B change Unit 17 again (T21-31 feedback markers):
+// b3ea3733aa85dbc05e50c4882e547f5fd167cfce -> d3d1b2697a056cba424c24d32e4a46a87c09e77c.
+internal const val T21_FIX_B_STEP_B_CURRICULUM_COMMIT = "d3d1b2697a056cba424c24d32e4a46a87c09e77c"
+internal val T21_FIX_B_STEP_B_UNITS = setOf(17)
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in T21_FIX_B_GROUP_2_UNITS) T21_FIX_B_GROUP_2_CURRICULUM_COMMIT
+    if (unitNumber in T21_FIX_B_STEP_B_UNITS) T21_FIX_B_STEP_B_CURRICULUM_COMMIT
+    else if (unitNumber in T21_FIX_B_GROUP_2_UNITS) T21_FIX_B_GROUP_2_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_GROUP_1_UNITS) T21_FIX_B_GROUP_1_CURRICULUM_COMMIT
     else if (unitNumber in 2..10 || unitNumber in 12..15) T21_FIX_A_FINAL_CURRICULUM_COMMIT
     else if (unitNumber == 1) T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT

@@ -63,7 +63,12 @@ class Unit13CumulativeReviewTest {
             waitTag("v2-review-start"); compose.onNodeWithTag("v2-review-start").performScrollTo().performClick()
             waitTag("v2-review-count"); val a = s.cumulativeReviewHistory().first.single { it.targetUnit == 13 }
             val noun = p.item(a.slots[1].itemId)!!
-            compose.onNode(hasText(noun.promptLetter!!) and !hasClickAction()).performScrollTo().assertIsDisplayed()
+            // T21-FIX (D90) expectation change: after T21-FIX-A another review slot shows the same verb as its cue, so the cue is
+            // located among the slots that show it (one display per such slot, in slot order) instead of assumed unique.
+            val sameCue = a.slots.withIndex().filter { p.item(it.value.itemId)!!.promptLetter == noun.promptLetter }.map { it.index }
+            val cueNodes = compose.onAllNodes(hasText(noun.promptLetter!!) and !hasClickAction())
+            cueNodes.assertCountEquals(sameCue.size)
+            cueNodes[sameCue.indexOf(1)].performScrollTo().assertIsDisplayed()
             val wrong = noun.options.first { it != noun.answer }
             compose.onNodeWithTag("v2-review-option-1-$wrong").performScrollTo().performClick()
             waitTag("v2-review-feedback-1"); compose.onNodeWithTag("v2-review-feedback-1").assertTextEquals("Try again. ${noun.feedback}")

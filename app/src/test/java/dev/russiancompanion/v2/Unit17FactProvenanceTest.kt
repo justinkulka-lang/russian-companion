@@ -109,7 +109,10 @@ class Unit17FactProvenanceTest {
         // sweep rows turn 1918, 1919, 2016 and 2035 into instructions (REWORD, a departure from the prep's MARK).
         // T17f-n1 expectation change (owner decision D53d), old -> new: MARK 180 -> 177, REMOVE 6 -> 9; the three baseline
         // sentences of the old u17-i-calendar-date-1 order check left with its redesign.
-        assertEquals(mapOf("MARK" to 177, "REWORD" to 11, "REMOVE" to 9), totals)
+        // T21-FIX (D90, D97b) expectation change, old -> new: MARK 177 -> 161, REMOVE 9 -> 25. T21-26 retires
+        // u17-i-calendar-date-2 (3 entries) and removes "means 15 May 1996." from the date remediation (1 entry); T21-30 retires
+        // u17-g-clock-0 and u17-i-clock-1/2 (4 entries each). All 16 are OWNER_ACCEPTED retirements.
+        assertEquals(mapOf("MARK" to 161, "REWORD" to 11, "REMOVE" to 25), totals)
         assertEquals(totals, json.getValue("totals").jsonObject.mapValues { it.value.jsonPrimitive.int })
         val hosts = hosts(pack)
         // The S1 verdicts (audit/prep/s1-claim-verification.csv, Unit 17 rows): SUPPORTED -> marked; PARTIAL -> reworded to the
@@ -143,6 +146,15 @@ class Unit17FactProvenanceTest {
         )
         dispositions.forEach { disposition ->
             val originalOwner = disposition.string("ownerId")
+            // T21-FIX (D90, T21-26/T21-30): an owner retired with an OWNER_ACCEPTED row has no host left. Its entries must be
+            // REMOVE with no citation, and the owner must really be gone from the pack.
+            if (disposition["ownerRetired"]?.jsonPrimitive?.content == "true") {
+                assertEquals(originalOwner, "REMOVE", disposition.string("disposition"))
+                assertTrue(originalOwner, disposition.getValue("sourceRecordIds").jsonArray.isEmpty())
+                assertTrue(originalOwner, pack.items.none { it.id == originalOwner })
+                assertTrue(originalOwner, hosts.none { it.ownerId == originalOwner })
+                return@forEach
+            }
             val replacementOwner = replacementOwners[originalOwner]
             assertEquals(originalOwner, replacementOwner, disposition["currentOwnerId"]?.jsonPrimitive?.content)
             val owner = replacementOwner ?: originalOwner
@@ -231,7 +243,10 @@ class Unit17FactProvenanceTest {
         // T17f expectation change (owner decision D50c, CC028): 318 -> 317 markers; u17-i-age-2 became a typed check and its one
         // distractor rationale ("age statements is a section label ...") left with the label distractor.
         // AF-1b CI fix 5 (FS18): minimum 333 (334 present) -> exactly 318 after retiring 16 whole-sentence gloss markers.
-        assertEquals(318, markers)
+        // T21-FIX (D90) expectation change, old -> new: 318 -> 293. T21-26 and T21-30 retire four items with their markers and
+        // the assembled-date sentence leaves the date remediation. The T21-31 feedback re-words its three "corresponds to <key>."
+        // markers as "The matching expression is <key>." with the same frozen sources (D97b), so their count is unchanged.
+        assertEquals(293, markers)
     }
 
     @Test
@@ -248,7 +263,9 @@ class Unit17FactProvenanceTest {
         // English sentences and the date remediation one (the forms sentence), and the old check's three marked sentences left.
         // AF-1b / FS18: 185 -> 201, including 16 frozen-line English glosses.
         // AF-1b CI fix 5 (FS18): 201 -> 185 after removing those glosses and preserving the exact clock-reading evidence.
-        assertEquals(185, needed.size)
+        // T21-FIX (D90) expectation change, old -> new: 185 -> 169; the English-only markers of the four retired Unit 17 items
+        // and of the removed assembled-date sentence left with them.
+        assertEquals(169, needed.size)
         assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
         assertEquals(needed.size, reviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }

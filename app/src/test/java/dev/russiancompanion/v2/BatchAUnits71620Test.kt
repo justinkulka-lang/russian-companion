@@ -226,19 +226,19 @@ class BatchAUnits71620Test {
             "u20-i-direction-weekly" to "MOTION_DIRECTIONAL_APPLICATION",
             "u20-i-direction-round" to "MOTION_DIRECTIONAL_APPLICATION",
         )
-        assertEquals(46, current.size)
+        // T21-FIX (D90, D97d) expectation change, old -> new: 46 -> 45 closed Batch A items; T21-26 retires u17-i-calendar-date-2.
+        assertEquals(45, current.size)
         val retained = current.filter { it.id !in expandedFeatures }
-        assertEquals(37, retained.size)
+        // T21-FIX (D90, D97d): 37 -> 36 retained items for the same retirement.
+        assertEquals(36, retained.size)
         val reference = live.unit(17)!!.objectives.single { it.id == "obj-u17-clock-vocabulary" }
         assertFalse(reference.gating)
         assertEquals("GUIDANCE", reference.kind)
         assertTrue(reference.checkItemIds.isEmpty() && reference.practiceStepIds.isEmpty())
-        referenceIds.forEach { id ->
-            val item = live.items.single { it.id == id }
-            assertEquals(reference.id, item.objectiveId)
-            assertEquals("SOURCE_MEANING", item.kind)
-            assertEquals(null, item.assessment)
-        }
+        // T21-FIX (D90, T21-30) expectation change: the three unplaced clock-question reference items are retired
+        // (OWNER_ACCEPTED); the guidance objective keeps no item and no check.
+        referenceIds.forEach { id -> assertTrue(id, live.items.none { it.id == id }) }
+        assertTrue(live.items.none { it.objectiveId == reference.id })
         // Original keyed-relationship, distractor, trailing-substring and swap negatives on current retained items.
         assertPairAndApplicationExplanations(live, retained)
         val validation = V2Validator.validate(live)

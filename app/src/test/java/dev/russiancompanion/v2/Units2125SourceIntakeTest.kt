@@ -85,7 +85,8 @@ class Units2125SourceIntakeTest {
         // RA-FIX C (D87b): 5806dd83 -> 6af94962 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 6af94962 -> da95c976 after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90): da95c976 -> b97de7f1 after the T21-FIX-B Group 2 Unit 16-20 fixes.
-        17 to "b97de7f11629d374f6b969234f89891ee552df3bbe8a8a3ea121f9bbdba111e6",
+        // T21-FIX (D90) expectation change, Unit 17 content digest old -> new: b97de7f1 -> b401fe06 (T21-FIX-B Steps A-B, T21-31).
+        17 to "b401fe060b55565db80f8dfea0a1140ab218892f2a3116ea794cd7be5a3b0af1",
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.

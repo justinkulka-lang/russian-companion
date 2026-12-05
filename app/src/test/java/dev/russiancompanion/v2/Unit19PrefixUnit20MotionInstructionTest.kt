@@ -52,7 +52,9 @@ class Unit19PrefixUnit20MotionInstructionTest {
             assertEquals(count, teaches.size)
             val body = teaches.joinToString("\n") { it.body }
             p.items.filter { it.objectiveId == "obj-u$number-$slug" }.forEach {
-                assertTrue("${it.id} missing cue", body.contains(it.promptLetter!!))
+                // T21-FIX (D90, T21-25) expectation change: the decorative cues of the Unit 20 typed checks are dropped, so an item
+                // with no cue has no cue to teach; every remaining cue and every option is still taught before practice.
+                it.promptLetter?.let { cue -> assertTrue("${it.id} missing cue", body.contains(cue)) }
                 it.options.forEach { option -> assertTrue("${it.id} missing option $option", body.contains(option)) }
             }
             val rem = s.steps.first { it.kind == "REMEDIATE" }
@@ -68,7 +70,9 @@ class Unit19PrefixUnit20MotionInstructionTest {
     @Test fun sourceAndApplicationChainsValidateAndReviewRemainsPending() {
         val p = pack()
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u1920-") }
-        assertEquals(64, records.size)
+        // T21-FIX (D90, D97d) expectation change, old -> new: 64 -> 63 Unit 19/20 content-audit research records; T21-04 removed
+        // the reviewer-voice sentence from u20-st-teach-motion-5, so its coverage record prov-ca-u1920-motion-teach-5-body left.
+        assertEquals(63, records.size)
         records.forEach { assertContentAuditResearch(it) }
         assertTrue(V2Validator.validate(p).errors.joinToString("\n"), V2Validator.validate(p).ok)
         for (n in listOf(19,20)) assertEquals("DEVELOPMENT", p.unit(n)!!.installState)

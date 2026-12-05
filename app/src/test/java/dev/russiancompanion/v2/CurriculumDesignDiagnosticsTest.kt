@@ -22,7 +22,8 @@ class CurriculumDesignDiagnosticsTest {
         // AF-2 / FS19: two retired dictionary controls leave the live pack.
         // T21-FIX (D90): 948 -> 950 after adding guided print practice and typed prepositional production.
         // T21-FIX (D90): 950 -> 946 after retiring the three Unit 7 checks and their guided wording quiz.
-        assertEquals(946, report.counts["items"])
+        // T21-FIX (D90, D97d): 946 -> 942 after T21-26 and T21-30 retire four Unit 17 items (OWNER_ACCEPTED).
+        assertEquals(942, report.counts["items"])
         assertEquals(30, report.counts["units"])
         // T19c integration: 717 / 709 -> 723.
         // T14-A1 (D82a): 723 -> 740 required checks with dictation.

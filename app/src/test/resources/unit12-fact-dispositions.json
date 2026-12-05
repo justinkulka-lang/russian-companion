@@ -311,7 +311,8 @@
     "prov-t16b-u12-w26",
     "prov-t16b-u12-al156"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. T21-FIX-A (D90): marked wording now \"The adjective stem ends in the consonant ш; its unstressed neuter ending uses e rather than o under the five-letter spelling rule.\" (was \"The adjective stem ends in the consonant transliterated sh; its unstressed neuter ending uses e rather than o under the five-letter spelling rule.\"); the same frozen records.",
+   "currentSentence": "The adjective stem ends in the consonant ш; its unstressed neuter ending uses e rather than o under the five-letter spelling rule."
   },
   {
    "entry": "U12-E23",
@@ -556,22 +557,6 @@
      "file": "catalog/sources/units-3-5/openrussian/nouns.csv",
      "line": 15,
      "quote": "дом\tдом"
-    }
-   ]
-  },
-  {
-   "ownerId": "u12-g-spelling-0",
-   "sentence": "The adjective stem ends in the consonant transliterated sh; its unstressed neuter ending uses e rather than o under the five-letter spelling rule.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt",
-     "line": 26,
-     "quote": "Four of these letters are also in the 5-letter spelling rule. This states that, if the stem ends in '''ж, ц, ч, ш''', or"
-    },
-    {
-     "file": "catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt",
-     "line": 156,
-     "quote": "|sh, š|| similar to \"sh\" in hu'''sh''' ||{{lang|ru|ва'''ш'''}} ''vash''<br/>\"yours\" || {{n/a}} || U+0428 / U+0448"
     }
    ]
   },

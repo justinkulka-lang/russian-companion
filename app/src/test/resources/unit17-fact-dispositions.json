@@ -1,9 +1,9 @@
 {
  "task": "T17b (Claude Code, 2026-11-23); dispositions from audit/prep/units-16-17-prep-at-20bfde5c.txt, Unit 17 section 3, and audit/prep/s1-claim-verification.csv",
  "totals": {
-  "MARK": 177,
+  "MARK": 161,
   "REWORD": 11,
-  "REMOVE": 9
+  "REMOVE": 25
  },
  "entries": [
   {
@@ -3248,12 +3248,9 @@
    "ownerId": "u17-st-rem-calendar-date",
    "field": "remediation body",
    "baselineSentence": "means 15 May 1996.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-f10-calendar-date",
-    "prov-t17b-u17-f12-calendar-date"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-26; OWNER_ACCEPTED): the date 15 May 1996 was assembled from separately sourced parts, so u17-i-calendar-date-2 is retired and this sentence leaves the date remediation; 28 августа 2017 г. stays."
   },
   {
    "entry": "U17-E175",
@@ -3355,12 +3352,10 @@
    "ownerId": "u17-i-calendar-date-2",
    "field": "item feedback",
    "baselineSentence": "corresponds to 15 May 1996.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-f10-calendar-date",
-    "prov-t17b-u17-f12-calendar-date"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-26; OWNER_ACCEPTED): the date 15 May 1996 was assembled from separately sourced parts, so u17-i-calendar-date-2 is retired and this sentence leaves the date remediation; 28 августа 2017 г. stays."
   },
   {
    "entry": "U17-E184",
@@ -3368,13 +3363,10 @@
    "ownerId": "u17-i-calendar-date-2",
    "field": "item distractor rationale",
    "baselineSentence": "the month alone is a different meaning or construction and does not match the requested reading of the shown form.",
-   "disposition": "MARK",
-   "currentSentence": "the month alone translates one part of the shown date, not the whole date.",
-   "sourceRecordIds": [
-    "prov-t17b-u17-f10-calendar-date",
-    "prov-t17b-u17-f12-calendar-date"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"the month alone translates one part of the shown date, not the whole date.\" (was \"the month alone is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-26; OWNER_ACCEPTED): the date 15 May 1996 was assembled from separately sourced parts, so u17-i-calendar-date-2 is retired and this sentence leaves the date remediation; 28 августа 2017 г. stays."
   },
   {
    "entry": "U17-E185",
@@ -3382,13 +3374,10 @@
    "ownerId": "u17-i-calendar-date-2",
    "field": "item distractor rationale",
    "baselineSentence": "the year abbreviation alone is a different meaning or construction and does not match the requested reading of the shown form.",
-   "disposition": "MARK",
-   "currentSentence": "the year abbreviation alone translates one part of the shown date, not the whole date.",
-   "sourceRecordIds": [
-    "prov-t17b-u17-f10-calendar-date",
-    "prov-t17b-u17-f12-calendar-date"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"the year abbreviation alone translates one part of the shown date, not the whole date.\" (was \"the year abbreviation alone is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-26; OWNER_ACCEPTED): the date 15 May 1996 was assembled from separately sourced parts, so u17-i-calendar-date-2 is retired and this sentence leaves the date remediation; 28 августа 2017 г. stays."
   },
   {
    "entry": "U17-E186",
@@ -3396,13 +3385,10 @@
    "ownerId": "u17-g-clock-0",
    "field": "item feedback",
    "baselineSentence": "corresponds to What time is it?.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E187",
@@ -3410,13 +3396,10 @@
    "ownerId": "u17-g-clock-0",
    "field": "item feedback",
    "baselineSentence": "The complete question asks for the current clock time.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E188",
@@ -3424,13 +3407,10 @@
    "ownerId": "u17-g-clock-0",
    "field": "item distractor rationale",
    "baselineSentence": "Which book do you want?",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E189",
@@ -3438,14 +3418,10 @@
    "ownerId": "u17-g-clock-0",
    "field": "item distractor rationale",
    "baselineSentence": "is a different meaning or construction and does not match the requested reading of the shown form.",
-   "disposition": "MARK",
-   "currentSentence": "asks which book someone wants, not the current clock time.",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"asks which book someone wants, not the current clock time.\" (was \"is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E190",
@@ -3453,13 +3429,10 @@
    "ownerId": "u17-i-clock-1",
    "field": "item feedback",
    "baselineSentence": "corresponds to What time is it?.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E191",
@@ -3467,13 +3440,10 @@
    "ownerId": "u17-i-clock-1",
    "field": "item feedback",
    "baselineSentence": "The complete question asks for the current clock time.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E192",
@@ -3481,13 +3451,10 @@
    "ownerId": "u17-i-clock-1",
    "field": "item distractor rationale",
    "baselineSentence": "Which book do you want?",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E193",
@@ -3495,14 +3462,10 @@
    "ownerId": "u17-i-clock-1",
    "field": "item distractor rationale",
    "baselineSentence": "is a different meaning or construction and does not match the requested reading of the shown form.",
-   "disposition": "MARK",
-   "currentSentence": "asks which book someone wants, not the current clock time.",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"asks which book someone wants, not the current clock time.\" (was \"is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E194",
@@ -3510,13 +3473,10 @@
    "ownerId": "u17-i-clock-2",
    "field": "item feedback",
    "baselineSentence": "corresponds to What time is it?.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E195",
@@ -3524,13 +3484,10 @@
    "ownerId": "u17-i-clock-2",
    "field": "item feedback",
    "baselineSentence": "The complete question asks for the current clock time.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E196",
@@ -3538,13 +3495,10 @@
    "ownerId": "u17-i-clock-2",
    "field": "item distractor rationale",
    "baselineSentence": "Which book do you want?",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   },
   {
    "entry": "U17-E197",
@@ -3552,14 +3506,10 @@
    "ownerId": "u17-i-clock-2",
    "field": "item distractor rationale",
    "baselineSentence": "is a different meaning or construction and does not match the requested reading of the shown form.",
-   "disposition": "MARK",
-   "currentSentence": "asks which book someone wants, not the current clock time.",
-   "sourceRecordIds": [
-    "prov-t17b-u17-q168-clock-vocabulary",
-    "prov-t17b-u17-q169-clock-vocabulary",
-    "prov-t17b-u17-q170-clock-vocabulary"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records. T17f (WC001): the template rationale is rewritten to explain this option; marked wording now \"asks which book someone wants, not the current clock time.\" (was \"is a different meaning or construction and does not match the reading of the shown form.\"); the same frozen records."
+   "disposition": "REMOVE",
+   "ownerRetired": true,
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-30; OWNER_ACCEPTED): the unplaced clock-question item was unreachable and uncounted; it is retired with its sentences."
   }
  ],
  "markerReviews": [
@@ -5026,258 +4976,6 @@
      "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
      "line": 12,
      "quote": "When saying the date, it is usually pronounced using the ordinal number of the day first (in neutral [[grammatical gende"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-g-clock-0",
-   "sentence": "corresponds to What time is it?.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-g-clock-0",
-   "sentence": "The complete question asks for the current clock time.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-g-clock-0",
-   "sentence": "asks which book someone wants, not the current clock time.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-g-clock-0",
-   "sentence": "Which book do you want?",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-1",
-   "sentence": "corresponds to What time is it?.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-1",
-   "sentence": "The complete question asks for the current clock time.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-1",
-   "sentence": "asks which book someone wants, not the current clock time.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-1",
-   "sentence": "Which book do you want?",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-2",
-   "sentence": "corresponds to What time is it?.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-2",
-   "sentence": "The complete question asks for the current clock time.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-2",
-   "sentence": "asks which book someone wants, not the current clock time.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-clock-2",
-   "sentence": "Which book do you want?",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 168,
-     "quote": ":Which apple is mine? - '''Которое яблоко моё?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 169,
-     "quote": ":What time is it? - '''Который час?'''"
-    },
-    {
-     "file": "catalog/sources/units-3-5/wikibooks/interrogative-4220316.txt",
-     "line": 170,
-     "quote": ":Which book do you want? - '''Которую книгу вы хотите?'''"
     }
    ]
   },
@@ -7405,54 +7103,6 @@
   {
    "ownerId": "u17-i-calendar-date-1",
    "sentence": "the all-numeric date writes the day, month and year in figures only; the shown date writes the month as a word.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 10,
-     "quote": "In [[Russia]], dates are usually written in \"day month year\" (DMY) order. This order is used in both the all-numeric dat"
-    },
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 12,
-     "quote": "When saying the date, it is usually pronounced using the ordinal number of the day first (in neutral [[grammatical gende"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-calendar-date-2",
-   "sentence": "corresponds to 15 May 1996.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 10,
-     "quote": "In [[Russia]], dates are usually written in \"day month year\" (DMY) order. This order is used in both the all-numeric dat"
-    },
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 12,
-     "quote": "When saying the date, it is usually pronounced using the ordinal number of the day first (in neutral [[grammatical gende"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-calendar-date-2",
-   "sentence": "the month alone translates one part of the shown date, not the whole date.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 10,
-     "quote": "In [[Russia]], dates are usually written in \"day month year\" (DMY) order. This order is used in both the all-numeric dat"
-    },
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 12,
-     "quote": "When saying the date, it is usually pronounced using the ordinal number of the day first (in neutral [[grammatical gende"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-i-calendar-date-2",
-   "sentence": "the year abbreviation alone translates one part of the shown date, not the whole date.",
    "evidence": [
     {
      "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
@@ -11369,22 +11019,6 @@
   {
    "ownerId": "u17-st-rem-calendar-date",
    "sentence": "marks the year after its number.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 10,
-     "quote": "In [[Russia]], dates are usually written in \"day month year\" (DMY) order. This order is used in both the all-numeric dat"
-    },
-    {
-     "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
-     "line": 12,
-     "quote": "When saying the date, it is usually pronounced using the ordinal number of the day first (in neutral [[grammatical gende"
-    }
-   ]
-  },
-  {
-   "ownerId": "u17-st-rem-calendar-date",
-   "sentence": "means 15 May 1996.",
    "evidence": [
     {
      "file": "catalog/sources/units-16-20/wikipedia/date-notation-russia-1357134172.txt",
