@@ -563,3 +563,14 @@ D100c. Unit 27: its unit-test plan has 17 checked items (the 3 optional present-
 D100d. Accepted: the T21-39 short-form typed items under obj-u29-bookish-note with six copied selection records; the Unit 30 6->3 and 45->44 changes; the Unit 29 punctuation changes; the V2Rebuild Unit 29 cue set; the Unit26Written change; the two script regression fixes (Unit 22 option sentence kept; Unit 27 "to discuss" stays taught). The Unit 23 and Unit 24 counts are re-pinned from the final pack.
 D100e. WORK_QUEUE.md is on the edit list. All OWNER_ACCEPTED rows and S2 deferrals of T21-FIX-B, D100b included, go in the T21-FIX-B entry.
 D100f. Because Step C is nearly finished, T21-FIX-B1 resume 4 completes B1: D100 fixes, the full targeted run, Group 4 (enforcement for all 30 units with the 4 D96c exemptions, plus the D95a replay), the digest, the push to codex/t21-fix and the CI dispatch. T21-FIX-B2 (CI wait and gated merge) follows.
+
+D101 (2026-12-05, PM). T21-FIX-B1 is complete. codex/t21-fix is at a75bc36e (PR #76, still draft).
+- The pack validates with 0 errors.
+- The three rules are enforced for Units 1-30 with 0 findings, apart from the 4 D96c exemptions.
+- Every unit meets A2-23.
+- The replay from a38719c3 through apply_t21_fix_a.py and apply_t21_fix_b.py is byte-identical, and the committed pack is the replay output.
+- All 96 targeted classes pass after one expectation-only pass (OptionPresentation 531->527 and index 586->582; Unit24Negation 296->292).
+- CI run 47574405059 started on a75bc36e at 16:00 CT.
+- Retirements in WORK_QUEUE across T21-FIX-A and B: 31 learner-facing IDs (items, steps, examples); the rest are provenance and coverage records retired under D78a.
+D101a. Accepted: the WORK_QUEUE T21-FIX-B entry names c6ad3871, and the three later expectation-only commits are recorded by the B2 merge entry.
+D101b. The Claude Code proxy refuses branch deletion. T21-FIX-B2 (Codex) deletes wip/t21-fix-b, -stop, -stop2, -stop3 and -stop4 after the merge.
