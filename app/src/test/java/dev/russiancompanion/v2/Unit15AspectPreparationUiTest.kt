@@ -22,9 +22,11 @@ class Unit15AspectPreparationUiTest {
 
     private fun repair(number: Int, stem: String, id: String) {
         val p = dev.russiancompanion.v2.curriculum.V2PackLoader.parse(java.io.File(if(java.io.File("app").isDirectory)"." else "..","app/src/main/assets/content/v2-curriculum.json").readText()); val item = p.item(id)!!
-        val check = p.step("u$number-st-check-$stem")!!
+        val checkStep = p.unit(number)!!.sessions.flatMap { it.steps }.single { id in it.itemIds }
+        val check = p.step(checkStep.id)!!
         LocalStore.openInMemory(context()).use { store ->
             resume(store, p, number, check)
+            store.recordAnswersBefore(p, check.second, item.id)
             compose.setContent { V2App(store, p, {}) }
             tag("v2-continue").performClick()
             val wrong = item.options.first { it != item.answer }

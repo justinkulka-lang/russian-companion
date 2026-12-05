@@ -412,13 +412,13 @@ class ContentAuditCorrectionTest {
     @Test
     fun unitTwelveAspectFeedbackExplainsBothOptionsAndRemediationRetainsThePairs() {
         val pack = pack()
-        val ids = listOf("u12-g-aspect-0", "u12-i-aspect-1", "u12-i-aspect-2")
-        val answers = listOf("сказа́ть", "говори́ть", "сде́лать")
-        val differences = listOf("де́лать is imperfective", "сде́лать is perfective", "говори́ть is imperfective")
+        val ids = listOf("u12-g-aspect-0", "u12-i-aspect-2")
+        val answers = listOf("сказа́ть", "сде́лать")
+        val differences = listOf("де́лать is imperfective", "говори́ть is imperfective")
         ids.forEachIndexed { index, id ->
             val item = pack.item(id)!!
             assertEquals(answers[index], item.answer)
-            assertTrue(item.prompt.contains(if (index < 2) "saying/telling pair shown here" else "doing/making pair shown here"))
+            assertTrue(item.prompt.contains(if (index == 0) "saying/telling pair shown here" else "doing/making pair shown here"))
             assertTrue(item.feedback.contains("partner of"))
             assertTrue(item.distractorRationales[1].contains(differences[index]))
             assertEquals(item.feedback, item.assessment!!.whyAnswerDemonstratesObjective)
@@ -426,6 +426,17 @@ class ContentAuditCorrectionTest {
             assertEquals("SOURCE_SUPPLIED_PAIR", item.assessment!!.relationKind)
             assertEquals(index != 0, item.assessment!!.independent)
         }
+        // T21-FIX (D90): apply the same speaking pair in the other direction to clear cumulative disclosure.
+        val speaking = pack.item("u12-i-aspect-1")!!
+        val imperfective = pack.provenanceRecords.single { it.itemId == "prov-ex-u12-aspect-0-ru" }.shippedText
+        val perfective = pack.provenanceRecords.single { it.itemId == "prov-ex-u12-aspect-1-ru" }.shippedText
+        assertEquals(imperfective, speaking.promptLetter)
+        assertEquals(perfective, speaking.answer)
+        assertTrue(speaking.feedback.contains("perfective partner"))
+        assertEquals(speaking.feedback, speaking.assessment!!.whyAnswerDemonstratesObjective)
+        assertEquals(speaking.distractorRationales, speaking.assessment.distractorDifference)
+        assertEquals("STATED_APPLICATION", speaking.assessment.relationKind)
+        assertTrue(speaking.assessment.independent)
         val unit = pack.unit(12)!!
         val session = unit.sessions.single { it.id == "u12-s-aspect" }
         val remediation = session.steps.single { it.kind == "REMEDIATE" }

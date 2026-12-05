@@ -110,6 +110,12 @@ class Unit15FactProvenanceTest {
         }
         dispositions.forEach { disposition ->
             val owner = disposition.string("ownerId")
+            val retiredSentence = disposition["currentSentence"]?.jsonPrimitive?.content
+                ?: disposition["replacement"]?.jsonPrimitive?.content ?: disposition.string("baselineSentence")
+            if (t21RetiredFact(owner, retiredSentence)) {
+                assertFalse(retiredSentence, hosts.any { it.ownerId == owner && retiredSentence in it.text })
+                return@forEach
+            }
             val matching = hosts.filter { it.ownerId == owner && it.field == disposition.string("field") }
             assertTrue(owner, matching.isNotEmpty())
             val baseline = disposition.string("baselineSentence")
@@ -119,7 +125,7 @@ class Unit15FactProvenanceTest {
                 "MARK" -> {
                     // A marked sentence is kept; where the report also drops governance narration or the owner-directed
                     // prompt wording changes, currentSentence is the marked learner wording.
-                    val marked = disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline
+                    val marked = t21FactWording(disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline)
                     if (marked != baseline) assertFalse("Replaced sentence survives: $baseline", baseline in current)
                     assertTrue(marked, marked in current)
                     assertTrue(marked, matching.any { marked in it.russianFacts })
@@ -128,7 +134,7 @@ class Unit15FactProvenanceTest {
                 }
                 "REWORD" -> {
                     assertFalse("Reworded sentence survives: $baseline", baseline in current)
-                    val replacement = disposition.string("replacement")
+                    val replacement = t21FactWording(disposition.string("replacement"))
                     assertTrue(replacement, replacement in current)
                     when (disposition.string("replacementKind")) {
                         "MARKED" -> {
@@ -186,7 +192,8 @@ class Unit15FactProvenanceTest {
                 }
             }
         }
-        assertTrue(markers >= 59) // the 59 Unit 15 markers at T16e
+        // T21-FIX (D90): 59 -> 56 marks after the imperative repair is simplified.
+        assertEquals(56, markers)
     }
 
     @Test
@@ -195,13 +202,29 @@ class Unit15FactProvenanceTest {
         val reviews = Json.parseToJsonElement(File(repo(), "app/src/test/resources/unit15-fact-dispositions.json").readText())
             .jsonObject.getValue("markerReviews").jsonArray.map { it.jsonObject }
         fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+        val currentReviews = reviews.mapNotNull { review ->
+            val owner = review.string("ownerId")
+            val sentence = review.string("sentence")
+            val currentSentence = t21FactWording(sentence)
+            if (t21RetiredFact(owner, sentence) || currentSentence.any { it.code in 0x0400..0x04FF }) null
+            else JsonObject(review + ("sentence" to JsonPrimitive(currentSentence)))
+        }
         val owners = owners(pack)
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
         assertEquals(11, needed.size)
-        assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
-        assertEquals(needed.size, reviews.size)
+        // T21-FIX (D90): the new explanations cite the named frozen lines.
+        val authoredReviews = mapOf(
+            ("u15-st-rem-imperative" to "Use the singular form with one person you address informally.") to listOf("prov-t16e-u15-rg1169"),
+            ("u15-st-rem-imperative" to "Use the plural form with several people or to address one person politely.") to listOf("prov-t16e-u15-rg1169", "prov-t16e-u15-pn58"),
+        )
+        authoredReviews.forEach { (key, citations) ->
+            assertTrue(key in needed)
+            assertEquals(citations, factSources(pack, key.first).getValue(key.second))
+        }
+        assertEquals(needed.toSet() - authoredReviews.keys, currentReviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
+        assertEquals(needed.size - authoredReviews.size, currentReviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }
-        reviews.forEach { review ->
+        currentReviews.forEach { review ->
             val owner = review.string("ownerId")
             val sentence = review.string("sentence")
             val cited = owners.single { it.first == owner }.third.getValue(sentence).map { records.getValue(it) }

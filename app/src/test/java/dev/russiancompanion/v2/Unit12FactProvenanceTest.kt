@@ -84,7 +84,7 @@ class Unit12FactProvenanceTest {
                 "MARK" -> {
                     // A marked sentence is kept; where the report also drops governance narration or the owner-directed
                     // prompt wording changes, currentSentence is the marked learner wording.
-                    val marked = disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline
+                    val marked = spellingWording(disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline, pack)
                     if (marked != baseline) assertFalse("Replaced sentence survives: $baseline", baseline in current)
                     assertTrue(marked, marked in current)
                     assertTrue(marked, matching.any { marked in it.russianFacts })
@@ -93,7 +93,7 @@ class Unit12FactProvenanceTest {
                 }
                 "REWORD" -> {
                     assertFalse("Reworded sentence survives: $baseline", baseline in current)
-                    val replacement = disposition.string("replacement")
+                    val replacement = spellingWording(disposition.string("replacement"), pack)
                     assertTrue(replacement, replacement in current)
                     when (disposition.string("replacementKind")) {
                         "MARKED" -> {
@@ -160,13 +160,21 @@ class Unit12FactProvenanceTest {
         val reviews = Json.parseToJsonElement(File(repo(), "app/src/test/resources/unit12-fact-dispositions.json").readText())
             .jsonObject.getValue("markerReviews").jsonArray.map { it.jsonObject }
         fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+        val currentReviews = reviews.mapNotNull { review ->
+            val owner = review.string("ownerId")
+            val sentence = review.string("sentence")
+            val currentSentence = spellingWording(sentence, pack)
+            if (t21RetiredFact(owner, sentence) || currentSentence.any { it.code in 0x0400..0x04FF }) null
+            else JsonObject(review + ("sentence" to JsonPrimitive(currentSentence)))
+        }
         val owners = owners(pack)
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
-        assertEquals(29, needed.size)
-        assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
-        assertEquals(needed.size, reviews.size)
+        // T21-FIX (D90): 29 -> 28 English-only marked sentences after the learner copy changes.
+        assertEquals(28, needed.size)
+        assertEquals(needed.toSet(), currentReviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
+        assertEquals(needed.size, currentReviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }
-        reviews.forEach { review ->
+        currentReviews.forEach { review ->
             val owner = review.string("ownerId")
             val sentence = review.string("sentence")
             val cited = owners.single { it.first == owner }.third.getValue(sentence).map { records.getValue(it) }
@@ -313,6 +321,12 @@ class Unit12FactProvenanceTest {
         if (cell.isNotEmpty() || row.isNotEmpty()) { row.add(cell.toString()); rows.add(row) }
         assertEquals(listOf("unit", "owner_id", "field", "sentence", "protection"), rows.first())
         return rows.drop(1)
+    }
+
+    // T21-FIX (D90): the spelling card names the frozen letter directly.
+    private fun spellingWording(text: String, pack: V2CurriculumPack): String {
+        val letter = pack.provenanceRecords.single { it.itemId == "prov-t21a-u12-rule-ending-4f60bd4e" }.shippedText
+        return t21FactWording(text).replace("the consonant transliterated sh", "the consonant $letter")
     }
 
     private fun pack() = V2PackLoader.parse(File(repo(), "app/src/main/assets/content/v2-curriculum.json").readText())

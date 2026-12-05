@@ -116,7 +116,7 @@ class Unit16CumulativeReviewTest {
             waitTag("v2-review-feedback-1"); compose.onNodeWithTag("v2-review-feedback-1").assertTextEquals("Try again. ${noun.feedback}")
             compose.onNodeWithTag("v2-review-remediate-1").performScrollTo().performClick()
             waitTag("v2-example-ex-or-u15-imperative-2"); compose.onNodeWithTag("v2-example-ex-or-u15-imperative-2").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("used for multiple addressees or polite address to one person", substring = true).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("Use the plural form with several people or to address one person politely.", substring = true).performScrollTo().assertIsDisplayed()
             waitTag("v2-review-practice"); compose.onNodeWithTag("v2-review-practice").performClick()
             val practice = reviewedGuidedPractice(p, "u15-st-rem-imperative")
             assertEquals(listOf("u15-st-guided-imperative-1"), practice)

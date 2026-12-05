@@ -1044,6 +1044,232 @@ class Packet:
         self.set(row, "russianFactSources", present)
 
 
+    def fix_units_11_15(self):
+        matching_repairs = self.original_teaching_repairs(11, 15)
+        items, steps = self.items, self.steps
+        infinitives = {
+            "u11-i-type-chital": "чита́ть", "u11-i-type-chitala": "чита́ть",
+            "u11-i-type-chitalo": "чита́ть", "u11-i-type-chitali": "чита́ть",
+            "u11-i-type-byl": "быть", "u11-i-type-byla": "быть",
+            "u11-i-type-prochital": "прочита́ть", "u11-i-type-prochitala": "прочита́ть",
+            "u11-i-type-prochitalo": "прочита́ть", "u11-i-type-ulybalas": "улыба́ться",
+            "u11-i-type-uchilsya": "учи́ться", "u11-i-type-uchilas": "учи́ться",
+        }
+        for identity, cue in infinitives.items():
+            item = items[identity]
+            sources = [r for r in self.records.values()
+                       if r["shippedText"] == cue and r["sourceId"] != "src-content-audit-research"]
+            if not sources:
+                path = ROOT / "catalog/sources/units-11-15/wikibooks/past-tense-4567337.txt"
+                span = next(line for line in path.read_text(encoding="utf-8").splitlines() if f"'''{cue}'''" in line)
+                template = next(r for r in self.records.values() if r["sourceRevision"] == "4567337" and
+                                r["sourceId"] == "src-wikibooks-russian-cc-by-sa")
+                sources = [self.native_selection(11, item["objectiveId"], cue, template,
+                                                 span, f"dictionary-{digest(cue)[:10]}")]
+            if not any(r["unitNumber"] == 11 for r in sources):
+                template = next((r for r in sources if r["sourceId"] == "src-openrussian-50e210c4"), sources[0])
+                record = dict(template, itemId=f"prov-t21a-u11-dictionary-{digest(cue)[:10]}",
+                              unitNumber=11, objectiveId=item["objectiveId"])
+                record.pop("audioAssetId", None)
+                self.add_record(record)
+            if identity in {"u11-i-type-byl", "u11-i-type-byla"}:
+                # Present the dictionary form in the instruction so the existing audio targets stay intact.
+                prompt = item["prompt"].replace("the shown verb", cue)
+                self.copy(item, "prompt", prompt, item["objectiveId"])
+                self.set(item, "promptLetter", None)
+            else:
+                self.copy(item, "promptLetter", cue, item["objectiveId"])
+
+        # Name the target meaning in English where showing the other infinitive would give away a later key.
+        for unit in (13, 15):
+            for suffix, aspect, meaning in (
+                ("govorit", "imperfective", "speak"), ("skazat", "perfective", "say or tell"),
+                ("delat", "imperfective", "do or make"), ("sdelat", "perfective", "do or make"),
+            ):
+                self.use_english_cue(f"u{unit}-i-type-{suffix}", meaning,
+                                     f"Type the {aspect} infinitive for the meaning shown.")
+        for suffix, number in (("skazhi", "singular"), ("skazhite", "plural or polite")):
+            self.use_english_cue(f"u15-i-type-{suffix}", "say or tell",
+                                 f"Type the {number} imperative of the verb with this meaning.")
+        for suffix, person in (("skazhu", "first-person singular"), ("skazhesh", "second-person singular")):
+            self.use_english_cue(f"u12-i-type-{suffix}", "say or tell",
+                                 f"Type the {person} future of the perfective verb with this meaning.")
+
+        # This item also occurs in later cumulative review after an earlier present-tense cue for its old key.
+        aspect_item = items["u12-i-aspect-1"]
+        if aspect_item["answer"] != "сказа́ть":
+            answer = aspect_item["promptLetter"]
+            former_key = aspect_item["answer"]
+            self.set(aspect_item, "prompt", "Which verb is the perfective partner of this verb for speaking?")
+            self.set(aspect_item, "answer", answer)
+            self.set(aspect_item, "options", [answer, aspect_item["options"][1]])
+            self.set(aspect_item, "feedback", f"{former_key} is imperfective, and {answer} is its perfective partner when the meaning is to say or tell.")
+            self.reworded[12][aspect_item["feedback"]] = (None, aspect_item["objectiveId"])
+            self.set(aspect_item, "assessment", dict(aspect_item["assessment"], testedFeature="PERFECTIVE_PARTNER"))
+            distractor = f"{aspect_item['options'][1]} means to do or make."
+            self.english_application(aspect_item["id"], former_key, distractor_reason=distractor)
+            self.add_frozen_facts(aspect_item, aspect_item["objectiveId"], {
+                aspect_item["feedback"]: ["prov-ex-u12-aspect-0-ru", "prov-ex-u12-aspect-1-ru", "prov-t16b-u12-b26"],
+                distractor: ["prov-ex-u12-aspect-3-ru", "prov-ex-u12-aspect-3-en"],
+            })
+        for identity, cue in (
+            ("u12-g-future-perf-0", "We will say"),
+            ("u12-i-future-perf-2", "I will say"),
+            ("u14-i-future-aspect-2", "I will be speaking"),
+            ("u13-i-tense-keep-1", "сказа́ть"),
+        ):
+            self.english_application(identity, cue)
+        self.set(items["u13-i-tense-keep-1"], "prompt", "Which sentence contains the reported evening statement?")
+        guided = items["u13-g-tense-keep-0"]
+        objective = guided["objectiveId"]
+        self.set(guided, "prompt", "Which English description explains why the Russian report uses the same tense as the original statement?")
+        feedback = "The original nationality statement is in the present, and the report uses the same tense. The reporting verb itself is past."
+        rationale = "The other answer describes a change in tense. The nationality statement stays in the present."
+        reasons = ["", rationale]
+        self.copy(guided, "feedback", feedback, objective)
+        self.copy(guided, "distractorRationales", reasons, objective)
+        self.set(guided, "assessment", dict(guided["assessment"], whyAnswerDemonstratesObjective=feedback, distractorDifference=reasons))
+        self.patch_claim_markers(guided, objective, ())
+        self.add_frozen_facts(guided, objective, {
+            "The original nationality statement is in the present, and the report uses the same tense.": ["prov-t16c-u13-f22"],
+            "The reporting verb itself is past.": ["prov-ex-u13-tense-keep-0-ru"],
+            "The other answer describes a change in tense.": ["prov-t16c-u13-f22"],
+            "The nationality statement stays in the present.": ["prov-t16c-u13-f22"],
+        })
+
+        nationality = items["u13-g-reported-0"]["promptLetter"]
+        evening = items["u13-i-report-frame-time"]["promptLetter"]
+        for identity, title, text in (
+            ("u13-st-teach-tense-keep-1", "The tense of the original words",
+             "In Russian reported speech, the verb keeps the tense of the original words."),
+            ("u13-st-teach-tense-keep-2", "Reporting a present statement",
+             f"‘I am English’ becomes {nationality}, literally ‘He said that he is English’."),
+            ("u13-st-teach-tense-keep-3", "Reporting a future statement",
+             f"‘I will tell him in the evening’ becomes {evening}, literally ‘She said that she will tell him in the evening’."),
+        ):
+            obj = "obj-u13-tense-keep"
+            self.copy(steps[identity], "body", text, obj)
+            self.set(steps[identity], "title", title)
+
+        dative_rule = ROOT / "catalog/sources/units-11-15/wikibooks/dative-case-4289617.txt"
+        dative_template = next(r for r in self.records.values() if r["sourceRevision"] == "4289617")
+        dative_lines = dative_rule.read_text(encoding="utf-8").splitlines()
+        for objective, ending, line, template in (
+            ("obj-u12-dative", "у", dative_lines[71], dative_template),
+            ("obj-u12-spelling", "ш", dative_lines[93], dative_template),
+            ("obj-u15-imperative", "й", None, self.records["prov-t16e-u15-rg1169"]),
+            ("obj-u15-imperative", "и", None, self.records["prov-t16e-u15-rg1169"]),
+            ("obj-u15-imperative", "те", None, self.records["prov-t16e-u15-pn58"]),
+        ):
+            unit = self.objectives[objective]["unitNumber"]
+            self.native_selection(unit, objective, ending, template, line or template["originalSourceText"],
+                                  f"rule-ending-{digest(ending)[:8]}")
+
+        self.render_rule("u12-st-teach-dative-2", "obj-u12-dative",
+                         "In the dative singular, many nouns in -а take -е, while many masculine and neuter nouns take -у.",
+                         "Dative singular endings")
+        self.render_rule("u15-st-teach-imperative-1", "obj-u15-imperative",
+                         "In these examples, use -й after a vowel stem and -и after a consonant stem in the singular imperative, and add -те to address several people or one person politely.",
+                         "Singular and plural imperative endings")
+        for identity, body, title in (
+            ("u15-st-teach-imperative-contrast",
+             "Use the singular form with one person you address informally. Use the plural form with several people or to address one person politely.",
+             "One person, several people, and polite address"),
+            ("u15-st-teach-imperative-2", steps["u15-st-teach-imperative-2"]["body"], "A request to buy fruit"),
+        ):
+            self.copy(steps[identity], "body", body, "obj-u15-imperative")
+            self.set(steps[identity], "title", title)
+
+        replacements = (
+            ("feminine past form (singular) form", "feminine past form for a singular subject"),
+            ("plural past form form", "plural past form"),
+            ("the consonant transliterated sh", "the consonant ш"),
+            ("Read the explanation and compare the examples. Read the worked examples, then practise before answering independently. A wrong answer returns to this contrast. Practise first, then answer without the explanation in view.", ""),
+            ("the supplied ", "the "), ("The supplied ", "The "),
+            ("Learn this supplied pair", "Learn this pair"),
+            ("She said that she would speak to him", "She said that she would tell him"),
+            ("Я бу́ду говори́ть — I will speak.", "Я бу́ду говори́ть — I will be speaking."),
+            ("Я скажу́ — I will speak", "Я скажу́ — I will say"),
+            ("Мы ска́жем — We will speak", "Мы ска́жем — We will say"),
+            ("Ты ска́жешь — You will speak", "Ты ска́жешь — You will say"),
+            ("Вы ска́жете — You will speak", "Вы ска́жете — You will say"),
+            ("Он ска́жет — He will speak", "Он ска́жет — He will say"),
+            ("Они ска́жут — They will speak", "Они ска́жут — They will say"),
+        )
+        for number in range(11, 16):
+            unit = self.units[number]
+            links = {identity: obj["id"] for obj in unit["objectives"]
+                     for identity in obj.get("instructionStepIds", []) + obj.get("remediationStepIds", [])}
+            for session in unit["sessions"]:
+                for step in session["steps"]:
+                    obj = links.get(step["id"], unit["objectives"][0]["id"])
+                    self.patch(step, obj, replacements, ("title", "body", "bookDirection", "companionDirection"))
+                    self.patch_claim_markers(step, obj, replacements)
+            binder = unit.get("binderTask")
+            if binder:
+                changes = replacements
+                if number == 12:
+                    changes = (*changes, ("I will speak", "I will say"), ("We will speak", "We will say"))
+                self.patch(binder, binder["objectiveIds"][0], changes, ("prompt", "modelAnswer"))
+        for item in items.values():
+            objective = item["objectiveId"]
+            if self.objectives[objective]["unitNumber"] in range(11, 16):
+                self.patch(item, objective, replacements, ("prompt", "feedback", "distractorRationales"))
+                self.patch_claim_markers(item, objective, replacements)
+        glosses = {"бы́л": "was", "чита́ла": "(she) read", "скажи́": "say! (to one person)", "де́лай": "make! (to one person)",
+                   "скажу́": "I will say", "ска́жем": "we will say", "ска́жешь": "you will say"}
+        for example in self.examples.values():
+            objective = example["objectiveId"]
+            if self.objectives[objective]["unitNumber"] not in range(11, 16):
+                continue
+            if example["display"] in glosses:
+                self.copy(example, "note", glosses[example["display"]], objective)
+            self.patch(example, objective, replacements, ("note",))
+        for suffix, number in (("sdelai", "singular"), ("sdelaite", "plural or polite")):
+            self.use_english_cue(f"u15-i-type-{suffix}", "do or make",
+                                 f"Type the {number} imperative of the perfective verb for this meaning.")
+        imperative = self.objectives["obj-u15-imperative"]
+        checks = imperative["checkItemIds"]
+        first, second = "u15-i-imperative-1", "u15-i-imperative-2"
+        if checks.index(first) < checks.index(second):
+            corrected = list(checks)
+            corrected[checks.index(first)], corrected[checks.index(second)] = second, first
+            self.set(imperative, "checkItemIds", corrected)
+        self.restore_matching_repairs(matching_repairs)
+        self.mark_upper_unit_rules(nationality, evening)
+        for number in range(11, 16):
+            self.reorder_checks(number)
+
+    def add_frozen_facts(self, row, objective, additions):
+        facts = dict(row.get("russianFactSources", {}))
+        facts.update(additions)
+        self.set(row, "russianFacts", list(facts))
+        self.set(row, "russianFactSources", facts)
+        unit = self.objectives[objective]["unitNumber"]
+        for sentence in additions:
+            self.reworded[unit][sentence] = (None, objective)
+
+    def mark_upper_unit_rules(self, nationality, evening):
+        dative_evidence = f"prov-t21a-u12-rule-ending-{digest('у')[:8]}"
+        self.add_frozen_facts(self.steps["u12-st-rem-dative"], "obj-u12-dative", {
+            "In the dative singular, many nouns in -а take -е, while many masculine and neuter nouns take -у.": [dative_evidence],
+        })
+        self.add_frozen_facts(self.steps["u13-st-rem-tense-keep"], "obj-u13-tense-keep", {
+            "In Russian reported speech, the verb keeps the tense of the original words.":
+                ["prov-t16c-u13-f22", "prov-t16c-u13-f29", "prov-t16c-u13-f30"],
+            f"‘I am English’ becomes {nationality}, literally ‘He said that he is English’.":
+                ["prov-ex-u13-tense-keep-0-ru", "prov-ex-u13-tense-keep-0-en"],
+            f"‘I will tell him in the evening’ becomes {evening}, literally ‘She said that she will tell him in the evening’.":
+                ["prov-ex-u13-tense-keep-1-ru", "prov-ex-u13-tense-keep-2-ru"],
+        })
+        self.add_frozen_facts(self.steps["u15-st-rem-imperative"], "obj-u15-imperative", {
+            "In these examples, use -й after a vowel stem and -и after a consonant stem in the singular imperative, and add -те to address several people or one person politely.":
+                ["prov-t16e-u15-rg1169", "prov-t16e-u15-pn58"],
+            "Use the singular form with one person you address informally.": ["prov-t16e-u15-rg1169"],
+            "Use the plural form with several people or to address one person politely.": ["prov-t16e-u15-rg1169", "prov-t16e-u15-pn58"],
+        })
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -1054,6 +1280,7 @@ def main():
     packet.fix_prepositional()
     packet.fix_english_1_5()
     packet.fix_units_6_10()
+    packet.fix_units_11_15()
     packet.cover_wording()
     new = dumps(packet.pack)
     if new == old:

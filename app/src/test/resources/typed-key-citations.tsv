@@ -95,8 +95,8 @@ u11-i-type-chital	Type the masculine singular past form of the shown verb.	чи�
 u11-i-type-chitala	Type the feminine singular past form of the shown verb.	чита́ла	prov-ex-or-u11-past-read-1	src-openrussian-50e210c4	verbs.csv:чита'ть#past_f
 u11-i-type-chitalo	Type the neuter singular past form of the shown verb.	чита́ло	prov-ex-or-u11-past-read-2	src-openrussian-50e210c4	verbs.csv:чита'ть#past_n
 u11-i-type-chitali	Type the plural past form of the shown verb.	чита́ли	prov-ex-or-u11-past-read-3	src-openrussian-50e210c4	verbs.csv:чита'ть#past_pl
-u11-i-type-byl	Type the masculine singular past form of the shown verb.	бы́л	prov-ex-or-u11-past-be-0	src-openrussian-50e210c4	verbs.csv:быть#past_m
-u11-i-type-byla	Type the feminine singular past form of the shown verb.	была́	prov-ex-or-u11-past-be-1	src-openrussian-50e210c4	verbs.csv:быть#past_f
+u11-i-type-byl	Type the masculine singular past form of быть.	бы́л	prov-ex-or-u11-past-be-0	src-openrussian-50e210c4	verbs.csv:быть#past_m
+u11-i-type-byla	Type the feminine singular past form of быть.	была́	prov-ex-or-u11-past-be-1	src-openrussian-50e210c4	verbs.csv:быть#past_f
 u11-i-type-prochital	Type the masculine singular past form of the shown verb.	прочита́л	prov-ex-or-u11-past-aspect-2	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_m
 u11-i-type-prochitala	Type the feminine singular past form of the shown verb.	прочита́ла	prov-ex-or-u11-past-aspect-3	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_f
 u11-i-type-prochitalo	Type the neuter singular past form of the shown verb.	прочита́ло	prov-ex-or-u11-past-aspect-4	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_n
@@ -109,8 +109,8 @@ u12-i-type-domu	Type the dative singular form of the shown noun.	до́му	prov
 u12-i-type-knigakh	Type the prepositional plural form of the shown noun.	кни́гах	prov-ex-or-u12-prep-plural-1	src-openrussian-50e210c4	nouns.csv:кни'га#pl_prep
 u12-i-type-stolakh	Type the prepositional plural form of the shown noun.	стола́х	prov-ex-or-u12-prep-plural-4	src-openrussian-50e210c4	nouns.csv:стол#pl_prep
 u12-i-type-domakh	Type the prepositional plural form of the shown noun.	дома́х	prov-ex-or-u12-prep-plural-7	src-openrussian-50e210c4	nouns.csv:дом#pl_prep
-u12-i-type-skazhu	Type the first-person singular future form of the shown verb.	скажу́	prov-ex-or-u12-future-perf-2	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg1
-u12-i-type-skazhesh	Type the second-person singular future form of the shown verb.	ска́жешь	prov-ex-or-u12-future-perf-4	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg2
+u12-i-type-skazhu	Type the first-person singular future of the perfective verb with this meaning.	скажу́	prov-ex-or-u12-future-perf-2	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg1
+u12-i-type-skazhesh	Type the second-person singular future of the perfective verb with this meaning.	ска́жешь	prov-ex-or-u12-future-perf-4	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg2
 u13-i-type-chital	Type the masculine singular past form of the shown verb.	чита́л	prov-ex-or-u13-past-aspect-3	src-openrussian-50e210c4	verbs.csv:чита'ть#past_m
 u13-i-type-chitala	Type the feminine singular past form of the shown verb.	чита́ла	prov-ex-or-u13-past-aspect-4	src-openrussian-50e210c4	verbs.csv:чита'ть#past_f
 u13-i-type-chitalo	Type the neuter singular past form of the shown verb.	чита́ло	prov-ex-or-u13-past-aspect-5	src-openrussian-50e210c4	verbs.csv:чита'ть#past_n
@@ -118,10 +118,10 @@ u13-i-type-chitali	Type the plural past form of the shown verb.	чита́ли	p
 u13-i-type-prochital	Type the masculine singular past form of the shown verb.	прочита́л	prov-ex-or-u13-past-aspect-8	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_m
 u13-i-type-prochitala	Type the feminine singular past form of the shown verb.	прочита́ла	prov-ex-or-u13-past-aspect-9	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_f
 u13-i-type-prochitalo	Type the neuter singular past form of the shown verb.	прочита́ло	prov-ex-or-u13-past-aspect-10	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_n
-u13-i-type-govorit	Type the imperfective partner of the shown verb.	говори́ть	prov-t16c-u13-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
-u13-i-type-skazat	Type the perfective partner of the shown verb.	сказа́ть	prov-t16c-u13-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
-u13-i-type-delat	Type the imperfective partner of the shown verb.	де́лать	prov-t16c-u13-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
-u13-i-type-sdelat	Type the perfective partner of the shown verb.	сде́лать	prov-t16c-u13-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
+u13-i-type-govorit	Type the imperfective infinitive for the meaning shown.	говори́ть	prov-t16c-u13-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
+u13-i-type-skazat	Type the perfective infinitive for the meaning shown.	сказа́ть	prov-t16c-u13-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
+u13-i-type-delat	Type the imperfective infinitive for the meaning shown.	де́лать	prov-t16c-u13-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
+u13-i-type-sdelat	Type the perfective infinitive for the meaning shown.	сде́лать	prov-t16c-u13-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
 u14-i-type-budu	Type the future form of the shown verb for I (first-person singular).	бу́ду	prov-t16d-u14-f41-aec1c8b0	src-wikibooks-russian-cc-by-sa	future:| Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be s
 u14-i-type-budem	Type the future form of the shown verb for we (first-person plural).	бу́дем	prov-t16d-u14-f41-5c31c551	src-wikibooks-russian-cc-by-sa	future:| Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be s
 u14-i-type-budesh	Type the future form of the shown verb for you, one person (second-person singular).	бу́дешь	prov-t16d-u14-f44-b6d8d689	src-wikibooks-russian-cc-by-sa	future:| Ты бу́дешь говори́ть<br>You will be speaking || Вы бу́дете говори́ть<br>You wi
@@ -138,18 +138,18 @@ u14-i-type-pogovoryu	Type the future form of the shown verb for I (first-person 
 u14-i-type-porabotayu	Type the future form of the shown verb for I (first-person singular).	порабо́таю	prov-ex-or-u14-future-aspect-7	src-openrussian-50e210c4	verbs.csv:порабо'тать#presfut_sg1
 u15-i-type-chitai	Type the singular imperative of the shown verb.	чита́й	prov-ex-or-u15-imperative-0	src-openrussian-50e210c4	verbs.csv:чита'ть#imperative_sg
 u15-i-type-chitaite	Type the plural imperative of the shown verb.	чита́йте	prov-ex-or-u15-imperative-1	src-openrussian-50e210c4	verbs.csv:чита'ть#imperative_pl
-u15-i-type-skazhi	Type the singular imperative of the shown verb.	скажи́	prov-ex-or-u15-say-request-0	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_sg
-u15-i-type-skazhite	Type the plural imperative of the shown verb.	скажи́те	prov-ex-or-u15-say-request-1	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_pl
+u15-i-type-skazhi	Type the singular imperative of the verb with this meaning.	скажи́	prov-ex-or-u15-say-request-0	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_sg
+u15-i-type-skazhite	Type the plural or polite imperative of the verb with this meaning.	скажи́те	prov-ex-or-u15-say-request-1	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_pl
 u15-i-type-dai	Type the singular imperative of the shown verb.	да́й	prov-ex-or-u15-say-request-3	src-openrussian-50e210c4	verbs.csv:дать#imperative_sg
 u15-i-type-daite	Type the plural imperative of the shown verb.	да́йте	prov-ex-or-u15-say-request-4	src-openrussian-50e210c4	verbs.csv:дать#imperative_pl
-u15-i-type-govorit	Type the imperfective verb paired with the shown perfective verb.	говори́ть	prov-t16e-u15-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
-u15-i-type-skazat	Type the perfective verb paired with the shown imperfective verb.	сказа́ть	prov-t16e-u15-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
-u15-i-type-delat	Type the imperfective verb paired with the shown perfective verb.	де́лать	prov-t16e-u15-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
-u15-i-type-sdelat	Type the perfective verb paired with the shown imperfective verb.	сде́лать	prov-t16e-u15-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
+u15-i-type-govorit	Type the imperfective infinitive for the meaning shown.	говори́ть	prov-t16e-u15-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
+u15-i-type-skazat	Type the perfective infinitive for the meaning shown.	сказа́ть	prov-t16e-u15-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
+u15-i-type-delat	Type the imperfective infinitive for the meaning shown.	де́лать	prov-t16e-u15-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
+u15-i-type-sdelat	Type the perfective infinitive for the meaning shown.	сде́лать	prov-t16e-u15-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
 u15-i-type-delai	Type the singular imperative of the shown verb.	де́лай	prov-ex-or-u15-aspect-consolidate-4	src-openrussian-50e210c4	verbs.csv:де'лать#imperative_sg
 u15-i-type-delaite	Type the plural imperative of the shown verb.	де́лайте	prov-ex-or-u15-aspect-consolidate-5	src-openrussian-50e210c4	verbs.csv:де'лать#imperative_pl
-u15-i-type-sdelai	Type the singular imperative of the shown verb.	сде́лай	prov-ex-or-u15-aspect-consolidate-6	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_sg
-u15-i-type-sdelaite	Type the plural imperative of the shown verb.	сде́лайте	prov-ex-or-u15-aspect-consolidate-7	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_pl
+u15-i-type-sdelai	Type the singular imperative of the perfective verb for this meaning.	сде́лай	prov-ex-or-u15-aspect-consolidate-6	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_sg
+u15-i-type-sdelaite	Type the plural or polite imperative of the perfective verb for this meaning.	сде́лайте	prov-ex-or-u15-aspect-consolidate-7	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_pl
 u16-i-type-domom	Type the instrumental singular form of the shown noun.	до́мом	prov-ex-or-u16-inst-sg-5	src-openrussian-50e210c4	nouns.csv:дом#sg_inst
 u16-i-type-stolom	Type the instrumental singular form of the shown noun.	столо́м	prov-ex-or-u16-inst-sg-1	src-openrussian-50e210c4	nouns.csv:стол#sg_inst
 u16-i-type-karandashom	Type the instrumental singular form of the shown noun.	карандашом	prov-ex-u16-inst-sg-9-ru	src-wikibooks-russian-cc-by-sa	instrumental:Train - '''поезд''' --> '''поездом'''\n:: Morning - '''утро''' --> '''утром'''\n::

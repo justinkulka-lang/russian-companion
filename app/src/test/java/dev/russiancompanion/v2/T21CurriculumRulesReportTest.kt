@@ -84,5 +84,26 @@ internal fun t21RetiredFact(owner: String, sentence: String): Boolean = when (ow
         "In the selected table sense, the plural refers to tables.",
         "Use this taught pair for the item.",
     )
+    "u13-g-tense-keep-0" -> sentence in setOf(
+        "The same tense label fits this nationality report: we keep the tense the same.",
+        "The other label describes changing the reported tense in the English comparison.",
+        "This is the shown example, not a rule that every report must preserve every tense or word unchanged.",
+        "we usually change the tense is the label for the English backshift comparison, not the same tense classification of the shown Russian nationality report.",
+    )
+    "u13-st-rem-tense-keep" -> sentence in setOf(
+        "Keeping the tense the same describes this Russian reporting comparison; it does not mean every verb in a report has the same tense.",
+        "It expresses a future act of telling him in the evening.",
+        "In this comparison, English can shift a present statement to a past form after a past reporting verb.",
+        "The label we usually change the tense names that English backshift comparison.",
+        "Backshift is not mandatory in every English report.",
+        "The contrasting Russian example does not require automatic English-style backshift of the embedded statement.",
+        "Compare the supplied direct and reported evening examples.",
+    )
+    "u15-st-rem-imperative" -> sentence in setOf(
+        "It extends the shown singular form with the plural/polite ending.",
+        "Use the imperative form shown here.",
+        "The cue shows the plural/polite imperative; choose the singular imperative.",
+        "Both are imperative forms of the shown infinitive; the singular form is informal, while spelling alone does not identify the actual number of listeners.",
+    )
     else -> false
 }
