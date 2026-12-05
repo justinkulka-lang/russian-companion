@@ -39,7 +39,8 @@ class Units2630SourceIntakeTest {
         // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
         // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda -> 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c
-        3 to "5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c",
+        // T21-FIX (D90): 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c -> 917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34 after retiring superseded Unit 3 wording.
+        3 to "917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34",
         // T15g A4: prov-d7b-u16-029 re-cited to adjectives-4292379.txt:67 (was 17e7a641...).
         // T17a: Unit 16 content (was 7db670f5...).
         // T17f (WC005): u16-st-teach-inst-sg-6 and u16-st-rem-inst-sg teach the instrumental forms of husband and morning

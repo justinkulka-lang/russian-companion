@@ -66,7 +66,16 @@ class AudioVerificationBindingTest {
             assertEquals(item.id, "audio/${clip.id}.ogg", audio.dictation(item))
             assertNull(audio.dictation(item.copy(dictationClipSha256 = "0".repeat(64))))
             assertEquals(true, scoreCheckedResponse(item, clip.text))
-            assertFalse(item.answer in item.prompt || item.answer in item.feedback)
+            assertFalse(item.answer in item.prompt)
+            if (item.id == "u2-i-dictation") {
+                // T21-FIX (D90), superseded by D92a: post-answer feedback explains the spelling of the homophone.
+                assertEquals("Type the word you hear. It means cat.", item.prompt)
+                assertTrue(item.feedback.contains("${item.answer} means cat."))
+                assertTrue(item.feedback.contains("(code) ends in the same sound"))
+                assertTrue(item.feedback.contains("the meaning tells you to write ${item.answer.last()}"))
+            } else {
+                assertFalse(item.answer in item.feedback)
+            }
             assertEquals(1, summaries.single { it.unit == unit.number }.boundDictationItems)
         }
     }

@@ -224,7 +224,12 @@ class ContentAuditCorrectionTest {
     fun possessiveWorkedExplanationRecordsStayPendingAndRejectAChangedHash() {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u6-worked-") }
-        assertEquals("New explanations need exact pending coverage records", 23, records.size)
+        // T21-FIX (D90): 23 -> 22 old coverage records after the scripted choices are removed.
+        assertEquals(22, records.size)
+        val revised = pack.step("u6-st-teach-possessive-4")!!.second
+        assertTrue(pack.provenanceRecords.any {
+            it.itemId.startsWith("prov-ca-t21a-u6-") && it.objectiveId == "obj-u6-possessive" && it.shippedText == revised.body
+        })
         records.forEach { record ->
             assertContentAuditResearch(record)
             assertEquals(6, record.unitNumber)
@@ -450,7 +455,12 @@ class ContentAuditCorrectionTest {
     fun unitTwelveAspectCoverageResolvesOriginalPairsAndRejectsTamperedHashes() {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u12-worked-") }
-        assertEquals(20, records.size)
+        // T21-FIX (D90): 20 -> 17 old coverage records after the speaking pair's check is reversed.
+        assertEquals(17, records.size)
+        val feedback = pack.item("u12-i-aspect-1")!!.feedback
+        assertTrue(pack.provenanceRecords.any {
+            it.itemId.startsWith("prov-ca-t21a-u12-") && it.objectiveId == "obj-u12-aspect" && it.shippedText == feedback
+        })
         records.forEach { record ->
             assertContentAuditResearch(record)
             assertEquals(12, record.unitNumber)

@@ -340,20 +340,23 @@ internal const val RA_FIX_LESSON_PROVENANCE_COMMIT = "d316f07b3852c265b500556028
 // T21-FIX (D90): Units 1–3 and 5, 946059b4 -> 9f48a84717c0c92289e594485eebe1e1db5170b5; Unit 4, d316f07b -> 9f48a84717c0c92289e594485eebe1e1db5170b5.
 internal const val T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT = "9f48a84717c0c92289e594485eebe1e1db5170b5"
 
-// T21-FIX (D90): Units 6–10, 946059b4e78de171db4549130e2cce4a57d11917 -> 57f78fda9f7eda7a18bd79397bb1d438f939c730.
-internal const val T21_FIX_A_UNITS_6_10_CURRICULUM_COMMIT = "57f78fda9f7eda7a18bd79397bb1d438f939c730"
-
 // T21-FIX (D90): Units 11–15, 946059b4e78de171db4549130e2cce4a57d11917 -> 23da803ecb71301e8113740ab60b9957c76bedd0.
 internal const val T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT = "23da803ecb71301e8113740ab60b9957c76bedd0"
+
+// T21-FIX (D90): superseded coverage is removed in Units 2–10 and 12–15.
+// Units 2–5 9f48a84717c0c92289e594485eebe1e1db5170b5 -> e474e873eece373d1f654c5bfe9b8f3537405137.
+// Units 6–10 57f78fda9f7eda7a18bd79397bb1d438f939c730 -> e474e873eece373d1f654c5bfe9b8f3537405137.
+// Units 12–15 23da803ecb71301e8113740ab60b9957c76bedd0 -> e474e873eece373d1f654c5bfe9b8f3537405137.
+internal const val T21_FIX_A_FINAL_CURRICULUM_COMMIT = "e474e873eece373d1f654c5bfe9b8f3537405137"
 
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in 1..5) T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT
-    else if (unitNumber in 6..10) T21_FIX_A_UNITS_6_10_CURRICULUM_COMMIT
-    else if (unitNumber in 11..15) T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT
+    if (unitNumber in 2..10 || unitNumber in 12..15) T21_FIX_A_FINAL_CURRICULUM_COMMIT
+    else if (unitNumber == 1) T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT
+    else if (unitNumber == 11) T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT
     else if (unitNumber == 4 || unitNumber == 27) RA_FIX_LESSON_PROVENANCE_COMMIT
     else if (unitNumber in 1..30) RA_FIX_TYPED_RULE_CURRICULUM_COMMIT
     else if (unitNumber in 26..27) RA_FIX_LESSON_CURRICULUM_COMMIT

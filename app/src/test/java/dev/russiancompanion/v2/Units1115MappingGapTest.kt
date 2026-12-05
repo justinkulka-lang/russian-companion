@@ -80,7 +80,8 @@ class Units1115MappingGapTest {
             // AF-2 (FS08): 839bfe2f -> 94164f1e after revising Unit 3 distractor rationales and the AF-1b attribution.
             // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): 2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda -> 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c
-            "5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c",
+            // T21-FIX (D90): 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c -> 917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34 after retiring superseded Unit 3 wording.
+            "917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34",
             V2Validator.unitContentReviewDigest(pack, 3),
         )
         val shifted = pack.copy(
