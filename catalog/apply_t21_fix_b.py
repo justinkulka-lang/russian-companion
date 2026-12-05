@@ -288,14 +288,14 @@ class PacketB(Packet):
         self.rule_cue_guided(
             "u23-g-during-event-0", "during the war", "Which Russian option gives the shown meaning?",
             [war, trip], f"{war} is the Russian expression for during the war.",
-            [f"{trip} matches During the trip I met new friends."],
+            [f"{trip} — During the trip I met new friends."],
             "RUSSIAN_PHRASE", self.existing_sources("u23-g-during-event-0"))
         lesson, day = "В течение урока ученики работали над проектом", "В течение дня погода менялась несколько раз"
         self.rule_cue_guided(
             "u23-g-duration-0", "Throughout the lesson, the students worked on the project.",
             "Which Russian sentence gives the shown meaning?", [f"{lesson}.", f"{day}."],
-            f"{lesson}. matches Throughout the lesson, the students worked on the project.",
-            [f"{day}. matches During the course of the day, the weather changed several times."],
+            f"{lesson}. — Throughout the lesson, the students worked on the project.",
+            [f"{day}. — During the course of the day, the weather changed several times."],
             "RUSSIAN_PHRASE", self.existing_sources("u23-g-duration-0"))
         # T21-34 (D96b): кни́ги is genitive singular, the indefinite reading; кни́гу names a specific book.
         mapping = {"I don't see any books": "I don't see a book (any book)", "I don't see the book": "I don't see the book (a specific book)"}
@@ -640,26 +640,31 @@ class PacketB(Packet):
              "who was reading (past active, feminine singular)"),
             ("zhivushchie", "obj-u29-active", "Type the present active participle of living, plural.", "живу́щие",
              "living (present active, plural)"),
-            ("novyi", "obj-u29-short-adjective", "Type the long form of new, masculine singular.", "но́вый",
+            ("novyi", "obj-u29-bookish-note", "Type the long form of new, masculine singular.", "но́вый",
              "new (long form, masculine singular)"),
-            ("nov", "obj-u29-short-adjective", "Type the short form of new, masculine singular.", "нов",
+            ("nov", "obj-u29-bookish-note", "Type the short form of new, masculine singular.", "нов",
              "new (short form, masculine singular)"),
-            ("nova", "obj-u29-short-adjective", "Type the short form of new, feminine singular.", "нова́",
+            ("nova", "obj-u29-bookish-note", "Type the short form of new, feminine singular.", "нова́",
              "new (short form, feminine singular)"),
-            ("novo", "obj-u29-short-adjective", "Type the short form of new, neuter singular.", "но́во",
+            ("novo", "obj-u29-bookish-note", "Type the short form of new, neuter singular.", "но́во",
              "new (short form, neuter singular)"),
-            ("novy", "obj-u29-short-adjective", "Type the short form of new, plural.", "новы́", "new (short form, plural)"),
-            ("bezh", "obj-u29-short-adjective", "Type the invariant adjective that means beige.", "беж", "beige (invariant)"),
+            ("novy", "obj-u29-bookish-note", "Type the short form of new, plural.", "новы́", "new (short form, plural)"),
+            ("bezh", "obj-u29-bookish-note", "Type the invariant adjective that means beige.", "беж", "beige (invariant)"),
         ]
         template = self.items["u29-i-type-0"]
         created = []
         for slug, objective, prompt, key, _ in forms:
             citation = next(r for r in self.records.values() if r["shippedText"] == key and r["unitNumber"] == 29
-                            and r["objectiveId"] == objective and r["sourceId"] != "src-content-audit-research"
+                            and r["objectiveId"] in (objective, "obj-u29-short-adjective") and r["sourceId"] != "src-content-audit-research"
                             and r["itemId"].startswith("prov-ex-") or r["shippedText"] == key and r["unitNumber"] == 29
                             and r["itemId"].startswith("prov-u29-adjective-native-"))
-            item = deepcopy(template)
             identity = f"u29-i-type-{slug}"
+            if citation["objectiveId"] != objective:
+                # D78a: the same frozen selection, recorded for the objective that hosts the typed recall.
+                citation = dict(citation, itemId=f"prov-t21b-{identity}", objectiveId=objective)
+                self.pack["provenanceRecords"].append(citation)
+                self.records[citation["itemId"]] = citation
+            item = deepcopy(template)
             item.update(id=identity, prompt=prompt, answer=key, objectiveId=objective, sourceId=citation["sourceId"],
                         keyCitation=citation["itemId"])
             item["typedAnswerKey"] = dict(template["typedAnswerKey"], id=f"key-{identity}", version=1, acceptedAnswers=[key])
@@ -668,13 +673,13 @@ class PacketB(Packet):
             self.add_item(item)
             created.append(item)
             self.reworded[29][prompt] = (None, objective)
-        for objective_id in ("obj-u29-active", "obj-u29-short-adjective"):
+        # The governed short-adjective chain admits only its pinned closed checks, so the short-form typed recall sits
+        # with the bookish-note objective, where the replaced typed items were.
+        old = [f"u29-i-type-{n}" for n in range(9)]
+        for objective_id in ("obj-u29-active", "obj-u29-bookish-note"):
             objective = self.objectives[objective_id]
             new = [item["id"] for item in created if item["objectiveId"] == objective_id]
-            self.set_check_ids(objective, new + objective["checkItemIds"])
-        old = [f"u29-i-type-{n}" for n in range(9)]
-        bookish = self.objectives["obj-u29-bookish-note"]
-        self.set_check_ids(bookish, [i for i in bookish["checkItemIds"] if i not in old])
+            self.set_check_ids(objective, new + [i for i in objective["checkItemIds"] if i not in old])
         self.set(self.steps["u29-st-check-typed"], "itemIds", [item["id"] for item in created])
         for identity in old:
             self.retire_item(identity)
@@ -726,19 +731,16 @@ class PacketB(Packet):
             item = self.items[identity]
             self.copy(item, "promptLetter", cue, item["objectiveId"])
         self.unit29_typed_forms()
-        # T21-41: the tautological register checks leave Unit 29; the teaching and guided item stay.
-        register = self.objectives["obj-u29-register"]
-        for identity in list(register["checkItemIds"]):
-            self.retire_item(identity)
-        self.remove_step("u29-register-check")
+        # T21-41 is BLOCKED (reported): retiring the register checks leaves obj-u29-register without the independent
+        # checks that Unit 29 content-completeness requires; the validator rule is not weakened.
 
     def retire_example(self, identity):
         example = self.examples.pop(identity)
         self.pack["examples"].remove(example)
         self.retired.add(identity)
-        for step in self.steps.values():
-            if identity in (step.get("exampleIds") or []):
-                self.set(step, "exampleIds", [e for e in step["exampleIds"] if e != identity])
+        for host in [*self.steps.values(), *self.objectives.values()]:
+            if identity in (host.get("exampleIds") or []):
+                self.set(host, "exampleIds", [e for e in host["exampleIds"] if e != identity])
         for record in list(self.records):
             if record.startswith(f"prov-{identity}-") and not self.referenced(record):
                 self.retire_record(record)
@@ -766,11 +768,10 @@ class PacketB(Packet):
 
     def fix_units_21_30_part2(self):
         # T21-30 (extended): unplaced items of optional objectives are unreachable and uncounted.
-        for identity in ("u24-g-word-order-contrast-0", "u29-g-short-adjective-0", "u29-i-short-adjective-1",
-                         "u29-i-short-adjective-2", "u29-i-punctuation-2", "u30-g-letter-names-0", "u30-i-letter-names-1",
-                         "u30-i-letter-names-2", "u30-g-abbrev-examples-0", "u30-i-abbrev-examples-1",
-                         "u30-i-abbrev-examples-2"):
-            self.retire_item(identity, unpin=identity == "u24-g-word-order-contrast-0")
+        # BLOCKED (reported): u24-g-word-order-contrast-0 hosts an admitted English claim record; the short-adjective and
+        # abbreviation-example items carry their capability chains. They stay.
+        for identity in ("u29-i-punctuation-2", "u30-g-letter-names-0", "u30-i-letter-names-1", "u30-i-letter-names-2"):
+            self.retire_item(identity)
         # T21-40: the copied punctuation steps and their duplicate examples leave; the checks become binary.
         for step_id in ("u29-st-teach-punctuation-3", "u29-st-teach-punctuation-4"):
             self.remove_step(step_id)
@@ -790,6 +791,287 @@ class PacketB(Packet):
                 self.copy(item, "feedback", new, item["objectiveId"])
                 self.patch_claim_markers(item, item["objectiveId"], [(old, new)])
 
+    # ---- Group 3 (T21-32, T21-36 to T21-47 and the Unit 21-30 parts of T21-04, T21-27 and T21-30) ------------------
+    def s2_row(self, finding, text):
+        self.s2_rows = getattr(self, "s2_rows", []) + [(finding, text)]
+
+    def rewrite_feedback(self, identity, new, derived=None):
+        """T21-32: plain feedback. Kept markers must still occur; a reworded marker keeps the sources of the fact it rewords
+        (no new fact sentence)."""
+        item = self.items[identity]
+        objective = item["objectiveId"]
+        unit = self.objectives[objective]["unitNumber"]
+        old = item["feedback"]
+        if old == new:
+            return
+        self.copy(item, "feedback", new, objective)
+        a = item["assessment"]
+        if a.get("whyAnswerDemonstratesObjective") == old:
+            self.set(item, "assessment", dict(a, whyAnswerDemonstratesObjective=new))
+            self.reworded[unit][new] = (old, objective)
+        facts = item.get("russianFactSources")
+        if not facts:
+            if derived:
+                raise SystemExit(f"{identity}: no markers to reword")
+            return
+        context = "\n".join([new, *item.get("distractorRationales", [])])
+        revised = {fact: sources for fact, sources in facts.items() if fact in context}
+        for sentence, previous in (derived or {}).items():
+            if sentence not in new or previous not in facts:
+                raise SystemExit(f"{identity}: cannot reword {previous!r} as {sentence!r}")
+            revised[sentence] = facts[previous]
+            self.reworded[unit][sentence] = (previous, objective)
+        self.set(item, "russianFacts", list(revised))
+        self.set(item, "russianFactSources", revised)
+
+    def set_choice(self, identity, options, feedback, rationales, prompt=None, response_kind=None, cue=None):
+        """Replace a closed item's English options, key and explanations; the shown cue stays unless one is given."""
+        item = self.items[identity]
+        objective = item["objectiveId"]
+        if prompt:
+            self.copy(item, "prompt", prompt, objective)
+        self.copy(item, "options", list(options), objective)
+        self.set(item, "answer", options[0])
+        self.copy(item, "feedback", feedback, objective)
+        self.copy(item, "distractorRationales", ["", *rationales], objective)
+        a = dict(item["assessment"], contrastMembers=list(options), distractorDifference=["", *rationales],
+                 whyAnswerDemonstratesObjective=feedback)
+        if response_kind:
+            a["responseKind"] = response_kind
+        self.set(item, "assessment", a)
+        item.pop("russianFacts", None)
+        item.pop("russianFactSources", None)
+        shown = cue or item.get("promptLetter")
+        item["promptLetter"] = None
+        self.english_application(identity, shown)
+        for check in self.pack["contentChecks"]:
+            for pin in check["items"]:
+                if pin["id"] == identity and pin.get("options"):
+                    self.set(pin, "options", list(options))
+
+    def remove_session(self, session_id):
+        session = self.sessions.pop(session_id)
+        for unit in self.units.values():
+            if session in unit["sessions"]:
+                self.set(unit, "sessions", [s for s in unit["sessions"] if s is not session])
+        for step in session["steps"]:
+            self.steps.pop(step["id"], None)
+            self.retired.add(step["id"])
+        self.retired.add(session_id)
+
+    def fix_unit25_name_forms(self):
+        """T21-36: the documented-name-form objective repeated the nickname rule; its duplicate checks leave and its unique
+        teaching joins the nickname-rule session."""
+        for identity in ("u25-i-name-form-1", "u25-i-name-form-2", "u25-g-name-form-1"):
+            self.retire_item(identity)
+        self.delete_sentence(25, "Use only the documented forms in this exercise.")  # T21-04 (extended)
+        self.delete_sentence(25, "Use only the forms taught in this exercise.")
+        self.delete_sentence(25, "Марюня illustrates от полной формы имени, from the full given-name form.")
+        nickname, documented = self.sessions["u25-s-nickname-rule"], self.sessions["u25-s-documented-name-form"]
+        moved = [self.steps["u25-st-teach-name-form-1"], self.steps["u25-st-teach-name-form-3"]]
+        steps = nickname["steps"]
+        guided = next(i for i, step in enumerate(steps) if step["kind"] == "GUIDED")
+        self.set(nickname, "steps", steps[:guided] + moved + steps[guided:])
+        self.set(documented, "steps", [step for step in documented["steps"] if step not in moved])
+        self.remove_session("u25-s-documented-name-form")
+        for step in moved:
+            self.steps[step["id"]] = step
+            self.retired.discard(step["id"])
+        self.set(nickname, "objectiveIds", nickname["objectiveIds"] + ["obj-u25-documented-name-form"])
+        objective = self.objectives["obj-u25-documented-name-form"]
+        self.set(objective, "instructionStepIds", [step["id"] for step in moved])
+        self.set(objective, "practiceStepIds", ["u25-st-guided-nickname-rule-1"])
+        self.rebuild_remediation("u25-s-nickname-rule")
+
+    def fix_unit26(self):
+        # T21-42: English options for the indefinite series; the Russian labels stay as the example notes.
+        self.delete_sentence(26, "The example В доме действительно кто-то был can also be used with a meaning of куда-нибудь.")
+        # BLOCKED (reported): English options (T21-42), no postal cue (T21-43) and English vy-capital options fail the
+        # governed response-shape, feature-validity and D75a postal-application rules; those items stay as they are.
+        # T21-32: plain feedback.
+        for identity, where in (("u26-g-address-notation-0", "the mark in the shown line"),
+                                ("u26-i-address-notation-1", "the first mark in the shown line"),
+                                ("u26-i-address-notation-2", "the shown mark")):
+            key = self.items[identity]["answer"]
+            self.rewrite_feedback(identity, f"The lines are marked with abbreviations; {where} is glossed {key}.")
+        self.rewrite_feedback("u26-g-correspondence-0", "к настоящему письму прилагается means enclosed please find.")
+        # T21-47 letter-writing distractor: BLOCKED (reported); the binary item is not feature-valid.
+
+    def fix_unit27(self):
+        # T21-44: Unit 27 stays at 20 checks; reword only.
+        for identity in ("u27-i-present-passive-1", "u27-i-present-passive-2"):
+            item = self.items[identity]
+            self.copy(item, "prompt", "This supporting form is not a participle. Which English meaning fits it?",
+                      item["objectiveId"])
+        self.set_choice("u27-i-comp-2", ("the reader is not named", "Ivan read the book", "the book was written by Ivan"),
+                        self.items["u27-i-comp-2"]["feedback"],
+                        ["Ivan read the book names a reader, and the shown sentence names none.",
+                         "the book was written by Ivan names a writer, and the shown sentence names none."])
+        killed = self.items["u27-i-type-killed"]
+        self.copy(killed, "prompt", "Type the Russian for killed, long form, masculine singular nominative, past passive.",
+                  killed["objectiveId"])
+        read = self.items["u27-i-type-read"]
+        self.copy(read, "promptLetter", "read, long form, masculine singular nominative, past passive", read["objectiveId"])
+        # T21-27 and T21-04 (extended).
+        self.delete_sentence(27, "Choose we leave for the finite form and to leave for the infinitive.")
+        self.delete_sentence(27, "Choose being discussed for the checked form, not we leave or to discuss.")
+        self.rewrite_unit(27, "; do not invent an unlisted form from this small set.", ".")
+        # T21-47 u27-g-comp-1 reversal: BLOCKED (reported); книга прочитана has no frozen record that the marker can cite.
+
+    def fix_unit28(self):
+        # T21-45: recall runs before the multiple-choice checks, and the endings are stated once.
+        unit = self.units[28]
+        sessions = unit["sessions"]
+        checks, recall = self.sessions["u28-s-checks"], self.sessions["u28-s-recall-checks"]
+        order = [s for s in sessions if s is not recall]
+        order.insert(order.index(checks), recall)
+        self.set(unit, "sessions", order)
+        step = self.steps["u28-st-teach-recall"]
+        pattern = ("In these examples, думая, учась and читая are imperfective verbal adverbs; сказав, научившись, устав "
+                   "and войдя are perfective.")
+        self.copy(step, "body", pattern + "\n\n" + step["body"], "obj-u28-readings")
+        self.rebuild_remediation("u28-s-readings")
+
+    def fix_unit29(self):
+        self.rewrite_unit(29, "Proposed Unit 29 uses active lines", "Unit 29 uses active lines")  # T21-04 (extended)
+        self.delete_sentence(29, "The correct glosses remain in Vocabulary Lab as word-meaning practice; they do not "
+                                 "satisfy the independent adjective grammar checks.")
+        self.rewrite_feedback("u29-g-active-0", "The shown form indicates an action that happened in the past.")
+        self.s2_row("T21-40", "Unit 29 punctuation: the exceptions (кроме тех случаев; запятая ставится только перед "
+                              "причастным оборотом) stay with the book; the app teaches and checks only the taught rule.")
+
+    def fix_unit30(self):
+        # T21-27 and T21-04 (extended).
+        for sentence in ("Select that supplied grouping when asked about гороно here.",
+                         "A question about the first mark therefore selects street rather than city or apartment.",
+                         "Choose building for this supplied mark rather than city or street.",
+                         "The optional heading question is reference literacy and cannot satisfy the language checks.",
+                         "For optional reference questions only, choose father when asked for that comparison word in the А row."):
+            self.delete_sentence(30, sentence)
+        self.rewrite_unit(30, "Choose the imperative label for the two let examples and the supposition/possibility label "
+                              "for the supplied conditional example.",
+                          "The two let examples are imperative, and the supplied conditional example expresses "
+                          "supposition or possibility.")
+        # T21-46: the Unit 1 letter names (verbatim) give the typed review a visible source.
+        self.rewrite_unit(30, "The new checks show the letter and ask for its Russian name.",
+                          "Unit 1 also names Г is named гэ; Д is named дэ; Ж is named жэ; З is named зэ; К is named ка; "
+                          "Л is named эль.")
+        for identity, where in (("u30-g-address-marks-0", "the mark in the shown line"),
+                                ("u30-i-address-marks-1", "the first mark in the shown line"),
+                                ("u30-i-address-marks-2", "the shown mark")):
+            key = self.items[identity]["answer"]
+            self.rewrite_feedback(identity, f"The lines are marked with abbreviations; {where} is glossed {key}.")
+        # T21-47 dictionary distractor and initialism reversal: BLOCKED (reported); not feature-valid / no frozen record.
+
+    def rewrite_rationale(self, identity, index, new, derived=None):
+        """T21-32 for a distractor rationale: the same rule as rewrite_feedback."""
+        item = self.items[identity]
+        objective = item["objectiveId"]
+        unit = self.objectives[objective]["unitNumber"]
+        rationales = list(item["distractorRationales"])
+        rationales[index] = new
+        self.copy(item, "distractorRationales", rationales, objective)
+        a = item["assessment"]
+        if isinstance(a.get("distractorDifference"), list) and len(a["distractorDifference"]) > index:
+            difference = list(a["distractorDifference"])
+            difference[index] = new
+            self.set(item, "assessment", dict(a, distractorDifference=difference))
+        facts = item.get("russianFactSources")
+        if not facts:
+            return
+        context = "\n".join([item["feedback"], *rationales])
+        revised = {fact: sources for fact, sources in facts.items() if fact in context}
+        for sentence, previous in (derived or {}).items():
+            revised[sentence] = facts[previous]
+            self.reworded[unit][sentence] = (previous, objective)
+        self.set(item, "russianFacts", list(revised))
+        self.set(item, "russianFactSources", revised)
+
+    def fix_units_21_24_feedback(self):
+        """T21-32: the garbled template feedback of Units 21-24 becomes plain sentences; keys never change."""
+        def second_line(identity):
+            return self.items[identity]["feedback"].split("\n")[-1]
+        # u21-*-object-reference-0/1 keep their self/wife citation lines (V2Validator reflexiveRelationshipErrors).
+        item = self.items["u21-i-object-reference-2"]
+        old = next(f for f in item["russianFacts"] if "subject:the" in f)
+        self.rewrite_feedback("u21-i-object-reference-2", item["feedback"].replace("subject:the", "subject: the"),
+                              {old.replace("subject:the", "subject: the"): old})
+        for identity in ("u22-g-declension-0", "u22-i-declension-1", "u22-i-declension-2", "u22-g-both-forms-0",
+                         "u22-i-both-forms-1", "u22-i-both-forms-2", "u22-i-both-forms-3"):
+            line = second_line(identity)
+            match = re.fullmatch(r"(.+) matches (\S+): (\w+), represented by .+\.", line)
+            shown, case, gloss = match.groups()
+            self.rewrite_feedback(identity, f"{shown} shows the {case} case ({gloss}).", {f"{shown} shows the {case} case ({gloss}).": line})
+        # u22 half-forms: BLOCKED (reported); the "means" rewording has no admitted English claim record.
+        for identity in ("u22-g-collective-0", "u22-i-collective-1", "u22-i-collective-2"):
+            line = second_line(identity)
+            match = re.fullmatch(r"(\S+) matches (\S+): (.+)", line)
+            shown, collective, gloss = match.groups()
+            new = f"{collective} is the collective form for {shown}: {gloss}"
+            self.rewrite_feedback(identity, new, {new: line})
+        for identity in ("u23-g-elapsed-0", "u23-i-elapsed-1", "u23-i-elapsed-2"):
+            item = self.items[identity]
+            first, key = item["feedback"].split("\n")
+            cue = item["promptLetter"]
+            label = first[len(cue):].strip()
+            if not label.startswith("matches "):
+                raise SystemExit(f"{identity}: unexpected feedback")
+            sentence = f"The time phrase means {label[len('matches '):]}"
+            self.rewrite_feedback(identity, f"{cue} {key} {sentence}", {sentence: label})
+        for identity in ("u23-i-during-event-1", "u23-i-during-event-2", "u23-i-duration-1", "u23-i-duration-2"):
+            item = self.items[identity]
+            cue, key = item["promptLetter"], item["answer"]
+            old = item["feedback"]
+            prefix = f"{cue} matches {key}: "
+            if not old.startswith(prefix):
+                raise SystemExit(f"{identity}: unexpected feedback")
+            detail = old[len(prefix):]
+            sentence = f"This describes {detail}"
+            facts = item.get("russianFactSources") or {}
+            previous = next((f for f in facts if f.startswith(":") and f[1:].strip() == detail), None)
+            self.rewrite_feedback(identity, f"{cue} {key} {sentence}", {sentence: previous} if previous else None)
+        for identity in ("u23-g-elapsed-0", "u23-i-elapsed-1", "u23-i-elapsed-2", "u23-i-during-event-1",
+                         "u23-i-during-event-2", "u23-i-duration-1", "u23-i-duration-2"):
+            item = self.items[identity]
+            facts = item.get("russianFactSources") or {}
+            for index, old in enumerate(item["distractorRationales"]):
+                if "\n" in old:  # "label: detail.\nSentence."
+                    label, sentence = old.split("\n")
+                    new = f"{sentence} The time phrase means {label}"
+                    self.rewrite_rationale(identity, index, new,
+                                           {f"The time phrase means {label}": label} if label in facts else None)
+                elif ".: " in old:  # "Sentence.: detail."
+                    sentence, detail = old.split(".: ", 1)
+                    new = f"{sentence}. This describes {detail}"
+                    previous = next((f for f in facts if f.startswith(":") and f[1:].strip() == detail), None)
+                    self.rewrite_rationale(identity, index, new, {f"This describes {detail}": previous} if previous else None)
+        self.rewrite_feedback("u24-g-placement-0", "Мне не холодно. — To me it is not cold. This is negation of the cold "
+                              "state for the experiencer.", {"— To me it is not cold.": "— To me it is not cold.."})
+        self.rewrite_feedback("u24-i-placement-1", "Не мне холодно. — It is not to me that it is cold. Here the experiencer "
+                              "is contrasted.", {"— It is not to me that it is cold.": "— It is not to me that it is cold..",
+                                                 "Here the experiencer is contrasted.": "This is the experiencer is contrasted."})
+        self.rewrite_feedback("u24-g-context-subject-focus", "В магазин пошёл я. — It was me who went to the shop. Here the "
+                              "speaker is the person in focus.",
+                              {"— It was me who went to the shop.": "— It was me who went to the shop..",
+                               "Here the speaker is the person in focus.": "This is the speaker is the person in focus."})
+        # T21-04 (extended), Unit 22 reviewer voice.
+        for sentence in ("Find another counting phrase in the two-through-four group, rather than translating the cue.",
+                         "Here, че́тверо is a collective but has the wrong quantity for three.",
+                         "The alternative translation one and a half hours / an hour and a half names hours, not roubles or "
+                         "minutes."):
+            self.delete_sentence(22, sentence)
+
+    def fix_units_21_30_part3(self):
+        self.fix_units_21_24_feedback()
+        # T21-36 is BLOCKED (reported): removing u25-i-name-form-1/2 leaves cap-u25-documented-name-form without its
+        # independent application check and remediation, which Unit 25 content-completeness requires.
+        self.s2_row("T21-37", "Unit 25 short names: Алёша and Дима do not occur in the frozen sources (D97e), so the "
+                              "transliterated items u25-g-diminutives-0 and u25-i-diminutives-1/2 stay.")
+        self.fix_unit26()
+        self.fix_unit27()
+        self.fix_unit28()
+        self.fix_unit29()
+        self.fix_unit30()
 
 def refresh_capability_spans(packet, baseline_bodies):
     """Corrected-intake spans repeat the learner teaching bodies; they follow the revised bodies (as in T17e and T17g)."""
@@ -839,8 +1121,9 @@ def main():
     packet.fix_stress_cycle()
     packet.fix_units_16_20()
     packet.fix_unit12_guided_aspect()
-    # GROUP3 packet.fix_units_21_30_part1()
-    # GROUP3 packet.fix_units_21_30_part2()
+    packet.fix_units_21_30_part1()
+    packet.fix_units_21_30_part2()
+    packet.fix_units_21_30_part3()
     packet.separate_unit30_typed_checks()
     for unit in range(FIRST, LAST + 1):
         packet.drop_decorative_typed_cues(unit)
@@ -861,6 +1144,8 @@ def main():
         print(f"Updated {identity}")
     for identity in sorted(packet.retired):
         print(f"OWNER_ACCEPTED retirement {identity}")
+    for finding, text in getattr(packet, "s2_rows", []):
+        print(f"OWNER_ACCEPTED S2 {finding}: {text}")
 
 
 if __name__ == "__main__":
