@@ -71,7 +71,9 @@ class OptionPresentationTest {
         // AF-2 / FS19: 542 -> 540 because both removed controls stored their key first.
         // T21-FIX (D90) expectation change, old -> new: 540 -> 531 items that store their key first (T21-FIX-A and T21-FIX-B
         // retirements and rebuilt guided items; the displays below still disperse it).
-        assertEquals(531, p.items.count { it.options.firstOrNull() == it.answer })
+        // T21-FIX (D90, D99, D100) expectation change, old -> new: 531 -> 527. Group 3 retires four items that stored their key
+        // first (u29-i-punctuation-2, u30-*-letter-names-0..2); u24-i-placement-2 stays as shipped (D100a).
+        assertEquals(527, p.items.count { it.options.firstOrNull() == it.answer })
         val routes = p.units.flatMap { it.sessions }.flatMap { it.steps }
             .flatMap { step -> step.itemIds.map { p.item(it)!! to step.id } }
         for ((name, displays) in listOf(
