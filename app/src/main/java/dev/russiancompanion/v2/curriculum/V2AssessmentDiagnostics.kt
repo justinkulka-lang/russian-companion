@@ -142,7 +142,27 @@ internal object V2AssessmentDiagnostics {
         sameScreenAndTeachingDisclosures(pack) + enforcedPacketRules(pack)
 
     fun enforcedPacketRules(pack: V2CurriculumPack): List<V2DesignSignal> =
-        packetRules(pack).filter { (it.unit ?: 0) in 1..15 }
+        packetRules(pack).filter { (it.unit ?: 0) in 1..15 }.filterNot(::sequenceExempt)
+
+    /**
+     * T21-FIX-B (owner decision D96c): the only rule-(1) findings the owner accepted. Each is a unit-test-plan finding
+     * whose key belongs to a closed set the construct must display, and each has an OWNER_ACCEPTED row in WORK_QUEUE.md.
+     * Any other rule-(1) finding is enforced.
+     */
+    internal val SEQUENCE_EXEMPTIONS = mapOf(
+        // The existence/absence words (est, net, ne) are the whole taught set; the earlier absence check shows net as its cue.
+        "u24-i-absence-2" to "unit test",
+        // The predicate particle ne is the constant key of both concord checks (T21-35 accepted it); an absence cue shows it.
+        "u24-i-concord-2" to "unit test",
+        // Every taught past passive participle is a stress-check key; the passive meaning check shows napisannyi as its cue.
+        "u27-i-stress-2" to "unit test",
+        // The second-syllable stress check shows sdelannyi, the first-syllable key, as its marked example (T21-47 accepted).
+        "u27-i-stress-first" to "unit test",
+    )
+
+    private fun sequenceExempt(signal: V2DesignSignal): Boolean =
+        signal.rule == SEQUENCE_DISCLOSURE && signal.entityIds.size == 1 &&
+            SEQUENCE_EXEMPTIONS[signal.entityIds.single()] == signal.field
 
     fun packetRules(pack: V2CurriculumPack): List<V2DesignSignal> =
         sequenceDisclosures(pack) + V2DesignDiagnostics.checkPlacements(pack)
