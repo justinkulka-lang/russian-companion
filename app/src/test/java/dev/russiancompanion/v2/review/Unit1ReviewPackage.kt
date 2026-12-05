@@ -377,12 +377,18 @@ internal val T21_FIX_B_GROUP_3_UNITS = (21..30).toSet()
 internal const val T21_FIX_B_D100_CURRICULUM_COMMIT = "e41ead8b1b9396f999b6276dd7104fcc8a21c18e"
 internal val T21_FIX_B_D100_UNITS = setOf(22, 24, 27)
 
+// T21-FIX (D90, D95a): the replayed pack reorders provenance and the citations of six Unit 5 and Unit 7 coverage records:
+// Units 5 and 7 e474e873eece373d1f654c5bfe9b8f3537405137 -> 05104cbe9c404718768a29676692235f980d95f9.
+internal const val T21_FIX_B_REPLAY_CURRICULUM_COMMIT = "05104cbe9c404718768a29676692235f980d95f9"
+internal val T21_FIX_B_REPLAY_UNITS = setOf(5, 7)
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in T21_FIX_B_D100_UNITS) T21_FIX_B_D100_CURRICULUM_COMMIT
+    if (unitNumber in T21_FIX_B_REPLAY_UNITS) T21_FIX_B_REPLAY_CURRICULUM_COMMIT
+    else if (unitNumber in T21_FIX_B_D100_UNITS) T21_FIX_B_D100_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_GROUP_3_UNITS) T21_FIX_B_GROUP_3_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_STEP_B_UNITS) T21_FIX_B_STEP_B_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_GROUP_2_UNITS) T21_FIX_B_GROUP_2_CURRICULUM_COMMIT
