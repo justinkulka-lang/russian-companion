@@ -20,7 +20,8 @@ class CurriculumDesignDiagnosticsTest {
         // T19c integration: 925 / 919 -> 933.
         // T14-A1 (D82a): 933 -> 950 items with dictation.
         // AF-2 / FS19: two retired dictionary controls leave the live pack.
-        assertEquals(948, report.counts["items"])
+        // T21-FIX (D90): 948 -> 950 after adding guided print practice and typed prepositional production.
+        assertEquals(950, report.counts["items"])
         assertEquals(30, report.counts["units"])
         // T19c integration: 717 / 709 -> 723.
         // T14-A1 (D82a): 723 -> 740 required checks with dictation.

@@ -210,7 +210,8 @@ class UnitReviewPipelineTest {
         // AF-1b / FS15: shared attribution updates the content digest from 839bfe2f to 83a04c17.
         // AF-2 / D56f: 83a04c17 -> 94164f1e for the corrected Unit 3 content.
         // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
-        assertEquals("2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda", V2Validator.unitContentReviewDigest(pack, 3))
+        // T21-FIX (D90): 2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda -> 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c
+        assertEquals("5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c", V2Validator.unitContentReviewDigest(pack, 3))
         val mutations = listOf(
             "lesson number" to facts.copy(proposedLessonNumber = 9),
             "printed page start" to facts.copy(printedPageStart = 2),

@@ -21,7 +21,11 @@ import org.robolectric.annotation.Config
 class LiteracyFeedbackUiTest {
     @get:Rule val compose = createComposeRule()
     @Test fun letterIdentityExplainsEachWrongValueWithoutGrantingRequiredCredit() = feedback("u1-i-ё-identity", 1)
-    @Test fun lowercaseCaseVariantExplainsEachWrongValueAndPreservesTheKey() = feedback("u2-i-в-not-b", 2)
+    @Test fun lowercaseCaseVariantExplainsEachWrongValueAndPreservesTheKey() {
+        // T21-FIX (D90): the earlier fixture is now guided practice. Probe the independent lowercase-letter check.
+        val step = Unit8PresentFixtures.pack.step("u2-st-review-u")!!.second
+        feedback(step.itemIds.single(), 2)
+    }
 
     private fun feedback(id: String, unit: Int) {
         val context = ApplicationProvider.getApplicationContext<Context>()
