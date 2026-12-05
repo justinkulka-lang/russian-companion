@@ -116,7 +116,8 @@ class Units2630SourceIntakeTest {
         // RA-FIX C (D87b): 164e93ab -> 5c9ee2e6 because unit content binds the explicit-stress rule.
         // T21-FIX (D90) expectation change, Unit 22 content digest old -> new: 5c9ee2e6 -> 924e3d49 (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        22 to "924e3d490a7a580ea284579bb1d8568438eafb3fc61e56c618a8776662b9e3e4", // T16c-n2: attribution notice / binder text (was b51726d4...)
+        // T21-FIX (D90, D100) expectation change, Unit 22 content digest old -> new: 924e3d49 -> f6979f2b (the half-forms option sentence stays (D100d)).
+        22 to "f6979f2b20e79933b0797a85d1349ab173b9b64e25abf9e8ef26a7e6ad46ecb2", // T16c-n2: attribution notice / binder text (was b51726d4...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 23 was 817b1d8f...).
         // T18a-2 expectation change (owner decision D54g), old -> new: 2069bea3 -> 43526f2d (the shared ref-u2125-attribution notice).
         // T18c-1 (D57a, D58b): 43526f2d -> ee8c4aa3 for the Unit 23 retirement.
@@ -147,7 +148,8 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90): e084f8f5 -> 80d6fb63 after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90) expectation change, Unit 24 content digest old -> new: 80d6fb63 -> c95aa940 (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        24 to "c95aa940ea7a6dc17e03ca970a7341225c0996ccf7f8b4efbffa47d869860d31", // T16c-n2: attribution notice / binder text (was 1379741c...)
+        // T21-FIX (D90, D100) expectation change, Unit 24 content digest old -> new: c95aa940 -> da9a7e31 (u24-i-placement-2 restored as shipped (D100a)).
+        24 to "da9a7e31807177bad913f0765e4ca91238ad02e2d3b0384dc10ac756f6654abf", // T16c-n2: attribution notice / binder text (was 1379741c...)
         // T15g A4: prov-d7b-u25-038 re-cited to russian-grammar-1369617627.txt:1169 (was 4bc90e89...).
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 25 was a3d5745c...).
         // T18a-2 expectation change (owner decision D54g), old -> new: 719848de -> e8acc32b (the shared ref-u2125-attribution notice).
@@ -191,7 +193,8 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90): 4050b47f -> 1cf03e4d after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90) expectation change, Unit 27 content digest old -> new: 1cf03e4d -> 72cf0a8a (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        27 to "72cf0a8a0885bc72bd56fd631c2d96522bc28e44e48c866928969ed4524421b4",
+        // T21-FIX (D90, D100) expectation change, Unit 27 content digest old -> new: 72cf0a8a -> 0805f684 (the two option sentences are reworded, not deleted (D100d)).
+        27 to "0805f6847acd91c83616f9b951ab1f40d4d00c3489ecbfe2fde84d8c92a4df3c",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         // AF-1b (D78a, FS15): d5eddf1d -> 364358a0 for corrected content and shared attribution.
         // RA-FIX C (D87b): 364358a0 -> 2f151215 because unit content binds the explicit-stress rule.
