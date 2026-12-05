@@ -16,7 +16,8 @@ class Unit18ComparisonRelativeInstructionTest {
             p.items.filter { it.objectiveId == "obj-u18-$slug" }.forEach { item ->
                 // T17c: typed items join (16 checks, 2 guided). A typed cue may be its taught example with the key blanked ("___"),
                 // so the cue is checked with the key restored (was: the cue as shown); the typed key is the taught Russian answer.
-                assertTrue("${item.id} cue not taught", body.contains(item.promptLetter!!.replace("___", item.answer)))
+                // T21-FIX-B (D90, D97): T21-25 drops decorative typed cues, so a cue is checked only where one is shown.
+                item.promptLetter?.let { cue -> assertTrue("${item.id} cue not taught", body.contains(cue.replace("___", item.answer))) }
                 assertTrue("${item.id} meaning not taught", body.contains(item.answer))
             }
             val rem = session.steps.first { it.kind == "REMEDIATE" }

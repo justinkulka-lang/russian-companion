@@ -418,8 +418,10 @@ class ContentAuditCorrectionTest {
     fun unitTwelveAspectFeedbackExplainsBothOptionsAndRemediationRetainsThePairs() {
         val pack = pack()
         val ids = listOf("u12-g-aspect-0", "u12-i-aspect-2")
-        val answers = listOf("сказа́ть", "сде́лать")
-        val differences = listOf("де́лать is imperfective", "говори́ть is imperfective")
+        // T21-FIX-B (D90, Step A): the guided item takes the imperfective direction of the speaking pair, so it no longer repeats
+        // the check u12-i-aspect-1 (was сказа́ть with "де́лать is imperfective").
+        val answers = listOf("говори́ть", "сде́лать")
+        val differences = listOf("сде́лать is perfective", "говори́ть is imperfective")
         ids.forEachIndexed { index, id ->
             val item = pack.item(id)!!
             assertEquals(answers[index], item.answer)

@@ -28,7 +28,8 @@ class CurriculumDesignDiagnosticsTest {
         // T19c integration: 717 / 709 -> 723.
         // T14-A1 (D82a): 723 -> 740 required checks with dictation.
         // T21-FIX (D90): 740 -> 737 required checks.
-        assertEquals(737, report.counts["requiredChecks"])
+        // T21-FIX-B (D90, D97): 737 -> 736; T21-26 retires the required check u17-i-calendar-date-2.
+        assertEquals(736, report.counts["requiredChecks"])
         assertEquals("NEEDS_CORRECTION_OR_REVIEW", report.verdict)
         // T16d: the wiki emphasis left u14-st-teach-impersonal-2 (prep section 5), so the finding is gone (was assertTrue).
         assertFalse(report.signals.any { it.rule == "LEARNER_MARKUP" && "u14-st-teach-impersonal-2" in it.entityIds })

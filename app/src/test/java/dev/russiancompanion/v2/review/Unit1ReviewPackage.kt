@@ -361,8 +361,10 @@ internal val T21_FIX_B_GROUP_2_UNITS = setOf(16, 17, 19, 20)
 
 // T21-FIX (D90): T21-FIX-B Steps A-B change Unit 17 again (T21-31 feedback markers):
 // b3ea3733aa85dbc05e50c4882e547f5fd167cfce -> d3d1b2697a056cba424c24d32e4a46a87c09e77c.
-internal const val T21_FIX_B_STEP_B_CURRICULUM_COMMIT = "d3d1b2697a056cba424c24d32e4a46a87c09e77c"
-internal val T21_FIX_B_STEP_B_UNITS = setOf(17)
+// T21-FIX (D90): the Steps A-B fix pass changes Unit 12 (u12-g-aspect-0) and Unit 17 (quarter-hour remediation):
+// d3d1b2697a056cba424c24d32e4a46a87c09e77c -> 8692da59fe6d9a6f61fe184809ff59964b40232f.
+internal const val T21_FIX_B_STEP_B_CURRICULUM_COMMIT = "8692da59fe6d9a6f61fe184809ff59964b40232f"
+internal val T21_FIX_B_STEP_B_UNITS = setOf(12, 17)
 
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.

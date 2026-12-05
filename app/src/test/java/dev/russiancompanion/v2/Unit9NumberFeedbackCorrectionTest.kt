@@ -62,6 +62,9 @@ class Unit9NumberFeedbackCorrectionTest {
                     compose.onNodeWithTag("v2-option-${earlier.id}-${earlier.answer}").performScrollTo().performClick()
                 }
                 compose.waitForIdle()
+                // A check step shows one question at a time; the footer advances to the next question.
+                compose.onNodeWithTag("v2-session-continue").performClick()
+                compose.waitForIdle()
             }
             compose.onNodeWithTag("v2-option-${item.id}-три́дцать").performScrollTo().performClick()
             compose.onNodeWithTag("v2-item-feedback-${item.id}").performScrollTo().assertTextEquals("Not quite. Try again. ${item.feedback}")

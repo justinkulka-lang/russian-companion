@@ -45,7 +45,9 @@ class Unit17AgeCalendarInstructionTest {
     @Test fun newCoverageIsPendingAndSourceRelationshipsStillValidate() {
         val p = pack()
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u17-calendar-") }
-        assertEquals(203, records.size)
+        // T21-FIX-B (D90, D97): 203 -> 186; T21-26 retires u17-i-calendar-date-2 and T21-30 the three unplaced clock-question items, with
+        // their coverage records.
+        assertEquals(186, records.size)
         records.forEach { assertContentAuditResearch(it) }
         val v = V2Validator.validate(p)
         assertTrue(v.errors.joinToString("\n"), v.ok)
@@ -59,7 +61,8 @@ class Unit17AgeCalendarInstructionTest {
             assertEquals(count, teaches.size)
             val body = teaches.joinToString("\n") { it.body }
             p.items.filter { it.objectiveId == "obj-u17-$slug" }.forEach { item ->
-                val russianTarget = item.promptLetter!!.takeIf { text -> text.any { it.code in 0x0400..0x04ff } } ?: item.answer
+                // T21-FIX-B (D90, T21-25): a dropped typed cue falls back to the key, like an English cue.
+                val russianTarget = item.promptLetter?.takeIf { text -> text.any { it.code in 0x0400..0x04ff } } ?: item.answer
                 assertTrue("${item.id} missing target", body.contains(russianTarget))
                 assertTrue(item.feedback.contains(item.answer))
                 assertTrue(item.assessment!!.whyAnswerDemonstratesObjective.endsWith(item.feedback))
@@ -72,7 +75,8 @@ class Unit17AgeCalendarInstructionTest {
         assertTrue(quarter.contains("do not themselves distinguish evening from morning"))
         val date = p.unit(17)!!.sessions.first { it.id == "u17-s-calendar-date" }.steps.joinToString("\n") { it.body }
         assertTrue(date.contains("neuter ordinal"))
-        assertTrue(date.contains("15 May 1996"))
+        // T21-FIX-B (D90, D97): T21-26 removes the assembled date 15 May 1996 from the date teaching (was assertTrue).
+        assertFalse(date.contains("15 May 1996"))
         val production = p.unit(17)!!.sessions.first { it.id == "u17-s-clock-productive" }.steps.joinToString("\n") { it.body }
         // T17b: the A2-26 lint removes "does not demonstrate" commentary; the sweep instruction keeps production separate
         // (was contains("do not demonstrate independently producing")).

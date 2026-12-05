@@ -55,7 +55,9 @@ class Unit16InstrumentalInstructionTest {
     @Test fun newExplanationsHavePendingEvidenceAndNoAcceptance() {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u16-worked-") }
-        assertEquals(87, records.size)
+        // T21-FIX-B (D90, D97): 87 -> 85; T21-27 deletes the answer-selection sentences of inst-sg teach-3 and inst-pl teach-6, so their
+        // coverage records leave with them.
+        assertEquals(85, records.size)
         for (record in records) {
             assertEquals(IMPLEMENTED_PENDING_FINAL_AUDIT, record.reviewStatus)
             assertEquals(sha(record.shippedText), record.contentHash)
