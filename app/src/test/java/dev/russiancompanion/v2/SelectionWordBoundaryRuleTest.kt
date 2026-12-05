@@ -117,7 +117,9 @@ class SelectionWordBoundaryRuleTest {
         // AF-1b: 3330 -> 3338, including eight newly bound selections.
         // T21-FIX (D90) expectation change, old -> new: 3338 -> 3356; T21-FIX-A adds 17 frozen selection records (prov-t21a-) and
         // T21-FIX-B adds one (prov-t21b-u24-alternation-a-book). All are checked below; the historical subset excludes them.
-        assertEquals(3356, selections.size)
+        // T21-FIX (D90) expectation change, old -> new: 3356 -> 3362; T21-39 (D78a) records the six Unit 29 short-form
+        // selections for obj-u29-bookish-note (prov-t21b-u29-i-type-*), which hosts the typed recall. All are checked below.
+        assertEquals(3362, selections.size)
         // T19c integration: 2898 / 2866 -> 2892 in the retained subset.
         // T19f-2: 2892 -> 2894 after the same two selections.
         // T-VAL-1b-1 (D80): 2894 -> 3058 in the retained subset.

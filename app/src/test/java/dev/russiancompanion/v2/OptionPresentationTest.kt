@@ -52,7 +52,9 @@ class OptionPresentationTest {
         // T21-FIX (D90) expectation change, old -> new: 948 -> 942. T21-FIX-A retires the three Unit 7 checks and their guided
         // wording quiz (948 -> 946; the item-count pins elsewhere already moved); T21-FIX-B retires u17-i-calendar-date-2 (T21-26)
         // and u17-g-clock-0, u17-i-clock-1/2 (T21-30), all OWNER_ACCEPTED.
-        assertEquals(942, p.items.size)
+        // T21-FIX (D90, D99) expectation change, old -> new: 942 -> 938. Group 3 retires u29-i-punctuation-2 and
+        // u30-*-letter-names-0..2 (T21-30, OWNER_ACCEPTED); T21-39 replaces u29-i-type-0..8 one for one.
+        assertEquals(938, p.items.size)
         assertEquals(setOf("u4-g-present-говорить-я", "u4-g-present-видеть-я", "u4-g-present-писать-я", "u4-g-present-идти-я"),
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.
