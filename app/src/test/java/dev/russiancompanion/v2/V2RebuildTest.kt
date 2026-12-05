@@ -168,12 +168,25 @@ class V2RebuildTest {
         // T21-FIX (D90): two Unit 11 checks use the frozen infinitive in their prompts to preserve audio bindings.
         val unit11PromptCues = setOf("u11-i-type-byl", "u11-i-type-byla")
         val infinitive = pack.provenanceRecords.single { it.itemId == "prov-t16-u11-byt-accented" }.shippedText
+        // T21-FIX (D90, T21-25): typed checks whose cue repeated another check's key carry their meaning in the prompt.
+        val droppedCues = setOf("u17-i-type-pervyi", "u17-i-type-vtoroi", "u17-i-type-odin-chas", "u17-i-type-dva-chasa",
+            "u17-i-type-pyat-chasov", "u17-i-type-odin-god", "u17-i-type-dva-goda", "u17-i-type-pyat-let",
+            "u17-i-type-odna-minuta", "u17-i-type-dve-minuty", "u17-i-type-pyat-minut", "u18-i-type-naibolshii",
+            "u18-i-type-bolee", "u18-i-type-menee", "u18-i-type-apple", "u18-i-type-book", "u18-i-type-woman",
+            "u18-i-type-man", "u19-g-type-dolzhen", "u19-i-type-otgovorit", "u19-i-type-otgovarivat", "u19-i-type-spal-by",
+            "u19-i-type-spala-by", "u19-i-type-by-pospal", "u19-i-type-by-pospala", "u19-i-type-dolzhna",
+            "u19-i-type-dolzhno", "u19-i-type-dolzhny", "u20-g-type-nosit", "u20-g-type-vodit", "u20-i-type-nesti",
+            "u20-i-type-vesti", "u20-i-type-shel", "u20-i-type-idem", "u21-i-type-svoy", "u21-i-type-svoya",
+            "u21-i-type-svoyo", "u21-i-type-esli", "u21-i-type-chtoby", "u21-i-type-potomu-chto", "u21-i-type-khotya",
+            "u23-i-type-sixties", "u23-i-type-nineties", "u23-i-type-end-year", "u23-i-type-start-century",
+            "u23-i-type-middle-week", "u26-i-type-enclosure", "u26-i-type-closing", "u27-i-type-killed")
         fun hasCue(item: V2CheckItem): Boolean = when {
             item.kind == "TYPED_DICTATION" -> audio.dictation(item) != null
             item.id in unit11PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u11-past-be" ->
                 item.prompt.endsWith("$infinitive.") && item.answer !in item.prompt
             item.id in unit29PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u29-bookish-note" ->
                 item.prompt.isNotBlank()
+            item.id in droppedCues && item.kind == "TYPED_FORM" -> item.prompt.isNotBlank() && item.answer !in item.prompt
             else -> !item.promptLetter.isNullOrBlank()
         }
         val missingCues = pack.items.filterNot(::hasCue)

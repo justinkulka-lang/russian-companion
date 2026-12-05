@@ -349,12 +349,18 @@ internal const val T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT = "23da803ecb71301e81
 // Units 12–15 23da803ecb71301e8113740ab60b9957c76bedd0 -> e474e873eece373d1f654c5bfe9b8f3537405137.
 internal const val T21_FIX_A_FINAL_CURRICULUM_COMMIT = "e474e873eece373d1f654c5bfe9b8f3537405137"
 
+// T21-FIX (D90): T21-FIX-B Group 1 (D96a-c) changes Units 16-21, 23, 24, 26, 27 and 30.
+// Unit 27 d316f07b3852c265b500556028b396b72c80df01, the others 946059b4e78de171db4549130e2cce4a57d11917 -> 9895807336cae56e590f637a39602b452fd7eada.
+internal const val T21_FIX_B_GROUP_1_CURRICULUM_COMMIT = "9895807336cae56e590f637a39602b452fd7eada"
+internal val T21_FIX_B_GROUP_1_UNITS = setOf(16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 30)
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in 2..10 || unitNumber in 12..15) T21_FIX_A_FINAL_CURRICULUM_COMMIT
+    if (unitNumber in T21_FIX_B_GROUP_1_UNITS) T21_FIX_B_GROUP_1_CURRICULUM_COMMIT
+    else if (unitNumber in 2..10 || unitNumber in 12..15) T21_FIX_A_FINAL_CURRICULUM_COMMIT
     else if (unitNumber == 1) T21_FIX_A_UNITS_1_5_CURRICULUM_COMMIT
     else if (unitNumber == 11) T21_FIX_A_UNITS_11_15_CURRICULUM_COMMIT
     else if (unitNumber == 4 || unitNumber == 27) RA_FIX_LESSON_PROVENANCE_COMMIT

@@ -528,16 +528,19 @@ class Aud44CorrectionTest {
             // T14-A1 (D82a): c6184e1e -> f41a7c0c after required dictation.
             // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
             // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
-            16 to "44a5d6098fa2a091b0b36d27374afbfabfc2e06271b2c900839d9504b52bbeb7",
+            // T21-FIX (D90): 44a5d609 -> 3d578fe4 after the T21-FIX-B Unit 16-30 fixes.
+            16 to "3d578fe428d3c1eb04ba8c8850ee5bfa08c43f3a3b4840490731d0a84e7c8fb6",
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
             // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
-            18 to "a765929014046ede7e72fd6e12b18c6516eacd9b77ab8857358985b37bba7486",
+            // T21-FIX (D90): a7659290 -> 02ab798a after the T21-FIX-B Unit 16-30 fixes.
+            18 to "02ab798a0568666d1e2790810ca58df45191ed280a3f6c29ece5562980c74ebb",
             // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
             // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
             // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
             // RA-FIX A (D56f): 8c7f7f0a -> e8631146 after removing answer disclosure.
             // RA-FIX C (D87b): e8631146 -> 4c77cb28 because unit content binds the explicit-stress rule.
-            19 to "4c77cb28fd3f7118bf39541d5946eea152149f8ae6aeaf33fee372db527e93d9",
+            // T21-FIX (D90): 4c77cb28 -> 319bb20c after the T21-FIX-B Unit 16-30 fixes.
+            19 to "319bb20c624e464496ad06e63a205aea52850cf9a3c645dde0d698fcbc8ec460",
         )
     }
 }
