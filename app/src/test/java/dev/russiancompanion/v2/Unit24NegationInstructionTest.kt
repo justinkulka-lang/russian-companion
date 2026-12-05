@@ -58,7 +58,9 @@ class Unit24NegationInstructionTest {
         val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u24-instruction-") || it.itemId.startsWith("prov-ca-t18d-") }
         // T18d (D62): 119 -> 301 content-audit wording records after retiring unsupported material and covering the revised text.
         // T21-FIX (D90): 301 -> 296 after retiring five alternation wording records no longer shown (T21-34).
-        assertEquals(296,records.size);records.forEach { assertContentAuditResearch(it) }
+        // T21-FIX (D90, D100) expectation change, old -> new: 296 -> 292. The T21-FIX-B feedback rewrites of u24-g-placement-0
+        // and u24-g-context-subject-focus retire four old wording records no longer shown; u24-i-placement-2 stays as shipped (D100a).
+        assertEquals(292,records.size);records.forEach { assertContentAuditResearch(it) }
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok);assertEquals("DEVELOPMENT",p.unit(24)!!.installState)
     }
     @Test fun requiredRetrievalFollowsAllTeachingAndTypesOnlyFrozenSingleForms() {
