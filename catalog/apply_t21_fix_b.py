@@ -9,14 +9,17 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import json
 import re
 from copy import deepcopy  # noqa: E402
 
-from apply_t21_fix_a import ASSET, Packet, digest, normalized  # noqa: E402
+from apply_t21_fix_a import ASSET, Packet, digest, key_digest, normalized  # noqa: E402
 from curriculum_storage import dumps, loads  # noqa: E402
 
 FIRST, LAST = 16, 30
 CHECKS = ASSET.parents[5] / "catalog" / "content-checks.json"
+CITATIONS = ASSET.parents[5] / "app" / "src" / "test" / "resources" / "typed-key-citations.tsv"
+TYPED_ITEM_KINDS = {"TYPED_FORM", "TYPED_TRANSFORMATION", "TYPED_TRANSLATION", "TYPED_DICTATION"}
 CYRILLIC = re.compile("[\u0400-\u04ff]")
 # T21-25 (a): the English prompts of typed checks whose Russian cue repeated another check's key and is dropped.
 CUELESS_PROMPTS = {
@@ -377,6 +380,418 @@ class PacketB(Packet):
                 continue
             self.retire_record(identity)
 
+    # ---- Group 2: Units 16-20 (T21-26 to T21-31, T21-15 and T21-04) ------------------------------------------------
+    def step_objective(self, unit_number, step_id):
+        for objective in self.units[unit_number]["objectives"]:
+            if step_id in objective["instructionStepIds"] or step_id in (objective.get("practiceStepIds") or []):
+                return objective["id"]
+        for session in self.units[unit_number]["sessions"]:
+            if any(step["id"] == step_id for step in session["steps"]):
+                return session["objectiveIds"][0]
+        raise SystemExit(f"{step_id}: no objective")
+
+    def unit_rows(self, unit_number):
+        """Learner rows of a unit: its steps and the items of its objectives."""
+        objectives = {objective["id"] for objective in self.units[unit_number]["objectives"]}
+        steps = [(step, self.step_objective(unit_number, step["id"]))
+                 for session in self.units[unit_number]["sessions"] for step in session["steps"]]
+        items = [(item, item["objectiveId"]) for item in self.pack["items"] if item["objectiveId"] in objectives]
+        return steps + items
+
+    def revise_facts(self, row, objective, old, new):
+        facts = row.get("russianFactSources")
+        if not facts or not any(old in fact for fact in facts):
+            return
+        revised = {}
+        for fact, sources in facts.items():
+            if old in fact:
+                fact = " ".join(fact.replace(old, new).split())
+                if not re.search(r"\w", fact):
+                    continue
+                self.reworded[self.objectives[objective]["unitNumber"]][fact] = (None, objective)
+            revised[fact] = sources
+        self.set(row, "russianFacts", list(revised))
+        self.set(row, "russianFactSources", revised)
+
+    def drop_vanished_facts(self, row, removed):
+        """A fact marker taken out with removed wording no longer marks the row."""
+        facts = row.get("russianFactSources")
+        if not facts:
+            return
+        text = " ".join(str(row.get(name) or "") for name in ("body", "feedback", "prompt"))
+        kept = {fact: sources for fact, sources in facts.items() if fact in text or fact.strip() not in removed}
+        if kept != facts:
+            self.set(row, "russianFacts", list(kept))
+            self.set(row, "russianFactSources", kept)
+
+    def rewrite_unit(self, unit_number, old, new, required=True):
+        """Replace learner wording in every step and item of a unit, with the facts and assessment that repeat it."""
+        hits = 0
+        for row, objective in self.unit_rows(unit_number):
+            for name in ("body", "prompt", "promptLetter", "feedback", "note"):
+                if isinstance(row.get(name), str) and old in row[name]:
+                    self.copy(row, name, row[name].replace(old, new), objective)
+                    hits += 1
+            if row.get("distractorRationales") and any(old in text for text in row["distractorRationales"]):
+                self.copy(row, "distractorRationales", [text.replace(old, new) for text in row["distractorRationales"]], objective)
+                hits += 1
+            if row.get("assessment"):
+                self.patch_claim_markers(row, objective, [(old, new)])
+            self.revise_facts(row, objective, old, new)
+            self.drop_vanished_facts(row, old)
+        if required and not hits:
+            raise SystemExit(f"Unit {unit_number}: {old!r} not found")
+
+    def delete_sentence(self, unit_number, sentence):
+        for old in (" " + sentence, sentence + " ", "\n\n" + sentence, sentence):
+            if any(old in (row.get(name) or "") for row, _ in self.unit_rows(unit_number) for name in ("body", "feedback")):
+                self.rewrite_unit(unit_number, old, "")
+                return
+        raise SystemExit(f"Unit {unit_number}: sentence not found: {sentence!r}")
+
+    def referenced(self, identity):
+        text = json.dumps([row for row in self.pack["items"]] + [unit for unit in self.pack["units"]]
+                          + [record for record in self.pack["provenanceRecords"] if record["itemId"] != identity]
+                          + self.pack["contentChecks"] + self.pack["examples"], ensure_ascii=False)
+        return f'"{identity}"' in text
+
+    def retire_item(self, identity, unpin=False):
+        """Remove a check or guided item, its placements and the provenance that existed only for it (D78a)."""
+        item = self.items.pop(identity)
+        self.pack["items"].remove(item)
+        self.retired.add(identity)
+        for unit in self.units.values():
+            for objective in unit["objectives"]:
+                if identity in objective["checkItemIds"]:
+                    self.set(objective, "checkItemIds", [i for i in objective["checkItemIds"] if i != identity])
+            for session in unit["sessions"]:
+                for step in session["steps"]:
+                    if identity in (step.get("itemIds") or []):
+                        self.set(step, "itemIds", [i for i in step["itemIds"] if i != identity])
+        for check in self.pack["contentChecks"]:
+            if any(pin["id"] == identity for pin in check["items"]):
+                if not unpin:
+                    raise SystemExit(f"{identity} has a content-check pin")
+                self.set(check, "items", [pin for pin in check["items"] if pin["id"] != identity])
+        for record in list(self.records):
+            if (f"-{identity}-" in record or record.endswith(f"-{identity}")) and not self.referenced(record):
+                self.retire_record(record)
+
+    def fix_units_16_20(self):
+        # T21-26 (D89b): the assembled date leaves the pack; 28 августа 2017 г. stays.
+        self.retire_item("u17-i-calendar-date-2")
+        self.delete_sentence(17, "15 мая 1996 г. means 15 May 1996.")
+        # T21-27: teaching no longer scripts the answer of a later check ("for X select Y").
+        scripted = re.compile(r"\b[Ff]or\b[^.]*\b(?:select|choose)\b")
+        for unit_number in (16, 17):
+            sentences = []
+            for session in self.units[unit_number]["sessions"]:
+                for step in session["steps"]:
+                    if step["kind"] in ("TEACH", "REMEDIATE"):
+                        sentences += [s for s in re.split(r"(?<=[.!?])\s+|\n+", step["body"]) if scripted.search(s)]
+            for sentence in dict.fromkeys(sentences):
+                self.delete_sentence(unit_number, sentence)
+        # T21-28: each quarter-hour example sits on the step that discusses it.
+        attach = {2: [0, 4], 3: [1, 5], 4: [2, 6], 5: [3, 7], 1: []}
+        for number, examples in attach.items():
+            step = self.steps[f"u17-st-teach-quarter-hour-{number}"]
+            self.set(step, "exampleIds", [f"ex-u17-quarter-hour-{n}" for n in examples] or None)
+            if step["exampleIds"] is None:
+                step.pop("exampleIds")
+        # T21-30: the three unplaced clock-question items are unreachable and uncounted.
+        for identity in ("u17-g-clock-0", "u17-i-clock-1", "u17-i-clock-2"):
+            self.retire_item(identity)
+        # T21-31: plain-English cues and feedback instead of raw source fragments.
+        plain = {
+            "u17-g-clock-productive-0": "в пятнадцать минут второго states the minutes into the hour in progress. In Russian we can state the"
+                                        " number of minutes into the hour which is in progress.",
+            "u17-i-clock-productive-1": "без двадцати пяти два counts the minutes remaining before two. This is used after the half hour.",
+            "u17-i-clock-productive-2": "в двенадцать часов десять минут reads the hours and minutes off the dial. This option is always"
+                                        " available.",
+        }
+        for identity, feedback in plain.items():
+            item = self.items[identity]
+            old = item["feedback"]
+            self.copy(item, "feedback", feedback, item["objectiveId"])
+            self.patch_claim_markers(item, item["objectiveId"], [(old, feedback)])
+            self.set(item, "assessment", dict(item["assessment"], whyAnswerDemonstratesObjective=feedback))
+        date = self.items["u17-i-calendar-date-1"]
+        self.copy(date, "prompt", "Which English description fits the shown date: month as a word, or figures only?", date["objectiveId"])
+        # T21-15 (extended): glosses give the meaning, not a label.
+        glosses = {
+            "ex-u17-ordinals-0": "first (ordinal number)", "ex-u17-ordinals-1": "second (ordinal number)",
+            "ex-u17-ordinals-2": "third (ordinal number)",
+            "ex-u19-conditional-0": "I would sleep (a male speaker)", "ex-u19-conditional-1": "I would sleep (a female speaker)",
+            "ex-u19-conditional-3": "I would like to sleep (a female speaker)",
+            "ex-u20-motion-4": "He set off for a friend's place (the beginning of a movement)",
+        }
+        for identity, note in glosses.items():
+            example = self.examples[identity]
+            self.copy(example, "note", note, example["objectiveId"])
+        # T21-04 (extended): reviewer voice leaves the learner text.
+        self.delete_sentence(16, "Review the verb meanings above before retrying.")
+        self.delete_sentence(16, "The second form means remain.")
+        self.delete_sentence(20, "There is no additional relative clause in this displayed sentence.")
+        self.delete_sentence(20, "The displayed sentence supplies no additional relative clause.")
+        self.rewrite_unit(20, "; do not substitute a translation of a different example.", ".")
+        self.restructure_unit20()
+
+    def restructure_unit20(self):
+        """T21-29: two teaching sessions, then the book session, then the checks; the forms step is a list."""
+        forms = self.steps["u20-st-teach-forms"]
+        old_facts = self.steps["u20-st-rem-motion"]["russianFactSources"]
+        lines = {
+            "Partners, unidirectional and multidirectional: идти́ and ходи́ть, е́хать and е́здить, нести́ and носи́ть,"
+            " вести́ and води́ть, везти́ and вози́ть.":
+                ["Each unidirectional verb has a multidirectional partner: идти́ and ходи́ть, е́хать and е́здить,"
+                 " нести́ and носи́ть, вести́ and води́ть, везти́ and вози́ть."],
+            "Masculine past forms: шёл from идти́, пошёл from пойти́, отошёл from отойти́, ездил from е́здить.":
+                ["Past forms agree with the subject: шёл is the masculine past form of идти́, пошёл of пойти́, and отошёл of"
+                 " отойти́.", "ездил is the masculine past form of е́здить."],
+            "Present forms: идём is the we form of идти́, ходит the he or she form of ходи́ть.":
+                ["Present forms agree with the subject's person and number: идём is the we form of идти́, and ходит is the"
+                 " he or she form of ходи́ть."],
+            "They forms of flying: летят is unidirectional, летают multidirectional.":
+                ["For flying, летят is the unidirectional they form and летают the multidirectional they form."],
+        }
+        examples = "Мы идём в библиотеку. Птицы летят на юг. Ребёнок ходит шесть месяцев. В прошлом году я ездил в Россию."
+        if examples not in forms["body"]:
+            raise SystemExit("u20-st-teach-forms changed")
+        body = "\n".join(lines) + "\n" + examples
+        objective = "obj-u20-motion"
+        additions = {}
+        for line, sources in lines.items():
+            additions[line] = list(dict.fromkeys(s for fact in sources for s in old_facts[fact]))
+        self.copy(forms, "body", body, objective)
+        rem = self.steps["u20-st-rem-motion"]
+        session = self.sessions["u20-s-motion"]
+        teaching = [step for step in session["steps"] if step["kind"] == "TEACH"]
+        self.copy(rem, "body", "\n\n".join(step["body"] for step in teaching), objective)
+        facts = {fact: sources for fact, sources in old_facts.items()
+                 if fact not in {s for group in lines.values() for s in group}}
+        self.set(rem, "russianFacts", list(facts))
+        self.set(rem, "russianFactSources", facts)
+        self.add_frozen_facts(rem, objective, additions)
+        unit = self.units[20]
+        first = [step for step in session["steps"] if step["id"] != "u20-st-teach-forms" and step["kind"] == "TEACH"]
+        rest = [forms] + [step for step in session["steps"] if step["kind"] != "TEACH"]
+        self.set(session, "steps", first)
+        self.set(session, "title", "Motion meanings and directionality")
+        second = {"id": "u20-s-forms", "title": "Motion verb partners and forms", "estimatedMinutes": 8,
+                  "objectiveIds": [objective], "steps": rest}
+        sessions = [s for s in unit["sessions"] if s["id"] != "u20-s-book"]
+        index = next(i for i, s in enumerate(sessions) if s["id"] == "u20-s-motion")
+        sessions.insert(index + 1, second)
+        checks = next(i for i, s in enumerate(sessions) if s["id"] == "u20-s-checks")
+        sessions.insert(checks, self.sessions["u20-s-book"])
+        self.set(unit, "sessions", sessions)
+        self.sessions["u20-s-forms"] = second
+
+    # ---- Group 3: Units 21-30 ----------------------------------------------------------------------------------------
+    def set_check_ids(self, objective, ids):
+        """An objective's check list and the content-check pin that repeats it (D56f)."""
+        old = objective["checkItemIds"]
+        self.set(objective, "checkItemIds", list(ids))
+        for check in self.pack["contentChecks"]:
+            for pin in check["objectives"]:
+                if pin["id"] == objective["id"] and pin.get("checkItemIds") == old:
+                    self.set(pin, "checkItemIds", list(ids))
+
+    def rebuild_remediation(self, session_id):
+        session = self.sessions[session_id]
+        teaching = [step for step in session["steps"] if step["kind"] == "TEACH"]
+        for rem in [step for step in session["steps"] if step["kind"] == "REMEDIATE"]:
+            objective = session["objectiveIds"][0]
+            self.copy(rem, "body", "\n\n".join(step["body"] for step in teaching), objective)
+            examples = list(dict.fromkeys(e for step in teaching for e in step.get("exampleIds") or []))
+            self.set(rem, "exampleIds", examples)
+            facts = rem.get("russianFactSources")
+            if facts:
+                kept = {fact: sources for fact, sources in facts.items() if fact in rem["body"]}
+                self.set(rem, "russianFacts", list(kept))
+                self.set(rem, "russianFactSources", kept)
+
+    def remove_step(self, step_id):
+        for unit in self.units.values():
+            for session in unit["sessions"]:
+                if any(step["id"] == step_id for step in session["steps"]):
+                    self.set(session, "steps", [step for step in session["steps"] if step["id"] != step_id])
+            for objective in unit["objectives"]:
+                for name in ("instructionStepIds", "practiceStepIds"):
+                    if step_id in (objective.get(name) or []):
+                        self.set(objective, name, [s for s in objective[name] if s != step_id])
+        self.steps.pop(step_id)
+        self.retired.add(step_id)
+
+    def unit29_typed_forms(self):
+        """T21-39: Unit 29's typed checks recall Unit 29's own shipped forms, cued by an English description."""
+        forms = [
+            ("chitayushchaya", "obj-u29-active", "Type the present active participle of reading, feminine singular.", "чита́ющая",
+             "reading (present active, feminine singular)"),
+            ("chitavshaya", "obj-u29-active", "Type the past active participle of reading, feminine singular.", "чита́вшая",
+             "who was reading (past active, feminine singular)"),
+            ("zhivushchie", "obj-u29-active", "Type the present active participle of living, plural.", "живу́щие",
+             "living (present active, plural)"),
+            ("novyi", "obj-u29-short-adjective", "Type the long form of new, masculine singular.", "но́вый",
+             "new (long form, masculine singular)"),
+            ("nov", "obj-u29-short-adjective", "Type the short form of new, masculine singular.", "нов",
+             "new (short form, masculine singular)"),
+            ("nova", "obj-u29-short-adjective", "Type the short form of new, feminine singular.", "нова́",
+             "new (short form, feminine singular)"),
+            ("novo", "obj-u29-short-adjective", "Type the short form of new, neuter singular.", "но́во",
+             "new (short form, neuter singular)"),
+            ("novy", "obj-u29-short-adjective", "Type the short form of new, plural.", "новы́", "new (short form, plural)"),
+            ("bezh", "obj-u29-short-adjective", "Type the invariant adjective that means beige.", "беж", "beige (invariant)"),
+        ]
+        template = self.items["u29-i-type-0"]
+        created = []
+        for slug, objective, prompt, key, _ in forms:
+            citation = next(r for r in self.records.values() if r["shippedText"] == key and r["unitNumber"] == 29
+                            and r["objectiveId"] == objective and r["sourceId"] != "src-content-audit-research"
+                            and r["itemId"].startswith("prov-ex-") or r["shippedText"] == key and r["unitNumber"] == 29
+                            and r["itemId"].startswith("prov-u29-adjective-native-"))
+            item = deepcopy(template)
+            identity = f"u29-i-type-{slug}"
+            item.update(id=identity, prompt=prompt, answer=key, objectiveId=objective, sourceId=citation["sourceId"],
+                        keyCitation=citation["itemId"])
+            item["typedAnswerKey"] = dict(template["typedAnswerKey"], id=f"key-{identity}", version=1, acceptedAnswers=[key])
+            item["typedAnswerKey"]["review"] = dict(template["typedAnswerKey"]["review"])
+            item["typedAnswerKey"]["review"]["reviewedDigest"] = key_digest(item["typedAnswerKey"])
+            self.add_item(item)
+            created.append(item)
+            self.reworded[29][prompt] = (None, objective)
+        for objective_id in ("obj-u29-active", "obj-u29-short-adjective"):
+            objective = self.objectives[objective_id]
+            new = [item["id"] for item in created if item["objectiveId"] == objective_id]
+            self.set_check_ids(objective, new + objective["checkItemIds"])
+        old = [f"u29-i-type-{n}" for n in range(9)]
+        bookish = self.objectives["obj-u29-bookish-note"]
+        self.set_check_ids(bookish, [i for i in bookish["checkItemIds"] if i not in old])
+        self.set(self.steps["u29-st-check-typed"], "itemIds", [item["id"] for item in created])
+        for identity in old:
+            self.retire_item(identity)
+        self.remove_step("u29-st-teach-recall")
+        self.rebuild_remediation("u29-s-bookish-note")
+        binder = self.units[29]["binderTask"]
+        model = "\n".join(f"{key} — {gloss}" for _, _, _, key, gloss in forms)
+        self.set(binder, "modelAnswer", model)
+        for line in model.split("\n"):
+            self.reworded[29][line] = (None, "obj-u29-short-adjective")
+        self.typed_citations = getattr(self, "typed_citations", {})
+        for item in created:
+            self.typed_citations[item["id"]] = item
+        self.typed_retired = getattr(self, "typed_retired", set()) | set(old)
+
+    def fix_units_21_30_part1(self):
+        # T21-35: the duplicate placement check leaves Unit 24.
+        self.retire_item("u24-i-placement-2")
+        # T21-38: capitalisation is not the construct (the typed scorer already ignores first-letter case).
+        for identity, cue in (("u25-i-type-polite-apology", "excuse me in polite or plural address"),
+                              ("u25-i-type-familiar-apology", "excuse me in familiar singular address")):
+            item = self.items[identity]
+            self.copy(item, "promptLetter", cue, item["objectiveId"])
+        self.unit29_typed_forms()
+        # T21-41: the tautological register checks leave Unit 29; the teaching and guided item stay.
+        register = self.objectives["obj-u29-register"]
+        for identity in list(register["checkItemIds"]):
+            self.retire_item(identity)
+        self.remove_step("u29-register-check")
+
+    def retire_example(self, identity):
+        example = self.examples.pop(identity)
+        self.pack["examples"].remove(example)
+        self.retired.add(identity)
+        for step in self.steps.values():
+            if identity in (step.get("exampleIds") or []):
+                self.set(step, "exampleIds", [e for e in step["exampleIds"] if e != identity])
+        for record in list(self.records):
+            if record.startswith(f"prov-{identity}-") and not self.referenced(record):
+                self.retire_record(record)
+
+    def drop_option(self, identity, option):
+        """Make a closed item binary by removing one untaught distractor and its evidence."""
+        item = self.items[identity]
+        index = item["options"].index(option)
+        a = item["assessment"]
+        source = a["distractorSourceIds"][index]
+        objective = item["objectiveId"]
+        self.copy(item, "options", [o for i, o in enumerate(item["options"]) if i != index], objective)
+        self.copy(item, "distractorRationales", [r for i, r in enumerate(item["distractorRationales"]) if i != index], objective)
+        updated = dict(a)
+        for name in ("distractorSourceIds", "contrastMembers", "distractorDifference"):
+            if isinstance(a.get(name), list) and len(a[name]) > index:
+                updated[name] = [v for i, v in enumerate(a[name]) if i != index]
+        if source and source in a.get("relationParticipantIds", []):
+            updated["relationParticipantIds"] = [p for p in a["relationParticipantIds"] if p != source]
+        self.set(item, "assessment", updated)
+        for check in self.pack["contentChecks"]:
+            for pin in check["items"]:
+                if pin["id"] == identity and pin.get("options"):
+                    self.set(pin, "options", [o for o in pin["options"] if o != option])
+
+    def fix_units_21_30_part2(self):
+        # T21-30 (extended): unplaced items of optional objectives are unreachable and uncounted.
+        for identity in ("u24-g-word-order-contrast-0", "u29-g-short-adjective-0", "u29-i-short-adjective-1",
+                         "u29-i-short-adjective-2", "u29-i-punctuation-2", "u30-g-letter-names-0", "u30-i-letter-names-1",
+                         "u30-i-letter-names-2", "u30-g-abbrev-examples-0", "u30-i-abbrev-examples-1",
+                         "u30-i-abbrev-examples-2"):
+            self.retire_item(identity, unpin=identity == "u24-g-word-order-contrast-0")
+        # T21-40: the copied punctuation steps and their duplicate examples leave; the checks become binary.
+        for step_id in ("u29-st-teach-punctuation-3", "u29-st-teach-punctuation-4"):
+            self.remove_step(step_id)
+        for example in ("ex-u29-punctuation-context-pronoun", "ex-u29-punctuation-context-cause",
+                        "ex-u29-punctuation-context-after", "ex-u29-punctuation-context-terminal"):
+            self.retire_example(example)
+        self.rebuild_remediation("u29-s-punctuation")
+        self.drop_option("u29-g-punctuation-0", "кроме тех случаев")
+        self.drop_option("u29-i-punctuation-1", "запятая ставится только перед причастным оборотом")
+        # T21-32 (extended): the punctuation feedback no longer repeats its key.
+        for identity in ("u29-g-punctuation-0", "u29-i-punctuation-1"):
+            item = self.items[identity]
+            tail = f" The matching phrase is {item['answer']}. {item['answer']}."
+            if item["feedback"].endswith(tail):
+                new = item["feedback"][:-len(tail)] + f" The matching phrase is {item['answer']}."
+                old = item["feedback"]
+                self.copy(item, "feedback", new, item["objectiveId"])
+                self.patch_claim_markers(item, item["objectiveId"], [(old, new)])
+
+
+def refresh_capability_spans(packet, baseline_bodies):
+    """Corrected-intake spans repeat the learner teaching bodies; they follow the revised bodies (as in T17e and T17g)."""
+    changed = sorted(((old, packet.steps[sid]["body"]) for sid, old in baseline_bodies.items()
+                      if sid in packet.steps and packet.steps[sid]["body"] != old), key=lambda pair: -len(pair[0]))
+    for cap in packet.pack["sourceCapabilities"]:
+        span = cap["exactSpan"]
+        if not cap["sourceRecordId"].startswith("ca-corrected-capability:"):
+            continue
+        for old, new in changed:
+            span = span.replace(old, new)
+        if span != cap["exactSpan"]:
+            before = cap["sourceHash"]
+            for record in packet.records.values():  # the frozen host records carry the same span
+                if record["sourceRecordId"] == cap["sourceRecordId"] and record["sourceHash"] == before:
+                    record["originalSourceText"], record["sourceHash"] = span, digest(span)
+                    revised = dict(changed).get(record["shippedText"])
+                    if revised is not None:
+                        record["shippedText"], record["contentHash"] = revised, digest(revised)
+            cap["exactSpan"], cap["sourceHash"] = span, digest(span)
+            print(f"CAPABILITY {cap['id']} {before} -> {cap['sourceHash']}")
+
+
+def write_typed_citations(pack):
+    """D56f: the pinned (item, prompt, key, citation) tuples follow the typed items."""
+    records = {record["itemId"]: record for record in pack["provenanceRecords"]}
+    clean = lambda text: text.replace("\t", " ").replace("\n", "\\n")
+    rows = ["item\tprompt\tkey\tcitation\tsourceId\tsourceRecordId"]
+    for item in pack["items"]:
+        if item["kind"] not in TYPED_ITEM_KINDS:
+            continue
+        for text, citation in [(item["answer"], item["keyCitation"])] + list((item.get("acceptedAnswerCitations") or {}).items()):
+            record = records[citation]
+            rows.append("\t".join(clean(v) for v in (item["id"], item["prompt"], text, record["itemId"], record["sourceId"],
+                                                       record["sourceRecordId"])))
+    CITATIONS.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -384,13 +799,18 @@ def main():
     old = ASSET.read_text(encoding="utf-8")
     packet = PacketB(loads(old))
     baseline = learner_strings(packet.pack)
+    baseline_bodies = {identity: step["body"] for identity, step in packet.steps.items()}
     packet.fix_duplicated_guided_items()
     packet.fix_stress_cycle()
+    packet.fix_units_16_20()
+    # GROUP3 packet.fix_units_21_30_part1()
+    # GROUP3 packet.fix_units_21_30_part2()
     packet.separate_unit30_typed_checks()
     for unit in range(FIRST, LAST + 1):
         packet.drop_decorative_typed_cues(unit)
         packet.reorder_check_steps(unit)
         packet.order_single_step(unit)
+    refresh_capability_spans(packet, baseline_bodies)
     packet.cover_wording()
     packet.retire_unshown_coverage(baseline)
     new = dumps(packet.pack)
@@ -400,6 +820,7 @@ def main():
     ASSET.write_text(new, encoding="utf-8")
     import json  # D56f: the catalog copy of the content checks is regenerated from the pack
     CHECKS.write_text(json.dumps(packet.pack["contentChecks"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_typed_citations(packet.pack)
     for identity in sorted(packet.updated):
         print(f"Updated {identity}")
     for identity in sorted(packet.retired):
