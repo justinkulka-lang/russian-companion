@@ -68,7 +68,8 @@ class Aud44CorrectionTest {
                 it.objectiveId == "obj-u7-adverb" && it.originalSourceText.contains("most adverbs are formed")
             },
         )
-        assertTrue(lesson.contains("the correspondence is not a universal generator"))
+        // T21-FIX (D90): T21-FIX-A reworded the Unit 7 manner teaching ("not a universal generator" -> lexical pairs).
+        assertTrue(lesson.contains("rather than applying an unrestricted generator"))
     }
 
     @Test
