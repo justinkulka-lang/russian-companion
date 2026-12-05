@@ -137,12 +137,15 @@ internal object V2AssessmentDiagnostics {
         }
     }
 
-    /** V2Validator applies the packet-A rules to Units 1–15 through this diagnostics entry point. */
+    /**
+     * V2Validator applies the packet rules through this diagnostics entry point. T21-FIX-B Group 4 (D90, D100f): enforced
+     * in Units 1–30 (was Units 1–15); only the four D96c sequence exemptions are accepted.
+     */
     fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> =
         sameScreenAndTeachingDisclosures(pack) + enforcedPacketRules(pack)
 
     fun enforcedPacketRules(pack: V2CurriculumPack): List<V2DesignSignal> =
-        packetRules(pack).filter { (it.unit ?: 0) in 1..15 }.filterNot(::sequenceExempt)
+        packetRules(pack).filter { (it.unit ?: 0) in 1..30 }.filterNot(::sequenceExempt)
 
     /**
      * T21-FIX-B (owner decision D96c): the only rule-(1) findings the owner accepted. Each is a unit-test-plan finding

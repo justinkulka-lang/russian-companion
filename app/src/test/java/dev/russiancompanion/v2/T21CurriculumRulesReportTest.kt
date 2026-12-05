@@ -40,11 +40,21 @@ class T21CurriculumRulesReportTest {
         }
     }
 
-    @Test fun phaseAEnforcesZeroFindingsInUnitsOneThroughFifteen() {
+    // T21-FIX-B Group 4 (D90, D100f) expectation change: enforcement covers Units 1–30 (was 1–15). Every unit has zero
+    // findings for the three rules except the four D96c sequence exemptions.
+    @Test fun enforcesZeroFindingsInEveryUnitExceptTheFourExemptions() {
         val signals = V2AssessmentDiagnostics.packetRules(pack)
-        assertTrue(signals.any { (it.unit ?: 0) in 16..30 })
-        val early = signals.filter { (it.unit ?: 0) in 1..15 }
-        assertEquals(early.toString(), 0, early.size)
+        val exempt = V2AssessmentDiagnostics.SEQUENCE_EXEMPTIONS
+        for (unit in 1..30) {
+            val findings = signals.filter { it.unit == unit }
+            val expected = exempt.keys.filter { id -> pack.items.single { it.id == id }.objectiveId.startsWith("obj-u$unit-") }
+            assertEquals("unit $unit: $findings", expected.size, findings.size)
+            assertTrue("unit $unit: $findings", findings.all {
+                it.rule == V2AssessmentDiagnostics.SEQUENCE_DISCLOSURE && it.entityIds.size == 1 &&
+                    exempt[it.entityIds.single()] == it.field
+            })
+        }
+        assertEquals(4, signals.size)
         assertEquals(0, V2AssessmentDiagnostics.enforcedPacketRules(pack).size)
     }
 
