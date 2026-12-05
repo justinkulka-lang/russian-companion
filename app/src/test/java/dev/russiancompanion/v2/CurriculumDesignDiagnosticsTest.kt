@@ -23,7 +23,9 @@ class CurriculumDesignDiagnosticsTest {
         // T21-FIX (D90): 948 -> 950 after adding guided print practice and typed prepositional production.
         // T21-FIX (D90): 950 -> 946 after retiring the three Unit 7 checks and their guided wording quiz.
         // T21-FIX (D90, D97d): 946 -> 942 after T21-26 and T21-30 retire four Unit 17 items (OWNER_ACCEPTED).
-        assertEquals(942, report.counts["items"])
+        // T21-FIX (D90, D99) expectation change: 942 -> 938 after Group 3 retires u29-i-punctuation-2 and u30-*-letter-names-0..2
+        // (T21-30); u29-i-type-0..8 are replaced one for one (T21-39) and u24-i-placement-2 stays, reworked (D99).
+        assertEquals(938, report.counts["items"])
         assertEquals(30, report.counts["units"])
         // T19c integration: 717 / 709 -> 723.
         // T14-A1 (D82a): 723 -> 740 required checks with dictation.

@@ -220,7 +220,9 @@ class EnglishProvenanceRulingTest {
     @Test
     fun optionalReferenceItemMarkerStillNeedsSource() {
         val pack = pack()
-        val item = pack.items.first { it.id == "u30-i-letter-names-1" }
+        // T21-FIX (D90, D99) expectation change: T21-30 retires u30-i-letter-names-1, so the fixture moves to the live
+        // optional reference item u30-i-abbrev-examples-1; the rule under test is unchanged.
+        val item = pack.items.first { it.id == "u30-i-abbrev-examples-1" }
         val sentence = "Consider this assertion before continuing."
         assertTrue(V2Validator.englishProvenanceHosts(pack).none { it.ownerId == item.id })
         val changed = pack.copy(items = pack.items.map {

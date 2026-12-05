@@ -723,8 +723,8 @@ class PacketB(Packet):
         self.set(item, "russianFactSources", {feedback: ["prov-ex-u12-aspect-0-ru"], rationale: ["prov-ex-u12-aspect-0-ru"]})
 
     def fix_units_21_30_part1(self):
-        # T21-35: the duplicate placement check leaves Unit 24.
-        self.retire_item("u24-i-placement-2")
+        # T21-35 (D99): the duplicate placement check is reworked into the reverse direction.
+        self.reverse_placement_check()
         # T21-38: capitalisation is not the construct (the typed scorer already ignores first-letter case).
         for identity, cue in (("u25-i-type-polite-apology", "excuse me in polite or plural address"),
                               ("u25-i-type-familiar-apology", "excuse me in familiar singular address")):
@@ -733,6 +733,30 @@ class PacketB(Packet):
         self.unit29_typed_forms()
         # T21-41 is BLOCKED (reported): retiring the register checks leaves obj-u29-register without the independent
         # checks that Unit 29 content-completeness requires; the validator rule is not weakened.
+
+    def reverse_placement_check(self):
+        """T21-35 as amended by D99: the duplicate placement check asks in the reverse direction, with no cue, and runs
+        before u24-i-placement-1. Options are the two shipped Unit 24 sentences; explanations reuse the placement teaching."""
+        identity, contrasted, plain = "u24-i-placement-2", "Не мне холодно.", "Мне не холодно."
+        prompt = "Which sentence means that it is not the speaker who is cold?"
+        self.rule_cue_guided(
+            identity, prompt, prompt, [contrasted, plain],
+            f"{contrasted} — It is not to me that it is cold. Here the experiencer is contrasted.",
+            [f"{plain} — To me it is not cold. This is negation of the cold state for the experiencer."],
+            self.items["u24-i-placement-1"]["assessment"]["responseKind"], self.existing_sources(identity))
+        item = self.items[identity]
+        item["promptLetter"] = None
+        self.set(item, "assessment", dict(item["assessment"], independent=True))
+        for step in self.steps.values():
+            ids = step.get("itemIds") or []
+            if identity in ids and "u24-i-placement-1" in ids:
+                rest = [i for i in ids if i != identity]
+                rest.insert(rest.index("u24-i-placement-1"), identity)
+                self.set(step, "itemIds", rest)
+        objective = self.objectives[item["objectiveId"]]
+        ids = [i for i in objective["checkItemIds"] if i != identity]
+        ids.insert(ids.index("u24-i-placement-1"), identity)
+        self.set_check_ids(objective, ids)
 
     def retire_example(self, identity):
         example = self.examples.pop(identity)
