@@ -62,7 +62,9 @@ class OptionPresentationTest {
             // AF-1b / FS05: the Unit 27 policy check left this part of the corpus, moving the offset 597 -> 596.
             // AF-2 / FS19: retiring two dictionary controls moves the same guided fixture 596 -> 594.
             // T21-FIX (D90): T21-FIX-A retirements and inserted items before the fixture move it 594 -> 586.
-            p.items.drop(586).take(4).map { it.id }.toSet())
+            // T21-FIX (D90, D99) expectation change, old -> new: 586 -> 582. The T21-26/T21-30 Unit 17 retirements and the
+            // Group 3 retirements (u29-i-punctuation-2, u30-*-letter-names-0..2) all sit before the fixture; item order is unchanged.
+            p.items.drop(582).take(4).map { it.id }.toSet())
         // T17f expectation change: 558 -> 557. u17-i-age-2, which led with its answer, is a typed check with no options (CC028,
         // D50c/D50f); the item count is unchanged.
         // T19d: 546 -> 542 after four Unit 29 punctuation items left the corpus.
