@@ -501,20 +501,25 @@ class PacketB(Packet):
         # T21-30: the three unplaced clock-question items are unreachable and uncounted.
         for identity in ("u17-g-clock-0", "u17-i-clock-1", "u17-i-clock-2"):
             self.retire_item(identity)
-        # T21-31: plain-English cues and feedback instead of raw source fragments.
-        plain = {
-            "u17-g-clock-productive-0": "в пятнадцать минут второго states the minutes into the hour in progress. In Russian we can state the"
-                                        " number of minutes into the hour which is in progress.",
-            "u17-i-clock-productive-1": "без двадцати пяти два counts the minutes remaining before two. This is used after the half hour.",
-            "u17-i-clock-productive-2": "в двенадцать часов десять минут reads the hours and minutes off the dial. This option is always"
-                                        " available.",
-        }
-        for identity, feedback in plain.items():
+        # T21-31 (D97b): the feedback no longer splices the raw cue onto a lower-case "corresponds to <key>." The marked
+        # sentence is re-worded as a plain sentence that keeps its frozen sources ("The matching expression is <key>."); the cue
+        # sentence and the reviewed instruction stay, so no new fact is added. The unchanged cues keep their capability chains.
+        distinguish = "Distinguish elapsed minutes in the current hour, minutes remaining and reading the dial numbers."
+        for identity in ("u17-g-clock-productive-0", "u17-i-clock-productive-1", "u17-i-clock-productive-2"):
             item = self.items[identity]
             old = item["feedback"]
+            cue, key = item["promptLetter"], item["answer"]
+            spliced, plain = f"corresponds to {key}.", f"The matching expression is {key}."
+            if old != f"{cue} {spliced} {distinguish}" or spliced not in item["russianFactSources"] or cue not in item["russianFacts"]:
+                raise SystemExit(f"{identity}: feedback or markers changed")
+            feedback = f"{cue} {plain} {distinguish}"
+            facts = {(plain if fact == spliced else fact): sources for fact, sources in item["russianFactSources"].items()}
             self.copy(item, "feedback", feedback, item["objectiveId"])
             self.patch_claim_markers(item, item["objectiveId"], [(old, feedback)])
             self.set(item, "assessment", dict(item["assessment"], whyAnswerDemonstratesObjective=feedback))
+            self.set(item, "russianFacts", list(facts))
+            self.set(item, "russianFactSources", facts)
+            self.reworded[17][plain] = (spliced, item["objectiveId"])  # the re-worded marker gets its wording coverage
         date = self.items["u17-i-calendar-date-1"]
         self.copy(date, "prompt", "Which English description fits the shown date: month as a word, or figures only?", date["objectiveId"])
         # T21-15 (extended): glosses give the meaning, not a label.
