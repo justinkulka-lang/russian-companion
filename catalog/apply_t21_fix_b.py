@@ -937,8 +937,11 @@ class PacketB(Packet):
         read = self.items["u27-i-type-read"]
         self.copy(read, "promptLetter", "read, long form, masculine singular nominative, past passive", read["objectiveId"])
         # T21-27 and T21-04 (extended).
-        self.delete_sentence(27, "Choose we leave for the finite form and to leave for the infinitive.")
-        self.delete_sentence(27, "Choose being discussed for the checked form, not we leave or to discuss.")
+        # The two sentences stop scripting the answer but keep naming the shown options (Unit27RemainingInstructionTest).
+        self.rewrite_unit(27, "Choose we leave for the finite form and to leave for the infinitive.",
+                          "We leave is the finite form and to leave is the infinitive.")
+        self.rewrite_unit(27, "Choose being discussed for the checked form, not we leave or to discuss.",
+                          "The checked form means being discussed, not we leave or to discuss.")
         self.rewrite_unit(27, "; do not invent an unlisted form from this small set.", ".")
         # T21-47 u27-g-comp-1 reversal: BLOCKED (reported); книга прочитана has no frozen record that the marker can cite.
 
