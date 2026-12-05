@@ -45,16 +45,10 @@ class Unit29PunctuationContextRegressionTest {
         }
     }
     @Test fun optionalReferenceHasTeachingButNoGrammarCredit() {
-        val p=pack();val item=p.item("u29-i-punctuation-2")!!
-        LocalStore.openInMemory(context()).use { store ->
-            store.v2SaveProfile(store.v2Profile().copy(currentUnitNumber=29,startingPoint="RESUME_FROM_BOOK"))
-            assertTrue(practiceQueue(p,store.v2LearnerView(),"vocabulary").any { it.id==item.id && it.kind=="SOURCE_QUESTION" })
-            assertEquals(1,labExplanationSteps(p,item).size)
-            store.v2RecordGovernedAttempt(prepareGovernedAttempt(p,item.id,item.answer,OPTIONAL_PRACTICE,practiceStepId("vocabulary"),"2026-10-13T16:01")!!)
-            assertNotNull(optionalPracticeSelection(p,store.v2LearnerView(),"vocabulary",item.id))
-            assertTrue(creditItemIds(p,store.v2LearnerView()).isEmpty())
-            assertEquals(1,store.v2Attempts().size)
-        }
+        // T21-FIX (D90) expectation change: T21-30 retires the unplaced optional reference item u29-i-punctuation-2
+        // (OWNER_ACCEPTED), so it can no longer be practised or credited; the pack stays valid.
+        val p=pack();assertNull(p.item("u29-i-punctuation-2"))
+        assertTrue(p.unit(29)!!.objectives.none { "u29-i-punctuation-2" in it.checkItemIds })
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok)
     }
     // T19d (D70): the pronoun and terminal checks depended on the unfrozen files and are no longer items.
@@ -82,7 +76,8 @@ class Unit29PunctuationContextRegressionTest {
         records.forEach { assertTrue(it.shippedText in V2Validator.unfoldWikiLabels(it.originalSourceText));assertEquals(sha(it.originalSourceText),it.sourceHash) }
         // T19d (D70): the four learner items are retired. The twenty native records stay unbound.
         for (id in listOf("after","pronoun","cause","terminal")) assertNull(p.item("u29-i-punctuation-$id"))
-        assertFalse(p.unit(29)!!.sessions.single { it.id=="u29-s-punctuation" }.steps.single { it.id=="u29-st-teach-punctuation-3" }.body.contains("Бергоньоне"))
+        // T21-FIX (D90) expectation change: T21-40 deletes the copied step u29-st-teach-punctuation-3 (OWNER_ACCEPTED).
+        assertTrue(p.unit(29)!!.sessions.single { it.id=="u29-s-punctuation" }.steps.none { it.id=="u29-st-teach-punctuation-3" })
     }
     @Test fun coordinatedKeyAndApplicationCannotRemovePronounComma() {
         // T19d (D70): the pronoun check is retired. Its frozen application records stay, and a changed tuple still fails.

@@ -48,7 +48,8 @@ class Unit30LanguageCorrectionTest {
             store.v2SaveProfile(store.v2Profile().copy(currentUnitNumber = 30, startingPoint = "RESUME_FROM_BOOK"))
             val queue = practiceQueue(p, store.v2LearnerView(), "vocabulary")
             val refs = p.items.filter { it.objectiveId == "obj-u30-reference-literacy" }
-            assertEquals(6, refs.size)
+            // T21-FIX (D90) expectation change: 6 -> 3; T21-30 retires the three letter-name reference items (OWNER_ACCEPTED).
+            assertEquals(3, refs.size)
             for (item in refs) {
                 assertTrue(queue.any { it.id == item.id && it.kind == "SOURCE_QUESTION" })
                 assertEquals(4, labExplanationSteps(p, item).size)
@@ -56,7 +57,7 @@ class Unit30LanguageCorrectionTest {
                 assertNotNull(optionalPracticeSelection(p,store.v2LearnerView(),"vocabulary",item.id))
             }
             assertTrue(creditItemIds(p,store.v2LearnerView()).isEmpty())
-            assertEquals(6,store.v2Attempts().size)
+            assertEquals(3,store.v2Attempts().size)
         }
         val result = V2Validator.validate(p)
         assertTrue(result.errors.joinToString("\n"),result.ok)
