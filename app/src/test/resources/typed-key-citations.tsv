@@ -311,7 +311,7 @@ u28-i-type-11	Type the Russian form or phrase.	отдыхал	prov-u28-recall-fo
 u28-i-type-12	Type the Russian form or phrase.	отдыхал читая	prov-u28-recall-form-12	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u28-i-type-13	Type the Russian form or phrase.	стоит	prov-u28-recall-form-13	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u28-i-type-14	Type the Russian form or phrase.	сложа руки	prov-u28-recall-form-14	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
-u2-i-dictation	Type the word you hear.	кот	prov-t14a1-u2-dictation	src-openrussian-50e210c4	nouns.csv:кот#accented
+u2-i-dictation	Type the word you hear. It means cat.	кот	prov-t14a1-u2-dictation	src-openrussian-50e210c4	nouns.csv:кот#accented
 u3-i-dictation	Type the word you hear.	брат	prov-t14a1-u3-dictation	src-openrussian-50e210c4	nouns.csv:брат#accented
 u4-i-dictation	Type the word you hear.	мы	prov-t14a1-u4-dictation	src-openrussian-50e210c4	others.csv:мы#accented
 u5-i-dictation	Type the word you hear.	что	prov-t14a1-u5-dictation	src-wikibooks-russian-cc-by-sa	interrogative:line-89
@@ -328,3 +328,4 @@ u17-i-dictation	Type the word you hear.	час	prov-t14a1-u17-dictation	src-wiki
 u24-i-dictation	Type the word you hear.	что	prov-t14a1-u24-dictation	src-ruwiki-otritsatelnye-141256493	otritsatelnye:Образуются от [[Вопросительное местоимение|вопросительных местоимений]] с помощь
 u26-i-dictation	Type the word you hear.	вы	prov-t14a1-u26-dictation	src-openrussian-50e210c4	others.csv:вы#accented
 u30-i-dictation	Type the word you hear.	стол	prov-t14a1-u30-dictation	src-ruwiki-morfologiya-148939075	morfologiya:* I тип склонения — существительные мужского рода с нулевой флексией в именитель
+u5-i-type-prep-book	Complete the phrase meaning ‘about the book’. Type only the noun.	кни́ге	prov-u5-prep-field-книга	src-openrussian-50e210c4	nouns.csv:книга#sg_prep
