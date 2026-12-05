@@ -52,7 +52,8 @@ class Units2630SourceIntakeTest {
         // AF-1b (D78a, FS15): c1715357 -> fb9b239d for corrected content and shared attribution.
         // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 44a5d609 -> 3d578fe4 after the T21-FIX-B Unit 16-30 fixes.
-        16 to "3d578fe428d3c1eb04ba8c8850ee5bfa08c43f3a3b4840490731d0a84e7c8fb6",
+        // T21-FIX (D90): 3d578fe4 -> a296f3c4 after the T21-FIX-B Group 2 Unit 16-20 fixes.
+        16 to "a296f3c4eda0cad1e3acb34d3993061c3f37f75f794333dc627b83509ec008c5",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
@@ -65,7 +66,8 @@ class Units2630SourceIntakeTest {
         // AF-1b CI fix 5 (FS18): 33aeab02 -> 5806dd83 after restoring verbatim clock readings.
         // RA-FIX C (D87b): 5806dd83 -> 6af94962 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 6af94962 -> da95c976 after the T21-FIX-B Unit 16-30 fixes.
-        17 to "da95c97630b1ae6373267fc708b047356e7bb8003ce82a8e6db3a5283ef15293",
+        // T21-FIX (D90): da95c976 -> b97de7f1 after the T21-FIX-B Group 2 Unit 16-20 fixes.
+        17 to "b97de7f11629d374f6b969234f89891ee552df3bbe8a8a3ea121f9bbdba111e6",
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
@@ -78,7 +80,8 @@ class Units2630SourceIntakeTest {
         // RA-FIX A (D56f): 8c7f7f0a -> e8631146 after removing answer disclosure.
         // RA-FIX C (D87b): e8631146 -> 4c77cb28 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 4c77cb28 -> 319bb20c after the T21-FIX-B Unit 16-30 fixes.
-        19 to "319bb20c624e464496ad06e63a205aea52850cf9a3c645dde0d698fcbc8ec460",
+        // T21-FIX (D90): 319bb20c -> 7b55f671 after the T21-FIX-B Group 2 Unit 16-20 fixes.
+        19 to "7b55f6716a3f9f3b61a322ea11fdc8a7d97e9448239733effd83d1967accc93f",
         // T17a: the shared ref-u1620-attribution notice (was 380eb131...).
         // T17g expectation change, old -> new: 68d42e6e -> e0876766 (Unit 20 column phrasings, D51b).
         // T17f-n1 expectation change, old -> new: e0876766 -> b61e9d0d (T17f-n1: u20-i-motion-3 names the shown sentence, D53f).
@@ -86,7 +89,8 @@ class Units2630SourceIntakeTest {
         // AF-1b (D78a, FS15): 181d9f69 -> e820bdc2 for corrected content and shared attribution.
         // RA-FIX C (D87b): e820bdc2 -> e685eb52 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): e685eb52 -> 9356b3be after the T21-FIX-B Unit 16-30 fixes.
-        20 to "9356b3befeae1f57bb54b8fe8d44b86bc00339372046145b790e2f8c529714f8", // T17e: Unit 20 content (was cd1ef77d...)
+        // T21-FIX (D90): 9356b3be -> 71f643e3 after the T21-FIX-B Group 2 Unit 16-20 fixes.
+        20 to "71f643e3fedd0b97c99cc4e03718304f5ff4bc0ec8e17e5304aaf50180ac2795", // T17e: Unit 20 content (was cd1ef77d...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 21 was 566c3430...).
         // T18a-2 expectation change, old -> new: eba4de8e -> 2b4139bd (Unit 21 content, D54b-g).
         // T18c-2 (D57d, D60): 2b4139bd -> b0ab60e8 after the Units 21–25 source notice update.

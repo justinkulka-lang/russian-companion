@@ -44,7 +44,10 @@ class Unit19PrefixUnit20MotionInstructionTest {
         // T17e expectation change: Unit 20 teaches in 8 steps (was 7): the forms step (partners, past and present forms) precedes
         // guided practice and is repeated in remediation.
         for ((number, slug, count) in listOf(Triple(19,"prefix-caution",3),Triple(20,"motion",8))) {
-            val s = p.unit(number)!!.sessions.first { it.id == "u$number-s-$slug" }
+            // T21-FIX (D90, T21-29): Unit 20 teaches in two sessions (meanings and directionality, then forms); guided practice and
+            // remediation follow the forms step, so the two sessions are read as one teaching sequence.
+            val sessions = p.unit(number)!!.sessions.filter { it.id == "u$number-s-$slug" || (number == 20 && it.id == "u20-s-forms") }
+            val s = sessions.first().copy(steps = sessions.flatMap { it.steps })
             val teaches = s.steps.takeWhile { it.kind != "GUIDED" }.filter { it.kind == "TEACH" }
             assertEquals(count, teaches.size)
             val body = teaches.joinToString("\n") { it.body }

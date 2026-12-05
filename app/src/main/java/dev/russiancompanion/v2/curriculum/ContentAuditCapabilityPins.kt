@@ -13,8 +13,10 @@ internal object ContentAuditCapabilityPins {
         // (po-setting-out b157fc48 -> 395c5de9, prefixed-path 8c781f66 -> 38b3d25e).
         // T17g (D51b): both spans follow the two rewritten column sentences of u20-st-teach-motion-2 and u20-st-rem-motion
         // (po-setting-out 395c5de9 -> d7978c68, prefixed-path 38b3d25e -> e5d74fa0).
-        Pin("cap-u20-motion-po-setting-out", "ca-corrected-capability:cap-u20-motion-po-setting-out", "d7978c681b65b3a7e56e3101d0a2350a2115c210da1700b85d7fa23d66152efb", 20, "obj-u20-motion", "motion-po-setting-out", setOf("MOTION_SETTING_OUT")),
-        Pin("cap-u20-motion-prefixed-path", "ca-corrected-capability:cap-u20-motion-prefixed-path", "e5d74fa0b710e3b485d16a1dc5289e601c66d3f0d31ed77af8ba2fd3e41c7135", 20, "obj-u20-motion", "motion-prefixed-path", setOf("MOTION_NO_ADDED_CLAUSE")),
+        // T21-FIX (D90): T21-29/T21-04 rewrite the forms step and remove reviewer-voice sentences from u20-st-teach-motion-5 and
+        // u20-st-rem-motion (po-setting-out d7978c68 -> 57429183, prefixed-path e5d74fa0 -> 08c93c30).
+        Pin("cap-u20-motion-po-setting-out", "ca-corrected-capability:cap-u20-motion-po-setting-out", "57429183357be3ea77769fc3b45d4ddde7faf54ebb21ee0bd5baed88b2ce8132", 20, "obj-u20-motion", "motion-po-setting-out", setOf("MOTION_SETTING_OUT")),
+        Pin("cap-u20-motion-prefixed-path", "ca-corrected-capability:cap-u20-motion-prefixed-path", "08c93c3036f217fed77e5fbc330fb040c080a239ef4b65372239329fdb297c39", 20, "obj-u20-motion", "motion-prefixed-path", setOf("MOTION_NO_ADDED_CLAUSE")),
         Pin("cap-obj-u28-imperfective-adverb", "ca-corrected-capability:cap-obj-u28-imperfective-adverb", "06e82261084d6de88e892daf691a913cedc74b11d3b3f45f7bd7d10cd1fb5107", 28, "obj-u28-imperfective-adverb", "imperfective-verbal-adverb", setOf("IMPERFECTIVE_ADVERB_SIMULTANEOUS", "VERBAL_ADVERB_SHARED_SUBJECT")),
         Pin("cap-obj-u28-perfective-adverb", "ca-corrected-capability:cap-obj-u28-perfective-adverb", "7bac1b521a8bf51e48a25af9adf518bd844391d098723752e0e6b07ad5e7c3e8", 28, "obj-u28-perfective-adverb", "perfective-verbal-adverb", setOf("PERFECTIVE_ADVERB_ANTERIOR", "VERBAL_ADVERB_SHARED_SUBJECT")),
         // T21-FIX (D90): d3378d4a5a98ce0fc8186bdb789285f0b702988a20fb583c0b412cf7799b38b2 -> 102579a7ac698f1e33fe0841e5386cca546a37a526dfbb1dd429ec8f3d6a1799; the two retained independent applications replace the retired wording check.

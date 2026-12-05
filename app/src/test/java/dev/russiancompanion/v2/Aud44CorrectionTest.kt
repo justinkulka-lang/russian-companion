@@ -530,7 +530,8 @@ class Aud44CorrectionTest {
             // T14-A1 (D82a): f41a7c0c -> c1715357 after refreshing dictation feedback.
             // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): 44a5d609 -> 3d578fe4 after the T21-FIX-B Unit 16-30 fixes.
-            16 to "3d578fe428d3c1eb04ba8c8850ee5bfa08c43f3a3b4840490731d0a84e7c8fb6",
+            // T21-FIX (D90): 3d578fe4 -> a296f3c4 after the T21-FIX-B Group 2 Unit 16-20 fixes.
+            16 to "a296f3c4eda0cad1e3acb34d3993061c3f37f75f794333dc627b83509ec008c5",
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
             // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): a7659290 -> 02ab798a after the T21-FIX-B Unit 16-30 fixes.
@@ -541,7 +542,8 @@ class Aud44CorrectionTest {
             // RA-FIX A (D56f): 8c7f7f0a -> e8631146 after removing answer disclosure.
             // RA-FIX C (D87b): e8631146 -> 4c77cb28 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): 4c77cb28 -> 319bb20c after the T21-FIX-B Unit 16-30 fixes.
-            19 to "319bb20c624e464496ad06e63a205aea52850cf9a3c645dde0d698fcbc8ec460",
+            // T21-FIX (D90): 319bb20c -> 7b55f671 after the T21-FIX-B Group 2 Unit 16-20 fixes.
+            19 to "7b55f6716a3f9f3b61a322ea11fdc8a7d97e9448239733effd83d1967accc93f",
         )
     }
 }
