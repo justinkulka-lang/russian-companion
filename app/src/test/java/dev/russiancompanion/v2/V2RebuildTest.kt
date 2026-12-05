@@ -164,7 +164,10 @@ class V2RebuildTest {
         val audio = VerifiedWordAudio(registry, pack, loadCatalogClips(assets).associateBy { it.id })
         // AF-1b (FS04): cue field -> distinct English prompt for the nine named Unit 29 typed forms.
         // T14-A1 (D82a): cue field or verified clip -> verified clip required for every dictation.
-        val unit29PromptCues = (0..8).map { "u29-i-type-$it" }.toSet()
+        // T21-FIX (D90, T21-39) expectation change: u29-i-type-0..8 are replaced by typed recall of Unit 29's own forms, cued by
+        // the English description in the prompt; three sit with obj-u29-active and six with obj-u29-bookish-note.
+        val unit29PromptCues = setOf("u29-i-type-chitayushchaya", "u29-i-type-chitavshaya", "u29-i-type-zhivushchie",
+            "u29-i-type-novyi", "u29-i-type-nov", "u29-i-type-nova", "u29-i-type-novo", "u29-i-type-novy", "u29-i-type-bezh")
         // T21-FIX (D90): two Unit 11 checks use the frozen infinitive in their prompts to preserve audio bindings.
         val unit11PromptCues = setOf("u11-i-type-byl", "u11-i-type-byla")
         val infinitive = pack.provenanceRecords.single { it.itemId == "prov-t16-u11-byt-accented" }.shippedText
@@ -184,7 +187,8 @@ class V2RebuildTest {
             item.kind == "TYPED_DICTATION" -> audio.dictation(item) != null
             item.id in unit11PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u11-past-be" ->
                 item.prompt.endsWith("$infinitive.") && item.answer !in item.prompt
-            item.id in unit29PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u29-bookish-note" ->
+            item.id in unit29PromptCues && item.kind == "TYPED_FORM" &&
+                item.objectiveId in setOf("obj-u29-bookish-note", "obj-u29-active") ->
                 item.prompt.isNotBlank()
             item.id in droppedCues && item.kind == "TYPED_FORM" -> item.prompt.isNotBlank() && item.answer !in item.prompt
             else -> !item.promptLetter.isNullOrBlank()
