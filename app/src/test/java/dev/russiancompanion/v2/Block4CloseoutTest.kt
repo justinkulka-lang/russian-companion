@@ -52,8 +52,12 @@ class Block4CloseoutTest {
             unit.number to listOf(required(unit).size, both, keyOnly)
         }
         // T14-A1 (D82a): 20 -> 21 and 36 -> 37 required, each with one audio key in remediation.
-        assertEquals(mapOf(16 to listOf(21, 19, 2), 17 to listOf(37, 33, 4), 18 to listOf(20, 16, 4), 19 to listOf(20, 20, 0),
-            20 to listOf(20, 20, 0)), measured)
+        // T21-FIX (D90, D97c) expectation change, old -> new: 17 [37, 33, 4] -> [36, 21, 15], 18 [20, 16, 4] -> [20, 9, 11],
+        // 19 [20, 20, 0] -> [20, 11, 9], 20 [20, 20, 0] -> [20, 16, 4]. T21-26 retires u17-i-calendar-date-2; T21-25 drops the
+        // decorative cues of the typed checks (Group 1 for Units 18 and 19), so those checks no longer have a cue to repeat. Every
+        // required check still finds its key verbatim in its remediation (the assertion above is unchanged).
+        assertEquals(mapOf(16 to listOf(21, 19, 2), 17 to listOf(36, 21, 15), 18 to listOf(20, 9, 11), 19 to listOf(20, 11, 9),
+            20 to listOf(20, 16, 4)), measured)
     }
 
     @Test fun answerPositionIsDispersedOnTheLessonDisplays() {
@@ -68,7 +72,9 @@ class Block4CloseoutTest {
         // u17-i-calendar-date-1 has two options and its lesson permutation now shows the key first.
         // AF-1b / FS18: complete English options move the Unit 17 key-first count from 12 to 15.
         // AF-1b CI fix 5 (FS18): [24, 22, 15] -> [24, 22, 13] with verbatim clock readings and their new item IDs.
-        assertEquals(mapOf(16 to listOf(12, 12, 3), 17 to listOf(24, 22, 13), 18 to listOf(4, 4, 3), 19 to listOf(8, 8, 4),
+        // T21-FIX (D90, T21-26) expectation change, old -> new: Unit 17 [24, 22, 13] -> [23, 21, 13]; the retired closed check
+        // u17-i-calendar-date-2 authored its key first and its lesson permutation did not show it first.
+        assertEquals(mapOf(16 to listOf(12, 12, 3), 17 to listOf(23, 21, 13), 18 to listOf(4, 4, 3), 19 to listOf(8, 8, 4),
             20 to listOf(8, 8, 4)), measured)
     }
 
@@ -95,7 +101,9 @@ class Block4CloseoutTest {
         }
         // T17f-n1 expectation change (owner decision D53d), old -> new: 151 -> 150 wrong options; u17-i-calendar-date-1 has two
         // options since its redesign (was three). Two of the 26 WC001 rewrites were its rationales; they left with the old check.
-        assertEquals(150, wrong)
+        // T21-FIX (D90) expectation change, old -> new: 150 -> 145 wrong options; T21-26 retires u17-i-calendar-date-2 (two wrong
+        // options) and T21-30 retires u17-g-clock-0 and u17-i-clock-1/2 (one each), all OWNER_ACCEPTED.
+        assertEquals(145, wrong)
         val log = File(root, "audit/T17f-block4-changes.csv").readLines()
         assertEquals(26, log.count { it.startsWith("T17f,WC001,") && ".distractorRationales[" in it })
         assertEquals(2, log.count { it.startsWith("T17f,WC001,u17-i-calendar-date-1.distractorRationales[") })
@@ -230,7 +238,9 @@ class Block4CloseoutTest {
             }
         }
         assertEquals(emptyMap<String, String>(), kinds.filterValues { it == "STRAY" })
-        assertEquals(mapOf("PROMPT" to 46, "RULE" to 2, "SET_REFERENCE" to 8), kinds.values.groupingBy { it }.eachCount().toSortedMap())
+        // T21-FIX (D90, T21-26) expectation change, old -> new: PROMPT 46 -> 45; the retired u17-i-calendar-date-2 named its cue
+        // in the prompt.
+        assertEquals(mapOf("PROMPT" to 45, "RULE" to 2, "SET_REFERENCE" to 8), kinds.values.groupingBy { it }.eachCount().toSortedMap())
         assertEquals("The shown noun is instrumental singular. Which other instrumental singular noun means pencil?", pack.item("u16-i-inst-sg-2")!!.prompt)
         // The ordinal set reference is taught as a position not to copy.
         assertTrue(pack.unit(17)!!.sessions.flatMap { it.steps }.single { it.id == "u17-st-teach-ordinals-3" }.body
@@ -298,7 +308,8 @@ class Block4CloseoutTest {
         val rows = report.unitAssessments.associateBy { it.unit }
         assertEquals(listOf(4, 1), listOf(rows.getValue(16).verifiedAudioClips, rows.getValue(16).boundDictationItems))
         assertEquals(listOf(1, 1), listOf(rows.getValue(17).verifiedAudioClips, rows.getValue(17).boundDictationItems))
-        assertEquals(listOf(37, 37, 13), listOf(rows.getValue(17).checkedItems, rows.getValue(17).requiredChecks, rows.getValue(17).typedRequiredChecks))
+        // T21-FIX (D90, T21-26) expectation change, old -> new: [37, 37, 13] -> [36, 36, 13]; u17-i-calendar-date-2 is retired.
+        assertEquals(listOf(36, 36, 13), listOf(rows.getValue(17).checkedItems, rows.getValue(17).requiredChecks, rows.getValue(17).typedRequiredChecks))
         val without = pack.copy(items = pack.items.filter { it.id != "u17-i-dictation" })
         assertTrue(V2DesignDiagnostics.audit(without, clips).signals.any {
             it.rule == "A2_23_DICTATION_MINIMUM" && it.unit == 17

@@ -7,51 +7,30 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import dev.russiancompanion.data.local.LocalStore
 import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.V2App
-import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class Unit7InvariancePreparationUiTest {
     @get:Rule val compose = createComposeRule()
-    @Test fun wrongWordingAnswerRestoresTheWholeRuleAndReturnsThroughTheOriginalGuide() = repair(7,"adverb-invariance","u7-i-adverb-invariance-1")
-
-    private fun repair(number: Int, stem: String, id: String) {
-        val p = dev.russiancompanion.v2.curriculum.V2PackLoader.parse(java.io.File(if(java.io.File("app").isDirectory)"." else "..","app/src/main/assets/content/v2-curriculum.json").readText()); val item = p.item(id)!!
-        val check = p.step("u$number-st-check-$stem")!!
+    @Test fun adverbInvarianceLessonShowsTheEnglishRuleAndContinuesToTheNextExplanation() {
+        val root = listOf(File("."), File("..")).first { File(it, "app/src/main").isDirectory }
+        val pack = V2PackLoader.parse(File(root, "app/src/main/assets/content/v2-curriculum.json").readText())
+        val lesson = pack.step("u7-st-teach-adverb-invariance-1")!!
+        val next = pack.step("u7-st-teach-adverb-invariance-2")!!.second
         LocalStore.openInMemory(context()).use { store ->
-            resume(store, p, number, check)
-            compose.setContent { V2App(store, p, {}) }
+            resume(store, pack, 7, lesson)
+            compose.setContent { V2App(store, pack, {}) }
             tag("v2-continue").performClick()
-            val wrong = item.options.first { it != item.answer }
-            tag("v2-option-$id-$wrong").performScrollTo().performClick()
-            tag("v2-remediation-$id").performScrollTo().performClick()
-            val rem = p.step("u$number-st-rem-$stem")!!.second
-            compose.onNodeWithText(rem.body).performScrollTo().assertIsDisplayed()
-            for (exampleId in rem.exampleIds) {
-                tag("v2-example-$exampleId").performScrollTo().assertTextEquals(p.example(exampleId)!!.display)
-                tag("v2-example-note-$exampleId").performScrollTo().assertTextEquals(p.example(exampleId)!!.note)
-            }
-            tag("v2-review-practice").performClick()
-            for (guideId in reviewedGuidedPractice(p, rem.id)) {
-                for (guidedItemId in p.step(guideId)!!.second.itemIds) {
-                    val guide = p.item(guidedItemId)!!
-                    tag("v2-option-$guidedItemId-${guide.answer}").performScrollTo().performClick()
-                }
-            }
-            assertFalse(id in creditItemIds(p, store.v2LearnerView()))
-            tag("v2-return-to-check").performClick()
-            tag("v2-option-$id-$wrong").performScrollTo().assertIsSelected()
-            assertFalse(id in creditItemIds(p, store.v2LearnerView()))
-            tag("v2-option-$id-${item.answer}").performScrollTo().performClick()
-            compose.waitUntil(30_000) { id in creditItemIds(p, store.v2LearnerView()) }
-            val objective = p.unit(number)!!.objectives.single { it.id == item.objectiveId }
-            assertTrue(objective.checkItemIds.filter { it != id }.none { it in creditItemIds(p, store.v2LearnerView()) })
-            assertFalse(advancementDecision(p, p.unit(number)!!, store.v2LearnerView()).allowed)
+            compose.onNodeWithText(lesson.second.body).performScrollTo().assertIsDisplayed()
+            tag("v2-session-continue").performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText(next.body).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText(next.body).performScrollTo().assertIsDisplayed()
         }
     }
 

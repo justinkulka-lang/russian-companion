@@ -84,7 +84,8 @@ internal object CompleteRuleContextPins {
         "ca-rule-context:u13-i-report-frame-time" to "bb16858992d2aecc3561c7838fe8e44ea234e462e672eb1c2e7294c4ef7a52fb",
         "ca-rule-context:u6-i-animacy-3" to "60a52daaaa27cdfd6c5f57ea8ac35fe116c5073470af05646752d6de8b40dac3",
         "ca-rule-context:u4-g-nom-role" to "b1bb5ece65bf72982b4d93da5295dfbc25b76cdeea69744c6423ae35f26cd2f0",
-        "ca-rule-context:u4-i-nom-role-train" to "dda4489bc809c77929b0faf6781fd81d77c3205eafbb0d60fcb1cb61c91523c7",
+        // T21-FIX (D90), frozen accusative clause: dda4489bc809c77929b0faf6781fd81d77c3205eafbb0d60fcb1cb61c91523c7 -> 23d4240930194acb1d90545601750b5ad93251a8bdde37f7822210caa151c14c
+        "ca-rule-context:u4-i-nom-role-train" to "23d4240930194acb1d90545601750b5ad93251a8bdde37f7822210caa151c14c",
         "ca-rule-context:u4-i-nom-role-student" to "043790ba60a423453702eb228e2a3ad405ffd42778ff761d2613feae4adeede0",
     )
     // Current Unit8 scope replaces analyzed absence; original context pins remain immutable evidence.

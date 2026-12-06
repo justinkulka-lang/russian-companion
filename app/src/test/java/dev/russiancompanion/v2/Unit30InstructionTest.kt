@@ -6,7 +6,9 @@ import java.io.File
 class Unit30InstructionTest {
     @Test fun letterNameAndHeadingQuestionsDoNotChangeTheExampleMeaning() {
         val names=lesson("u30-s-letter-names")
-        assertTrue(names.contains("father when asked for that comparison word"))
+        // T21-FIX (D90) expectation change: T21-27/T21-04 delete the answer-scripting sentence for the optional reference
+        // questions, whose items (u30-*-letter-names-0..2) T21-30 retires (OWNER_ACCEPTED).
+        assertFalse(names.contains("father when asked for that comparison word"))
         // T19f-2 (D78a): assessment disclaimer -> learner direction for identifying written letters.
         assertTrue(names.contains("Use the names to identify these letters in writing"))
         assertTrue(names.contains("does not practise listening or pronunciation"))
@@ -48,7 +50,9 @@ class Unit30InstructionTest {
         val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u30-instruction-") }
         // T19f / D78a: 47 -> 46 after an unused instruction row left the pack.
         // AF-1b / FS15: 46 -> 45 after replacing the abbreviation card's source narration.
-        assertEquals(45,records.size)
+        // T21-FIX (D90) expectation change: 45 -> 44; T21-27 deletes the scripted address-mark sentence, whose instruction row
+        // (prov-ca-u30-instruction-u30-s-address-marks-3) leaves the pack (OWNER_ACCEPTED).
+        assertEquals(44,records.size)
         assertTrue(p.provenanceRecords.any {
             it.itemId.startsWith("prov-ca-af1b-") &&
                 it.shippedText.contains("This abbreviation can be declined or left unchanged.")

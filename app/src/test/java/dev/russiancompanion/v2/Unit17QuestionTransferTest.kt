@@ -33,17 +33,18 @@ class Unit17QuestionTransferTest {
     }
 
     @Test fun optionalOriginalGlossesKeepTeachingAndSavedSelectionsWithoutCredit() {
-        val p=pack()
+        // T21-FIX (D90, T21-30) expectation change: the three Unit 17 clock-question gloss items (u17-g-clock-0, u17-i-clock-1/2)
+        // had no session placement and are retired with OWNER_ACCEPTED rows. The optional vocabulary objective keeps its teaching,
+        // offers no retired item in its practice queue, and still gives no credit.
+        val p=pack();val retired=listOf("u17-g-clock-0","u17-i-clock-1","u17-i-clock-2")
+        retired.forEach { assertNull(it,p.item(it)) }
+        val ref=p.unit(17)!!.objectives.single { it.id=="obj-u17-clock-vocabulary" }
+        assertFalse(ref.gating);assertTrue(ref.checkItemIds.isEmpty());assertTrue(ref.instructionStepIds.isNotEmpty())
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(currentUnitNumber=17,startingPoint="RESUME_FROM_BOOK"))
             val queue=practiceQueue(p,store.v2LearnerView(),"vocabulary")
-            for(id in listOf("u17-g-clock-0","u17-i-clock-1","u17-i-clock-2")) {
-                val i=p.item(id)!!;assertEquals("What time is it?",i.answer)
-                assertTrue(queue.any { it.id==id && it.kind=="SOURCE_MEANING" });assertEquals(2,labExplanationSteps(p,i).size)
-                store.v2RecordGovernedAttempt(prepareGovernedAttempt(p,id,i.answer,OPTIONAL_PRACTICE,practiceStepId("vocabulary"),"2026-10-13T19:01")!!)
-                assertNotNull(optionalPracticeSelection(p,store.v2LearnerView(),"vocabulary",id))
-            }
-            assertEquals(3,store.v2Attempts().size);assertTrue(creditItemIds(p,store.v2LearnerView()).isEmpty())
+            assertTrue(queue.none { it.id in retired })
+            assertTrue(store.v2Attempts().isEmpty());assertTrue(creditItemIds(p,store.v2LearnerView()).isEmpty())
         }
     }
     @Test fun guidedAppleChoiceCannotCompleteIndependentQuestionChecks() {

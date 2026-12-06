@@ -44,12 +44,17 @@ class Unit19PrefixUnit20MotionInstructionTest {
         // T17e expectation change: Unit 20 teaches in 8 steps (was 7): the forms step (partners, past and present forms) precedes
         // guided practice and is repeated in remediation.
         for ((number, slug, count) in listOf(Triple(19,"prefix-caution",3),Triple(20,"motion",8))) {
-            val s = p.unit(number)!!.sessions.first { it.id == "u$number-s-$slug" }
+            // T21-FIX (D90, T21-29): Unit 20 teaches in two sessions (meanings and directionality, then forms); guided practice and
+            // remediation follow the forms step, so the two sessions are read as one teaching sequence.
+            val sessions = p.unit(number)!!.sessions.filter { it.id == "u$number-s-$slug" || (number == 20 && it.id == "u20-s-forms") }
+            val s = sessions.first().copy(steps = sessions.flatMap { it.steps })
             val teaches = s.steps.takeWhile { it.kind != "GUIDED" }.filter { it.kind == "TEACH" }
             assertEquals(count, teaches.size)
             val body = teaches.joinToString("\n") { it.body }
             p.items.filter { it.objectiveId == "obj-u$number-$slug" }.forEach {
-                assertTrue("${it.id} missing cue", body.contains(it.promptLetter!!))
+                // T21-FIX (D90, T21-25) expectation change: the decorative cues of the Unit 20 typed checks are dropped, so an item
+                // with no cue has no cue to teach; every remaining cue and every option is still taught before practice.
+                it.promptLetter?.let { cue -> assertTrue("${it.id} missing cue", body.contains(cue)) }
                 it.options.forEach { option -> assertTrue("${it.id} missing option $option", body.contains(option)) }
             }
             val rem = s.steps.first { it.kind == "REMEDIATE" }
@@ -65,7 +70,9 @@ class Unit19PrefixUnit20MotionInstructionTest {
     @Test fun sourceAndApplicationChainsValidateAndReviewRemainsPending() {
         val p = pack()
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u1920-") }
-        assertEquals(64, records.size)
+        // T21-FIX (D90, D97d) expectation change, old -> new: 64 -> 63 Unit 19/20 content-audit research records; T21-04 removed
+        // the reviewer-voice sentence from u20-st-teach-motion-5, so its coverage record prov-ca-u1920-motion-teach-5-body left.
+        assertEquals(63, records.size)
         records.forEach { assertContentAuditResearch(it) }
         assertTrue(V2Validator.validate(p).errors.joinToString("\n"), V2Validator.validate(p).ok)
         for (n in listOf(19,20)) assertEquals("DEVELOPMENT", p.unit(n)!!.installState)

@@ -34,7 +34,7 @@ internal object V2AssessmentDiagnostics {
         }
     }
 
-    fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
+    private fun sameScreenAndTeachingDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
         val items = pack.items.associateBy { it.id }
         val examples = pack.examples.associateBy { it.id }
         val references = pack.references.associateBy { it.id }
@@ -84,6 +84,92 @@ internal object V2AssessmentDiagnostics {
         }
     }
 
+    private fun sequenceKeys(item: V2CheckItem): Set<String> =
+        (if (item.isTypedResponse()) item.typedAnswerKey?.acceptedAnswers.orEmpty() else listOf(item.answer))
+            .map(::normalizeDisclosure).filter(String::isNotEmpty).toSet()
+
+    private fun rememberDisplay(texts: List<String>, itemId: String, display: MutableMap<String, String>) {
+        for (text in texts) {
+            val normalized = normalizeDisclosure(text)
+            if (normalized.isNotEmpty()) display.putIfAbsent(normalized, itemId)
+        }
+    }
+
+    internal const val SEQUENCE_DISCLOSURE = "A2_24_KEY_EARLIER_IN_SEQUENCE"
+
+    fun sequenceDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
+        val items = pack.items.associateBy { it.id }
+        for (unit in pack.units) {
+            fun inspect(sequence: List<String>, field: String, showsFeedback: Boolean, stepIds: List<String> = emptyList()) {
+                val promptsAndCues = mutableMapOf<String, String>()
+                val optionsAndFeedback = mutableMapOf<String, String>()
+                for (item in sequence.mapNotNull(items::get)) {
+                    val earlierItems = sequenceKeys(item).flatMap { key ->
+                        listOfNotNull(promptsAndCues[key], optionsAndFeedback[key].takeIf { item.isTypedResponse() })
+                    }.distinct().sorted()
+                    if (earlierItems.isNotEmpty()) {
+                        add(V2DesignSignal(SEQUENCE_DISCLOSURE, V2DesignSignalKind.STRUCTURAL_ERROR,
+                            unit.number, listOf(item.id), field, stepIds,
+                            "An earlier item displayed an accepted key: ${earlierItems.joinToString()}."))
+                    }
+                    val cue = item.promptLetter?.takeIf { item.promptLetterRole == "CUE" }
+                    rememberDisplay(listOfNotNull(item.prompt, cue), item.id, promptsAndCues)
+                    val responses = if (showsFeedback) item.options + item.feedback + item.distractorRationales else item.options
+                    rememberDisplay(responses, item.id, optionsAndFeedback)
+                }
+            }
+
+            for (session in unit.sessions) {
+                val checks = session.steps.filter { it.kind == "CHECK" }
+                inspect(checks.flatMap { it.itemIds }, "CHECK sequence", showsFeedback = true, stepIds = checks.map { it.id })
+            }
+            unitTestPlan(pack, unit)?.let { inspect(it.itemIds, "unit test", showsFeedback = false) }
+            cumulativeReviewDeclaredPolicy(pack, unit.number)?.let { policy ->
+                // Review assignments select from these candidates according to the learner's history.
+                // Inspect the authored pool sequence before any candidates are omitted.
+                val candidates = policy.pool.flatMap { pool ->
+                    val objective = pack.units.asSequence().flatMap { it.objectives.asSequence() }
+                        .firstOrNull { it.id == pool.objectiveId && it.gating }
+                    pool.candidateItemIds.filter { it in objective?.checkItemIds.orEmpty() }
+                }
+                inspect(candidates, "cumulative review", showsFeedback = true)
+            }
+        }
+    }
+
+    /**
+     * V2Validator applies the packet rules through this diagnostics entry point. T21-FIX-B Group 4 (D90, D100f): enforced
+     * in Units 1–30 (was Units 1–15); only the four D96c sequence exemptions are accepted.
+     */
+    fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> =
+        sameScreenAndTeachingDisclosures(pack) + enforcedPacketRules(pack)
+
+    fun enforcedPacketRules(pack: V2CurriculumPack): List<V2DesignSignal> =
+        packetRules(pack).filter { (it.unit ?: 0) in 1..30 }.filterNot(::sequenceExempt)
+
+    /**
+     * T21-FIX-B (owner decision D96c): the only rule-(1) findings the owner accepted. Each is a unit-test-plan finding
+     * whose key belongs to a closed set the construct must display, and each has an OWNER_ACCEPTED row in WORK_QUEUE.md.
+     * Any other rule-(1) finding is enforced.
+     */
+    internal val SEQUENCE_EXEMPTIONS = mapOf(
+        // The existence/absence words (est, net, ne) are the whole taught set; the earlier absence check shows net as its cue.
+        "u24-i-absence-2" to "unit test",
+        // The predicate particle ne is the constant key of both concord checks (T21-35 accepted it); an absence cue shows it.
+        "u24-i-concord-2" to "unit test",
+        // Every taught past passive participle is a stress-check key; the passive meaning check shows napisannyi as its cue.
+        "u27-i-stress-2" to "unit test",
+        // The second-syllable stress check shows sdelannyi, the first-syllable key, as its marked example (T21-47 accepted).
+        "u27-i-stress-first" to "unit test",
+    )
+
+    private fun sequenceExempt(signal: V2DesignSignal): Boolean =
+        signal.rule == SEQUENCE_DISCLOSURE && signal.entityIds.size == 1 &&
+            SEQUENCE_EXEMPTIONS[signal.entityIds.single()] == signal.field
+
+    fun packetRules(pack: V2CurriculumPack): List<V2DesignSignal> =
+        sequenceDisclosures(pack) + V2DesignDiagnostics.checkPlacements(pack)
+
     fun audit(pack: V2CurriculumPack, verifiedAudioByUnit: Map<Int, Set<String>> = emptyMap()):
         Pair<List<V2UnitAssessmentSummary>, List<V2DesignSignal>> {
         val signals = mutableListOf<V2DesignSignal>()
@@ -130,6 +216,6 @@ internal object V2AssessmentDiagnostics {
                     "Prompt refers to a label or position; review whether it checks retrieval rather than Russian.")
             }
         }
-        return summaries to (signals + keyDisclosures(pack))
+        return summaries to (signals + sameScreenAndTeachingDisclosures(pack) + packetRules(pack))
     }
 }

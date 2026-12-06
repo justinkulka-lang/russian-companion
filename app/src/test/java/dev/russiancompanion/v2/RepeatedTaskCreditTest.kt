@@ -20,9 +20,9 @@ class RepeatedTaskCreditTest {
         val p = pack()
         for ((index, pair) in pairs.withIndex()) {
             val first = p.item(pair.first)!!; val second = p.item(pair.second)!!
-            assertEquals(first.promptLetter, second.promptLetter)
-            assertEquals(first.answer, second.answer)
-            assertEquals(first.options.toSet(), second.options.toSet())
+            // T21-FIX (D96a): the guided item practises the pair in the other direction -> it no longer repeats the check.
+            assertNotEquals(Triple(first.promptLetter, first.answer, first.options.toSet()),
+                Triple(second.promptLetter, second.answer, second.options.toSet()))
             val distinct = distinctCorrectCheckCount(p, listOf(first.id, second.id), setOf(first.id, second.id))
             println("CC010_GROUP group=${index + 1} kind=COUNTER value=$distinct")
             LocalStore.openInMemory(context()).use { store ->

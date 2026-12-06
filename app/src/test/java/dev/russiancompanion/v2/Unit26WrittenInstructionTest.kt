@@ -32,10 +32,12 @@ class Unit26WrittenInstructionTest {
         assertEquals("DEVELOPMENT",p.unit(26)!!.installState)
         assertTrue(V2Validator.validate(p).errors.joinToString("\n"),V2Validator.validate(p).ok)
     }
+    // T21-FIX (D90, D96) expectation change: Group 1 drops the decorative cues of the typed items (u26-i-type-enclosure,
+    // u26-i-type-closing), so only a shown cue must be taught; every shown option is still checked.
     private fun completeLesson(slug:String,count:Int):String {
         val p=pack();val s=p.unit(26)!!.sessions.single { it.id=="u26-s-$slug" }
         val all=s.steps.filter { it.kind=="TEACH" };val before=s.steps.takeWhile { it.kind!="GUIDED" }.filter { it.kind=="TEACH" };assertEquals(count,before.size);assertEquals(all,before)
-        val text=before.joinToString("\n") { it.body };p.items.filter { it.objectiveId=="obj-u26-$slug" && it.kind != "TYPED_DICTATION" }.forEach { i -> assertTrue(i.id,text.contains(i.promptLetter!!));i.options.forEach { assertTrue("${i.id}: $it",text.contains(it)) } }
+        val text=before.joinToString("\n") { it.body };p.items.filter { it.objectiveId=="obj-u26-$slug" && it.kind != "TYPED_DICTATION" }.forEach { i -> i.promptLetter?.let { assertTrue(i.id,text.contains(it)) };i.options.forEach { assertTrue("${i.id}: $it",text.contains(it)) } }
         val rem=s.steps.single { it.kind=="REMEDIATE" };assertEquals(before.joinToString("\n\n") { it.body },rem.body);assertEquals(before.flatMap { it.exampleIds }.distinct(),rem.exampleIds)
         s.steps.filter { it.kind in setOf("GUIDED","CHECK") }.forEach { assertEquals(rem.id,it.remediationStepId) }
         return text

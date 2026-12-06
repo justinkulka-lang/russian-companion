@@ -26,11 +26,12 @@ class Unit24NegationInstructionTest {
         assertNull(p.item("u24-i-stand-ins-2"))
         assertTrue(p.examples.none { it.id == "ex-u24-alternation-0" || it.id == "ex-u24-stand-ins-2" })
         val guided = p.item("u24-g-alternation-0")!!
-        assertEquals(p.examples.single { it.id == "ex-u24-alternation-genitive" }.display, guided.promptLetter)
+        // T21-FIX (D96a/D96b): the guided item now gives the indefinite meaning as an English rule cue with Russian options.
+        assertEquals("I don't see a book (any book)", guided.promptLetter)
         // T18d (D62): independent feature validation -> guided structure and source binding.
         assertFalse(guided.assessment!!.independent)
         assertEquals(emptyList<String>(), V2Validator.structureValid(p, guided))
-        assertTrue(text("alternation").contains("not unambiguous genitive plural"));assertTrue(text("alternation").contains("not a mechanical rule"))
+        assertTrue(text("alternation").contains("genitive singular, used for the indefinite"));assertTrue(text("alternation").contains("not a mechanical rule"))
         // T18d (D62): source commentary and unwitnessed paradigm -> pronunciation cue and the attested nominative gap.
         assertTrue(text("absence").contains("The pronunciation of не is shown as nye."))
         assertTrue(text("stand-ins").contains("This negative form belongs to a set with no nominative."))
@@ -56,7 +57,10 @@ class Unit24NegationInstructionTest {
         }
         val records=p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u24-instruction-") || it.itemId.startsWith("prov-ca-t18d-") }
         // T18d (D62): 119 -> 301 content-audit wording records after retiring unsupported material and covering the revised text.
-        assertEquals(301,records.size);records.forEach { assertContentAuditResearch(it) }
+        // T21-FIX (D90): 301 -> 296 after retiring five alternation wording records no longer shown (T21-34).
+        // T21-FIX (D90, D100) expectation change, old -> new: 296 -> 292. The T21-FIX-B feedback rewrites of u24-g-placement-0
+        // and u24-g-context-subject-focus retire four old wording records no longer shown; u24-i-placement-2 stays as shipped (D100a).
+        assertEquals(292,records.size);records.forEach { assertContentAuditResearch(it) }
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok);assertEquals("DEVELOPMENT",p.unit(24)!!.installState)
     }
     @Test fun requiredRetrievalFollowsAllTeachingAndTypesOnlyFrozenSingleForms() {
@@ -72,7 +76,9 @@ class Unit24NegationInstructionTest {
         // T18de (D71): 20 -> 22 checked and required, eight typed.
         // T14-A1 (D82a): 22/8 -> 23/9 with required dictation.
         assertEquals(listOf(23, 23, 9), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
-        assertTrue(signals.toString(), signals.none { it.unit == 24 && it.rule.startsWith("A2_24") })
+        // T21-FIX (D96c): only the two pinned unit-test sequence exemptions remain for Unit 24.
+        assertTrue(signals.toString(), signals.none { it.unit == 24 && it.rule.startsWith("A2_24") &&
+            V2AssessmentDiagnostics.SEQUENCE_EXEMPTIONS[it.entityIds.singleOrNull()] != it.field })
         // T14-A1 (D82a): the eight retrieval questions follow the new hidden-key audio question.
         assertEquals("u24-i-dictation", checks.first().id)
         val typed = checks.drop(1).take(8)

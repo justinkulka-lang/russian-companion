@@ -49,19 +49,31 @@ class OptionPresentationTest {
         // T19c integration: 925 / 919 -> 933.
         // T14-A1 (D82a): 933 -> 950 items with dictation.
         // AF-2 / FS19: 950 -> 948 after removal of two retired guided controls.
-        assertEquals(948, p.items.size)
+        // T21-FIX (D90) expectation change, old -> new: 948 -> 942. T21-FIX-A retires the three Unit 7 checks and their guided
+        // wording quiz (948 -> 946; the item-count pins elsewhere already moved); T21-FIX-B retires u17-i-calendar-date-2 (T21-26)
+        // and u17-g-clock-0, u17-i-clock-1/2 (T21-30), all OWNER_ACCEPTED.
+        // T21-FIX (D90, D99) expectation change, old -> new: 942 -> 938. Group 3 retires u29-i-punctuation-2 and
+        // u30-*-letter-names-0..2 (T21-30, OWNER_ACCEPTED); T21-39 replaces u29-i-type-0..8 one for one.
+        assertEquals(938, p.items.size)
         assertEquals(setOf("u4-g-present-говорить-я", "u4-g-present-видеть-я", "u4-g-present-писать-я", "u4-g-present-идти-я"),
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.
             // T19d: 601 -> 597 after four Unit 29 punctuation items left mid-list.
             // AF-1b / FS05: the Unit 27 policy check left this part of the corpus, moving the offset 597 -> 596.
             // AF-2 / FS19: retiring two dictionary controls moves the same guided fixture 596 -> 594.
-            p.items.drop(594).take(4).map { it.id }.toSet())
+            // T21-FIX (D90): T21-FIX-A retirements and inserted items before the fixture move it 594 -> 586.
+            // T21-FIX (D90, D99) expectation change, old -> new: 586 -> 582. The T21-26/T21-30 Unit 17 retirements and the
+            // Group 3 retirements (u29-i-punctuation-2, u30-*-letter-names-0..2) all sit before the fixture; item order is unchanged.
+            p.items.drop(582).take(4).map { it.id }.toSet())
         // T17f expectation change: 558 -> 557. u17-i-age-2, which led with its answer, is a typed check with no options (CC028,
         // D50c/D50f); the item count is unchanged.
         // T19d: 546 -> 542 after four Unit 29 punctuation items left the corpus.
         // AF-2 / FS19: 542 -> 540 because both removed controls stored their key first.
-        assertEquals(540, p.items.count { it.options.firstOrNull() == it.answer })
+        // T21-FIX (D90) expectation change, old -> new: 540 -> 531 items that store their key first (T21-FIX-A and T21-FIX-B
+        // retirements and rebuilt guided items; the displays below still disperse it).
+        // T21-FIX (D90, D99, D100) expectation change, old -> new: 531 -> 527. Group 3 retires four items that stored their key
+        // first (u29-i-punctuation-2, u30-*-letter-names-0..2); u24-i-placement-2 stays as shipped (D100a).
+        assertEquals(527, p.items.count { it.options.firstOrNull() == it.answer })
         val routes = p.units.flatMap { it.sessions }.flatMap { it.steps }
             .flatMap { step -> step.itemIds.map { p.item(it)!! to step.id } }
         for ((name, displays) in listOf(
@@ -82,11 +94,14 @@ class OptionPresentationTest {
                 // T19b (D78a): 689 -> 698 (nine typed Unit 27 checks).
                 // T19c integration: 717 / 709 -> 723.
                 // T14-A1 (D82a): 723 -> 740 required displays.
-                assertEquals(740, displays.size)
+                // T21-FIX (D90) expectation change, old -> new: 740 -> 736 required displays (T21-FIX-A 740 -> 737; T21-FIX-B
+                // retires u17-i-calendar-date-2).
+                assertEquals(736, displays.size)
                 // T15h: u10-i-absence-5 stores its answer first (376 -> 377); displays still disperse (checked below).
                 // T15i: the retired u7-i-manner-4 stored its answer first (377 -> 376).
                 // T17f: u17-i-age-2, which stored its answer first, is a typed check with no options (376 -> 375; CC028, D50c/D50f).
-                assertEquals(359, displays.count { (item, _) -> item.options.firstOrNull() == item.answer }) // T19d: 365 -> 361 // T19e (D77e): 361 -> 359
+                // T21-FIX (D90): 359 -> 355 required displays that store their key first.
+                assertEquals(355, displays.count { (item, _) -> item.options.firstOrNull() == item.answer }) // T19d: 365 -> 361 // T19e (D77e): 361 -> 359
             }
             displays.forEach { (item, order) ->
                 assertEquals(item.id, item.options.sorted(), order.sorted())

@@ -164,11 +164,33 @@ class V2RebuildTest {
         val audio = VerifiedWordAudio(registry, pack, loadCatalogClips(assets).associateBy { it.id })
         // AF-1b (FS04): cue field -> distinct English prompt for the nine named Unit 29 typed forms.
         // T14-A1 (D82a): cue field or verified clip -> verified clip required for every dictation.
-        val unit29PromptCues = (0..8).map { "u29-i-type-$it" }.toSet()
+        // T21-FIX (D90, T21-39) expectation change: u29-i-type-0..8 are replaced by typed recall of Unit 29's own forms, cued by
+        // the English description in the prompt; three sit with obj-u29-active and six with obj-u29-bookish-note.
+        val unit29PromptCues = setOf("u29-i-type-chitayushchaya", "u29-i-type-chitavshaya", "u29-i-type-zhivushchie",
+            "u29-i-type-novyi", "u29-i-type-nov", "u29-i-type-nova", "u29-i-type-novo", "u29-i-type-novy", "u29-i-type-bezh")
+        // T21-FIX (D90): two Unit 11 checks use the frozen infinitive in their prompts to preserve audio bindings.
+        val unit11PromptCues = setOf("u11-i-type-byl", "u11-i-type-byla")
+        val infinitive = pack.provenanceRecords.single { it.itemId == "prov-t16-u11-byt-accented" }.shippedText
+        // T21-FIX (D90, T21-25): typed checks whose cue repeated another check's key carry their meaning in the prompt.
+        val droppedCues = setOf("u17-i-type-pervyi", "u17-i-type-vtoroi", "u17-i-type-odin-chas", "u17-i-type-dva-chasa",
+            "u17-i-type-pyat-chasov", "u17-i-type-odin-god", "u17-i-type-dva-goda", "u17-i-type-pyat-let",
+            "u17-i-type-odna-minuta", "u17-i-type-dve-minuty", "u17-i-type-pyat-minut", "u18-i-type-naibolshii",
+            "u18-i-type-bolee", "u18-i-type-menee", "u18-i-type-apple", "u18-i-type-book", "u18-i-type-woman",
+            "u18-i-type-man", "u19-g-type-dolzhen", "u19-i-type-otgovorit", "u19-i-type-otgovarivat", "u19-i-type-spal-by",
+            "u19-i-type-spala-by", "u19-i-type-by-pospal", "u19-i-type-by-pospala", "u19-i-type-dolzhna",
+            "u19-i-type-dolzhno", "u19-i-type-dolzhny", "u20-g-type-nosit", "u20-g-type-vodit", "u20-i-type-nesti",
+            "u20-i-type-vesti", "u20-i-type-shel", "u20-i-type-idem", "u21-i-type-svoy", "u21-i-type-svoya",
+            "u21-i-type-svoyo", "u21-i-type-esli", "u21-i-type-chtoby", "u21-i-type-potomu-chto", "u21-i-type-khotya",
+            "u23-i-type-sixties", "u23-i-type-nineties", "u23-i-type-end-year", "u23-i-type-start-century",
+            "u23-i-type-middle-week", "u26-i-type-enclosure", "u26-i-type-closing", "u27-i-type-killed")
         fun hasCue(item: V2CheckItem): Boolean = when {
             item.kind == "TYPED_DICTATION" -> audio.dictation(item) != null
-            item.id in unit29PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u29-bookish-note" ->
+            item.id in unit11PromptCues && item.kind == "TYPED_FORM" && item.objectiveId == "obj-u11-past-be" ->
+                item.prompt.endsWith("$infinitive.") && item.answer !in item.prompt
+            item.id in unit29PromptCues && item.kind == "TYPED_FORM" &&
+                item.objectiveId in setOf("obj-u29-bookish-note", "obj-u29-active") ->
                 item.prompt.isNotBlank()
+            item.id in droppedCues && item.kind == "TYPED_FORM" -> item.prompt.isNotBlank() && item.answer !in item.prompt
             else -> !item.promptLetter.isNullOrBlank()
         }
         val missingCues = pack.items.filterNot(::hasCue)
@@ -973,7 +995,9 @@ class V2RebuildTest {
         // T14-A1 (D82a): cbb66b25 -> 839bfe2f after refreshing dictation feedback.
         // AF-2 (FS08): 839bfe2f -> 94164f1e after revising Unit 3 distractor rationales and the AF-1b attribution.
         // RA-FIX C (D87b): 94164f1e -> 2ad635b9 because unit content binds the explicit-stress rule.
-        assertEquals("2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda", V2Validator.unitContentReviewDigest(pack, 3))
+        // T21-FIX (D90): 2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda -> 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c
+        // T21-FIX (D90): 5b138bad79c485845fe7f73255af2f4c6f17a9391256a93d5608cc786ea9369c -> 917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34 after retiring superseded Unit 3 wording.
+        assertEquals("917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34", V2Validator.unitContentReviewDigest(pack, 3))
         val seed = File(repo(), "app/src/main/assets/content/v2-curriculum.json").readText()
         assertFalse(seed.contains("The New Penguin Russian Course"))
         assertEquals(0, pack.admissions.penguinProseAssets)

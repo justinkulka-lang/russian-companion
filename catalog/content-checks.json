@@ -40,6 +40,19 @@
         "transformation": "selection",
         "licenseId": "CC BY-SA 4.0",
         "id": "prov-u4-role-native-student"
+      },
+      {
+        "unitNumber": 4,
+        "objectiveId": "obj-u4-nominative",
+        "sourceId": "src-wikibooks-russian-cc-by-sa",
+        "sourceRevision": "3598527",
+        "sourceUrl": "https://en.wikibooks.org/wiki/Russian/Grammar/Personal_pronouns?oldid=3598527",
+        "sourceRecordId": "t21a-direct-object:personal-pronouns-3598527:32",
+        "sourceHash": "97917eec58183261d8433f1718015c50492317b32385cdf898adaa8c5e1a8e47",
+        "shippedText": "Я тебя люблю",
+        "transformation": "selection",
+        "licenseId": "CC BY-SA 4.0",
+        "id": "prov-t21a-u4-direct-object-clause"
       }
     ],
     "objectives": [
@@ -79,7 +92,7 @@
       {
         "id": "u4-i-nom-role-train",
         "objectiveId": "obj-u4-nominative",
-        "promptSourceId": "prov-u4-role-native-train",
+        "promptSourceId": "prov-t21a-u4-direct-object-clause",
         "independent": true,
         "testedFeature": "NOMINATIVE_CASE_ROLE"
       },
@@ -678,8 +691,6 @@
         "kind": "RECOGNITION",
         "gating": true,
         "checkItemIds": [
-          "u20-i-motion-1",
-          "u20-i-motion-2",
           "u20-i-motion-3",
           "u20-i-motion-4",
           "u20-i-direction-birds",
@@ -687,8 +698,10 @@
           "u20-i-direction-weekly",
           "u20-i-direction-round",
           "u20-i-type-idti",
+          "u20-i-motion-1",
           "u20-i-type-ekhat",
           "u20-i-type-nesti",
+          "u20-i-motion-2",
           "u20-i-type-vesti",
           "u20-i-type-vezti",
           "u20-i-type-poshel",
@@ -2115,8 +2128,7 @@
         "requireContext": false,
         "options": [
           "запятые не ставятся",
-          "выделяется запятыми с двух сторон",
-          "запятая ставится только перед причастным оборотом"
+          "выделяется запятыми с двух сторон"
         ]
       },
       {

@@ -115,7 +115,11 @@ class SelectionWordBoundaryRuleTest {
         // T-VAL-1b-3 (D80): 3307 -> 3314 after frozen Block 6 bindings.
         // T14-A1 (D82a): 3314 -> 3330. One dictation key uses formatting and 16 use selection.
         // AF-1b: 3330 -> 3338, including eight newly bound selections.
-        assertEquals(3338, selections.size)
+        // T21-FIX (D90) expectation change, old -> new: 3338 -> 3356; T21-FIX-A adds 17 frozen selection records (prov-t21a-) and
+        // T21-FIX-B adds one (prov-t21b-u24-alternation-a-book). All are checked below; the historical subset excludes them.
+        // T21-FIX (D90) expectation change, old -> new: 3356 -> 3362; T21-39 (D78a) records the six Unit 29 short-form
+        // selections for obj-u29-bookish-note (prov-t21b-u29-i-type-*), which hosts the typed recall. All are checked below.
+        assertEquals(3362, selections.size)
         // T19c integration: 2898 / 2866 -> 2892 in the retained subset.
         // T19f-2: 2892 -> 2894 after the same two selections.
         // T-VAL-1b-1 (D80): 2894 -> 3058 in the retained subset.
@@ -129,7 +133,9 @@ class SelectionWordBoundaryRuleTest {
             !it.itemId.startsWith("prov-t18a2-u21-") && !it.itemId.startsWith("prov-t18b-u22-") &&
             // T18e (D64): exclude the new Unit 25 selections from the historical subset.
             !it.itemId.startsWith("prov-t18c2-u23-") && !it.itemId.startsWith("prov-t18d-u24-") && !it.itemId.startsWith("prov-t18e-u25-") && !it.itemId.startsWith("prov-t18de-u24-") &&
-            !it.itemId.startsWith("prov-t19a-u26-postal-")
+            !it.itemId.startsWith("prov-t19a-u26-postal-") &&
+            // T21-FIX (D90): exclude the T21-FIX-A and T21-FIX-B selections from the historical subset.
+            !it.itemId.startsWith("prov-t21a-") && !it.itemId.startsWith("prov-t21b-")
         })
         val failing = selections.filterNot { V2Validator.displayedInFrozen(it) }
             .map { "${it.itemId} ${it.transformation} \"${it.shippedText}\"" }

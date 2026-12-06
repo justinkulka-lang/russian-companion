@@ -55,7 +55,9 @@ class UnitTestAndBinderTest {
         unitTestPlan(p, p.unit(2)!!)!!.let { assertEquals(16, it.itemIds.size); assertEquals(5, it.typedCount) }
         // T14-b: Units 3-4 reach 20 checked items with 6 typed.
         // T14-c: Unit 5 likewise; later blocks have no typed items yet.
-        for (n in 3..5) unitTestPlan(p, p.unit(n)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(6, it.typedCount) }
+        for (n in 3..4) unitTestPlan(p, p.unit(n)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(6, it.typedCount) }
+        // T21-FIX (D90) expectation change, old -> new: Unit 5 typed 6 -> 7; T21-FIX-A adds typed prepositional production.
+        unitTestPlan(p, p.unit(5)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(7, it.typedCount) }
         // T15a: Unit 6 reaches 23 checked items with 8 typed.
         unitTestPlan(p, p.unit(6)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(8, it.typedCount) }
         unitTestPlan(p, p.unit(7)!!)!!.let { assertEquals(20, it.itemIds.size); assertEquals(15, it.typedCount) }

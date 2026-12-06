@@ -3148,3 +3148,727 @@ AF-1/AF-2 (PR #72) merged c99f3a25dc946b20f77d17c4e665196338689701; CI run 47223
 UX-A (PR #73) merged f1cf673f2e0e41d969a0ad821b0120c72164b782
 UX-B (PR #74) merged ddea326c0a50d1a8db0c33ce773ecc048d41aec2
 RA-FIX merged dd0ead9bd5a68990fe31f35cbee1b0706c538c74
+
+### T21-FIX-A — 2026-12-04
+
+Tested head `fa16ee3d9fac7d527ca7afa78a85f91117904afe`. The following commit adds this queue entry.
+
+Units 1–15 enforce sequence-aware A2-24, guided/check duplication, and item placement. Units 16–30 remain report-only for T21-FIX-B.
+
+The three finding counts are sequence disclosure / guided-check duplication / multiple placements. Later review pools draw on early units, so the after column is the baseline for T21-FIX-B.
+
+| Unit | Checked / typed | Findings before | Findings after |
+| --- | --- | --- | --- |
+| 1 | 23/3 | 1/3/0 | 0/0/0 |
+| 2 | 25/6 | 5/1/2 | 0/0/0 |
+| 3 | 21/7 | 0/0/0 | 0/0/0 |
+| 4 | 21/7 | 0/0/0 | 0/0/0 |
+| 5 | 22/8 | 2/0/0 | 0/0/0 |
+| 6 | 24/9 | 2/0/0 | 0/0/0 |
+| 7 | 44/15 | 31/0/0 | 0/0/0 |
+| 8 | 29/10 | 12/0/0 | 0/0/0 |
+| 9 | 51/16 | 14/0/0 | 0/0/0 |
+| 10 | 32/11 | 12/0/0 | 0/0/0 |
+| 11 | 21/13 | 18/0/0 | 0/0/0 |
+| 12 | 21/9 | 6/0/0 | 0/0/0 |
+| 13 | 20/11 | 13/0/0 | 0/0/0 |
+| 14 | 21/15 | 4/0/0 | 0/0/0 |
+| 15 | 21/15 | 17/0/0 | 0/0/0 |
+| 16 | — | 7/0/0 | 6/0/0 |
+| 17 | — | 18/0/0 | 17/0/0 |
+| 18 | — | 10/0/0 | 9/0/0 |
+| 19 | — | 13/0/0 | 12/0/0 |
+| 20 | — | 3/0/0 | 2/0/0 |
+| 21 | — | 9/0/0 | 8/0/0 |
+| 22 | — | 1/0/0 | 0/0/0 |
+| 23 | — | 9/3/0 | 8/3/0 |
+| 24 | — | 6/2/0 | 5/2/0 |
+| 25 | — | 1/0/0 | 0/0/0 |
+| 26 | — | 3/0/0 | 2/0/0 |
+| 27 | — | 7/0/0 | 6/0/0 |
+| 28 | — | 1/0/0 | 0/0/0 |
+| 29 | — | 1/0/0 | 0/0/0 |
+| 30 | — | 5/0/8 | 4/0/8 |
+
+T21-FIX (D90) digest changes
+
+| Identity | Old | New |
+| --- | --- | --- |
+| Unit 1 curriculum | `8a8241562500c36f9581630c6181c361e290955b60994bf1eedd09ce4106fefd` | `703fbe32f697fea8e79384f6127a5dd0ba5a32db37678b9fa9995aa7f571cde1` |
+| Unit 2 curriculum | `19689f443c6a2af724412cf94c8bcc43514e169e7326194cb4685684f4354720` | `6f5baa732ff1dcca8e5e9fa9ecf319b6043b86edba0b737c4aa80b7b67aa77cc` |
+| Unit 3 curriculum | `2ad635b94c059bfac381d8fa80797a9fa9970b0f13c6aede298424fc6437abda` | `917dbff90602cc787f0f341639676c5057f3d65e7ee079ca73fc0ef578c94f34` |
+| Unit 4 curriculum | `bbfcfafff2679f6356c1d1c07db5e8ccbd0c921b368690e30eb2b55a1222f65e` | `a8eebd2c9fae4c6d6ec4ffbf1ff073a08b9bbe3b985a80eaca894ed6c54b0d7c` |
+| Unit 5 curriculum | `3e05967d0874ff7d6e3b25e372dbb15394404e168d0fac5400e5e3648295b9e7` | `4b0416b495adc8ba9ed2189bf2a1f4711857971ec0939ea3c43b28d7025c0577` |
+| Unit 6 curriculum | `38051e9725f2238be7b4fb90ccf3ab82e4c3b7744a48f6b47c32a968b31620e0` | `cc4b8e7f6a378d7d7aeb70debc787ade248eb8b2ab59152dbfc63e3d8e8aa951` |
+| Unit 7 curriculum | `df0d12b8dd8733edfff81e63fa93892ca0cccbabe913ad696b4488e899f7f958` | `ba54fec2daf3b57b0b46df6183a3db5d9718961558b3621d67407c0a8eed7721` |
+| Unit 8 curriculum | `8b2d0b445d27724dcbd83f4990326b398eacd170ada30921db2aec9bccf25d20` | `378f7d7f6f395afba917ff6883d0a143614cac5159b6d69aa20cdafdd4219881` |
+| Unit 9 curriculum | `23a6a2533218349baa54a72bdbc6d3f92fac0eeadef34fd04e53605dfe97793d` | `49d25dd5bc9bfa4cf2bbb8c8b2bce2de15f0cbac1c44331b84ddd37d84a181e0` |
+| Unit 10 curriculum | `780762baa122939eac15d5232bdb585a4ba8ac095181e0d366b55bae919f98eb` | `44bd2a417225d7f01dc6c72875640635bb3d909add0278adceae1d98c6719b82` |
+| Unit 11 curriculum | `4e43f646bcb2a08c396e90a5610d175d9d9dc036a07e732d16b80bb7f3239f40` | `27069303c3bcd1dc11a222122803c6d99e0c0287b7537869fff17930ba7cddf6` |
+| Unit 12 curriculum | `01e8536fe466900f4cea077f59acf6f824e7027a7afbf370ec962d260cd81a54` | `c6f4c9d425fd0850ed22be5c6200ef9b4c029ede7addc36ef91bfa510153208a` |
+| Unit 13 curriculum | `4cf044fa8f4e4179acadac2a8ecfa9262ffe17217372b202f74f495048e03c97` | `5cd65293b8ae634cd30153c1b28396d751b3bcd1d71e813698a0656a963febc7` |
+| Unit 14 curriculum | `aabbdc8633cad8a63daf847b17c4a6469cf30a29f7aedc1ec7bc52cbac111b6f` | `f6bbbeefa8bb97a999f48a95d55b2f507acfbe76e3cdf8ecc47e2a8a0aae68be` |
+| Unit 15 curriculum | `fc26f2bfc75bee4ff935a1638860dfaed8defa498ec381d752a3088ab6ea2337` | `6447c089aa39500a585911c55ef8a753ee81025737d29acff50e85aede51ce8f` |
+| Unit 3 review package | `b3d123080d61bad8fa9a73e86ae4164544ecf90d4317abec6ef389c6f42fae1e` | `b032aca949982e522e15fba1a07ef722d6eb9af1454d7c67838d1f5a1af108a9` |
+| Unit 4 check context | `dda4489bc809c77929b0faf6781fd81d77c3205eafbb0d60fcb1cb61c91523c7` | `23d4240930194acb1d90545601750b5ad93251a8bdde37f7822210caa151c14c` |
+| Unit 7 manner-adverb capability | `d3378d4a5a98ce0fc8186bdb789285f0b702988a20fb583c0b412cf7799b38b2` | `102579a7ac698f1e33fe0841e5386cca546a37a526dfbb1dd429ec8f3d6a1799` |
+| V2Validator D72 retirement guard | `86efd8d5240707b0b91c9b482bf8cab26f0a7f2b1e4866ebf8efa505e2cb4f18` | `d5cf716d93d6f75bf690d8130358b13853d229ad69dec043965370c374f3ce5a` |
+| Release candidate sourceDigest | `f74b6a381e2091109af67e179c5518e9d7a3ffb7f3d2759f13ff51155f0202ec` | `cdf78fbc5fc54493d4f32b6922b421df781c0d38f3c2085635724f01baaa5c42` |
+
+T21-FIX (D90) release sourceDigest checkpoints
+
+| Checkpoint | Old | New |
+| --- | --- | --- |
+| Units 1–5 | `f74b6a381e2091109af67e179c5518e9d7a3ffb7f3d2759f13ff51155f0202ec` | `7a11093ecaee65f0602c6b70bbb238fdaad609fb4319c0c2cb8e584ac19e90b8` |
+| Units 6–10 | `7a11093ecaee65f0602c6b70bbb238fdaad609fb4319c0c2cb8e584ac19e90b8` | `8649dff84de6133c78dd3dd093208c034b9797aad5a0ab2711607ba3af7ac33b` |
+| Units 11–15 | `8649dff84de6133c78dd3dd093208c034b9797aad5a0ab2711607ba3af7ac33b` | `2b1e834eb7e199ca29c639bf1166edcfa179f9f48158ed5fab7e56e9888483c9` |
+| Final enforcement | `2b1e834eb7e199ca29c639bf1166edcfa179f9f48158ed5fab7e56e9888483c9` | `cdf78fbc5fc54493d4f32b6922b421df781c0d38f3c2085635724f01baaa5c42` |
+
+T21-FIX (D90) retirements
+
+| Item or record | Disposition | Reason |
+| --- | --- | --- |
+| `u2-i-в-not-b` | OWNER_ACCEPTED | T21-02 demotes the required check to guided practice under the D90b fallback. |
+| `prov-ca-u4-role-u4-i-nom-role-train-0` | OWNER_ACCEPTED | The previous wording was replaced with coverage for the current card under D78a. |
+| `prov-ca-u4-role-u4-i-nom-role-train-1` | OWNER_ACCEPTED | The previous wording was replaced with coverage for the current card under D78a. |
+| `prov-ca-u4-role-u4-i-nom-role-train-2` | OWNER_ACCEPTED | The previous wording was replaced with coverage for the current card under D78a. |
+| `cap-u7-adverb-invariance` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `u7-g-adverb-invariance-0` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `u7-i-adverb-invariance-1` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `u7-i-adverb-invariance-2` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `u7-i-manner-1` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `u7-st-check-adverb-invariance` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `u7-st-guided-adverb-invariance-1` | OWNER_ACCEPTED | T21-12 replaces the wording quiz with English teaching and retains independent manner checks. |
+| `prov-ca-3-346` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10636` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10638` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10639` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10640` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10641` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10642` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10645` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10646` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10648` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10649` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10650` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10651` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10652` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10655` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10657` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10658` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10659` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10660` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10661` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10662` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-10663` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11043` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11045` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11047` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11048` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11049` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11052` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11054` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11055` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11056` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11057` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11058` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11060` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11061` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11062` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11063` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11074` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11075` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11076` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11077` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11078` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-7-11079` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u7-i-default-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u7-i-default-4-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u7-i-demonstrative-3-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u7-i-place-2-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u7-i-objectadj-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u8-i-plural-6-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u8-i-spelling-3-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u10-i-preposition-4-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-declension-u10-i-adjective-3-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u6-worked-teach-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-worked-u12-i-aspect-1-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-worked-u12-i-aspect-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-worked-u12-i-aspect-1-distractor` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u5-behavior-teach-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-g-quantity-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-3-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-4-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-5-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-6-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-7-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-8-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-quantity-9-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-g-pattern-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-pattern-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-pattern-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-i-pattern-3-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-st-teach-quantity-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-st-teach-quantity-6-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-st-teach-quantity-8-title` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-st-teach-quantity-10-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-rule-u9-st-teach-pattern-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-feedback-u12-i-prep-plural-1-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-feedback-u12-i-prep-plural-2-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u13-feedback-u13-g-tense-keep-0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u13-feedback-u13-g-tense-keep-0-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u14-feedback-u14-g-future-aspect-0-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u14-feedback-u14-i-future-aspect-1-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u15-feedback-u15-g-aspect-consolidate-0-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u15-feedback-u15-i-aspect-consolidate-1-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u8-agreement-transfer-teach-1-title` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-agreement-transfer-item-rationale` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-agreement-transfer-teach-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-agreement-transfer-teach-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-agreement-transfer-guided-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u9-agreement-transfer-check-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u8-plural-instruction-1-title` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u8-plural-instruction-7-title` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u8-plural-instruction-u8-st-guided-plural-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u8-plural-instruction-u8-st-check-plural-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u6-animacy-transfer-item-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u6-animacy-transfer-item-rationale` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u6-animacy-transfer-guided-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u6-animacy-transfer-check-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u4-role-u4-i-nom-role-train-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u5-behavior-rem-body-t14n2-voice-v1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u3-gender-u3-st-rem-gender-t14b-a226-v1-t14n2-voice-v1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-st-teach-endings-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-st-teach-adverb-invariance-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-g-adverb-invariance-0-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-g-adverb-invariance-0-2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-i-adverb-invariance-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-i-adverb-invariance-2-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-st-rem-endings-4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-st-rem-adverb-invariance-2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15b-u7-st-rem-adverb-invariance-3` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-teach-plural-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-teach-plural-4-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-teach-plural-5-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-teach-plural-6-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-teach-irregular-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-rem-plural-3` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-rem-plural-10` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-rem-plural-14` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-rem-plural-17` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15c-u8-st-rem-irregular-2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-teach-quantity-8-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-odindva-4-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-odindva-7` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-odindva-14` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-quantity-21` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-quantity-27` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-quantity-37` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-quantity-38` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-st-rem-pattern-4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-odindva-4-2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-g-quantity-0-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-2-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-3-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-4-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-5-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-6-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-7-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-8-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-quantity-9-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15d-u9-i-pattern-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-preposition-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-adjective-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-teach-animate-1-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-preposition-19` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-animate-4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-animate-6` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-animate-7` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15e-u10-st-rem-animate-9` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15f-u10-st-teach-animate-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15f-u6-st-rem-animacy-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15f-u6-st-teach-animacy-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15f-u7-st-rem-objectadj-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15f-u7-st-teach-endings-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15f-u9-st-teach-quantity-9-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-rem-animate-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-rem-pronoun-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-teach-animate-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-teach-pronoun-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-teach-pronoun-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-teach-pronoun-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-teach-pronoun-8-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u10-st-teach-pronoun-9-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u6-i-animacy-3-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u6-st-rem-possessive-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u6-st-teach-animacy-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u6-st-teach-animacy-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u6-st-teach-animacy-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u6-st-teach-animacy-6-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u7-i-manner-1-difference2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u7-st-rem-adverb-invariance-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u7-st-teach-adverb-invariance-english-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u8-st-rem-irregular-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u8-st-teach-irregular-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u8-st-teach-irregular-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u8-st-teach-irregular-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u8-st-teach-irregular-6-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u9-st-rem-pattern-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u9-st-rem-quantity-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15g-u9-st-teach-quantity-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15i-u10-st-rem-preposition-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15i-u7-st-teach-place-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15i-u7-st-teach-place-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t15i-u7-st-teach-place-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16b-binder-u12-future-modelAnswer` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16b-u12-g-spelling-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16b-u12-g-spelling-0-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16b-u12-i-prep-plural-1-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u2-st-orient-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u4-st-rem-present-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u6-st-teach-animacy-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u6-st-rem-animacy-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u7-st-rem-endings-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u8-st-rem-plural-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u9-st-rem-odindva-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u8-i-agreement-3-rationale-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u10-i-preposition-4-rationale-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u10-i-preposition-4-rationale-2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u12-i-prep-plural-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16n2-u4-i-nom-role-train-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-g-tense-keep-0-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-i-tense-keep-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-i-tense-keep-1-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-i-type-delat-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-i-type-sdelat-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-infinitive-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-past-aspect-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-reported-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-infinitive-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-infinitive-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-past-aspect-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-past-aspect-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-past-aspect-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-reported-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-reported-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-tense-keep-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-tense-keep-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-teach-tense-keep-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-g-tense-keep-0-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-g-tense-keep-0-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-g-tense-keep-0-feedback-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-g-tense-keep-0-feedback-fact3` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-infinitive-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-infinitive-body-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-past-aspect-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-past-aspect-body-fact7` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-past-aspect-body-fact9` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-reported-body-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-reported-body-fact6` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact3` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact5` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact6` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact7` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact8` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16c-u13-st-rem-tense-keep-body-fact9` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-future-aspect-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-future-aspect-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-impersonal-2-difference1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-impersonal-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-aspect-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-impersonal-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-teach-future-aspect-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-teach-future-person-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-teach-future-person-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-teach-impersonal-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-future-aspect-1-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-future-aspect-2-feedback-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-i-impersonal-2-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-aspect-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-person-body-fact9` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-person-body-fact10` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-person-body-fact11` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-person-body-fact12` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-person-body-fact13` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16d-u14-st-rem-future-person-body-fact14` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-i-aspect-consolidate-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-i-type-delat-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-i-type-sdelat-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-aspect-consolidate-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-imperative-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-teach-aspect-consolidate-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-teach-aspect-consolidate-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-teach-imperative-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-teach-imperative-contrast-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-teach-say-request-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-i-aspect-consolidate-2-feedback-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-aspect-consolidate-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-aspect-consolidate-body-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-imperative-body-fact7` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-imperative-body-fact8` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16e-u15-st-rem-imperative-body-fact9` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u12-st-rem-dative-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u12-st-rem-future-perf-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u12-st-rem-future-perf-body-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u12-st-rem-future-perf-body-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u12-st-teach-future-perf-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u14-st-rem-future-person-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u14-st-teach-future-person-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u14-st-teach-future-person-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u15-st-rem-say-request-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t16f-u15-st-teach-say-request-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af2-u3-7e4fe2597955069e0dde39` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af2-u3-75b3cb4555c5f41f3a33db` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af2-u3-50dd5772139df86a9bc434` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af2-u3-6a1923c67d68aa409827d6` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af2-u5-72618f2ba951f267cbb2f1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+
+The manifest and listening sheets were regenerated. Verified clip IDs, targets, hashes, owner decisions and locators were preserved.
+
+Non-incremental test compilation passed. Across 121 targeted classes, 751 tests passed, none failed, and the physical-reboot test was skipped. CI verification is assigned to T21-FIX-B.
+
+### T21-FIX-B — 2026-12-05
+
+Content and pin head `c6ad3871fbd53baf7ba1a23ec8df921cffd4556e`; the following commits add this queue entry and the release candidate sourceDigest (D85). Targeted results and the CI run are recorded in T21-FIX-B2.
+
+Units 1–30 enforce sequence-aware A2-24, guided/check duplication, and item placement (V2AssessmentDiagnostics.enforcedPacketRules). The only accepted findings are the four D96c sequence exemptions: `u24-i-absence-2`, `u24-i-concord-2`, `u27-i-stress-2`, `u27-i-stress-first`. The pack validates with 0 errors.
+
+Counts are placed checked / typed (A2-23), unit-test plan checked / typed, and findings (sequence disclosure / guided-check duplication / multiple placements) at the FIX-A baseline, after FIX-A, and final.
+
+| Unit | Placed checked / typed | Unit-test plan | Findings baseline | After FIX-A | Final |
+| --- | --- | --- | --- | --- | --- |
+| 16 | 21/9 | 20/8 | 7/0/0 | 6/0/0 | 0/0/0 |
+| 17 | 36/13 | 20/12 | 18/0/0 | 17/0/0 | 0/0/0 |
+| 18 | 20/16 | 20/16 | 10/0/0 | 9/0/0 | 0/0/0 |
+| 19 | 20/12 | 20/12 | 13/0/0 | 12/0/0 | 0/0/0 |
+| 20 | 20/12 | 20/12 | 3/0/0 | 2/0/0 | 0/0/0 |
+| 21 | 21/15 | 20/15 | 9/0/0 | 8/0/0 | 0/0/0 |
+| 22 | 20/6 | 20/6 | 1/0/0 | 0/0/0 | 0/0/0 |
+| 23 | 20/10 | 20/10 | 9/3/0 | 8/3/0 | 0/0/0 |
+| 24 | 23/9 | 20/8 | 6/2/0 | 5/2/0 | 2/0/0 |
+| 25 | 23/7 | 20/7 | 1/0/0 | 0/0/0 | 0/0/0 |
+| 26 | 26/11 | 20/10 | 3/0/0 | 2/0/0 | 0/0/0 |
+| 27 | 20/9 | 17/9 | 7/0/0 | 6/0/0 | 2/0/0 |
+| 28 | 20/14 | 20/14 | 1/0/0 | 0/0/0 | 0/0/0 |
+| 29 | 29/9 | 20/9 | 1/0/0 | 0/0/0 | 0/0/0 |
+| 30 | 24/9 | 20/8 | 5/0/8 | 4/0/8 | 0/0/0 |
+
+Units 1–15 stay at 0/0/0. Unit 24 final 2/0/0 and Unit 27 final 2/0/0 are the four D96c exemptions. Unit 27's 17-item unit-test plan is accepted (D100c; 20 placed checks).
+
+T21-FIX-B digest changes (unit curriculum content review digests, FIX-A head e51cf530 -> final)
+
+| Identity | Old | New |
+| --- | --- | --- |
+| Unit 5 curriculum | `4b0416b495adc8ba9ed2189bf2a1f4711857971ec0939ea3c43b28d7025c0577` | `41e16abba62eafe1adc66a5258d7349f85417c7040f693f867aa9826a2be6a89` |
+| Unit 7 curriculum | `ba54fec2daf3b57b0b46df6183a3db5d9718961558b3621d67407c0a8eed7721` | `4ac72a9c15e40cde34f6149377fa9b0bb20e0d1b8727bcec32a3d8507270c8a8` |
+| Unit 12 curriculum | `c6f4c9d425fd0850ed22be5c6200ef9b4c029ede7addc36ef91bfa510153208a` | `a78552b2083b2118367a7f797573f477d9832731c9788a307c38bd389ac0e8e7` |
+| Unit 16 curriculum | `44a5d6098fa2a091b0b36d27374afbfabfc2e06271b2c900839d9504b52bbeb7` | `a296f3c4eda0cad1e3acb34d3993061c3f37f75f794333dc627b83509ec008c5` |
+| Unit 17 curriculum | `6af949620e95f08e026323f9fc18190fddc851457b1c799a9f9ce8cf0ba90524` | `e691a66e31af64bf69857eb97e640b9354a259740403f0910093335b9c439f5c` |
+| Unit 18 curriculum | `a765929014046ede7e72fd6e12b18c6516eacd9b77ab8857358985b37bba7486` | `02ab798a0568666d1e2790810ca58df45191ed280a3f6c29ece5562980c74ebb` |
+| Unit 19 curriculum | `4c77cb28fd3f7118bf39541d5946eea152149f8ae6aeaf33fee372db527e93d9` | `7b55f6716a3f9f3b61a322ea11fdc8a7d97e9448239733effd83d1967accc93f` |
+| Unit 20 curriculum | `e685eb52c44656f4bba3bb05795a34e329738a1c4cfe755d163637af16db3c81` | `71f643e3fedd0b97c99cc4e03718304f5ff4bc0ec8e17e5304aaf50180ac2795` |
+| Unit 21 curriculum | `a50f57ccb522982c1c4a05b7e166593e7a17ebce24b434b4603f5499ccb06434` | `1274d8ea67f316311fd043f855722fcc53f2afc829f73ff364ec1633016a3427` |
+| Unit 22 curriculum | `5c9ee2e6ba278c957d10d826200b834730c6cf5faf42414202fe165cf9cc8a80` | `f6979f2b20e79933b0797a85d1349ab173b9b64e25abf9e8ef26a7e6ad46ecb2` |
+| Unit 23 curriculum | `08ad00781de1f8bf2431d7e9d9928be9aa65fbdb03d21ae1f58b17c32e39943e` | `876944de34e47728e096ce2213e9c2c001c018b01cf0f8a3586139826ee4af10` |
+| Unit 24 curriculum | `e084f8f52825d17a3491f0737908bcf919322bb49ffe81fa5822fb78ce0ad132` | `da9a7e31807177bad913f0765e4ca91238ad02e2d3b0384dc10ac756f6654abf` |
+| Unit 25 curriculum | `83187d0ab754af608bdbd5b3bcfbc9d677c4245211fecb473e0a266c2d5e74cd` | `80fd9729a6649d4e4823737cd464244b47f75758548498fb9b8c4f6b52a90646` |
+| Unit 26 curriculum | `02f6ecb91ab0b510b08492f267d0a021143324fb77dcca7ceaf45bbb5b80ffff` | `fdca3a6c43dfaff7a39365998102d787ee1882b436d22549c73c926f439e59cb` |
+| Unit 27 curriculum | `4050b47f2422dd230c5b972921cc49e23cfa65c00eae46769d8e23ff07efae3f` | `0805f6847acd91c83616f9b951ab1f40d4d00c3489ecbfe2fde84d8c92a4df3c` |
+| Unit 28 curriculum | `2f151215cca29863bd305aa7807499b438307f26d4d1d3f019481fe9d56ec3c1` | `5b87d74419bd8d7d84d1d16aa7f53dfb26802b2bdfdc0d2b49cdb2f0d2a67cbf` |
+| Unit 29 curriculum | `37dfaaed44325a3056e423d23295be10fc90db6f77f8b19b865548f21fa9e35b` | `8eb94bd22559ffb73b88949c6f3facb7933d4b5584342fd53cbfbd977deaa3ff` |
+| Unit 30 curriculum | `8b41f948aba5827af9414204de54c319f4e67b72a2fb5b4c38f6c101a85de7c9` | `393310d5f8786ef7c2818653fd599fac78cd0c3360e3079dca65763e9eaddf71` |
+| Release candidate sourceDigest | see the final pin commit | see the final pin commit |
+
+D95a replay: from a clean checkout of a38719c3, `python3 -I catalog/apply_t21_fix_a.py` then `python3 -I catalog/apply_t21_fix_b.py` reproduce the committed pack byte for byte (05104cbe), and content-checks.json and typed-key-citations.tsv are identical; each script gave byte-identical output on two runs. The staged FIX-A history had left provenance records in another order and six Unit 5/7 coverage records citing their evidence in another order; the replay output is now the committed pack (Units 5 and 7 digests above).
+
+T21-FIX-B S2 deferrals (OWNER_ACCEPTED)
+
+| Finding | Disposition | Reason |
+| --- | --- | --- |
+| T21-37 | OWNER_ACCEPTED S2 | Unit 25 short names: Алёша and Дима do not occur in the frozen sources (D97e), so the transliterated items u25-g-diminutives-0 and u25-i-diminutives-1/2 stay. |
+| T21-40 | OWNER_ACCEPTED S2 | Unit 29 punctuation: the exceptions (кроме тех случаев; запятая ставится только перед причастным оборотом) stay with the book; the app teaches and checks only the taught rule. |
+| T21-35 | OWNER_ACCEPTED S2 | D100a: D99 and T21-35 withdrawn; u24-i-placement-2 stays as shipped at a38719c3 (near-duplicate of u24-i-placement-1, different distractor; LOW). |
+| T21-36 | OWNER_ACCEPTED S2 | D100b: the duplicated Unit 25 name-form objective stays (its capability needs the independent check and remediation). |
+| T21-41 | OWNER_ACCEPTED S2 | D100b: the Unit 29 register checks stay (the objective needs checks). |
+| T21-42 | OWNER_ACCEPTED S2 | D100b: options and keys stay as Russian labels; the false sentence about куда-нибудь is deleted. |
+| T21-43 | OWNER_ACCEPTED S2 | D100b: the postal and capital-letter items stay. |
+| T21-47 | OWNER_ACCEPTED S2 | D100b: the letter-writing, dictionary and initialism items and u27-g-comp-1 stay as shipped. |
+| T21-32 | OWNER_ACCEPTED S2 | D100b: the Unit 22 half-forms feedback and the u21-*-object-reference-0/1 feedback stay as shipped. |
+| T21-30 | OWNER_ACCEPTED S2 | D100b: the short-adjective, abbreviation-example and u24-g-word-order-contrast-0 orphans stay. |
+
+T21-FIX-B retirements
+
+| Item or record | Disposition | Reason |
+| --- | --- | --- |
+| `ex-u29-punctuation-context-after` | OWNER_ACCEPTED | T21-40 removes the copied punctuation steps and their duplicate examples. |
+| `ex-u29-punctuation-context-cause` | OWNER_ACCEPTED | T21-40 removes the copied punctuation steps and their duplicate examples. |
+| `ex-u29-punctuation-context-pronoun` | OWNER_ACCEPTED | T21-40 removes the copied punctuation steps and their duplicate examples. |
+| `ex-u29-punctuation-context-terminal` | OWNER_ACCEPTED | T21-40 removes the copied punctuation steps and their duplicate examples. |
+| `prov-ca-17-523` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-17-524` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-17-525` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-17-528` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-17-529` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u21-7273fa0fe29ca9a212276f` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u21-e7b2cec1bfd89ea5f331f0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u23-2439f7ad1c7064c4c34abd` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u23-5bfd47aa800b4b7225f6b2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u23-69e9f219eb9fa471dcf1d9` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u23-ac703bdb919cc06c8f5b76` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u23-b031989359011143e2fb13` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u23-ccddac51fe36ebfab7b384` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u26-ef5550d5992bdba3161009` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u27-8b464faefb02e78abd4718` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-0e53312929a53379bbe74f` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-1da6c41e7ff1d8b97b70cb` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-205fa4510a5f8ecf770b19` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-2c6f19f8812d654a68cf37` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-4ddfed3c88e4fb55216c59` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-606e69f473ff26ddc20ada` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-82b10a13af91d2d9dddb26` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-962245887af5dba83df8ed` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-d34d0f754927d49d7a5c22` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u29-dce8c8d26821f2e599f1f2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-af1b-u30-42002dd60e74ea8dd817f3` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-10761` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-10762` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-10763` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-10764` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-10765` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-10766` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-repair-17-11111` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-complements-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-complements-body-fact4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-adj-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-adj-body-fact13` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-means-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-means-body-fact4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-means-body-fact5` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-pl-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-pl-body-fact11` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-pl-body-fact18` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-rem-inst-sg-body-fact8` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-teach-complements-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-teach-inst-adj-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17a-u16-st-teach-inst-pl-4-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-0-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-0-feedback-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-0-feedback-fact4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-0-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-0-rationale1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-productive-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-productive-0-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-g-clock-productive-0-why` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-calendar-date-2-difference1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-calendar-date-2-difference2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-calendar-date-2-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-clock-productive-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-clock-productive-1-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-clock-productive-1-why` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-clock-productive-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-clock-productive-2-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-i-clock-productive-2-why` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-calendar-date-body-fact5` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-months-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-months-body-fact12` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-ordinals-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-ordinals-body-fact8` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-weekdays-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-weekdays-body-fact10` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-rem-weekdays-body-fact11` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-teach-months-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-teach-ordinals-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17b-u17-st-teach-weekdays-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-g-type-nosit-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-i-type-idem-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-i-type-nesti-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-i-type-vesti-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-rem-motion-body-fact21` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-rem-motion-body-fact27` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-rem-motion-body-fact50` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-rem-motion-body-fact51` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-rem-motion-body-fact53` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-rem-motion-body-fact54` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17e-u20-st-teach-forms-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17f-u16-st-rem-inst-sg-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17f-u17-g-clock-0-r1-0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17f-u17-g-clock-0-rationale1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17f-u17-i-calendar-date-2-r1-32` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17f-u17-i-calendar-date-2-r2-33` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17fn1-u17-i-calendar-date-1-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17fn1-u17-st-rem-calendar-date-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17fn1-u17-st-teach-calendar-date-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17g-u20-st-rem-motion-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17g-u30-g-letter-names-0-rationale2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t17g-u30-i-letter-names-1-rationale2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-object-reference-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-object-reference-2-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-type-chtoby-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-type-esli-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-type-khotya-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-type-potomu-chto-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18a2-u21-i-type-svoya-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-both-forms-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-both-forms-0-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-collective-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-collective-0-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-collective-0-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-declension-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-g-declension-0-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-both-forms-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-both-forms-1-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-both-forms-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-both-forms-2-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-both-forms-3-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-both-forms-3-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-collective-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-collective-1-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-collective-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-collective-2-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-declension-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-declension-1-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-declension-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-declension-2-feedback-fact0` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-i-declension-2-feedback-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-st-rem-collective-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-st-rem-collective-body-fact10` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-st-rem-noun-forms-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-st-teach-collective-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18b-u22-st-teach-noun-forms-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-duration-0-distractorRationales-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-duration-0-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-duration-0-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-duration-0-fact4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-duration-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-during-event-0-distractorRationales-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-during-event-0-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-during-event-0-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-during-event-0-fact4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-during-event-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-elapsed-0-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-g-elapsed-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-duration-1-distractorRationales-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-duration-1-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-duration-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-during-event-1-distractorRationales-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-during-event-1-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-during-event-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-elapsed-1-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-elapsed-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-elapsed-2-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18c2-u23-i-elapsed-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-g-alternation-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-g-alternation-0-rationale1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-g-context-subject-focus-fact2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-g-context-subject-focus-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-g-placement-0-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-g-placement-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-i-alternation-1-fact1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-i-alternation-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t18d-u24-i-alternation-1-rationale1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19a-u26-u26-g-address-notation-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19a-u26-u26-g-correspondence-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19a-u26-u26-i-address-notation-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19a-u26-u26-i-address-notation-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19a-u26-u26-st-teach-indefinite-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19b-u27-body-8ee37c192a7c` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19c-rem-readings-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19d-u29-i-type-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19d-u29-st-teach-recall` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19e-u30-g-address-marks-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19e-u30-g-letter-names-0-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19e-u30-i-address-marks-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19e-u30-i-address-marks-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19e-u30-i-letter-names-1-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u27-st-rem-passive-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u27-st-teach-present-passive-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-0415ca9f014d32db` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-a69ef942823a41d7` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-a91443bab1f06798` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-b91f5f1bc5002113` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-cc91c91c129566df` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-u29-g-active-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-u29-i-punctuation-2-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-u29-i-punctuation-2-rat1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-u29-st-rem-bookish-note-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-u29-st-rem-punctuation-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u29-u29-st-teach-short-adjective-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-abbr2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-g-letter-names-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-g-letter-names-0-rat1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-i-letter-names-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-i-letter-names-1-rat1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-i-letter-names-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-i-letter-names-2-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-i-letter-names-2-rat1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-i-letter-names-2-rat2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-st-rem-abbrev-examples-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-st-rem-particle-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-st-teach-letter-names-1-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f-u30-u30-st-teach-particle-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f2-27-06b4ce7e3f8f7f5b` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f2-30-07e1e1be6fa69df6` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f2-30-44e2270840da48b4` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f2-30-4572e5aafa4a8196` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f2-30-c615d58835dcc71a` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t19f2-30-d386f855f60e471c` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-t21a-u16-5107597cce7a3860` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-worked-u12-g-aspect-0-distractor` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-worked-u12-g-aspect-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u12-worked-u12-g-aspect-0-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u16-uses-inst-means-teach-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u16-worked-inst-pl-teach-6-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u16-worked-inst-sg-teach-3-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-g-clock-0-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-g-clock-0-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-g-clock-0-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-g-clock-0-rationale` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-calendar-date-2-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-calendar-date-2-distractor-2` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-calendar-date-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-calendar-date-2-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-calendar-date-2-rationale` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-1-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-1-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-1-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-1-rationale` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-2-distractor-1` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-2-feedback` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-2-prompt` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u17-calendar-u17-i-clock-2-rationale` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u1920-motion-teach-5-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u29-punctuation-u29-st-teach-punctuation-3-title` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u29-punctuation-u29-st-teach-punctuation-4-title` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u30-instruction-u30-s-address-marks-3` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u30-language-reference-u30-st-teach-abbrev-examples-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `prov-ca-u30-language-u30-st-teach-abbrev-examples-2-body` | OWNER_ACCEPTED | The previous wording no longer ships under D78a. |
+| `u17-g-clock-0` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+| `u17-i-calendar-date-2` | OWNER_ACCEPTED | T21-26 retires the assembled date. |
+| `u17-i-clock-1` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+| `u17-i-clock-2` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+| `u29-i-punctuation-2` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+| `u29-i-type-0` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-1` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-2` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-3` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-4` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-5` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-6` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-7` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-i-type-8` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u29-st-teach-punctuation-3` | OWNER_ACCEPTED | T21-40 removes the copied punctuation steps and their duplicate examples. |
+| `u29-st-teach-punctuation-4` | OWNER_ACCEPTED | T21-40 removes the copied punctuation steps and their duplicate examples. |
+| `u29-st-teach-recall` | OWNER_ACCEPTED | T21-39 replaces the typed checks with recall of Unit 29's own forms. |
+| `u30-g-letter-names-0` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+| `u30-i-letter-names-1` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+| `u30-i-letter-names-2` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
+
+The audio manifest was regenerated; only NEEDS_RECORDING rows changed, so no listen-check sheet changed. The fact resources (Units 16 and 17) were regenerated; reviewed-curriculum-cyrillic.json needed no change (D72).

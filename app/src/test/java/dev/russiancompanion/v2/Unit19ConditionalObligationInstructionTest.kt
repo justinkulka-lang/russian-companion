@@ -14,7 +14,8 @@ class Unit19ConditionalObligationInstructionTest {
             assertEquals(count, teaches.size)
             val body = teaches.joinToString("\n") { it.body }
             p.items.filter { it.objectiveId == "obj-u19-$slug" }.forEach { item ->
-                if (item.promptLetter!!.any { it.code in 0x0400..0x04ff }) assertTrue("${item.id} missing cue", body.contains(item.promptLetter!!))
+                // T21-FIX-B (D90, D97): T21-25 drops decorative typed cues, so a cue is checked only where one is shown.
+                if (item.promptLetter?.any { it.code in 0x0400..0x04ff } == true) assertTrue("${item.id} missing cue", body.contains(item.promptLetter!!))
                 assertTrue("${item.id} missing answer", body.contains(item.answer))
             }
             val rem = session.steps.first { it.kind == "REMEDIATE" }

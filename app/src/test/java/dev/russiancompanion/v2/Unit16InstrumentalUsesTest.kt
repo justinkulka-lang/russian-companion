@@ -54,7 +54,8 @@ class Unit16InstrumentalUsesTest {
     @Test fun originalSynthesisRemainsPendingAndValid() {
         val pack = pack()
         val records = pack.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u16-uses-") }
-        assertEquals(66, records.size)
+        // T21-FIX-B (D90, D97): 66 -> 65; T21-27 deletes the answer-selection sentences of inst-means teach-2 with its coverage record.
+        assertEquals(65, records.size)
         assertTrue(records.all { it.reviewStatus == IMPLEMENTED_PENDING_FINAL_AUDIT })
         assertTrue(records.all { it.synthesis!!.bibliography.contains("oldid 4219602") })
         assertTrue(records.all { it.synthesis!!.bibliography.contains("le41_50_d.htm") })

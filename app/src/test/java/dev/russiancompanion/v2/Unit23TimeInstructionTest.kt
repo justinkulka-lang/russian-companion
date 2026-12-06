@@ -83,7 +83,10 @@ class Unit23TimeInstructionTest {
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u23-") || it.itemId.startsWith("prov-ca-t18c2-") }
         // T18c-1 (D57a, D58b): 81 live content-audit records -> 68 live records plus 13 planted records.
         // T18c-2 (D57d/e): 68 -> 192 live content-audit records for the updated wording.
-        assertEquals(192, records.size)
+        // T21-FIX (D90, D100d) expectation change: 192 -> 170. T21-32 rewrites the Unit 23 elapsed, during and duration feedback
+        // and rationales and T21-33 the two guided items; the 22 superseded content-audit rows leave (D78a, OWNER_ACCEPTED) and
+        // the new wording is covered by prov-ca-t21a- records.
+        assertEquals(170, records.size)
         val completionRecords = completionFixture.provenanceRecords.filter {
             it.objectiveId == "obj-u23-completion" && it.itemId.startsWith("prov-ca-u23-")
         }

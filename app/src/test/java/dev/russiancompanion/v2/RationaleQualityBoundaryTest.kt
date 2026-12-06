@@ -14,7 +14,9 @@ class RationaleQualityBoundaryTest {
         // time."), so no live item carries it. As in differentShownFormMustNotBePresentedAsTheDisplayedCue, the retired splice is
         // kept as a fixture on a copy of the item; the boundary assertion (template text falls back to null) is unchanged, and the
         // live rewritten rationale is now presented.
-        val live = pack.item("u17-g-clock-0")!!
+        // T21-FIX (D90, T21-30) expectation change: u17-g-clock-0 is retired (OWNER_ACCEPTED), so the fixture copies another live
+        // Unit 17 guided item whose distractor rationale explains its option, u17-g-clock-productive-0.
+        val live = pack.item("u17-g-clock-productive-0")!!
         val wrong = live.options.first { it != live.answer }
         val retired = "$wrong is a different meaning or construction and does not match the reading of the shown form."
         val item = live.copy(distractorRationales = live.options.map { if (it == wrong) retired else "" })

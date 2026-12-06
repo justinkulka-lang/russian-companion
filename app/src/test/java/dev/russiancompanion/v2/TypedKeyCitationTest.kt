@@ -46,10 +46,12 @@ class TypedKeyCitationTest {
         // T19b (D78a): 268 -> 277 typed items and 272 -> 281 citation rows (Unit 27's nine typed checks).
         // T19c integration: 300 / 294 -> 308.
         // T14-A1 (D82a): 308 -> 325 typed items with verified dictation.
-        assertEquals(325, typed.size)
+        // T21-FIX (D90): 325 -> 326 typed checks, including the new Unit 5 case check.
+        assertEquals(326, typed.size)
         // T19c integration: 304 / 298 -> 312.
         // T14-A1 (D82a): 312 -> 329 frozen citation rows.
-        assertEquals(329, rows.size)
+        // T21-FIX (D90): 329 -> 330 rows for the Unit 5 key.
+        assertEquals(330, rows.size)
         assertEquals(pinned, rows)
         typed.forEach { assertEquals(it.id, emptyList<String>(), V2Validator.typedKeyCitationErrors(pack, it)) }
         assertTrue(V2Validator.validate(pack).errors.joinToString("\n"), V2Validator.validate(pack).ok)

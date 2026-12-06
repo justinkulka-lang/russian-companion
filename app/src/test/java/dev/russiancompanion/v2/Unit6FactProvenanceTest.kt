@@ -14,6 +14,8 @@ import kotlinx.serialization.json.*
 class Unit6FactProvenanceTest {
     private val fields = setOf("item feedback", "item distractor rationale", "remediation body")
     private val reviewedNonFacts = setOf(
+        // T21-FIX (D90): instructions added or reworded in the reviewed lesson.
+        "Use the case or the context to decide a word’s sentence role.",
         "Guided practice chooses the supplied object form, without inventing a sentence or new stress.",
         "Recognize supplied forms and contexts, not unseen or unrestricted productive mastery.",
         "Recognize these supplied contexts; no universal all-case or completed-action claim.",
@@ -62,7 +64,7 @@ class Unit6FactProvenanceTest {
                 "MARKED" -> {
                     // T16-n2 (D31c): where the learner wording of a marked sentence changed, currentSentence names it; the
                     // baseline must then be gone and the new wording marked with the same records (as in Unit11FactProvenanceTest).
-                    val marked = disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline
+                    val marked = t21FactWording(disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline)
                     if (marked != baseline) assertFalse("Replaced sentence survives: $baseline", baseline in currentSentences)
                     assertTrue(marked, marked in currentSentences)
                     assertTrue(marked, matching.any { marked in it.russianFacts })
@@ -74,7 +76,7 @@ class Unit6FactProvenanceTest {
             // T15a-n1: a MARKED entry cites exactly the frozen-source records its marker names (owner decision 11/14/2026).
             val cited = disposition.getValue("sourceRecordIds").jsonArray.map { it.jsonPrimitive.content }
             if (disposition.string("disposition") == "MARKED") {
-                val marked = disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline
+                val marked = t21FactWording(disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline)
                 assertEquals(marked, factSources(pack, disposition.string("ownerId")).getValue(marked).toSet(), cited.toSet())
             } else assertTrue(cited.isEmpty())
             cited.forEach { source ->
@@ -127,14 +129,20 @@ class Unit6FactProvenanceTest {
         val reviews = Json.parseToJsonElement(File(repo(), "app/src/test/resources/unit6-fact-dispositions.json").readText())
             .jsonObject.getValue("markerReviews").jsonArray.map { it.jsonObject }
         fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+        val currentReviews = reviews.mapNotNull { review ->
+            val owner = review.string("ownerId")
+            val sentence = review.string("sentence")
+            if (t21RetiredFact(owner, sentence)) null
+            else JsonObject(review + ("sentence" to JsonPrimitive(t21FactWording(sentence))))
+        }
         val owners = pack.items.filter { it.objectiveId.startsWith("obj-u6-") }.map { Triple(it.id, it.russianFacts, it.russianFactSources) } +
             pack.units.single { it.number == 6 }.sessions.flatMap { it.steps }.map { Triple(it.id, it.russianFacts, it.russianFactSources) }
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
         assertTrue(needed.size >= 50)
-        assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
-        assertEquals(needed.size, reviews.size)
+        assertEquals(needed.toSet(), currentReviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
+        assertEquals(needed.size, currentReviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }
-        reviews.forEach { review ->
+        currentReviews.forEach { review ->
             val owner = review.string("ownerId")
             val sentence = review.string("sentence")
             val cited = owners.single { it.first == owner }.third.getValue(sentence).map { records.getValue(it) }

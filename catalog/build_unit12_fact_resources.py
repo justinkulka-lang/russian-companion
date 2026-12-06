@@ -77,6 +77,22 @@ T16N2 = {
     1418: "Neither singular use is a plural form.",
 }
 
+# T21-FIX (D90; T21-FIX-B Step A): T21-FIX-A (apply_t21_fix_a.py, "the consonant transliterated sh" -> "the consonant ш") changed
+# the wording of one marked sentence without regenerating this resource. The marker keeps the same frozen records.
+T21_FIX_A = {
+    1402: "The adjective stem ends in the consonant ш; its unstressed neuter ending uses e rather than o under the five-letter"
+          " spelling rule.",
+}
+
+
+def carry_t21_fix_a(entry: dict, n: int) -> None:
+    new = T21_FIX_A.get(n)
+    if new is None:
+        return
+    old = entry.get("currentSentence", entry["baselineSentence"])
+    entry["reason"] += f" T21-FIX-A (D90): marked wording now \"{new}\" (was \"{old}\"); the same frozen records."
+    entry["currentSentence"] = new
+
 
 def carry_t16n2(entry: dict, n: int) -> None:
     """Apply the recorded T16-n2 rewording to an entry exactly as update_t16n2_fact_resources.py did."""
@@ -113,7 +129,7 @@ def main() -> None:
         row = inv[n - 1]
         assert row[0] == str(UNIT) and row[4].startswith("English-only"), (n, row)
         owner, field, sentence = row[1], row[2], row[3]
-        target = T16N2.get(n, replacement if kind == "MARKED" else sentence)
+        target = T21_FIX_A.get(n, T16N2.get(n, replacement if kind == "MARKED" else sentence))
         cited = owners[owner].get("russianFactSources", {}).get(target, []) if disp == "MARK" or kind == "MARKED" else []
         if (disp == "MARK" or kind == "MARKED") and not cited:
             raise SystemExit(f"{n}: no marker for {target}")
@@ -123,6 +139,7 @@ def main() -> None:
             entry.update({"replacement": replacement, "replacementKind": kind})
         entry.update({"sourceRecordIds": cited, "reason": REASONS.get(n, "Retained exact sentence; marker cites frozen-source records.")})
         carry_t16n2(entry, n)
+        carry_t21_fix_a(entry, n)
         entries.append(entry)
         totals[disp] = totals.get(disp, 0) + 1
 

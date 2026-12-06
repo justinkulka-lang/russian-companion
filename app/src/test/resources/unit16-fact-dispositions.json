@@ -1,9 +1,9 @@
 {
  "task": "T17a (Claude Code, 2026-11-22); dispositions from audit/prep/units-16-17-prep-at-20bfde5c.txt, Unit 16 section 3, and audit/prep/s1-claim-verification.csv",
  "totals": {
-  "MARK": 52,
-  "REWORD": 12,
-  "REMOVE": 2
+  "MARK": 50,
+  "REWORD": 9,
+  "REMOVE": 7
  },
  "entries": [
   {
@@ -313,12 +313,9 @@
    "ownerId": "u16-st-rem-inst-means",
    "field": "remediation body",
    "baselineSentence": "For a means instrumental request, choose the writing sentence because its pencil is the instrument.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17a-u16-a67",
-    "prov-t17a-u16-i14"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-27; OWNER_ACCEPTED): teaching no longer scripts the answer of a later check, so this answer-selection sentence leaves the remediation."
   },
   {
    "entry": "U16-E24",
@@ -326,12 +323,9 @@
    "ownerId": "u16-st-rem-inst-means",
    "field": "remediation body",
    "baselineSentence": "For an accompaniment line request, choose the meeting sentence because it describes being with a person.",
-   "disposition": "MARK",
-   "sourceRecordIds": [
-    "prov-t17a-u16-a69",
-    "prov-t17a-u16-i14"
-   ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "disposition": "REMOVE",
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-27; OWNER_ACCEPTED): teaching no longer scripts the answer of a later check, so this answer-selection sentence leaves the remediation."
   },
   {
    "entry": "U16-E25",
@@ -710,11 +704,9 @@
    "ownerId": "u16-st-rem-complements",
    "field": "remediation body",
    "baselineSentence": "For the first form choose to become.",
-   "disposition": "REWORD",
-   "replacement": "Review the verb meanings above before retrying.",
-   "replacementKind": "INSTRUCTION",
+   "disposition": "REMOVE",
    "sourceRecordIds": [],
-   "reason": "Answer-selection script reworded to an instruction (prep section 3)."
+   "reason": "T21-FIX-B (D90, T21-04 extended; OWNER_ACCEPTED): reviewer-voice text leaves the learner text, so this sentence and its replacement leave the remediation."
   },
   {
    "entry": "U16-E55",
@@ -722,13 +714,9 @@
    "ownerId": "u16-st-rem-complements",
    "field": "remediation body",
    "baselineSentence": "For the second form choose remain among the displayed choices.",
-   "disposition": "REWORD",
-   "replacement": "The second form means remain.",
-   "replacementKind": "MARKED",
-   "sourceRecordIds": [
-    "prov-t17a-u16-v-4e82e30a-sense"
-   ],
-   "reason": "Departure: the sweep row rewrites the script as \"The second form means remain.\", a marked fact citing verbs.csv оста́ться (remain) (prep: instruction)."
+   "disposition": "REMOVE",
+   "sourceRecordIds": [],
+   "reason": "T21-FIX-B (D90, T21-04 extended; OWNER_ACCEPTED): reviewer-voice text leaves the learner text, so this sentence and its replacement leave the remediation."
   },
   {
    "entry": "U16-E56",
@@ -736,11 +724,9 @@
    "ownerId": "u16-st-rem-complements",
    "field": "remediation body",
    "baselineSentence": "The English past-tense word became does not correctly label either infinitive.",
-   "disposition": "REWORD",
-   "replacement": "Review the verb meanings above before retrying.",
-   "replacementKind": "INSTRUCTION",
+   "disposition": "REMOVE",
    "sourceRecordIds": [],
-   "reason": "Reworded to the same instruction (prep section 3)."
+   "reason": "T21-FIX-B (D90, T21-04 extended; OWNER_ACCEPTED): reviewer-voice text leaves the learner text, so this sentence and its replacement leave the remediation."
   },
   {
    "entry": "U16-E57",
@@ -1397,38 +1383,6 @@
   },
   {
    "ownerId": "u16-st-rem-inst-means",
-   "sentence": "For a means instrumental request, choose the writing sentence because its pencil is the instrument.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt",
-     "line": 67,
-     "quote": "To form masculine and neuter adjectives, the ending is '''-ым'''. If the adjective ends in the 5-letter rule ('''ш, щ, ч"
-    },
-    {
-     "file": "catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt",
-     "line": 14,
-     "quote": "*'''C(o)''' + ''inst'' means 'with'. This may be confusing, as the primary meaning of the instrumental case on its own i"
-    }
-   ]
-  },
-  {
-   "ownerId": "u16-st-rem-inst-means",
-   "sentence": "For an accompaniment line request, choose the meeting sentence because it describes being with a person.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt",
-     "line": 69,
-     "quote": "Feminine adjectives end in '''-ой'''. For adjectives ending in the 5-letter rule or soft ending, the instrumental ending"
-    },
-    {
-     "file": "catalog/sources/units-16-20/wikibooks/instrumental-4219602.txt",
-     "line": 14,
-     "quote": "*'''C(o)''' + ''inst'' means 'with'. This may be confusing, as the primary meaning of the instrumental case on its own i"
-    }
-   ]
-  },
-  {
-   "ownerId": "u16-st-rem-inst-means",
    "sentence": "English with can express both roles; its presence alone does not decide which Russian construction is used.",
    "evidence": [
     {
@@ -1623,17 +1577,6 @@
      "line": 14828,
      "quote": "стать\tстать"
     },
-    {
-     "file": "catalog/sources/units-3-5/openrussian/verbs.csv",
-     "line": 28,
-     "quote": "остаться\tоста'ться"
-    }
-   ]
-  },
-  {
-   "ownerId": "u16-st-rem-complements",
-   "sentence": "The second form means remain.",
-   "evidence": [
     {
      "file": "catalog/sources/units-3-5/openrussian/verbs.csv",
      "line": 28,

@@ -1047,7 +1047,6 @@ internal object V2Validator {
         7 to listOf(
             RequiredSourceCapability("obj-u7-adverb", "adverb-form-gloss"),
             RequiredSourceCapability("obj-u7-adverb-paradigm", "bounded-manner-adverb-formation"),
-            RequiredSourceCapability("obj-u7-adverb-invariance", "adverb-invariance"),
             RequiredSourceCapability("obj-u7-adverb-pairs", "adverb-bounded-pairs"),
         ),
         16 to listOf(

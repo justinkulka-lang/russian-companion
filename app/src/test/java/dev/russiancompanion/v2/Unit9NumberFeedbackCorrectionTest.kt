@@ -52,6 +52,20 @@ class Unit9NumberFeedbackCorrectionTest {
                 currentSessionId = owner.first.id, currentStepIndex = owner.first.steps.indexOf(step)).verifiedResume(p))
             compose.setContent { V2App(store = store, pack = p, onRetryOpen = {}) }
             compose.onNodeWithTag("v2-continue").performClick()
+            // T21-FIX (D90, T21-25) expectation change: the check step now opens with typed retrieval (u9-i-type-300 precedes
+            // u9-i-hundreds-1), so the earlier items of the step are answered correctly before the wrong hundreds selection.
+            for (earlier in step.itemIds.takeWhile { it != item.id }.map { p.item(it)!! }) {
+                if (earlier.isTypedResponse()) {
+                    compose.onNodeWithTag("v2-typed-${earlier.id}-input").performScrollTo().performTextInput(earlier.answer)
+                    compose.onNodeWithTag("v2-typed-${earlier.id}-submit").performScrollTo().performClick()
+                } else {
+                    compose.onNodeWithTag("v2-option-${earlier.id}-${earlier.answer}").performScrollTo().performClick()
+                }
+                compose.waitForIdle()
+                // A check step shows one question at a time; the footer advances to the next question.
+                compose.onNodeWithTag("v2-session-continue").performClick()
+                compose.waitForIdle()
+            }
             compose.onNodeWithTag("v2-option-${item.id}-три́дцать").performScrollTo().performClick()
             compose.onNodeWithTag("v2-item-feedback-${item.id}").performScrollTo().assertTextEquals("Not quite. Try again. ${item.feedback}")
             assertFalse(item.id in creditItemIds(p, store.v2LearnerView()))

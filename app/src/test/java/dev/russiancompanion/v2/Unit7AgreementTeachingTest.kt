@@ -30,8 +30,8 @@ class Unit7AgreementTeachingTest {
         // T15b: the unattested book and window phrases become single sourced adjective and noun forms.
         assertTrue(s.steps[0].body.contains("но́вая becomes но́вую") && s.steps[0].body.contains("кни́га becomes кни́гу"))
         assertTrue(s.steps[1].body.contains("но́вое becomes но́вого") && s.steps[1].body.contains("окно́ becomes окна́"))
-        assertTrue(rem.body.contains("Both words change in these supplied case pairs."))
-        assertTrue(p.provenanceRecords.any { it.objectiveId == "obj-u7-endings" && it.shippedText == rem.body && it.itemId == "prov-ca-t16n2-u7-st-rem-endings-body" }) // T16-n2: coverage of the reworded remediation (was prov-ca-t15g-u7-st-rem-endings-body); T15g coverage of the new wording (was prov-ca-t15f-u7-st-rem-endings-body; before T15f prov-ca-u7-agreement-u7-st-rem-endings-complete-v1)
+        assertTrue(rem.body.contains("Both words change in these case pairs."))
+        assertTrue(p.provenanceRecords.any { it.objectiveId == "obj-u7-endings" && it.shippedText == rem.body && it.itemId.startsWith("prov-ca-t21a-u7-") }) // T21-FIX (D90): new coverage follows the revised remediation text.
         val valid = V2Validator.validate(p); assertTrue(valid.errors.joinToString("\n"), valid.ok)
     }
     @Test fun wrongNeuterNominativeChoiceRestoresCompleteRepairAndRequiresFreshIndependentAnswer() = repairUi("u7-i-endings-1") // T15i (CC031): was wrongGenitiveChoice...; u7-i-endings-1 now asks for the neuter nominative
@@ -42,7 +42,7 @@ class Unit7AgreementTeachingTest {
         val (session, step) = p.step("u7-st-check-default")!!
         val typed = p.item("u7-i-type-novaya")!!
         val earlier = step.itemIds.takeWhile { it != typed.id }.map { p.item(it)!! }
-        assertTrue(typed.answer in earlier.first().options)
+        assertTrue(earlier.none { typed.answer in it.options })
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 7,
                 startingPoint = "RESUME_FROM_BOOK", currentSessionId = session.id,
@@ -69,14 +69,17 @@ class Unit7AgreementTeachingTest {
     }
 
     private fun repairUi(itemId: String) {
-        val p = pack(); val item = p.item(itemId)!!; val check = p.step("u7-st-check-endings")!!
+        val p = pack()
+        val item = p.item(itemId)!!
+        val checkStep = p.unit(7)!!.sessions.flatMap { it.steps }.single { itemId in it.itemIds }
+        val check = p.step(checkStep.id)!!
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 7,
                 startingPoint = "RESUME_FROM_BOOK", currentSessionId = check.first.id,
                 currentStepIndex = check.first.steps.indexOf(check.second)).verifiedResume(p))
             for (earlier in check.second.itemIds.takeWhile { it != itemId }) {
                 val previous = p.item(earlier)!!
-                val wrong = previous.options.first { it != previous.answer }
+                val wrong = previous.options.firstOrNull { it != previous.answer } ?: "incorrect"
                 store.v2RecordGovernedAttempt(prepareGovernedAttempt(p, earlier, wrong, PRESCRIBED_CHECK,
                     check.second.id, "2026-12-04T10:00")!!)
             }
@@ -88,7 +91,7 @@ class Unit7AgreementTeachingTest {
             for (id in p.unit(7)!!.objectives.single { it.id == "obj-u7-endings" }.exampleIds) {
                 awaitTag("v2-example-$id"); compose.onNodeWithTag("v2-example-$id").performScrollTo().assertIsDisplayed()
             }
-            compose.onNodeWithText("Both words change in these supplied case pairs.", substring = true).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("Both words change in these case pairs.", substring = true).performScrollTo().assertIsDisplayed()
             awaitTag("v2-review-practice"); compose.onNodeWithTag("v2-review-practice").performClick()
             val guide = p.item("u7-g-endings-0")!!
             awaitTag("v2-option-${guide.id}-${guide.answer}"); compose.onNodeWithTag("v2-option-${guide.id}-${guide.answer}").performScrollTo().performClick()

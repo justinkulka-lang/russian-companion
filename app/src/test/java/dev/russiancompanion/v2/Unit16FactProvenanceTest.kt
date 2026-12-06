@@ -88,7 +88,9 @@ class Unit16FactProvenanceTest {
         // Report section 3: 7 MARK, 12 REWORD, 2 REMOVE (1625 malformed fragment; 1644 assessment scope, the D4 documented gap).
         // Report section 3 (54 MARK, 9 REWORD, 2 REMOVE, 1 PENDING-INTAKE) with S1 1766 SUPPORTED and marked; sweep rows turn
         // 1673 and 1674 into instructions, 1668 is reworded for the widened lint and 1797/1800 keep became (validator).
-        assertEquals(mapOf("MARK" to 52, "REWORD" to 12, "REMOVE" to 2), totals)
+        // T21-FIX-B (D90, D97): T21-27 removes 1746 and 1747 (answer-selection scripts) and T21-04 removes 1785-1787 (reviewer voice and its
+        // replacements); was MARK 52, REWORD 12, REMOVE 2.
+        assertEquals(mapOf("MARK" to 50, "REWORD" to 9, "REMOVE" to 7), totals)
         assertEquals(totals, json.getValue("totals").jsonObject.mapValues { it.value.jsonPrimitive.int })
         val hosts = hosts(pack)
         // The S1 verdicts (audit/prep/s1-claim-verification.csv, Unit 16 row): SUPPORTED -> marked; PARTIAL -> reworded to the
@@ -189,7 +191,8 @@ class Unit16FactProvenanceTest {
                 }
             }
         }
-        assertTrue(markers >= 140) // the 140 Unit 16 markers at T17a
+        // T21-FIX-B (D90, D97): the T21-27, T21-04 and T21-33 deletions leave 134 of the 140 Unit 16 markers at T17a.
+        assertTrue(markers >= 134)
     }
 
     @Test
@@ -200,7 +203,8 @@ class Unit16FactProvenanceTest {
         fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
         val owners = owners(pack)
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
-        assertEquals(55, needed.size)
+        // T21-FIX-B (D90, D97): 55 -> 52; the three English-only markers removed by T21-27 and T21-04 lose their reviews.
+        assertEquals(52, needed.size)
         assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
         assertEquals(needed.size, reviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }

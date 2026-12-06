@@ -42,18 +42,18 @@ u6-i-type-zhenshchina-acc	Type the singular accusative form of the shown noun.	�
 u6-i-type-object-order	Type the same sentence with the object after the verb.	Я люблю тебя	prov-ex-u6-object-2-ru	src-wikibooks-russian-cc-by-sa	accusative:I love you" as '''Я люблю тебя''' and be grammatically correct, it is more commo
 u6-i-type-pronoun-my	Type the object form of the shown subject pronoun.	Нас	prov-ex-u6-pronoun-1-ru	src-wikibooks-russian-cc-by-sa	accusative:| We/us || Мы || Нас
 u6-i-type-pronoun-oni	Type the object form of the shown subject pronoun.	Их	prov-ex-u6-pronoun-6-ru	src-wikibooks-russian-cc-by-sa	accusative:| They/them || Они || Их
-u7-i-type-novaya	Type the feminine singular nominative form of the shown adjective.	но́вая	prov-ex-or-u7-default-1	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_nom
-u7-i-type-novoe	Type the neuter singular nominative form of the shown adjective.	но́вое	prov-ex-or-u7-endings-9	src-openrussian-50e210c4	adjectives.csv:новый#decl_n_nom
-u7-i-type-novye	Type the plural nominative form of the shown adjective.	но́вые	prov-ex-or-u7-endings-10	src-openrussian-50e210c4	adjectives.csv:новый#decl_pl_nom
-u7-i-type-novogo	Type the masculine singular genitive form of the shown adjective.	но́вого	prov-ex-or-u7-objectadj-5	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_gen
-u7-i-type-novuyu	Type the feminine singular accusative form of the shown adjective.	но́вую	prov-ex-or-u7-objectadj-6	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_acc
-u7-i-type-novom	Type the masculine singular prepositional form of the shown adjective.	но́вом	prov-ex-or-u7-place-4	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_prep
-u7-i-type-khoroshaya	Type the feminine singular nominative form of the shown adjective.	хоро́шая	prov-ex-or-u7-spelling-2	src-openrussian-50e210c4	adjectives.csv:хороший#decl_f_nom
-u7-i-type-khoroshee	Type the neuter singular nominative form of the shown adjective.	хоро́шее	prov-ex-or-u7-spelling-3	src-openrussian-50e210c4	adjectives.csv:хороший#decl_n_nom
-u7-i-type-khoroshie	Type the plural nominative form of the shown adjective.	хоро́шие	prov-ex-or-u7-spelling-4	src-openrussian-50e210c4	adjectives.csv:хороший#decl_pl_nom
-u7-i-type-khoroshem	Type the masculine singular prepositional form of the shown adjective.	хоро́шем	prov-ex-or-u7-place-7	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_prep
-u7-i-type-kakaya	Type the feminine singular nominative form of the shown adjective.	кака́я	prov-ex-or-u7-question-1	src-openrussian-50e210c4	adjectives.csv:какой#decl_f_nom
-u7-i-type-kakoe	Type the neuter singular nominative form of the shown adjective.	како́е	prov-ex-or-u7-question-2	src-openrussian-50e210c4	adjectives.csv:какой#decl_n_nom
+u7-i-type-novaya	Type the feminine singular nominative form of the adjective with this meaning.	но́вая	prov-ex-or-u7-default-1	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_nom
+u7-i-type-novoe	Type the neuter singular nominative form of the adjective with this meaning.	но́вое	prov-ex-or-u7-endings-9	src-openrussian-50e210c4	adjectives.csv:новый#decl_n_nom
+u7-i-type-novye	Type the plural nominative form of the adjective with this meaning.	но́вые	prov-ex-or-u7-endings-10	src-openrussian-50e210c4	adjectives.csv:новый#decl_pl_nom
+u7-i-type-novogo	Type the accusative form that agrees with a masculine singular animate noun (the same form as the genitive).	но́вого	prov-ex-or-u7-objectadj-5	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_gen
+u7-i-type-novuyu	Type the feminine singular accusative form of the adjective with this meaning.	но́вую	prov-ex-or-u7-objectadj-6	src-openrussian-50e210c4	adjectives.csv:новый#decl_f_acc
+u7-i-type-novom	Type the masculine singular prepositional form of the adjective with this meaning.	но́вом	prov-ex-or-u7-place-4	src-openrussian-50e210c4	adjectives.csv:новый#decl_m_prep
+u7-i-type-khoroshaya	Type the feminine singular nominative form of the adjective with this meaning.	хоро́шая	prov-ex-or-u7-spelling-2	src-openrussian-50e210c4	adjectives.csv:хороший#decl_f_nom
+u7-i-type-khoroshee	Type the neuter singular nominative form of the adjective with this meaning.	хоро́шее	prov-ex-or-u7-spelling-3	src-openrussian-50e210c4	adjectives.csv:хороший#decl_n_nom
+u7-i-type-khoroshie	Type the plural nominative form of the adjective with this meaning.	хоро́шие	prov-ex-or-u7-spelling-4	src-openrussian-50e210c4	adjectives.csv:хороший#decl_pl_nom
+u7-i-type-khoroshem	Type the masculine singular prepositional form of the adjective with this meaning.	хоро́шем	prov-ex-or-u7-place-7	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_prep
+u7-i-type-kakaya	Type the feminine singular nominative form of the adjective with this meaning.	кака́я	prov-ex-or-u7-question-1	src-openrussian-50e210c4	adjectives.csv:какой#decl_f_nom
+u7-i-type-kakoe	Type the neuter singular nominative form of the adjective with this meaning.	како́е	prov-ex-or-u7-question-2	src-openrussian-50e210c4	adjectives.csv:какой#decl_n_nom
 u7-i-type-eta	Type the feminine singular nominative form of the shown demonstrative.	э́та	prov-ex-or-u7-demonstrative-1	src-openrussian-50e210c4	adjectives.csv:этот#decl_f_nom
 u7-i-type-etu	Type the feminine singular accusative form of the shown demonstrative.	э́ту	prov-ex-or-u7-demonstrative-4	src-openrussian-50e210c4	adjectives.csv:этот#decl_f_acc
 u7-i-type-eti	Type the plural nominative form of the shown demonstrative.	э́ти	prov-ex-or-u7-demonstrative-3	src-openrussian-50e210c4	adjectives.csv:этот#decl_pl_nom
@@ -62,7 +62,7 @@ u8-i-type-okna	Type the plural nominative form of the shown noun.	о́кна	pro
 u8-i-type-mamy	Type the plural nominative form of the shown noun.	ма́мы	prov-ex-or-u8-plural-9	src-openrussian-50e210c4	nouns.csv:мама#pl_nom
 u8-i-type-doma	Type the plural nominative form of the shown noun.	дома́	prov-ex-or-u8-plural-11	src-openrussian-50e210c4	nouns.csv:дом#pl_nom
 u8-i-type-slova	Type the plural nominative form of the shown noun.	слова́	prov-ex-or-u8-plural-13	src-openrussian-50e210c4	nouns.csv:слово#pl_nom
-u8-i-type-knigi	Type the plural nominative form of the shown noun.	кни́ги	prov-ex-or-u8-plural-5	src-openrussian-50e210c4	nouns.csv:книга#pl_nom
+u8-i-type-knigi	Type the nominative plural of the Russian word with this meaning.	кни́ги	prov-ex-or-u8-plural-5	src-openrussian-50e210c4	nouns.csv:книга#pl_nom
 u8-i-type-lyudi	Type the plural nominative form of the shown noun.	лю́ди	prov-ex-or-u8-irregular-6	src-openrussian-50e210c4	nouns.csv:человек#pl_nom
 u8-i-type-druzya	Type the plural nominative form of the shown noun.	друзья́	prov-ex-or-u8-irregular-4	src-openrussian-50e210c4	nouns.csv:друг#pl_nom
 u8-i-type-synovya	Type the plural nominative form of the shown noun.	сыновья́	prov-ex-or-u8-irregular-8	src-openrussian-50e210c4	nouns.csv:сын#pl_nom
@@ -89,14 +89,14 @@ u10-i-type-okna	Type the singular genitive form of the shown noun.	окна́	pr
 u10-i-type-druga	Type the singular genitive form of the shown noun.	дру́га	prov-ex-or-u10-preposition-16	src-openrussian-50e210c4	nouns.csv:друг#sg_gen
 u10-i-type-moego	Type the masculine singular genitive form of the shown adjective.	моего́	prov-ex-or-u10-preposition-18	src-openrussian-50e210c4	adjectives.csv:мой#decl_m_gen
 u10-i-type-zhenshchin	Type the plural accusative form of the shown noun.	же́нщин	prov-ex-or-u10-animate-2	src-openrussian-50e210c4	nouns.csv:женщина#pl_acc
-u10-i-type-khoroshego	Type the masculine singular genitive form of the shown adjective.	хоро́шего	prov-ex-or-u10-adjective-8	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_gen
+u10-i-type-khoroshego	Type the masculine singular genitive form of the adjective with this meaning.	хоро́шего	prov-ex-or-u10-adjective-8	src-openrussian-50e210c4	adjectives.csv:хороший#decl_m_gen
 u10-i-type-bratev	Type the plural accusative form of the shown noun.	бра́тьев	prov-ex-or-u10-animate-5	src-openrussian-50e210c4	nouns.csv:брат#pl_acc
 u11-i-type-chital	Type the masculine singular past form of the shown verb.	чита́л	prov-ex-or-u11-past-read-0	src-openrussian-50e210c4	verbs.csv:чита'ть#past_m
 u11-i-type-chitala	Type the feminine singular past form of the shown verb.	чита́ла	prov-ex-or-u11-past-read-1	src-openrussian-50e210c4	verbs.csv:чита'ть#past_f
 u11-i-type-chitalo	Type the neuter singular past form of the shown verb.	чита́ло	prov-ex-or-u11-past-read-2	src-openrussian-50e210c4	verbs.csv:чита'ть#past_n
 u11-i-type-chitali	Type the plural past form of the shown verb.	чита́ли	prov-ex-or-u11-past-read-3	src-openrussian-50e210c4	verbs.csv:чита'ть#past_pl
-u11-i-type-byl	Type the masculine singular past form of the shown verb.	бы́л	prov-ex-or-u11-past-be-0	src-openrussian-50e210c4	verbs.csv:быть#past_m
-u11-i-type-byla	Type the feminine singular past form of the shown verb.	была́	prov-ex-or-u11-past-be-1	src-openrussian-50e210c4	verbs.csv:быть#past_f
+u11-i-type-byl	Type the masculine singular past form of быть.	бы́л	prov-ex-or-u11-past-be-0	src-openrussian-50e210c4	verbs.csv:быть#past_m
+u11-i-type-byla	Type the feminine singular past form of быть.	была́	prov-ex-or-u11-past-be-1	src-openrussian-50e210c4	verbs.csv:быть#past_f
 u11-i-type-prochital	Type the masculine singular past form of the shown verb.	прочита́л	prov-ex-or-u11-past-aspect-2	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_m
 u11-i-type-prochitala	Type the feminine singular past form of the shown verb.	прочита́ла	prov-ex-or-u11-past-aspect-3	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_f
 u11-i-type-prochitalo	Type the neuter singular past form of the shown verb.	прочита́ло	prov-ex-or-u11-past-aspect-4	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_n
@@ -109,8 +109,8 @@ u12-i-type-domu	Type the dative singular form of the shown noun.	до́му	prov
 u12-i-type-knigakh	Type the prepositional plural form of the shown noun.	кни́гах	prov-ex-or-u12-prep-plural-1	src-openrussian-50e210c4	nouns.csv:кни'га#pl_prep
 u12-i-type-stolakh	Type the prepositional plural form of the shown noun.	стола́х	prov-ex-or-u12-prep-plural-4	src-openrussian-50e210c4	nouns.csv:стол#pl_prep
 u12-i-type-domakh	Type the prepositional plural form of the shown noun.	дома́х	prov-ex-or-u12-prep-plural-7	src-openrussian-50e210c4	nouns.csv:дом#pl_prep
-u12-i-type-skazhu	Type the first-person singular future form of the shown verb.	скажу́	prov-ex-or-u12-future-perf-2	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg1
-u12-i-type-skazhesh	Type the second-person singular future form of the shown verb.	ска́жешь	prov-ex-or-u12-future-perf-4	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg2
+u12-i-type-skazhu	Type the first-person singular future of the perfective verb with this meaning.	скажу́	prov-ex-or-u12-future-perf-2	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg1
+u12-i-type-skazhesh	Type the second-person singular future of the perfective verb with this meaning.	ска́жешь	prov-ex-or-u12-future-perf-4	src-openrussian-50e210c4	verbs.csv:сказа'ть#presfut_sg2
 u13-i-type-chital	Type the masculine singular past form of the shown verb.	чита́л	prov-ex-or-u13-past-aspect-3	src-openrussian-50e210c4	verbs.csv:чита'ть#past_m
 u13-i-type-chitala	Type the feminine singular past form of the shown verb.	чита́ла	prov-ex-or-u13-past-aspect-4	src-openrussian-50e210c4	verbs.csv:чита'ть#past_f
 u13-i-type-chitalo	Type the neuter singular past form of the shown verb.	чита́ло	prov-ex-or-u13-past-aspect-5	src-openrussian-50e210c4	verbs.csv:чита'ть#past_n
@@ -118,10 +118,10 @@ u13-i-type-chitali	Type the plural past form of the shown verb.	чита́ли	p
 u13-i-type-prochital	Type the masculine singular past form of the shown verb.	прочита́л	prov-ex-or-u13-past-aspect-8	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_m
 u13-i-type-prochitala	Type the feminine singular past form of the shown verb.	прочита́ла	prov-ex-or-u13-past-aspect-9	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_f
 u13-i-type-prochitalo	Type the neuter singular past form of the shown verb.	прочита́ло	prov-ex-or-u13-past-aspect-10	src-openrussian-50e210c4	verbs.csv:прочита'ть#past_n
-u13-i-type-govorit	Type the imperfective partner of the shown verb.	говори́ть	prov-t16c-u13-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
-u13-i-type-skazat	Type the perfective partner of the shown verb.	сказа́ть	prov-t16c-u13-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
-u13-i-type-delat	Type the imperfective partner of the shown verb.	де́лать	prov-t16c-u13-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
-u13-i-type-sdelat	Type the perfective partner of the shown verb.	сде́лать	prov-t16c-u13-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
+u13-i-type-govorit	Type the imperfective infinitive for the meaning shown.	говори́ть	prov-t16c-u13-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
+u13-i-type-skazat	Type the perfective infinitive for the meaning shown.	сказа́ть	prov-t16c-u13-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
+u13-i-type-delat	Type the imperfective infinitive for the meaning shown.	де́лать	prov-t16c-u13-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
+u13-i-type-sdelat	Type the perfective infinitive for the meaning shown.	сде́лать	prov-t16c-u13-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
 u14-i-type-budu	Type the future form of the shown verb for I (first-person singular).	бу́ду	prov-t16d-u14-f41-aec1c8b0	src-wikibooks-russian-cc-by-sa	future:| Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be s
 u14-i-type-budem	Type the future form of the shown verb for we (first-person plural).	бу́дем	prov-t16d-u14-f41-5c31c551	src-wikibooks-russian-cc-by-sa	future:| Я бу́ду говори́ть<br>I will be speaking || Мы бу́дем говори́ть<br>We will be s
 u14-i-type-budesh	Type the future form of the shown verb for you, one person (second-person singular).	бу́дешь	prov-t16d-u14-f44-b6d8d689	src-wikibooks-russian-cc-by-sa	future:| Ты бу́дешь говори́ть<br>You will be speaking || Вы бу́дете говори́ть<br>You wi
@@ -138,18 +138,18 @@ u14-i-type-pogovoryu	Type the future form of the shown verb for I (first-person 
 u14-i-type-porabotayu	Type the future form of the shown verb for I (first-person singular).	порабо́таю	prov-ex-or-u14-future-aspect-7	src-openrussian-50e210c4	verbs.csv:порабо'тать#presfut_sg1
 u15-i-type-chitai	Type the singular imperative of the shown verb.	чита́й	prov-ex-or-u15-imperative-0	src-openrussian-50e210c4	verbs.csv:чита'ть#imperative_sg
 u15-i-type-chitaite	Type the plural imperative of the shown verb.	чита́йте	prov-ex-or-u15-imperative-1	src-openrussian-50e210c4	verbs.csv:чита'ть#imperative_pl
-u15-i-type-skazhi	Type the singular imperative of the shown verb.	скажи́	prov-ex-or-u15-say-request-0	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_sg
-u15-i-type-skazhite	Type the plural imperative of the shown verb.	скажи́те	prov-ex-or-u15-say-request-1	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_pl
+u15-i-type-skazhi	Type the singular imperative of the verb with this meaning.	скажи́	prov-ex-or-u15-say-request-0	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_sg
+u15-i-type-skazhite	Type the plural or polite imperative of the verb with this meaning.	скажи́те	prov-ex-or-u15-say-request-1	src-openrussian-50e210c4	verbs.csv:сказа'ть#imperative_pl
 u15-i-type-dai	Type the singular imperative of the shown verb.	да́й	prov-ex-or-u15-say-request-3	src-openrussian-50e210c4	verbs.csv:дать#imperative_sg
 u15-i-type-daite	Type the plural imperative of the shown verb.	да́йте	prov-ex-or-u15-say-request-4	src-openrussian-50e210c4	verbs.csv:дать#imperative_pl
-u15-i-type-govorit	Type the imperfective verb paired with the shown perfective verb.	говори́ть	prov-t16e-u15-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
-u15-i-type-skazat	Type the perfective verb paired with the shown imperfective verb.	сказа́ть	prov-t16e-u15-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
-u15-i-type-delat	Type the imperfective verb paired with the shown perfective verb.	де́лать	prov-t16e-u15-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
-u15-i-type-sdelat	Type the perfective verb paired with the shown imperfective verb.	сде́лать	prov-t16e-u15-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
+u15-i-type-govorit	Type the imperfective infinitive for the meaning shown.	говори́ть	prov-t16e-u15-v-5149fe34-accented	src-openrussian-50e210c4	verbs.csv:говори'ть#accented
+u15-i-type-skazat	Type the perfective infinitive for the meaning shown.	сказа́ть	prov-t16e-u15-v-44e15ca6-accented	src-openrussian-50e210c4	verbs.csv:сказа'ть#accented
+u15-i-type-delat	Type the imperfective infinitive for the meaning shown.	де́лать	prov-t16e-u15-v-3b647b63-accented	src-openrussian-50e210c4	verbs.csv:де'лать#accented
+u15-i-type-sdelat	Type the perfective infinitive for the meaning shown.	сде́лать	prov-t16e-u15-v-c3925fb3-accented	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
 u15-i-type-delai	Type the singular imperative of the shown verb.	де́лай	prov-ex-or-u15-aspect-consolidate-4	src-openrussian-50e210c4	verbs.csv:де'лать#imperative_sg
 u15-i-type-delaite	Type the plural imperative of the shown verb.	де́лайте	prov-ex-or-u15-aspect-consolidate-5	src-openrussian-50e210c4	verbs.csv:де'лать#imperative_pl
-u15-i-type-sdelai	Type the singular imperative of the shown verb.	сде́лай	prov-ex-or-u15-aspect-consolidate-6	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_sg
-u15-i-type-sdelaite	Type the plural imperative of the shown verb.	сде́лайте	prov-ex-or-u15-aspect-consolidate-7	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_pl
+u15-i-type-sdelai	Type the singular imperative of the perfective verb for this meaning.	сде́лай	prov-ex-or-u15-aspect-consolidate-6	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_sg
+u15-i-type-sdelaite	Type the plural or polite imperative of the perfective verb for this meaning.	сде́лайте	prov-ex-or-u15-aspect-consolidate-7	src-openrussian-50e210c4	verbs.csv:сде'лать#imperative_pl
 u16-i-type-domom	Type the instrumental singular form of the shown noun.	до́мом	prov-ex-or-u16-inst-sg-5	src-openrussian-50e210c4	nouns.csv:дом#sg_inst
 u16-i-type-stolom	Type the instrumental singular form of the shown noun.	столо́м	prov-ex-or-u16-inst-sg-1	src-openrussian-50e210c4	nouns.csv:стол#sg_inst
 u16-i-type-karandashom	Type the instrumental singular form of the shown noun.	карандашом	prov-ex-u16-inst-sg-9-ru	src-wikibooks-russian-cc-by-sa	instrumental:Train - '''поезд''' --> '''поездом'''\n:: Morning - '''утро''' --> '''утром'''\n::
@@ -201,17 +201,17 @@ u19-i-type-by-pospala	Type the conditional a female speaker uses, with the parti
 u19-i-type-dolzhna	Type the obligation form used with a feminine subject.	должна	prov-ex-u19-obligation-1-ru	src-wikibooks-russian-cc-by-sa	lesson3:"I have to" translates to я должен (pronounced "dol-zhen," sort of like "dolphin
 u19-i-type-dolzhno	Type the obligation form used with a neuter subject.	должно	prov-ex-u19-obligation-2-ru	src-wikibooks-russian-cc-by-sa	lesson3:"I have to" translates to я должен (pronounced "dol-zhen," sort of like "dolphin
 u19-i-type-dolzhny	Type the obligation form used with a plural subject.	должны	prov-ex-u19-obligation-3-ru	src-wikibooks-russian-cc-by-sa	lesson3:"I have to" translates to я должен (pronounced "dol-zhen," sort of like "dolphin
-u20-g-type-nosit	Practice: type the multidirectional partner of the shown verb.	носи́ть	prov-t17e-u20-g1276-64bbc212	src-wikipedia-russian-grammar-1369617627	grammar:| to carry || нести́ || носи́ть
-u20-g-type-vodit	Practice: type the multidirectional partner of the shown verb.	води́ть	prov-t17e-u20-g1262-298be778	src-wikipedia-russian-grammar-1369617627	grammar:| to lead || вести́ || води́ть
+u20-g-type-nosit	Practice: type the multidirectional verb of motion that means to carry.	носи́ть	prov-t17e-u20-g1276-64bbc212	src-wikipedia-russian-grammar-1369617627	grammar:| to carry || нести́ || носи́ть
+u20-g-type-vodit	Practice: type the multidirectional verb of motion that means to lead.	води́ть	prov-t17e-u20-g1262-298be778	src-wikipedia-russian-grammar-1369617627	grammar:| to lead || вести́ || води́ть
 u20-i-type-idti	Type the unidirectional partner of the shown verb (to go, walk).	идти́	prov-t17e-u20-g1268-4344f950	src-wikipedia-russian-grammar-1369617627	grammar:| to go, walk || идти́ || ходи́ть
 u20-i-type-ekhat	Type the unidirectional partner of the shown verb (to go by vehicle, ride).	е́хать	prov-t17e-u20-g1266-5858294f	src-wikipedia-russian-grammar-1369617627	grammar:| to go by vehicle, ride || е́хать || е́здить
-u20-i-type-nesti	Type the unidirectional partner of the shown verb (to carry).	нести́	prov-t17e-u20-g1276-8a6a8979	src-wikipedia-russian-grammar-1369617627	grammar:| to carry || нести́ || носи́ть
-u20-i-type-vesti	Type the unidirectional partner of the shown verb (to lead).	вести́	prov-t17e-u20-g1262-c55ccc15	src-wikipedia-russian-grammar-1369617627	grammar:| to lead || вести́ || води́ть
+u20-i-type-nesti	Type the unidirectional verb of motion that means to carry.	нести́	prov-t17e-u20-g1276-8a6a8979	src-wikipedia-russian-grammar-1369617627	grammar:| to carry || нести́ || носи́ть
+u20-i-type-vesti	Type the unidirectional verb of motion that means to lead.	вести́	prov-t17e-u20-g1262-c55ccc15	src-wikipedia-russian-grammar-1369617627	grammar:| to lead || вести́ || води́ть
 u20-i-type-vezti	Type the unidirectional partner of the shown verb (to convey, transport).	везти́	prov-t17e-u20-g1260-c9652f6b	src-wikipedia-russian-grammar-1369617627	grammar:| to convey, transport || везти́ || вози́ть
 u20-i-type-poshel	Type the masculine past form of the shown verb.	пошёл	prov-t17e-u20-v-b9f19499-past_m	src-openrussian-50e210c4	verbs.csv:пойти'#past_m
-u20-i-type-shel	Type the masculine past form of the shown verb.	шёл	prov-t17e-u20-v-c1e67736-past_m	src-openrussian-50e210c4	verbs.csv:идти'#past_m
+u20-i-type-shel	Type the masculine past form of the unidirectional verb that means to go on foot.	шёл	prov-t17e-u20-v-c1e67736-past_m	src-openrussian-50e210c4	verbs.csv:идти'#past_m
 u20-i-type-otoshel	Type the masculine past form of the shown verb.	отошёл	prov-t17e-u20-v-694974c1-past_m	src-openrussian-50e210c4	verbs.csv:отойти'#past_m
-u20-i-type-idem	Type the we form of the shown verb.	идём	prov-t17e-u20-v-c7e0c45d-presfut_pl1	src-openrussian-50e210c4	verbs.csv:идти'#presfut_pl1
+u20-i-type-idem	Type the we form of the unidirectional verb that means to go on foot.	идём	prov-t17e-u20-v-c7e0c45d-presfut_pl1	src-openrussian-50e210c4	verbs.csv:идти'#presfut_pl1
 u20-i-type-letyat	Type the unidirectional they form that matches the shown multidirectional form.	летят	prov-t17e-u20-g1289-c1fdb9b5	src-wikipedia-russian-grammar-1369617627	grammar:* The birds are flying south.<br />Птицы летят на юг.
 u20-i-type-khodit	Type the he or she form of the shown verb.	ходит	prov-t17e-u20-g1292-96c7e33a	src-wikipedia-russian-grammar-1369617627	grammar:#* The child has been walking for six months.<br />Ребёнок ходит шесть месяцев.
 u20-i-type-ezdil	Type the masculine past form of the shown verb.	ездил	prov-t17e-u20-g1299-8929adcb	src-wikipedia-russian-grammar-1369617627	grammar:#* I went to Russia (and returned) last year.<br />В прошлом году я ездил в Росс
@@ -220,16 +220,16 @@ u21-i-type-svoem	Type the missing reflexive possessive for: Borya told about his
 u21-i-type-svoei	Type the missing reflexive possessive for: He never wrote his own book.	Свое́й	prov-t18a2-u21-p213-5f797f63	src-wikibooks-russian-cc-by-sa	possessive:::Свое́й кни́ги он никогда́ не написа́л.  (He never wrote his own book.)
 u21-i-type-rasskazala	Type the missing past verb for: Anna told about her favorite movie.	рассказа́ла	prov-t18a2-u21-p207-cc3a3e2e	src-wikibooks-russian-cc-by-sa	possessive:::А́нна рассказа́ла о своём люби́мом фи́льме.  (Anna told about her favorite mov
 u21-i-type-nadela	Type the missing past verb for: Anna put on her own jeans.	наде́ла	prov-t18a2-u21-p221-ec75982a	src-wikibooks-russian-cc-by-sa	possessive:::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)
-u21-i-type-svoy	The shown reflexive possessive is feminine singular. Type the masculine singular form.	свой	prov-t18a2-u21-p203-33dceb35	src-wikibooks-russian-cc-by-sa	possessive:The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё h
-u21-i-type-svoya	The shown form is the masculine dictionary form of the reflexive possessive. Type its feminine form.	своя	prov-t18a2-u21-p203-30a3a6d9	src-wikibooks-russian-cc-by-sa	possessive:The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё h
-u21-i-type-svoyo	The shown reflexive possessive is plural. Type the neuter singular form.	своё	prov-t18a2-u21-p203-552ff98e	src-wikibooks-russian-cc-by-sa	possessive:The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё h
+u21-i-type-svoy	Type the masculine singular form of the reflexive possessive.	свой	prov-t18a2-u21-p203-33dceb35	src-wikibooks-russian-cc-by-sa	possessive:The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё h
+u21-i-type-svoya	Type the feminine singular form of the reflexive possessive.	своя	prov-t18a2-u21-p203-30a3a6d9	src-wikibooks-russian-cc-by-sa	possessive:The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё h
+u21-i-type-svoyo	Type the neuter singular form of the reflexive possessive.	своё	prov-t18a2-u21-p203-552ff98e	src-wikibooks-russian-cc-by-sa	possessive:The reflexive pronouns (свой his/her/its own m., своя his/her/its own f., своё h
 u21-i-type-sebya	Type the missing word for: I love myself	себя́	prov-t18a2-u21-g509-be74c7b2	src-wikipedia-russian-grammar-1369617627	grammar:** ''"Я люблю́ '''себя́''' = I love '''myself'''"''
 u21-i-type-svoyu	Type the missing word for: I love my wife	свою́	prov-t18a2-u21-g508-d1fa3b66	src-wikipedia-russian-grammar-1369617627	grammar:** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
 u21-i-type-zhenu	Type the missing word for: I love my wife	жену́	prov-t18a2-u21-g508-1d9857bc	src-wikipedia-russian-grammar-1369617627	grammar:** ''"Я люблю́ '''(свою́)''' жену́ = I love '''my''' wife"''
-u21-i-type-esli	The shown conjunction means so that. Type the conjunction that means if.	если	prov-t18a2-u21-g2476-ee3bddc8	src-wikipedia-russian-grammar-1369617627	grammar:* если {{IPA|[ˈjesʲlʲɪ]}} 'if' (meaning 'in case where' not meaning 'whether');
-u21-i-type-chtoby	The shown conjunction means if. Type the conjunction that means so that.	чтобы	prov-t18a2-u21-g2479-580b2beb	src-wikipedia-russian-grammar-1369617627	grammar:* чтобы {{IPA|[ˈʂtobɨ]}}, дабы {{IPA|[ˈdabɨ]}} (bookish, archaic) 'so that'
-u21-i-type-potomu-chto	The shown conjunction means although. Type the conjunction that means because.	потому что	prov-t18a2-u21-g2477-b2490c8c	src-wikipedia-russian-grammar-1369617627	grammar:* потому что {{IPA|[pətɐˈmu ʂtə]}} 'because'
-u21-i-type-khotya	The shown conjunction means because. Type the conjunction that means although.	хотя	prov-t18a2-u21-g2481-a7ed3aff	src-wikipedia-russian-grammar-1369617627	grammar:* хотя {{IPA|[xɐˈtʲa]}} 'although'
+u21-i-type-esli	Type the conjunction that means if.	если	prov-t18a2-u21-g2476-ee3bddc8	src-wikipedia-russian-grammar-1369617627	grammar:* если {{IPA|[ˈjesʲlʲɪ]}} 'if' (meaning 'in case where' not meaning 'whether');
+u21-i-type-chtoby	Type the conjunction that means so that.	чтобы	prov-t18a2-u21-g2479-580b2beb	src-wikipedia-russian-grammar-1369617627	grammar:* чтобы {{IPA|[ˈʂtobɨ]}}, дабы {{IPA|[ˈdabɨ]}} (bookish, archaic) 'so that'
+u21-i-type-potomu-chto	Type the conjunction that means because.	потому что	prov-t18a2-u21-g2477-b2490c8c	src-wikipedia-russian-grammar-1369617627	grammar:* потому что {{IPA|[pətɐˈmu ʂtə]}} 'because'
+u21-i-type-khotya	Type the conjunction that means although.	хотя	prov-t18a2-u21-g2481-a7ed3aff	src-wikipedia-russian-grammar-1369617627	grammar:* хотя {{IPA|[xɐˈtʲa]}} 'although'
 u22-i-type-dvum	The shown numeral means two. Type its dative form, used with masculine, neuter and feminine nouns.	двум	prov-t18b-u22-m568-706f0513	src-ruwiki-morfologiya-148939075	morfologiya:| ''двум'' / ''обоим'' / ''полутора''
 u22-i-type-dvumya	The shown numeral means two. Type its instrumental form, used with masculine, neuter and feminine nouns.	двумя	prov-t18b-u22-m581-08c9014b	src-ruwiki-morfologiya-148939075	morfologiya:| ''двумя'' / ''обоими'' / ''полутора''
 u22-i-type-obeim	The shown numeral means both with a feminine noun. Type its feminine dative form.	обеим	prov-t18b-u22-m569-02a3a437	src-ruwiki-morfologiya-148939075	morfologiya:| ''двум'' / ''обеим'' / ''полутора''
@@ -238,9 +238,9 @@ u22-i-type-obeimi	The shown numeral means both with a feminine noun. Type its fe
 u22-i-type-oboimi	The shown numeral means both with a masculine or neuter noun. Type its masculine/neuter instrumental form.	обоими	prov-t18b-u22-m581-83bd80e8	src-ruwiki-morfologiya-148939075	morfologiya:| ''двумя'' / ''обоими'' / ''полутора''
 u23-i-type-sixties	Assume the twentieth century. Type the full expression with the preposition meaning in, the ordinal numeral in the prepositional plural and the noun for years in the prepositional plural.	В шестидесятых годах	prov-t18c2-u23-u215-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В шестидесятых годах – in the 1960s</li>
 u23-i-type-nineties	Assume the twentieth century. Type the full expression with the preposition meaning in, the ordinal numeral in the prepositional plural and the noun for years in the prepositional plural.	В девяностых годах	prov-t18c2-u23-u216-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В девяностых годах – in the 1990s</li>
-u23-i-type-end-year	Type the complete Russian time expression for this meaning.	В конце года	prov-t18c2-u23-u309-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В конце года – at the end of the year</li>
-u23-i-type-start-century	Type the complete Russian time expression for this meaning.	В начале века	prov-t18c2-u23-u310-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В начале века – at the beginning of the century</li>
-u23-i-type-middle-week	Type the complete Russian time expression for this meaning.	В середине недели	prov-t18c2-u23-u311-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В середине недели – in the middle of the week</li>
+u23-i-type-end-year	Type the complete Russian time expression for at the end of the year.	В конце года	prov-t18c2-u23-u309-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В конце года – at the end of the year</li>
+u23-i-type-start-century	Type the complete Russian time expression for at the beginning of the century.	В начале века	prov-t18c2-u23-u310-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В начале века – at the beginning of the century</li>
+u23-i-type-middle-week	Type the complete Russian time expression for in the middle of the week.	В середине недели	prov-t18c2-u23-u311-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>В середине недели – in the middle of the week</li>
 u23-i-type-during-war	Type the complete Russian time expression for this meaning.	во время войны	prov-t18c2-u23-u317-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<li>Она родилась во время войны. –&nbsp; She was born during the war.</li>
 u23-i-type-before-dinner	Type the complete Russian time expression for this meaning.	Перед ужином	prov-t18c2-u23-u390-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<td style="width: 41.4712%;height: 15px">Перед ужином мы ходили в парк.</td>
 u23-i-type-after-work	Type the complete Russian time expression for this meaning.	После работы	prov-t18c2-u23-u396-key	src-pressbooks-diverse-russian-usa-grammar	usa-grammar:<td style="width: 41.4712%;height: 15px">После работы я смотрела фильм.</td>
@@ -268,27 +268,18 @@ u26-i-type-boy-new	Type the Russian form described.	В ко́мнату вбеж
 u26-i-type-boy-known	Type the Russian form described.	Ма́льчик вбежа́л в ко́мнату	prov-ex-u26-word-order-4-ru	src-wikipedia-russian-grammar-1369617627	grammar:Word order may also be used for this purpose; compare {{lang|ru|В ко́мнату вбежа
 u26-i-type-greeting	Type the Russian form described.	Здравствуйте!	prov-ex-u26-letter-writing-0-ru	src-readyrussian-letter	letter:They have the same basic elements:</p>\n<ol class="L1">\n<li class="P14" lang="en"
 u26-i-type-respected	Type the Russian form described.	Уважаемый Иван Иванович	prov-ex-u26-letter-writing-1-ru	src-readyrussian-letter	letter:They have the same basic elements:</p>\n<ol class="L1">\n<li class="P14" lang="en"
-u26-i-type-enclosure	Type the Russian form described.	к настоящему письму прилагается	prov-ex-u26-correspondence-0-ru	src-readyrussian-letter	letter:к настоящему письму прилагается</span>—enclosed please find</p>\n<h2 class="Headi
-u26-i-type-closing	Type the Russian form described.	С уважением	prov-ex-u26-correspondence-1-ru	src-readyrussian-letter	letter:к настоящему письму прилагается</span>—enclosed please find</p>\n<h2 class="Headi
+u26-i-type-enclosure	Type the Russian for enclosed please find.	к настоящему письму прилагается	prov-ex-u26-correspondence-0-ru	src-readyrussian-letter	letter:к настоящему письму прилагается</span>—enclosed please find</p>\n<h2 class="Headi
+u26-i-type-closing	Type the Russian for respectfully.	С уважением	prov-ex-u26-correspondence-1-ru	src-readyrussian-letter	letter:к настоящему письму прилагается</span>—enclosed please find</p>\n<h2 class="Headi
 u26-i-type-open-destination	Type the Russian form described.	куда-нибудь	prov-ex-u26-indefinite-1-ru	src-ruwiki-neopredelennoe-mestoimenie-149963314	neopredelennoe:==== Серия на ''-то'' ====\nМестоимения данного типа выражают референтность и неи
 u27-i-type-done	Type the Russian form described.	сде́ланный	prov-ex-u27-passive-0-ru	src-wikipedia-russian-grammar-1369617627	grammar::сде́лать – to do/to make (perfective verb)\n:сде́ла'''нн'''ый – done/made\n\nPassi
 u27-i-type-written	Type the Russian form described.	напи́санный	prov-ex-u27-passive-1-ru	src-wikipedia-russian-grammar-1369617627	grammar::сде́лать – to do/to make (perfective verb)\n:сде́ла'''нн'''ый – done/made\n\nPassi
-u27-i-type-killed	Type the Russian form described.	уби́тый	prov-ex-u27-passive-2-ru	src-wikipedia-russian-grammar-1369617627	grammar::сде́лать – to do/to make (perfective verb)\n:сде́ла'''нн'''ый – done/made\n\nPassi
+u27-i-type-killed	Type the Russian for killed, long form, masculine singular nominative, past passive.	уби́тый	prov-ex-u27-passive-2-ru	src-wikipedia-russian-grammar-1369617627	grammar::сде́лать – to do/to make (perfective verb)\n:сде́ла'''нн'''ый – done/made\n\nPassi
 u27-i-type-short	Type the Russian form described.	напи́сан	prov-ex-u27-passive-3-ru	src-wikipedia-russian-grammar-1369617627	grammar::сде́лать – to do/to make (perfective verb)\n:сде́ла'''нн'''ый – done/made\n\nPassi
 u27-i-type-read	Type the Russian form described.	прочи́танный	prov-t19b-obj-u27-passive-fa8af507	src-enwiktionary-prochitannyj-74232159	prochitannyj:==Russian==\n\n===Pronunciation===\n* {{ru-IPA|прочи́танный}}\n\n===Participle===\n{{h
 u27-i-type-ivan	Type the Russian form described.	письмо написано Иваном	prov-ex-u27-passive-4-ru	src-wikipedia-russian-grammar-1369617627	grammar:logical subject of passive clause: {{lang|ru|письмо написано Иваном}} – 'the let
 u27-i-type-fem	Type the Russian form described.	напи́санная	prov-t19b-extract-437fde77	src-wikipedia-russian-grammar-1369617627	grammar:| напи́са<span style="color: #005500;">нн</span><span style="color: #0000BB;">ая
 u27-i-type-neut	Type the Russian form described.	напи́санное	prov-t19b-extract-9e75302f	src-wikipedia-russian-grammar-1369617627	grammar:| напи́са<span style="color: #005500;">нн</span><span style="color: #0000BB;">ое
 u27-i-type-plur	Type the Russian form described.	напи́санные	prov-t19b-extract-ecec8791	src-wikipedia-russian-grammar-1369617627	grammar:| напи́са<span style="color: #005500;">нн</span><span style="color: #0000BB;">ые
-u29-i-type-0	Type the adverbial participle meaning while thinking.	думая	prov-u29-recall-form-0	src-wikipedia-russian-grammar-1369617627	grammar:imperfective ones are usually present, while perfective ones can only be past (s
-u29-i-type-1	Type the adverbial participle meaning while studying.	учась	prov-u29-recall-form-1	src-wikipedia-russian-grammar-1369617627	grammar:imperfective ones are usually present, while perfective ones can only be past (s
-u29-i-type-2	Type the adverbial participle meaning having said.	сказав	prov-u29-recall-form-2	src-wikipedia-russian-grammar-1369617627	grammar:usually present, while perfective ones can only be past (since they denote actio
-u29-i-type-3	Type the adverbial participle meaning having learned how.	научившись	prov-u29-recall-form-3	src-wikipedia-russian-grammar-1369617627	grammar:usually present, while perfective ones can only be past (since they denote actio
-u29-i-type-4	Type the adverbial participle meaning having entered.	войдя	prov-u29-recall-form-4	src-wikipedia-russian-grammar-1369617627	grammar:usually present, while perfective ones can only be past (since they denote actio
-u29-i-type-5	Type the two words that mean having grown tired of writing.	устав писать	prov-u29-recall-form-5	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
-u29-i-type-6	Type the two words that mean he rested while reading.	отдыхал читая	prov-u29-recall-form-6	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
-u29-i-type-7	Type the single verb that means is standing.	стоит	prov-u29-recall-form-7	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
-u29-i-type-8	Type the two words that describe the folded-arms posture.	сложа руки	prov-u29-recall-form-8	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u30-i-type-0	Type the Russian name of the shown letter.	бэ	prov-u30-recall-form-0	src-wikipedia-russian-alphabet-1371795481	alphabet:| [[File:02-Russian alphabet-Б б.svg|class=skin-invert]] || <span style="font-fa
 u30-i-type-1	Type the Russian name of the shown letter.	вэ	prov-u30-recall-form-1	src-wikipedia-russian-alphabet-1371795481	alphabet:| [[File:03-Russian alphabet-В в.svg|class=skin-invert]] || <span style="font-fa
 u30-i-type-2	Type the Russian name of the shown letter.	гэ	prov-u30-recall-form-2	src-wikipedia-russian-alphabet-1371795481	alphabet:| [[File:04-Russian alphabet-Г г.svg|class=skin-invert]] || <span style="font-fa
@@ -311,7 +302,7 @@ u28-i-type-11	Type the Russian form or phrase.	отдыхал	prov-u28-recall-fo
 u28-i-type-12	Type the Russian form or phrase.	отдыхал читая	prov-u28-recall-form-12	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u28-i-type-13	Type the Russian form or phrase.	стоит	prov-u28-recall-form-13	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
 u28-i-type-14	Type the Russian form or phrase.	сложа руки	prov-u28-recall-form-14	src-ruwikisource-vechera-5336197	vechera:устав писать ложился на диван и отдыхал читая, потом опять садился писать, и уры
-u2-i-dictation	Type the word you hear.	кот	prov-t14a1-u2-dictation	src-openrussian-50e210c4	nouns.csv:кот#accented
+u2-i-dictation	Type the word you hear. It means cat.	кот	prov-t14a1-u2-dictation	src-openrussian-50e210c4	nouns.csv:кот#accented
 u3-i-dictation	Type the word you hear.	брат	prov-t14a1-u3-dictation	src-openrussian-50e210c4	nouns.csv:брат#accented
 u4-i-dictation	Type the word you hear.	мы	prov-t14a1-u4-dictation	src-openrussian-50e210c4	others.csv:мы#accented
 u5-i-dictation	Type the word you hear.	что	prov-t14a1-u5-dictation	src-wikibooks-russian-cc-by-sa	interrogative:line-89
@@ -328,3 +319,13 @@ u17-i-dictation	Type the word you hear.	час	prov-t14a1-u17-dictation	src-wiki
 u24-i-dictation	Type the word you hear.	что	prov-t14a1-u24-dictation	src-ruwiki-otritsatelnye-141256493	otritsatelnye:Образуются от [[Вопросительное местоимение|вопросительных местоимений]] с помощь
 u26-i-dictation	Type the word you hear.	вы	prov-t14a1-u26-dictation	src-openrussian-50e210c4	others.csv:вы#accented
 u30-i-dictation	Type the word you hear.	стол	prov-t14a1-u30-dictation	src-ruwiki-morfologiya-148939075	morfologiya:* I тип склонения — существительные мужского рода с нулевой флексией в именитель
+u5-i-type-prep-book	Complete the phrase meaning ‘about the book’. Type only the noun.	кни́ге	prov-u5-prep-field-книга	src-openrussian-50e210c4	nouns.csv:книга#sg_prep
+u29-i-type-chitayushchaya	Type the present active participle of reading, feminine singular.	чита́ющая	prov-ex-u29-active-1-ru	src-wikipedia-russian-grammar-1369617627	grammar:The active past participle is used in order to indicate actions that happened in
+u29-i-type-chitavshaya	Type the past active participle of reading, feminine singular.	чита́вшая	prov-ex-u29-active-0-ru	src-wikipedia-russian-grammar-1369617627	grammar:The active past participle is used in order to indicate actions that happened in
+u29-i-type-zhivushchie	Type the present active participle of living, plural.	живу́щие	prov-ex-u29-active-2-ru	src-wikipedia-russian-grammar-1369617627	grammar:Лю́ди, '''живу́щие''' в э́том го́роде, о́чень до́брые и отве́тственные – The peo
+u29-i-type-novyi	Type the long form of new, masculine singular.	но́вый	prov-t21b-u29-i-type-novyi	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
+u29-i-type-nov	Type the short form of new, masculine singular.	нов	prov-t21b-u29-i-type-nov	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
+u29-i-type-nova	Type the short form of new, feminine singular.	нова́	prov-t21b-u29-i-type-nova	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
+u29-i-type-novo	Type the short form of new, neuter singular.	но́во	prov-t21b-u29-i-type-novo	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
+u29-i-type-novy	Type the short form of new, plural.	новы́	prov-t21b-u29-i-type-novy	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
+u29-i-type-bezh	Type the invariant adjective that means beige.	беж	prov-t21b-u29-i-type-bezh	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев

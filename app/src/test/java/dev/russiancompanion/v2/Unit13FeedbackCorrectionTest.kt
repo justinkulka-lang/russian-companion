@@ -33,7 +33,7 @@ class Unit13FeedbackCorrectionTest {
         assertTrue(p.item("u13-g-past-aspect-0")!!.feedback.contains("English simple past wording alone does not determine Russian aspect"))
         assertTrue(p.item("u13-i-past-aspect-1")!!.feedback.contains("completed activity can still be described with imperfective"))
         assertTrue(p.item("u13-i-past-aspect-2")!!.feedback.contains("changing gender agreement does not change aspect")) // T16c (D31c sweep): was "gender agreement rather than selecting a different aspect"
-        assertTrue(p.item("u13-g-tense-keep-0")!!.feedback.contains("present-time nationality"))
+        assertTrue(p.item("u13-g-tense-keep-0")!!.feedback.contains("nationality statement is in the present"))
         assertTrue(p.item("u13-i-tense-keep-1")!!.feedback.contains("embedded verb remains future"))
         assertTrue(p.item("u13-i-tense-keep-2")!!.feedback.contains("not mandatory in every report"))
         for (id in listOf("u13-g-infinitive-0", "u13-i-infinitive-2"))

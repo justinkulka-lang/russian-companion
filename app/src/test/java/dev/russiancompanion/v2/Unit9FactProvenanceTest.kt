@@ -16,6 +16,8 @@ import kotlinx.serialization.json.*
 class Unit9FactProvenanceTest {
     private val fields = setOf("item feedback", "item distractor rationale", "remediation body")
     private val reviewedNonFacts = setOf(
+        // T21-FIX (D90): instructions added or reworded in the reviewed lesson.
+        "Compare the 203 and 213 examples and the two kopeck examples.",
         "Compare your answer with the worked examples for this form, then try again.",
         "Stress marks are optional when you type.",
         "Use the displayed counting example.",
@@ -87,7 +89,7 @@ class Unit9FactProvenanceTest {
                 "MARK" -> {
                     // A marked sentence is kept; where the report also drops governance narration or the owner-directed
                     // cue change rewrites the value, currentSentence is the marked learner wording.
-                    val marked = disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline
+                    val marked = t21FactWording(disposition["currentSentence"]?.jsonPrimitive?.content ?: baseline)
                     if (marked != baseline) assertFalse("Replaced sentence survives: $baseline", baseline in current)
                     assertTrue(marked, marked in current)
                     assertTrue(marked, matching.any { marked in it.russianFacts })
@@ -96,7 +98,7 @@ class Unit9FactProvenanceTest {
                 }
                 "REWORD" -> {
                     assertFalse("Reworded sentence survives: $baseline", baseline in current)
-                    val replacement = disposition.string("replacement")
+                    val replacement = t21FactWording(disposition.string("replacement"))
                     assertTrue(replacement, replacement in current)
                     when (disposition.string("replacementKind")) {
                         "INSTRUCTION" -> { assertTrue(replacement, replacement in reviewedNonFacts); assertTrue(cited.isEmpty()) }
@@ -158,13 +160,19 @@ class Unit9FactProvenanceTest {
         val reviews = Json.parseToJsonElement(File(repo(), "app/src/test/resources/unit9-fact-dispositions.json").readText())
             .jsonObject.getValue("markerReviews").jsonArray.map { it.jsonObject }
         fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+        val currentReviews = reviews.mapNotNull { review ->
+            val owner = review.string("ownerId")
+            val sentence = review.string("sentence")
+            if (t21RetiredFact(owner, sentence)) null
+            else JsonObject(review + ("sentence" to JsonPrimitive(t21FactWording(sentence))))
+        }
         val owners = owners(pack)
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
         assertTrue(needed.size >= 100)
-        assertEquals(needed.toSet(), reviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
-        assertEquals(needed.size, reviews.size)
+        assertEquals(needed.toSet(), currentReviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
+        assertEquals(needed.size, currentReviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }
-        reviews.forEach { review ->
+        currentReviews.forEach { review ->
             val owner = review.string("ownerId")
             val sentence = review.string("sentence")
             val cited = owners.single { it.first == owner }.third.getValue(sentence).map { records.getValue(it) }

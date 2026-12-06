@@ -20,7 +20,8 @@ class FragmentGlossTeachingTest {
         val p = FragmentGlossFixture.current
         val bad = FragmentGlossFixture.teachingIds.filter { id ->
             val body = p.step(id)!!.second.body
-            body.contains("этих женщин — I like these women") || body.contains("Эти женщины — These women like me") ||
+            body.lineSequence().any { it.startsWith("этих женщин — I like these women") ||
+                it.startsWith("Эти женщины — These women like me") } ||
                 body.trim() == "I like these women."
         }
         assertEquals("Obsolete whole-sentence meanings on displayed fragments", emptyList<String>(), bad)
@@ -28,6 +29,10 @@ class FragmentGlossTeachingTest {
         // T15b: the fragment analysis no frozen source states is reworded to an instruction.
         assertTrue(p.step("u7-st-teach-objectadj-3")!!.second.body.contains("not as a complete sentence"))
         assertTrue(p.step("u10-st-teach-animate-1")!!.second.body.contains("nominative plural"))
+        // T21-FIX (D90): the full contrast is now quoted from the two frozen lines.
+        val fullSentences = p.provenanceRecords.filter { it.itemId in setOf("prov-t21a-u10-women-28", "prov-t21a-u10-women-29") }
+        assertEquals(2, fullSentences.size)
+        assertTrue(fullSentences.all { it.shippedText in p.step("u10-st-teach-animate-1")!!.second.body })
         // T15e: the source/display commentary (inventory 1261 REWORD, 1263 REMOVE) leaves the teaching; the fragment caveat
         // stays in the kept instruction, and no whole-sentence meaning returns.
         assertTrue(p.step("u10-st-teach-animate-1")!!.second.body.contains("rather than translating either phrase as a whole sentence"))
@@ -48,7 +53,7 @@ class FragmentGlossTeachingTest {
             assertEquals(objective.exampleIds, rem.exampleIds)
             assertEquals(7, rem.exampleIds.size)
             assertEquals(objective.practiceStepIds, reviewedGuidedPractice(p, rem.id))
-            assertFalse(rem.body.contains("этих женщин — I like these women"))
+            assertFalse(rem.body.lineSequence().any { it.startsWith("этих женщин — I like these women") })
         }
     }
 

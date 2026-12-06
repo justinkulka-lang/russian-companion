@@ -74,7 +74,8 @@ class Units35LayoutTest {
         compose.onNodeWithText("Unit 3 · Everyday phrases", substring = true).performScrollTo().performClick()
         compose.onNodeWithText("Recognize noun genders").performScrollTo().performClick()
         compose.onNodeWithTag("v2-step-title").assertIsDisplayed()
-        compose.onNodeWithText("three types", substring = true).assertIsDisplayed()
+        // T21-FIX (D90): the gender card names the three genders in plain English.
+        compose.onNodeWithText("Russian nouns are masculine", substring = true).assertIsDisplayed()
         compose.onNodeWithText("хлеб").assertDoesNotExist()
         assertAtContentInset("v2-step-title")
         assertAtContentInset("v2-session-continue")
