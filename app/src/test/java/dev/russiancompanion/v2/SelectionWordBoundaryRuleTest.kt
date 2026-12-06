@@ -137,7 +137,10 @@ class SelectionWordBoundaryRuleTest {
             !it.itemId.startsWith("prov-t18c2-u23-") && !it.itemId.startsWith("prov-t18d-u24-") && !it.itemId.startsWith("prov-t18e-u25-") && !it.itemId.startsWith("prov-t18de-u24-") &&
             !it.itemId.startsWith("prov-t19a-u26-postal-") &&
             // T21-FIX (D90): exclude the T21-FIX-A and T21-FIX-B selections from the historical subset.
-            !it.itemId.startsWith("prov-t21a-") && !it.itemId.startsWith("prov-t21b-")
+            !it.itemId.startsWith("prov-t21a-") && !it.itemId.startsWith("prov-t21b-") &&
+            // DELTA-FIX (D103) expectation change: exclude the five new prov-delta-u28-ending-* selections from the historical
+            // subset (the two new Unit 21 selections already fall under prov-t18a2-u21-); all are checked above.
+            !it.itemId.startsWith("prov-delta-")
         })
         val failing = selections.filterNot { V2Validator.displayedInFrozen(it) }
             .map { "${it.itemId} ${it.transformation} \"${it.shippedText}\"" }
