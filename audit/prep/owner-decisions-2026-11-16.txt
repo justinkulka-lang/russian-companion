@@ -594,3 +594,13 @@ D103f. DELTA-15: the missing Russian short name is replaced with English ("the f
 D103g. DELTA-12: u2-i-в-not-b was demoted to guided practice, not removed, and that is accepted. The closeout count is 30 removals and 1 demotion. DELTA-13: T21-24 was never assigned; the numbering skipped from T21-23 to T21-25. No finding is missing. DELTA-14: WORK_QUEUE gets four individual OWNER_ACCEPTED rows for the D96c exemptions.
 D103h. DELTA-04: the 15 stale U17 date provenance records are retired or rebound under D78a; prov-ex-u17-calendar-date-1-ru stays. DELTA-05 to -11, -17 and -18 are fixed as the delta-findings.csv recommends. English only; DELTA-17 writes LF explicitly in both builders.
 D103i. Builder: Claude Code (Opus). It is sent in the morning, because it builds, waits for CI and merges in one daytime session.
+
+D104 (2026-12-05, owner request; PM scope). T-AUDIO-2 runs NOW, in parallel with the pending DELTA-FIX merge, as phase 1: a read-only sourcing pass that changes nothing in the app.
+D104a. Phase 1 (Codex) may write ONLY to branch wip/t-audio-2-sourcing. CI ignores wip/** (D59). It must not touch main, codex/delta-fix, the pack, the manifest, app assets or tests. It may download free-licensed Russian word audio and match it against docs/audio/audio-manifest.csv at origin/main d130b17b:
+- Lingua Libre/Wikimedia Commons, CC BY-SA 4.0 or more permissive;
+- the Shtooka Russian collections;
+- other CC0/CC BY sources with clear per-file licenses.
+Forvo, YouTube and any source without an explicit per-file license are excluded. Synthetic speech is excluded (the audio plan requires native-speaker recordings).
+D104b. Matching follows D48 (exact text and stress; a stress mismatch is allowed only for one-vowel words; ё/е distinct; initial-letter case and outer whitespace only). Every candidate gets its license, author, source URL and SHA-256. Candidates are not verified until the owner listen-checks them.
+D104c. Phase 2 (a separate packet, after DELTA-FIX merges and before T24) re-matches against the merged manifest, bundles the clips the owner passed, adds an attribution and credits screen, binds new dictations where A2-20 allows, and passes through CI and the gated merge. T24 runs after phase 2.
+D104d. Multiple voices: the audio plan preferred one tutor voice throughout. Under D6 the PM accepts several native-speaker voices for word models, because coverage matters more than voice consistency. The tutor still records the remaining rows.
