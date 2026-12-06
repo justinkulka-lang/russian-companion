@@ -640,3 +640,9 @@ D108b. Order from here:
 - WIN-FIX now, while the tutor reviews;
 - T-AUDIO-2 phase 2, once the tutor's export and the 12 phrase recordings are in and the owner has signed SIGNOFF.md;
 - T24, on the merge after phase 2.
+
+D109 (2026-12-06, PM). WIN-FIX is merged. PR #78 went into main as merge commit 8c4c3dde on head 63a0760c; verify (47685608749) and verify-windows (47671196431) were both green; 8f4b89e7 records it.
+- Fixes: .gitattributes with LF for hashed text, and renormalize changed no bytes; UTF-8 with explicit LF in the unit 11/12 fact builders and the audio-manifest builder.
+- UxBStressRendering gets a Windows-only per-pixel color tolerance of 0.028 for antialiasing; every pixel is still checked at its position, so the stress-mark visibility assertion is intact. Accepted under D108a.
+- The release sourceDigest changes from 63c95eb1 to c546180c because the digest covers catalog scripts; shipped app inputs are byte-identical.
+D109a. Main is now green on both platforms. Waiting on the owner: the tutor review of tutor.html, the 12 P1 phrase recordings and the SIGNOFF.md sign-off. Then T-AUDIO-2 phase 2, then T24.
