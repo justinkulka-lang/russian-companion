@@ -629,3 +629,14 @@ D107b. AUTO-PASS requires ALL of the following:
 AUTO-FAIL: a transcript of a different word or form, or a failed quality check. Everything else is NEEDS-HUMAN, which always includes all letter-name clips, all HOMOGRAPH rows and every stress-unconfirmed candidate whose stress the dictionary cannot settle.
 D107c. The tutor reviews NEEDS-HUMAN on a tutor listen-check sheet (same schema-1 format), in the same session as the 12 P1 phrase recordings (D106a). Letter names the tutor fails go back onto the S1 tutor list.
 D107d. Phase 2 bundles only VERIFIED clips. The verification evidence for each clip is kept: transcript, confidence, dictionary locator, quality metrics and the human verdict.
+
+D108 (2026-12-06, PM). DELTA-FIX is merged. PR #77 went into main as merge commit a7aeaaed, on green CI run 47641182564 for exactly aa5f3dd5; 9a6fb9a2 on main records it. All 18 DELTA findings are applied: the validator shows 0 errors, the T21 rules return only the D96c four, the replay through a38719c3, A, B and delta is byte-identical, and the release sourceDigest is 63c95eb1. Accepted as builder judgment within D103:
+- DELTA-03 uses the fallback cue хоро́шая;
+- DELTA-16 uses the source notation "-вши followed by -сь";
+- the DELTA-09 cue is kept and only the prompt changed;
+- DELTA-10 has no link to the Unit 1 reference (validator conflict; LOW, deferred to S2).
+D108a. verify-windows fails on main, and it runs only on manual dispatch, so the push runs never showed it. Failures in run 47471095295: FactResourceBuildersReproducibleTest (1), OwnerResultsBindByClipTest (4), UxBStressRenderingTest (4). The owner works on Windows, and T24 needs a clean build verification. WIN-FIX makes verify-windows green, without weakening any assertion that is not specifically about platform line endings or font rasterization.
+D108b. Order from here:
+- WIN-FIX now, while the tutor reviews;
+- T-AUDIO-2 phase 2, once the tutor's export and the 12 phrase recordings are in and the owner has signed SIGNOFF.md;
+- T24, on the merge after phase 2.
