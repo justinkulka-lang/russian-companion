@@ -1383,7 +1383,10 @@ internal class LocalStore private constructor(
         result
     }
 
-    /** Records or replaces one answer on an open, current attempt; unscorable input is refused. */
+    /**
+     * Records one answer on an open, current attempt; unscorable input is refused. DELTA-01 (D103b): a saved answer is final
+     * and is never replaced, and only the first unanswered question can be answered, so no later question is answered first.
+     */
     internal fun answerUnitTest(pack: V2CurriculumPack, attemptId: String, index: Int, selected: String, epoch: Long): Boolean = call {
         if (!learnerMutationCurrent(epoch)) return@call false
         var saved = false
@@ -1392,8 +1395,9 @@ internal class LocalStore private constructor(
             if (attempt.submittedOrder != 0L || !unitTestAttemptCurrent(pack, attempt) || index !in attempt.itemIds.indices) return@runInTransaction
             val item = pack.item(attempt.itemIds[index]) ?: return@runInTransaction
             if (selected.isBlank() || scoreCheckedResponse(item, selected) == null) return@runInTransaction
-            writeUnitTestAttempt(attempt.copy(answers = (attempt.answers.filter { it.index != index } +
-                V2UnitTestAnswer(index, selected)).sortedBy { it.index }))
+            if (attempt.answers.any { it.index == index }) return@runInTransaction
+            if (index != attempt.itemIds.indices.first { n -> attempt.answers.none { it.index == n } }) return@runInTransaction
+            writeUnitTestAttempt(attempt.copy(answers = (attempt.answers + V2UnitTestAnswer(index, selected)).sortedBy { it.index }))
             saved = true
         }
         saved

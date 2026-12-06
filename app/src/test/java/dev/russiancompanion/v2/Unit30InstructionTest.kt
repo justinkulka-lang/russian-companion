@@ -12,7 +12,10 @@ class Unit30InstructionTest {
         // T19f-2 (D78a): assessment disclaimer -> learner direction for identifying written letters.
         assertTrue(names.contains("Use the names to identify these letters in writing"))
         assertTrue(names.contains("does not practise listening or pronunciation"))
-        assertTrue(lesson("u30-s-abbrev-examples").contains("not the English gloss"))
+        // DELTA-FIX (D103, DELTA-09) expectation change: the English table-heading discussion is removed; the teaching now
+        // states each initialism's meaning and agreement directly.
+        assertFalse(lesson("u30-s-abbrev-examples").contains("not the English gloss"))
+        assertTrue(lesson("u30-s-abbrev-examples").contains("Both are indeclinable: they take no case endings."))
     }
     @Test fun addressAndAbbreviationTeachingExplainsRolesAndTheSourceLimit() {
         val address=lesson("u30-s-address-marks")

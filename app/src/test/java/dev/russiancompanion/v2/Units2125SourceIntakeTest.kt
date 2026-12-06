@@ -71,7 +71,8 @@ class Units2125SourceIntakeTest {
         // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 44a5d609 -> 3d578fe4 after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90): 3d578fe4 -> a296f3c4 after the T21-FIX-B Group 2 Unit 16-20 fixes.
-        16 to "a296f3c4eda0cad1e3acb34d3993061c3f37f75f794333dc627b83509ec008c5",
+        // DELTA-FIX (D103) expectation change, Unit 16 content digest old -> new: a296f3c4 -> 6e024bf6.
+        16 to "6e024bf6507df93ea092bddab9de763ca8ad65188578f9e5bb1b60b2f324e380",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
@@ -88,7 +89,8 @@ class Units2125SourceIntakeTest {
         // T21-FIX (D90) expectation change, Unit 17 content digest old -> new: b97de7f1 -> b401fe06 (T21-FIX-B Steps A-B, T21-31).
         // T21-FIX (D90) expectation change, Unit 17 content digest old -> new: b401fe06 -> e691a66e (Steps A-B fix pass,
         // quarter-hour remediation example order).
-        17 to "e691a66e31af64bf69857eb97e640b9354a259740403f0910093335b9c439f5c",
+        // DELTA-FIX (D103) expectation change, Unit 17 content digest old -> new: e691a66e -> 24352df2.
+        17 to "24352df2998e0da3d4749e44b66f4d8d667a370ffd1e68d43fb89d7ef1e29a58",
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.

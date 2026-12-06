@@ -47,7 +47,9 @@ class Unit17AgeCalendarInstructionTest {
         val records = p.provenanceRecords.filter { it.itemId.startsWith("prov-ca-u17-calendar-") }
         // T21-FIX-B (D90, D97): 203 -> 186; T21-26 retires u17-i-calendar-date-2 and T21-30 the three unplaced clock-question items, with
         // their coverage records.
-        assertEquals(186, records.size)
+        // DELTA-FIX (D103, DELTA-04) expectation change, old -> new: 186 -> 184; two stale whole-date coverage records
+        // (prov-ca-u17-calendar-calendar-date-rem-body, -teach-1-body) are retired under D78a.
+        assertEquals(184, records.size)
         records.forEach { assertContentAuditResearch(it) }
         val v = V2Validator.validate(p)
         assertTrue(v.errors.joinToString("\n"), v.ok)

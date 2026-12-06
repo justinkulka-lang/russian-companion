@@ -69,7 +69,9 @@ class Aud44CorrectionTest {
             },
         )
         // T21-FIX (D90): T21-FIX-A reworded the Unit 7 manner teaching ("not a universal generator" -> lexical pairs).
-        assertTrue(lesson.contains("rather than applying an unrestricted generator"))
+        // DELTA-FIX (D103, DELTA-09) expectation change: the remaining generator wording is removed from the manner remediation.
+        assertFalse(lesson.contains("generator"))
+        assertTrue(lesson.contains("Learn each adjective and adverb pair as it is taught."))
     }
 
     @Test
@@ -531,7 +533,8 @@ class Aud44CorrectionTest {
             // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): 44a5d609 -> 3d578fe4 after the T21-FIX-B Unit 16-30 fixes.
             // T21-FIX (D90): 3d578fe4 -> a296f3c4 after the T21-FIX-B Group 2 Unit 16-20 fixes.
-            16 to "a296f3c4eda0cad1e3acb34d3993061c3f37f75f794333dc627b83509ec008c5",
+            // DELTA-FIX (D103) expectation change, Unit 16 content digest old -> new: a296f3c4 -> 6e024bf6.
+        16 to "6e024bf6507df93ea092bddab9de763ca8ad65188578f9e5bb1b60b2f324e380",
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
             // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): a7659290 -> 02ab798a after the T21-FIX-B Unit 16-30 fixes.

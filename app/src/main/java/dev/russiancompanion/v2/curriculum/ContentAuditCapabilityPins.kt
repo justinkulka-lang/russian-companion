@@ -20,7 +20,9 @@ internal object ContentAuditCapabilityPins {
         Pin("cap-obj-u28-imperfective-adverb", "ca-corrected-capability:cap-obj-u28-imperfective-adverb", "06e82261084d6de88e892daf691a913cedc74b11d3b3f45f7bd7d10cd1fb5107", 28, "obj-u28-imperfective-adverb", "imperfective-verbal-adverb", setOf("IMPERFECTIVE_ADVERB_SIMULTANEOUS", "VERBAL_ADVERB_SHARED_SUBJECT")),
         Pin("cap-obj-u28-perfective-adverb", "ca-corrected-capability:cap-obj-u28-perfective-adverb", "7bac1b521a8bf51e48a25af9adf518bd844391d098723752e0e6b07ad5e7c3e8", 28, "obj-u28-perfective-adverb", "perfective-verbal-adverb", setOf("PERFECTIVE_ADVERB_ANTERIOR", "VERBAL_ADVERB_SHARED_SUBJECT")),
         // T21-FIX (D90): d3378d4a5a98ce0fc8186bdb789285f0b702988a20fb583c0b412cf7799b38b2 -> 102579a7ac698f1e33fe0841e5386cca546a37a526dfbb1dd429ec8f3d6a1799; the two retained independent applications replace the retired wording check.
-        Pin("cap-u7-bounded-manner-adverb", "ca-corrected-capability:cap-u7-bounded-manner-adverb-t21a", "102579a7ac698f1e33fe0841e5386cca546a37a526dfbb1dd429ec8f3d6a1799", 7, "obj-u7-adverb-paradigm", "bounded-manner-adverb-formation", setOf("ADJECTIVE_ADVERB_CONTRAST", "ADVERBIAL_FUNCTION")),
+        // DELTA-FIX (D103h, DELTA-09) expectation change, old -> new: 102579a7ac698f1e33fe0841e5386cca546a37a526dfbb1dd429ec8f3d6a1799 ->
+        // b4a90f733c8d44dfbfe099dc881f9595b660bef34dd20704b8731818e8feb8ce; u7-st-rem-manner drops the generator wording (T21-12).
+        Pin("cap-u7-bounded-manner-adverb", "ca-corrected-capability:cap-u7-bounded-manner-adverb-t21a", "b4a90f733c8d44dfbfe099dc881f9595b660bef34dd20704b8731818e8feb8ce", 7, "obj-u7-adverb-paradigm", "bounded-manner-adverb-formation", setOf("ADJECTIVE_ADVERB_CONTRAST", "ADVERBIAL_FUNCTION")),
         Pin("cap-obj-u27-comprehension", "ca-corrected-capability:cap-obj-u27-comprehension", "74f96df33d743da02fde83beabed4e1b27e654b0af43185ffb803817a5b10a3e", 27, "obj-u27-comprehension", "participle-comprehension", setOf("ALREADY_READ", "PASSIVE_READER_UNSPECIFIED", "WRITER_OF_THE_LETTER"))
     )
 }

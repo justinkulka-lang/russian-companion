@@ -210,6 +210,8 @@ v2/ui/V2UnitTestScreen.kt	v2-test-option-$index-$option	Compose test tag (Modifi
 v2/ui/V2UnitTestScreen.kt	v2-unit-test-submit	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-test-typed-$index	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-test-typed-save-$index	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-test-saved-$index	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-unit-test-next	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WriteCoordinator.kt	attempt:${}:${}:	storage, identity or route key; not shown
 v2/ui/V2WriteCoordinator.kt	UNCHECKED_CAST	@Suppress annotation argument
 v2/backup/V2BackupFormat.kt	backup-write-failed	error code carried by an exception; mapped to a message before display

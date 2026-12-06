@@ -119,7 +119,9 @@ class SelectionWordBoundaryRuleTest {
         // T21-FIX-B adds one (prov-t21b-u24-alternation-a-book). All are checked below; the historical subset excludes them.
         // T21-FIX (D90) expectation change, old -> new: 3356 -> 3362; T21-39 (D78a) records the six Unit 29 short-form
         // selections for obj-u29-bookish-note (prov-t21b-u29-i-type-*), which hosts the typed recall. All are checked below.
-        assertEquals(3362, selections.size)
+        // DELTA-FIX (D103) expectation change, old -> new: 3362 -> 3369; DELTA-02 adds two Unit 21 whole-word selections (Бо́ря, о)
+        // and DELTA-16/DELTA-07 five Unit 28 ending selections from the frozen grammar line.
+        assertEquals(3369, selections.size)
         // T19c integration: 2898 / 2866 -> 2892 in the retained subset.
         // T19f-2: 2892 -> 2894 after the same two selections.
         // T-VAL-1b-1 (D80): 2894 -> 3058 in the retained subset.
@@ -135,7 +137,10 @@ class SelectionWordBoundaryRuleTest {
             !it.itemId.startsWith("prov-t18c2-u23-") && !it.itemId.startsWith("prov-t18d-u24-") && !it.itemId.startsWith("prov-t18e-u25-") && !it.itemId.startsWith("prov-t18de-u24-") &&
             !it.itemId.startsWith("prov-t19a-u26-postal-") &&
             // T21-FIX (D90): exclude the T21-FIX-A and T21-FIX-B selections from the historical subset.
-            !it.itemId.startsWith("prov-t21a-") && !it.itemId.startsWith("prov-t21b-")
+            !it.itemId.startsWith("prov-t21a-") && !it.itemId.startsWith("prov-t21b-") &&
+            // DELTA-FIX (D103) expectation change: exclude the five new prov-delta-u28-ending-* selections from the historical
+            // subset (the two new Unit 21 selections already fall under prov-t18a2-u21-); all are checked above.
+            !it.itemId.startsWith("prov-delta-")
         })
         val failing = selections.filterNot { V2Validator.displayedInFrozen(it) }
             .map { "${it.itemId} ${it.transformation} \"${it.shippedText}\"" }

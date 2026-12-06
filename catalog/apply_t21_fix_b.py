@@ -1067,8 +1067,11 @@ class PacketB(Packet):
         self.fix_units_21_24_feedback()
         # T21-36 is BLOCKED (reported): removing u25-i-name-form-1/2 leaves cap-u25-documented-name-form without its
         # independent application check and remediation, which Unit 25 content-completeness requires.
-        self.s2_row("T21-37", "Unit 25 short names: Алёша and Дима do not occur in the frozen sources (D97e), so the "
-                              "transliterated items u25-g-diminutives-0 and u25-i-diminutives-1/2 stay.")
+        # DELTA-15 (D103f): the familiar short form of Aleksei has no frozen source (source needed); Дима does occur, at
+        # catalog/sources/units-21-25/supplemental/lichnoe-imya-154915954.txt:248. The set is incomplete, so T21-37 stays S2.
+        self.s2_row("T21-37", "Unit 25 short names: the familiar short form of Aleksei (source needed) does not occur in the "
+                              "frozen sources; Дима occurs at lichnoe-imya-154915954.txt:248 (D103f). The set is incomplete, "
+                              "so the transliterated items u25-g-diminutives-0 and u25-i-diminutives-1/2 stay.")
         self.fix_unit26()
         self.fix_unit27()
         self.fix_unit28()
@@ -1109,7 +1112,7 @@ def write_typed_citations(pack):
             record = records[citation]
             rows.append("\t".join(clean(v) for v in (item["id"], item["prompt"], text, record["itemId"], record["sourceId"],
                                                        record["sourceRecordId"])))
-    CITATIONS.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    CITATIONS.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -1138,9 +1141,10 @@ def main():
     if new == old:
         print("No changes.")
         return
-    ASSET.write_text(new, encoding="utf-8")
+    ASSET.write_text(new, encoding="utf-8", newline="\n")  # DELTA-17: LF on every platform
     import json  # D56f: the catalog copy of the content checks is regenerated from the pack
-    CHECKS.write_text(json.dumps(packet.pack["contentChecks"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    CHECKS.write_text(json.dumps(packet.pack["contentChecks"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+                      newline="\n")
     write_typed_citations(packet.pack)
     for identity in sorted(packet.updated):
         print(f"Updated {identity}")

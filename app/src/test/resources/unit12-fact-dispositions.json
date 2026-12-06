@@ -339,7 +339,8 @@
     "prov-t16b-u12-w26",
     "prov-t16b-u12-al156"
    ],
-   "reason": "Retained exact sentence; marker cites frozen-source records."
+   "reason": "Retained exact sentence; marker cites frozen-source records. DELTA-FIX (D103): marked wording now \"Its unstressed adjective ending uses o where the five-letter rule requires e after the stem-final consonant ш.\" (was \"Its unstressed adjective ending uses o where the five-letter rule requires e after the stem-final consonant transliterated sh.\"); the same frozen records.",
+   "currentSentence": "Its unstressed adjective ending uses o where the five-letter rule requires e after the stem-final consonant ш."
   },
   {
    "entry": "U12-E25",
@@ -573,22 +574,6 @@
      "file": "catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt",
      "line": 26,
      "quote": "Four of these letters are also in the 5-letter spelling rule. This states that, if the stem ends in '''ж, ц, ч, ш''', or"
-    }
-   ]
-  },
-  {
-   "ownerId": "u12-i-spelling-2",
-   "sentence": "Its unstressed adjective ending uses o where the five-letter rule requires e after the stem-final consonant transliterated sh.",
-   "evidence": [
-    {
-     "file": "catalog/sources/units-6-10/wikibooks/adjectives-4292379.txt",
-     "line": 26,
-     "quote": "Four of these letters are also in the 5-letter spelling rule. This states that, if the stem ends in '''ж, ц, ч, ш''', or"
-    },
-    {
-     "file": "catalog/sources/units-26-30/wikipedia/russian-alphabet-1371795481.txt",
-     "line": 156,
-     "quote": "|sh, š|| similar to \"sh\" in hu'''sh''' ||{{lang|ru|ва'''ш'''}} ''vash''<br/>\"yours\" || {{n/a}} || U+0428 / U+0448"
     }
    ]
   },

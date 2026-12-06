@@ -1,6 +1,8 @@
 package dev.russiancompanion.v2
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -330,6 +332,83 @@ class UnitTestAndBinderTest {
             compose.onNodeWithText(key, substring = true, useUnmergedTree = true).assertDoesNotExist()
             stress.forEach { item ->
                 compose.onNodeWithText(item.prompt, substring = true, useUnmergedTree = true).assertDoesNotExist()
+            }
+        }
+    }
+
+    // DELTA-01 (D103b): a saved answer is final and only the first unanswered question can be answered. These three typed
+    // questions have later questions that display their keys (u27-i-stress-2, u27-i-passive-1, u7-i-default-1).
+    @Test fun unitTestStoreRefusesSkippingForwardAndReplacingASavedAnswer() {
+        val p = pack()
+        LocalStore.openInMemory(context()).use { s ->
+            val epoch = s.learnerMutationEpoch()
+            for ((unit, ids) in listOf(27 to listOf("u27-i-type-done", "u27-i-type-written"), 7 to listOf("u7-i-type-novaya"))) {
+                val attempt = s.startUnitTest(p, unit, epoch)!!
+                val positions = ids.map { attempt.itemIds.indexOf(it) }
+                assertTrue(positions.toString(), positions.all { it >= 0 })
+                // Skipping forward: a later question cannot be answered while an earlier one is unanswered.
+                val later = attempt.itemIds.lastIndex
+                assertFalse(s.answerUnitTest(p, attempt.id, later, right(p, attempt.itemIds[later]), epoch))
+                for (n in 0..positions.max()) {
+                    val id = attempt.itemIds[n]
+                    if (n > 0) assertFalse(id, s.answerUnitTest(p, attempt.id, n + 1, right(p, attempt.itemIds[n + 1]), epoch))
+                    assertTrue(id, s.answerUnitTest(p, attempt.id, n, if (id in ids) wrong(p, id) else right(p, id), epoch))
+                }
+                // Going back and replacing: a saved answer, right or wrong, is never replaced.
+                for ((id, n) in ids.zip(positions)) {
+                    assertFalse(id, s.answerUnitTest(p, attempt.id, n, right(p, id), epoch))
+                    assertEquals(id, wrong(p, id), s.v2LearnerView().unitTestAttempts.single { it.id == attempt.id }.answers.single { it.index == n }.selected)
+                }
+            }
+        }
+    }
+
+    @Test fun unitTestScreenDisablesNextUntilSavedAndShowsEarlierQuestionsReadOnly() {
+        val p = pack()
+        var answered = listOf<Pair<Int, String>>()
+        LocalStore.openInMemory(context()).use { store ->
+            val base = store.v2LearnerView()
+            // Content can be set only once per test rule, so one composition switches between the three cases; key() gives
+            // each case a fresh screen state.
+            var case by androidx.compose.runtime.mutableStateOf(Triple(0, "", base))
+            compose.setContent {
+                val (unit, id, learner) = case
+                if (unit != 0) androidx.compose.runtime.key(id) {
+                    V2UnitTestScreen(p, learner, unit, false, {}, {}, {}, { _, n, v -> answered = answered + (n to v) }, {}, {})
+                }
+            }
+            for ((unit, ids) in listOf(27 to listOf("u27-i-type-done", "u27-i-type-written"), 7 to listOf("u7-i-type-novaya"))) {
+                val plan = unitTestPlan(p, p.unit(unit)!!)!!
+                for (id in ids) {
+                    val index = plan.itemIds.indexOf(id)
+                    val earlier = plan.itemIds.take(index).mapIndexed { n, earlierId -> V2UnitTestAnswer(n, right(p, earlierId)) }
+                    // Unanswered: the typed question is current and Next is disabled, so no later question can be opened.
+                    val open = V2UnitTestAttempt("fixture-$id", unit, plan.digest, plan.itemIds, plan.passMarkPercent, earlier)
+                    val learner = base.copy(unitTestAttempts = listOf(open))
+                    case = Triple(unit, id, learner)
+                    compose.waitForIdle()
+                    compose.onNodeWithTag("v2-test-typed-$index").assertExists().assertIsEnabled()
+                    if (index < plan.itemIds.lastIndex) compose.onNodeWithTag("v2-unit-test-next").performScrollTo().assertIsNotEnabled()
+                    // Saved: the question becomes read-only and Next opens the following question.
+                    case = Triple(unit, id, learner.copy(unitTestAttempts = listOf(open.copy(answers = earlier + V2UnitTestAnswer(index, wrong(p, id))))))
+                    compose.waitForIdle()
+                    compose.onNodeWithTag("v2-unit-test-next").performScrollTo().assertIsEnabled().performClick()
+                    // Going back: the saved answer shows read-only and cannot be answered or replaced.
+                    compose.onNodeWithText(androidx.test.core.app.ApplicationProvider.getApplicationContext<Context>()
+                        .getString(dev.russiancompanion.R.string.assessment_previous_question)).performScrollTo().performClick()
+                    compose.onNodeWithTag("v2-test-typed-$index").assertIsNotEnabled().assertTextContains(wrong(p, id))
+                    compose.onNodeWithTag("v2-test-typed-save-$index").assertIsNotEnabled()
+                    compose.onNodeWithTag("v2-test-saved-$index").assertExists()
+                    if (index > 0) {
+                        compose.onNodeWithText(androidx.test.core.app.ApplicationProvider.getApplicationContext<Context>()
+                            .getString(dev.russiancompanion.R.string.assessment_previous_question)).performScrollTo().performClick()
+                        val before = p.item(plan.itemIds[index - 1])!!
+                        if (before.isTypedResponse()) compose.onNodeWithTag("v2-test-typed-${index - 1}").assertIsNotEnabled()
+                        else unitTestPresentedOptions(before, unit).forEach { option ->
+                            compose.onNodeWithTag("v2-test-option-${index - 1}-$option").assertIsNotEnabled() }
+                    }
+                    assertTrue(answered.toString(), answered.isEmpty())
+                }
             }
         }
     }

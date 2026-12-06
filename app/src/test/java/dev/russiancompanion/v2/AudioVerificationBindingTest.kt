@@ -70,9 +70,10 @@ class AudioVerificationBindingTest {
             if (item.id == "u2-i-dictation") {
                 // T21-FIX (D90), superseded by D92a: post-answer feedback explains the spelling of the homophone.
                 assertEquals("Type the word you hear. It means cat.", item.prompt)
-                assertTrue(item.feedback.contains("${item.answer} means cat."))
-                assertTrue(item.feedback.contains("(code) ends in the same sound"))
-                assertTrue(item.feedback.contains("the meaning tells you to write ${item.answer.last()}"))
+                // DELTA-FIX (D103, DELTA-02) expectation change: the feedback no longer pairs the later u2-i-type-код key with
+                // its meaning; the exact owner-specified wording replaces it.
+                assertEquals("${item.answer} means cat. A final т and д can sound the same, so the meaning tells you which letter to write.",
+                    item.feedback)
             } else {
                 assertFalse(item.answer in item.feedback)
             }

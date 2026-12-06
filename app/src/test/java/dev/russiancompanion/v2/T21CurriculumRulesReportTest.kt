@@ -112,6 +112,9 @@ internal fun t21FactWording(text: String): String = text
     .replace("this supplied ", "this ")
     .replace("11 through19", "11 through 19")
     .replace("11-through14", "11 through 14")
+    // DELTA-FIX (D103, DELTA-08): the Unit 9 range spacing.
+    .replace("15 through19", "15 through 19")
+    .replace("genitive plural;11 through14", "genitive plural; 11 through 14")
     .replace("kopeks", "kopecks")
     .replace("Kopeks", "Kopecks")
 
