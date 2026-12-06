@@ -3593,7 +3593,7 @@ T21-FIX-B S2 deferrals (OWNER_ACCEPTED)
 
 | Finding | Disposition | Reason |
 | --- | --- | --- |
-| T21-37 | OWNER_ACCEPTED S2 | Unit 25 short names: Алёша and Дима do not occur in the frozen sources (D97e), so the transliterated items u25-g-diminutives-0 and u25-i-diminutives-1/2 stay. |
+| T21-37 | OWNER_ACCEPTED S2 | Unit 25 short names: the familiar short form of Aleksei (source needed) does not occur in the frozen sources; Дима occurs at lichnoe-imya-154915954.txt:248 (D103f corrects D97e). The set is incomplete, so the transliterated items u25-g-diminutives-0 and u25-i-diminutives-1/2 stay. |
 | T21-40 | OWNER_ACCEPTED S2 | Unit 29 punctuation: the exceptions (кроме тех случаев; запятая ставится только перед причастным оборотом) stay with the book; the app teaches and checks only the taught rule. |
 | T21-35 | OWNER_ACCEPTED S2 | D100a: D99 and T21-35 withdrawn; u24-i-placement-2 stays as shipped at a38719c3 (near-duplicate of u24-i-placement-1, different distractor; LOW). |
 | T21-36 | OWNER_ACCEPTED S2 | D100b: the duplicated Unit 25 name-form objective stays (its capability needs the independent check and remediation). |
@@ -3882,3 +3882,107 @@ Expectation-only commits after `c6ad3871` (D98d, D101a), each with an expectatio
 | `d997aa23` | OptionPresentationTest | guided fixture index 586 -> 582 | Unit 17 (T21-26, T21-30) and Group 3 retirements sit before the fixture; item order unchanged. |
 | `29fc4aca` | Unit24NegationInstructionTest | wording records 296 -> 292 | The u24-g-placement-0 and u24-g-context-subject-focus feedback rewrites retire four wording records no longer shown. |
 | `a75bc36e` | OptionPresentationTest | answer-first items 531 -> 527 | Group 3 retires u29-i-punctuation-2 and u30-*-letter-names-0..2; u24-i-placement-2 stays as shipped (D100a). |
+
+### DELTA-FIX — 2026-12-06
+
+Delta audit at e8704cec (audit/full-scope-2026-12/DELTA.md), owner decision D103. Branch codex/delta-fix; content commit `381a752818e4fbadf7e1485b6672b78d1803f08f`, pins in the following commit. The pack is rebuilt by a38719c3 → `catalog/apply_t21_fix_a.py` → `catalog/apply_t21_fix_b.py` → `catalog/apply_delta_fix.py` (all with `python3 -I`); the replay is byte-identical to the committed pack, content-checks.json and typed-key-citations.tsv. All three scripts write UTF-8 with LF explicitly (DELTA-17).
+
+| Finding | Fix |
+| --- | --- |
+| DELTA-01 (D103b) | Unit test: Next stays disabled until the current question has a saved, non-blank answer. A saved answer is final; Previous shows an earlier question read-only. LocalStore.answerUnitTest refuses a replacement and any answer except the first unanswered question. New tests cover skipping forward, going back and replacing, with u27-i-type-done, u27-i-type-written and u7-i-type-novaya. |
+| DELTA-02 (D103c) | U21 pairs svoyu/zhenu, svoi/nadela and svoem/rasskazala show the shipped frame with both slots blanked; each prompt names its slot and keeps its English meaning. The blanked frames show Бо́ря and о on their own, admitted as whole-word selections of the lines the keys already cite. U2 dictation feedback is the D103c sentence. |
+| DELTA-03 (D103d) | The a38719c3 cue хоро́ший is the key of u10-i-adjective-1 (rule 1), so u10-i-adjective-3 shows хоро́шая (OpenRussian adjectives.csv хороший decl_f_nom, as shipped in Unit 7), which is neither option. A2_24_ONLY_DISTRACTOR_IS_CUE is an enforced validator error for required items in Units 1–30 (0 findings). |
+| DELTA-04 (D103h) | The 15 stale U17 date records are retired (rows below). prov-ex-u17-calendar-date-1-ru stays. |
+| DELTA-05 | ex-u12-future-perf-0/1 read I will say / We will say; ref-u13-reported glosses she would tell him. |
+| DELTA-06 | The scripted instrumental-plural instruction (U16) and the U27 sentences naming the checked meaning are removed; the examples and explanation stay. |
+| DELTA-07, DELTA-16 (D103e) | u28-st-teach-recall lists each verbal adverb on its own line with its gloss in parentheses and states the endings with the frozen grammar source's notation (russian-grammar-1369617627.txt:2167): -я or -а, plus -сь for a reflexive verb; -в, or -вши followed by -сь; войдя ends in -я. |
+| DELTA-08 | Range spacing in u9 teaching and remediation; u12-i-spelling-2 names the stem-final ш. |
+| DELTA-09 | u5 feedback punctuation; u17-i-clock-productive-2 prompt names 12:10 (its availability cue binds the clock-time capability and stays); u29-g-punctuation-0 feedback is a full sentence with the key once; u30 abbreviation teaching drops the editor note; u7-st-rem-manner drops the generator wording. U19, U21 and U22 deferred fields are unchanged (D100b). |
+| DELTA-10 | u30-st-teach-letter-names-1 repeats the Unit 1 reference entries verbatim, one sentence each. |
+| DELTA-11 | docs/audio/AUDIO_PLAN.md inventory tables regenerated from the manifest (892 rows; 858 NEEDS_RECORDING). |
+| DELTA-12 (D103g) | Closeout count corrected: 30 removals and 1 demotion. u2-i-в-not-b was demoted to guided practice in u2-st-review-guided, not removed (accepted). |
+| DELTA-13 (D103g) | T21-24 was never assigned; the numbering skips from T21-23 to T21-25. No finding is missing. |
+| DELTA-14 (D103g) | Four individual OWNER_ACCEPTED rows for the D96c exemptions, below. |
+| DELTA-15 (D103f) | The missing short name is written in English (the familiar short form of Aleksei, source needed) here and in apply_t21_fix_b.py; Дима is attested at lichnoe-imya-154915954.txt:248. T21-37 stays S2. |
+| DELTA-17 | Both T21 builders and apply_delta_fix.py write LF explicitly. |
+| DELTA-18 | ex-or-u10-animate-6 and u10-st-teach-animate-5 gloss друзе́й as friends (animate accusative plural). |
+
+| ID | Disposition | Scope and reason |
+| --- | --- | --- |
+| `u24-i-absence-2` | OWNER_ACCEPTED (D96c) | Unit 24 unit test only. The existence/absence words are the whole taught set; the earlier absence check shows нет as its cue. |
+| `u24-i-concord-2` | OWNER_ACCEPTED (D96c) | Unit 24 unit test only. The particle не is the constant key of both concord checks; an absence cue shows it. |
+| `u27-i-stress-2` | OWNER_ACCEPTED (D96c) | Unit 27 unit test only. Every taught past passive participle is a stress-check key; the passive meaning check shows the written form as its cue. |
+| `u27-i-stress-first` | OWNER_ACCEPTED (D96c) | Unit 27 unit test only. Every option shows its accent mark; the second-syllable check shows the first-syllable key as its marked example. |
+
+New frozen selection records: prov-delta-u10-adjective-3-cue, five prov-delta-u28-ending-* records (а, я, в, вши, сь from russian-grammar-1369617627.txt:2167) and two prov-t18a2-u21-p206-* records (Бо́ря, о). ContentAuditCapabilityPins: cap-u7-bounded-manner-adverb 102579a7 → b4a90f73.
+
+Unit content digests (e8704cec → DELTA-FIX):
+
+| Unit | Before | After |
+| --- | --- | --- |
+| 2 | `6f5baa73` | `a68ae898` |
+| 5 | `41e16abb` | `10c2542b` |
+| 7 | `4ac72a9c` | `b3f557cf` |
+| 9 | `49d25dd5` | `96e5bc24` |
+| 10 | `44bd2a41` | `518756b1` |
+| 12 | `a78552b2` | `648316b0` |
+| 13 | `5cd65293` | `9a1caa9b` |
+| 16 | `a296f3c4` | `6e024bf6` |
+| 17 | `e691a66e` | `24352df2` |
+| 21 | `1274d8ea` | `add3cee3` |
+| 27 | `0805f684` | `1b7e9c13` |
+| 28 | `5b87d744` | `818ffed6` |
+| 29 | `8eb94bd2` | `49c1f2c6` |
+| 30 | `393310d5` | `326065dd` |
+
+Provenance retirements (D78a), each OWNER_ACCEPTED:
+
+| ID | Disposition | Reason |
+| --- | --- | --- |
+| `prov-ca-17-526` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-17-527` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-17-530` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-17-531` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-17-532` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-17-533` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-17-534` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-17-10767` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-17-10768` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-17-10769` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-17-10770` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-17-10771` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-7-10637` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-repair-7-11053` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t15d-u9-st-rem-quantity-22` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t15e-u10-st-rem-animate-10` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t16b-u12-i-spelling-2-feedback-fact1` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t16c-ref-u13-reported-detail` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t16n2-u12-i-spelling-2-feedback` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t17a-u16-st-rem-inst-pl-body-fact2` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t17a-u16-st-teach-inst-pl-1-body` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t17b-u17-i-clock-productive-2-prompt` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t17b-u17-st-rem-calendar-date-body` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t18a2-u21-i-type-nadela-prompt` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t18a2-u21-i-type-rasskazala-prompt` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t18a2-u21-i-type-svoem-prompt` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t18a2-u21-i-type-svoi-prompt` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t18a2-u21-i-type-svoyu-prompt` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t19f-u29-f08c9cca3b0d2218` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u10-0768904961169b1d` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u10-330650ef0400cc80` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u10-f2dd29c3da610346` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u16-feae63cdf9fd1d47` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u2-208358979906f1b2` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u27-11fbd64e4efcf1e2` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u27-7466084679fb2581` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u28-b9bb184a9faaf0d6` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u28-ed8f6e2c3831b419` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u30-3ca0811fb5216dfc` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u30-4687e2a581206fd3` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u30-8e4f357a5c2d38bf` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u30-da89c3acdade66d6` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u5-08670bc0143611e3` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u9-04fdb5dd79ff3593` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-t21a-u9-3cd7eb71e330a061` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-u17-calendar-calendar-date-rem-body` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+| `prov-ca-u17-calendar-calendar-date-teach-1-body` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |

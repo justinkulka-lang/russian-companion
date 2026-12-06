@@ -382,12 +382,18 @@ internal val T21_FIX_B_D100_UNITS = setOf(22, 24, 27)
 internal const val T21_FIX_B_REPLAY_CURRICULUM_COMMIT = "05104cbe9c404718768a29676692235f980d95f9"
 internal val T21_FIX_B_REPLAY_UNITS = setOf(5, 7)
 
+// DELTA-FIX (D103, D94a): the delta-audit corrections change Units 2, 5, 7, 9, 10, 12, 13, 16, 17, 21 and 27-30:
+// their earlier commits -> 381a752818e4fbadf7e1485b6672b78d1803f08f.
+internal const val DELTA_FIX_CURRICULUM_COMMIT = "381a752818e4fbadf7e1485b6672b78d1803f08f"
+internal val DELTA_FIX_UNITS = setOf(2, 5, 7, 9, 10, 12, 13, 16, 17, 21, 27, 28, 29, 30)
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in T21_FIX_B_REPLAY_UNITS) T21_FIX_B_REPLAY_CURRICULUM_COMMIT
+    if (unitNumber in DELTA_FIX_UNITS) DELTA_FIX_CURRICULUM_COMMIT
+    else if (unitNumber in T21_FIX_B_REPLAY_UNITS) T21_FIX_B_REPLAY_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_D100_UNITS) T21_FIX_B_D100_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_GROUP_3_UNITS) T21_FIX_B_GROUP_3_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_STEP_B_UNITS) T21_FIX_B_STEP_B_CURRICULUM_COMMIT

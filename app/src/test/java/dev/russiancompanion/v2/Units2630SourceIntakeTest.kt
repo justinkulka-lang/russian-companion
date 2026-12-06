@@ -53,7 +53,8 @@ class Units2630SourceIntakeTest {
         // RA-FIX C (D87b): fb9b239d -> 44a5d609 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): 44a5d609 -> 3d578fe4 after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90): 3d578fe4 -> a296f3c4 after the T21-FIX-B Group 2 Unit 16-20 fixes.
-        16 to "a296f3c4eda0cad1e3acb34d3993061c3f37f75f794333dc627b83509ec008c5",
+        // DELTA-FIX (D103) expectation change, Unit 16 content digest old -> new: a296f3c4 -> 6e024bf6.
+        16 to "6e024bf6507df93ea092bddab9de763ca8ad65188578f9e5bb1b60b2f324e380",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 17 was 6b680bda...).
         // T17f: Unit 17 content (WC001 rationales, WC004 glosses, CC028 age checks; was 9370d8b8...).
         // T17f-n1 expectation change, old -> new: ec7542b3 -> 197ee50a (Unit 17 date check D53d and age teaching and remediation D53f).
@@ -70,7 +71,8 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90) expectation change, Unit 17 content digest old -> new: b97de7f1 -> b401fe06 (T21-FIX-B Steps A-B, T21-31).
         // T21-FIX (D90) expectation change, Unit 17 content digest old -> new: b401fe06 -> e691a66e (Steps A-B fix pass,
         // quarter-hour remediation example order).
-        17 to "e691a66e31af64bf69857eb97e640b9354a259740403f0910093335b9c439f5c",
+        // DELTA-FIX (D103) expectation change, Unit 17 content digest old -> new: e691a66e -> 24352df2.
+        17 to "24352df2998e0da3d4749e44b66f4d8d667a370ffd1e68d43fb89d7ef1e29a58",
         // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
@@ -104,7 +106,8 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90): a50f57cc -> 635a4b79 after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90) expectation change, Unit 21 content digest old -> new: 635a4b79 -> 1274d8ea (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        21 to "1274d8ea67f316311fd043f855722fcc53f2afc829f73ff364ec1633016a3427", // T16c-n2: attribution notice / binder text (was bc4a91db...)
+        // DELTA-FIX (D103) expectation change, Unit 21 content digest old -> new: 1274d8ea -> add3cee3.
+        21 to "add3cee3f99a37a78695aa060f5a0fb9a4dfdfd9e3ab61190ab51b222d8d6392", // T16c-n2: attribution notice / binder text (was bc4a91db...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 22 was 3af10509...).
         // T17g expectation change, old -> new: 542de66c -> 78528098 (Unit 22 collective column wording (column lint)).
         // T18a-2 expectation change (owner decision D54g), old -> new: 78528098 -> dddf9c27 (the shared ref-u2125-attribution notice).
@@ -194,20 +197,23 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90) expectation change, Unit 27 content digest old -> new: 1cf03e4d -> 72cf0a8a (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
         // T21-FIX (D90, D100) expectation change, Unit 27 content digest old -> new: 72cf0a8a -> 0805f684 (the two option sentences are reworded, not deleted (D100d)).
-        27 to "0805f6847acd91c83616f9b951ab1f40d4d00c3489ecbfe2fde84d8c92a4df3c",
+        // DELTA-FIX (D103) expectation change, Unit 27 content digest old -> new: 0805f684 -> 1b7e9c13.
+        27 to "1b7e9c13f952de27194f06c6d838243c6257c336b6da1988aafe0b1ad282febe",
         // T19c integration: d5eddf1d / unpinned -> d5eddf1d.
         // AF-1b (D78a, FS15): d5eddf1d -> 364358a0 for corrected content and shared attribution.
         // RA-FIX C (D87b): 364358a0 -> 2f151215 because unit content binds the explicit-stress rule.
         // T21-FIX (D90) expectation change, Unit 28 content digest old -> new: 2f151215 -> 5b87d744 (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        28 to "5b87d74419bd8d7d84d1d16aa7f53dfb26802b2bdfdc0d2b49cdb2f0d2a67cbf",
+        // DELTA-FIX (D103) expectation change, Unit 28 content digest old -> new: 5b87d744 -> 818ffed6.
+        28 to "818ffed61027543dfe8f6f570adb35d4e32a617857e42c4b77f7da656f4a7b1e",
         // AF-1b (FS06): bind Unit 29 event-order choices as content, preserving its structural mapping.
         // AF-2 / D56f: 6e6525b8 -> d1ec6312 for the corrected Unit 29 content.
         // RA-FIX A (D56f): d1ec6312 -> ff0196ed after removing answer disclosure.
         // RA-FIX C (D87b): ff0196ed -> 37dfaaed because unit content binds the explicit-stress rule.
         // T21-FIX (D90) expectation change, Unit 29 content digest old -> new: 37dfaaed -> 8eb94bd2 (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        29 to "8eb94bd22559ffb73b88949c6f3facb7933d4b5584342fd53cbfbd977deaa3ff",
+        // DELTA-FIX (D103) expectation change, Unit 29 content digest old -> new: 8eb94bd2 -> 49c1f2c6.
+        29 to "49c1f2c6d796ae66fa61be21f1e4c2185a122147e0868b459243e88dbf1519d7",
         // T19c integration: unpinned -> 9c8b7ce8.
         // T19f: 9c8b7ce8 -> 6c4f4d56 after Block 6 voice close-out scrub and mappingNote restore.
         // T19f-2: 6c4f4d56 -> c8f0d398 after the exact source and wording corrections.
@@ -222,7 +228,8 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90): 8b41f948 -> f663ed2d after the T21-FIX-B Unit 16-30 fixes.
         // T21-FIX (D90) expectation change, Unit 30 content digest old -> new: f663ed2d -> 393310d5 (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        30 to "393310d5f8786ef7c2818653fd599fac78cd0c3360e3079dca65763e9eaddf71",
+        // DELTA-FIX (D103) expectation change, Unit 30 content digest old -> new: 393310d5 -> 326065dd.
+        30 to "326065dddca7019fd3d969b2d4099ac66c4c2b882807bd5a85bdb2bcd1e1d10b",
     )
 
     private val preservedMappingDigests = mapOf(
