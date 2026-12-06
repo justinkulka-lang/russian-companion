@@ -574,3 +574,6 @@ D101 (2026-12-05, PM). T21-FIX-B1 is complete. codex/t21-fix is at a75bc36e (PR 
 - Retirements in WORK_QUEUE across T21-FIX-A and B: 31 learner-facing IDs (items, steps, examples); the rest are provenance and coverage records retired under D78a.
 D101a. Accepted: the WORK_QUEUE T21-FIX-B entry names c6ad3871, and the three later expectation-only commits are recorded by the B2 merge entry.
 D101b. The Claude Code proxy refuses branch deletion. T21-FIX-B2 (Codex) deletes wip/t21-fix-b, -stop, -stop2, -stop3 and -stop4 after the merge.
+
+D102 (2026-12-05, PM). T21-FIX is merged. PR #76 went into main as merge commit e8704cec (parents a38719c3 and a75bc36e), on green CI run 47574405059 for exactly a75bc36e. d130b17b on main records the merge in WORK_QUEUE.md (D101a). The delta audit pins e8704cec, not d130b17b (D87c).
+D102a. The wip/t21-fix-b branches (-b, -stop, -stop2, -stop3, -stop4) remain because the Claude Code proxy refuses branch deletion (HTTP 403). The owner deletes them in the GitHub UI, or the delta-audit Codex session deletes them first. They are not reviewed work.
