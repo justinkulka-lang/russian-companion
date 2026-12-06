@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import com.dropbox.differ.SimpleImageComparator
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
@@ -111,6 +112,17 @@ class UxBStressRenderingTest {
                 }
             }
         }
-        compose.onRoot().captureRoboImage(File(directory, "$name.png"), RoborazziOptions(taskType = task))
+        val defaultComparison = RoborazziOptions.CompareOptions()
+        val comparison = if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) {
+            // Windows antialiasing differs by at most 0.0272 in per-pixel RGBA distance.
+            // Keep the same pixel positions and require every pixel to match within this color tolerance.
+            defaultComparison.copy(imageComparator = SimpleImageComparator(maxDistance = 0.028f))
+        } else {
+            defaultComparison
+        }
+        compose.onRoot().captureRoboImage(
+            File(directory, "$name.png"),
+            RoborazziOptions(taskType = task, compareOptions = comparison),
+        )
     }
 }

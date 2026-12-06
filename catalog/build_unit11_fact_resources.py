@@ -139,7 +139,8 @@ def main() -> None:
                     "markerReviewsNote": ("Each Unit 11 marker with no Cyrillic word names the frozen files and lines of its cited records: "
                                           "a Wikibooks past-tense line by line number and exact quote, an OpenRussian verbs.csv row by its "
                                           "bare and accented headwords. Lines are 1-based.")}
-    (OUT / "unit11-fact-dispositions.json").write_text(json.dumps(dispositions, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (OUT / "unit11-fact-dispositions.json").write_text(
+        json.dumps(dispositions, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     # Shown multi-word phrases (the test's walk) and a frozen line for each.
     skipped = {"id", "sourceId", "reviewStatus", "kind", "language", "objectiveId", "letterId", "installState", "readiness",
@@ -185,9 +186,12 @@ def main() -> None:
             raise SystemExit(f"No frozen past-tense line attests {phrase}")
         phrases.append({"phrase": phrase, "file": hit[0], "line": hit[1]})
     (OUT / "unit11-phrase-attestations.json").write_text(
-        json.dumps({"task": "T16 (Claude Code, 2026-11-20)", "phrases": phrases}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        json.dumps({"task": "T16 (Claude Code, 2026-11-20)", "phrases": phrases}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8", newline="\n")
     print(f"dispositions {totals}; marker reviews {len(reviews)}; phrases {len(phrases)}: {[p['phrase'] for p in phrases]}")
 
 
 if __name__ == "__main__":
+    # The test captures this Unicode summary through a subprocess pipe.
+    sys.stdout.reconfigure(encoding="utf-8")
     main()
