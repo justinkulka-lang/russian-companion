@@ -4,7 +4,11 @@ Usage: python3 -I catalog/build_audio_manifest.py PACK.json BUNDLED.json OUT.csv
 Rerun after every content change; it lists every learner-facing Russian string that needs audio.
 """
 import json, sys, re, unicodedata, collections, csv
-pack = json.load(open(sys.argv[1])); bundled = json.load(open(sys.argv[2])); out = sys.argv[3]
+with open(sys.argv[1], encoding='utf-8') as inputs:
+    pack = json.load(inputs)
+with open(sys.argv[2], encoding='utf-8') as inputs:
+    bundled = json.load(inputs)
+out = sys.argv[3]
 CYR = 'А-Яа-яЁё'
 ACC = '́̀'
 span_re = re.compile(rf"[{CYR}][{CYR}{ACC}\-‑ ,]*[{CYR}{ACC}]|[{CYR}]")

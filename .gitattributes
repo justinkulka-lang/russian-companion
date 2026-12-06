@@ -1,0 +1,18 @@
+# Keep byte-checked text inputs and resources in their committed LF form.
+/app/src/main/AndroidManifest.xml text eol=lf
+/app/src/main/assets/** text eol=lf
+/app/src/main/res/** text eol=lf
+/app/src/test/resources/unit1[12]-fact-dispositions.json text eol=lf
+/app/src/test/resources/unit1[12]-phrase-attestations.json text eol=lf
+/audit/listen-check/owner-verified-clips.json text eol=lf
+
+# The audio manifest has CRLF record terminators already committed.
+/docs/audio/audio-manifest.csv -text
+
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.png binary
+*.gz binary
+*.jar binary
+*.apk binary
