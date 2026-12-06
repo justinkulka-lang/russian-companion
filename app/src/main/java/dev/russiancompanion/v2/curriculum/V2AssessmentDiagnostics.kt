@@ -142,7 +142,28 @@ internal object V2AssessmentDiagnostics {
      * in Units 1–30 (was Units 1–15); only the four D96c sequence exemptions are accepted.
      */
     fun keyDisclosures(pack: V2CurriculumPack): List<V2DesignSignal> =
-        sameScreenAndTeachingDisclosures(pack) + enforcedPacketRules(pack)
+        sameScreenAndTeachingDisclosures(pack) + enforcedPacketRules(pack) + cueOnlyDistractors(pack)
+
+    /**
+     * DELTA-FIX (owner decision D103d): Amendment 2 A2-24 forbids a required selection whose only distractor is the displayed
+     * cue, because rejecting the cue gives away the key. Enforced for required items in Units 1–30, with no exemptions.
+     */
+    fun cueOnlyDistractors(pack: V2CurriculumPack): List<V2DesignSignal> = buildList {
+        val items = pack.items.associateBy { it.id }
+        for (unit in pack.units.filter { it.number in 1..30 }.sortedBy { it.number }) {
+            val requiredIds = unit.objectives.filter { it.gating }.flatMap { it.checkItemIds }.toSet()
+            for (id in requiredIds.sorted()) {
+                val item = items[id] ?: continue
+                val distractors = item.options.filter { it != item.answer }.distinct()
+                if (!item.isTypedResponse() && distractors.size == 1 && item.promptLetterRole == "CUE" &&
+                    distractors.single() == item.promptLetter) add(V2DesignSignal(CUE_ONLY_DISTRACTOR,
+                    V2DesignSignalKind.REVIEW_SIGNAL, unit.number, listOf(id), "options", emptyList(),
+                    "The only distractor is the displayed cue; rejecting that cue gives away the key."))
+            }
+        }
+    }
+
+    internal const val CUE_ONLY_DISTRACTOR = "A2_24_ONLY_DISTRACTOR_IS_CUE"
 
     fun enforcedPacketRules(pack: V2CurriculumPack): List<V2DesignSignal> =
         packetRules(pack).filter { (it.unit ?: 0) in 1..30 }.filterNot(::sequenceExempt)
@@ -208,14 +229,10 @@ internal object V2AssessmentDiagnostics {
                     add("A2_24_MISSING_REQUIRED_ITEM", listOf(id), "checkItemIds", "The declared required check does not exist.")
                     continue
                 }
-                val distractors = item.options.filter { it != item.answer }.distinct()
-                if (!item.isTypedResponse() && distractors.size == 1 && item.promptLetterRole == "CUE" &&
-                    distractors.single() == item.promptLetter) add("A2_24_ONLY_DISTRACTOR_IS_CUE", listOf(id), "options",
-                    "The only distractor is the displayed cue; rejecting that cue gives away the key.")
                 if (labelOrPosition.containsMatchIn(item.prompt)) add("A2_24_LABEL_OR_POSITION", listOf(id), "prompt",
                     "Prompt refers to a label or position; review whether it checks retrieval rather than Russian.")
             }
         }
-        return summaries to (signals + sameScreenAndTeachingDisclosures(pack) + packetRules(pack))
+        return summaries to (signals + cueOnlyDistractors(pack) + sameScreenAndTeachingDisclosures(pack) + packetRules(pack))
     }
 }

@@ -1586,7 +1586,7 @@ def main():
     if new == old:
         print("No changes.")
         return
-    ASSET.write_text(new, encoding="utf-8")
+    ASSET.write_text(new, encoding="utf-8", newline="\n")  # DELTA-17: LF on every platform
     for identity in sorted(packet.updated):
         print(f"Updated {identity}")
     for identity in sorted(packet.retired):

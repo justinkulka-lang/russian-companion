@@ -4,7 +4,7 @@ This is the single source for audio in the year-one app. It records what needs a
 
 Governing rules: Amendment 2, A2-17 to A2-20 (verified audio match, listen-check sheets, audio in the app, foundation audio). MA2-092 to MA2-111 (rights).
 
-The table below reflects the manifest regenerated for the 2026-12-03 audit fixes. The archived planning snapshot from 2026-11-11 used curriculum commit `877f4145` and listed 807 entries.
+The tables below are regenerated from the manifest for DELTA-FIX (2026-12-06). The archived planning snapshot from 2026-11-11 used curriculum commit `877f4145` and listed 807 entries.
 
 ## 1. Where things stand
 
@@ -16,11 +16,11 @@ The table below reflects the manifest regenerated for the 2026-12-03 audit fixes
 
 ## 2. What needs audio
 
-The current manifest has 896 rows. It includes the 33 letters and the learner-visible words, phrases and sentences eligible for recording.
+The current manifest has 892 rows. It includes the 33 letters and the learner-visible words, phrases and sentences eligible for recording.
 
 | Status | Rows |
 |---|---:|
-| NEEDS_RECORDING | 862 |
+| NEEDS_RECORDING | 858 |
 | EXISTING_CLIP_CANDIDATE | 0 |
 | VERIFIED | 5 |
 | BOUND | 29 |
@@ -29,15 +29,15 @@ The current manifest has 896 rows. It includes the 33 letters and the learner-vi
 | Kind | Rows |
 |---|---:|
 | Letters | 33 |
-| Words | 534 |
+| Words | 536 |
 | Phrases | 200 |
-| Sentences and questions | 129 |
+| Sentences and questions | 123 |
 
 | Priority | Units | Rows |
 |---|---|---:|
-| P1 | 1–5 | 156 |
+| P1 | 1–5 | 157 |
 | P2 | 6–15 | 359 |
-| P3 | 16–30 | 381 |
+| P3 | 16–30 | 376 |
 
 Primary unit and reuse across units are recorded in the manifest.
 
@@ -51,7 +51,7 @@ Primary unit and reuse across units are recorded in the manifest.
 
 ## 4. Flags in the manifest
 
-- "course text has no stress mark" (344 rows): the course shows the word without a stress mark. The tutor says it with normal stress. The listen-check confirms it.
+- "course text has no stress mark" (341 rows): the course shows the word without a stress mark. The tutor says it with normal stress. The listen-check confirms it.
 - "short: check it is a word, not an ending" (55 rows): short strings the script could not confirm are whole words. Check before recording. Most are real words such as нет, она́ or без.
 - "HOMOGRAPH" marks words with more than one form in the course that differ in stress. Each displayed stress needs its own verified match.
 - "existing word clip covers the sound only" (7 letter rows): a Shtooka word clip exists for that letter's sound, but not its name. Record the letter row anyway.

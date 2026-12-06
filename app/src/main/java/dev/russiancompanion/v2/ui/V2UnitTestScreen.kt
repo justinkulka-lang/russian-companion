@@ -103,20 +103,25 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             val saved = answers[index]
             V2LearnerText("${index + 1}. ${item.prompt}")
             if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
+            // DELTA-01 (D103b): a saved answer is final. An earlier question is shown read-only, and Next stays disabled until
+            // the current question has a saved, non-blank answer, so no later question is visible before an earlier one is answered.
+            val answerable = !busy && saved == null
             if (item.isTypedResponse()) {
-                val draft = drafts[index] ?: saved.orEmpty()
-                V2TestTypedAnswer(index, saved, draft, !busy, { drafts = drafts + (index to it) }) { value ->
+                val draft = if (saved != null) saved else drafts[index].orEmpty()
+                V2TestTypedAnswer(index, saved, draft, answerable, { drafts = drafts + (index to it) }) { value ->
                     onAnswer(open.id, index, value)
                 }
             } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
                 V2SecondaryButton(if (option == saved) "Selected: $option" else option, { onAnswer(open.id, index, option) },
-                    enabled = !busy, tag = "v2-test-option-$index-$option")
+                    enabled = answerable, tag = "v2-test-option-$index-$option")
             }
+            if (saved != null) Text("Answer saved. Saved answers cannot be changed.", modifier = Modifier.semantics { testTag = "v2-test-saved-$index" })
             if (index > 0) {
                 V2SecondaryButton(stringResource(R.string.assessment_previous_question), { index -= 1 }, enabled = !busy)
             }
             if (index < open.itemIds.lastIndex) {
-                V2PrimaryButton(stringResource(R.string.assessment_next_question), { index += 1 }, enabled = !busy)
+                V2PrimaryButton(stringResource(R.string.assessment_next_question), { index += 1 },
+                    enabled = !busy && !saved.isNullOrBlank(), tag = "v2-unit-test-next")
             } else {
                 if (hasDraft) Text(stringResource(R.string.assessment_save_edited_answers))
                 V2PrimaryButton("Submit unit test", { onSubmit(open.id) }, enabled = !busy && !hasDraft && answers.size == open.itemIds.size,
