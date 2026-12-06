@@ -617,3 +617,15 @@ D106 (2026-12-05, PM). T-AUDIO-2 phase 1 is complete on wip/t-audio-2-sourcing a
 D106a. The S1 tutor list under D105a is now 12 P1 phrases only, since all 33 letter names have candidates. Any letter name that FAILS the listen-check goes back onto the S1 tutor list.
 D106b. Owner listen-check: three sheets (audit/audio-sourcing/listen-check/block1-3.html). There are 133 stress-unconfirmed candidates: pass one only if the stress heard matches the stress shown. The 17 letter-name clips with inferred native status get the same check, plus the letter-name variant. Results are exported as schema-1 JSON and feed phase 2.
 D106c. Phase 2 starts after DELTA-FIX merges AND the owner's exports are in. It re-matches against the merged manifest, so rows changed by DELTA-FIX are re-checked.
+
+D107 (2026-12-05, OWNER). The method for verifying audio changes. It amends the owner-listen-check practice for T-AUDIO-2 candidates; D48 matching still governs.
+D107a. A T-AUDIO-2 candidate becomes VERIFIED only through all three of: (1) an automated check (Codex); (2) the tutor's listen-check for every candidate the automated check cannot pass; (3) the owner's sign-off on the summary counts. The owner no longer judges Russian by ear.
+D107b. AUTO-PASS requires ALL of the following:
+- speech recognition (open-source Whisper, run locally) gives a normalized transcript equal to the row text, ignoring stress, case and punctuation, with ё/е kept distinct;
+- the stress shown in the course equals the standard stress of that exact form in a frozen or CC BY-SA dictionary source (the OpenRussian or Wiktionary data the repo already uses); for a one-vowel word D48 applies;
+- the row is not flagged HOMOGRAPH and the form has no stress variant in the source;
+- the audio-quality checks pass (no silence or truncation, no clipping, a single utterance, a sensible duration);
+- the license and speaker screening from phase 1 is intact.
+AUTO-FAIL: a transcript of a different word or form, or a failed quality check. Everything else is NEEDS-HUMAN, which always includes all letter-name clips, all HOMOGRAPH rows and every stress-unconfirmed candidate whose stress the dictionary cannot settle.
+D107c. The tutor reviews NEEDS-HUMAN on a tutor listen-check sheet (same schema-1 format), in the same session as the 12 P1 phrase recordings (D106a). Letter names the tutor fails go back onto the S1 tutor list.
+D107d. Phase 2 bundles only VERIFIED clips. The verification evidence for each clip is kept: transcript, confidence, dictionary locator, quality metrics and the human verdict.
