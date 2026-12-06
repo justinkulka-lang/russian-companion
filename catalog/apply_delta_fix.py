@@ -134,6 +134,11 @@ class PacketDelta(PacketB):
             self.revise_cue("u10-i-adjective-3", record["itemId"], "the feminine singular nominative form",
                             "the masculine singular genitive form")
             item = self.items["u10-i-adjective-3"]
+            # The feedback keeps only the marked answer sentence: an English nominative claim about the cue would be a new
+            # unmarked fact sentence (Unit10FactProvenanceTest), so the cue's form is not described.
+            answer_sentence = f"{item['answer']} is the masculine singular genitive form of the same word."
+            self.copy(item, "feedback", answer_sentence, item["objectiveId"])
+            self.set(item, "assessment", dict(item["assessment"], whyAnswerDemonstratesObjective=answer_sentence))
             context = "\n".join([item["feedback"], *item.get("distractorRationales", [])])
             sources = {fact: ids for fact, ids in item["russianFactSources"].items() if fact in context}
             # The nominative sentence is covered as wording (cover_wording) and its Russian by the cue record; it is not a
@@ -202,7 +207,7 @@ class PacketDelta(PacketB):
         # DELTA-08 (T21-16, T21-23): spacing in ranges; the spelling note names the letter in the cited example.
         self.rewrite_unit(9, "For 15 through19 the final digit already leads to genitive plural;11 through14 override",
                           "For 15 through 19 the final digit already leads to genitive plural; 11 through 14 override")
-        self.rewrite_unit(12, "after the stem-final consonant transliterated sh.", "after the stem-final ш.")
+        self.rewrite_unit(12, "after the stem-final consonant transliterated sh.", "after the stem-final consonant ш.")
         # DELTA-09 (T21-04/-31/-32, FS15, FS27, T21-12).
         self.rewrite_unit(5, "This means: Where do you live?.", "This means: Where do you live?")
         # The availability cue binds the item to the productive clock-time capability, so it stays; the prompt now names

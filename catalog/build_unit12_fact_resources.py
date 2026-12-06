@@ -85,6 +85,22 @@ T21_FIX_A = {
 }
 
 
+# DELTA-FIX (D103, DELTA-08): apply_delta_fix.py names the cited letter in the spelling-card feedback ("the stem-final
+# consonant transliterated sh" -> "the stem-final consonant ш"). The marker keeps the same frozen records.
+DELTA_FIX = {
+    1412: "Its unstressed adjective ending uses o where the five-letter rule requires e after the stem-final consonant ш.",
+}
+
+
+def carry_delta_fix(entry: dict, n: int) -> None:
+    new = DELTA_FIX.get(n)
+    if new is None:
+        return
+    old = entry.get("currentSentence", entry["baselineSentence"])
+    entry["reason"] += f" DELTA-FIX (D103): marked wording now \"{new}\" (was \"{old}\"); the same frozen records."
+    entry["currentSentence"] = new
+
+
 def carry_t21_fix_a(entry: dict, n: int) -> None:
     new = T21_FIX_A.get(n)
     if new is None:
@@ -129,7 +145,7 @@ def main() -> None:
         row = inv[n - 1]
         assert row[0] == str(UNIT) and row[4].startswith("English-only"), (n, row)
         owner, field, sentence = row[1], row[2], row[3]
-        target = T21_FIX_A.get(n, T16N2.get(n, replacement if kind == "MARKED" else sentence))
+        target = DELTA_FIX.get(n, T21_FIX_A.get(n, T16N2.get(n, replacement if kind == "MARKED" else sentence)))
         cited = owners[owner].get("russianFactSources", {}).get(target, []) if disp == "MARK" or kind == "MARKED" else []
         if (disp == "MARK" or kind == "MARKED") and not cited:
             raise SystemExit(f"{n}: no marker for {target}")
@@ -140,6 +156,7 @@ def main() -> None:
         entry.update({"sourceRecordIds": cited, "reason": REASONS.get(n, "Retained exact sentence; marker cites frozen-source records.")})
         carry_t16n2(entry, n)
         carry_t21_fix_a(entry, n)
+        carry_delta_fix(entry, n)
         entries.append(entry)
         totals[disp] = totals.get(disp, 0) + 1
 
