@@ -3872,3 +3872,13 @@ T21-FIX-B retirements
 | `u30-i-letter-names-2` | OWNER_ACCEPTED | T21-30 retires an unplaced item. |
 
 The audio manifest was regenerated; only NEEDS_RECORDING rows changed, so no listen-check sheet changed. The fact resources (Units 16 and 17) were regenerated; reviewed-curriculum-cyrillic.json needed no change (D72).
+
+Merge (T21-FIX-B2, D90e, D101a): PR #76 merged into main with merge commit `e8704cecc7cd170a2191c9092d6b88518b81ce28` (parents `a38719c3` and `a75bc36e`). Final head `a75bc36e3e605f335f5d93aa4e8d4e90683ccc3c`; exact-head CI run 47574405059 (build.yml) is green (verify success, verify-windows skipped). Under D87c, audits pin the merge commit, not this queue-only commit.
+
+Expectation-only commits after `c6ad3871` (D98d, D101a), each with an expectation-change comment:
+
+| Commit | Test | Change | Cause |
+| --- | --- | --- | --- |
+| `d997aa23` | OptionPresentationTest | guided fixture index 586 -> 582 | Unit 17 (T21-26, T21-30) and Group 3 retirements sit before the fixture; item order unchanged. |
+| `29fc4aca` | Unit24NegationInstructionTest | wording records 296 -> 292 | The u24-g-placement-0 and u24-g-context-subject-focus feedback rewrites retire four wording records no longer shown. |
+| `a75bc36e` | OptionPresentationTest | answer-first items 531 -> 527 | Group 3 retires u29-i-punctuation-2 and u30-*-letter-names-0..2; u24-i-placement-2 stays as shipped (D100a). |
