@@ -609,3 +609,11 @@ D105 (2026-12-05, OWNER). Tutor recording scope for S1 is reduced.
 D105a. For S1, the tutor records only (1) the letter-name rows (of the 33) that T-AUDIO-2 sourcing does not find, and (2) the Unit 1-5 (P1) phrase rows that sourcing does not find. Everything else that was on the tutor list moves to S2, OWNER_ACCEPTED: leftover single words, Units 6-30 phrases, all sentences and questions.
 D105b. Rationale: the owner covers unrecorded words in personal study with OpenRussian Pro. The app bundles only free-licensed audio (OpenRussian's own audio credits Shtooka, which T-AUDIO-2 already sources). Pro-only content is never bundled.
 D105c. Phase 1's YIELD.md produces the exact S1 tutor list under D105a. Phase 2 regenerates TUTOR_READING_LIST.md to match: an S1 section first, S2 after. The release gate's audio items count only the D105a rows as S1 blockers.
+
+D106 (2026-12-05, PM). T-AUDIO-2 phase 1 is complete on wip/t-audio-2-sourcing at 47a91872 (manifest pinned to d130b17b).
+- 273 candidates for 172 of 860 rows: letter names 33/33, words 137/500, phrases 2/202, sentences 0/125. The PM's estimate of 50-65% of words was too high; actual sourced coverage is 27%.
+- 10.2 MB of clips under eight CC licenses (CC BY 1.0 to 4.0, CC BY-SA 2.5 to 4.0, CC0); attribution data is in candidates.csv.
+- Screening excluded rus-nonfree, files without an explicit license, files without a named creator and files without speaker evidence.
+D106a. The S1 tutor list under D105a is now 12 P1 phrases only, since all 33 letter names have candidates. Any letter name that FAILS the listen-check goes back onto the S1 tutor list.
+D106b. Owner listen-check: three sheets (audit/audio-sourcing/listen-check/block1-3.html). There are 133 stress-unconfirmed candidates: pass one only if the stress heard matches the stress shown. The 17 letter-name clips with inferred native status get the same check, plus the letter-name variant. Results are exported as schema-1 JSON and feed phase 2.
+D106c. Phase 2 starts after DELTA-FIX merges AND the owner's exports are in. It re-matches against the merged manifest, so rows changed by DELTA-FIX are re-checked.
