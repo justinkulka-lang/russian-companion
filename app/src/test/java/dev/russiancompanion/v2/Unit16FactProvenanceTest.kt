@@ -192,7 +192,9 @@ class Unit16FactProvenanceTest {
             }
         }
         // T21-FIX-B (D90, D97): the T21-27, T21-04 and T21-33 deletions leave 134 of the 140 Unit 16 markers at T17a.
-        assertTrue(markers >= 134)
+        // DELTA-FIX (D103, DELTA-06) expectation change, old -> new: 134 -> 133; the scripted instrumental-plural response
+        // sentence is deleted from u16-st-teach-inst-pl-1.
+        assertTrue(markers >= 133)
     }
 
     @Test

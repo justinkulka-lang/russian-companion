@@ -170,7 +170,9 @@ class Unit12FactProvenanceTest {
         val owners = owners(pack)
         val needed = owners.flatMap { (owner, facts, _) -> facts.filter { fact -> fact.none { it in 'Ѐ'..'ӿ' } }.map { owner to it } }
         // T21-FIX (D90): 29 -> 28 English-only marked sentences after the learner copy changes.
-        assertEquals(28, needed.size)
+        // DELTA-FIX (D103, DELTA-08) expectation change, old -> new: 28 -> 27; the spelling-card sentence now names the cited
+        // letter ш, so it is no longer an English-only marker (its MARK disposition still checks it).
+        assertEquals(27, needed.size)
         assertEquals(needed.toSet(), currentReviews.map { it.string("ownerId") to it.string("sentence") }.toSet())
         assertEquals(needed.size, currentReviews.size)
         val records = pack.provenanceRecords.associateBy { it.itemId }

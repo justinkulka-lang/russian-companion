@@ -365,22 +365,32 @@ class UnitTestAndBinderTest {
 
     @Test fun unitTestScreenDisablesNextUntilSavedAndShowsEarlierQuestionsReadOnly() {
         val p = pack()
-        for ((unit, ids) in listOf(27 to listOf("u27-i-type-done", "u27-i-type-written"), 7 to listOf("u7-i-type-novaya"))) {
-            val plan = unitTestPlan(p, p.unit(unit)!!)!!
-            for (id in ids) {
-                val index = plan.itemIds.indexOf(id)
-                val earlier = plan.itemIds.take(index).mapIndexed { n, earlierId -> V2UnitTestAnswer(n, right(p, earlierId)) }
-                var answered = listOf<Pair<Int, String>>()
-                LocalStore.openInMemory(context()).use { store ->
+        var answered = listOf<Pair<Int, String>>()
+        LocalStore.openInMemory(context()).use { store ->
+            val base = store.v2LearnerView()
+            // Content can be set only once per test rule, so one composition switches between the three cases; key() gives
+            // each case a fresh screen state.
+            var case by androidx.compose.runtime.mutableStateOf(Triple(0, "", base))
+            compose.setContent {
+                val (unit, id, learner) = case
+                if (unit != 0) androidx.compose.runtime.key(id) {
+                    V2UnitTestScreen(p, learner, unit, false, {}, {}, {}, { _, n, v -> answered = answered + (n to v) }, {}, {})
+                }
+            }
+            for ((unit, ids) in listOf(27 to listOf("u27-i-type-done", "u27-i-type-written"), 7 to listOf("u7-i-type-novaya"))) {
+                val plan = unitTestPlan(p, p.unit(unit)!!)!!
+                for (id in ids) {
+                    val index = plan.itemIds.indexOf(id)
+                    val earlier = plan.itemIds.take(index).mapIndexed { n, earlierId -> V2UnitTestAnswer(n, right(p, earlierId)) }
                     // Unanswered: the typed question is current and Next is disabled, so no later question can be opened.
                     val open = V2UnitTestAttempt("fixture-$id", unit, plan.digest, plan.itemIds, plan.passMarkPercent, earlier)
-                    val learner = store.v2LearnerView().copy(unitTestAttempts = listOf(open))
-                    var state by androidx.compose.runtime.mutableStateOf(learner)
-                    compose.setContent { V2UnitTestScreen(p, state, unit, false, {}, {}, {}, { _, n, v -> answered = answered + (n to v) }, {}, {}) }
+                    val learner = base.copy(unitTestAttempts = listOf(open))
+                    case = Triple(unit, id, learner)
+                    compose.waitForIdle()
                     compose.onNodeWithTag("v2-test-typed-$index").assertExists().assertIsEnabled()
                     if (index < plan.itemIds.lastIndex) compose.onNodeWithTag("v2-unit-test-next").performScrollTo().assertIsNotEnabled()
                     // Saved: the question becomes read-only and Next opens the following question.
-                    state = learner.copy(unitTestAttempts = listOf(open.copy(answers = earlier + V2UnitTestAnswer(index, wrong(p, id)))))
+                    case = Triple(unit, id, learner.copy(unitTestAttempts = listOf(open.copy(answers = earlier + V2UnitTestAnswer(index, wrong(p, id))))))
                     compose.waitForIdle()
                     compose.onNodeWithTag("v2-unit-test-next").performScrollTo().assertIsEnabled().performClick()
                     // Going back: the saved answer shows read-only and cannot be answered or replaced.

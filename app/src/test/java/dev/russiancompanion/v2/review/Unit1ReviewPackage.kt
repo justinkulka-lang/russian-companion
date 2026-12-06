@@ -383,8 +383,8 @@ internal const val T21_FIX_B_REPLAY_CURRICULUM_COMMIT = "05104cbe9c404718768a296
 internal val T21_FIX_B_REPLAY_UNITS = setOf(5, 7)
 
 // DELTA-FIX (D103, D94a): the delta-audit corrections change Units 2, 5, 7, 9, 10, 12, 13, 16, 17, 21 and 27-30:
-// their earlier commits -> 381a752818e4fbadf7e1485b6672b78d1803f08f.
-internal const val DELTA_FIX_CURRICULUM_COMMIT = "381a752818e4fbadf7e1485b6672b78d1803f08f"
+// their earlier commits -> 381a752818e4fbadf7e1485b6672b78d1803f08f; the D98d fix pass (Units 10 and 12) -> b6a7f6c6.
+internal const val DELTA_FIX_CURRICULUM_COMMIT = "b6a7f6c6285e66032094a5fa6140994647e65a01"
 internal val DELTA_FIX_UNITS = setOf(2, 5, 7, 9, 10, 12, 13, 16, 17, 21, 27, 28, 29, 30)
 
 internal fun curriculumCommitForUnit(unitNumber: Int): String =

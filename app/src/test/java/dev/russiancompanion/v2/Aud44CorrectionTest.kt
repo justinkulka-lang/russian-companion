@@ -69,7 +69,9 @@ class Aud44CorrectionTest {
             },
         )
         // T21-FIX (D90): T21-FIX-A reworded the Unit 7 manner teaching ("not a universal generator" -> lexical pairs).
-        assertTrue(lesson.contains("rather than applying an unrestricted generator"))
+        // DELTA-FIX (D103, DELTA-09) expectation change: the remaining generator wording is removed from the manner remediation.
+        assertFalse(lesson.contains("generator"))
+        assertTrue(lesson.contains("Learn each adjective and adverb pair as it is taught."))
     }
 
     @Test

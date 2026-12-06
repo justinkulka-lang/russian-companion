@@ -3885,18 +3885,18 @@ Expectation-only commits after `c6ad3871` (D98d, D101a), each with an expectatio
 
 ### DELTA-FIX — 2026-12-06
 
-Delta audit at e8704cec (audit/full-scope-2026-12/DELTA.md), owner decision D103. Branch codex/delta-fix; content commit `381a752818e4fbadf7e1485b6672b78d1803f08f`, pins in the following commit. The pack is rebuilt by a38719c3 → `catalog/apply_t21_fix_a.py` → `catalog/apply_t21_fix_b.py` → `catalog/apply_delta_fix.py` (all with `python3 -I`); the replay is byte-identical to the committed pack, content-checks.json and typed-key-citations.tsv. All three scripts write UTF-8 with LF explicitly (DELTA-17).
+Delta audit at e8704cec (audit/full-scope-2026-12/DELTA.md), owner decision D103. Branch codex/delta-fix; content commit `381a752818e4fbadf7e1485b6672b78d1803f08f` and fix-pass content commit `b6a7f6c6285e66032094a5fa6140994647e65a01`, each followed by its pin commit. The pack is rebuilt by a38719c3 → `catalog/apply_t21_fix_a.py` → `catalog/apply_t21_fix_b.py` → `catalog/apply_delta_fix.py` (all with `python3 -I`); the replay is byte-identical to the committed pack, content-checks.json and typed-key-citations.tsv. All three scripts write UTF-8 with LF explicitly (DELTA-17).
 
 | Finding | Fix |
 | --- | --- |
 | DELTA-01 (D103b) | Unit test: Next stays disabled until the current question has a saved, non-blank answer. A saved answer is final; Previous shows an earlier question read-only. LocalStore.answerUnitTest refuses a replacement and any answer except the first unanswered question. New tests cover skipping forward, going back and replacing, with u27-i-type-done, u27-i-type-written and u7-i-type-novaya. |
 | DELTA-02 (D103c) | U21 pairs svoyu/zhenu, svoi/nadela and svoem/rasskazala show the shipped frame with both slots blanked; each prompt names its slot and keeps its English meaning. The blanked frames show Бо́ря and о on their own, admitted as whole-word selections of the lines the keys already cite. U2 dictation feedback is the D103c sentence. |
-| DELTA-03 (D103d) | The a38719c3 cue хоро́ший is the key of u10-i-adjective-1 (rule 1), so u10-i-adjective-3 shows хоро́шая (OpenRussian adjectives.csv хороший decl_f_nom, as shipped in Unit 7), which is neither option. A2_24_ONLY_DISTRACTOR_IS_CUE is an enforced validator error for required items in Units 1–30 (0 findings). |
+| DELTA-03 (D103d) | The a38719c3 cue хоро́ший is the key of u10-i-adjective-1 (rule 1), so u10-i-adjective-3 shows хоро́шая (OpenRussian adjectives.csv хороший decl_f_nom, as shipped in Unit 7), which is neither option. Its feedback keeps only the marked answer sentence. A2_24_ONLY_DISTRACTOR_IS_CUE is an enforced validator error for required items in Units 1–30 (0 findings). |
 | DELTA-04 (D103h) | The 15 stale U17 date records are retired (rows below). prov-ex-u17-calendar-date-1-ru stays. |
 | DELTA-05 | ex-u12-future-perf-0/1 read I will say / We will say; ref-u13-reported glosses she would tell him. |
 | DELTA-06 | The scripted instrumental-plural instruction (U16) and the U27 sentences naming the checked meaning are removed; the examples and explanation stay. |
 | DELTA-07, DELTA-16 (D103e) | u28-st-teach-recall lists each verbal adverb on its own line with its gloss in parentheses and states the endings with the frozen grammar source's notation (russian-grammar-1369617627.txt:2167): -я or -а, plus -сь for a reflexive verb; -в, or -вши followed by -сь; войдя ends in -я. |
-| DELTA-08 | Range spacing in u9 teaching and remediation; u12-i-spelling-2 names the stem-final ш. |
+| DELTA-08 | Range spacing in u9 teaching and remediation; u12-i-spelling-2 names the stem-final consonant ш. |
 | DELTA-09 | u5 feedback punctuation; u17-i-clock-productive-2 prompt names 12:10 (its availability cue binds the clock-time capability and stays); u29-g-punctuation-0 feedback is a full sentence with the key once; u30 abbreviation teaching drops the editor note; u7-st-rem-manner drops the generator wording. U19, U21 and U22 deferred fields are unchanged (D100b). |
 | DELTA-10 | u30-st-teach-letter-names-1 repeats the Unit 1 reference entries verbatim, one sentence each. |
 | DELTA-11 | docs/audio/AUDIO_PLAN.md inventory tables regenerated from the manifest (892 rows; 858 NEEDS_RECORDING). |
@@ -3924,8 +3924,8 @@ Unit content digests (e8704cec → DELTA-FIX):
 | 5 | `41e16abb` | `10c2542b` |
 | 7 | `4ac72a9c` | `b3f557cf` |
 | 9 | `49d25dd5` | `96e5bc24` |
-| 10 | `44bd2a41` | `518756b1` |
-| 12 | `a78552b2` | `648316b0` |
+| 10 | `44bd2a41` | `0bfd9393` |
+| 12 | `a78552b2` | `c1bca967` |
 | 13 | `5cd65293` | `9a1caa9b` |
 | 16 | `a296f3c4` | `6e024bf6` |
 | 17 | `e691a66e` | `24352df2` |
@@ -3986,3 +3986,10 @@ Provenance retirements (D78a), each OWNER_ACCEPTED:
 | `prov-ca-t21a-u9-3cd7eb71e330a061` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
 | `prov-ca-u17-calendar-calendar-date-rem-body` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
 | `prov-ca-u17-calendar-calendar-date-teach-1-body` | OWNER_ACCEPTED | D78a: provenance for wording or a retired item that the learner no longer sees. |
+
+Fix pass (D98d), after the first targeted run on a6236240:
+
+- Content (b6a7f6c6): u10-i-adjective-3 feedback keeps only the marked answer sentence (Unit10FactProvenanceTest found an unmarked nominative claim); u12-i-spelling-2 reads "the stem-final consonant ш", carried into catalog/build_unit12_fact_resources.py and the regenerated unit12-fact-dispositions.json (FactResourceBuildersReproducibleTest, Unit12FactProvenanceTest). Replay byte-identical; validator 0 errors; audio manifest unchanged.
+- Test: UnitTestAndBinderTest's new screen test sets content once and switches the three cases inside one composition.
+- Expectation-only, caused by this packet and commented in code: SelectionWordBoundaryRuleTest 3362 -> 3369; Unit17AgeCalendarInstructionTest 186 -> 184; Unit12FactProvenanceTest English-only markers 28 -> 27; Unit16FactProvenanceTest markers >= 134 -> >= 133; Aud44CorrectionTest (generator wording removed); AudioVerificationBindingTest (exact D103c dictation feedback); Unit30InstructionTest (heading discussion removed); t21FactWording maps the Unit 9 range spacing.
+- Pins: DELTA_FIX_CURRICULUM_COMMIT 381a7528 -> b6a7f6c6; Unit 10 518756b1 -> 0bfd9393 and Unit 12 648316b0 -> c1bca967 (no test pins either digest); candidate.json sourceDigest 91f3f760 -> 63c95eb1, refreshed last.
