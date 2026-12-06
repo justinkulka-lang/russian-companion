@@ -577,3 +577,20 @@ D101b. The Claude Code proxy refuses branch deletion. T21-FIX-B2 (Codex) deletes
 
 D102 (2026-12-05, PM). T21-FIX is merged. PR #76 went into main as merge commit e8704cec (parents a38719c3 and a75bc36e), on green CI run 47574405059 for exactly a75bc36e. d130b17b on main records the merge in WORK_QUEUE.md (D101a). The delta audit pins e8704cec, not d130b17b (D87c).
 D102a. The wip/t21-fix-b branches (-b, -stop, -stop2, -stop3, -stop4) remain because the Claude Code proxy refuses branch deletion (HTTP 403). The owner deletes them in the GitHub UI, or the delta-audit Codex session deletes them first. They are not reviewed work.
+
+D103 (2026-12-05, PM under D6). The delta audit at e8704cec (audit/full-scope-2026-12/DELTA.md, 3f093918) is NOT READY for T24.
+- T21: 24 FIXED, 9 OWNER_ACCEPTED, 14 OPEN.
+- Previous findings: 32 CLOSED, 4 PARTIAL.
+- 18 DELTA findings: 2 CRITICAL, 5 HIGH including RA-01, the rest MEDIUM/LOW.
+- Verified: A2-23 and A2-28 in all 30 units; validator 0 errors; the three rules return only the D96c four; the POSIX replay is byte-identical.
+- Merge CI run 47585694046 was still running at the time of this decision.
+Rulings:
+D103a. All 18 DELTA findings are fixed in a single packet, DELTA-FIX, on one branch with one PR, with an exact-head CI wait and a gated merge in-session. The owner authorizes the merge for that PR only.
+D103b. RA-01/DELTA-01 is fixed in the app, not in content. In the unit test, Next is disabled until the current question has a saved non-blank answer. A saved answer is final: Previous may show an earlier question read-only, but may not answer or replace it. Tests must cover skipping forward, going back and replacing an answer, using u27-i-type-done, u27-i-type-written and u7-i-type-novaya.
+D103c. DELTA-02, U21: in each mutually revealing pair (svoyu/zhenu, svoi/nadela, svoem/rasskazala), both items show the shipped sentence frame with BOTH slots blanked. Blanking is not composing Russian. Each prompt names the slot asked for (possessive, noun or past verb) and keeps its English meaning. U2: the dictation feedback drops код and becomes "кот means cat. A final т and д can sound the same, so the meaning tells you which letter to write." This supersedes the D92a feedback; the prompt, clip and key are unchanged.
+D103d. DELTA-03, U10: u10-i-adjective-3 gets back the cue it shipped with at a38719c3. If that cue breaks rule (1), use another shipped form of хоро́ший that is neither option. A2_24_ONLY_DISTRACTOR_IS_CUE becomes an enforced validator error for required items in all 30 units, with 0 allowed.
+D103e. DELTA-16, U28: the recall teaching presents each verbal adverb as its own form followed by its English gloss in parentheses (for example "думая (thinking)"). No two Russian forms are joined with a comma. It states the shipped endings: -я/-а(сь) for the imperfectives; -в/-вшись for the perfectives; войдя as the perfective in -я. This also closes DELTA-07.
+D103f. DELTA-15: the missing Russian short name is replaced with English ("the familiar short form of Aleksei, source needed") in WORK_QUEUE.md and catalog/apply_t21_fix_b.py. Correction to D97e: Дима does occur in a frozen source (lichnoe-imya-154915954.txt:248). T21-37 stays deferred to S2 as a whole, because the set is incomplete.
+D103g. DELTA-12: u2-i-в-not-b was demoted to guided practice, not removed, and that is accepted. The closeout count is 30 removals and 1 demotion. DELTA-13: T21-24 was never assigned; the numbering skipped from T21-23 to T21-25. No finding is missing. DELTA-14: WORK_QUEUE gets four individual OWNER_ACCEPTED rows for the D96c exemptions.
+D103h. DELTA-04: the 15 stale U17 date provenance records are retired or rebound under D78a; prov-ex-u17-calendar-date-1-ru stays. DELTA-05 to -11, -17 and -18 are fixed as the delta-findings.csv recommends. English only; DELTA-17 writes LF explicitly in both builders.
+D103i. Builder: Claude Code (Opus). It is sent in the morning, because it builds, waits for CI and merges in one daytime session.
