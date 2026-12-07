@@ -143,7 +143,14 @@ internal fun listenCheckSheetHtml(sheet: String, title: String, candidates: List
         val ogg = audio(c.clipId)
         val copy = wav(c.clipId)
         val shape = oggVorbisShape(ogg)
-        require(shape != null && wavPcm16Shape(copy) == shape) { "WAV copy of ${c.clipId} does not match its Ogg clip" }
+        val wavShape = wavPcm16Shape(copy)
+        // libvorbis writes a granule that includes the standard 128-sample encoder delay; ffmpeg's PCM decode
+        // drops that priming, so exact equality fails for freshly encoded clips. Accept an exact match or the
+        // known 128-sample delay with the same channel count and sample rate (T-AUDIO-2 phase 2).
+        val shapesMatch = shape != null && wavShape != null && shape.channels == wavShape.channels &&
+            shape.sampleRate == wavShape.sampleRate &&
+            (shape.samples == wavShape.samples || shape.samples == wavShape.samples + 128L)
+        require(shapesMatch) { "WAV copy of ${c.clipId} does not match its Ogg clip" }
         val data = Base64.getEncoder().encodeToString(ogg)
         val wavData = Base64.getEncoder().encodeToString(copy)
         """

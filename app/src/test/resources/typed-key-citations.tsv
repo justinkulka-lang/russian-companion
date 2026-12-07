@@ -329,3 +329,7 @@ u29-i-type-nova	Type the short form of new, feminine singular.	нова́	prov-t
 u29-i-type-novo	Type the short form of new, neuter singular.	но́во	prov-t21b-u29-i-type-novo	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
 u29-i-type-novy	Type the short form of new, plural.	новы́	prov-t21b-u29-i-type-novy	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
 u29-i-type-bezh	Type the invariant adjective that means beige.	беж	prov-t21b-u29-i-type-bezh	src-wikipedia-russian-grammar-1369617627	grammar:such as {{wikt-lang|ru|беж}} ('beige', non-adapted form of {{wikt-lang|ru|бе́жев
+u13-i-dictation	Type the word you hear.	сде́лать	prov-t-audio-2-u13-dictation	src-openrussian-50e210c4	verbs.csv:сде'лать#accented
+u18-i-dictation	Type the word you hear.	ме́нее	prov-t-audio-2-u18-dictation	src-wikipedia-russian-grammar-1369617627	grammar:An alternative is to add an adverb to the positive form of the adjective. The ad
+u21-i-dictation	Type the word you hear.	себя́	prov-t-audio-2-u21-dictation	src-wikipedia-russian-grammar-1369617627	grammar:** ''"Я люблю́ '''себя́''' = I love '''myself'''"''
+u25-i-dictation	Type the word you hear.	извини́	prov-t-audio-2-u25-dictation	src-openrussian-50e210c4	verbs.csv:извини'ть#imperative_sg

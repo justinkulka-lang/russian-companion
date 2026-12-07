@@ -138,9 +138,13 @@ private fun licenseAvailability(name: String, files: Map<String, PackagedNoticeF
         "catalog-notice.txt",
         "cc-by-3.0-us.html",
         "cc-by-2.0-fr.html",
+        "cc-by-4.0.txt",
+        "cc-by-sa-3.0.txt",
+        "cc0-1.0.txt",
         "public-domain-notice.txt",
         "shtooka-readme-sakhno.txt",
-        "shtooka-readme-streit.txt" ->
+        "shtooka-readme-streit.txt",
+        "LICENSE_PROVENANCE_T_AUDIO_2.txt" ->
             "Packaged audio and catalog license information."
         "units-3-5-curriculum-notice.txt",
         "units-6-10-curriculum-notice.txt",
@@ -153,11 +157,15 @@ private fun licenseAvailability(name: String, files: Map<String, PackagedNoticeF
 private fun licenseTitle(name: String): String {
     return when (name) {
         "cc-by-sa-4.0.txt" -> "CC BY-SA 4.0 legal code"
+        "cc-by-sa-3.0.txt" -> "CC BY-SA 3.0 legal code"
+        "cc-by-4.0.txt" -> "CC BY 4.0 legal code"
         "cc-by-3.0-us.html" -> "CC BY 3.0 US legal code"
         "cc-by-2.0-fr.html" -> "CC BY 2.0 FR legal code"
+        "cc0-1.0.txt" -> "CC0 1.0 Universal"
         "public-domain-notice.txt" -> "Public-domain mark"
         "shtooka-readme-sakhno.txt" -> "Shtooka README (Sakhno)"
         "shtooka-readme-streit.txt" -> "Shtooka README (Streit)"
+        "LICENSE_PROVENANCE_T_AUDIO_2.txt" -> "T-AUDIO-2 license provenance"
         "units-3-5-curriculum-notice.txt" -> "Units 3-5 curriculum notice"
         "units-6-10-curriculum-notice.txt" -> "Units 6-10 curriculum notice"
         "units-26-30-curriculum-notice.txt" -> "Units 26-30 curriculum notice"
@@ -170,11 +178,15 @@ private fun licenseTitle(name: String): String {
 private fun requiredNoticeNames(pack: V2CurriculumPack): List<String> {
     val names = mutableListOf(
         "cc-by-sa-4.0.txt",
+        "cc-by-sa-3.0.txt",
+        "cc-by-4.0.txt",
         "cc-by-3.0-us.html",
         "cc-by-2.0-fr.html",
+        "cc0-1.0.txt",
         "public-domain-notice.txt",
         "shtooka-readme-sakhno.txt",
         "shtooka-readme-streit.txt",
+        "LICENSE_PROVENANCE_T_AUDIO_2.txt",
         "catalog-notice.txt",
     )
     val units = pack.provenanceRecords.map { it.unitNumber }.toSet()

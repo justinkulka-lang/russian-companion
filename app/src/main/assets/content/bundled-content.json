@@ -2366,6 +2366,46 @@
       "modificationStatus": "UNMODIFIED",
       "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
       "shareAlikeConfirmation": "CONFIRMED"
+    },
+    {
+      "id": "lingua-libre-cc-by-sa-4.0",
+      "provenance": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "redistributionBasis": "Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "licenseName": "CC BY-SA 4.0",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "modificationStatus": "UNMODIFIED",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies to the packaged catalog data, selection, and arrangement for these clips. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED"
+    },
+    {
+      "id": "lingua-libre-cc-by-sa-3.0",
+      "provenance": "Lingua Libre / Wikimedia Commons Russian word recordings under CC BY-SA 3.0; course stress-marked text from OpenRussian where applicable.",
+      "redistributionBasis": "Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "licenseName": "CC BY-SA 3.0",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "modificationStatus": "UNMODIFIED",
+      "shareAlikeTreatment": "CC BY-SA 3.0 applies to these audio bytes. Packaged catalog selection and arrangement for course text remain under CC BY-SA 4.0. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED"
+    },
+    {
+      "id": "wikimedia-commons-cc-by-4.0",
+      "provenance": "Wikimedia Commons Russian word recording under CC BY 4.0; course stress-marked text from OpenRussian where applicable.",
+      "redistributionBasis": "Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "licenseName": "CC BY 4.0; CC BY-SA 4.0",
+      "attribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "modificationStatus": "UNMODIFIED",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Audio bytes keep CC BY 4.0 and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED"
+    },
+    {
+      "id": "wikimedia-commons-cc0-1.0",
+      "provenance": "Wikimedia Commons Russian word recording under CC0 1.0; course stress-marked text from OpenRussian where applicable.",
+      "redistributionBasis": "CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "licenseName": "CC0 1.0; CC BY-SA 4.0",
+      "attribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "modificationStatus": "UNMODIFIED",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Audio bytes are CC0. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED"
     }
   ],
   "sourceTexts": [
@@ -9366,6 +9406,517 @@
       "id": "text-rus-b4ed64ad",
       "stressMarkedText": "стра'шный",
       "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-13fc6021",
+      "stressMarkedText": "лук",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-648b6b1f",
+      "stressMarkedText": "плод",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-d10d3b59",
+      "stressMarkedText": "дверь",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-7f86047c",
+      "stressMarkedText": "ма́ма",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-29cd30b3",
+      "stressMarkedText": "молоко́",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-111b6f75",
+      "stressMarkedText": "мужчи́на",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-35ffe219",
+      "stressMarkedText": "нет",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-49e474ae",
+      "stressMarkedText": "письмо́",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-88a6b8a8",
+      "stressMarkedText": "спаси́бо",
+      "sourceRecordId": "wikimedia-commons-cc-by-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-03e441f2",
+      "stressMarkedText": "они́",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-a724421c",
+      "stressMarkedText": "кафе́",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-37029949",
+      "stressMarkedText": "меню́",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-a6e3703d",
+      "stressMarkedText": "метро́",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-a4cc83cb",
+      "stressMarkedText": "пальто́",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-a4e54aac",
+      "stressMarkedText": "ра́дио",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-6178a165",
+      "stressMarkedText": "ско́лько",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-51b15e3d",
+      "stressMarkedText": "Ваш",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-9d6c7a88",
+      "stressMarkedText": "Его́",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-009ee61f",
+      "stressMarkedText": "же́нщина",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-43ae79d7",
+      "stressMarkedText": "же́нщину",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-e5057218",
+      "stressMarkedText": "их",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-378af25f",
+      "stressMarkedText": "Меня́",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-aa3d7148",
+      "stressMarkedText": "Нас",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-d3e1c9ec",
+      "stressMarkedText": "Наш",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-9457577b",
+      "stressMarkedText": "сестра́",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-e26e7c93",
+      "stressMarkedText": "си́ний",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-2bbffe1e",
+      "stressMarkedText": "бра́тья",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-4ece028b",
+      "stressMarkedText": "друзья́",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-44e2b59d",
+      "stressMarkedText": "есть",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-ad5b69c5",
+      "stressMarkedText": "лю́ди",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-6f77ae71",
+      "stressMarkedText": "челове́к",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-47cb29b0",
+      "stressMarkedText": "во́семь",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-ec6cf62c",
+      "stressMarkedText": "два",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-7926c141",
+      "stressMarkedText": "два́дцать",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-ce8e1e02",
+      "stressMarkedText": "де́вять",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-92887970",
+      "stressMarkedText": "девятьсо́т",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-dfec6e30",
+      "stressMarkedText": "джи́нсы",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-071fd125",
+      "stressMarkedText": "Музе́й",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-fcd18eff",
+      "stressMarkedText": "Неде́ля",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-0c26be72",
+      "stressMarkedText": "ноль",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-310e3795",
+      "stressMarkedText": "оди́н",
+      "sourceRecordId": "lingua-libre-cc-by-sa-3.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-dae9417b",
+      "stressMarkedText": "оди́ннадцать",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-0693eca4",
+      "stressMarkedText": "пятна́дцать",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-fffb90df",
+      "stressMarkedText": "пятьдеся́т",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-a97f6660",
+      "stressMarkedText": "семна́дцать",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-ddd0565e",
+      "stressMarkedText": "семь",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-0d2f3890",
+      "stressMarkedText": "се́мьдесят",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-359ebd8d",
+      "stressMarkedText": "сто",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-98d9b606",
+      "stressMarkedText": "три",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-bfa7fa7a",
+      "stressMarkedText": "без",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-0ecb6f76",
+      "stressMarkedText": "же́нщин",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-0a33fa2d",
+      "stressMarkedText": "же́нщины",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-db03af1f",
+      "stressMarkedText": "улыба́ться",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-990eddd2",
+      "stressMarkedText": "дома́х",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-98b6f465",
+      "stressMarkedText": "до́му",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-5dde2110",
+      "stressMarkedText": "сде́лать",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-829f252d",
+      "stressMarkedText": "сказа́ть",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-b1da15bd",
+      "stressMarkedText": "до́ме",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-2010c3a2",
+      "stressMarkedText": "до́мом",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-92e38c28",
+      "stressMarkedText": "им",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-95cbfa40",
+      "stressMarkedText": "под",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-f3481c31",
+      "stressMarkedText": "Март",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-904bf7e7",
+      "stressMarkedText": "кра́сный",
+      "sourceRecordId": "wikimedia-commons-cc0-1.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-43001559",
+      "stressMarkedText": "ме́нее",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-602c30ec",
+      "stressMarkedText": "наибо́лее",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-831bbc21",
+      "stressMarkedText": "са́мый",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-2e0bd208",
+      "stressMarkedText": "вози́ть",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-23dcab42",
+      "stressMarkedText": "свой",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-4c0194b7",
+      "stressMarkedText": "себя́",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-16179924",
+      "stressMarkedText": "че́тверо",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-9d1b134c",
+      "stressMarkedText": "извини́",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-32ab79c0",
+      "stressMarkedText": "Извини́те",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "modificationStatus": "UNMODIFIED",
+      "matchVerified": true
+    },
+    {
+      "id": "text-rus-64eb5378",
+      "stressMarkedText": "США",
+      "sourceRecordId": "lingua-libre-cc-by-sa-3.0",
       "modificationStatus": "UNMODIFIED",
       "matchVerified": true
     }
@@ -18370,6 +18921,663 @@
       "compatibilityDecision": "COMPATIBLE",
       "attributionRequired": true,
       "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-13fc6021",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-13fc6021",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-648b6b1f",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-648b6b1f",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-d10d3b59",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-d10d3b59",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-7f86047c",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-7f86047c",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-29cd30b3",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-29cd30b3",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-111b6f75",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-111b6f75",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-35ffe219",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-35ffe219",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-49e474ae",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-49e474ae",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-88a6b8a8",
+      "sourceRecordId": "wikimedia-commons-cc-by-4.0",
+      "assetIdentifier": "rus-88a6b8a8",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-03e441f2",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-03e441f2",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-a724421c",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-a724421c",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-37029949",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-37029949",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-a6e3703d",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-a6e3703d",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-a4cc83cb",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-a4cc83cb",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-a4e54aac",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-a4e54aac",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-6178a165",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-6178a165",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-51b15e3d",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-51b15e3d",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-9d6c7a88",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-9d6c7a88",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-009ee61f",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-009ee61f",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-43ae79d7",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-43ae79d7",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-e5057218",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-e5057218",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-378af25f",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-378af25f",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-aa3d7148",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-aa3d7148",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-d3e1c9ec",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-d3e1c9ec",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-9457577b",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-9457577b",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-e26e7c93",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-e26e7c93",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-2bbffe1e",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-2bbffe1e",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-4ece028b",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-4ece028b",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-44e2b59d",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-44e2b59d",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-ad5b69c5",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-ad5b69c5",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-6f77ae71",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-6f77ae71",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-47cb29b0",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-47cb29b0",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-ec6cf62c",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-ec6cf62c",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-7926c141",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-7926c141",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-ce8e1e02",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-ce8e1e02",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-92887970",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-92887970",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-dfec6e30",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-dfec6e30",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-071fd125",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-071fd125",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-fcd18eff",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-fcd18eff",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-0c26be72",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-0c26be72",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-310e3795",
+      "sourceRecordId": "lingua-libre-cc-by-sa-3.0",
+      "assetIdentifier": "rus-310e3795",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-dae9417b",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-dae9417b",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-0693eca4",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-0693eca4",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-fffb90df",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-fffb90df",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-a97f6660",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-a97f6660",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-ddd0565e",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-ddd0565e",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-0d2f3890",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-0d2f3890",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-359ebd8d",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-359ebd8d",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-98d9b606",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-98d9b606",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-bfa7fa7a",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-bfa7fa7a",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-0ecb6f76",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-0ecb6f76",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-0a33fa2d",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-0a33fa2d",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-db03af1f",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-db03af1f",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-990eddd2",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-990eddd2",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-98b6f465",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-98b6f465",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-5dde2110",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-5dde2110",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-829f252d",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-829f252d",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-b1da15bd",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-b1da15bd",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-2010c3a2",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-2010c3a2",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-92e38c28",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-92e38c28",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-95cbfa40",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-95cbfa40",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-f3481c31",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-f3481c31",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-904bf7e7",
+      "sourceRecordId": "wikimedia-commons-cc0-1.0",
+      "assetIdentifier": "rus-904bf7e7",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": false,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-43001559",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-43001559",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-602c30ec",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-602c30ec",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-831bbc21",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-831bbc21",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-2e0bd208",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-2e0bd208",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-23dcab42",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-23dcab42",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-4c0194b7",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-4c0194b7",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-16179924",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "assetIdentifier": "rus-16179924",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-9d1b134c",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "assetIdentifier": "rus-9d1b134c",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-32ab79c0",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "assetIdentifier": "rus-32ab79c0",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
+    },
+    {
+      "id": "rights-rus-64eb5378",
+      "sourceRecordId": "lingua-libre-cc-by-sa-3.0",
+      "assetIdentifier": "rus-64eb5378",
+      "licenseStatus": "COMPATIBLE",
+      "compatibilityDecision": "COMPATIBLE",
+      "attributionRequired": true,
+      "inclusionResult": "INCLUDED"
     }
   ],
   "audioModels": [
@@ -25372,6 +26580,517 @@
       "sourceTextId": "text-rus-b4ed64ad",
       "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
       "rightsRecordId": "rights-rus-b4ed64ad"
+    },
+    {
+      "id": "rus-13fc6021",
+      "localAudioReference": "audio/rus-13fc6021.ogg",
+      "sourceTextId": "text-rus-13fc6021",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-13fc6021"
+    },
+    {
+      "id": "rus-648b6b1f",
+      "localAudioReference": "audio/rus-648b6b1f.ogg",
+      "sourceTextId": "text-rus-648b6b1f",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-648b6b1f"
+    },
+    {
+      "id": "rus-d10d3b59",
+      "localAudioReference": "audio/rus-d10d3b59.ogg",
+      "sourceTextId": "text-rus-d10d3b59",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-d10d3b59"
+    },
+    {
+      "id": "rus-7f86047c",
+      "localAudioReference": "audio/rus-7f86047c.ogg",
+      "sourceTextId": "text-rus-7f86047c",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-7f86047c"
+    },
+    {
+      "id": "rus-29cd30b3",
+      "localAudioReference": "audio/rus-29cd30b3.ogg",
+      "sourceTextId": "text-rus-29cd30b3",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-29cd30b3"
+    },
+    {
+      "id": "rus-111b6f75",
+      "localAudioReference": "audio/rus-111b6f75.ogg",
+      "sourceTextId": "text-rus-111b6f75",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-111b6f75"
+    },
+    {
+      "id": "rus-35ffe219",
+      "localAudioReference": "audio/rus-35ffe219.ogg",
+      "sourceTextId": "text-rus-35ffe219",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-35ffe219"
+    },
+    {
+      "id": "rus-49e474ae",
+      "localAudioReference": "audio/rus-49e474ae.ogg",
+      "sourceTextId": "text-rus-49e474ae",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-49e474ae"
+    },
+    {
+      "id": "rus-88a6b8a8",
+      "localAudioReference": "audio/rus-88a6b8a8.ogg",
+      "sourceTextId": "text-rus-88a6b8a8",
+      "sourceRecordId": "wikimedia-commons-cc-by-4.0",
+      "rightsRecordId": "rights-rus-88a6b8a8"
+    },
+    {
+      "id": "rus-03e441f2",
+      "localAudioReference": "audio/rus-03e441f2.ogg",
+      "sourceTextId": "text-rus-03e441f2",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-03e441f2"
+    },
+    {
+      "id": "rus-a724421c",
+      "localAudioReference": "audio/rus-a724421c.ogg",
+      "sourceTextId": "text-rus-a724421c",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-a724421c"
+    },
+    {
+      "id": "rus-37029949",
+      "localAudioReference": "audio/rus-37029949.ogg",
+      "sourceTextId": "text-rus-37029949",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-37029949"
+    },
+    {
+      "id": "rus-a6e3703d",
+      "localAudioReference": "audio/rus-a6e3703d.ogg",
+      "sourceTextId": "text-rus-a6e3703d",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-a6e3703d"
+    },
+    {
+      "id": "rus-a4cc83cb",
+      "localAudioReference": "audio/rus-a4cc83cb.ogg",
+      "sourceTextId": "text-rus-a4cc83cb",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-a4cc83cb"
+    },
+    {
+      "id": "rus-a4e54aac",
+      "localAudioReference": "audio/rus-a4e54aac.ogg",
+      "sourceTextId": "text-rus-a4e54aac",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-a4e54aac"
+    },
+    {
+      "id": "rus-6178a165",
+      "localAudioReference": "audio/rus-6178a165.ogg",
+      "sourceTextId": "text-rus-6178a165",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-6178a165"
+    },
+    {
+      "id": "rus-51b15e3d",
+      "localAudioReference": "audio/rus-51b15e3d.ogg",
+      "sourceTextId": "text-rus-51b15e3d",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-51b15e3d"
+    },
+    {
+      "id": "rus-9d6c7a88",
+      "localAudioReference": "audio/rus-9d6c7a88.ogg",
+      "sourceTextId": "text-rus-9d6c7a88",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-9d6c7a88"
+    },
+    {
+      "id": "rus-009ee61f",
+      "localAudioReference": "audio/rus-009ee61f.ogg",
+      "sourceTextId": "text-rus-009ee61f",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-009ee61f"
+    },
+    {
+      "id": "rus-43ae79d7",
+      "localAudioReference": "audio/rus-43ae79d7.ogg",
+      "sourceTextId": "text-rus-43ae79d7",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-43ae79d7"
+    },
+    {
+      "id": "rus-e5057218",
+      "localAudioReference": "audio/rus-e5057218.ogg",
+      "sourceTextId": "text-rus-e5057218",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-e5057218"
+    },
+    {
+      "id": "rus-378af25f",
+      "localAudioReference": "audio/rus-378af25f.ogg",
+      "sourceTextId": "text-rus-378af25f",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-378af25f"
+    },
+    {
+      "id": "rus-aa3d7148",
+      "localAudioReference": "audio/rus-aa3d7148.ogg",
+      "sourceTextId": "text-rus-aa3d7148",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-aa3d7148"
+    },
+    {
+      "id": "rus-d3e1c9ec",
+      "localAudioReference": "audio/rus-d3e1c9ec.ogg",
+      "sourceTextId": "text-rus-d3e1c9ec",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-d3e1c9ec"
+    },
+    {
+      "id": "rus-9457577b",
+      "localAudioReference": "audio/rus-9457577b.ogg",
+      "sourceTextId": "text-rus-9457577b",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-9457577b"
+    },
+    {
+      "id": "rus-e26e7c93",
+      "localAudioReference": "audio/rus-e26e7c93.ogg",
+      "sourceTextId": "text-rus-e26e7c93",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-e26e7c93"
+    },
+    {
+      "id": "rus-2bbffe1e",
+      "localAudioReference": "audio/rus-2bbffe1e.ogg",
+      "sourceTextId": "text-rus-2bbffe1e",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-2bbffe1e"
+    },
+    {
+      "id": "rus-4ece028b",
+      "localAudioReference": "audio/rus-4ece028b.ogg",
+      "sourceTextId": "text-rus-4ece028b",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-4ece028b"
+    },
+    {
+      "id": "rus-44e2b59d",
+      "localAudioReference": "audio/rus-44e2b59d.ogg",
+      "sourceTextId": "text-rus-44e2b59d",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-44e2b59d"
+    },
+    {
+      "id": "rus-ad5b69c5",
+      "localAudioReference": "audio/rus-ad5b69c5.ogg",
+      "sourceTextId": "text-rus-ad5b69c5",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-ad5b69c5"
+    },
+    {
+      "id": "rus-6f77ae71",
+      "localAudioReference": "audio/rus-6f77ae71.ogg",
+      "sourceTextId": "text-rus-6f77ae71",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-6f77ae71"
+    },
+    {
+      "id": "rus-47cb29b0",
+      "localAudioReference": "audio/rus-47cb29b0.ogg",
+      "sourceTextId": "text-rus-47cb29b0",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-47cb29b0"
+    },
+    {
+      "id": "rus-ec6cf62c",
+      "localAudioReference": "audio/rus-ec6cf62c.ogg",
+      "sourceTextId": "text-rus-ec6cf62c",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-ec6cf62c"
+    },
+    {
+      "id": "rus-7926c141",
+      "localAudioReference": "audio/rus-7926c141.ogg",
+      "sourceTextId": "text-rus-7926c141",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-7926c141"
+    },
+    {
+      "id": "rus-ce8e1e02",
+      "localAudioReference": "audio/rus-ce8e1e02.ogg",
+      "sourceTextId": "text-rus-ce8e1e02",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-ce8e1e02"
+    },
+    {
+      "id": "rus-92887970",
+      "localAudioReference": "audio/rus-92887970.ogg",
+      "sourceTextId": "text-rus-92887970",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-92887970"
+    },
+    {
+      "id": "rus-dfec6e30",
+      "localAudioReference": "audio/rus-dfec6e30.ogg",
+      "sourceTextId": "text-rus-dfec6e30",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-dfec6e30"
+    },
+    {
+      "id": "rus-071fd125",
+      "localAudioReference": "audio/rus-071fd125.ogg",
+      "sourceTextId": "text-rus-071fd125",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-071fd125"
+    },
+    {
+      "id": "rus-fcd18eff",
+      "localAudioReference": "audio/rus-fcd18eff.ogg",
+      "sourceTextId": "text-rus-fcd18eff",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-fcd18eff"
+    },
+    {
+      "id": "rus-0c26be72",
+      "localAudioReference": "audio/rus-0c26be72.ogg",
+      "sourceTextId": "text-rus-0c26be72",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-0c26be72"
+    },
+    {
+      "id": "rus-310e3795",
+      "localAudioReference": "audio/rus-310e3795.ogg",
+      "sourceTextId": "text-rus-310e3795",
+      "sourceRecordId": "lingua-libre-cc-by-sa-3.0",
+      "rightsRecordId": "rights-rus-310e3795"
+    },
+    {
+      "id": "rus-dae9417b",
+      "localAudioReference": "audio/rus-dae9417b.ogg",
+      "sourceTextId": "text-rus-dae9417b",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-dae9417b"
+    },
+    {
+      "id": "rus-0693eca4",
+      "localAudioReference": "audio/rus-0693eca4.ogg",
+      "sourceTextId": "text-rus-0693eca4",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-0693eca4"
+    },
+    {
+      "id": "rus-fffb90df",
+      "localAudioReference": "audio/rus-fffb90df.ogg",
+      "sourceTextId": "text-rus-fffb90df",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-fffb90df"
+    },
+    {
+      "id": "rus-a97f6660",
+      "localAudioReference": "audio/rus-a97f6660.ogg",
+      "sourceTextId": "text-rus-a97f6660",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-a97f6660"
+    },
+    {
+      "id": "rus-ddd0565e",
+      "localAudioReference": "audio/rus-ddd0565e.ogg",
+      "sourceTextId": "text-rus-ddd0565e",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-ddd0565e"
+    },
+    {
+      "id": "rus-0d2f3890",
+      "localAudioReference": "audio/rus-0d2f3890.ogg",
+      "sourceTextId": "text-rus-0d2f3890",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-0d2f3890"
+    },
+    {
+      "id": "rus-359ebd8d",
+      "localAudioReference": "audio/rus-359ebd8d.ogg",
+      "sourceTextId": "text-rus-359ebd8d",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-359ebd8d"
+    },
+    {
+      "id": "rus-98d9b606",
+      "localAudioReference": "audio/rus-98d9b606.ogg",
+      "sourceTextId": "text-rus-98d9b606",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-98d9b606"
+    },
+    {
+      "id": "rus-bfa7fa7a",
+      "localAudioReference": "audio/rus-bfa7fa7a.ogg",
+      "sourceTextId": "text-rus-bfa7fa7a",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-bfa7fa7a"
+    },
+    {
+      "id": "rus-0ecb6f76",
+      "localAudioReference": "audio/rus-0ecb6f76.ogg",
+      "sourceTextId": "text-rus-0ecb6f76",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-0ecb6f76"
+    },
+    {
+      "id": "rus-0a33fa2d",
+      "localAudioReference": "audio/rus-0a33fa2d.ogg",
+      "sourceTextId": "text-rus-0a33fa2d",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-0a33fa2d"
+    },
+    {
+      "id": "rus-db03af1f",
+      "localAudioReference": "audio/rus-db03af1f.ogg",
+      "sourceTextId": "text-rus-db03af1f",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-db03af1f"
+    },
+    {
+      "id": "rus-990eddd2",
+      "localAudioReference": "audio/rus-990eddd2.ogg",
+      "sourceTextId": "text-rus-990eddd2",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-990eddd2"
+    },
+    {
+      "id": "rus-98b6f465",
+      "localAudioReference": "audio/rus-98b6f465.ogg",
+      "sourceTextId": "text-rus-98b6f465",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-98b6f465"
+    },
+    {
+      "id": "rus-5dde2110",
+      "localAudioReference": "audio/rus-5dde2110.ogg",
+      "sourceTextId": "text-rus-5dde2110",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-5dde2110"
+    },
+    {
+      "id": "rus-829f252d",
+      "localAudioReference": "audio/rus-829f252d.ogg",
+      "sourceTextId": "text-rus-829f252d",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-829f252d"
+    },
+    {
+      "id": "rus-b1da15bd",
+      "localAudioReference": "audio/rus-b1da15bd.ogg",
+      "sourceTextId": "text-rus-b1da15bd",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-b1da15bd"
+    },
+    {
+      "id": "rus-2010c3a2",
+      "localAudioReference": "audio/rus-2010c3a2.ogg",
+      "sourceTextId": "text-rus-2010c3a2",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-2010c3a2"
+    },
+    {
+      "id": "rus-92e38c28",
+      "localAudioReference": "audio/rus-92e38c28.ogg",
+      "sourceTextId": "text-rus-92e38c28",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-92e38c28"
+    },
+    {
+      "id": "rus-95cbfa40",
+      "localAudioReference": "audio/rus-95cbfa40.ogg",
+      "sourceTextId": "text-rus-95cbfa40",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-95cbfa40"
+    },
+    {
+      "id": "rus-f3481c31",
+      "localAudioReference": "audio/rus-f3481c31.ogg",
+      "sourceTextId": "text-rus-f3481c31",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-f3481c31"
+    },
+    {
+      "id": "rus-904bf7e7",
+      "localAudioReference": "audio/rus-904bf7e7.ogg",
+      "sourceTextId": "text-rus-904bf7e7",
+      "sourceRecordId": "wikimedia-commons-cc0-1.0",
+      "rightsRecordId": "rights-rus-904bf7e7"
+    },
+    {
+      "id": "rus-43001559",
+      "localAudioReference": "audio/rus-43001559.ogg",
+      "sourceTextId": "text-rus-43001559",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-43001559"
+    },
+    {
+      "id": "rus-602c30ec",
+      "localAudioReference": "audio/rus-602c30ec.ogg",
+      "sourceTextId": "text-rus-602c30ec",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-602c30ec"
+    },
+    {
+      "id": "rus-831bbc21",
+      "localAudioReference": "audio/rus-831bbc21.ogg",
+      "sourceTextId": "text-rus-831bbc21",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-831bbc21"
+    },
+    {
+      "id": "rus-2e0bd208",
+      "localAudioReference": "audio/rus-2e0bd208.ogg",
+      "sourceTextId": "text-rus-2e0bd208",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-2e0bd208"
+    },
+    {
+      "id": "rus-23dcab42",
+      "localAudioReference": "audio/rus-23dcab42.ogg",
+      "sourceTextId": "text-rus-23dcab42",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-23dcab42"
+    },
+    {
+      "id": "rus-4c0194b7",
+      "localAudioReference": "audio/rus-4c0194b7.ogg",
+      "sourceTextId": "text-rus-4c0194b7",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-4c0194b7"
+    },
+    {
+      "id": "rus-16179924",
+      "localAudioReference": "audio/rus-16179924.ogg",
+      "sourceTextId": "text-rus-16179924",
+      "sourceRecordId": "shtooka-streit-cc-by-2.0-fr",
+      "rightsRecordId": "rights-rus-16179924"
+    },
+    {
+      "id": "rus-9d1b134c",
+      "localAudioReference": "audio/rus-9d1b134c.ogg",
+      "sourceTextId": "text-rus-9d1b134c",
+      "sourceRecordId": "shtooka-sakhno-cc-by-3.0-us",
+      "rightsRecordId": "rights-rus-9d1b134c"
+    },
+    {
+      "id": "rus-32ab79c0",
+      "localAudioReference": "audio/rus-32ab79c0.ogg",
+      "sourceTextId": "text-rus-32ab79c0",
+      "sourceRecordId": "lingua-libre-cc-by-sa-4.0",
+      "rightsRecordId": "rights-rus-32ab79c0"
+    },
+    {
+      "id": "rus-64eb5378",
+      "localAudioReference": "audio/rus-64eb5378.ogg",
+      "sourceTextId": "text-rus-64eb5378",
+      "sourceRecordId": "lingua-libre-cc-by-sa-3.0",
+      "rightsRecordId": "rights-rus-64eb5378"
     }
   ],
   "optionalDrills": []

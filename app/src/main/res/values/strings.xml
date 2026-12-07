@@ -96,8 +96,14 @@
 
     <string name="attributions_title">Attributions and licenses</string>
     <string name="attributions_not_ready">No attribution inventory is installed. This installation is not release-ready.</string>
+    <string name="attributions_heading">Licenses and attributions packaged with this app. These notices stay on the device.</string>
+    <string name="attributions_preparing">Preparing notices</string>
+    <string name="attributions_sources_heading">Sources by license</string>
+    <string name="attributions_license_group">License group: %1$s</string>
     <string name="attributions_catalog_notice">Catalog notice</string>
     <string name="attributions_license_texts">Packaged license texts</string>
+    <string name="attributions_share_alike_label">Share-alike: %1$s</string>
+    <string name="attributions_modification_label">Modification: %1$s</string>
     <string name="attributions_source">Source: %1$s</string>
     <string name="attributions_provenance">Provenance: %1$s</string>
     <string name="attributions_redistribution">Redistribution basis: %1$s</string>
