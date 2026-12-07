@@ -388,7 +388,9 @@ internal const val DELTA_FIX_CURRICULUM_COMMIT = "b6a7f6c6285e66032094a5fa614099
 internal val DELTA_FIX_UNITS = setOf(2, 5, 7, 9, 10, 12, 13, 16, 17, 21, 27, 28, 29, 30)
 
 // T-AUDIO-2 phase 2 (D110a, D94a): dictations and audio bindings for Units 13, 18, 21 and 25.
-internal const val T_AUDIO_2_PHASE2_CURRICULUM_COMMIT = "11363facc4b28c4d446d1c2dabcf933c50920ef7"
+internal const val T_AUDIO_2_PHASE2_CURRICULUM_COMMIT = "21ed9f7006239337c6a14b5e9b42ccd7ef89a272"
+// T-AUDIO-2 phase 2 CI fix content commit (catalog sync for 73 clips).
+internal const val T_AUDIO_2_PHASE2_CI_FIX_CURRICULUM_COMMIT = "21ed9f7006239337c6a14b5e9b42ccd7ef89a272"
 internal val T_AUDIO_2_PHASE2_UNITS = setOf(13, 18, 21, 25)
 
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
