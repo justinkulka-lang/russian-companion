@@ -532,7 +532,7 @@ is not scored. This procedure remains outstanding.
 Do not stop at one attribution screenshot.
 
 1. Open `release/acceptance/audits/AT-008-rights-inventory.tsv` and
-   `catalog-audit-rollup.json`. Confirm 1,000 rows and 0 issues.
+   `catalog-audit-rollup.json`. Confirm 1,073 rows and 0 issues.
 2. Confirm every source record in the rollup has attribution,
    provenance, redistribution basis, license, modification status, and
    the approved share-alike treatment.
@@ -565,7 +565,7 @@ Do not stop at one attribution screenshot.
 Do not stop at one Practice Library screenshot.
 
 1. Open `release/acceptance/audits/AT-010-audio-license-match.tsv`
-   (1,000 included files) and `AT-010-source-decisions.tsv` (included
+   (1,073 included files) and `AT-010-source-decisions.tsv` (included
    and excluded sources).
 2. Confirm included licenses are only CC BY 2.0 FR, CC BY 3.0 US, or
    Public domain, every included file has matchVerified text, and

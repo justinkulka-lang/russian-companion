@@ -56,7 +56,8 @@ class Block4CloseoutTest {
         // 19 [20, 20, 0] -> [20, 11, 9], 20 [20, 20, 0] -> [20, 16, 4]. T21-26 retires u17-i-calendar-date-2; T21-25 drops the
         // decorative cues of the typed checks (Group 1 for Units 18 and 19), so those checks no longer have a cue to repeat. Every
         // required check still finds its key verbatim in its remediation (the assertion above is unchanged).
-        assertEquals(mapOf(16 to listOf(21, 19, 2), 17 to listOf(36, 21, 15), 18 to listOf(20, 9, 11), 19 to listOf(20, 11, 9),
+        // T-AUDIO-2 phase 2 (D110a): Unit 18 typed dictation; old -> new: 18 [20, 9, 11] -> [21, 9, 12].
+        assertEquals(mapOf(16 to listOf(21, 19, 2), 17 to listOf(36, 21, 15), 18 to listOf(21, 9, 12), 19 to listOf(20, 11, 9),
             20 to listOf(20, 16, 4)), measured)
     }
 
@@ -301,13 +302,22 @@ class Block4CloseoutTest {
         val report = V2DesignDiagnostics.audit(pack, clips)
         val short = report.signals.filter { it.rule == "A2_23_DICTATION_MINIMUM" }.mapNotNull { it.unit }
         // T14-A1 (D82a): 14 D53e shortfalls -> zero. Keep the diagnostic on the real registry.
-        assertTrue(short.toString(), short.isEmpty())
+        // T-AUDIO-2 phase 2 (D110b): Units 7/20/22 have verified clips but no exact frozen key for a
+        // dictation; OWNER_ACCEPTED deferral to S2. Diagnostic is not suppressed.
+        assertEquals(listOf(7, 20, 22), short.sorted())
         val row = File(root, "audit/FINDINGS_DISPOSITION.csv").readLines().single { it.startsWith("D53e,") }
         // T14-A1 (D82a): D53e disposition FIXED -> CLOSED.
         assertTrue(row, ",CLOSED,T14-A1,Product Owner," in row)
+        val deferred = File(root, "audit/FINDINGS_DISPOSITION.csv").readLines().filter {
+            it.startsWith("D110b,") && "A2-23 dictation" in it
+        }
+        assertEquals(3, deferred.size)
+        assertTrue(deferred.all { ",OWNER_ACCEPTED,T-AUDIO-2 phase 2,Product Owner," in it })
         val rows = report.unitAssessments.associateBy { it.unit }
-        assertEquals(listOf(4, 1), listOf(rows.getValue(16).verifiedAudioClips, rows.getValue(16).boundDictationItems))
-        assertEquals(listOf(1, 1), listOf(rows.getValue(17).verifiedAudioClips, rows.getValue(17).boundDictationItems))
+        // T-AUDIO-2 phase 2: Unit 16 gained additional owner-verified AUTO-PASS clips; dictation count unchanged.
+        assertEquals(listOf(8, 1), listOf(rows.getValue(16).verifiedAudioClips, rows.getValue(16).boundDictationItems))
+        // T-AUDIO-2 phase 2: Unit 17 gained an additional owner-verified AUTO-PASS clip; dictation count unchanged.
+        assertEquals(listOf(2, 1), listOf(rows.getValue(17).verifiedAudioClips, rows.getValue(17).boundDictationItems))
         // T21-FIX (D90, T21-26) expectation change, old -> new: [37, 37, 13] -> [36, 36, 13]; u17-i-calendar-date-2 is retired.
         assertEquals(listOf(36, 36, 13), listOf(rows.getValue(17).checkedItems, rows.getValue(17).requiredChecks, rows.getValue(17).typedRequiredChecks))
         val without = pack.copy(items = pack.items.filter { it.id != "u17-i-dictation" })

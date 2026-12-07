@@ -1012,9 +1012,9 @@
     {
       "sourceId": "file:rus-0693eca4.ogg",
       "provenance": "swac-file:rus-0693eca4.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-069b6bac.ogg",
@@ -1117,9 +1117,9 @@
     {
       "sourceId": "file:rus-071fd125.ogg",
       "provenance": "swac-file:rus-071fd125.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-072a0b57.ogg",
@@ -1670,9 +1670,9 @@
     {
       "sourceId": "file:rus-0c26be72.ogg",
       "provenance": "swac-file:rus-0c26be72.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-0c3650de.ogg",
@@ -1831,9 +1831,9 @@
     {
       "sourceId": "file:rus-0d2f3890.ogg",
       "provenance": "swac-file:rus-0d2f3890.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-0d30d797.ogg",
@@ -2307,9 +2307,9 @@
     {
       "sourceId": "file:rus-111b6f75.ogg",
       "provenance": "swac-file:rus-111b6f75.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-111cbc66.ogg",
@@ -2804,9 +2804,9 @@
     {
       "sourceId": "file:rus-13fc6021.ogg",
       "provenance": "swac-file:rus-13fc6021.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-14033c05.ogg",
@@ -3105,9 +3105,9 @@
     {
       "sourceId": "file:rus-16179924.ogg",
       "provenance": "swac-file:rus-16179924.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-1619248a.ogg",
@@ -5212,9 +5212,9 @@
     {
       "sourceId": "file:rus-23dcab42.ogg",
       "provenance": "swac-file:rus-23dcab42.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-23e45c82.ogg",
@@ -6731,9 +6731,9 @@
     {
       "sourceId": "file:rus-2e0bd208.ogg",
       "provenance": "swac-file:rus-2e0bd208.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-2e37d6ff.ogg",
@@ -7802,9 +7802,9 @@
     {
       "sourceId": "file:rus-359ebd8d.ogg",
       "provenance": "swac-file:rus-359ebd8d.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-35a4faec.ogg",
@@ -7851,9 +7851,9 @@
     {
       "sourceId": "file:rus-35ffe219.ogg",
       "provenance": "swac-file:rus-35ffe219.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-3605ec55.ogg",
@@ -8012,9 +8012,9 @@
     {
       "sourceId": "file:rus-37029949.ogg",
       "provenance": "swac-file:rus-37029949.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-374d8271.ogg",
@@ -9818,9 +9818,9 @@
     {
       "sourceId": "file:rus-43001559.ogg",
       "provenance": "swac-file:rus-43001559.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-43076378.ogg",
@@ -10112,9 +10112,9 @@
     {
       "sourceId": "file:rus-44e2b59d.ogg",
       "provenance": "swac-file:rus-44e2b59d.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-44ea7b97.ogg",
@@ -10504,9 +10504,9 @@
     {
       "sourceId": "file:rus-47cb29b0.ogg",
       "provenance": "swac-file:rus-47cb29b0.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-47d70a4f.ogg",
@@ -10798,9 +10798,9 @@
     {
       "sourceId": "file:rus-49e474ae.ogg",
       "provenance": "swac-file:rus-49e474ae.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: Commons file page names a different speaker from the SWAC collection"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-49e5d454.ogg",
@@ -11127,9 +11127,9 @@
     {
       "sourceId": "file:rus-4c0194b7.ogg",
       "provenance": "swac-file:rus-4c0194b7.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-4c1043d3.ogg",
@@ -11519,9 +11519,9 @@
     {
       "sourceId": "file:rus-4ece028b.ogg",
       "provenance": "swac-file:rus-4ece028b.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: no single OpenRussian accented headword for this text"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-4eec167c.ogg",
@@ -11911,9 +11911,9 @@
     {
       "sourceId": "file:rus-51b15e3d.ogg",
       "provenance": "swac-file:rus-51b15e3d.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: no single OpenRussian accented headword for this text"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-51b72364.ogg",
@@ -13696,9 +13696,9 @@
     {
       "sourceId": "file:rus-5dde2110.ogg",
       "provenance": "swac-file:rus-5dde2110.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-5de8130c.ogg",
@@ -13990,9 +13990,9 @@
     {
       "sourceId": "file:rus-602c30ec.ogg",
       "provenance": "swac-file:rus-602c30ec.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-60575509.ogg",
@@ -14172,9 +14172,9 @@
     {
       "sourceId": "file:rus-6178a165.ogg",
       "provenance": "swac-file:rus-6178a165.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-618feed4.ogg",
@@ -14669,9 +14669,9 @@
     {
       "sourceId": "file:rus-648b6b1f.ogg",
       "provenance": "swac-file:rus-648b6b1f.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-648dd1b4.ogg",
@@ -17665,9 +17665,9 @@
     {
       "sourceId": "file:rus-7926c141.ogg",
       "provenance": "swac-file:rus-7926c141.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-792ded83.ogg",
@@ -19051,9 +19051,9 @@
     {
       "sourceId": "file:rus-829f252d.ogg",
       "provenance": "swac-file:rus-829f252d.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-82aa1fff.ogg",
@@ -19135,9 +19135,9 @@
     {
       "sourceId": "file:rus-831bbc21.ogg",
       "provenance": "swac-file:rus-831bbc21.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-8324782d.ogg",
@@ -21375,9 +21375,9 @@
     {
       "sourceId": "file:rus-92887970.ogg",
       "provenance": "swac-file:rus-92887970.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-9293c08c.ogg",
@@ -21690,9 +21690,9 @@
     {
       "sourceId": "file:rus-9457577b.ogg",
       "provenance": "swac-file:rus-9457577b.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-946975ae.ogg",
@@ -21991,9 +21991,9 @@
     {
       "sourceId": "file:rus-95cbfa40.ogg",
       "provenance": "swac-file:rus-95cbfa40.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-95d885e6.ogg",
@@ -22411,9 +22411,9 @@
     {
       "sourceId": "file:rus-98d9b606.ogg",
       "provenance": "swac-file:rus-98d9b606.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: Commons file page names a different speaker from the SWAC collection"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-98f17e72.ogg",
@@ -23055,9 +23055,9 @@
     {
       "sourceId": "file:rus-9d1b134c.ogg",
       "provenance": "swac-file:rus-9d1b134c.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: no single OpenRussian accented headword for this text"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-9d43e9b1.ogg",
@@ -24322,16 +24322,16 @@
     {
       "sourceId": "file:rus-a4cc83cb.ogg",
       "provenance": "swac-file:rus-a4cc83cb.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-a4e54aac.ogg",
       "provenance": "swac-file:rus-a4e54aac.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-a4f5e846.ogg",
@@ -24742,9 +24742,9 @@
     {
       "sourceId": "file:rus-a6e3703d.ogg",
       "provenance": "swac-file:rus-a6e3703d.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-a6e68992.ogg",
@@ -24777,9 +24777,9 @@
     {
       "sourceId": "file:rus-a724421c.ogg",
       "provenance": "swac-file:rus-a724421c.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-a7277d2a.ogg",
@@ -25162,9 +25162,9 @@
     {
       "sourceId": "file:rus-a97f6660.ogg",
       "provenance": "swac-file:rus-a97f6660.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-a985de17.ogg",
@@ -25288,9 +25288,9 @@
     {
       "sourceId": "file:rus-aa3d7148.ogg",
       "provenance": "swac-file:rus-aa3d7148.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-aa51b5c6.ogg",
@@ -28508,9 +28508,9 @@
     {
       "sourceId": "file:rus-bfa7fa7a.ogg",
       "provenance": "swac-file:rus-bfa7fa7a.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-bfb3d603.ogg",
@@ -30720,9 +30720,9 @@
     {
       "sourceId": "file:rus-ce8e1e02.ogg",
       "provenance": "swac-file:rus-ce8e1e02.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-ce91bc47.ogg",
@@ -31161,9 +31161,9 @@
     {
       "sourceId": "file:rus-d10d3b59.ogg",
       "provenance": "swac-file:rus-d10d3b59.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: OpenRussian frequency-list accented field did not equal the dictionary accented field"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-d10f6e21.ogg",
@@ -31588,9 +31588,9 @@
     {
       "sourceId": "file:rus-d3e1c9ec.ogg",
       "provenance": "swac-file:rus-d3e1c9ec.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: no single OpenRussian accented headword for this text"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-d4097d9c.ogg",
@@ -32575,9 +32575,9 @@
     {
       "sourceId": "file:rus-dae9417b.ogg",
       "provenance": "swac-file:rus-dae9417b.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-dafd9a3e.ogg",
@@ -32589,9 +32589,9 @@
     {
       "sourceId": "file:rus-db03af1f.ogg",
       "provenance": "swac-file:rus-db03af1f.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-db06c40f.ogg",
@@ -32946,9 +32946,9 @@
     {
       "sourceId": "file:rus-ddd0565e.ogg",
       "provenance": "swac-file:rus-ddd0565e.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: Commons file page names a different speaker from the SWAC collection"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-ddd1bf06.ogg",
@@ -33254,9 +33254,9 @@
     {
       "sourceId": "file:rus-dfec6e30.ogg",
       "provenance": "swac-file:rus-dfec6e30.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-dff2b5be.ogg",
@@ -35263,9 +35263,9 @@
     {
       "sourceId": "file:rus-ec6cf62c.ogg",
       "provenance": "swac-file:rus-ec6cf62c.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 2.0 FR",
-      "reason": "excluded: Commons file page names a different speaker from the SWAC collection"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 3.0 US",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-ec6dde75.ogg",
@@ -37531,9 +37531,9 @@
     {
       "sourceId": "file:rus-fcd18eff.ogg",
       "provenance": "swac-file:rus-fcd18eff.ogg",
-      "decision": "EXCLUDED",
-      "licenseName": "CC BY 3.0 US; CC BY 2.0 FR",
-      "reason": "excluded: listed in two collections whose README licenses differ and no per-file license was found"
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 2.0 FR",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     },
     {
       "sourceId": "file:rus-fcd2b870.ogg",
@@ -37937,9 +37937,184 @@
     {
       "sourceId": "file:rus-fffb90df.ogg",
       "provenance": "swac-file:rus-fffb90df.ogg",
-      "decision": "EXCLUDED",
+      "decision": "INCLUDED",
       "licenseName": "CC BY 3.0 US",
-      "reason": "excluded: not in the frequency-ranked top 1000 matched items"
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-7f86047c.ogg",
+      "provenance": "swac-file:rus-7f86047c.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-29cd30b3.ogg",
+      "provenance": "swac-file:rus-29cd30b3.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-88a6b8a8.ogg",
+      "provenance": "swac-file:rus-88a6b8a8.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-03e441f2.ogg",
+      "provenance": "swac-file:rus-03e441f2.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-9d6c7a88.ogg",
+      "provenance": "swac-file:rus-9d6c7a88.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-009ee61f.ogg",
+      "provenance": "swac-file:rus-009ee61f.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-43ae79d7.ogg",
+      "provenance": "swac-file:rus-43ae79d7.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-e5057218.ogg",
+      "provenance": "swac-file:rus-e5057218.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-378af25f.ogg",
+      "provenance": "swac-file:rus-378af25f.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-e26e7c93.ogg",
+      "provenance": "swac-file:rus-e26e7c93.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-2bbffe1e.ogg",
+      "provenance": "swac-file:rus-2bbffe1e.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-ad5b69c5.ogg",
+      "provenance": "swac-file:rus-ad5b69c5.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-6f77ae71.ogg",
+      "provenance": "swac-file:rus-6f77ae71.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-310e3795.ogg",
+      "provenance": "swac-file:rus-310e3795.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 3.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-0ecb6f76.ogg",
+      "provenance": "swac-file:rus-0ecb6f76.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-0a33fa2d.ogg",
+      "provenance": "swac-file:rus-0a33fa2d.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-990eddd2.ogg",
+      "provenance": "swac-file:rus-990eddd2.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-98b6f465.ogg",
+      "provenance": "swac-file:rus-98b6f465.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-b1da15bd.ogg",
+      "provenance": "swac-file:rus-b1da15bd.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-2010c3a2.ogg",
+      "provenance": "swac-file:rus-2010c3a2.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-92e38c28.ogg",
+      "provenance": "swac-file:rus-92e38c28.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-f3481c31.ogg",
+      "provenance": "swac-file:rus-f3481c31.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-904bf7e7.ogg",
+      "provenance": "swac-file:rus-904bf7e7.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC0 1.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-32ab79c0.ogg",
+      "provenance": "swac-file:rus-32ab79c0.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 4.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
+    },
+    {
+      "sourceId": "file:rus-64eb5378.ogg",
+      "provenance": "swac-file:rus-64eb5378.ogg",
+      "decision": "INCLUDED",
+      "licenseName": "CC BY-SA 3.0",
+      "reason": "included: T-AUDIO-2 phase 2 D107 AUTO-PASS owner-verified clip; license and attribution recorded in audit/listen-check/d107-auto-pass-evidence.json"
     }
   ]
 }

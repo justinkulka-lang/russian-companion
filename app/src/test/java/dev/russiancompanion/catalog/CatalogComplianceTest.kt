@@ -24,8 +24,12 @@ import java.io.File
 class CatalogComplianceTest {
     private val recognizedLicenses = mapOf(
         "CC BY-SA 4.0" to "https://creativecommons.org/licenses/by-sa/4.0/",
+        // T-AUDIO-2 phase 2: Lingua Libre / Commons AUTO-PASS licenses (D107 / D111a).
+        "CC BY-SA 3.0" to "https://creativecommons.org/licenses/by-sa/3.0/",
+        "CC BY 4.0" to "https://creativecommons.org/licenses/by/4.0/",
         "CC BY 3.0 US" to "http://creativecommons.org/licenses/by/3.0/us/",
         "CC BY 2.0 FR" to "http://creativecommons.org/licenses/by/2.0/fr/",
+        "CC0 1.0" to "https://creativecommons.org/publicdomain/zero/1.0/",
         "Public domain" to null,
     )
     private val approvedTreatment =
@@ -33,8 +37,11 @@ class CatalogComplianceTest {
     private val requiredAssetNotices = listOf(
         "app/src/main/assets/content/catalog-notice.txt",
         "app/src/main/assets/licenses/cc-by-sa-4.0.txt",
+        "app/src/main/assets/licenses/cc-by-sa-3.0.txt",
+        "app/src/main/assets/licenses/cc-by-4.0.txt",
         "app/src/main/assets/licenses/cc-by-3.0-us.html",
         "app/src/main/assets/licenses/cc-by-2.0-fr.html",
+        "app/src/main/assets/licenses/cc0-1.0.txt",
         "app/src/main/assets/licenses/public-domain-notice.txt",
         "app/src/main/assets/licenses/shtooka-readme-sakhno.txt",
         "app/src/main/assets/licenses/shtooka-readme-streit.txt",
@@ -54,11 +61,12 @@ class CatalogComplianceTest {
         val items = packageJson.getValue("items").jsonArray.map { it.jsonObject }
             .associateBy { it.getValue("audioModelId").jsonPrimitive.content }
 
-        assertEquals(5, document.sourceRecords.size)
-        assertEquals(1000, document.sourceTexts.size)
-        assertEquals(1000, document.assetRightsRecords.size)
-        assertEquals(1000, document.audioModels.size)
-        assertEquals(1000, items.size)
+        // T-AUDIO-2 phase 2: 1,000 Shtooka catalog rows + 73 D107 AUTO-PASS clips; 4 new Commons/Lingua Libre source rows.
+        assertEquals(9, document.sourceRecords.size)
+        assertEquals(1073, document.sourceTexts.size)
+        assertEquals(1073, document.assetRightsRecords.size)
+        assertEquals(1073, document.audioModels.size)
+        assertEquals(1073, items.size)
 
         document.audioModels.forEach { audio ->
             val source = sources.getValue(checkNotNull(audio.sourceRecordId))
@@ -209,8 +217,9 @@ class CatalogComplianceTest {
         assertEquals("ACTIVATED", regenerated.getValue("proposedConfirmation").jsonPrimitive.content)
         assertEquals(approvedTreatment, regenerated.getValue("catalogShareAlikeTreatment").jsonPrimitive.content)
         val coverage = regenerated.getValue("coverage").jsonObject
-        assertEquals(1000, coverage.getValue("audioModels").jsonPrimitive.content.toInt())
-        assertEquals(5, coverage.getValue("sourceRecords").jsonPrimitive.content.toInt())
+        // T-AUDIO-2 phase 2 coverage after catalog sync (73 AUTO-PASS clips + 4 source rows).
+        assertEquals(1073, coverage.getValue("audioModels").jsonPrimitive.content.toInt())
+        assertEquals(9, coverage.getValue("sourceRecords").jsonPrimitive.content.toInt())
         assertEquals(0, coverage.getValue("itemsWithIssues").jsonPrimitive.content.toInt())
         val seed = File(root, "app/src/main/assets/content/bundled-content.json").readText()
         assertTrue(seed.contains("\"shareAlikeConfirmation\": \"CONFIRMED\""))
@@ -254,8 +263,11 @@ class CatalogComplianceTest {
             "catalog/write_compliance_package.py",
             "catalog/compliance/CATALOG_NOTICE.md",
             "catalog/licenses/cc-by-sa-4.0.txt",
+            "catalog/licenses/cc-by-sa-3.0.txt",
+            "catalog/licenses/cc-by-4.0.txt",
             "catalog/licenses/cc-by-3.0-us.html",
             "catalog/licenses/cc-by-2.0-fr.html",
+            "catalog/licenses/cc0-1.0.txt",
             "catalog/licenses/public-domain-notice.txt",
             "catalog/licenses/shtooka-readme-sakhno.txt",
             "catalog/licenses/shtooka-readme-streit.txt",

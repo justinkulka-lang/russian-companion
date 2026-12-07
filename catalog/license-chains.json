@@ -202,8 +202,8 @@
     {
       "role": "package-index",
       "package": "rus-balm-voc-sakhno",
-      "path": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
-      "sha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d"
+      "path": "catalog/sources/rus-balm-voc-sakhno/packaged-index.tags.txt",
+      "sha256": "fd2eabf03f4a49058a7b7c4887eac28362636bf1dabf8d6ca0d8f66c3b30303b"
     },
     {
       "role": "acquisition-listing",
@@ -220,8 +220,8 @@
     {
       "role": "package-index",
       "package": "rus-balm-voc",
-      "path": "catalog/sources/rus-balm-voc/index.tags.txt",
-      "sha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8"
+      "path": "catalog/sources/rus-balm-voc/packaged-index.tags.txt",
+      "sha256": "49728e64cf6c36d9f435a7b3c689fa993ff56e84b6f55ca6e997dfc34a859bbb"
     },
     {
       "role": "acquisition-listing",
@@ -18730,6 +18730,1508 @@
         "filePageLicense": "CC BY 2.0 fr"
       },
       "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-009ee61f.ogg",
+      "sha256": "e43431b910cf3663917cd77070e88e923a00e7b6937efd6cf3f61c7da2835adc",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/LL-Q7737_%28rus%29-Infovarius-%D0%B6%D0%B5%CC%81%D0%BD%D1%89%D0%B8%D0%BD%D0%B0.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-же́нщина.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-03e441f2.ogg",
+      "sha256": "0cabf6030247c7c8415b1e1949c99d4f69142822717036e047f0388bcbf14bb4",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/LL-Q7737_%28rus%29-Cinemantique-%D0%BE%D0%BD%D0%B8.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Cinemantique; Recorder: Cinemantique — LL-Q7737 (rus)-Cinemantique-они.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-0693eca4.ogg",
+      "sha256": "31cf38bd59a0acb1340295814d2a09b960851643e9c55739acdb8286afdda471",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-0693eca4.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-0693eca4.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-071fd125.ogg",
+      "sha256": "503e3eee97d4e17105ab638bac7ad641e89b92ef84ca6482823c5a946824e870",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-071fd125.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-071fd125.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-0a33fa2d.ogg",
+      "sha256": "71af7c75a70e9e957aa827772c9a21ec30430660621c6262d2bf2982812ed0ae",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q7737_%28rus%29-Infovarius-%D0%B6%D0%B5%CC%81%D0%BD%D1%89%D0%B8%D0%BD%D1%8B.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-же́нщины.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-0c26be72.ogg",
+      "sha256": "1b2969604530b20bd2baa9a7b64802391d7d76216a42e8c1b7b018a9bab617a7",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-0c26be72.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-0c26be72.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-0d2f3890.ogg",
+      "sha256": "ac280b337a6a7d982a2b4aa462b1c824a60864939e6ce191057b4f9bb5316a6d",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-0d2f3890.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-0d2f3890.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-0ecb6f76.ogg",
+      "sha256": "db07f8f0e22b054a58d65c3b4f4fc37f044eb4a455763d46120463668f83f6a7",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/LL-Q7737_%28rus%29-Infovarius-%D0%B6%D0%B5%CC%81%D0%BD%D1%89%D0%B8%D0%BD.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-же́нщин.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-111b6f75.ogg",
+      "sha256": "977e15a721567fd1552b8c8d05d19c841e0722d0ee814e50dacbe1fe5626af36",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-111b6f75.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-111b6f75.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-13fc6021.ogg",
+      "sha256": "3a0368ee6cca5e04abe452661f9698e35cfc01d0387544ed7a7b6c779485e9aa",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-13fc6021.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-13fc6021.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-16179924.ogg",
+      "sha256": "a6f5aff6da4710630062440c7905f4e1a0ce3fc9fe7e199e8ef62aba1fee35ed",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-16179924.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-16179924.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-2010c3a2.ogg",
+      "sha256": "5752e4d92067ad17f759b0bec82b446c7e524e9117970504ecafa3ec3f123363",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LL-Q7737_%28rus%29-Infovarius-%D0%B4%D0%BE%D0%BC%D0%BE%D0%BC.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-домом.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-23dcab42.ogg",
+      "sha256": "a1a0c19fd93ca87d224d4faa52b1af5607a4691faedf187304198ec56cca9a44",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-23dcab42.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-23dcab42.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-29cd30b3.ogg",
+      "sha256": "516e08af66287016a981049ac5116a2128c45a360dc5a2fa6457206a06619ed4",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/LL-Q7737_%28rus%29-DoctorandusManhattan-%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: DoctorandusManhattan; Recorder: DoctorandusManhattan — LL-Q7737 (rus)-DoctorandusManhattan-молоко.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-2bbffe1e.ogg",
+      "sha256": "5b936199d3e60fd12d5cc1d109ceb9636b35e3a7908acdc6ba508f7ee3aceffe",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q7737_%28rus%29-DomesticFrog-%D0%B1%D1%80%D0%B0%D1%82%D1%8C%D1%8F.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: DomesticFrog; Recorder: DomesticFrog — LL-Q7737 (rus)-DomesticFrog-братья.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-2e0bd208.ogg",
+      "sha256": "5ee8d6cbc7dc8c567dce319bc52891fdf124fc278b54640534c797fc178a1d19",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-2e0bd208.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-2e0bd208.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-310e3795.ogg",
+      "sha256": "a9a3463c6b8420372864c874f6d04fdb07e37541e7d4a431c2eb66017344aad3",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ru-%D0%9E%D0%B4%D0%B8%D0%BD.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 3.0",
+        "filePageLicense": "CC BY-SA 3.0"
+      },
+      "attribution": "Myrkur — Ru-Один.ogg, Wikimedia Commons, CC BY-SA 3.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-32ab79c0.ogg",
+      "sha256": "e431e5a15afc7e81cbf4f311b954bc9028b1e7fdaf166ee344a32b31901a8240",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/LL-Q7737_%28rus%29-DoctorandusManhattan-%D0%B8%D0%B7%D0%B2%D0%B8%D0%BD%D0%B8%D1%82%D0%B5.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: DoctorandusManhattan; Recorder: DoctorandusManhattan — LL-Q7737 (rus)-DoctorandusManhattan-извините.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-359ebd8d.ogg",
+      "sha256": "bdd7c78e0f632bdff0438817a12b4075e651e212fdc2e71aa58f68a8ab5af252",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-359ebd8d.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-359ebd8d.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-35ffe219.ogg",
+      "sha256": "071a6fa75db969fadbb2ac6b8a1ce27e55929db70c6fc9d13a4c03a568a07741",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-35ffe219.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-35ffe219.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-37029949.ogg",
+      "sha256": "9a9951c3163dab331c4cc34474b881e5a5fd6c4b8ee7221b4a4a40a251ee69cb",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-37029949.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-37029949.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-378af25f.ogg",
+      "sha256": "378af25fa56381a58115acfad13df1d506352210b8e68ab4c5f93b5b056a669b",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Ru-%D0%BC%D0%B5%D0%BD%D1%8F.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Ivnadur — Ru-меня.ogg, Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-43001559.ogg",
+      "sha256": "166de93979462382a79950d059fd677b852e67a91477cfdd15c0e88d4c1b3aa7",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-43001559.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-43001559.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-43ae79d7.ogg",
+      "sha256": "b69c3c06d11d2f4c31c82b6ddc2b07d19be51912975204c035c50f5ae6a2c55a",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/LL-Q7737_%28rus%29-Infovarius-%D0%B6%D0%B5%CC%81%D0%BD%D1%89%D0%B8%D0%BD%D1%83.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-же́нщину.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-44e2b59d.ogg",
+      "sha256": "ace52c659ae1cb53a6bd19eef0738e441ccd750648e7f43e5dcd63ba4f02197b",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-44e2b59d.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-44e2b59d.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-47cb29b0.ogg",
+      "sha256": "9a446b6a2dfc9c43c4f63d6f1cb01c8dcf89d6198421f7f11d9544f2f69a3c06",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-47cb29b0.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-47cb29b0.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-49e474ae.ogg",
+      "sha256": "ec4996d1f44ebfec2b1a45a9424cb2688847a412a619ff3d49744c8246b78464",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-49e474ae.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-49e474ae.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-4c0194b7.ogg",
+      "sha256": "f050f4c398bb382d63f60022ea29ea0a83b72337a04adb956807d0f3fd9ab6e6",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-4c0194b7.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-4c0194b7.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-4ece028b.ogg",
+      "sha256": "d3c1ee11a80acd6a13683272ad0a8ea618df32c6fa90a210822e7274c18d1dd4",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-4ece028b.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-4ece028b.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-51b15e3d.ogg",
+      "sha256": "945889f4a95667317627919d76198e0c8bcf5e4a9bc87e3f2c37abef870b662d",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-51b15e3d.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-51b15e3d.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-5dde2110.ogg",
+      "sha256": "4e76f5e3e72afa3cc58ddb57ca0eee681e2d26d043d27fce33ed4727fbb6e885",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-5dde2110.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-5dde2110.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-602c30ec.ogg",
+      "sha256": "7026edeb43f813069c6a7a150777c22e4e0b892781f7904863840d47032b8dfc",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-602c30ec.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-602c30ec.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-6178a165.ogg",
+      "sha256": "721c4c0b52d1c9500cb0dcf0902382da64a50590a01c90d54e0ac3c8c37bd743",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-6178a165.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-6178a165.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-648b6b1f.ogg",
+      "sha256": "18fb3f21fb7e8600321319ac4c4601abcdd21d33962c141c00dcbbbb1d73f8ee",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-648b6b1f.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-648b6b1f.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-64eb5378.ogg",
+      "sha256": "f0801ba8247b7be197fcf3ae9bbc6eaba910112fa3747263890893a70c9977ad",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Ru-%D0%A1%D0%A8%D0%90.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 3.0",
+        "filePageLicense": "CC BY-SA 3.0"
+      },
+      "attribution": "Myrkur — Ru-США.ogg, Wikimedia Commons, CC BY-SA 3.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-6f77ae71.ogg",
+      "sha256": "b78042e78f0046b9519a956b84dd7c245a68bc357c4bd9fdcd109f33beaeab0f",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/LL-Q7737_%28rus%29-Infovarius-%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-человек.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-7926c141.ogg",
+      "sha256": "b1ddcb4fddf494d06b265513d4af103c86bc39d73f4044f894caf7e23cc356df",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-7926c141.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-7926c141.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-7f86047c.ogg",
+      "sha256": "3021680336a2dda740976f3aab17f98c0cb3972bb8decfb640991bf58988d4f8",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/LL-Q7737_%28rus%29-Reda_Kerbouche-%D0%BC%D0%B0%D0%BC%D0%B0.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Reda Kerbouche; Recorder: Reda Kerbouche — LL-Q7737 (rus)-Reda Kerbouche-мама.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-829f252d.ogg",
+      "sha256": "b54b007aebc0cac3c0d1800ad3a5d81fd4534fd5b78af42ecb8c206495a9f566",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-829f252d.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-829f252d.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-831bbc21.ogg",
+      "sha256": "b0c54a0fe42e19ea3421b1880f7b592d5190e793be6982436223b0d544365fa6",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-831bbc21.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-831bbc21.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-88a6b8a8.ogg",
+      "sha256": "438a6766afb3170a41a36cbb3fe2a4d773d9a39cbc0aa4fc19872fae039aedc1",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q7737_%28rus%29-Butko-%D1%81%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY 4.0",
+        "filePageLicense": "CC BY 4.0"
+      },
+      "attribution": "Speaker: Butko; Recorder: Butko — LL-Q7737 (rus)-Butko-спасибо.wav, Lingua Libre / Wikimedia Commons, CC BY 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-904bf7e7.ogg",
+      "sha256": "bc750f5b2d4cfe686b4b7d0d0cbfed16138313342e74d6810c2d30b2ab2ab5ff",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/LL-Q7737_%28rus%29-Sofia_Sycheva-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC0 1.0",
+        "filePageLicense": "CC0"
+      },
+      "attribution": "Speaker: Sofia Sycheva; Recorder: Sofia Sycheva — LL-Q7737 (rus)-Sofia Sycheva-красный.wav, Lingua Libre / Wikimedia Commons, CC0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-92887970.ogg",
+      "sha256": "901d7639732a249d92ea00dd2f02f56bfc51340683d97e973642c98b5caf6f09",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-92887970.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-92887970.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-92e38c28.ogg",
+      "sha256": "e67519b31b8bb820aa69ff2439454092f56b416b75a7e26ec9d051657fc928de",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/LL-Q7737_%28rus%29-DomesticFrog-%D0%B8%D0%BC.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: DomesticFrog; Recorder: DomesticFrog — LL-Q7737 (rus)-DomesticFrog-им.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-9457577b.ogg",
+      "sha256": "3f6ea732e22b6112362d8e892e0c44b33f1b5983526767c0bd09a3667530cfd6",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-9457577b.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-9457577b.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-95cbfa40.ogg",
+      "sha256": "8cf890fb34b074bea3b9df144e95f51a23a1637b25b6ec6fc8da077c98d9c115",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-95cbfa40.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-95cbfa40.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-98b6f465.ogg",
+      "sha256": "48c021929a010f772e2d2be00422e936e510fed4f0a3bedcb1c010df7df166c3",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q7737_%28rus%29-Infovarius-%D0%B4%D0%BE%D0%BC%D1%83.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-дому.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-98d9b606.ogg",
+      "sha256": "605d49a8bfb213e04cc20e2b28f2920f46461fe1d2210a8a9fd30c769e55ead5",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-98d9b606.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-98d9b606.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-990eddd2.ogg",
+      "sha256": "f45f1ce9a0b107089338a09e285a968b914f5ca0a88b062c547050aaa9d489b3",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/LL-Q7737_%28rus%29-Infovarius-%D0%B4%D0%BE%D0%BC%D0%B0%D1%85.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-домах.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-9d1b134c.ogg",
+      "sha256": "8589bbaf691d4c275acedbab3874165db05fc4054ff6196182636f63193fb6a6",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-9d1b134c.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-9d1b134c.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-9d6c7a88.ogg",
+      "sha256": "280ca70437d6d623349b8828b9ea05b5411d96f28a68de684c9ae575d34a57c0",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/LL-Q7737_%28rus%29-Cinemantique-%D0%B5%D0%B3%D0%BE.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Cinemantique; Recorder: Cinemantique — LL-Q7737 (rus)-Cinemantique-его.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-a4cc83cb.ogg",
+      "sha256": "8e7fdab11e4e9a5222860c87e6a719e0791a4ac3a253bce8c20a09977a63d369",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-a4cc83cb.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-a4cc83cb.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-a4e54aac.ogg",
+      "sha256": "089e5b88419afe6b3428a8214e39a84f1dfa376646925ce04596d3ac14f47df1",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-a4e54aac.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-a4e54aac.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-a6e3703d.ogg",
+      "sha256": "3f3befcd98c85ad304ed88d9267e5a03bb879e78e0dc5207250379ebe4c976e1",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-a6e3703d.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-a6e3703d.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-a724421c.ogg",
+      "sha256": "f5c0296def8db0de06b8c86ca31ed757976216871c5f14a2d042c88c15411aee",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-a724421c.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-a724421c.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-a97f6660.ogg",
+      "sha256": "539afdfea03135aed585c3e15a940b74a93ac4c90075e2df15e2cd15164b4c8b",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-a97f6660.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-a97f6660.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-aa3d7148.ogg",
+      "sha256": "3967949c3fcf1fe4d1fb2a3aa8389ce7a0b7861a5465e4919d61de7dbf03f18a",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-aa3d7148.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-aa3d7148.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-ad5b69c5.ogg",
+      "sha256": "c611d97ddd71373adfe703be4611d0716fd51fce04c5e61e20be19eb25f4a800",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LL-Q7737_%28rus%29-Infovarius-%D0%BB%D1%8E%D0%B4%D0%B8.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-люди.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-b1da15bd.ogg",
+      "sha256": "cdc9a617b81542aab8ce3d51c929895ce557ef1f10545c7ef9bfef7859d02a8e",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/LL-Q7737_%28rus%29-Infovarius-%D0%B4%D0%BE%D0%BC%D0%B5.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-доме.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-bfa7fa7a.ogg",
+      "sha256": "126f5b74818ebadb672e834239aa70772dcd34d9ee0fe009090ff4c25142d44a",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-bfa7fa7a.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-bfa7fa7a.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-ce8e1e02.ogg",
+      "sha256": "c7d000f31850f360a02467c84f1a69f07851bf303698ab3fd9f64b0e926901a8",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-ce8e1e02.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-ce8e1e02.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-d10d3b59.ogg",
+      "sha256": "4bbbc0e2a031258ad8c8f8e676b7030da1bf710b79576fb5c0b63ddb18f4e2bb",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-d10d3b59.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-d10d3b59.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-d3e1c9ec.ogg",
+      "sha256": "6667b11972c586fd2e38933c5f5b19072827ec2327a355271267198570d211a0",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-d3e1c9ec.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-d3e1c9ec.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-dae9417b.ogg",
+      "sha256": "b002065ba235a54a98315c2b7937a5d3a194afe68adf7b401cd2238d1b3cc2cc",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-dae9417b.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-dae9417b.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-db03af1f.ogg",
+      "sha256": "f094f41b3bad5995e8c989366de7dd51763eba46e5bbe7164c1a4bc76ab13212",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-db03af1f.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-db03af1f.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-ddd0565e.ogg",
+      "sha256": "27b390ea7073e9236bacae19362b15a440d0c0de21aacb7ea96116580e4febcf",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-ddd0565e.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-ddd0565e.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-dfec6e30.ogg",
+      "sha256": "fa17860ada09b0ef28555ee0f27e285442e0f8e5851da547688554d2d37f076b",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-dfec6e30.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-dfec6e30.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-e26e7c93.ogg",
+      "sha256": "421711f4bcccbe210b876585db2ff8f1ada161356184ca663d6365906f22eaa2",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/LL-Q7737_%28rus%29-DoctorandusManhattan-%D1%81%D0%B8%D0%BD%D0%B8%D0%B9.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: DoctorandusManhattan; Recorder: DoctorandusManhattan — LL-Q7737 (rus)-DoctorandusManhattan-синий.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-e5057218.ogg",
+      "sha256": "0cb3f2c1183ffce3a6bf47ce22ec6c7aa48e953c8f5994cc158428a0ef42cc03",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/LL-Q7737_%28rus%29-Cinemantique-%D0%B8%D1%85.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Cinemantique; Recorder: Cinemantique — LL-Q7737 (rus)-Cinemantique-их.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-ec6cf62c.ogg",
+      "sha256": "6320f1fd977b22ee227d451d8d417e8c9bdbcaffcd746f8e06b820deab7bc8ff",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-ec6cf62c.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-ec6cf62c.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-f3481c31.ogg",
+      "sha256": "d5054905f4d506c0b34126cc748e4968c491a643e5883ac65e88d6086b816533",
+      "acquisition": {
+        "host": "upload.wikimedia.org",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/LL-Q7737_%28rus%29-Infovarius-%D0%BC%D0%B0%D1%80%D1%82.wav"
+      },
+      "licenseAuthority": {
+        "kind": "commons-file-page",
+        "license": "CC BY-SA 4.0",
+        "filePageLicense": "CC BY-SA 4.0"
+      },
+      "attribution": "Speaker: Infovarius; Recorder: Infovarius — LL-Q7737 (rus)-Infovarius-март.wav, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-fcd18eff.ogg",
+      "sha256": "7f2de1fdacfcdbcb35447cb3f531097d3cbaaa7f922d8b7d85568cc4ff91e1aa",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc/ogg/rus-fcd18eff.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc",
+        "readmeSource": "catalog/sources/rus-balm-voc/readme.txt",
+        "readmeSha256": "e25cfcba685ff449316971fbab1454caa866999134c10f91ef9d0f5230f4d620",
+        "indexSource": "catalog/sources/rus-balm-voc/index.tags.txt",
+        "indexSha256": "fb1931578c5dc908a0d7123a03aa8a20198cccddb8762cd2b885ef2c7eb774d8",
+        "listingSource": "catalog/sources/rus-balm-voc/yojik-ogg-listing.html",
+        "listingSha256": "af8a7daf8e7b7aca5e8c79c21e6b2c1b459534c6b6a9ec0465e834fba9a73320",
+        "creators": "Streit Goula, Streit Eric, Vion Nicolas",
+        "indexAuthors": "Streit Gulnara, Streit Eric, Vion Nicolas",
+        "speaker": "Gulnara Streit",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/"
+      },
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion — rus-fcd18eff.ogg, Shtooka Project (rus-balm-voc; speaker: Gulnara Streit), CC BY 2.0 FR. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
+    },
+    {
+      "filename": "rus-fffb90df.ogg",
+      "sha256": "614ebfb9f16f56fd5762c6a798a43829c44e128dd04925dc6333a7046b87fe59",
+      "acquisition": {
+        "host": "fsi-languages.yojik.eu",
+        "url": "https://fsi-languages.yojik.eu/audiocollections/detailled/rus-balm-voc-sakhno/ogg/rus-fffb90df.ogg"
+      },
+      "licenseAuthority": {
+        "kind": "package-readme",
+        "package": "rus-balm-voc-sakhno",
+        "readmeSource": "catalog/sources/rus-balm-voc-sakhno/readme.txt",
+        "readmeSha256": "15f2cf2db9cbe4a185c56d515a42318742abc4413af4a4aed7e2008a1f05cd0a",
+        "indexSource": "catalog/sources/rus-balm-voc-sakhno/index.tags.txt",
+        "indexSha256": "2ebc7eaf1933794ffafc4b35c26f607af3ac03fbb59711c25bb531cc6c2a306d",
+        "listingSource": "catalog/sources/rus-balm-voc-sakhno/yojik-ogg-listing.html",
+        "listingSha256": "f613921b4fa363043d509a083dce32fdb2200b1d3d240bcb4673880d71a003d0",
+        "creators": "Sergueï Sakhno, Nicolas Vion",
+        "indexAuthors": "Sergueï Sakhno, Nicolas Vion",
+        "speaker": "Sergueï Sakhno",
+        "license": "CC BY 3.0 US",
+        "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/"
+      },
+      "attribution": "Sergueï Sakhno and Nicolas Vion — rus-fffb90df.ogg, Shtooka Project (rus-balm-voc-sakhno; speaker: Sergueï Sakhno), CC BY 3.0 US. Original audio. Stress-marked text from OpenRussian, CC BY-SA 4.0."
     }
   ]
 }

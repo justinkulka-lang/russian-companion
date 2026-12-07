@@ -40,7 +40,8 @@ class BundledContentRulesTest {
         assertEquals(PENGUIN_BEGINNER_ARC_LESSON_COUNT * 4, document.planDefinitions.size)
         assertEquals(PENGUIN_BEGINNER_ARC_LESSON_COUNT, document.gateDefinitions.size)
         assertTrue(document.optionalDrills.isEmpty())
-        assertEquals(1000, document.audioModels.size)
+        // T-AUDIO-2 phase 2: packaged catalog is 1,000 + 73 D107 AUTO-PASS clips.
+        assertEquals(1073, document.audioModels.size)
         assertTrue(document.sourceRecords.all { it.shareAlikeConfirmation == "CONFIRMED" })
         document.courseSegments.forEach { segment ->
             assertFalse(segment.lessonReference.contains("Penguin"))

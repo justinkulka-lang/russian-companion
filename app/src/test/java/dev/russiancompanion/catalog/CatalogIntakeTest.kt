@@ -195,7 +195,17 @@ class CatalogIntakeTest {
         assertEquals(seed.audioModels.size, seed.audioModels.map { it.localAudioReference }.toSet().size)
         assertEquals(seed.sourceTexts.size, textsById.size)
         assertEquals(seed.assetRightsRecords.size, rightsById.size)
-        val compatiblePageLicenses = setOf("CC BY 2.0 FR", "CC BY 3.0 US", "CC BY 3.0 FR", "Public domain")
+        // T-AUDIO-2 phase 2 adds Lingua Libre / Commons AUTO-PASS licenses already packaged under assets/licenses.
+        val compatiblePageLicenses = setOf(
+            "CC BY 2.0 FR",
+            "CC BY 3.0 US",
+            "CC BY 3.0 FR",
+            "CC BY 4.0",
+            "CC BY-SA 3.0",
+            "CC BY-SA 4.0",
+            "CC0 1.0",
+            "Public domain",
+        )
         seed.audioModels.forEach { audio ->
             val filename = audio.localAudioReference.removePrefix("audio/")
             assertEquals("audio/$filename", audio.localAudioReference)

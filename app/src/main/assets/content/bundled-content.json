@@ -2374,17 +2374,17 @@
       "licenseName": "CC BY-SA 4.0",
       "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
       "modificationStatus": "UNMODIFIED",
-      "shareAlikeTreatment": "CC BY-SA 4.0 applies to the packaged catalog data, selection, and arrangement for these clips. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
       "shareAlikeConfirmation": "CONFIRMED"
     },
     {
       "id": "lingua-libre-cc-by-sa-3.0",
       "provenance": "Lingua Libre / Wikimedia Commons Russian word recordings under CC BY-SA 3.0; course stress-marked text from OpenRussian where applicable.",
       "redistributionBasis": "Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
-      "licenseName": "CC BY-SA 3.0",
+      "licenseName": "CC BY-SA 3.0; CC BY-SA 4.0",
       "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
       "modificationStatus": "UNMODIFIED",
-      "shareAlikeTreatment": "CC BY-SA 3.0 applies to these audio bytes. Packaged catalog selection and arrangement for course text remain under CC BY-SA 4.0. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
       "shareAlikeConfirmation": "CONFIRMED"
     },
     {
@@ -2394,7 +2394,7 @@
       "licenseName": "CC BY 4.0; CC BY-SA 4.0",
       "attribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
       "modificationStatus": "UNMODIFIED",
-      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Audio bytes keep CC BY 4.0 and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
       "shareAlikeConfirmation": "CONFIRMED"
     },
     {
@@ -2404,7 +2404,7 @@
       "licenseName": "CC0 1.0; CC BY-SA 4.0",
       "attribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
       "modificationStatus": "UNMODIFIED",
-      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Audio bytes are CC0. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
       "shareAlikeConfirmation": "CONFIRMED"
     }
   ],
@@ -19486,7 +19486,7 @@
       "assetIdentifier": "rus-904bf7e7",
       "licenseStatus": "COMPATIBLE",
       "compatibilityDecision": "COMPATIBLE",
-      "attributionRequired": false,
+      "attributionRequired": true,
       "inclusionResult": "INCLUDED"
     },
     {

@@ -196,8 +196,9 @@ class DeviceAcceptancePackageTest {
         ).jsonObject
         assertEquals("WORKING_AUDIT_NOT_RETAINED", rollup.getValue("status").jsonPrimitive.content)
         assertEquals("NOT_EXECUTED", rollup.getValue("result").jsonPrimitive.content)
-        assertEquals(1000, File(root, "release/acceptance/audits/AT-008-rights-inventory.tsv").readLines().size - 1)
-        assertEquals(1000, File(root, "release/acceptance/audits/AT-010-audio-license-match.tsv").readLines().size - 1)
+        // T-AUDIO-2 phase 2: acceptance inventories track the full packaged audio set (1,000 + 73).
+        assertEquals(1073, File(root, "release/acceptance/audits/AT-008-rights-inventory.tsv").readLines().size - 1)
+        assertEquals(1073, File(root, "release/acceptance/audits/AT-010-audio-license-match.tsv").readLines().size - 1)
         assertTrue(File(root, "release/acceptance/audits/AT-010-source-decisions.tsv").readLines().size > 1000)
         val afterGate = File(root, "release/acceptance/audits/AT-009-after-activation-assembleRelease.txt").readText()
         assertTrue(afterGate.contains("AT-004 offline verification evidence is not retained."))
