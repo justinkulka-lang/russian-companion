@@ -82,7 +82,8 @@ class Unit21ReflexivePurposeInstructionTest {
         val unit = p.unit(21)!!
         val checks = unit.sessions.single { it.id == "u21-s-checks" }
         val required = unit.objectives.flatMap { it.checkItemIds }
-        assertEquals(21, required.size)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 21 -> 22 required checks after the object-reference dictation.
+        assertEquals(22, required.size)
         assertTrue(unit.sessions.filter { it.id != checks.id }.flatMap { it.steps }.none { it.kind == "CHECK" })
         assertTrue(required.all { id -> checks.steps.any { id in it.itemIds } })
         val order = unit.sessions.map { it.id }
@@ -90,13 +91,19 @@ class Unit21ReflexivePurposeInstructionTest {
         assertTrue(checks.steps.all { it.kind == "CHECK" })
         val (summaries, signals) = V2AssessmentDiagnostics.audit(p)
         val summary = summaries.single { it.unit == 21 }
-        assertEquals(listOf(21, 21, 15), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
+        // T-AUDIO-2 phase 2 (D110a) expectation change: [21, 21, 15] -> [22, 22, 16].
+        assertEquals(listOf(22, 22, 16), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
         assertEquals(emptyList<V2DesignSignal>(), signals.filter { it.unit == 21 && it.rule.startsWith("A2_2") })
         // Typed keys: the exact frozen text of their cited record, taught first, and no two spellings of one form.
         val typed = required.map { p.item(it)!! }.filter { it.isTypedResponse() }
-        assertEquals(15, typed.size)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 15 -> 16 typed checks.
+        assertEquals(16, typed.size)
         typed.forEach { assertEquals(it.id, emptyList<String>(), V2Validator.typedKeyCitationErrors(p, it)) }
-        assertEquals(15, typed.map { java.text.Normalizer.normalize(it.answer, java.text.Normalizer.Form.NFD).replace("\u0301", "").lowercase() }.distinct().size)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: distinct spellings stay 15; the dictation reuses the typed себя́ key
+        // (same pattern as Unit 5's dictation/typed pair).
+        assertEquals(15, typed.filter { it.kind != "TYPED_DICTATION" }.map {
+            java.text.Normalizer.normalize(it.answer, java.text.Normalizer.Form.NFD).replace("\u0301", "").lowercase()
+        }.distinct().size)
     }
 
     /** T18a-2 (CC021): each remediation repeats its session's teaching and carries every check's cue or key. */

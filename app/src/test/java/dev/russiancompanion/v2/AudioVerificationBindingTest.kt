@@ -18,8 +18,9 @@ import java.util.Base64
  * T-AUDIO-1 (owner decisions D35, D36d; owner ruling 2026-11-24 on first-letter case): the owner listen-checked all 34
  * EXISTING_CLIP_CANDIDATE clips and marked every one MATCH. Each block sheet (1-6) is current, its results file records the
  * D35 decision for every sheet clip among the 34 in the schema-1 export format, and the committed registry is exactly what
- * listenCheckRecords makes of those results. Sheet clips outside the 34 stay undecided (open). The 7 verified clips that no
- * letter, example or item shows are VERIFIED but unbound in the manifest.
+ * listenCheckRecords makes of those results. Sheet clips outside the decided set stay undecided (open).
+ * T-AUDIO-2 phase 2 (D110a): 73 D107 AUTO-PASS MATCH rows are appended (existing 34 D35 rows untouched). Verified-unbound
+ * clips are the 5 historical D35 rows plus 6 D107 rows with no eligible EXAMPLE/ITEM target.
  */
 class AudioVerificationBindingTest {
     private val root = listOf(File("."), File("..")).first { File(it, "app/src/main").isDirectory }.canonicalFile
@@ -30,6 +31,9 @@ class AudioVerificationBindingTest {
     private val ownerResults by lazy { owner.getValue("results").jsonArray.map { it.jsonObject } }
     private fun field(o: kotlinx.serialization.json.JsonObject, name: String) = o.getValue(name).jsonPrimitive.content
     private val d35At = "2026-11-23T21:22:00Z"
+    private val d107At = "2026-12-06T12:00:00Z"
+    // T-AUDIO-2 phase 2 (D110a): units that gained verified clips but have no exact frozen key for a dictation.
+    private val dictationDeferredUnits = setOf(7, 20, 22)
 
     @Test fun requiredDictationsUseOnlyTheirBoundOwnerVerifiedClipAndHiddenFrozenKey() {
         val registry = Json.decodeFromString<V2AudioVerificationRegistry>(
@@ -39,11 +43,20 @@ class AudioVerificationBindingTest {
         val audio = VerifiedWordAudio(registry, pack, catalog)
         val unitsWithClips = verifiedAudioByUnit(registry)
         val (summaries, signals) = V2AssessmentDiagnostics.audit(pack, unitsWithClips)
-        assertEquals(17, unitsWithClips.size)
+        // T-AUDIO-2 phase 2 (D110a): 17 -> 24 units carry at least one verified binding after the AUTO-PASS bundle.
+        assertEquals(24, unitsWithClips.size)
         val minimums = signals.filter { it.rule in setOf("A2_23_DICTATION_MINIMUM", "A2_23_TYPED_MINIMUM", "A2_23_CHECKED_MINIMUM") }
-        assertTrue(minimums.toString(), minimums.isEmpty())
+        // T-AUDIO-2 phase 2 (D110a) expectation change: A2_23_DICTATION_MINIMUM fires only for units 7, 20 and 22
+        // (verified clip, no exact frozen key). Typed/checked minima stay clear.
+        assertEquals(dictationDeferredUnits, minimums.filter { it.rule == "A2_23_DICTATION_MINIMUM" }.mapNotNull { it.unit }.toSet())
+        assertTrue(minimums.filter { it.rule != "A2_23_DICTATION_MINIMUM" }.toString(),
+            minimums.none { it.rule != "A2_23_DICTATION_MINIMUM" })
         val dictation = pack.items.filter { it.kind == "TYPED_DICTATION" }
-        assertEquals(unitsWithClips.size, dictation.size)
+        // T-AUDIO-2 phase 2 (D110a): 17 -> 21 required dictations (units 13, 18, 21, 25 gained one each).
+        assertEquals(21, dictation.size)
+        assertEquals(unitsWithClips.keys - dictationDeferredUnits, dictation.map { item ->
+            pack.units.single { unit -> unit.objectives.any { item.id in it.checkItemIds } }.number
+        }.toSet())
         for (item in dictation) {
             val unit = pack.units.single { unit -> unit.objectives.any { item.id in it.checkItemIds } }
             val allSteps = unit.sessions.flatMap { it.steps }
@@ -88,25 +101,39 @@ class AudioVerificationBindingTest {
     )
 
     /** Owner-verified clips no letter, example or item shows (manifest uses are teaching or reference text only). */
-    private val unbound = mapOf("rus-1267a652" to "A04-015", "rus-80cf7d55" to "A05-013",
+    private val unbound = mapOf(
+        "rus-1267a652" to "A04-015", "rus-80cf7d55" to "A05-013",
         // T18de (D52a, D66): A24-007 -> A24-005 for the same clip.
-        "rus-12eda911" to "A09-001", "rus-8a9989d5" to "A11-007", "rus-8e14f567" to "A24-005")
+        "rus-12eda911" to "A09-001", "rus-8a9989d5" to "A11-007", "rus-8e14f567" to "A24-005",
+        // T-AUDIO-2 phase 2 (D110a): six AUTO-PASS clips with no eligible EXAMPLE/ITEM target.
+        "rus-9457577b" to "A06-029", "rus-dfec6e30" to "A09-018", "rus-071fd125" to "A09-021",
+        "rus-fcd18eff" to "A09-022", "rus-92e38c28" to "A16-005", "rus-831bbc21" to "A18-015",
+    )
 
     @Test fun theThirtyFourOwnerResultsMatchTheBundledClipsAndTheManifest() {
         assertEquals(1, owner.getValue("schema").jsonPrimitive.int)
-        assertEquals(34, ownerResults.size)
-        assertEquals(34, ownerResults.map { field(it, "clipId") }.distinct().size)
+        // T-AUDIO-2 phase 2 (D110a): 34 D35 rows + 73 D107 AUTO-PASS rows (existing D35 rows untouched).
+        assertEquals(107, ownerResults.size)
+        assertEquals(107, ownerResults.map { field(it, "clipId") }.distinct().size)
         val byId = clips.associateBy { it.id }
         val manifest = File(root, "docs/audio/audio-manifest.csv").readLines()
+        val d35 = ownerResults.filter { field(it, "recordedAt") == d35At }
+        val d107 = ownerResults.filter { field(it, "recordedAt") == d107At }
+        assertEquals(34, d35.size)
+        assertEquals(73, d107.size)
         for (r in ownerResults) {
             val id = field(r, "clipId")
             assertEquals(id, sha256Hex(clipFile(assets, id).readBytes()), field(r, "clipSha256"))
             assertEquals(id, byId.getValue(id).text, field(r, "text"))
-            assertEquals(listOf("MATCH", "OWNER", d35At), listOf(field(r, "decision"), field(r, "verifier"), field(r, "recordedAt")))
+            assertEquals(listOf("MATCH", "OWNER"), listOf(field(r, "decision"), field(r, "verifier")))
+            assertTrue(id, field(r, "recordedAt") in setOf(d35At, d107At))
             // D52a: the manifestId is a locator only (binding is by clip ID and SHA-256, OwnerResultsBindByClipTest); it must still
             // point at the clip's current row, so a renumbering is caught and the locator updated.
             assertEquals(id, 1, manifest.count { it.startsWith(field(r, "manifestId") + ",") && it.contains(",$id,") })
         }
+        // Historical D35 rows keep their recordedAt; D107 rows use the phase-2 sign-off timestamp.
+        assertTrue(d35.all { field(it, "recordedAt") == d35At })
+        assertTrue(d107.all { field(it, "recordedAt") == d107At })
     }
 
     @Test fun everySheetIsCurrentAndItsResultsRecordTheD35DecisionsOnly() {
@@ -158,9 +185,9 @@ class AudioVerificationBindingTest {
             else assertTrue(record.targetId, decisionSheets[result].isNullOrEmpty())
         }
         assertEquals(emptyList<String>(), audioVerificationDefects(registry, pack, clips.associateBy { it.id }))
-        // T14-A1 (D82a): 27 -> 29 bound clips, 7 -> 5 verified without an eligible target.
+        // T-AUDIO-2 phase 2 (D110a): 29 -> 96 bound clips, 5 -> 11 verified without an eligible target.
         assertEquals(verified.keys - unbound.keys, registry.records.map { it.clipId }.toSet())
-        assertEquals(29, registry.records.map { it.clipId }.distinct().size)
+        assertEquals(96, registry.records.map { it.clipId }.distinct().size)
         assertTrue(registry.records.none { it.targetKind == "LETTER" })
     }
 
@@ -192,7 +219,8 @@ class AudioVerificationBindingTest {
             assertTrue(pronunciationTargets(pack, blank, audio).isEmpty())
             assertTrue(pronunciationTargets(pack, learner, null).isEmpty())
         }
-        assertEquals(17, dictations.distinct().size)
+        // T-AUDIO-2 phase 2 (D110a): 17 -> 21 listening-lab dictations.
+        assertEquals(21, dictations.distinct().size)
         assertTrue(models.isNotEmpty())
         val unitTwoSteps = pack.units.single { it.number == 2 }.sessions.flatMap { it.steps }.map { it.id }.toSet()
         val locked = referenceSearchLearner(2).copy(completedStepIds = unitTwoSteps)
@@ -243,25 +271,29 @@ class AudioVerificationBindingTest {
     }
 
     /**
-     * D48: the narrowed stress rule keeps every binding. All 27 bound clips are one-vowel words; 104 records bound before and
-     * 104 bind after, 25 of them to a target that differs from the clip's text only by a stress mark (до́м / дом).
+     * D48: the narrowed stress rule keeps every binding. Multi-vowel D107 clips must match stress exactly; one-vowel clips
+     * may still use the stress allowance.
      */
     @Test fun everyBindingSurvivesTheNarrowedStressRule() {
         val registry = Json.decodeFromString(V2AudioVerificationRegistry.serializer(), File(assets, "content/audio-verification.json").readText())
         // T18de (D52a, D66): 104 -> 105 target bindings when the owner-verified clip also binds to the typed particle.
         // T14-A1 (D82a): 105 -> 179 bindings with visible cues and dictation.
         // AF-2 / FS19: 179 -> 178 after removing the binding for the retired dictionary control.
-        assertEquals(178, registry.records.size)
+        // T-AUDIO-2 phase 2 (D110a): 178 -> 406 bindings after the AUTO-PASS bundle.
+        assertEquals(406, registry.records.size)
         assertEquals(emptyList<String>(), audioVerificationDefects(registry, pack, clips.associateBy { it.id }))
         val vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯ"
-        assertTrue(registry.records.map { it.text }.distinct().all { t -> stressFree(t).count { it in vowels } == 1 })
+        // T-AUDIO-2 phase 2 (D110a) expectation change: multi-vowel verified words are allowed; D48 still requires exact
+        // stress for those, which audioVerificationDefects already enforces above.
+        assertTrue(registry.records.map { it.text }.distinct().any { t -> stressFree(t).count { it in vowels } > 1 })
         val stressOnly = registry.records.count { r ->
             val targets = audioTargetTexts(pack, r.targetKind, r.targetId)!!
             targets.none { audioMatchKey(it) == audioMatchKey(r.text) && stressFree(it) == it } &&
                 targets.any { audioMatchKey(it) == audioMatchKey(r.text) }
         }
         // T14-A1 (D82a): 25 -> 44 matches use the one-vowel stress allowance.
-        assertEquals(44, stressOnly)
+        // T-AUDIO-2 phase 2 (D110a): 44 -> 205 after multi-unit AUTO-PASS bindings.
+        assertEquals(205, stressOnly)
     }
 
     @Test fun manifestStatusesFollowTheOwnerResultsAndTheRegistry() {
@@ -275,10 +307,14 @@ class AudioVerificationBindingTest {
             val row = rows.single { it[7] == field(r, "clipId") }
             val status = if (field(r, "clipId") in unbound) "VERIFIED" else "BOUND"
             assertEquals(row[0], status, row[6])
-            assertTrue(row[0], row[9].contains("owner listen-check MATCH (D35)"))
+            // T-AUDIO-2 phase 2 (D110a): D35 rows keep the historical note; D107 rows cite AUTO-PASS.
+            val note = row[9]
+            assertTrue(row[0], note.contains("owner listen-check MATCH (D35)") || note.contains("D107 AUTO-PASS"))
         }
         assertEquals(unbound.values.toSet(), rows.filter { it[6] == "VERIFIED" }.map { it[0] }.toSet())
-        assertEquals(29, rows.count { it[6] == "BOUND" })
+        // T-AUDIO-2 phase 2 (D110a): 29 -> 96 BOUND rows; 5 -> 11 VERIFIED-unbound.
+        assertEquals(96, rows.count { it[6] == "BOUND" })
+        assertEquals(11, rows.count { it[6] == "VERIFIED" })
         assertEquals(0, rows.count { it[6] == "EXISTING_CLIP_CANDIDATE" })
     }
 

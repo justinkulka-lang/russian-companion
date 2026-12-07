@@ -538,7 +538,8 @@ class Aud44CorrectionTest {
             // T17a: the shared ref-u1620-attribution notice (was a82a7ebf...). T17c: Unit 18 content (was 04147a35...).
             // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
             // T21-FIX (D90): a7659290 -> 02ab798a after the T21-FIX-B Unit 16-30 fixes.
-            18 to "02ab798a0568666d1e2790810ca58df45191ed280a3f6c29ece5562980c74ebb",
+            // T-AUDIO-2 phase 2 (D110a) expectation change: 02ab798a -> 6769dafc after the Unit 18 dictation.
+            18 to "6769dafcc1e13eecfdd3174c6d3162dca1e2a28f6fb83f48ad353c566d30b23a",
             // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
             // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
             // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.

@@ -77,7 +77,8 @@ class Units2630SourceIntakeTest {
         // AF-1b (D78a, FS15): 114c6675 -> 7c01891c for corrected content and shared attribution.
         // RA-FIX C (D87b): 7c01891c -> a7659290 because unit content binds the explicit-stress rule.
         // T21-FIX (D90): a7659290 -> 02ab798a after the T21-FIX-B Unit 16-30 fixes.
-        18 to "02ab798a0568666d1e2790810ca58df45191ed280a3f6c29ece5562980c74ebb",
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 02ab798a -> 6769dafc after the Unit 18 dictation.
+        18 to "6769dafcc1e13eecfdd3174c6d3162dca1e2a28f6fb83f48ad353c566d30b23a",
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 19 was fddd2ad0...).
         // T17a: the shared ref-u1620-attribution notice (was 0006fdf5...). T17d: Unit 19 content (was 26e89ab2...).
         // T-VAL-1b-2 (D80): cd6db68a -> 9c77d059 after the frozen bindings.
@@ -107,7 +108,8 @@ class Units2630SourceIntakeTest {
         // T21-FIX (D90) expectation change, Unit 21 content digest old -> new: 635a4b79 -> 1274d8ea (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
         // DELTA-FIX (D103) expectation change, Unit 21 content digest old -> new: 1274d8ea -> add3cee3.
-        21 to "add3cee3f99a37a78695aa060f5a0fb9a4dfdfd9e3ab61190ab51b222d8d6392", // T16c-n2: attribution notice / binder text (was bc4a91db...)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: add3cee3 -> 6341e3b4 after the Unit 21 dictation.
+        21 to "6341e3b4c446a3d081757b823571e0ab0dca7a489abec36a6a6dc18275aafd98", // T16c-n2: attribution notice / binder text (was bc4a91db...)
         // T16-n1 (D28c): attribution notices and Units 1-12 mapping notes changed (unit 22 was 3af10509...).
         // T17g expectation change, old -> new: 542de66c -> 78528098 (Unit 22 collective column wording (column lint)).
         // T18a-2 expectation change (owner decision D54g), old -> new: 78528098 -> dddf9c27 (the shared ref-u2125-attribution notice).
@@ -167,7 +169,8 @@ class Units2630SourceIntakeTest {
         // RA-FIX C (D87b): 723cd86f -> 83187d0a because unit content binds the explicit-stress rule.
         // T21-FIX (D90) expectation change, Unit 25 content digest old -> new: 83187d0a -> 80fd9729 (T21-FIX-B Group 3,
         // Units 21-30 text fixes).
-        25 to "80fd9729a6649d4e4823737cd464244b47f75758548498fb9b8c4f6b52a90646", // T16c-n2: attribution notice / binder text (was c8a946d6...)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 80fd9729 -> 39798465 after the Unit 25 dictation.
+        25 to "397984655a772cd43551062b8d255fca4af282140e9e81f25720a6a9834d14c1", // T16c-n2: attribution notice / binder text (was c8a946d6...)
         // T19a (D75a): Unit 26 was unpinned here. Bind the frozen postal-content revision.
         // T19a standard: 98467ebe -> eeca1f15 after the check session, typed checks and explanations.
         // T-VAL-1b-3 (D80): eeca1f15 -> ea4e0c6a after the frozen bindings.

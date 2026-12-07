@@ -387,12 +387,17 @@ internal val T21_FIX_B_REPLAY_UNITS = setOf(5, 7)
 internal const val DELTA_FIX_CURRICULUM_COMMIT = "b6a7f6c6285e66032094a5fa6140994647e65a01"
 internal val DELTA_FIX_UNITS = setOf(2, 5, 7, 9, 10, 12, 13, 16, 17, 21, 27, 28, 29, 30)
 
+// T-AUDIO-2 phase 2 (D110a, D94a): dictations and audio bindings for Units 13, 18, 21 and 25.
+internal const val T_AUDIO_2_PHASE2_CURRICULUM_COMMIT = "11363facc4b28c4d446d1c2dabcf933c50920ef7"
+internal val T_AUDIO_2_PHASE2_UNITS = setOf(13, 18, 21, 25)
+
 internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T15a also rewords the Units 6-10 attribution reference, so Units 7-10 bind to the same commit.
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in DELTA_FIX_UNITS) DELTA_FIX_CURRICULUM_COMMIT
+    if (unitNumber in T_AUDIO_2_PHASE2_UNITS) T_AUDIO_2_PHASE2_CURRICULUM_COMMIT
+    else if (unitNumber in DELTA_FIX_UNITS) DELTA_FIX_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_REPLAY_UNITS) T21_FIX_B_REPLAY_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_D100_UNITS) T21_FIX_B_D100_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_GROUP_3_UNITS) T21_FIX_B_GROUP_3_CURRICULUM_COMMIT

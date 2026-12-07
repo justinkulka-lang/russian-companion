@@ -32,7 +32,8 @@ class Unit13PresentReviewPersistenceTest {
                 assertTrue(ordinaryUnitRequirements(pack, pack.unit(13)!!, store.v2LearnerView()).allowed)
                 assertEquals(8, pack.unit(13)!!.advancement!!.minimumDistinctChecks)
                 // T16c: eleven typed checks join the nine closed checks (A2-23; was 9).
-                assertEquals(20, pack.unit(13)!!.sessions.flatMap { it.steps }.filter { it.kind == "CHECK" }.flatMap { it.itemIds }.distinct().size)
+                // T-AUDIO-2 phase 2 (D110a) expectation change: 20 -> 21 after the infinitive dictation check.
+                assertEquals(21, pack.unit(13)!!.sessions.flatMap { it.steps }.filter { it.kind == "CHECK" }.flatMap { it.itemIds }.distinct().size)
                 assertEquals(4, pack.unit(13)!!.sessions.flatMap { it.steps }.filter { it.kind == "GUIDED" }.flatMap { it.itemIds }.distinct().size)
                 assertEquals((1..12).toSet(), currentCompletedUnitNumbers(pack, store.v2LearnerView()))
                 val prerequisites = store.cumulativeReviewHistory().first

@@ -64,7 +64,10 @@ class OwnerResultsBindByClipTest {
 
     /** Row of [clip] in a manifest: (id, status, owner note present). */
     private fun rowOf(manifest: String, clip: String): Triple<String, String, Boolean> =
-        csvRows(manifest).drop(1).single { it[7] == clip }.let { Triple(it[0], it[6], it[9].contains("owner listen-check MATCH (D35)")) }
+        // T-AUDIO-2 phase 2 (D110a): D107 AUTO-PASS rows carry their own note; D35 rows keep the historical note.
+        csvRows(manifest).drop(1).single { it[7] == clip }.let {
+            Triple(it[0], it[6], it[9].contains("owner listen-check MATCH (D35)") || it[9].contains("D107 AUTO-PASS"))
+        }
 
     @Test fun theCommittedOwnerFileBuildsTheCommittedManifest() {
         assertEquals(committed, build(ownerFile.readText()))

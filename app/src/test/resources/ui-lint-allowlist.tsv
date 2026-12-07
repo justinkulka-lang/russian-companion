@@ -342,3 +342,11 @@ v2/notices/V2OfflineNotices.kt	units-6-10-curriculum-notice.txt	asset or file pa
 v2/notices/V2OfflineNotices.kt	units-26-30-curriculum-notice.txt	asset or file path
 v2/notices/V2OfflineNotices.kt	cc-by-sa-4.0.txt	asset or file path
 v2/notices/V2OfflineNotices.kt	app/src/main/assets/content/catalog-notice.txt	asset or file path
+v2/ui/V2Screens.kt	v2-attributions-sources-heading	Compose test tag (modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	license-group:$license	Compose Lazy list item key; not shown
+v2/ui/V2Screens.kt	v2-attributions-license-group	Compose test tag (modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-attributions-license-texts	Compose test tag (modifier.testTag / tag parameter); not shown
+v2/notices/V2OfflineNotices.kt	cc-by-4.0.txt	asset or file path
+v2/notices/V2OfflineNotices.kt	cc-by-sa-3.0.txt	asset or file path
+v2/notices/V2OfflineNotices.kt	cc0-1.0.txt	asset or file path
+v2/notices/V2OfflineNotices.kt	LICENSE_PROVENANCE_T_AUDIO_2.txt	asset or file path

@@ -494,6 +494,15 @@ class BackupLicenseTest {
         // AF-1b / FS15: the current notice describes packaged audio and catalog licenses.
         assertTrue(catalog.licenses.any { it.availability == "Packaged audio and catalog license information." })
         assertTrue(catalog.sources.any { it.attribution.contains("Badestrand/russian-dictionary contributors") })
+        // T-AUDIO-2 phase 2 (D111a): packaged CC BY 4.0, CC BY-SA 3.0, CC0 1.0 and provenance note.
+        assertTrue(catalog.licenses.any { it.name == "cc-by-4.0.txt" && it.body.isNotBlank() })
+        assertTrue(catalog.licenses.any { it.name == "cc-by-sa-3.0.txt" && it.body.isNotBlank() })
+        assertTrue(catalog.licenses.any { it.name == "cc0-1.0.txt" && it.body.isNotBlank() })
+        assertTrue(catalog.licenses.any { it.name == "LICENSE_PROVENANCE_T_AUDIO_2.txt" && it.body.isNotBlank() })
+        assertTrue(catalog.sources.any { it.id == "src-lingua-libre-cc-by-sa-4.0" })
+        assertTrue(catalog.sources.any { it.id == "src-wikimedia-commons-cc-by-4.0" })
+        assertTrue(catalog.sources.any { it.id == "src-wikimedia-commons-cc0-1.0" })
+        assertTrue(catalog.sources.any { it.id == "src-shtooka-audio-t-audio-2" })
     }
 
     @Test
@@ -518,6 +527,15 @@ class BackupLicenseTest {
         compose.onNodeWithText("Badestrand/russian-dictionary contributors", substring = true).assertIsDisplayed()
         compose.onNodeWithTag("v2-content").performScrollToNode(androidx.compose.ui.test.hasText("Creative Commons Corporation", substring = true))
         compose.onNodeWithText("Creative Commons Corporation", substring = true).assertIsDisplayed()
+        // T-AUDIO-2 phase 2: sources are grouped by license; new audio sources and license texts appear.
+        compose.onNodeWithTag("v2-content").performScrollToNode(androidx.compose.ui.test.hasTestTag("v2-attributions-sources-heading"))
+        compose.onNodeWithTag("v2-attributions-sources-heading").assertIsDisplayed()
+        compose.onNodeWithTag("v2-content").performScrollToNode(
+            androidx.compose.ui.test.hasText("Lingua Libre / Wikimedia Commons (CC BY-SA 4.0)", substring = false),
+        )
+        compose.onNodeWithText("Lingua Libre / Wikimedia Commons (CC BY-SA 4.0)", substring = false).assertIsDisplayed()
+        compose.onNodeWithTag("v2-content").performScrollToNode(androidx.compose.ui.test.hasTestTag("v2-attributions-license-texts"))
+        compose.onNodeWithTag("v2-attributions-license-texts").assertIsDisplayed()
         compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithTag("v2-settings-heading").assertIsDisplayed()
     }
