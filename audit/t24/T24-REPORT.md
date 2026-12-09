@@ -150,6 +150,44 @@ Failed tests (all `ComparisonFailure` expecting `artifact.status == NOT_RECORDED
 
 Cause: the first pass bound `candidate.json` `artifact` to `RECORDED` while those tests pin `NOT_RECORDED`. Follow-up: the bind is undone. `candidate.json` matches `origin/main`. The same six tests passed locally after the restore: 6 tests, 0 failures, 0 errors, 0 skipped.
 
+## Follow-up 2 (residual provenance, device script, release APK)
+
+Report time: 2026-12-09 14:05 America/Chicago (2026-12-09 20:05 UTC). Same branch. No app, content, test, audio, build-file, or `candidate.json` edits.
+
+### Residual provenance
+
+Read only `TypedKeyCitationTest` and the data it loads (`v2-curriculum.json` provenance records and `app/src/test/resources/typed-key-citations.tsv`). NFC on both sides. Stress (U+0301) compared separately. A blanked prompt that is not in the cited source is a real finding; that item was not checked further.
+
+| Item | Cited locator | Verbatim in cited source |
+|---|---|---|
+| `u21-i-type-nadela` | `prov-t18a2-u21-p221-ec75982a` / `src-wikibooks-russian-cc-by-sa` / `possessive:::А́нна наде́ла свои́ джи́нсы.  (Anna put on her own jeans.)` | Typed key `наде́ла` is in the source, same stress. Blanked prompt `А́нна ___ ___ джи́нсы.` is not. **REAL FINDING.** Stopped. |
+| `u21-i-type-svoi` | `prov-t18a2-u21-p220-6e312318` / `src-wikibooks-russian-cc-by-sa` / `possessive:::Бо́ря наде́л свои́ джи́нсы.  (Borya put on his own jeans.)` | Typed key `свои́` is in the source, same stress. Blanked prompt `Бо́ря ___ ___ джи́нсы.` is not. **REAL FINDING.** Stopped. |
+| `u18-i-type-kotoryi` | `prov-t17c-u18-q173-574a1c6a` / `src-wikibooks-russian-cc-by-sa` / `interrogative::The man who changed the world - '''Человек, который изменил мир'''` | Typed key `который` is in the source. Neither the key nor that word in the source carries U+0301. Blanked prompt `Человек, ___ изменил мир` is not. **REAL FINDING.** Stopped. |
+| Joined line `три́ста — 300. четы́реста — 400.` | No typed-key row for the line. Pack records the test loads: `prov-ex-u9-hundreds-2-ru` locator `numbers:300 три́ста`, source text `300 три́ста` (also the key of `u9-i-type-300`); `prov-ex-u9-hundreds-3-ru` locator `numbers:400 четы́реста`, source text `400 четы́реста` (no TSV row). | Neither source cell contains the line. Joining the two source cells with a space does not produce it. The line equals the two fact strings `три́ста — 300.` and `четы́реста — 400.` joined by one space. Those facts are not the source cells. **Composed. REAL FINDING.** Stopped. |
+
+### Device script
+
+`audit/t24/USER_TEST_SCRIPT.md` is the owner script taken from `DEVICE_ACCEPTANCE.md` and forms AT-001, AT-002, AT-004, AT-008, AT-009, AT-010, AT-020, AT-030, and AT-031. TalkBack, 200% font, and largest display size are not fields in that package, so they are not scored steps. AT-031 is not filled. Public release stays NOT_APPROVED.
+
+### Minified release APK
+
+The release build type sets `isMinifyEnabled = true` and `isShrinkResources = true` (R8 via `proguard-android-optimize.txt`). The documented task is `assembleRelease`. That task depends on `checkReleaseGate`. There is no `signingConfig` on the release type. The gate failed before compile, packaging, or signing, so no keystore was created and no APK exists.
+
+Command: `./gradlew assembleRelease --offline`. Result: exit 1 in 9s. `:app:checkReleaseGate` wrote `NOT_APPROVED`. Missing before a release APK can be produced, without editing build files:
+
+- Retained evidence for AT-001, AT-002, AT-004, AT-008, AT-009, AT-010, AT-020, AT-030, and AT-031
+- Frozen acceptance candidate
+- Required Penguin-aligned units installed
+- Qualified linguistic review recorded
+- Reviewer-approved Penguin edition mappings
+- Reviewer-mapped licensed audio for units 1–2
+
+No size, SHA-256, second clean build, `apksigner verify`, or `aapt dump badging` for a release APK. The debug APK from the earlier pass is unchanged: `/opt/cursor/artifacts/RussianCompanion-T24/app-debug.apk` and `SHA256.txt`, SHA-256 `a7bddf513435e25c019a77a2beea9776f6575388fe052ef0bc90e21ad40d357a`. There is no release APK to download.
+
+Prior PR head `9221100c91e48c531a01db92ebda1f5289dd4d3d`: run [48314819435](https://github.com/justinkulka-lang/russian-companion/actions/runs/48314819435), `verify` success, `verify-windows` skipped (push).
+
+Local scoped tests after these files, `./gradlew :app:testDebugUnitTest --offline` for `DeviceAcceptancePackageTest`, `AcceptanceBoundaryTest`, `ReleaseSourceDigestTest`, and `ProductOwnerAcceptanceBoundaryTest`: 27 tests, 0 failures, 0 errors, 1 skipped. BUILD SUCCESSFUL.
+
 ## Findings (numbered)
 
 1. **RESOLVED — Subject head CI.** `workflow_dispatch` run [48222937141](https://github.com/justinkulka-lang/russian-companion/actions/runs/48222937141), head `8f4b89e7f069a838c93dbb2aaa07cd659b731751`: `verify` success and `verify-windows` success. Check 0b **PASS**.
@@ -165,5 +203,5 @@ Cause: the first pass bound `candidate.json` `artifact` to `RECORDED` while thos
 ## Scope notes
 
 - No app/content/test/audio edits. Follow-up writes: this report, and `candidate.json` restored to `origin/main`. APK copies: `/opt/cursor/artifacts/RussianCompanion-T24/app-debug.apk` and `SHA256.txt`. Re-checked SHA-256 `a7bddf513435e25c019a77a2beea9776f6575388fe052ef0bc90e21ad40d357a`.
-- `USER_TEST_SCRIPT.md` from the queue row description was **not** authored in this verification pass (out of the Step 0–5 script given to the verifier).
+- Follow-up 2 adds `audit/t24/USER_TEST_SCRIPT.md` and this report section. `assembleRelease` stayed fail-closed. No release APK.
 - Fix-nothing rule observed.
