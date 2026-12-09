@@ -3,7 +3,7 @@
 Verifier: Codex (independent; did not author the subject).  
 Subject head: `8f4b89e7f069a838c93dbb2aaa07cd659b731751` (`origin/main` at freeze).  
 Branch: `codex/t24-verification`.  
-Report time: 2026-12-08 21:40 America/Chicago (2026-12-09 03:40 UTC).  
+Report time: 2026-12-09 07:40 America/Chicago (2026-12-09 13:40 UTC). Follow-up on the same branch.  
 Cutoff: 17:00 Central on 2026-12-09. No overnight runs. PR #79 / `codex/audio-phase2` not touched.
 
 ## CI on subject head
@@ -23,14 +23,14 @@ gh api ".../actions/runs?head_sha=8f4b89e7f069a838c93dbb2aaa07cd659b731751"
 | `verify-windows` on `8f4b89e7` | **NOT-RUN** | No run for this SHA. Manual-only (`workflow_dispatch`). Not dispatched by verifier. |
 | Nearest prior push on parent `8c4c3dde` | success (context only; not subject-head evidence) | Run `47701114269`; job `verify` `146245170691` success; job `verify-windows` `146245172228` **skipped**. |
 
-**Verdict:** subject head is **not CI-verified**. Do not treat this head as verified from Actions. Owner-reported laptop dispatch (~21:34 CT 2026-12-08) was not visible via API at freeze or at report time.
+**Verdict:** subject head **is CI-verified**. `workflow_dispatch` run [48222937141](https://github.com/justinkulka-lang/russian-companion/actions/runs/48222937141) on `main`, head `8f4b89e7f069a838c93dbb2aaa07cd659b731751`, finished with `verify` = success and `verify-windows` = success. Started 2026-12-08 21:42 America/Chicago (2026-12-09 03:42 UTC).
 
 ## Check matrix
 
 | # | Check | Result |
 |---|---|---|
 | 0 | Freeze `origin/main` == `8f4b89e7…` | **PASS** |
-| 0b | Push + verify-windows success on subject | **NOT-RUN** |
+| 0b | Push + verify-windows success on subject | **PASS** — run [48222937141](https://github.com/justinkulka-lang/russian-companion/actions/runs/48222937141); `verify` success, `verify-windows` success |
 | 1 | Acceptance package / APK command / binding mechanism read | **PASS** (`assembleDebug`; bind via `release/acceptance/candidate.json` `artifact`) |
 | 2a | 30 units; A2-23 counts + typed % (U1–2 exempt) | **PASS** (see table; no `A2_23_*` signals) |
 | 2b | A2-24 no key before check | **PASS** (4 `A2_24_KEY_EARLIER_IN_SEQUENCE` are D96c `SEQUENCE_EXEMPTIONS`; `enforcedPacketRules` empty per `T21CurriculumRulesReportTest`) |
@@ -39,9 +39,9 @@ gh api ".../actions/runs?head_sha=8f4b89e7f069a838c93dbb2aaa07cd659b731751"
 | 2e | Audio registry vs bundled `rus-*.ogg` | **PASS** (`AudioVerificationBindingTest` 7/0; `OwnerResultsBindByClipTest` 4/0) |
 | 2f | Offline claim (merged release manifest + deps) | **PASS** (see Offline) |
 | 2g | Licenses / credits vs bundled sources | **PASS** (`CatalogComplianceTest` 5/0; `CatalogIntakeTest` 8/0; `BundledContentRulesTest` 13/0; `ReleaseGateTest` 24/0) |
-| 2h | Frozen-source spot check (40 random Russian strings) | **FAIL** (11 mismatches; listed in findings) |
+| 2h | Frozen-source spot check | **PASS** (no source-text mismatch; see finding 2) |
 | 3 | Build test APK (`assembleDebug`) twice | **PASS** (identical SHA-256 both builds) |
-| 4 | Bind APK SHA-256 without freeze / approval change | **PASS** (`artifact.status=RECORDED`; `publicRelease=NOT_APPROVED`; `frozen=false`; `sourceCommit=null`; `sourceDigest` unchanged) |
+| 4 | APK SHA-256 recorded without binding `candidate.json` | **PASS** (hash in this report only; `artifact.status` restored to `NOT_RECORDED`) |
 | 5 | APK copy + install command for owner device | **PASS** (artifact paths below) |
 
 Diagnostic unit tests invoked (scoped; not full suite):  
@@ -128,8 +128,7 @@ Delivered copies:
 
 ## Binding
 
-Updated only `release/acceptance/candidate.json` `artifact` → `RECORDED` with the SHA-256/bytes above.  
-Left unchanged: `publicRelease=NOT_APPROVED`, `frozen=false`, `sourceCommit=null`, `sourceDigest`, preserved candidates, forms result states.
+The APK SHA-256 stays in this report only. `release/acceptance/candidate.json` on this branch is restored to the exact `origin/main` (`8f4b89e7`) bytes, so `artifact.status` is `NOT_RECORDED`. Binding that hash into `candidate.json` waits for the owner's freeze. Approval, `frozen`, `sourceCommit`, and `sourceDigest` were not changed.
 
 ## Draft PR CI (post-bind)
 
@@ -149,20 +148,22 @@ Failed tests (all `ComparisonFailure` expecting `artifact.status == NOT_RECORDED
 5. `OwnerGovernanceDecisionTest.historicalRecordsAndPremiumBlueprintStayUnchanged` (line 210)
 6. `ProductOwnerAcceptanceBoundaryTest.productOwnerAcceptanceCannotMasqueradeAsQualifiedReview` (line 42)
 
-Cause: T24 Step 4 bound `candidate.json` `artifact` to `RECORDED` while those tests still pin the pre-bind `NOT_RECORDED` state. Approval/`frozen`/`sourceCommit`/`sourceDigest` were not changed. **Fix-nothing:** verifier did not edit tests or unbind. Owner decision needed (update the six expectations for a recorded-but-unfrozen bind, or relocate the bind out of `candidate.json`).
+Cause: the first pass bound `candidate.json` `artifact` to `RECORDED` while those tests pin `NOT_RECORDED`. Follow-up: the bind is undone. `candidate.json` matches `origin/main`. The same six tests passed locally after the restore: 6 tests, 0 failures, 0 errors, 0 skipped.
 
 ## Findings (numbered)
 
-1. **HIGH — Subject head has no Actions verification.** No push run and no `verify-windows` run for `8f4b89e7`. Owner dispatch not visible via API. Do not mark the head CI-verified.
-2. **HIGH — Frozen-source spot check mismatches (11/40).** Seed `Random(24)`; predominantly Cyrillic strings from pack items/units; exact NFC substring search in `catalog/sources` (197 text files). Stopped per item on mismatch (no correction). Failures: `Передача начинается без четверти три.`; `лю́ди`; `челове́ку`; `сде́лай`; `три́ста — 300. четы́реста — 400.`; `отойти́`; `к полу́тора рубля́м`; `А́нна ___ ___ джи́нсы.`; `Д / д`; `окну́`; `де́лайте`.
-3. **HIGH — Draft PR CI failed after APK bind.** Run `48222674009` on `39989dff`: 6 failures, all asserting `NOT_RECORDED` against the T24 `RECORDED` artifact bind (listed above). Binding left approval unfrozen/`NOT_APPROVED`.
+1. **RESOLVED — Subject head CI.** `workflow_dispatch` run [48222937141](https://github.com/justinkulka-lang/russian-companion/actions/runs/48222937141), head `8f4b89e7f069a838c93dbb2aaa07cd659b731751`: `verify` success and `verify-windows` success. Check 0b **PASS**.
+2. **RESOLVED as a method error; no source-text mismatch.** The first 40-string search used exact NFC substrings of `catalog/sources` and did not follow provenance. Recheck uses frozen provenance the way `TypedKeyCitationTest` and `ContentChecksTest` do: `provenanceRecords` in `v2-curriculum.json`, `originalSourceText` or `sourceTextPool` via `originalSourceTextRef`, hash-checked, excluding content-audit and original-research synthesis. The cited line is read raw, with an OpenRussian stress apostrophe as U+0301, with Wikibooks bold and wiki labels unfolded, HTML stripped for markup selections, and Wiktionary templates unfolded. NFC on both sides. A second comparison strips U+0301 so a stress-only difference is separate from a different word.
+   - Prior 11: **8 VERIFIED-VIA-PROVENANCE**, **0 SOURCE-DIFFERS**, **0 SOURCE-DIFFERS-ONLY-IN-STRESS**, **3 NO-PROVENANCE-FOUND**. Verified records: `prov-ex-u17-quarter-hour-3-ru`, `prov-ex-or-u8-irregular-6`, `prov-t15c-u8-irregular-chelovek-sg-dat`, `prov-t16e-u15-v-61384c5f-imperative_sg`, `prov-t17e-u20-v-253c5fef-accented`, `prov-ex-u22-half-forms-3-ru`, `prov-t15c-u8-plural-okno-sg-dat`, `prov-t16e-u15-v-9e3fa427-imperative_pl`. No provenance for the exact display string: cloze prompt on `u21-i-type-nadela`, print-pair answer on `u2-i-print-д`, and the joined hundreds line (not one item). That line is two adjacent facts; the Russian words are frozen as `три́ста` (`prov-ex-u9-hundreds-2-ru`) and `четы́реста` (`prov-ex-u9-hundreds-3-ru`). Each letter of `Д / д` is frozen on its own (`prov-t19e-u30-letter-Д`, `prov-ex-u26-address-notation-1-ru-r2`). No item was corrected.
+   - New sample: seed 25, 200 Cyrillic item prompt/answer/option strings from a population of 842 (Cyrillic letters at least as many as Latin letters). **191 VERIFIED-VIA-PROVENANCE**, **0 SOURCE-DIFFERS**, **0 SOURCE-DIFFERS-ONLY-IN-STRESS**, **9 NO-PROVENANCE-FOUND**. The nine are print-pair or cloze display strings, not frozen citations: `u1-i-print-pair`, `u1-i-print-т`, `u1-i-print-о`, `u1-i-decode-pair`, `u2-i-print-ш`, `u2-i-print-ж`, `u2-i-print-б`, `u21-i-type-svoi`, `u18-i-type-kotoryi`. No `SOURCE-DIFFERS` item, so nothing was stopped mid-item.
+3. **RESOLVED — APK bind removed.** Run `48222674009` failed because `artifact.status` was `RECORDED`. `candidate.json` is restored to `origin/main`. The six `NOT_RECORDED` tests are the reason the bind stays off until freeze.
 4. **MEDIUM — Design report still `NEEDS_CORRECTION_OR_REVIEW`.** 295 review signals remain (e.g. `FEWER_THAN_THREE_OPTIONS` 156, `REMEDIATION_TRANSFER_OR_GAP` 38, `CUE_AS_DISTRACTOR` 35, six `A2_24_LABEL_OR_POSITION`). Not auto-fail of the scoped diagnostic *tests*, but content is not clean under the report verdict.
-5. **MEDIUM — Binding vs package/tests expectations.** Recording `artifact.status=RECORDED` from a **local** `assembleDebug` diverges from `DEVICE_ACCEPTANCE.md` wording that prefers the CI `acceptance-candidate-debug-apk` artifact and from tests that still expect `NOT_RECORDED`. Confirmed by finding 3.
+5. **RESOLVED — Binding vs package/tests expectations.** Unbound. The six tests pin `artifact.status=NOT_RECORDED`, so the hash is not written into `candidate.json`. `DEVICE_ACCEPTANCE.md` still prefers a CI `acceptance-candidate-debug-apk` artifact; engineering CI does not publish one (finding 6). The local hash remains in this report.
 6. **LOW — Engineering CI does not publish the acceptance debug APK.** `DeviceAcceptancePackageTest` asserts the current workflow must not contain `assembleDebug` / `acceptance-candidate-debug-apk` publishing. T24 therefore used the package’s `gradleTask` locally.
 7. **LOW — `A2_24_LABEL_OR_POSITION` review signals (6)** on Units 29–30 prompts; review-only, not structural exemptions.
 
 ## Scope notes
 
-- No app/content/test/audio edits. Writes: this report, candidate artifact binding, APK artifact copy.
+- No app/content/test/audio edits. Follow-up writes: this report, and `candidate.json` restored to `origin/main`. APK copies: `/opt/cursor/artifacts/RussianCompanion-T24/app-debug.apk` and `SHA256.txt`. Re-checked SHA-256 `a7bddf513435e25c019a77a2beea9776f6575388fe052ef0bc90e21ad40d357a`.
 - `USER_TEST_SCRIPT.md` from the queue row description was **not** authored in this verification pass (out of the Step 0–5 script given to the verifier).
 - Fix-nothing rule observed.
