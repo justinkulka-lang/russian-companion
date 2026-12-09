@@ -131,14 +131,35 @@ Delivered copies:
 Updated only `release/acceptance/candidate.json` `artifact` → `RECORDED` with the SHA-256/bytes above.  
 Left unchanged: `publicRelease=NOT_APPROVED`, `frozen=false`, `sourceCommit=null`, `sourceDigest`, preserved candidates, forms result states.
 
+## Draft PR CI (post-bind)
+
+| Field | Value |
+|---|---|
+| Draft PR | https://github.com/justinkulka-lang/russian-companion/pull/80 |
+| Push run on `39989dff` (report+bind commit) | **FAIL** — run `48222674009` |
+| Job `verify` | **FAIL** — `148026533761` (1609 tests, **6 failed**, 1 skipped) |
+| Job `verify-windows` | **skipped** (push; manual-only) |
+
+Failed tests (all `ComparisonFailure` expecting `artifact.status == NOT_RECORDED`):
+
+1. `DeviceAcceptancePackageTest.physicalDevicePackageStaysUnexecutedAndDoesNotApproveRelease` (line 113)
+2. `ReleaseSourceDigestTest.committedCandidateRecordsTheCurrentSourceDigestAndIdentity` (line 53)
+3. `Aud44CorrectionTest.reviewsMappingsAndReleaseStayUnsigned` (line 347)
+4. `Aud53CorrectionTest.governanceStaysUnapproved` (line 400)
+5. `OwnerGovernanceDecisionTest.historicalRecordsAndPremiumBlueprintStayUnchanged` (line 210)
+6. `ProductOwnerAcceptanceBoundaryTest.productOwnerAcceptanceCannotMasqueradeAsQualifiedReview` (line 42)
+
+Cause: T24 Step 4 bound `candidate.json` `artifact` to `RECORDED` while those tests still pin the pre-bind `NOT_RECORDED` state. Approval/`frozen`/`sourceCommit`/`sourceDigest` were not changed. **Fix-nothing:** verifier did not edit tests or unbind. Owner decision needed (update the six expectations for a recorded-but-unfrozen bind, or relocate the bind out of `candidate.json`).
+
 ## Findings (numbered)
 
 1. **HIGH — Subject head has no Actions verification.** No push run and no `verify-windows` run for `8f4b89e7`. Owner dispatch not visible via API. Do not mark the head CI-verified.
 2. **HIGH — Frozen-source spot check mismatches (11/40).** Seed `Random(24)`; predominantly Cyrillic strings from pack items/units; exact NFC substring search in `catalog/sources` (197 text files). Stopped per item on mismatch (no correction). Failures: `Передача начинается без четверти три.`; `лю́ди`; `челове́ку`; `сде́лай`; `три́ста — 300. четы́реста — 400.`; `отойти́`; `к полу́тора рубля́м`; `А́нна ___ ___ джи́нсы.`; `Д / д`; `окну́`; `де́лайте`.
-3. **MEDIUM — Design report still `NEEDS_CORRECTION_OR_REVIEW`.** 295 review signals remain (e.g. `FEWER_THAN_THREE_OPTIONS` 156, `REMEDIATION_TRANSFER_OR_GAP` 38, `CUE_AS_DISTRACTOR` 35, six `A2_24_LABEL_OR_POSITION`). Not auto-fail of the scoped diagnostic *tests*, but content is not clean under the report verdict.
-4. **MEDIUM — Binding vs package/tests expectations.** Recording `artifact.status=RECORDED` from a **local** `assembleDebug` diverges from `DEVICE_ACCEPTANCE.md` wording that prefers the CI `acceptance-candidate-debug-apk` artifact and from `DeviceAcceptancePackageTest` / `ReleaseSourceDigestTest` assertions that still expect `NOT_RECORDED`. Approval/frozen state were not changed. Follow-up needed if tests must track the T24 bind.
-5. **LOW — Engineering CI does not publish the acceptance debug APK.** `DeviceAcceptancePackageTest` asserts the current workflow must not contain `assembleDebug` / `acceptance-candidate-debug-apk` publishing. T24 therefore used the package’s `gradleTask` locally.
-6. **LOW — `A2_24_LABEL_OR_POSITION` review signals (6)** on Units 29–30 prompts; review-only, not structural exemptions.
+3. **HIGH — Draft PR CI failed after APK bind.** Run `48222674009` on `39989dff`: 6 failures, all asserting `NOT_RECORDED` against the T24 `RECORDED` artifact bind (listed above). Binding left approval unfrozen/`NOT_APPROVED`.
+4. **MEDIUM — Design report still `NEEDS_CORRECTION_OR_REVIEW`.** 295 review signals remain (e.g. `FEWER_THAN_THREE_OPTIONS` 156, `REMEDIATION_TRANSFER_OR_GAP` 38, `CUE_AS_DISTRACTOR` 35, six `A2_24_LABEL_OR_POSITION`). Not auto-fail of the scoped diagnostic *tests*, but content is not clean under the report verdict.
+5. **MEDIUM — Binding vs package/tests expectations.** Recording `artifact.status=RECORDED` from a **local** `assembleDebug` diverges from `DEVICE_ACCEPTANCE.md` wording that prefers the CI `acceptance-candidate-debug-apk` artifact and from tests that still expect `NOT_RECORDED`. Confirmed by finding 3.
+6. **LOW — Engineering CI does not publish the acceptance debug APK.** `DeviceAcceptancePackageTest` asserts the current workflow must not contain `assembleDebug` / `acceptance-candidate-debug-apk` publishing. T24 therefore used the package’s `gradleTask` locally.
+7. **LOW — `A2_24_LABEL_OR_POSITION` review signals (6)** on Units 29–30 prompts; review-only, not structural exemptions.
 
 ## Scope notes
 
