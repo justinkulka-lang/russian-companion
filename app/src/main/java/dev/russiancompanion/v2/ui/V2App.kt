@@ -122,7 +122,7 @@ internal fun V2StartupHost(
     when (phase) {
         V2PersistencePhase.LOADING -> {
             CompositionLocalProvider(LocalV2PersistenceStatus provides "Loading curriculum") {
-                V2LocalDataScreen(message = "The course pack is opening on this device.", onRetry = {})
+                V2LocalDataScreen(message = "The course pack is opening on this device.", onRetry = null)
             }
         }
         V2PersistencePhase.FAILED -> {

@@ -64,11 +64,38 @@ internal object V2PackLoader {
         return JsonObject((document - "sourceTextPool") + ("provenanceRecords" to expanded))
     }
 
+    /**
+     * SHA-256 of the packaged [ASSET] that passed [V2Validator] in CI. V2PackLoaderPinTest keeps it equal to the
+     * asset and checks that the asset validates, so any content change must re-pin it.
+     *
+     * Startup skips the full validator for this exact asset. On a phone the validator ran out of memory (its
+     * whole-pack canonical digest needs well over 256 MB) or took minutes on a debug build, which left the app on
+     * "Loading curriculum" (device finding, 12/09/2026). Any other bytes are still validated before use.
+     */
+    const val VALIDATED_ASSET_SHA256 = "28f29c4c01da5bbdddc2307b4fc8bb7f09d0cb4454cd4c179c5dfd10cfd8f088"
+
+    fun readAssetBytes(context: Context): ByteArray? {
+        return try {
+            context.assets.open(ASSET).use { it.readBytes() }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun sha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
     fun load(context: Context): V2CurriculumPack {
-        val raw = readAsset(context) ?: error("The v2 curriculum pack is missing")
-        val pack = parse(raw)
-        val validation = V2Validator.validate(pack)
-        if (!validation.ok) error(validation.errors.joinToString("; "))
+        val bytes = readAssetBytes(context) ?: error("The v2 curriculum pack is missing")
+        return loadBytes(bytes)
+    }
+
+    internal fun loadBytes(bytes: ByteArray, validated: String = VALIDATED_ASSET_SHA256): V2CurriculumPack {
+        val pack = parse(String(bytes, Charsets.UTF_8))
+        if (sha256(bytes) != validated) {
+            val validation = V2Validator.validate(pack)
+            if (!validation.ok) error(validation.errors.joinToString("; "))
+        }
         return pack
     }
 }

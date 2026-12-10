@@ -132,10 +132,12 @@ internal fun <T> rememberGoverned(
 }
 
 @Composable
-internal fun V2LocalDataScreen(message: String, onRetry: () -> Unit) {
+internal fun V2LocalDataScreen(message: String, onRetry: (() -> Unit)?) {
     V2Scaffold(title = "Local data", tab = null, onTab = {}, footer = {
-        androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
-            V2PrimaryButton("Retry", onRetry, tag = "v2-retry")
+        if (onRetry != null) {
+            androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
+                V2PrimaryButton("Retry", onRetry, tag = "v2-retry")
+            }
         }
     }) {
         Text(message, style = MaterialTheme.typography.bodyLarge)
