@@ -107,11 +107,11 @@ internal fun typedItemDefects(item: V2CheckItem): List<String> {
  * response and the key, so a correct answer is never marked wrong because of how a phone keyboard or handwriting input
  * encodes it. It only ever accepts more: every response the earlier v3 comparison accepted is still accepted, so saved
  * credit stays valid and the rule identity (typedResponseRuleDigest) is deliberately unchanged.
- *  - Unicode NFC (й typed as и + U+0306 becomes й); invisible characters (zero-width, soft hyphen, BOM) are removed.
+ *  - Unicode NFC (U+0438 + U+0306 becomes U+0439); invisible characters (zero-width, soft hyphen, BOM) are removed.
  *  - Any space character (no-break space, thin space, tab) counts as one ordinary space; runs collapse; ends are trimmed.
- *  - Case is ignored; ё counts as е; stress marks are compared separately (see scoreCheckedResponse).
+ *  - Case is ignored; U+0451 counts as U+0435; stress marks are compared separately (see scoreCheckedResponse).
  *  - Spaces before punctuation are dropped, and final . ! ? or … are ignored. Commas and other inner punctuation still count.
- *  - When the key is Cyrillic, Latin look-alike letters (a c e o p x y, A B C E H K M O P T X Y, and handwritten b for ь)
+ *  - When the key is Cyrillic, Latin look-alike letters (a c e o p x y, A B C E H K M O P T X Y, and handwritten b for U+044C)
  *    are read as the Cyrillic letters they look like.
  */
 internal fun lenientTypedForm(value: String, keepStress: Boolean = false, cyrillicKey: Boolean = true): String {
@@ -123,7 +123,7 @@ internal fun lenientTypedForm(value: String, keepStress: Boolean = false, cyrill
             when {
                 c.code in INVISIBLE_CODES -> Unit
                 c.code == 0x0301 -> if (keepStress) append(c)
-                c == '\u0401' || c == '\u0451' -> append('\u0435')
+                c.code == 0x0401 || c.code == 0x0451 -> append(0x0435.toChar())
                 Character.isWhitespace(c) || Character.isSpaceChar(c) -> append(' ')
                 cyrillicKey && c in LATIN_LOOKALIKES -> append(LATIN_LOOKALIKES.getValue(c))
                 else -> append(c.lowercaseChar())
@@ -136,11 +136,13 @@ internal fun lenientTypedForm(value: String, keepStress: Boolean = false, cyrill
 
 private val INVISIBLE_CODES = setOf(0x00AD, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF)
 
-private val LATIN_LOOKALIKES: Map<Char, Char> = mapOf(
-    'a' to 'а', 'c' to 'с', 'e' to 'е', 'o' to 'о', 'p' to 'р', 'x' to 'х', 'y' to 'у', 'b' to 'ь',
-    'A' to 'а', 'B' to 'в', 'C' to 'с', 'E' to 'е', 'H' to 'н', 'K' to 'к', 'M' to 'м', 'O' to 'о',
-    'P' to 'р', 'T' to 'т', 'X' to 'х', 'Y' to 'у',
-)
+/** Latin letter to the Cyrillic letter it looks like (code points, so no Russian literal sits in source). */
+private val LATIN_LOOKALIKES: Map<Char, Char> = mapOf<Char, Int>(
+    'a' to 0x0430, 'c' to 0x0441, 'e' to 0x0435, 'o' to 0x043E, 'p' to 0x0440, 'x' to 0x0445,
+    'y' to 0x0443, 'b' to 0x044C, 'A' to 0x0430, 'B' to 0x0432, 'C' to 0x0441, 'E' to 0x0435,
+    'H' to 0x043D, 'K' to 0x043A, 'M' to 0x043C, 'O' to 0x043E, 'P' to 0x0440, 'T' to 0x0442,
+    'X' to 0x0445, 'Y' to 0x0443,
+).mapValues { it.value.toChar() }
 
 private fun hasCyrillic(text: String): Boolean = text.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC }
 
@@ -148,7 +150,7 @@ private fun hasCyrillic(text: String): Boolean = text.any { Character.UnicodeBlo
 internal fun responseHasLatinLetters(item: V2CheckItem, response: String): Boolean =
     item.typedAnswerKey?.acceptedAnswers?.any(::hasCyrillic) == true && response.any { it in 'a'..'z' || it in 'A'..'Z' }
 
-/** For a one-letter key, "Йй", "Й й" or "Й/й" (both print cases of the same letter) also count. */
+/** For a one-letter key, both print cases of the same letter (capital and small, with or without a space or slash) also count. */
 private fun singleLetterCasePair(response: String, key: String): Boolean {
     if (key.length != 1 || !key[0].isLetter()) return false
     val letters = response.filterNot { it == ' ' || it == '/' || it == ',' || it == '-' }

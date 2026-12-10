@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher emblem: a gold Cyrillic Я in a gold ring with a star. Drawn from plain paths (no font). Inside the 66dp safe zone. -->
+<!-- Launcher emblem: a gold Cyrillic letter Ya (U+042F) in a gold ring with a star. Drawn from plain paths (no font). Inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
