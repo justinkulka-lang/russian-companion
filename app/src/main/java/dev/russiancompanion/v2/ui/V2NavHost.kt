@@ -41,6 +41,7 @@ internal fun V2NavHost(
     onAdvance: (Int) -> Unit,
     onResumeAt: (String, Int) -> Unit,
     onTransliteration: (Boolean) -> Unit,
+    onSetCurrentUnit: (Int) -> Unit = {},
     backup: V2BackupCoordinator,
     recordedAt: () -> String,
     writesBusy: Boolean,
@@ -131,6 +132,10 @@ internal fun V2NavHost(
                 onOpenCumulativeReview = { navController.navigate(V2CumulativeReviewRoute(number)) },
                 onOpenUnitTest = { navController.navigate(V2UnitTestRoute(number)) },
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
+                onOpenStep = { sessionId, stepIndex ->
+                    onResumeAt(sessionId, stepIndex)
+                    navController.navigate(V2SessionRoute(sessionId, stepIndex))
+                },
             )
         }
         composable<V2UnitTestRoute> { entry ->
@@ -305,6 +310,9 @@ internal fun V2NavHost(
                 onAppearance = onAppearance,
                 onTransliteration = onTransliteration,
                 onAttributions = { navController.navigate(V2AttributionsRoute) },
+                pack = state.pack,
+                currentUnit = learner?.currentUnitNumber ?: 1,
+                onSetCurrentUnit = onSetCurrentUnit,
             )
         }
         composable<V2BackupRoute> {

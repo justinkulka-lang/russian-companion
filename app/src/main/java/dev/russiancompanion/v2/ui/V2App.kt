@@ -489,6 +489,29 @@ internal fun V2App(
                         }
                         Unit
                     },
+                    onSetCurrentUnit = { number ->
+                        val epoch = store.learnerMutationEpoch()
+                        writes.submit("current-unit") {
+                            val (sessionId, digest) = withContext(Dispatchers.Default) {
+                                V2PackIdentityIndex.warm(pack)
+                                val sessionId = pack.unit(number)?.sessions?.firstOrNull()?.id
+                                sessionId to sessionId?.let { resumePositionDigest(pack, it, 0) }.orEmpty()
+                            }
+                            withCapturedLearnerEpoch(epoch) {
+                                val profile = api.profile()
+                                api.saveProfile(profile.copy(
+                                    currentUnitNumber = number,
+                                    // Placement by the learner's own choice: earlier units count as skipped, never completed.
+                                    startingPoint = if (number > 1) V2StartingPoint.RESUME_FROM_BOOK.name else profile.startingPoint,
+                                    currentSessionId = sessionId,
+                                    currentStepIndex = 0,
+                                    resumeContentDigest = digest,
+                                    resumeIdentitySchema = if (digest.isEmpty()) 0 else GOVERNED_IDENTITY_SCHEMA,
+                                ))
+                            }
+                        }
+                        Unit
+                    },
                     onTransliteration = { enabled ->
                         val epoch = store.learnerMutationEpoch()
                         writes.submit("transliteration") {

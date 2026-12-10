@@ -462,3 +462,26 @@ internal fun searchCurriculum(
         }
     }
 }
+
+/** One gating recognition question the learner has not yet answered correctly, and where it is taught. */
+internal data class V2MissingCheck(val item: V2CheckItem, val objective: V2Objective, val session: V2Session?, val stepIndex: Int)
+
+/**
+ * Names the exact questions behind each unmet "Demonstrate every check for ..." requirement, in lesson order. Display only:
+ * it reads the same credit as objectiveState and changes nothing about what advancement requires.
+ */
+internal fun missingRecognitionChecks(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<V2MissingCheck> {
+    val rule = unit.advancement ?: return emptyList()
+    if (!rule.requireAppChecks) return emptyList()
+    val credit = creditItemIds(pack, learner)
+    return unit.objectives.filter { it.kind == "RECOGNITION" && it.gating }
+        .filter { objectiveState(it, learner, pack) != V2ObjectiveState.DEMONSTRATED_IN_APP_CHECKS }
+        .flatMap { objective ->
+            pack.items.filter { it.objectiveId == objective.id && it.id !in credit }.map { item ->
+                val located = unit.sessions.firstNotNullOfOrNull { session ->
+                    session.steps.indexOfFirst { item.id in it.itemIds }.takeIf { it >= 0 }?.let { session to it }
+                }
+                V2MissingCheck(item, objective, located?.first, located?.second ?: -1)
+            }
+        }
+}

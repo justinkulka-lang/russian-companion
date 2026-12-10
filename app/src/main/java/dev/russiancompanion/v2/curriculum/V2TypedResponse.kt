@@ -102,6 +102,59 @@ internal fun typedItemDefects(item: V2CheckItem): List<String> {
     return errors
 }
 
+/**
+ * Owner-directed leniency (12/10/2026, Unit 1 test fix). Typed answers are compared after this normalization on BOTH the
+ * response and the key, so a correct answer is never marked wrong because of how a phone keyboard or handwriting input
+ * encodes it. It only ever accepts more: every response the earlier v3 comparison accepted is still accepted, so saved
+ * credit stays valid and the rule identity (typedResponseRuleDigest) is deliberately unchanged.
+ *  - Unicode NFC (й typed as и + U+0306 becomes й); invisible characters (zero-width, soft hyphen, BOM) are removed.
+ *  - Any space character (no-break space, thin space, tab) counts as one ordinary space; runs collapse; ends are trimmed.
+ *  - Case is ignored; ё counts as е; stress marks are compared separately (see scoreCheckedResponse).
+ *  - Spaces before punctuation are dropped, and final . ! ? or … are ignored. Commas and other inner punctuation still count.
+ *  - When the key is Cyrillic, Latin look-alike letters (a c e o p x y, A B C E H K M O P T X Y, and handwritten b for ь)
+ *    are read as the Cyrillic letters they look like.
+ */
+internal fun lenientTypedForm(value: String, keepStress: Boolean = false, cyrillicKey: Boolean = true): String {
+    val decomposed = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFD)
+    val composed = java.text.Normalizer.normalize(
+        if (keepStress) decomposed else decomposed.replace("\u0301", ""), java.text.Normalizer.Form.NFC)
+    val text = buildString {
+        composed.forEach { c ->
+            when {
+                c.code in INVISIBLE_CODES -> Unit
+                c.code == 0x0301 -> if (keepStress) append(c)
+                c == '\u0401' || c == '\u0451' -> append('\u0435')
+                Character.isWhitespace(c) || Character.isSpaceChar(c) -> append(' ')
+                cyrillicKey && c in LATIN_LOOKALIKES -> append(LATIN_LOOKALIKES.getValue(c))
+                else -> append(c.lowercaseChar())
+            }
+        }
+    }
+    return text.replace(Regex(" +"), " ").replace(Regex(" ([,.!?;:…])"), "$1").trim()
+        .replace(Regex("[.!?…]+$"), "").trim()
+}
+
+private val INVISIBLE_CODES = setOf(0x00AD, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF)
+
+private val LATIN_LOOKALIKES: Map<Char, Char> = mapOf(
+    'a' to 'а', 'c' to 'с', 'e' to 'е', 'o' to 'о', 'p' to 'р', 'x' to 'х', 'y' to 'у', 'b' to 'ь',
+    'A' to 'а', 'B' to 'в', 'C' to 'с', 'E' to 'е', 'H' to 'н', 'K' to 'к', 'M' to 'м', 'O' to 'о',
+    'P' to 'р', 'T' to 'т', 'X' to 'х', 'Y' to 'у',
+)
+
+private fun hasCyrillic(text: String): Boolean = text.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC }
+
+/** True when the response contains Latin letters while the key is Cyrillic; shown as a keyboard hint, never as a grade. */
+internal fun responseHasLatinLetters(item: V2CheckItem, response: String): Boolean =
+    item.typedAnswerKey?.acceptedAnswers?.any(::hasCyrillic) == true && response.any { it in 'a'..'z' || it in 'A'..'Z' }
+
+/** For a one-letter key, "Йй", "Й й" or "Й/й" (both print cases of the same letter) also count. */
+private fun singleLetterCasePair(response: String, key: String): Boolean {
+    if (key.length != 1 || !key[0].isLetter()) return false
+    val letters = response.filterNot { it == ' ' || it == '/' || it == ',' || it == '-' }
+    return letters.length in 1..2 && letters.all { it == key[0] }
+}
+
 /** Null means unavailable/invalid input; false is a valid submitted wrong answer. */
 internal fun scoreCheckedResponse(item: V2CheckItem, response: String): Boolean? {
     if (response.isBlank() || item.kind !in CLOSED_ITEM_KINDS) return null
@@ -110,13 +163,19 @@ internal fun scoreCheckedResponse(item: V2CheckItem, response: String): Boolean?
         return response == item.answer
     }
     if (typedItemDefects(item).isNotEmpty()) return null
-    val input = response.trim()
-    val plain = normalizeTypedResponse(input)
-    val matchingSpelling = item.typedAnswerKey!!.acceptedAnswers.filter { normalizeTypedResponse(it) == plain }
+    val keys = item.typedAnswerKey!!.acceptedAnswers
+    val cyrillic = keys.any(::hasCyrillic)
+    val input = java.text.Normalizer.normalize(response, java.text.Normalizer.Form.NFC).trim()
+    if (lenientTypedForm(input, cyrillicKey = cyrillic).isBlank()) return null
+    val plain = lenientTypedForm(input, cyrillicKey = cyrillic)
+    val matchingSpelling = keys.filter { key ->
+        val k = lenientTypedForm(key, cyrillicKey = cyrillic)
+        k == plain || singleLetterCasePair(plain, k)
+    }
     if ('\u0301' !in input) return matchingSpelling.isNotEmpty()
     val markedKeys = matchingSpelling.filter { '\u0301' in it }
     // A source that supplies only the unmarked spelling establishes no particular stress.
     if (markedKeys.isEmpty()) return matchingSpelling.isNotEmpty()
-    val marked = normalizeTypedResponse(input, keepStress = true)
-    return markedKeys.any { normalizeTypedResponse(it, keepStress = true) == marked }
+    val marked = lenientTypedForm(input, keepStress = true, cyrillicKey = cyrillic)
+    return markedKeys.any { lenientTypedForm(it, keepStress = true, cyrillicKey = cyrillic) == marked }
 }

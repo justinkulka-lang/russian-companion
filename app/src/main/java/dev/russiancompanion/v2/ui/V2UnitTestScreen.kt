@@ -36,6 +36,8 @@ internal fun V2UnitCourseworkSection(pack: V2CurriculumPack, learner: V2LearnerV
         V2LearnerText("Optional tutor task: bring ${task.bring}", modifier = Modifier.semantics { testTag = "v2-tutor-task" })
     }
     Text("Unit test", style = MaterialTheme.typography.titleMedium)
+    Text("The unit test is a self-check. Passing it does not advance the unit.",
+        modifier = Modifier.semantics { testTag = "v2-unit-test-not-advancement" })
     val plan = unitTestPlan(pack, unit)
     if (plan == null) {
         Text(unitTestUnavailableReason(pack, unit) ?: "Unit test not yet available.",
@@ -87,6 +89,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
                 val last = attempts.filter { it.submittedOrder > 0 }.maxByOrNull { it.submittedOrder }
                 if (last != null) {
                     Text(unitTestResult(last), modifier = Modifier.semantics { testTag = "v2-unit-test-result" })
+                    V2UnitTestReview(pack, last)
                     if (!last.passed) {
                         Text("Review these objectives, then retake the test.")
                         unitTestRemediation(pack, last).forEach { (objective, step) ->
@@ -111,9 +114,24 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
                 V2TestTypedAnswer(index, saved, draft, answerable, { drafts = drafts + (index to it) }) { value ->
                     onAnswer(open.id, index, value)
                 }
-            } else unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
-                V2SecondaryButton(if (option == saved) "Selected: $option" else option, { onAnswer(open.id, index, option) },
-                    enabled = answerable, tag = "v2-test-option-$index-$option")
+            } else {
+                // Two steps: a tap only selects; "Save answer" makes it final, so a slip of the finger is never graded.
+                val chosen = saved ?: drafts[index]
+                unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
+                    V2SecondaryButton(
+                        when {
+                            option == saved -> "Saved: $option"
+                            option == chosen -> "Selected: $option"
+                            else -> option
+                        },
+                        { drafts = drafts + (index to option) },
+                        enabled = answerable, tag = "v2-test-option-$index-$option")
+                }
+                if (saved == null) {
+                    V2PrimaryButton(if (chosen == null) "Pick an answer, then save" else "Save answer: $chosen",
+                        { chosen?.let { onAnswer(open.id, index, it) } },
+                        enabled = answerable && chosen != null, tag = "v2-test-choice-save-$index")
+                }
             }
             if (saved != null) Text("Answer saved. Saved answers cannot be changed.", modifier = Modifier.semantics { testTag = "v2-test-saved-$index" })
             if (index > 0) {
@@ -145,4 +163,41 @@ private fun V2TestTypedAnswer(
     )
     V2SecondaryButton(if (saved != null && saved == draft) "Saved" else "Save answer", { if (draft.isNotBlank()) onSave(draft) },
         enabled = enabled && draft.isNotBlank() && draft != saved, tag = "v2-test-typed-save-$index")
+}
+
+/** One row of the post-submit review: what was asked, exactly what was saved, the key, and the grade. */
+internal data class V2UnitTestReviewRow(
+    val number: Int, val prompt: String, val saved: String?, val expected: String, val correct: Boolean, val latinHint: Boolean,
+)
+
+internal fun unitTestReviewRows(pack: V2CurriculumPack, attempt: V2UnitTestAttempt): List<V2UnitTestReviewRow> =
+    attempt.itemIds.mapIndexedNotNull { index, id ->
+        val item = pack.item(id) ?: return@mapIndexedNotNull null
+        val saved = attempt.answers.lastOrNull { it.index == index }?.selected
+        val correct = saved != null && scoreCheckedResponse(item, saved) == true
+        val cue = item.promptLetter?.takeIf { item.promptLetterRole == "CUE" }?.let { " $it" }.orEmpty()
+        V2UnitTestReviewRow(index + 1, item.prompt + cue, saved,
+            if (item.isTypedResponse()) item.typedAnswerKey?.acceptedAnswers?.firstOrNull() ?: item.answer else item.answer,
+            correct, !correct && saved != null && item.isTypedResponse() && responseHasLatinLetters(item, saved))
+    }
+
+/** Every character of a saved typed answer, so a keyboard that sends something unexpected can be seen. */
+internal fun codePointLabel(text: String): String =
+    text.codePoints().toArray().joinToString(" ") { "U+%04X".format(it) }
+
+@Composable
+private fun V2UnitTestReview(pack: V2CurriculumPack, attempt: V2UnitTestAttempt) {
+    Text("Your answers", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-unit-test-review" })
+    unitTestReviewRows(pack, attempt).forEach { row ->
+        val verdict = if (row.correct) "Correct" else "Wrong"
+        V2LearnerText("${row.number}. ${row.prompt}", modifier = Modifier.semantics { testTag = "v2-review-prompt-${row.number}" })
+        V2LearnerText("You saved: «${row.saved ?: "(no answer)"}» · Answer: «${row.expected}» · $verdict",
+            modifier = Modifier.semantics { testTag = "v2-review-row-${row.number}" })
+        if (!row.correct && row.saved != null && pack.item(attempt.itemIds[row.number - 1])?.isTypedResponse() == true) {
+            Text("Characters saved: ${codePointLabel(row.saved)}", style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.semantics { testTag = "v2-review-codepoints-${row.number}" })
+        }
+        if (row.latinHint) Text("Your answer contains Latin letters; switch to the Russian keyboard.",
+            modifier = Modifier.semantics { testTag = "v2-review-latin-${row.number}" })
+    }
 }

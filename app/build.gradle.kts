@@ -20,7 +20,10 @@ android {
         val gitCommit = providers.environmentVariable("GITHUB_SHA").orElse("local")
         buildConfigField("String", "GIT_COMMIT", "\"${gitCommit.get()}\"")
         buildConfigField("String", "VERSION_NAME", "\"2.0.0-dev\"")
-        buildConfigField("int", "VERSION_CODE", "5")
+        // Phone test builds from GitHub pass -PphoneVersionCode=<run number> so each new APK installs as an update.
+        val phoneVersionCode = providers.gradleProperty("phoneVersionCode").orNull?.toIntOrNull()
+        if (phoneVersionCode != null) versionCode = phoneVersionCode
+        buildConfigField("int", "VERSION_CODE", (phoneVersionCode ?: 5).toString())
     }
 
     compileOptions {

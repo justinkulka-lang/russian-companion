@@ -42,6 +42,7 @@ internal fun V2BackupScreen(
             "Backup and restore stay on this device. Nothing is uploaded.",
             modifier = Modifier.semantics { testTag = "v2-backup-heading" },
         )
+        Text("Export a backup before installing a new build.", modifier = Modifier.semantics { testTag = "v2-backup-install-reminder" })
         if (writesBusy) V2Status("Finish saving before backup or restore.")
         phaseLabel(coordinator.phase)?.let { V2Status(it) }
         if (coordinator.message.isNotEmpty()) {

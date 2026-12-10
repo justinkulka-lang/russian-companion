@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon (Android 13+) layer: the same emblem in one color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M54,24 A30,30 0 1 1 53.99,24 Z M54,27.5 A26.5,26.5 0 1 0 54.01,27.5 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,20.5 L55.9,25.3 L61,25.6 L57.1,28.9 L58.3,33.9 L54,31.2 L49.7,33.9 L50.9,28.9 L47,25.6 L52.1,25.3 Z" />
+    <group android:pivotX="53.25" android:pivotY="55" android:scaleX="0.84" android:scaleY="0.84"
+        android:translateX="0.75" android:translateY="2">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M68,35 L68,75 L60,75 L60,58 L50,58 A11.5,11.5 0 0 1 50,35 Z M60,42 L51,42 A4.5,4.5 0 0 0 51,51 L60,51 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M50,56 L59,56 L48,75 L38.5,75 Z" />
+    </group>
+</vector>
