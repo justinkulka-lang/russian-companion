@@ -26,6 +26,15 @@ RECOGNIZED = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "packagedNotice": "licenses/cc-by-sa-4.0.txt",
     },
+    # T-AUDIO-2 phase 2: Lingua Libre / Commons AUTO-PASS clips (D107 / D111a).
+    "CC BY-SA 3.0": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "packagedNotice": "licenses/cc-by-sa-3.0.txt",
+    },
+    "CC BY 4.0": {
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "packagedNotice": "licenses/cc-by-4.0.txt",
+    },
     "CC BY 3.0 US": {
         "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
         "packagedNotice": "licenses/cc-by-3.0-us.html",
@@ -33,6 +42,10 @@ RECOGNIZED = {
     "CC BY 2.0 FR": {
         "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
         "packagedNotice": "licenses/cc-by-2.0-fr.html",
+    },
+    "CC0 1.0": {
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "packagedNotice": "licenses/cc0-1.0.txt",
     },
     "Public domain": {
         "licenseUrl": None,
@@ -42,8 +55,11 @@ RECOGNIZED = {
 
 REQUIRED_LICENSE_FILES = [
     "cc-by-sa-4.0.txt",
+    "cc-by-sa-3.0.txt",
+    "cc-by-4.0.txt",
     "cc-by-3.0-us.html",
     "cc-by-2.0-fr.html",
+    "cc0-1.0.txt",
     "public-domain-notice.txt",
     "shtooka-readme-sakhno.txt",
     "shtooka-readme-streit.txt",
@@ -162,8 +178,11 @@ def write_compliance_artifacts(root: Path, document: dict | None = None) -> dict
     }
     required_notices = [
         "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
         "licenses/cc-by-3.0-us.html",
         "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
         "licenses/public-domain-notice.txt",
         "licenses/shtooka-readme-sakhno.txt",
         "licenses/shtooka-readme-streit.txt",

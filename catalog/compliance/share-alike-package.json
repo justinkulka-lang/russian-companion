@@ -21,8 +21,11 @@
   ],
   "requiredNotices": [
     "licenses/cc-by-sa-4.0.txt",
+    "licenses/cc-by-sa-3.0.txt",
+    "licenses/cc-by-4.0.txt",
     "licenses/cc-by-3.0-us.html",
     "licenses/cc-by-2.0-fr.html",
+    "licenses/cc0-1.0.txt",
     "licenses/public-domain-notice.txt",
     "licenses/shtooka-readme-sakhno.txt",
     "licenses/shtooka-readme-streit.txt",
@@ -45,14 +48,18 @@
     }
   ],
   "coverage": {
-    "sourceRecords": 5,
-    "sourceTexts": 1000,
-    "assetRightsRecords": 1000,
-    "audioModels": 1000,
+    "sourceRecords": 9,
+    "sourceTexts": 1073,
+    "assetRightsRecords": 1073,
+    "audioModels": 1073,
     "audioLicenses": {
-      "CC BY 3.0 US": 74,
-      "CC BY 2.0 FR": 925,
-      "Public domain": 1
+      "CC BY 3.0 US": 97,
+      "CC BY 2.0 FR": 950,
+      "Public domain": 1,
+      "CC BY-SA 4.0": 21,
+      "CC BY 4.0": 1,
+      "CC BY-SA 3.0": 2,
+      "CC0 1.0": 1
     },
     "itemsWithIssues": 0
   },
@@ -63,6 +70,16 @@
       "packagedNotice": "licenses/cc-by-sa-4.0.txt"
     },
     {
+      "identifier": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "packagedNotice": "licenses/cc-by-sa-3.0.txt"
+    },
+    {
+      "identifier": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "packagedNotice": "licenses/cc-by-4.0.txt"
+    },
+    {
       "identifier": "CC BY 3.0 US",
       "licenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
       "packagedNotice": "licenses/cc-by-3.0-us.html"
@@ -71,6 +88,11 @@
       "identifier": "CC BY 2.0 FR",
       "licenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
       "packagedNotice": "licenses/cc-by-2.0-fr.html"
+    },
+    {
+      "identifier": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "packagedNotice": "licenses/cc0-1.0.txt"
     },
     {
       "identifier": "Public domain",
@@ -112,8 +134,11 @@
       "shareAlikeConfirmation": "CONFIRMED",
       "requiredNotices": [
         "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
         "licenses/cc-by-3.0-us.html",
         "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
         "licenses/public-domain-notice.txt",
         "licenses/shtooka-readme-sakhno.txt",
         "licenses/shtooka-readme-streit.txt",
@@ -136,7 +161,7 @@
         }
       ],
       "redistributionBasis": "Audio README: Creative Commons Attribution 3.0 United States, http://creativecommons.org/licenses/by/3.0/us/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Source export: https://github.com/Badestrand/russian-dictionary.",
-      "itemCount": 73,
+      "itemCount": 96,
       "supportingFiles": [
         "app/src/main/assets/content/bundled-content.json",
         "catalog/license-chains.json",
@@ -177,8 +202,11 @@
       "shareAlikeConfirmation": "CONFIRMED",
       "requiredNotices": [
         "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
         "licenses/cc-by-3.0-us.html",
         "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
         "licenses/public-domain-notice.txt",
         "licenses/shtooka-readme-sakhno.txt",
         "licenses/shtooka-readme-streit.txt",
@@ -201,7 +229,7 @@
         }
       ],
       "redistributionBasis": "Audio README: Creative Commons Attribution 2.0 France, http://creativecommons.org/licenses/by/2.0/fr/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Source export: https://github.com/Badestrand/russian-dictionary.",
-      "itemCount": 476,
+      "itemCount": 501,
       "supportingFiles": [
         "app/src/main/assets/content/bundled-content.json",
         "catalog/license-chains.json",
@@ -242,8 +270,11 @@
       "shareAlikeConfirmation": "CONFIRMED",
       "requiredNotices": [
         "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
         "licenses/cc-by-3.0-us.html",
         "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
         "licenses/public-domain-notice.txt",
         "licenses/shtooka-readme-sakhno.txt",
         "licenses/shtooka-readme-streit.txt",
@@ -307,8 +338,11 @@
       "shareAlikeConfirmation": "CONFIRMED",
       "requiredNotices": [
         "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
         "licenses/cc-by-3.0-us.html",
         "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
         "licenses/public-domain-notice.txt",
         "licenses/shtooka-readme-sakhno.txt",
         "licenses/shtooka-readme-streit.txt",
@@ -372,8 +406,11 @@
       "shareAlikeConfirmation": "CONFIRMED",
       "requiredNotices": [
         "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
         "licenses/cc-by-3.0-us.html",
         "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
         "licenses/public-domain-notice.txt",
         "licenses/shtooka-readme-sakhno.txt",
         "licenses/shtooka-readme-streit.txt",
@@ -396,6 +433,273 @@
         }
       ],
       "redistributionBasis": "Mirror README: Creative Commons Attribution 3.0 United States, http://creativecommons.org/licenses/by/3.0/us/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Source export: https://github.com/Badestrand/russian-dictionary.",
+      "itemCount": 1,
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "catalog/compliance/CATALOG_NOTICE.md",
+        "catalog/compliance/share-alike-package.json"
+      ]
+    },
+    {
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "copyrightCreatorAttribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "licenseName": "CC BY-SA 4.0",
+      "licenses": [
+        {
+          "identifier": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "packagedNotice": "licenses/cc-by-sa-4.0.txt"
+        }
+      ],
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "transformations": [
+        "deterministic frequency-ranked selection of matching Shtooka word recordings",
+        "unmodified copy of source-supplied stress-marked text",
+        "unmodified copy of licensed audio bytes",
+        "mechanical headword matching",
+        "local rus-<id>.ogg packaging with provenance records"
+      ],
+      "materialTreatment": "CC BY-SA 4.0 on catalog data, selection, and arrangement; audio bytes keep original licenses",
+      "adaptedOrCollection": "catalog data/selection/arrangement treated conservatively as share-alike Adapted Material; audio bytes are not adapted into CC BY-SA",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED",
+      "requiredNotices": [
+        "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
+        "licenses/cc-by-3.0-us.html",
+        "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
+        "licenses/public-domain-notice.txt",
+        "licenses/shtooka-readme-sakhno.txt",
+        "licenses/shtooka-readme-streit.txt",
+        "content/catalog-notice.txt"
+      ],
+      "unresolvedAmbiguity": [
+        {
+          "id": "app-code-license-undeclared",
+          "summary": "This package does not declare an application-source license."
+        },
+        {
+          "id": "public-domain-unnamed-creator",
+          "summary": "One Commons public-domain mark has no named creator beyond the recorded fallback attribution."
+        }
+      ],
+      "resolvedInterpretation": [
+        {
+          "id": "database-rights-substantial-extraction",
+          "summary": "OpenRussian is a CC BY-SA 4.0 database. A substantial extraction into this structured catalog is treated conservatively as Adapted Material for copyright and database rights in the catalog data, selection, and arrangement. Audio bytes, application code, and user data are excluded."
+        }
+      ],
+      "redistributionBasis": "Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "itemCount": 21,
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "catalog/compliance/CATALOG_NOTICE.md",
+        "catalog/compliance/share-alike-package.json"
+      ]
+    },
+    {
+      "sourceId": "lingua-libre-cc-by-sa-3.0",
+      "copyrightCreatorAttribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings under CC BY-SA 3.0; course stress-marked text from OpenRussian where applicable.",
+      "licenseName": "CC BY-SA 3.0; CC BY-SA 4.0",
+      "licenses": [
+        {
+          "identifier": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "packagedNotice": "licenses/cc-by-sa-3.0.txt"
+        },
+        {
+          "identifier": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "packagedNotice": "licenses/cc-by-sa-4.0.txt"
+        }
+      ],
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "transformations": [
+        "deterministic frequency-ranked selection of matching Shtooka word recordings",
+        "unmodified copy of source-supplied stress-marked text",
+        "unmodified copy of licensed audio bytes",
+        "mechanical headword matching",
+        "local rus-<id>.ogg packaging with provenance records"
+      ],
+      "materialTreatment": "CC BY-SA 4.0 on catalog data, selection, and arrangement; audio bytes keep original licenses",
+      "adaptedOrCollection": "catalog data/selection/arrangement treated conservatively as share-alike Adapted Material; audio bytes are not adapted into CC BY-SA",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED",
+      "requiredNotices": [
+        "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
+        "licenses/cc-by-3.0-us.html",
+        "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
+        "licenses/public-domain-notice.txt",
+        "licenses/shtooka-readme-sakhno.txt",
+        "licenses/shtooka-readme-streit.txt",
+        "content/catalog-notice.txt"
+      ],
+      "unresolvedAmbiguity": [
+        {
+          "id": "app-code-license-undeclared",
+          "summary": "This package does not declare an application-source license."
+        },
+        {
+          "id": "public-domain-unnamed-creator",
+          "summary": "One Commons public-domain mark has no named creator beyond the recorded fallback attribution."
+        }
+      ],
+      "resolvedInterpretation": [
+        {
+          "id": "database-rights-substantial-extraction",
+          "summary": "OpenRussian is a CC BY-SA 4.0 database. A substantial extraction into this structured catalog is treated conservatively as Adapted Material for copyright and database rights in the catalog data, selection, and arrangement. Audio bytes, application code, and user data are excluded."
+        }
+      ],
+      "redistributionBasis": "Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "itemCount": 2,
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "catalog/compliance/CATALOG_NOTICE.md",
+        "catalog/compliance/share-alike-package.json"
+      ]
+    },
+    {
+      "sourceId": "wikimedia-commons-cc-by-4.0",
+      "copyrightCreatorAttribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Wikimedia Commons Russian word recording under CC BY 4.0; course stress-marked text from OpenRussian where applicable.",
+      "licenseName": "CC BY 4.0; CC BY-SA 4.0",
+      "licenses": [
+        {
+          "identifier": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "packagedNotice": "licenses/cc-by-4.0.txt"
+        },
+        {
+          "identifier": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "packagedNotice": "licenses/cc-by-sa-4.0.txt"
+        }
+      ],
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "transformations": [
+        "deterministic frequency-ranked selection of matching Shtooka word recordings",
+        "unmodified copy of source-supplied stress-marked text",
+        "unmodified copy of licensed audio bytes",
+        "mechanical headword matching",
+        "local rus-<id>.ogg packaging with provenance records"
+      ],
+      "materialTreatment": "CC BY-SA 4.0 on catalog data, selection, and arrangement; audio bytes keep original licenses",
+      "adaptedOrCollection": "catalog data/selection/arrangement treated conservatively as share-alike Adapted Material; audio bytes are not adapted into CC BY-SA",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED",
+      "requiredNotices": [
+        "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
+        "licenses/cc-by-3.0-us.html",
+        "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
+        "licenses/public-domain-notice.txt",
+        "licenses/shtooka-readme-sakhno.txt",
+        "licenses/shtooka-readme-streit.txt",
+        "content/catalog-notice.txt"
+      ],
+      "unresolvedAmbiguity": [
+        {
+          "id": "app-code-license-undeclared",
+          "summary": "This package does not declare an application-source license."
+        },
+        {
+          "id": "public-domain-unnamed-creator",
+          "summary": "One Commons public-domain mark has no named creator beyond the recorded fallback attribution."
+        }
+      ],
+      "resolvedInterpretation": [
+        {
+          "id": "database-rights-substantial-extraction",
+          "summary": "OpenRussian is a CC BY-SA 4.0 database. A substantial extraction into this structured catalog is treated conservatively as Adapted Material for copyright and database rights in the catalog data, selection, and arrangement. Audio bytes, application code, and user data are excluded."
+        }
+      ],
+      "redistributionBasis": "Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "itemCount": 1,
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "catalog/compliance/CATALOG_NOTICE.md",
+        "catalog/compliance/share-alike-package.json"
+      ]
+    },
+    {
+      "sourceId": "wikimedia-commons-cc0-1.0",
+      "copyrightCreatorAttribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Wikimedia Commons Russian word recording under CC0 1.0; course stress-marked text from OpenRussian where applicable.",
+      "licenseName": "CC0 1.0; CC BY-SA 4.0",
+      "licenses": [
+        {
+          "identifier": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "packagedNotice": "licenses/cc0-1.0.txt"
+        },
+        {
+          "identifier": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "packagedNotice": "licenses/cc-by-sa-4.0.txt"
+        }
+      ],
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "transformations": [
+        "deterministic frequency-ranked selection of matching Shtooka word recordings",
+        "unmodified copy of source-supplied stress-marked text",
+        "unmodified copy of licensed audio bytes",
+        "mechanical headword matching",
+        "local rus-<id>.ogg packaging with provenance records"
+      ],
+      "materialTreatment": "CC BY-SA 4.0 on catalog data, selection, and arrangement; audio bytes keep original licenses",
+      "adaptedOrCollection": "catalog data/selection/arrangement treated conservatively as share-alike Adapted Material; audio bytes are not adapted into CC BY-SA",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "shareAlikeTreatment": "CC BY-SA 4.0 applies conservatively to copyright and database rights in the packaged catalog data, selection, and arrangement. Shtooka audio bytes keep their original CC BY or public-domain licenses and are not converted to CC BY-SA. Application code and user recordings or user-entered data are excluded.",
+      "shareAlikeConfirmation": "CONFIRMED",
+      "requiredNotices": [
+        "licenses/cc-by-sa-4.0.txt",
+        "licenses/cc-by-sa-3.0.txt",
+        "licenses/cc-by-4.0.txt",
+        "licenses/cc-by-3.0-us.html",
+        "licenses/cc-by-2.0-fr.html",
+        "licenses/cc0-1.0.txt",
+        "licenses/public-domain-notice.txt",
+        "licenses/shtooka-readme-sakhno.txt",
+        "licenses/shtooka-readme-streit.txt",
+        "content/catalog-notice.txt"
+      ],
+      "unresolvedAmbiguity": [
+        {
+          "id": "app-code-license-undeclared",
+          "summary": "This package does not declare an application-source license."
+        },
+        {
+          "id": "public-domain-unnamed-creator",
+          "summary": "One Commons public-domain mark has no named creator beyond the recorded fallback attribution."
+        }
+      ],
+      "resolvedInterpretation": [
+        {
+          "id": "database-rights-substantial-extraction",
+          "summary": "OpenRussian is a CC BY-SA 4.0 database. A substantial extraction into this structured catalog is treated conservatively as Adapted Material for copyright and database rights in the catalog data, selection, and arrangement. Audio bytes, application code, and user data are excluded."
+        }
+      ],
+      "redistributionBasis": "CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
       "itemCount": 1,
       "supportingFiles": [
         "app/src/main/assets/content/bundled-content.json",
@@ -21404,6 +21708,1539 @@
         "app/src/main/assets/content/bundled-content.json",
         "catalog/license-chains.json",
         "app/src/main/assets/audio/rus-b4ed64ad.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-13fc6021",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-13fc6021",
+      "rightsId": "rights-rus-13fc6021",
+      "localAudioReference": "audio/rus-13fc6021.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-13fc6021.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-648b6b1f",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-648b6b1f",
+      "rightsId": "rights-rus-648b6b1f",
+      "localAudioReference": "audio/rus-648b6b1f.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-648b6b1f.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-d10d3b59",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-d10d3b59",
+      "rightsId": "rights-rus-d10d3b59",
+      "localAudioReference": "audio/rus-d10d3b59.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-d10d3b59.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-7f86047c",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-7f86047c",
+      "rightsId": "rights-rus-7f86047c",
+      "localAudioReference": "audio/rus-7f86047c.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-7f86047c.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-29cd30b3",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-29cd30b3",
+      "rightsId": "rights-rus-29cd30b3",
+      "localAudioReference": "audio/rus-29cd30b3.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-29cd30b3.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-111b6f75",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-111b6f75",
+      "rightsId": "rights-rus-111b6f75",
+      "localAudioReference": "audio/rus-111b6f75.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-111b6f75.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-35ffe219",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-35ffe219",
+      "rightsId": "rights-rus-35ffe219",
+      "localAudioReference": "audio/rus-35ffe219.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-35ffe219.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-49e474ae",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-49e474ae",
+      "rightsId": "rights-rus-49e474ae",
+      "localAudioReference": "audio/rus-49e474ae.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-49e474ae.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-88a6b8a8",
+      "sourceId": "wikimedia-commons-cc-by-4.0",
+      "textId": "text-rus-88a6b8a8",
+      "rightsId": "rights-rus-88a6b8a8",
+      "localAudioReference": "audio/rus-88a6b8a8.ogg",
+      "audioLicense": "CC BY 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Wikimedia Commons Russian word recording under CC BY 4.0; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-88a6b8a8.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-03e441f2",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-03e441f2",
+      "rightsId": "rights-rus-03e441f2",
+      "localAudioReference": "audio/rus-03e441f2.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-03e441f2.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-a724421c",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-a724421c",
+      "rightsId": "rights-rus-a724421c",
+      "localAudioReference": "audio/rus-a724421c.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-a724421c.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-37029949",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-37029949",
+      "rightsId": "rights-rus-37029949",
+      "localAudioReference": "audio/rus-37029949.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-37029949.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-a6e3703d",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-a6e3703d",
+      "rightsId": "rights-rus-a6e3703d",
+      "localAudioReference": "audio/rus-a6e3703d.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-a6e3703d.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-a4cc83cb",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-a4cc83cb",
+      "rightsId": "rights-rus-a4cc83cb",
+      "localAudioReference": "audio/rus-a4cc83cb.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-a4cc83cb.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-a4e54aac",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-a4e54aac",
+      "rightsId": "rights-rus-a4e54aac",
+      "localAudioReference": "audio/rus-a4e54aac.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-a4e54aac.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-6178a165",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-6178a165",
+      "rightsId": "rights-rus-6178a165",
+      "localAudioReference": "audio/rus-6178a165.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-6178a165.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-51b15e3d",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-51b15e3d",
+      "rightsId": "rights-rus-51b15e3d",
+      "localAudioReference": "audio/rus-51b15e3d.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-51b15e3d.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-9d6c7a88",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-9d6c7a88",
+      "rightsId": "rights-rus-9d6c7a88",
+      "localAudioReference": "audio/rus-9d6c7a88.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-9d6c7a88.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-009ee61f",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-009ee61f",
+      "rightsId": "rights-rus-009ee61f",
+      "localAudioReference": "audio/rus-009ee61f.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-009ee61f.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-43ae79d7",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-43ae79d7",
+      "rightsId": "rights-rus-43ae79d7",
+      "localAudioReference": "audio/rus-43ae79d7.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-43ae79d7.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-e5057218",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-e5057218",
+      "rightsId": "rights-rus-e5057218",
+      "localAudioReference": "audio/rus-e5057218.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-e5057218.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-378af25f",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-378af25f",
+      "rightsId": "rights-rus-378af25f",
+      "localAudioReference": "audio/rus-378af25f.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-378af25f.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-aa3d7148",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-aa3d7148",
+      "rightsId": "rights-rus-aa3d7148",
+      "localAudioReference": "audio/rus-aa3d7148.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-aa3d7148.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-d3e1c9ec",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-d3e1c9ec",
+      "rightsId": "rights-rus-d3e1c9ec",
+      "localAudioReference": "audio/rus-d3e1c9ec.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-d3e1c9ec.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-9457577b",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-9457577b",
+      "rightsId": "rights-rus-9457577b",
+      "localAudioReference": "audio/rus-9457577b.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-9457577b.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-e26e7c93",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-e26e7c93",
+      "rightsId": "rights-rus-e26e7c93",
+      "localAudioReference": "audio/rus-e26e7c93.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-e26e7c93.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-2bbffe1e",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-2bbffe1e",
+      "rightsId": "rights-rus-2bbffe1e",
+      "localAudioReference": "audio/rus-2bbffe1e.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-2bbffe1e.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-4ece028b",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-4ece028b",
+      "rightsId": "rights-rus-4ece028b",
+      "localAudioReference": "audio/rus-4ece028b.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-4ece028b.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-44e2b59d",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-44e2b59d",
+      "rightsId": "rights-rus-44e2b59d",
+      "localAudioReference": "audio/rus-44e2b59d.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-44e2b59d.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-ad5b69c5",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-ad5b69c5",
+      "rightsId": "rights-rus-ad5b69c5",
+      "localAudioReference": "audio/rus-ad5b69c5.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-ad5b69c5.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-6f77ae71",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-6f77ae71",
+      "rightsId": "rights-rus-6f77ae71",
+      "localAudioReference": "audio/rus-6f77ae71.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-6f77ae71.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-47cb29b0",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-47cb29b0",
+      "rightsId": "rights-rus-47cb29b0",
+      "localAudioReference": "audio/rus-47cb29b0.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-47cb29b0.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-ec6cf62c",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-ec6cf62c",
+      "rightsId": "rights-rus-ec6cf62c",
+      "localAudioReference": "audio/rus-ec6cf62c.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-ec6cf62c.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-7926c141",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-7926c141",
+      "rightsId": "rights-rus-7926c141",
+      "localAudioReference": "audio/rus-7926c141.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-7926c141.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-ce8e1e02",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-ce8e1e02",
+      "rightsId": "rights-rus-ce8e1e02",
+      "localAudioReference": "audio/rus-ce8e1e02.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-ce8e1e02.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-92887970",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-92887970",
+      "rightsId": "rights-rus-92887970",
+      "localAudioReference": "audio/rus-92887970.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-92887970.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-dfec6e30",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-dfec6e30",
+      "rightsId": "rights-rus-dfec6e30",
+      "localAudioReference": "audio/rus-dfec6e30.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-dfec6e30.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-071fd125",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-071fd125",
+      "rightsId": "rights-rus-071fd125",
+      "localAudioReference": "audio/rus-071fd125.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-071fd125.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-fcd18eff",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-fcd18eff",
+      "rightsId": "rights-rus-fcd18eff",
+      "localAudioReference": "audio/rus-fcd18eff.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-fcd18eff.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-0c26be72",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-0c26be72",
+      "rightsId": "rights-rus-0c26be72",
+      "localAudioReference": "audio/rus-0c26be72.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-0c26be72.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-310e3795",
+      "sourceId": "lingua-libre-cc-by-sa-3.0",
+      "textId": "text-rus-310e3795",
+      "rightsId": "rights-rus-310e3795",
+      "localAudioReference": "audio/rus-310e3795.ogg",
+      "audioLicense": "CC BY-SA 3.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings under CC BY-SA 3.0; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-310e3795.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-dae9417b",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-dae9417b",
+      "rightsId": "rights-rus-dae9417b",
+      "localAudioReference": "audio/rus-dae9417b.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-dae9417b.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-0693eca4",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-0693eca4",
+      "rightsId": "rights-rus-0693eca4",
+      "localAudioReference": "audio/rus-0693eca4.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-0693eca4.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-fffb90df",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-fffb90df",
+      "rightsId": "rights-rus-fffb90df",
+      "localAudioReference": "audio/rus-fffb90df.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-fffb90df.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-a97f6660",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-a97f6660",
+      "rightsId": "rights-rus-a97f6660",
+      "localAudioReference": "audio/rus-a97f6660.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-a97f6660.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-ddd0565e",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-ddd0565e",
+      "rightsId": "rights-rus-ddd0565e",
+      "localAudioReference": "audio/rus-ddd0565e.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-ddd0565e.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-0d2f3890",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-0d2f3890",
+      "rightsId": "rights-rus-0d2f3890",
+      "localAudioReference": "audio/rus-0d2f3890.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-0d2f3890.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-359ebd8d",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-359ebd8d",
+      "rightsId": "rights-rus-359ebd8d",
+      "localAudioReference": "audio/rus-359ebd8d.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-359ebd8d.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-98d9b606",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-98d9b606",
+      "rightsId": "rights-rus-98d9b606",
+      "localAudioReference": "audio/rus-98d9b606.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-98d9b606.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-bfa7fa7a",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-bfa7fa7a",
+      "rightsId": "rights-rus-bfa7fa7a",
+      "localAudioReference": "audio/rus-bfa7fa7a.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-bfa7fa7a.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-0ecb6f76",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-0ecb6f76",
+      "rightsId": "rights-rus-0ecb6f76",
+      "localAudioReference": "audio/rus-0ecb6f76.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-0ecb6f76.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-0a33fa2d",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-0a33fa2d",
+      "rightsId": "rights-rus-0a33fa2d",
+      "localAudioReference": "audio/rus-0a33fa2d.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-0a33fa2d.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-db03af1f",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-db03af1f",
+      "rightsId": "rights-rus-db03af1f",
+      "localAudioReference": "audio/rus-db03af1f.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-db03af1f.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-990eddd2",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-990eddd2",
+      "rightsId": "rights-rus-990eddd2",
+      "localAudioReference": "audio/rus-990eddd2.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-990eddd2.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-98b6f465",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-98b6f465",
+      "rightsId": "rights-rus-98b6f465",
+      "localAudioReference": "audio/rus-98b6f465.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-98b6f465.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-5dde2110",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-5dde2110",
+      "rightsId": "rights-rus-5dde2110",
+      "localAudioReference": "audio/rus-5dde2110.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-5dde2110.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-829f252d",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-829f252d",
+      "rightsId": "rights-rus-829f252d",
+      "localAudioReference": "audio/rus-829f252d.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-829f252d.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-b1da15bd",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-b1da15bd",
+      "rightsId": "rights-rus-b1da15bd",
+      "localAudioReference": "audio/rus-b1da15bd.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-b1da15bd.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-2010c3a2",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-2010c3a2",
+      "rightsId": "rights-rus-2010c3a2",
+      "localAudioReference": "audio/rus-2010c3a2.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-2010c3a2.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-92e38c28",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-92e38c28",
+      "rightsId": "rights-rus-92e38c28",
+      "localAudioReference": "audio/rus-92e38c28.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-92e38c28.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-95cbfa40",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-95cbfa40",
+      "rightsId": "rights-rus-95cbfa40",
+      "localAudioReference": "audio/rus-95cbfa40.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-95cbfa40.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-f3481c31",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-f3481c31",
+      "rightsId": "rights-rus-f3481c31",
+      "localAudioReference": "audio/rus-f3481c31.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-f3481c31.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-904bf7e7",
+      "sourceId": "wikimedia-commons-cc0-1.0",
+      "textId": "text-rus-904bf7e7",
+      "rightsId": "rights-rus-904bf7e7",
+      "localAudioReference": "audio/rus-904bf7e7.ogg",
+      "audioLicense": "CC0 1.0",
+      "audioLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Wikimedia Commons contributor (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Wikimedia Commons Russian word recording under CC0 1.0; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-904bf7e7.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-43001559",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-43001559",
+      "rightsId": "rights-rus-43001559",
+      "localAudioReference": "audio/rus-43001559.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-43001559.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-602c30ec",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-602c30ec",
+      "rightsId": "rights-rus-602c30ec",
+      "localAudioReference": "audio/rus-602c30ec.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-602c30ec.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-831bbc21",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-831bbc21",
+      "rightsId": "rights-rus-831bbc21",
+      "localAudioReference": "audio/rus-831bbc21.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-831bbc21.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-2e0bd208",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-2e0bd208",
+      "rightsId": "rights-rus-2e0bd208",
+      "localAudioReference": "audio/rus-2e0bd208.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-2e0bd208.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-23dcab42",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-23dcab42",
+      "rightsId": "rights-rus-23dcab42",
+      "localAudioReference": "audio/rus-23dcab42.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-23dcab42.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-4c0194b7",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-4c0194b7",
+      "rightsId": "rights-rus-4c0194b7",
+      "localAudioReference": "audio/rus-4c0194b7.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-4c0194b7.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-16179924",
+      "sourceId": "shtooka-streit-cc-by-2.0-fr",
+      "textId": "text-rus-16179924",
+      "rightsId": "rights-rus-16179924",
+      "localAudioReference": "audio/rus-16179924.ogg",
+      "audioLicense": "CC BY 2.0 FR",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/2.0/fr/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Streit Goula, Streit Eric, and Nicolas Vion, Shtooka Project. Speaker on the file page: Gulnara Streit. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-16179924.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-9d1b134c",
+      "sourceId": "shtooka-sakhno-cc-by-3.0-us",
+      "textId": "text-rus-9d1b134c",
+      "rightsId": "rights-rus-9d1b134c",
+      "localAudioReference": "audio/rus-9d1b134c.ogg",
+      "audioLicense": "CC BY 3.0 US",
+      "audioLicenseUrl": "http://creativecommons.org/licenses/by/3.0/us/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Sergei Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Shtooka collection rus-balm-voc-sakhno; OpenRussian accented headword",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-9d1b134c.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-32ab79c0",
+      "sourceId": "lingua-libre-cc-by-sa-4.0",
+      "textId": "text-rus-32ab79c0",
+      "rightsId": "rights-rus-32ab79c0",
+      "localAudioReference": "audio/rus-32ab79c0.ogg",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-32ab79c0.ogg"
+      ]
+    },
+    {
+      "audioModelId": "rus-64eb5378",
+      "sourceId": "lingua-libre-cc-by-sa-3.0",
+      "textId": "text-rus-64eb5378",
+      "rightsId": "rights-rus-64eb5378",
+      "localAudioReference": "audio/rus-64eb5378.ogg",
+      "audioLicense": "CC BY-SA 3.0",
+      "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "textLicense": "CC BY-SA 4.0",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": false,
+      "modificationStatus": "UNMODIFIED",
+      "attribution": "Lingua Libre / Wikimedia Commons contributors (see per-clip attribution). Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "sourceUrl": "Lingua Libre / Wikimedia Commons Russian word recordings under CC BY-SA 3.0; course stress-marked text from OpenRussian where applicable.",
+      "proposedDownstreamLicense": "catalog data, selection, and arrangement remain CC BY-SA 4.0; audio bytes keep their original licenses",
+      "supportingFiles": [
+        "app/src/main/assets/content/bundled-content.json",
+        "catalog/license-chains.json",
+        "app/src/main/assets/audio/rus-64eb5378.ogg"
       ]
     }
   ],

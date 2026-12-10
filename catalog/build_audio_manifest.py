@@ -136,11 +136,17 @@ registry = json.load(open(registry_path, encoding='utf-8'))['records'] if os.pat
 bound = collections.Counter(r['clipId'] for r in registry if r['clipSha256'] == clip_sha(r['clipId']))
 owner_path = os.path.join(REPO, 'audit', 'listen-check', 'owner-verified-clips.json')
 owner = json.load(open(owner_path, encoding='utf-8'))['results'] if os.path.isfile(owner_path) else []
-verified = {r['clipId'] for r in owner if r['decision'] == 'MATCH' and r['clipSha256'] == clip_sha(r['clipId'])}
+# D35 owner listen-check results keep the historical recordedAt; D107 AUTO-PASS results use the D110a sign-off time.
+D35_AT = '2026-11-23T21:22:00Z'
+verified = {r['clipId']: r for r in owner if r['decision'] == 'MATCH' and r['clipSha256'] == clip_sha(r['clipId'])}
 for r in rows:
     ids = [c for c in r['clip'].split(';') if c]
     if r['status'] != 'EXISTING_CLIP_CANDIDATE' or len(ids) != 1 or ids[0] not in verified: continue
-    note = 'owner listen-check MATCH (D35)'
+    decision = verified[ids[0]]
+    if decision.get('recordedAt') == D35_AT:
+        note = 'owner listen-check MATCH (D35)'
+    else:
+        note = 'D107 AUTO-PASS (D110a)'
     if bound[ids[0]]:
         r['status'] = 'BOUND'; n = bound[ids[0]]; note += f"; bound to {n} letter, example or item target{'' if n == 1 else 's'}"
     else:

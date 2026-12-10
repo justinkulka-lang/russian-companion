@@ -24,7 +24,8 @@ class ListenCheckSheetTest {
         // from its catalog text only in the case of the first letter, which adds the Unit 5 question words (где, как, кто,
         // что) shown capitalized; the 17 clips matched before are still candidates.
         // T14-A1 (D82a): 21 -> 22 with a displayed word cue.
-        assertEquals(22, candidates.size)
+        // T-AUDIO-2 phase 2 (D110a): 22 -> 38 after the AUTO-PASS bundle.
+        assertEquals(38, candidates.size)
         assertEquals(candidates.map { it.clipId }.distinct(), candidates.map { it.clipId })
         val byId = clips.associateBy { it.id }
         for (c in candidates) {
@@ -51,8 +52,13 @@ class ListenCheckSheetTest {
         val wavById = candidates.map { it.clipId }.zip(wavs).toMap()
         for (c in candidates) {
             val shape = oggVorbisShape(clipFile(assets, c.clipId).readBytes())
+            val wavShape = wavPcm16Shape(wavById.getValue(c.clipId))
             assertNotNull(c.clipId, shape)
-            assertEquals(c.clipId, shape, wavPcm16Shape(wavById.getValue(c.clipId)))
+            assertNotNull(c.clipId, wavShape)
+            // T-AUDIO-2 phase 2: libvorbis granule includes the standard 128-sample encoder delay that ffmpeg PCM drops.
+            assertEquals(c.clipId, shape!!.channels, wavShape!!.channels)
+            assertEquals(c.clipId, shape.sampleRate, wavShape.sampleRate)
+            assertTrue(c.clipId, shape.samples == wavShape.samples || shape.samples == wavShape.samples + 128L)
         }
         val ogg = { id: String -> clipFile(assets, id).readBytes() }
         val fresh = listenCheckSheetHtml("block1", "Block 1 listen-check", candidates, ogg) { wavById.getValue(it) }

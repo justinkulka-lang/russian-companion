@@ -41,13 +41,15 @@ class Unit25NameInstructionTest {
         assertEquals(unit.objectives.flatMap { it.checkItemIds }.toSet(), checks.steps.flatMap { it.itemIds }.toSet())
         val (counts, findings) = V2AssessmentDiagnostics.audit(p)
         val summary = counts.single { it.unit == 25 }
-        assertEquals(listOf(23, 23, 7), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
+        // T-AUDIO-2 phase 2 (D110a) expectation change: [23, 23, 7] -> [24, 24, 8] after the courtesy dictation.
+        assertEquals(listOf(24, 24, 8), listOf(summary.checkedItems, summary.requiredChecks, summary.typedRequiredChecks))
         assertTrue(unit.sessions.dropLast(1).flatMap { it.steps }.none { it.kind == "CHECK" })
         val items = checks.steps.flatMap { it.itemIds }.map { p.item(it)!! }
-        val typed = items.take(7)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: dictation is the first checks step (8 typed, was 7).
+        val typed = items.take(8)
         assertTrue(typed.all { it.isTypedResponse() })
-        assertTrue(items.drop(7).none { it.isTypedResponse() })
-        assertEquals(listOf("имя", "отчество", "фамилия", "Пожа́луйста", "Спаси́бо", "Извини́те", "извини́"), typed.map { it.answer })
+        assertTrue(items.drop(8).none { it.isTypedResponse() })
+        assertEquals(listOf("извини́", "имя", "отчество", "фамилия", "Пожа́луйста", "Спаси́бо", "Извини́те", "извини́"), typed.map { it.answer })
         for (item in typed) {
             assertEquals(listOf(item.answer), item.typedAnswerKey!!.acceptedAnswers)
             assertFalse(typed.any { it.prompt.contains(item.answer) || it.promptLetter.orEmpty().contains(item.answer) })
@@ -59,7 +61,9 @@ class Unit25NameInstructionTest {
         p.items.filter { it.objectiveId.startsWith("obj-u25-") }.forEach { assertFalse(it.id,it.prompt.contains("frozen",ignoreCase=true));assertFalse(it.id,it.prompt.contains("written for")) }
     }
     @Test fun keysStayBoundAndNameFormationAndReleaseRestrictionsStayClosed() {
-        val p=pack();val items=p.items.filter { it.objectiveId.startsWith("obj-u25-") };assertEquals(30,items.size) // T18e (D64): 23 -> 30 practice and check items, including seven typed checks.
+        // T18e (D64): 23 -> 30 practice and check items, including seven typed checks.
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 30 -> 31 after the courtesy dictation item.
+        val p=pack();val items=p.items.filter { it.objectiveId.startsWith("obj-u25-") };assertEquals(31,items.size)
         for(i in items.filterNot { it.isTypedResponse() }) {
             if(i.assessment!!.independent)assertTrue(i.id,V2Validator.featureValid(p,i))
             assertTrue(i.id,i.feedback.contains(i.answer));for(n in 1 until i.options.size)assertTrue(i.id,i.distractorRationales[n].contains(i.options[n]))
@@ -72,7 +76,8 @@ class Unit25NameInstructionTest {
         assertTrue(records.isNotEmpty())
         records.forEach { assertContentAuditResearch(it) }
         val typed = items.filter { it.isTypedResponse() }
-        assertEquals(7, typed.size)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 7 -> 8 typed checks after the courtesy dictation.
+        assertEquals(8, typed.size)
         typed.forEach { assertTrue(it.id, V2Validator.typedKeyCitationErrors(p, it).isEmpty()) }
         val result=V2Validator.validate(p);assertTrue(result.errors.joinToString("\n"),result.ok);assertEquals("DEVELOPMENT",p.unit(25)!!.installState)
     }

@@ -54,7 +54,8 @@ class OptionPresentationTest {
         // and u17-g-clock-0, u17-i-clock-1/2 (T21-30), all OWNER_ACCEPTED.
         // T21-FIX (D90, D99) expectation change, old -> new: 942 -> 938. Group 3 retires u29-i-punctuation-2 and
         // u30-*-letter-names-0..2 (T21-30, OWNER_ACCEPTED); T21-39 replaces u29-i-type-0..8 one for one.
-        assertEquals(938, p.items.size)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 938 -> 942 after four new typed dictation items.
+        assertEquals(942, p.items.size)
         assertEquals(setOf("u4-g-present-говорить-я", "u4-g-present-видеть-я", "u4-g-present-писать-я", "u4-g-present-идти-я"),
             // T18e (D64): guided index 610 -> 609 after retirement of the old policy item.
             // T19a (D75a): 609 -> 601 after eight Unit 26 checks were retired.
@@ -96,7 +97,8 @@ class OptionPresentationTest {
                 // T14-A1 (D82a): 723 -> 740 required displays.
                 // T21-FIX (D90) expectation change, old -> new: 740 -> 736 required displays (T21-FIX-A 740 -> 737; T21-FIX-B
                 // retires u17-i-calendar-date-2).
-                assertEquals(736, displays.size)
+                // T-AUDIO-2 phase 2 (D110a) expectation change: 736 -> 740 after four new dictation items enter the corpus.
+                assertEquals(740, displays.size)
                 // T15h: u10-i-absence-5 stores its answer first (376 -> 377); displays still disperse (checked below).
                 // T15i: the retired u7-i-manner-4 stored its answer first (377 -> 376).
                 // T17f: u17-i-age-2, which stored its answer first, is a typed check with no options (376 -> 375; CC028, D50c/D50f).

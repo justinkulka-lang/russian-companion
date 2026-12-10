@@ -307,6 +307,663 @@
       "decision": "MATCH",
       "verifier": "OWNER",
       "recordedAt": "2026-11-23T21:22:00Z"
+    },
+    {
+      "manifestId": "A02-006",
+      "clipId": "rus-13fc6021",
+      "clipSha256": "3a0368ee6cca5e04abe452661f9698e35cfc01d0387544ed7a7b6c779485e9aa",
+      "text": "лук",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A02-009",
+      "clipId": "rus-648b6b1f",
+      "clipSha256": "18fb3f21fb7e8600321319ac4c4601abcdd21d33962c141c00dcbbbb1d73f8ee",
+      "text": "плод",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-005",
+      "clipId": "rus-d10d3b59",
+      "clipSha256": "4bbbc0e2a031258ad8c8f8e676b7030da1bf710b79576fb5c0b63ddb18f4e2bb",
+      "text": "дверь",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-011",
+      "clipId": "rus-7f86047c",
+      "clipSha256": "3021680336a2dda740976f3aab17f98c0cb3972bb8decfb640991bf58988d4f8",
+      "text": "ма́ма",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-012",
+      "clipId": "rus-29cd30b3",
+      "clipSha256": "516e08af66287016a981049ac5116a2128c45a360dc5a2fa6457206a06619ed4",
+      "text": "молоко́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-014",
+      "clipId": "rus-111b6f75",
+      "clipSha256": "977e15a721567fd1552b8c8d05d19c841e0722d0ee814e50dacbe1fe5626af36",
+      "text": "мужчи́на",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-015",
+      "clipId": "rus-35ffe219",
+      "clipSha256": "071a6fa75db969fadbb2ac6b8a1ce27e55929db70c6fc9d13a4c03a568a07741",
+      "text": "нет",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-017",
+      "clipId": "rus-49e474ae",
+      "clipSha256": "ec4996d1f44ebfec2b1a45a9424cb2688847a412a619ff3d49744c8246b78464",
+      "text": "письмо́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A03-020",
+      "clipId": "rus-88a6b8a8",
+      "clipSha256": "438a6766afb3170a41a36cbb3fe2a4d773d9a39cbc0aa4fc19872fae039aedc1",
+      "text": "спаси́бо",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A04-027",
+      "clipId": "rus-03e441f2",
+      "clipSha256": "0cabf6030247c7c8415b1e1949c99d4f69142822717036e047f0388bcbf14bb4",
+      "text": "они́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A05-004",
+      "clipId": "rus-a724421c",
+      "clipSha256": "f5c0296def8db0de06b8c86ca31ed757976216871c5f14a2d042c88c15411aee",
+      "text": "кафе́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A05-011",
+      "clipId": "rus-37029949",
+      "clipSha256": "9a9951c3163dab331c4cc34474b881e5a5fd6c4b8ee7221b4a4a40a251ee69cb",
+      "text": "меню́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A05-012",
+      "clipId": "rus-a6e3703d",
+      "clipSha256": "3f3befcd98c85ad304ed88d9267e5a03bb879e78e0dc5207250379ebe4c976e1",
+      "text": "метро́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A05-015",
+      "clipId": "rus-a4cc83cb",
+      "clipSha256": "8e7fdab11e4e9a5222860c87e6a719e0791a4ac3a253bce8c20a09977a63d369",
+      "text": "пальто́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A05-018",
+      "clipId": "rus-a4e54aac",
+      "clipSha256": "089e5b88419afe6b3428a8214e39a84f1dfa376646925ce04596d3ac14f47df1",
+      "text": "ра́дио",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A05-019",
+      "clipId": "rus-6178a165",
+      "clipSha256": "721c4c0b52d1c9500cb0dcf0902382da64a50590a01c90d54e0ac3c8c37bd743",
+      "text": "ско́лько",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-003",
+      "clipId": "rus-51b15e3d",
+      "clipSha256": "945889f4a95667317627919d76198e0c8bcf5e4a9bc87e3f2c37abef870b662d",
+      "text": "Ваш",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-005",
+      "clipId": "rus-9d6c7a88",
+      "clipSha256": "280ca70437d6d623349b8828b9ea05b5411d96f28a68de684c9ae575d34a57c0",
+      "text": "Его́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-007",
+      "clipId": "rus-009ee61f",
+      "clipSha256": "e43431b910cf3663917cd77070e88e923a00e7b6937efd6cf3f61c7da2835adc",
+      "text": "же́нщина",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-008",
+      "clipId": "rus-43ae79d7",
+      "clipSha256": "b69c3c06d11d2f4c31c82b6ddc2b07d19be51912975204c035c50f5ae6a2c55a",
+      "text": "же́нщину",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-009",
+      "clipId": "rus-e5057218",
+      "clipSha256": "0cb3f2c1183ffce3a6bf47ce22ec6c7aa48e953c8f5994cc158428a0ef42cc03",
+      "text": "их",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-012",
+      "clipId": "rus-378af25f",
+      "clipSha256": "378af25fa56381a58115acfad13df1d506352210b8e68ab4c5f93b5b056a669b",
+      "text": "Меня́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-020",
+      "clipId": "rus-aa3d7148",
+      "clipSha256": "3967949c3fcf1fe4d1fb2a3aa8389ce7a0b7861a5465e4919d61de7dbf03f18a",
+      "text": "Нас",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-021",
+      "clipId": "rus-d3e1c9ec",
+      "clipSha256": "6667b11972c586fd2e38933c5f5b19072827ec2327a355271267198570d211a0",
+      "text": "Наш",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A06-029",
+      "clipId": "rus-9457577b",
+      "clipSha256": "3f6ea732e22b6112362d8e892e0c44b33f1b5983526767c0bd09a3667530cfd6",
+      "text": "сестра́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A07-019",
+      "clipId": "rus-e26e7c93",
+      "clipSha256": "421711f4bcccbe210b876585db2ff8f1ada161356184ca663d6365906f22eaa2",
+      "text": "си́ний",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A08-001",
+      "clipId": "rus-2bbffe1e",
+      "clipSha256": "5b936199d3e60fd12d5cc1d109ceb9636b35e3a7908acdc6ba508f7ee3aceffe",
+      "text": "бра́тья",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A08-005",
+      "clipId": "rus-4ece028b",
+      "clipSha256": "d3c1ee11a80acd6a13683272ad0a8ea618df32c6fa90a210822e7274c18d1dd4",
+      "text": "друзья́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A08-006",
+      "clipId": "rus-44e2b59d",
+      "clipSha256": "ace52c659ae1cb53a6bd19eef0738e441ccd750648e7f43e5dcd63ba4f02197b",
+      "text": "есть",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A08-010",
+      "clipId": "rus-ad5b69c5",
+      "clipSha256": "c611d97ddd71373adfe703be4611d0716fd51fce04c5e61e20be19eb25f4a800",
+      "text": "лю́ди",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A08-020",
+      "clipId": "rus-6f77ae71",
+      "clipSha256": "b78042e78f0046b9519a956b84dd7c245a68bc357c4bd9fdcd109f33beaeab0f",
+      "text": "челове́к",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-003",
+      "clipId": "rus-47cb29b0",
+      "clipSha256": "9a446b6a2dfc9c43c4f63d6f1cb01c8dcf89d6198421f7f11d9544f2f69a3c06",
+      "text": "во́семь",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-006",
+      "clipId": "rus-ec6cf62c",
+      "clipSha256": "6320f1fd977b22ee227d451d8d417e8c9bdbcaffcd746f8e06b820deab7bc8ff",
+      "text": "два",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-007",
+      "clipId": "rus-7926c141",
+      "clipSha256": "b1ddcb4fddf494d06b265513d4af103c86bc39d73f4044f894caf7e23cc356df",
+      "text": "два́дцать",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-015",
+      "clipId": "rus-ce8e1e02",
+      "clipSha256": "c7d000f31850f360a02467c84f1a69f07851bf303698ab3fd9f64b0e926901a8",
+      "text": "де́вять",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-016",
+      "clipId": "rus-92887970",
+      "clipSha256": "901d7639732a249d92ea00dd2f02f56bfc51340683d97e973642c98b5caf6f09",
+      "text": "девятьсо́т",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-018",
+      "clipId": "rus-dfec6e30",
+      "clipSha256": "fa17860ada09b0ef28555ee0f27e285442e0f8e5851da547688554d2d37f076b",
+      "text": "джи́нсы",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-021",
+      "clipId": "rus-071fd125",
+      "clipSha256": "503e3eee97d4e17105ab638bac7ad641e89b92ef84ca6482823c5a946824e870",
+      "text": "Музе́й",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-022",
+      "clipId": "rus-fcd18eff",
+      "clipSha256": "7f2de1fdacfcdbcb35447cb3f531097d3cbaaa7f922d8b7d85568cc4ff91e1aa",
+      "text": "Неде́ля",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-023",
+      "clipId": "rus-0c26be72",
+      "clipSha256": "1b2969604530b20bd2baa9a7b64802391d7d76216a42e8c1b7b018a9bab617a7",
+      "text": "ноль",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-024",
+      "clipId": "rus-310e3795",
+      "clipSha256": "a9a3463c6b8420372864c874f6d04fdb07e37541e7d4a431c2eb66017344aad3",
+      "text": "оди́н",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-025",
+      "clipId": "rus-dae9417b",
+      "clipSha256": "b002065ba235a54a98315c2b7937a5d3a194afe68adf7b401cd2238d1b3cc2cc",
+      "text": "оди́ннадцать",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-029",
+      "clipId": "rus-0693eca4",
+      "clipSha256": "31cf38bd59a0acb1340295814d2a09b960851643e9c55739acdb8286afdda471",
+      "text": "пятна́дцать",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-031",
+      "clipId": "rus-fffb90df",
+      "clipSha256": "614ebfb9f16f56fd5762c6a798a43829c44e128dd04925dc6333a7046b87fe59",
+      "text": "пятьдеся́т",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-033",
+      "clipId": "rus-a97f6660",
+      "clipSha256": "539afdfea03135aed585c3e15a940b74a93ac4c90075e2df15e2cd15164b4c8b",
+      "text": "семна́дцать",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-034",
+      "clipId": "rus-ddd0565e",
+      "clipSha256": "27b390ea7073e9236bacae19362b15a440d0c0de21aacb7ea96116580e4febcf",
+      "text": "семь",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-035",
+      "clipId": "rus-0d2f3890",
+      "clipSha256": "ac280b337a6a7d982a2b4aa462b1c824a60864939e6ce191057b4f9bb5316a6d",
+      "text": "се́мьдесят",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-038",
+      "clipId": "rus-359ebd8d",
+      "clipSha256": "bdd7c78e0f632bdff0438817a12b4075e651e212fdc2e71aa58f68a8ab5af252",
+      "text": "сто",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A09-041",
+      "clipId": "rus-98d9b606",
+      "clipSha256": "605d49a8bfb213e04cc20e2b28f2920f46461fe1d2210a8a9fd30c769e55ead5",
+      "text": "три",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A10-001",
+      "clipId": "rus-bfa7fa7a",
+      "clipSha256": "126f5b74818ebadb672e834239aa70772dcd34d9ee0fe009090ff4c25142d44a",
+      "text": "без",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A10-005",
+      "clipId": "rus-0ecb6f76",
+      "clipSha256": "db07f8f0e22b054a58d65c3b4f4fc37f044eb4a455763d46120463668f83f6a7",
+      "text": "же́нщин",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A10-006",
+      "clipId": "rus-0a33fa2d",
+      "clipSha256": "71af7c75a70e9e957aa827772c9a21ec30430660621c6262d2bf2982812ed0ae",
+      "text": "же́нщины",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A11-018",
+      "clipId": "rus-db03af1f",
+      "clipSha256": "f094f41b3bad5995e8c989366de7dd51763eba46e5bbe7164c1a4bc76ab13212",
+      "text": "улыба́ться",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A12-007",
+      "clipId": "rus-990eddd2",
+      "clipSha256": "f45f1ce9a0b107089338a09e285a968b914f5ca0a88b062c547050aaa9d489b3",
+      "text": "дома́х",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A12-008",
+      "clipId": "rus-98b6f465",
+      "clipSha256": "48c021929a010f772e2d2be00422e936e510fed4f0a3bedcb1c010df7df166c3",
+      "text": "до́му",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A12-010",
+      "clipId": "rus-5dde2110",
+      "clipSha256": "4e76f5e3e72afa3cc58ddb57ca0eee681e2d26d043d27fce33ed4727fbb6e885",
+      "text": "сде́лать",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A12-014",
+      "clipId": "rus-829f252d",
+      "clipSha256": "b54b007aebc0cac3c0d1800ad3a5d81fd4534fd5b78af42ecb8c206495a9f566",
+      "text": "сказа́ть",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A16-003",
+      "clipId": "rus-b1da15bd",
+      "clipSha256": "cdc9a617b81542aab8ce3d51c929895ce557ef1f10545c7ef9bfef7859d02a8e",
+      "text": "до́ме",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A16-004",
+      "clipId": "rus-2010c3a2",
+      "clipSha256": "5752e4d92067ad17f759b0bec82b446c7e524e9117970504ecafa3ec3f123363",
+      "text": "до́мом",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A16-005",
+      "clipId": "rus-92e38c28",
+      "clipSha256": "e67519b31b8bb820aa69ff2439454092f56b416b75a7e26ec9d051657fc928de",
+      "text": "им",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A16-017",
+      "clipId": "rus-95cbfa40",
+      "clipSha256": "8cf890fb34b074bea3b9df144e95f51a23a1637b25b6ec6fc8da077c98d9c115",
+      "text": "под",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A17-011",
+      "clipId": "rus-f3481c31",
+      "clipSha256": "d5054905f4d506c0b34126cc748e4968c491a643e5883ac65e88d6086b816533",
+      "text": "Март",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A18-009",
+      "clipId": "rus-904bf7e7",
+      "clipSha256": "bc750f5b2d4cfe686b4b7d0d0cbfed16138313342e74d6810c2d30b2ab2ab5ff",
+      "text": "кра́сный",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A18-011",
+      "clipId": "rus-43001559",
+      "clipSha256": "166de93979462382a79950d059fd677b852e67a91477cfdd15c0e88d4c1b3aa7",
+      "text": "ме́нее",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A18-012",
+      "clipId": "rus-602c30ec",
+      "clipSha256": "7026edeb43f813069c6a7a150777c22e4e0b892781f7904863840d47032b8dfc",
+      "text": "наибо́лее",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A18-015",
+      "clipId": "rus-831bbc21",
+      "clipSha256": "b0c54a0fe42e19ea3421b1880f7b592d5190e793be6982436223b0d544365fa6",
+      "text": "са́мый",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A20-004",
+      "clipId": "rus-2e0bd208",
+      "clipSha256": "5ee8d6cbc7dc8c567dce319bc52891fdf124fc278b54640534c797fc178a1d19",
+      "text": "вози́ть",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A21-012",
+      "clipId": "rus-23dcab42",
+      "clipSha256": "a1a0c19fd93ca87d224d4faa52b1af5607a4691faedf187304198ec56cca9a44",
+      "text": "свой",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A21-017",
+      "clipId": "rus-4c0194b7",
+      "clipSha256": "f050f4c398bb382d63f60022ea29ea0a83b72337a04adb956807d0f3fd9ab6e6",
+      "text": "себя́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A22-018",
+      "clipId": "rus-16179924",
+      "clipSha256": "a6f5aff6da4710630062440c7905f4e1a0ce3fc9fe7e199e8ef62aba1fee35ed",
+      "text": "че́тверо",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A25-004",
+      "clipId": "rus-9d1b134c",
+      "clipSha256": "8589bbaf691d4c275acedbab3874165db05fc4054ff6196182636f63193fb6a6",
+      "text": "извини́",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A25-005",
+      "clipId": "rus-32ab79c0",
+      "clipSha256": "e431e5a15afc7e81cbf4f311b954bc9028b1e7fdaf166ee344a32b31901a8240",
+      "text": "Извини́те",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "manifestId": "A30-008",
+      "clipId": "rus-64eb5378",
+      "clipSha256": "f0801ba8247b7be197fcf3ae9bbc6eaba910112fa3747263890893a70c9977ad",
+      "text": "США",
+      "decision": "MATCH",
+      "verifier": "OWNER",
+      "recordedAt": "2026-12-06T12:00:00Z"
     }
   ]
 }

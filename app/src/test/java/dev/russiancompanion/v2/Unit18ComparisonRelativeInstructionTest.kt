@@ -48,9 +48,12 @@ class Unit18ComparisonRelativeInstructionTest {
         // T17c: the 16 typed checks and 2 typed guided items have no options and a Russian key; the six closed items keep every
         // assertion below (was: all 6 Unit 18 items, before typed items existed).
         val all = p.items.filter { it.objectiveId in listOf("obj-u18-comparison", "obj-u18-relative") }
-        assertEquals(24, all.size)
+        // T-AUDIO-2 phase 2 (D110a) expectation change: 24 -> 25 after the comparison dictation item.
+        assertEquals(25, all.size)
         assertEquals(18, all.count { it.kind == "TYPED_FORM" })
-        val items = all.filter { it.kind != "TYPED_FORM" }
+        // T-AUDIO-2 phase 2 (D110a) expectation change: closed items stay 6; the new dictation is TYPED_DICTATION.
+        assertEquals(1, all.count { it.kind == "TYPED_DICTATION" })
+        val items = all.filter { it.kind != "TYPED_FORM" && it.kind != "TYPED_DICTATION" }
         assertEquals(6, items.size)
         items.forEach { item ->
             assertEquals("Which English meaning matches the shown form?", item.prompt)

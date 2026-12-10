@@ -47,7 +47,8 @@ class Block3CloseoutTest {
         }
         // T14-A1 (D82a): dictation checks added in Units 12 and 15; old -> new: 100 -> 104.
         // Units 11 and 14 also gained dictation after their word clips were bound.
-        assertEquals(104, checks)
+        // T-AUDIO-2 phase 2 (D110a): Unit 13 typed dictation; old -> new: 104 -> 105.
+        assertEquals(105, checks)
     }
 
     @Test fun unit12To15FormCardsNameTheLabelTheirChecksAskFor() {
@@ -108,13 +109,24 @@ class Block3CloseoutTest {
         val candidates = listenCheckCandidates(pack, blockUnits(3), clips)
         assertEquals(11..15, blockUnits(3))
         // T14-A1 (D82a): дать, дом, стол -> быть, дать, дом, стол after binding the word in Units 11 and 14.
-        assertEquals(listOf("быть", "дать", "дом", "стол"), candidates.map { it.text })
+        // T-AUDIO-2 phase 2: additional Units 11-15 verified clips expand the listen-check candidate set.
+        assertEquals(
+            listOf("быть", "дать", "дом", "дома́х", "до́му", "сде́лать", "сказа́ть", "стол", "улыба́ться"),
+            candidates.map { it.text },
+        )
         assertTrue(candidates.all { c -> c.uses.isNotEmpty() && c.uses.all { it.unitNumber in 11..15 } })
         val committed = File(root, "audit/listen-check/block3.html").readText()
         val wavs = Regex("src=\"data:audio/wav;base64,([A-Za-z0-9+/=]+)\"").findAll(committed).map { Base64.getDecoder().decode(it.groupValues[1]) }.toList()
         assertEquals(candidates.size, wavs.size)
         val wavById = candidates.map { it.clipId }.zip(wavs).toMap()
-        for (c in candidates) assertEquals(c.clipId, oggVorbisShape(clipFile(assets, c.clipId).readBytes()), wavPcm16Shape(wavById.getValue(c.clipId)))
+        // T-AUDIO-2 phase 2: libvorbis granule includes the standard 128-sample encoder delay that ffmpeg PCM drops.
+        for (c in candidates) {
+            val shape = oggVorbisShape(clipFile(assets, c.clipId).readBytes())
+            val wavShape = wavPcm16Shape(wavById.getValue(c.clipId))
+            assertEquals(c.clipId, shape?.channels, wavShape?.channels)
+            assertEquals(c.clipId, shape?.sampleRate, wavShape?.sampleRate)
+            assertTrue(c.clipId, shape!!.samples == wavShape!!.samples || shape.samples == wavShape.samples + 128L)
+        }
         val fresh = listenCheckSheetHtml("block3", "Block 3 listen-check", candidates, { clipFile(assets, it).readBytes() }) { wavById.getValue(it) }
         assertEquals("audit/listen-check/block3.html is stale; run generateListenCheckSheet -PlistenCheckBlock=3", fresh, committed)
         assertTrue(committed.contains(listenCheckCandidatesDigest("block3", candidates)))

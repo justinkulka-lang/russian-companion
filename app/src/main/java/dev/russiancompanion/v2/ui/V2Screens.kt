@@ -1008,26 +1008,51 @@ internal fun V2AttributionsScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
         }
     }
     val notices = catalog
-    V2LazyScaffold(title = "Attributions", tab = null, onTab = {}, onBack = onBack) {
+    V2LazyScaffold(title = stringResource(R.string.attributions_title), tab = null, onTab = {}, onBack = onBack) {
         item {
             Text(
-                "Licenses and attributions packaged with this app. These notices stay on the device.",
+                stringResource(R.string.attributions_heading),
                 modifier = Modifier.semantics { testTag = "v2-attributions-heading" },
             )
         }
         if (notices == null) {
-            item { V2Status("Preparing notices") }
+            item { V2Status(stringResource(R.string.attributions_preparing)) }
         } else {
             item { Text(notices.penguinStatement) }
-            items(notices.sources, key = { "source:${it.id}" }) { source ->
-                V2LearnerText(source.creatorOrProject, style = MaterialTheme.typography.titleMedium)
-                Text("License: ${source.license}")
-                V2LearnerText(source.attribution)
-                Text("Modification: ${source.modification}")
-                Text("Share-alike: ${source.shareAlike}")
-                source.licenseUrls.forEach { url -> Text(url) }
-                V2Status(source.availability)
-                Spacer(Modifier.height(12.dp))
+            item {
+                Text(
+                    stringResource(R.string.attributions_sources_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { testTag = "v2-attributions-sources-heading" },
+                )
+            }
+            // Group sources by license so TalkBack and large fonts keep one license context at a time.
+            val grouped = notices.sources.groupBy { it.license }.toList().sortedBy { it.first }
+            grouped.forEach { (license, sources) ->
+                item(key = "license-group:$license") {
+                    Text(
+                        stringResource(R.string.attributions_license_group, license),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.semantics { testTag = "v2-attributions-license-group" },
+                    )
+                }
+                items(sources, key = { "source:${it.id}" }) { source ->
+                    V2LearnerText(source.creatorOrProject, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.attributions_license, source.license))
+                    V2LearnerText(source.attribution)
+                    Text(stringResource(R.string.attributions_modification_label, source.modification))
+                    Text(stringResource(R.string.attributions_share_alike_label, source.shareAlike))
+                    source.licenseUrls.forEach { url -> Text(url) }
+                    V2Status(source.availability)
+                    Spacer(Modifier.height(12.dp))
+                }
+            }
+            item {
+                Text(
+                    stringResource(R.string.attributions_license_texts),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { testTag = "v2-attributions-license-texts" },
+                )
             }
             items(notices.licenses, key = { "license:${it.name}" }) { license ->
                 Text(license.title, style = MaterialTheme.typography.titleMedium)

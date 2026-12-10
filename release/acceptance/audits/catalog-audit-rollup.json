@@ -4,22 +4,16 @@
   "result": "NOT_EXECUTED",
   "note": "These inventories support AT-008 and AT-010. They are not retained evidence and do not mark any criterion satisfied.",
   "sourceHashes": {
-    "app/src/main/assets/content/bundled-content.json": "01863054f8c1d46ccb3d4ff02da096034443aec17134e7ee4dda9484c29923df",
-    "catalog/compliance/share-alike-package.json": "5a29af6a595f6979b1a734ea00463d213a56e9788a89ff106963e15bb612c4fc",
-    "catalog/license-chains.json": "db57b6b9014bff9546d4037c4e41128c17dfec0720dab1ce9a0f226c17929fc4",
-    "catalog/source-decisions.json": "da2ed490b41b3e212cc1c035b78c9544b3a44c41ed12dde8ae089801f014aa13"
+    "app/src/main/assets/content/bundled-content.json": "c0115416255559fbf889b848d8efd6760ee18c725712d0c6590dd3e4a3be3e13",
+    "catalog/compliance/share-alike-package.json": "a108e4eeb6881c5375c567e68c6125e71545666d9b8dd8e79746f6b0c5e80eee",
+    "catalog/license-chains.json": "1ec4e22fafea0c0d13d5c3b6e431b97c9d53b29f0a17edd471edf6c8f2e68487",
+    "catalog/source-decisions.json": "61f8e078adf70e8cbd6e1de801bf26bb68f9da7778cf7ad13f3df27dd181eb57"
   },
   "coverage": {
-    "sourceRecords": 5,
-    "sourceTexts": 1000,
-    "assetRightsRecords": 1000,
-    "audioModels": 1000,
-    "audioLicenses": {
-      "CC BY 3.0 US": 74,
-      "CC BY 2.0 FR": 925,
-      "Public domain": 1
-    },
-    "itemsWithIssues": 0
+    "sourceRecords": 9,
+    "sourceTexts": 1073,
+    "assetRightsRecords": 1073,
+    "audioModels": 1073
   },
   "sourceRecords": [
     {
@@ -64,7 +58,7 @@
     },
     {
       "id": "shtooka-fsi-languages-yojik-eu-sakhno-cc-by-3.0-us",
-      "attribution": "Sergue\u00ef Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
+      "attribution": "Sergueï Sakhno and Nicolas Vion, Shtooka Project. Stress-marked text from OpenRussian, CC BY-SA 4.0.",
       "provenance": "fsi-languages.yojik.eu rus-balm-voc-sakhno; OpenRussian accented headword",
       "redistributionBasis": "Mirror README: Creative Commons Attribution 3.0 United States, http://creativecommons.org/licenses/by/3.0/us/. Dictionary text: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Source export: https://github.com/Badestrand/russian-dictionary.",
       "licenseName": "CC BY 3.0 US; CC BY-SA 4.0",

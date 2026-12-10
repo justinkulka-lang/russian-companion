@@ -4,14 +4,14 @@ This is the single source for audio in the year-one app. It records what needs a
 
 Governing rules: Amendment 2, A2-17 to A2-20 (verified audio match, listen-check sheets, audio in the app, foundation audio). MA2-092 to MA2-111 (rights).
 
-The tables below are regenerated from the manifest for DELTA-FIX (2026-12-06). The archived planning snapshot from 2026-11-11 used curriculum commit `877f4145` and listed 807 entries.
+The tables below are regenerated from the manifest for T-AUDIO-2 phase 2 (2026-12-06). The archived planning snapshot from 2026-11-11 used curriculum commit `877f4145` and listed 807 entries.
 
 ## 1. Where things stand
 
-- The app plays verified model recordings and supports slow playback, local recording, replay and comparison. Seventeen units have a dictation tied to a verified clip and an exact frozen key.
-- The APK bundles 1,000 licensed Shtooka clips. The owner's 2026-11-23 listen-check confirmed 34 matches. The registry has 178 targets tied to 29 verified clips. 5 verified clips have no eligible target. Block exports and the global owner results remain in `audit/listen-check/`.
+- The app plays verified model recordings and supports slow playback, local recording, replay and comparison. 21 units have a dictation tied to a verified clip and an exact frozen key.
+- The APK bundles 1,073 licensed clips (1,000 Shtooka plus 73 D107 AUTO-PASS). The owner's 2026-11-23 listen-check confirmed 34 matches; D110a signed off 73 AUTO-PASS clips. The registry has 406 targets tied to 96 verified clips. 11 verified clips have no eligible target. Block exports, the global owner results, and `audit/listen-check/d107-auto-pass-evidence.json` remain in `audit/listen-check/`.
 - D48 allows a stress mark to differ only for a word with exactly one vowel letter. Other words must match the stress exactly. Matching permits initial-letter case differences and trims only outside whitespace. Yo and ye remain distinct.
-- The seven single-letter clips still await the T13-O-n1 tutor recordings. T-AUDIO-2 has not started.
+- Letter-name recordings and the 12 P1 phrases are OWNER_ACCEPTED deferrals for S1.1 under D110b. T-AUDIO-2 phase 2 shipped the 73 AUTO-PASS clips.
 - The source audio is recorded by a native speaker.
 
 ## 2. What needs audio
@@ -20,10 +20,10 @@ The current manifest has 892 rows. It includes the 33 letters and the learner-vi
 
 | Status | Rows |
 |---|---:|
-| NEEDS_RECORDING | 858 |
+| NEEDS_RECORDING | 785 |
 | EXISTING_CLIP_CANDIDATE | 0 |
-| VERIFIED | 5 |
-| BOUND | 29 |
+| VERIFIED | 11 |
+| BOUND | 96 |
 | PLANNED_T14 | 0 |
 
 | Kind | Rows |
