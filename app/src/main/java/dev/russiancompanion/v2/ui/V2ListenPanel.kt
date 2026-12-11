@@ -73,10 +73,11 @@ internal fun rememberWordPlayback(key: Any?): (String, (Boolean) -> Unit) -> Uni
     }
     return { path, finished ->
         val clip = audio?.clips?.verifiedClip(path)
-        if (audio != null && clip != null) {
-            audio.engine.playVerifiedModel(clip.reference, clip.sha256, 1.0f, {}, finished)
-        } else {
-            finished(false)
+        when {
+            audio == null -> finished(false)
+            clip != null -> audio.engine.playVerifiedModel(clip.reference, clip.sha256, 1.0f, {}, finished)
+            // Owner decision 12/11/2026: bundled recordings outside the listen-check registry also play.
+            else -> audio.engine.playModel(path, 1.0f, finished)
         }
     }
 }

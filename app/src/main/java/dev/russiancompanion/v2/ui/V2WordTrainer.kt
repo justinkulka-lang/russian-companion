@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
-import dev.russiancompanion.v2.audio.LessonAudioClips
 import dev.russiancompanion.v2.curriculum.lenientTypedForm
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -65,17 +64,22 @@ internal object VocabBank {
     }.also { cached = it }
 }
 
-internal fun withPlayableWordAudio(words: List<VocabWord>, clips: LessonAudioClips?): List<VocabWord> =
+/**
+ * Owner decision 12/11/2026 ("All recordings, skip homographs"): every bundled recording that ships with the app is used,
+ * not only the owner-verified ones. personal/build_vocab.py attaches a clip only when its stressed text matches the word,
+ * so stress homographs (houses / at home) never share a recording. A clip missing on this device is dropped.
+ */
+internal fun withPlayableWordAudio(words: List<VocabWord>, playable: ((String) -> Boolean)?): List<VocabWord> =
     words.map { word ->
-        if (word.audioPath?.let { clips?.verifiedClip(it) } != null) word else word.copy(clip = String())
+        if (playable != null && word.audioPath?.let(playable) == true) word else word.copy(clip = String())
     }
 
 @Composable
 internal fun rememberWordBank(): List<VocabWord>? {
     val context = LocalContext.current
-    val clips = LocalLessonAudio.current?.clips
-    val words by produceState<List<VocabWord>?>(null, context, clips) {
-        value = withContext(Dispatchers.IO) { withPlayableWordAudio(VocabBank.get(context), clips) }
+    val engine = LocalLessonAudio.current?.engine
+    val words by produceState<List<VocabWord>?>(null, context, engine) {
+        value = withContext(Dispatchers.IO) { withPlayableWordAudio(VocabBank.get(context), engine?.let { e -> e::modelPlayable }) }
     }
     return words
 }
