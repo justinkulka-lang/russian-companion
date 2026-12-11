@@ -41,6 +41,12 @@ internal data object V2MistakeLogRoute
 internal data class V2WordsRoute(val unitNumber: Int = 0)
 
 @Serializable
+internal data object V2PlacementRoute
+
+@Serializable
+internal data object V2MockTestRoute
+
+@Serializable
 internal data object V2PracticeRoute
 
 @Serializable

@@ -232,7 +232,18 @@ internal fun V2NavHost(
                 onLab = { labId -> navController.navigate(V2LabRoute(labId)) },
                 onSavedWork = { navController.navigate(V2SavedWorkRoute) },
                 onWords = { navController.navigate(V2WordsRoute()) },
+                onPlacement = { navController.navigate(V2PlacementRoute) },
+                onMockTest = { navController.navigate(V2MockTestRoute) },
             )
+        }
+        composable<V2PlacementRoute> {
+            val pack = state.pack ?: return@composable
+            V2PlacementScreen(pack, state.learner?.currentUnitNumber ?: 1, onBack = { navController.popBackStack() },
+                onSetCurrentUnit = onSetCurrentUnit)
+        }
+        composable<V2MockTestRoute> {
+            val pack = state.pack ?: return@composable
+            V2MockTestScreen(pack, onBack = { navController.popBackStack() })
         }
         composable<V2WordsRoute> { entry ->
             val number = entry.toRoute<V2WordsRoute>().unitNumber
