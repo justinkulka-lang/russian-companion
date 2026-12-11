@@ -337,11 +337,10 @@ internal fun V2TodayScreen(
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
-        V2StudyPlanList(plan.orEmpty(), onStudy)
-        Spacer(Modifier.height(12.dp))
-        Text("Unit work", style = MaterialTheme.typography.titleMedium)
         V2LearnerText(target.title, style = MaterialTheme.typography.titleLarge)
         Text(target.reason)
+        Spacer(Modifier.height(12.dp))
+        V2StudyPlanList(plan.orEmpty(), onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
@@ -470,6 +469,9 @@ internal fun V2UnitScreen(
         val readiness = readinessLabel(unit)
         if (readiness.isNotEmpty()) {
             Text(readiness, modifier = Modifier.semantics { testTag = "v2-readiness" })
+        }
+        if (unit.number in 11..15 && unit.mappingStatus == "PENDING_CURRICULUM_REVIEWER") {
+            Text(unit.mappingNote, modifier = Modifier.semantics { testTag = "v2-mapping-pending" })
         }
         if (state == V2UnitState.NOT_YET_INSTALLED) {
             Text("This unit is on the map so you can see the Penguin sequence. It has no lesson content, audio, or completion path.")

@@ -79,7 +79,7 @@ internal fun V2StudyPlanList(steps: List<StudyStep>, onStep: (StudyStepKind) -> 
         return
     }
     V2PrimaryButton("Study now: ${steps.first().title}", { onStep(steps.first().kind) }, tag = "v2-study-now")
-    steps.forEachIndexed { index, step ->
-        V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step.kind) }, tag = "v2-study-step-$index")
+    steps.forEachIndexed { index, planned ->
+        V2Card("${index + 1}. ${planned.title}", planned.detail, null, { onStep(planned.kind) }, tag = "v2-study-step-$index")
     }
 }

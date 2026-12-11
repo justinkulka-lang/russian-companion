@@ -409,3 +409,5 @@ v2/ui/V2Screens.kt	v2-open-mock-test	Compose test tag (Modifier.testTag / tag pa
 v2/ui/V2Screens.kt	v2-open-placement	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	today-study	record, route, schema or rule identifier; not shown
 v2/ui/V2Screens.kt	v2-readiness	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	PENDING_CURRICULUM_REVIEWER	enum or status identifier (stored, compared or when label); not shown
+v2/ui/V2Screens.kt	v2-mapping-pending	Compose test tag (Modifier.testTag / tag parameter); not shown
