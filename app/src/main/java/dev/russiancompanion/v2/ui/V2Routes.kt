@@ -34,6 +34,9 @@ internal data class V2UnitTestRoute(val unitNumber: Int)
 internal data class V2LessonNotesRoute(val unitNumber: Int)
 
 @Serializable
+internal data object V2MistakeLogRoute
+
+@Serializable
 internal data object V2PracticeRoute
 
 @Serializable

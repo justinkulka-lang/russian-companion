@@ -725,6 +725,7 @@ internal fun V2SessionScreen(
                         V2LearnerText(rationale, Modifier.semantics { testTag = "v2-item-rationale-${item.id}" })
                     }
                     if (!correct) {
+                        V2MistakeHelp(item, selected, tag = "v2-mistake-${item.id}")
                         step.remediationStepId?.let { target ->
                             V2SecondaryButton(
                                 "Open the explanation",
@@ -924,6 +925,7 @@ internal fun V2ProgressScreen(
     onTab: (V2Tab) -> Unit,
     onSettings: () -> Unit,
     onBackup: () -> Unit,
+    onMistakes: () -> Unit = {},
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val objectiveLines = rememberGoverned(pack, learner, label = "progress") {
@@ -933,9 +935,10 @@ internal fun V2ProgressScreen(
     }
     V2Scaffold(title = "Progress", tab = V2Tab.PROGRESS, onTab = onTab) {
         Text(
-            "Recorded activity and curriculum state. This is not fluency, mastery, or proficiency.",
+            "Your study record.",
             modifier = Modifier.semantics { testTag = "v2-progress-heading" },
         )
+        V2PrimaryButton("My mistakes", onMistakes, tag = "v2-open-mistakes")
         V2Status("Current unit: ${unit?.title ?: "Unavailable"}")
         val currentCompletions = dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers(pack, learner)
         V2Status("Completed units: ${currentCompletions.sorted().joinToString().ifBlank { "none" }}")

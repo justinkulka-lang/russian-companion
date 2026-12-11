@@ -362,3 +362,10 @@ v2/ui/V2UnitTestScreen.kt	v2-review-codepoints-${}	Compose test tag (Modifier.te
 v2/ui/V2UnitTestScreen.kt	v2-review-latin-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2LessonNotes.kt	lessons/unit-%02d.md	asset path of the lesson notes; not shown
 v2/ui/V2LessonNotes.kt	v2-notes-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-mistake-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2PracticeFlows.kt	v2-lab-mistake	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TypedResponseInput.kt	$tag-mistake	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MistakeCoach.kt	feedback/objective-rules.tsv	asset path of the objective rules; not shown
+v2/ui/V2UnitTestScreen.kt	v2-review-mistake-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-mistakes	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MistakeCoach.kt	v2-mistake-log-${}	Compose test tag (Modifier.testTag / tag parameter); not shown

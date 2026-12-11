@@ -68,6 +68,7 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
     V2SecondaryButton("Submit answer", submit, enabled = canSubmit, tag = "$tag-submit")
     if (available && recorded != null && scoreCheckedResponse(item, recorded) == false) {
         if (responseHasLatinLetters(item, recorded)) V2Status("Your answer contains Latin letters; switch to the Russian keyboard.")
+        else V2MistakeHelp(item, recorded, answerShown = revealed, tag = "$tag-mistake")
         V2SecondaryButton("Try again", { draft = "" }, enabled = enabled, tag = "$tag-retry")
         if (!item.isDictation()) V2SecondaryButton("Show answer", { revealed = true }, enabled = enabled, tag = "$tag-reveal")
     }

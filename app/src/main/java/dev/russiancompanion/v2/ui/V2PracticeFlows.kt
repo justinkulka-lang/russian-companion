@@ -218,6 +218,7 @@ internal fun V2LabScreen(
             selectedWrongOptionRationale(item, recorded.selected)?.let { rationale ->
                 V2LearnerText(rationale, Modifier.semantics { testTag = "v2-lab-rationale" })
             }
+            if (!recorded.correct && !item.isTypedResponse()) V2MistakeHelp(item, recorded.selected, tag = "v2-lab-mistake")
             val teaching = labExplanationSteps(pack, item)
             if (teaching.isNotEmpty()) {
                 V2SecondaryButton(

@@ -307,7 +307,15 @@ internal fun V2NavHost(
                 onTab = ::goTab,
                 onSettings = { navController.navigate(V2SettingsRoute) },
                 onBackup = { navController.navigate(V2BackupRoute) },
+                onMistakes = { navController.navigate(V2MistakeLogRoute) },
             )
+        }
+        composable<V2MistakeLogRoute> {
+            val pack = state.pack
+            val learner = state.learner
+            if (pack == null || learner == null) return@composable
+            V2MistakeLogScreen(pack, learner, onBack = { navController.popBackStack() },
+                onOpenLesson = { navController.navigate(V2LessonNotesRoute(it)) })
         }
         composable<V2SettingsRoute> {
             val learner = state.learner

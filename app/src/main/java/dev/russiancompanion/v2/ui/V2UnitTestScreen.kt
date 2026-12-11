@@ -199,5 +199,9 @@ private fun V2UnitTestReview(pack: V2CurriculumPack, attempt: V2UnitTestAttempt)
         }
         if (row.latinHint) Text("Your answer contains Latin letters; switch to the Russian keyboard.",
             modifier = Modifier.semantics { testTag = "v2-review-latin-${row.number}" })
+        val reviewed = pack.item(attempt.itemIds[row.number - 1])
+        if (!row.correct && row.saved != null && !row.latinHint && reviewed != null) {
+            V2MistakeHelp(reviewed, row.saved, answerShown = true, tag = "v2-review-mistake-${row.number}")
+        }
     }
 }

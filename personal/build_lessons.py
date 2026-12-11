@@ -8,3 +8,10 @@ for f in sorted(src.glob("unit-*.md")):
     text = re.sub("([аеёиоуыэюяАЕЁИОУЫЭЮЯ])'", "\\1\u0301", f.read_text(encoding="utf-8"))
     (out / f.name).write_text(unicodedata.normalize("NFC", text), encoding="utf-8")
     print("built", f.name)
+rules = src / "objective-rules.tsv"
+if rules.exists():
+    fb = root / "app" / "src" / "main" / "assets" / "feedback"
+    fb.mkdir(parents=True, exist_ok=True)
+    text = re.sub("([аеёиоуыэюяАЕЁИОУЫЭЮЯ])'", "\\1\u0301", rules.read_text(encoding="utf-8"))
+    (fb / "objective-rules.tsv").write_text(unicodedata.normalize("NFC", text), encoding="utf-8")
+    print("built objective-rules.tsv")
