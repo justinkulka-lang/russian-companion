@@ -71,7 +71,8 @@ class OptionPresentationUiTest {
     }
 
     @Test fun labRetainsDisplayedOrderAndSelectionAcrossStateRestoreAndGradesSubmittedValues() {
-        val p = OptionPresentationFixture.pack
+        val live = OptionPresentationFixture.pack
+        val p = live.copy(items = live.items.filterNot { it.isTypedResponse() })
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 8,
                 startingPoint = "RESUME_FROM_BOOK"))

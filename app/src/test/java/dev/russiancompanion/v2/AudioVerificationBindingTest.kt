@@ -195,9 +195,11 @@ class AudioVerificationBindingTest {
         assertEquals(17, dictations.distinct().size)
         assertTrue(models.isNotEmpty())
         val unitTwoSteps = pack.units.single { it.number == 2 }.sessions.flatMap { it.steps }.map { it.id }.toSet()
-        val locked = referenceSearchLearner(2).copy(completedStepIds = unitTwoSteps)
-        assertFalse(dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, locked, "listening", audio = audio).offer!!.runnable)
-        assertTrue(pronunciationTargets(pack, locked, audio).isEmpty())
+        val unitTwoLearner = referenceSearchLearner(2).copy(completedStepIds = unitTwoSteps)
+        val listening = dev.russiancompanion.v2.curriculum.practiceLabSnapshot(pack, unitTwoLearner, "listening", audio = audio)
+        assertTrue(listening.offer!!.runnable)
+        assertEquals(listOf("u2-i-dictation"), listening.items.map { it.id })
+        assertTrue(pronunciationTargets(pack, unitTwoLearner, audio).isNotEmpty())
     }
 
     @Test fun firstLetterCaseIsTheOnlyAddedDifference() {

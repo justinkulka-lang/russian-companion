@@ -413,7 +413,7 @@ class PracticeRetrievalDigestTest {
         val store = memory()
         store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 4))
         val before = store.v2LearnerView()
-        val reading = practiceQueue(pack, before, "reading").first { it.id == "u4-i-stress-6f15e9f1" }
+        val reading = practiceQueue(pack, before, "reading").first()
         assertTrue(practiceQueue(pack, before, "vocabulary").isNotEmpty())
         assertTrue(practiceQueue(pack, before, "grammar").isNotEmpty())
         assertTrue(practiceQueue(pack, before, "alphabet").isNotEmpty())

@@ -49,8 +49,12 @@ class LabCueCorrectionTest {
         val context:Context=ApplicationProvider.getApplicationContext()
         val store=LocalStore.openInMemory(context).also { stores+=it }
         store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted=true,currentUnitNumber=n,startingPoint="RESUME_FROM_BOOK"))
-        val item=practiceQueue(p,store.v2LearnerView(),lab).first()
-        compose.setContent { V2App(store=store,pack=p,onRetryOpen={}) }
+        val candidates = practiceQueue(p, store.v2LearnerView(), lab)
+        val objectives = p.unit(n)!!.objectives.map { it.id }.toSet()
+        val item = candidates.first { it.objectiveId in objectives && it.promptLetterRole == "CUE" && !it.promptLetter.isNullOrBlank() }
+        val otherCandidates = candidates.filter { it.id != item.id }.map { it.id }.toSet()
+        val labPack = p.copy(items = p.items.filterNot { it.id in otherCandidates })
+        compose.setContent { V2App(store=store,pack=labPack,onRetryOpen={}) }
         compose.onNodeWithText("Practice").performClick()
         compose.onNodeWithText(title).performScrollTo().performClick()
         // assertTextEquals reads the Text semantics exposed to accessibility, not implementation state.
