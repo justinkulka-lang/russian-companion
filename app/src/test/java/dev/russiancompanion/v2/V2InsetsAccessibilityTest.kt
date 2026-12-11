@@ -92,12 +92,15 @@ class V2InsetsAccessibilityTest {
     }
 
     @Test fun practiceOptionHasLabelledActionAndKeepsSubmissionSeparate() {
-        val pack = OptionPresentationFixture.pack
+        val live = OptionPresentationFixture.pack
         LocalStore.openInMemory(context()).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true,
                 currentUnitNumber = 8, startingPoint = "RESUME_FROM_BOOK"))
             val learner = store.v2LearnerView()
-            val item = practiceQueue(pack, learner, "grammar").first()
+            val candidates = practiceQueue(live, learner, "grammar")
+            val item = candidates.first { !it.isTypedResponse() }
+            val otherCandidates = candidates.filter { it.id != item.id }.map { it.id }.toSet()
+            val pack = live.copy(items = live.items.filterNot { it.id in otherCandidates })
             var submissions = 0
             compose.setContent { V2LabScreen(pack, learner, "grammar", emptySet(), {}, { _, _ ->
                 submissions++; true
