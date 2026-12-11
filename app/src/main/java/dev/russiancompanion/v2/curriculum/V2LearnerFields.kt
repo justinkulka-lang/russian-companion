@@ -22,7 +22,6 @@ internal object V2LearnerFields {
     /** Field kind -> (UI file, expression that renders it). */
     val RENDERED: Map<String, Pair<String, String>> = linkedMapOf(
         "unit.title" to ("V2Screens.kt" to "unit.title"),
-        "unit.mappingNote" to ("V2Screens.kt" to "unit.mappingNote"),
         // T15h (D25e): shortLabel is rendered through topicLabel() on Today, the course cards and unit headings.
         "unit.shortLabel" to ("V2Screens.kt" to "topicLabel()"),
         "binderTask.prompt" to ("V2UnitTestScreen.kt" to "task.prompt"),
@@ -76,7 +75,10 @@ internal object V2LearnerFields {
     // T16c-n2 (owner decisions D37a/D37b): the step status line shows a plain label for the step kind (stepStatus), not the raw
     // value, so step.kind moves from RENDERED to declared-but-scanned (it is still scanned).
     // AF-1b (FS15): attribution IDs are list keys. Their text stays in the scan.
-    val DECLARED_NOT_RENDERED: Set<String> = setOf("unit.topicSummary", "item.answer", "reference.reviewStatus", "step.kind", "notice.sourceId")
+    // The personal-edition unit screen omits the mapping note. The pack field still goes through the scan.
+    val DECLARED_NOT_RENDERED: Set<String> = setOf(
+        "unit.topicSummary", "unit.mappingNote", "item.answer", "reference.reviewStatus", "step.kind", "notice.sourceId",
+    )
 
     val KINDS: Set<String> get() = RENDERED.keys + DECLARED_NOT_RENDERED
 
