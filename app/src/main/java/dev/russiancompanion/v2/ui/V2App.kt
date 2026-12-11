@@ -122,7 +122,7 @@ internal fun V2StartupHost(
     when (phase) {
         V2PersistencePhase.LOADING -> {
             CompositionLocalProvider(LocalV2PersistenceStatus provides "Loading curriculum") {
-                V2LocalDataScreen(message = "The course pack is opening on this device.", onRetry = {})
+                V2LocalDataScreen(message = "The course pack is opening on this device.", onRetry = null)
             }
         }
         V2PersistencePhase.FAILED -> {
@@ -485,6 +485,29 @@ internal fun V2App(
                                         resumeIdentitySchema = GOVERNED_IDENTITY_SCHEMA,
                                     ),
                                 )
+                            }
+                        }
+                        Unit
+                    },
+                    onSetCurrentUnit = { number ->
+                        val epoch = store.learnerMutationEpoch()
+                        writes.submit("current-unit") {
+                            val (sessionId, digest) = withContext(Dispatchers.Default) {
+                                V2PackIdentityIndex.warm(pack)
+                                val sessionId = pack.unit(number)?.sessions?.firstOrNull()?.id
+                                sessionId to sessionId?.let { resumePositionDigest(pack, it, 0) }.orEmpty()
+                            }
+                            withCapturedLearnerEpoch(epoch) {
+                                val profile = api.profile()
+                                api.saveProfile(profile.copy(
+                                    currentUnitNumber = number,
+                                    // Placement by the learner's own choice: earlier units count as skipped, never completed.
+                                    startingPoint = if (number > 1) V2StartingPoint.RESUME_FROM_BOOK.name else profile.startingPoint,
+                                    currentSessionId = sessionId,
+                                    currentStepIndex = 0,
+                                    resumeContentDigest = digest,
+                                    resumeIdentitySchema = if (digest.isEmpty()) 0 else GOVERNED_IDENTITY_SCHEMA,
+                                ))
                             }
                         }
                         Unit

@@ -25,15 +25,18 @@ class TypedResponseTest {
     @Test fun exactListedVariantsAndOnlyThePermittedNormalizationAreScored() {
         val i = item()
         assertTrue(typedItemDefects(i).isEmpty())
-        for (answer in listOf("Hello", "hello", "Hi", "hi", "He\u0301llo")) assertEquals(answer, true, scoreCheckedResponse(i, answer))
-        for (answer in listOf("HELLO", "hEllo", "Hello!", "Hell o", "Helo", "Hey"))
+        // Owner leniency (12/10/2026): case and a final end mark no longer matter; spelling and inner spaces still do.
+        for (answer in listOf("Hello", "hello", "Hi", "hi", "He\u0301llo", "HELLO", "hEllo", "Hello!", "Hello."))
+            assertEquals(answer, true, scoreCheckedResponse(i, answer))
+        for (answer in listOf("Hell o", "Helo", "Hey", "Hello,"))
             assertEquals(answer, false, scoreCheckedResponse(i, answer))
         assertNull(scoreCheckedResponse(i, ""))
         assertNull(scoreCheckedResponse(i, "  "))
         assertEquals(true, scoreCheckedResponse(item(listOf("two words")), "Two words"))
-        assertEquals(false, scoreCheckedResponse(item(listOf("two words")), "Two Words"))
-        assertEquals(false, scoreCheckedResponse(item(listOf("two words")), "two  words"))
-        assertEquals(false, scoreCheckedResponse(item(listOf("café")), "cafe"))
+        assertEquals(true, scoreCheckedResponse(item(listOf("two words")), "Two Words"))
+        assertEquals(true, scoreCheckedResponse(item(listOf("two words")), "two  words"))
+        assertEquals(false, scoreCheckedResponse(item(listOf("two words")), "twowords"))
+        assertEquals(true, scoreCheckedResponse(item(listOf("café")), "cafe")) // acute is the stress mark; it is compared separately
         assertEquals(false, scoreCheckedResponse(item(listOf("test")), "te\u0300st"))
     }
 
@@ -77,24 +80,27 @@ class TypedResponseTest {
         assertFalse(unitTestAttemptCurrent(p, restored))
     }
 
-    @Test fun leadingAndTrailingWhitespaceAreTrimmedButInnerSpacesAreNotCollapsed() {
+    @Test fun leadingAndTrailingWhitespaceAreTrimmedAndInnerSpaceRunsCollapse() {
         val i = item()
         assertEquals(true, scoreCheckedResponse(i, " Hello"))
         assertEquals(true, scoreCheckedResponse(i, "Hello "))
         assertEquals(true, scoreCheckedResponse(i, "\tHello\r\n"))
         assertEquals(true, scoreCheckedResponse(item(listOf("two words")), " Two words "))
-        assertEquals(false, scoreCheckedResponse(item(listOf("two words")), " Two  words "))
+        assertEquals(true, scoreCheckedResponse(item(listOf("two words")), " Two  words "))
+        assertEquals(true, scoreCheckedResponse(item(listOf("two words")), "two\u00a0words"))
+        assertEquals(true, scoreCheckedResponse(item(listOf("two\u00a0words")), "two words"))
         assertEquals(false, scoreCheckedResponse(i, " Hel lo "))
-        assertEquals(false, scoreCheckedResponse(i, " HELLO "))
-        assertEquals(false, scoreCheckedResponse(i, " Hello! "))
+        assertEquals(true, scoreCheckedResponse(i, " HELLO "))
+        assertEquals(true, scoreCheckedResponse(i, " Hello! "))
     }
 
-    @Test fun alphabetVariantsAndStressAreAllowedWithoutUnicodeDecompositionOrOtherCaseFolding() {
+    @Test fun alphabetVariantsStressAndUnicodeCompositionAreAllowed() {
         val i = item(listOf("\u0451"))
         for (answer in listOf("\u0451", "\u0435", "\u0401", "\u0415", "\u0435\u0301"))
             assertEquals(true, scoreCheckedResponse(i, answer))
-        assertEquals(false, scoreCheckedResponse(i, "\u0435\u0308"))
-        assertEquals(false, scoreCheckedResponse(item(listOf("a\u0451")), "a\u0415"))
+        // NFC: е + combining diaeresis is ё, which counts as е.
+        assertEquals(true, scoreCheckedResponse(i, "\u0435\u0308"))
+        assertEquals(true, scoreCheckedResponse(item(listOf("a\u0451")), "a\u0415"))
         assertEquals("(hello)", normalizeTypedResponse("(Hello)"))
         assertEquals("hello", normalizeTypedResponse(normalizeTypedResponse("He\u0301llo")))
         // Simple first-letter case applies to a full code point, not half a surrogate pair.
@@ -191,5 +197,43 @@ class TypedResponseTest {
         // source, so the only typed error is the missing citation; every other typed check still passes.
         val typedErrors = V2Validator.validate(p.copy(items = p.items + valid)).errors.filter { it.contains("Typed item") }
         assertEquals(listOf("Typed item typed-fixture cites no frozen cell or line for its key"), typedErrors)
+    }
+
+    /** Owner report 12/10/2026: correct й, ъ, ь answers in the Unit 1 test were marked wrong (7 of 10 every time). */
+    @Test fun unit1TypedLettersAcceptWhatPhoneKeyboardsAndHandwritingActuallySend() {
+        val p = pack()
+        val plan = unitTestPlan(p, p.unit(1)!!)!!
+        val typed = plan.itemIds.take(3).map { p.item(it)!! }
+        assertEquals(listOf("\u0439", "\u044a", "\u044c"), typed.map { it.answer })
+        for (item in typed) {
+            val lower = item.answer; val upper = lower.uppercase()
+            val variants = listOf(lower, upper, " $lower ", "$upper$lower", "$upper $lower", "$upper/$lower", "$upper, $lower",
+                "$lower\u200b", "\ufeff$lower", "$lower.", "\u00a0$upper\u00a0")
+            for (v in variants) assertEquals("${item.id} <$v>", true, scoreCheckedResponse(item, v))
+        }
+        val shortI = typed[0]
+        assertEquals(true, scoreCheckedResponse(shortI, "\u0438\u0306"))           // и + combining breve
+        assertEquals(true, scoreCheckedResponse(shortI, "\u0418\u0306\u0438\u0306")) // Й й, both decomposed
+        assertEquals(true, scoreCheckedResponse(typed[2], "b"))                    // handwriting reads ь as Latin b
+        // Still wrong: another letter, or two different letters.
+        assertEquals(false, scoreCheckedResponse(shortI, "\u0438"))
+        assertEquals(false, scoreCheckedResponse(typed[1], "\u044c"))
+        assertEquals(false, scoreCheckedResponse(typed[2], "\u044a"))
+        assertEquals(false, scoreCheckedResponse(shortI, "\u0439\u0439\u0439"))
+        assertEquals(false, scoreCheckedResponse(shortI, "\u0419\u044c"))
+    }
+
+    @Test fun latinLookAlikesCountOnlyForCyrillicKeysAndEveryShippedKeyStillScores() {
+        val home = item(listOf("\u0434\u043e\u043c"))
+        assertEquals(true, scoreCheckedResponse(home, "\u0434o\u043c"))  // Latin o
+        assertTrue(responseHasLatinLetters(home, "\u0434o\u043c"))
+        assertFalse(responseHasLatinLetters(home, "\u0434\u043e\u043c"))
+        assertEquals(false, scoreCheckedResponse(item(listOf("Hello")), "Hell\u043e")) // English key: no mapping
+        val p = pack()
+        for (i in p.items.filter { it.isTypedResponse() && typedItemDefects(it).isEmpty() }) for (key in i.typedAnswerKey!!.acceptedAnswers) {
+            assertEquals(i.id, true, scoreCheckedResponse(i, key))
+            assertEquals(i.id, true, scoreCheckedResponse(i, " ${key.uppercase()} "))
+            assertEquals(i.id, true, scoreCheckedResponse(i, key.replace('\u00a0', ' ')))
+        }
     }
 }

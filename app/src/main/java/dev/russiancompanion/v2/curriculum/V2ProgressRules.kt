@@ -240,9 +240,9 @@ internal fun reviewedGuidedPractice(pack: V2CurriculumPack, remediationStepId: S
 
 internal fun advancementRuleSummary(rule: V2AdvancementRule): String {
     val parts = mutableListOf<String>()
-    if (rule.requireInstruction) parts += "Finish the required instruction steps"
+    if (rule.requireInstruction) parts += "Finish the required instruction steps (or pass the unit test)"
     if (rule.requireBookSelfAttestation) parts += "Self-attest the book work for this unit"
-    if (rule.requireAppChecks) parts += "Demonstrate at least ${rule.minimumDistinctChecks} distinct in-app checks"
+    if (rule.requireAppChecks) parts += "Demonstrate at least ${rule.minimumDistinctChecks} distinct in-app checks, or pass the unit test"
     if (rule.requireDueReview) parts += "Complete the scheduled review"
     if (rule.tutorOptional) parts += "Tutor review is optional"
     return if (parts.isEmpty()) "This unit has no advancement requirements." else parts.joinToString("; ")
@@ -368,7 +368,9 @@ internal fun ordinaryUnitRequirements(
         remaining += V2Validator.unresolvedLateUnitAdvancementBlockers(pack, unit)
     }
     remaining += V2Validator.unresolvedPartialUnitAdvancementBlockers(pack, unit)
-    if (rule.requireInstruction) {
+    // Owner decision (12/11/2026): a passed, current unit test also stands in for the instruction steps.
+    val testPassed by lazy { unitTestPassedForAdvancement(pack, unit, learner) }
+    if (rule.requireInstruction && !testPassed) {
         val instructionSteps = requiredInstructionSteps(unit)
         if (instructionSteps.any { !completedStepCounts(pack, learner, it.id) }) {
             remaining += "Finish the required instruction steps"
@@ -377,7 +379,7 @@ internal fun ordinaryUnitRequirements(
     if (rule.requireBookSelfAttestation && unit.number !in learner.bookAttestedUnits) {
         remaining += "Self-attest the book work for this unit"
     }
-    if (rule.requireAppChecks) {
+    if (rule.requireAppChecks && !testPassed) {
         val requiredObjectiveIds = unit.objectives.filter { it.gating }.map { it.id }.toSet()
         val checkIds = unit.sessions.flatMap { it.steps }.flatMap { it.itemIds }.distinct()
             .filter { pack.item(it)?.objectiveId in requiredObjectiveIds }
@@ -462,3 +464,31 @@ internal fun searchCurriculum(
         }
     }
 }
+
+/** One gating recognition question the learner has not yet answered correctly, and where it is taught. */
+internal data class V2MissingCheck(val item: V2CheckItem, val objective: V2Objective, val session: V2Session?, val stepIndex: Int)
+
+/**
+ * Names the exact questions behind each unmet "Demonstrate every check for ..." requirement, in lesson order. Display only:
+ * it reads the same credit as objectiveState and changes nothing about what advancement requires.
+ */
+internal fun missingRecognitionChecks(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<V2MissingCheck> {
+    val rule = unit.advancement ?: return emptyList()
+    if (!rule.requireAppChecks || unitTestPassedForAdvancement(pack, unit, learner)) return emptyList()
+    val credit = creditItemIds(pack, learner)
+    return unit.objectives.filter { it.kind == "RECOGNITION" && it.gating }
+        .filter { objectiveState(it, learner, pack) != V2ObjectiveState.DEMONSTRATED_IN_APP_CHECKS }
+        .flatMap { objective ->
+            pack.items.filter { it.objectiveId == objective.id && it.id !in credit }.map { item ->
+                val located = unit.sessions.firstNotNullOfOrNull { session ->
+                    session.steps.indexOfFirst { item.id in it.itemIds }.takeIf { it >= 0 }?.let { session to it }
+                }
+                V2MissingCheck(item, objective, located?.first, located?.second ?: -1)
+            }
+        }
+}
+
+/** True when the learner's latest submitted attempt at this unit's current test passed. */
+internal fun unitTestPassedForAdvancement(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): Boolean =
+    learner.unitTestAttempts.filter { it.unitNumber == unit.number && it.submittedOrder > 0 && it.passed }
+        .any { unitTestAttemptCurrent(pack, it) }

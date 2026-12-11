@@ -60,6 +60,7 @@ class UiStringLintTest {
         "v2/curriculum/V2PackLoader.kt" to "pack parsing; its require() messages are diagnostics",
         "v2/curriculum/V2SpacedReview.kt" to "scheduling; its rejection reasons are diagnostics, not shown",
         "v2/data/V2Entities.kt" to "database entities; column names only",
+        "release/ReleaseSourceDigest.kt" to "release source digest; shares only the GIT_COMMIT name with Settings; its literals are paths and identifiers, never shown",
     )
     /** Declared names that also occur as ordinary words in UI code, so they do not show that a file is used. */
     private val GENERIC_NAMES = setOf("main", "interface", "compare", "indexOf")

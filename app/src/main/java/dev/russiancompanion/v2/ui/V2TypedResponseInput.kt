@@ -28,6 +28,7 @@ import dev.russiancompanion.v2.curriculum.typedItemDefects
 import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.curriculum.isTypedResponse
 import dev.russiancompanion.v2.curriculum.scoreCheckedResponse
+import dev.russiancompanion.v2.curriculum.responseHasLatinLetters
 
 internal val RussianAnswerKeyboardOptions = KeyboardOptions(
     capitalization = KeyboardCapitalization.None,
@@ -66,6 +67,7 @@ internal fun V2TypedResponseInput(item: V2CheckItem, context: String, recorded: 
         }.semantics { testTag = "$tag-input" })
     V2SecondaryButton("Submit answer", submit, enabled = canSubmit, tag = "$tag-submit")
     if (available && recorded != null && scoreCheckedResponse(item, recorded) == false) {
+        if (responseHasLatinLetters(item, recorded)) V2Status("Your answer contains Latin letters; switch to the Russian keyboard.")
         V2SecondaryButton("Try again", { draft = "" }, enabled = enabled, tag = "$tag-retry")
         if (!item.isDictation()) V2SecondaryButton("Show answer", { revealed = true }, enabled = enabled, tag = "$tag-reveal")
     }

@@ -342,3 +342,22 @@ v2/notices/V2OfflineNotices.kt	units-6-10-curriculum-notice.txt	asset or file pa
 v2/notices/V2OfflineNotices.kt	units-26-30-curriculum-notice.txt	asset or file path
 v2/notices/V2OfflineNotices.kt	cc-by-sa-4.0.txt	asset or file path
 v2/notices/V2OfflineNotices.kt	app/src/main/assets/content/catalog-notice.txt	asset or file path
+v2/ui/V2App.kt	current-unit	storage, identity or route key; not shown
+v2/ui/V2BackupScreen.kt	v2-backup-install-reminder	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	unit-missing	storage, identity or route key; not shown
+v2/ui/V2Screens.kt	v2-missing-checks	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-missing-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-settings-build	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-current-unit-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-current-unit-earlier	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-current-unit-later	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-current-unit-pick	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-current-unit-set	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-unit-test-not-advancement	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-test-choice-save-$index	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	U+%04X	code point format pattern; the formatted code point is shown, not this pattern
+v2/ui/V2UnitTestScreen.kt	v2-unit-test-review	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-review-prompt-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-review-row-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-review-codepoints-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2UnitTestScreen.kt	v2-review-latin-${}	Compose test tag (Modifier.testTag / tag parameter); not shown

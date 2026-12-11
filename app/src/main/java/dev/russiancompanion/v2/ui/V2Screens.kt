@@ -9,6 +9,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -78,6 +79,7 @@ import dev.russiancompanion.v2.curriculum.searchReferences
 import dev.russiancompanion.v2.curriculum.session
 import dev.russiancompanion.v2.curriculum.todaysSession
 import dev.russiancompanion.v2.curriculum.topicLabel
+import dev.russiancompanion.v2.curriculum.missingRecognitionChecks
 import dev.russiancompanion.v2.curriculum.unit
 import dev.russiancompanion.v2.curriculum.unitState
 import dev.russiancompanion.v2.curriculum.visibleReferences
@@ -132,10 +134,12 @@ internal fun <T> rememberGoverned(
 }
 
 @Composable
-internal fun V2LocalDataScreen(message: String, onRetry: () -> Unit) {
+internal fun V2LocalDataScreen(message: String, onRetry: (() -> Unit)?) {
     V2Scaffold(title = "Local data", tab = null, onTab = {}, footer = {
-        androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
-            V2PrimaryButton("Retry", onRetry, tag = "v2-retry")
+        if (onRetry != null) {
+            androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
+                V2PrimaryButton("Retry", onRetry, tag = "v2-retry")
+            }
         }
     }) {
         Text(message, style = MaterialTheme.typography.bodyLarge)
@@ -417,6 +421,7 @@ internal fun V2UnitScreen(
     onOpenCumulativeReview: () -> Unit = {},
     onOpenUnitTest: () -> Unit = {},
     onBinderSelfCheck: () -> Unit = {},
+    onOpenStep: (String, Int) -> Unit = { sessionId, _ -> onOpenSession(sessionId) },
 ) {
     val unit = pack.unit(unitNumber) ?: return
     val state = unitState(pack, unit, learner)
@@ -488,6 +493,24 @@ internal fun V2UnitScreen(
                 },
             )
             V2PrimaryButton("Advance if requirements are met", { onAdvance(unit.number) }, enabled = decision.allowed, tag = "v2-advance")
+            if (!decision.allowed) {
+                val missing = rememberGoverned(pack, learner, label = "unit-missing") { missingRecognitionChecks(pack, unit, learner) }
+                if (!missing.isNullOrEmpty()) {
+                    Text("Questions not yet answered correctly (${missing.size})", style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { testTag = "v2-missing-checks" })
+                    Text("Each of these must be answered right once in its lesson. Tap one to go straight to it.")
+                    missing.forEach { m ->
+                        val where = m.session?.let { "${it.title}, step ${m.stepIndex + 1}" } ?: "not in a lesson step"
+                        val cue = m.item.promptLetter?.takeIf { m.item.promptLetterRole == "CUE" }?.let { " ($it)" }.orEmpty()
+                        if (m.session != null) {
+                            V2SecondaryButton("${m.item.prompt}$cue · $where", { onOpenStep(m.session.id, m.stepIndex) },
+                                tag = "v2-missing-${m.item.id}")
+                        } else {
+                            V2LearnerText("${m.item.prompt}$cue · $where", modifier = Modifier.semantics { testTag = "v2-missing-${m.item.id}" })
+                        }
+                    }
+                }
+            }
         }
         Spacer(Modifier.height(12.dp))
         V2UnitCourseworkSection(pack, learner, unit, onOpenUnitTest, onBinderSelfCheck)
@@ -969,6 +992,9 @@ internal fun V2SettingsScreen(
     onAppearance: (AppearancePreference) -> Unit,
     onTransliteration: (Boolean) -> Unit,
     onAttributions: () -> Unit,
+    pack: V2CurriculumPack? = null,
+    currentUnit: Int = 1,
+    onSetCurrentUnit: (Int) -> Unit = {},
 ) {
     V2Scaffold(title = "Settings", tab = null, onTab = {}, onBack = onBack) {
         Text("Appearance", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-settings-heading" })
@@ -987,6 +1013,7 @@ internal fun V2SettingsScreen(
         if (appearanceSaveFailed) V2Status("Appearance was not saved.")
         Text("Transliteration", style = MaterialTheme.typography.titleMedium)
         CompanionToggle("Show transliteration support notes", transliterationEnabled, onTransliteration)
+        if (pack != null) V2CurrentUnitPicker(pack, currentUnit, onSetCurrentUnit)
         Text("Limits", style = MaterialTheme.typography.titleMedium)
         V2Status("Unrelated catalog audio is not assigned to Units 1–2.")
         V2Status("The app does not score handwriting or pronunciation.")
@@ -995,6 +1022,8 @@ internal fun V2SettingsScreen(
         Text("Secondary tools", style = MaterialTheme.typography.titleMedium)
         V2SecondaryButton("Attributions and licenses", onAttributions)
         V2Status("Version ${dev.russiancompanion.BuildConfig.VERSION_NAME}")
+        Text("Build ${dev.russiancompanion.BuildConfig.GIT_COMMIT.take(8)} · ${dev.russiancompanion.BuildConfig.VERSION_CODE}",
+            modifier = Modifier.semantics { testTag = "v2-settings-build" })
     }
 }
 
@@ -1105,3 +1134,30 @@ private val STEP_KIND_LABELS = mapOf(
 internal fun stepStatus(index: Int, count: Int, kind: String): String =
     "Step ${index + 1} of $count" + (STEP_KIND_LABELS[kind]?.let { " · $it" } ?: "")
 
+
+/**
+ * Start where you are in the book. Choosing a later unit marks earlier units as skipped by your choice (the existing
+ * RESUME_FROM_BOOK placement rule); it records nothing as completed and grants no credit.
+ */
+@Composable
+private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetCurrentUnit: (Int) -> Unit) {
+    val numbers = pack.units.map { it.number }.sorted()
+    if (numbers.isEmpty()) return
+    var pick by rememberSaveable(currentUnit) { mutableIntStateOf(currentUnit.coerceIn(numbers.first(), numbers.last())) }
+    val unit = pack.unit(pick)
+    Text("Current unit", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-current-unit-heading" })
+    Text("Now: Unit $currentUnit. Pick the unit that matches the Penguin lesson you are on.")
+    androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        V2SecondaryButton("Earlier", { pick = (pick - 1).coerceAtLeast(numbers.first()) }, enabled = pick > numbers.first(),
+            tag = "v2-current-unit-earlier")
+        Spacer(Modifier.width(8.dp))
+        V2SecondaryButton("Later", { pick = (pick + 1).coerceAtMost(numbers.last()) }, enabled = pick < numbers.last(),
+            tag = "v2-current-unit-later")
+    }
+    Text("Unit $pick: ${unit?.topicLabel().orEmpty()} · Penguin Lesson ${unit?.penguinLesson ?: "?"}",
+        modifier = Modifier.semantics { testTag = "v2-current-unit-pick" })
+    if (pick != currentUnit) {
+        V2Status("Earlier units stay open and count as skipped by your choice, not completed. No credit is given.")
+        V2PrimaryButton("Make Unit $pick my current unit", { onSetCurrentUnit(pick) }, tag = "v2-current-unit-set")
+    }
+}

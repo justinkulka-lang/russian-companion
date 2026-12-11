@@ -292,7 +292,13 @@ class UnitTestAndBinderTest {
                         compose.onNodeWithTag("v2-test-typed-0").assertTextContains(value)
                     }
                     compose.onNodeWithTag("v2-test-typed-save-$index").performScrollTo().performClick()
-                } else compose.onNodeWithTag("v2-test-option-$index-$value").performScrollTo().performClick()
+                } else {
+                    // A tap only selects; nothing is stored until "Save answer".
+                    compose.onNodeWithTag("v2-test-option-$index-$value").performScrollTo().performClick()
+                    compose.waitForIdle()
+                    assertEquals(index, s.v2LearnerView().unitTestAttempts.single().answers.size)
+                    compose.onNodeWithTag("v2-test-choice-save-$index").performScrollTo().assertIsEnabled().performClick()
+                }
                 compose.waitUntil(30_000) { s.v2LearnerView().unitTestAttempts.single().answers.size == index + 1 }
                 if (index < attempt.itemIds.lastIndex) {
                     compose.onNodeWithText("Next question").performScrollTo().performClick()
@@ -307,6 +313,14 @@ class UnitTestAndBinderTest {
             compose.onNodeWithTag("v2-unit-test-submit").performScrollTo().assertIsEnabled().performClick()
             waitTag("v2-unit-test-result")
             compose.onNodeWithTag("v2-unit-test-result").assertTextEquals("15 of 20 correct. Pass mark 80 percent. Not passed.")
+            // Per-question review: each saved answer exactly as stored, the key, and the grade.
+            val submitted = s.v2LearnerView().unitTestAttempts.single()
+            submitted.itemIds.forEachIndexed { index, id ->
+                val verdict = if (index < 5) "Wrong" else "Correct"
+                val saved = if (index < 5) wrong(f, id) else right(f, id)
+                compose.onNodeWithTag("v2-review-row-${index + 1}").performScrollTo()
+                    .assertTextEquals("You saved: «$saved» · Answer: «${right(f, id)}» · $verdict")
+            }
             val missed = unitTestRemediation(f, s.v2LearnerView().unitTestAttempts.single())
             compose.onNodeWithTag("v2-unit-test-remediate-${missed.first().first.id}").performScrollTo().assertIsDisplayed()
             compose.onNodeWithTag("v2-unit-test-retake").performScrollTo().performClick()
