@@ -82,7 +82,6 @@ import dev.russiancompanion.v2.curriculum.missingRecognitionChecks
 import dev.russiancompanion.v2.curriculum.unit
 import dev.russiancompanion.v2.curriculum.unitState
 import dev.russiancompanion.v2.curriculum.visibleReferences
-import dev.russiancompanion.v2.curriculum.readinessLabel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -337,9 +336,6 @@ internal fun V2TodayScreen(
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
-        V2LearnerText(target.title, style = MaterialTheme.typography.titleLarge)
-        Text(target.reason)
-        Spacer(Modifier.height(12.dp))
         V2StudyPlanList(plan.orEmpty(), onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
@@ -408,8 +404,7 @@ internal fun V2CourseScreen(
                 V2UnitState.CURRENT -> "Current"
                 V2UnitState.AVAILABLE -> "Available"
                 V2UnitState.COMPLETED -> "Completed"
-                // Personal edition: a unit whose earlier units are unfinished still opens.
-                V2UnitState.LOCKED -> "Open"
+                V2UnitState.LOCKED -> "Locked"
                 V2UnitState.NOT_YET_INSTALLED -> "Not yet installed"
             }
             val progress = if (unit.sessions.isEmpty() || recordedByUnit == null) {
@@ -458,7 +453,7 @@ internal fun V2UnitScreen(
         Text(
             when (state) {
                 V2UnitState.NOT_YET_INSTALLED -> "Not yet installed"
-                V2UnitState.LOCKED -> "Open. To mark it done, first make it your current unit."
+                V2UnitState.LOCKED -> "Locked by prerequisite"
                 V2UnitState.CURRENT -> "Current"
                 V2UnitState.AVAILABLE -> "Available"
                 V2UnitState.COMPLETED -> "Completed"
@@ -466,15 +461,12 @@ internal fun V2UnitScreen(
             modifier = Modifier.semantics { testTag = "v2-unit-state" },
         )
         Text("Penguin Lesson ${unit.penguinLesson}", modifier = Modifier.semantics { testTag = "v2-unit-install" })
-        val readiness = readinessLabel(unit)
-        if (readiness.isNotEmpty()) {
-            Text(readiness, modifier = Modifier.semantics { testTag = "v2-readiness" })
-        }
-        if (unit.number in 11..15 && unit.mappingStatus == "PENDING_CURRICULUM_REVIEWER") {
-            Text(unit.mappingNote, modifier = Modifier.semantics { testTag = "v2-mapping-pending" })
-        }
         if (state == V2UnitState.NOT_YET_INSTALLED) {
             Text("This unit is on the map so you can see the Penguin sequence. It has no lesson content, audio, or completion path.")
+            return@V2Scaffold
+        }
+        if (state == V2UnitState.LOCKED) {
+            Text("Finish the previous openable unit before this one opens as current work.")
             return@V2Scaffold
         }
         if (unit.number == 1) {
@@ -722,7 +714,7 @@ internal fun V2SessionScreen(
                 if (item.isTypedResponse()) {
                     V2TypedResponseInput(item, step.id, selected, !locked,
                         onDraftChanged = { answerDrafts = answerDrafts + (item.id to it) }) { value -> onAttempt(item.id, value, step.id) }
-                } else lessonPresentedOptions(item, step.id, if (LocalShuffle.current) optionVisit else "").forEach { option ->
+                } else lessonPresentedOptions(item, step.id, optionVisit).forEach { option ->
                     androidx.compose.foundation.layout.Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -833,6 +825,11 @@ internal fun V2PracticeScreen(
         V2PrimaryButton(recommended?.title ?: "Alphabet Lab", {
             if (recommended == null) onAlphabet() else onLab(recommended.id)
         }, tag = "v2-practice-recommended")
+        V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
+            null, onWords, tag = "v2-open-words")
+        V2Card("A1 practice test", "Words, listening, grammar and reading from Units 1 to 20, scored by part.",
+            null, onMockTest, tag = "v2-open-mock-test")
+        V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
         if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
         val offers = choices?.first
@@ -847,11 +844,6 @@ internal fun V2PracticeScreen(
                 V2Status("${offer.title}. ${offer.detail}")
             }
         }
-        V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
-            null, onWords, tag = "v2-open-words")
-        V2Card("A1 practice test", "Words, listening, grammar and reading from Units 1 to 20, scored by part.",
-            null, onMockTest, tag = "v2-open-mock-test")
-        V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
     }
 }
 

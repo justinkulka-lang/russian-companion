@@ -46,7 +46,6 @@ class MainActivity : ComponentActivity() {
                 },
                 onRetryOpen = { forceRetry.set(true) },
             ) { opened, pack ->
-                androidx.compose.runtime.CompositionLocalProvider(dev.russiancompanion.v2.ui.LocalShuffle provides true) {
                 V2App(
                     store = store ?: opened,
                     pack = pack,
@@ -61,7 +60,6 @@ class MainActivity : ComponentActivity() {
                     },
                     appearanceStore = app.appearanceStore,
                 )
-                }
             }
         }
     }

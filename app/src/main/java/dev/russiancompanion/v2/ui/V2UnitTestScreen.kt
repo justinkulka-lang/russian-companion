@@ -117,7 +117,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             } else {
                 // Two steps: a tap only selects; "Save answer" makes it final, so a slip of the finger is never graded.
                 val chosen = saved ?: drafts[index]
-                unitTestPresentedOptions(item, open.unitNumber, if (LocalShuffle.current) open.id else "").forEach { option ->
+                unitTestPresentedOptions(item, open.unitNumber, open.id).forEach { option ->
                     V2SecondaryButton(
                         when {
                             option == saved -> "Saved: $option"

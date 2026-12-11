@@ -56,12 +56,6 @@ import dev.russiancompanion.v2.curriculum.isDictation
 
 internal val LocalLessonAudio = staticCompositionLocalOf<LessonAudio?> { null }
 
-/**
- * Personal edition: the app shuffles practice question order (once a day, so a saved position still resumes) and answer
- * options (each visit). MainActivity turns it on; screens built without it, as in tests, keep the fixed order.
- */
-internal val LocalShuffle = staticCompositionLocalOf { false }
-
 @Composable
 internal fun V2WordListen(
     modelReference: String?,

@@ -47,7 +47,14 @@ private fun explicitlySkippedPrerequisite(number: Int, learner: V2LearnerView): 
         V2StartingPoint.NEW_TO_CYRILLIC -> false
     }
 
-internal fun unmetCurrentPrerequisites(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<Int> {
+/**
+ * Personal edition (owner decision 12/11/2026): units never lock. Every openable unit can be studied in any order,
+ * so no prerequisite is ever reported as unmet. [strictUnmetPrerequisites] keeps the old rule for reference.
+ */
+@Suppress("UNUSED_PARAMETER")
+internal fun unmetCurrentPrerequisites(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<Int> = emptyList()
+
+internal fun strictUnmetPrerequisites(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<Int> {
     val current = currentCompletedUnitNumbers(pack, learner)
     return unit.prerequisiteUnitNumbers.filter { it !in current && !explicitlySkippedPrerequisite(it, learner) }
 }

@@ -105,13 +105,10 @@ internal fun V2LabScreen(
         if (labId == "spaced" && spacedIds == null && snapshot?.offer?.id == "spaced" && snapshot.items.isNotEmpty()) spacedIds = snapshot.items.map { it.id }
     }
     val offer = snapshot?.offer
-    // In the app (LocalShuffle): question order changes once a day, so a saved position still resumes the same day, and
-    // options change on each visit. Mixed review keeps recent misses first.
-    val shuffle = LocalShuffle.current
+    // A new question and option order on each visit; mixed review keeps recent misses first.
     val visitSeed = rememberSaveable(labId) { kotlin.random.Random.nextLong() }
-    val daySeed = remember { java.time.LocalDate.now().toEpochDay() }
     val items = snapshot?.items.orEmpty().let { list ->
-        if (!shuffle || labId == "mixed") list else list.shuffled(kotlin.random.Random(daySeed * 31 + labId.hashCode()))
+        if (labId == "mixed") list else list.shuffled(kotlin.random.Random(visitSeed))
     }
     var index by rememberSaveable(labId, learner.storageEpoch) { mutableIntStateOf(0) }
     var chosen by rememberSaveable(labId, learner.storageEpoch, index) { mutableStateOf<String?>(null) }
@@ -189,7 +186,7 @@ internal fun V2LabScreen(
         if (item.isTypedResponse()) {
             V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
                 tag = "v2-lab-typed-${item.id}", onDraftChanged = { typedDraft = it }) { value -> onSubmit(item.id, value) }
-        } else labPresentedOptions(item, labId, if (shuffle) visitSeed.toString(16) else "").forEach { option ->
+        } else labPresentedOptions(item, labId, visitSeed.toString(16)).forEach { option ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

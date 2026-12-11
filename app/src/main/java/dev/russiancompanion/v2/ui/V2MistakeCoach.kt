@@ -23,10 +23,10 @@ import java.text.Normalizer
 private const val RULES_PATH = "feedback/objective-rules.tsv"
 
 // Cyrillic letters by code point: the source guard keeps Cyrillic out of app source.
-private val YO: Char = 0x0451.toChar()
-private val IE: Char = 0x0435.toChar()
-private val SOFT_SIGN: Char = 0x044C.toChar()
-private val HARD_SIGN: Char = 0x044A.toChar()
+private const val YO = 'ё'
+private const val IE = 'е'
+private const val SOFT_SIGN = 'ь'
+private const val HARD_SIGN = 'ъ'
 
 private object ObjectiveRules {
     @Volatile private var cache: Map<String, String>? = null
@@ -88,24 +88,20 @@ internal fun typedMistakeDiagnosis(response: String, accepted: List<String>, ans
     return when (distance(mine, key)) {
         1 -> "Very close: one letter is wrong, missing or extra."
         2 -> "Close: two letters are off. Compare your spelling letter by letter."
-        else -> "This is a different word or form from the one needed here."
+        else -> "This is a different word or form from the one the question asks for."
     }
 }
 
 /** The mistake explanation shown after a wrong answer, for any question in any unit. */
-private fun objectiveRuleFor(context: android.content.Context, item: V2CheckItem) = ObjectiveRules.get(context)[item.objectiveId]
-
-private fun diagnosisFor(item: V2CheckItem, response: String, answerShown: Boolean) =
-    if (item.isTypedResponse()) {
-        typedMistakeDiagnosis(response, item.typedAnswerKey?.acceptedAnswers.orEmpty().ifEmpty { listOf(item.answer) }, answerShown)
-    } else null
-
 @Composable
 internal fun V2MistakeHelp(item: V2CheckItem, response: String, answerShown: Boolean = false, tag: String) {
     val context = LocalContext.current
-    // Keys are the whole item: V2LearnerFieldsTest reads "item.<field>" in a shown value's initializer as a rendered field.
-    val rule = remember(item) { objectiveRuleFor(context, item) }
-    val diagnosis = remember(item, response, answerShown) { diagnosisFor(item, response, answerShown) }
+    val rule = remember(item.objectiveId) { ObjectiveRules.get(context)[item.objectiveId] }
+    val diagnosis = remember(item.id, response, answerShown) {
+        if (item.isTypedResponse()) {
+            typedMistakeDiagnosis(response, item.typedAnswerKey?.acceptedAnswers.orEmpty().ifEmpty { listOf(item.answer) }, answerShown)
+        } else null
+    }
     if (rule == null && diagnosis == null) return
     Column(Modifier.padding(vertical = 6.dp).semantics { testTag = tag }) {
         diagnosis?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }

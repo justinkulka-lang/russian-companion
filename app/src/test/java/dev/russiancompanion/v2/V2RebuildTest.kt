@@ -866,15 +866,13 @@ class V2RebuildTest {
         compose.onNodeWithTag("v2-continue").assertIsDisplayed()
         compose.onNodeWithText("Course").performClick()
         compose.onNodeWithText("Unit 1 · Printed letters", substring = true).assertIsDisplayed()
-        // Personal edition (owner decision 12/11/2026): the course intro says every unit is open (was "Not yet installed").
-        compose.onNodeWithTag("v2-course-intro").assertIsDisplayed()
+        compose.onAllNodesWithText("Not yet installed", substring = true)[0].assertIsDisplayed()
         compose.onNodeWithText("Practice").performClick()
         compose.onNodeWithText("Alphabet Lab").assertIsDisplayed()
         compose.onNodeWithText("Reference").performClick()
         compose.onNodeWithText("Cyrillic print forms").assertIsDisplayed()
         compose.onNodeWithText("Progress").performClick()
-        // Personal edition: the Progress heading is plain ("Your study record."), without the old disclaimer.
-        compose.onNodeWithTag("v2-progress-heading").assertIsDisplayed()
+        compose.onNodeWithText("not fluency", substring = true).assertIsDisplayed()
     }
 
     @Test
