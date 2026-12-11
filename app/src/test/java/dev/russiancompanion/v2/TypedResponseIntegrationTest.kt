@@ -230,7 +230,10 @@ class TypedResponseIntegrationTest {
     }
 
     @Test fun optionalLabSubmitsTypedVariantsWithoutGrantingRequiredCredit() {
-        val p = fixture(); val id = typed(p).id
+        val fullPack = fixture()
+        val item = typed(fullPack)
+        val p = fullPack.copy(items = listOf(item))
+        val id = item.id
         LocalStore.openInMemory(context).use { s ->
             val learner = mutableStateOf(s.v2LearnerView())
             compose.setContent { V2LabScreen(p, learner.value, "grammar", emptySet(), {}, { _, response ->

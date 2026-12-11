@@ -8,12 +8,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.data.local.LocalStore
@@ -869,13 +869,16 @@ class V2RebuildTest {
         compose.onNodeWithTag("v2-continue").assertIsDisplayed()
         compose.onNodeWithText("Course").performClick()
         compose.onNodeWithText("Unit 1 · Printed letters", substring = true).assertIsDisplayed()
-        compose.onAllNodesWithText("Not yet installed", substring = true)[0].assertIsDisplayed()
+        compose.onNodeWithTag("v2-content").performScrollToIndex(30)
+        compose.onNodeWithTag("v2-unit-row-30").performScrollTo().performClick()
+        compose.onNodeWithTag("v2-open-lesson-notes").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithText("Practice").performClick()
         compose.onNodeWithText("Alphabet Lab").assertIsDisplayed()
         compose.onNodeWithText("Reference").performClick()
         compose.onNodeWithText("Cyrillic print forms").assertIsDisplayed()
         compose.onNodeWithText("Progress").performClick()
-        compose.onNodeWithText("not fluency", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("v2-open-mistakes").assertIsDisplayed()
     }
 
     @Test

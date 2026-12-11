@@ -170,8 +170,8 @@ class FullAuditCorrectionTest {
         satisfyUnitOne(store)
         val next = pack.unit(2)!!.sessions.first()
         val expected = checkNotNull(resumePositionDigest(pack, next.id, 0))
+        assertTrue(continueTarget(pack, store.v2LearnerView()).opensUnitReview)
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
-        compose.onNodeWithText("Review advancement").assertIsDisplayed()
         compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithTag("v2-advance").performScrollTo().performClick()
         compose.onNodeWithText("Today").performClick()
@@ -380,7 +380,9 @@ class FullAuditCorrectionTest {
 
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
         val target = continueTarget(pack, store.v2LearnerView())
+        compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithText(target.title).assertIsDisplayed()
+        compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithText("Progress").performClick()
         compose.onAllNodesWithText(objective.title, substring = true).onFirst().performScrollTo().assertIsDisplayed()
     }
