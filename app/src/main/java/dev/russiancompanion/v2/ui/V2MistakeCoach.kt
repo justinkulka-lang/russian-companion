@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import dev.russiancompanion.v2.curriculum.V2CheckItem
 import dev.russiancompanion.v2.curriculum.isTypedResponse
+import dev.russiancompanion.v2.curriculum.item
 import dev.russiancompanion.v2.curriculum.attemptMatchesCurrentOptional
 import dev.russiancompanion.v2.curriculum.attemptSuppliesStepSelection
 import dev.russiancompanion.v2.curriculum.OPTIONAL_PRACTICE
@@ -119,9 +120,16 @@ internal data class MistakeLogEntry(
 /** Wrong answers grouped by objective, most recent first. "Fixed" means the last answer to each missed question was right. */
 internal fun mistakeLog(pack: dev.russiancompanion.v2.curriculum.V2CurriculumPack,
     learner: dev.russiancompanion.v2.curriculum.V2LearnerView): List<MistakeLogEntry> {
+    val checked = mutableMapOf<dev.russiancompanion.v2.curriculum.GovernedAttemptView, Boolean>()
     val attempts = learner.governedAttempts.orEmpty().filter { attempt ->
-        if (attempt.attemptRole == OPTIONAL_PRACTICE) attemptMatchesCurrentOptional(attempt, pack, attempt.stepId)
-        else attemptSuppliesStepSelection(attempt, pack, attempt.stepId)
+        if (attempt.acceptedOrder <= 0) return@filter false
+        // Repeated identical answers use the same content identity, regardless of when they were saved.
+        val evidence = attempt.copy(id = String(), recordedAtLocal = String(), acceptedOrder = 0)
+        checked.getOrPut(evidence) {
+            pack.item(attempt.itemId)?.objectiveId == attempt.objectiveId &&
+                if (attempt.attemptRole == OPTIONAL_PRACTICE) attemptMatchesCurrentOptional(attempt, pack, attempt.stepId)
+                else attemptSuppliesStepSelection(attempt, pack, attempt.stepId)
+        }
     }
     val titles = pack.units.flatMap { unit -> unit.objectives.map { it.id to (unit.number to it.title) } }.toMap()
     return attempts.groupBy { it.objectiveId }.mapNotNull { (objectiveId, rows) ->
