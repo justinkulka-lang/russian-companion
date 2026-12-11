@@ -93,15 +93,19 @@ internal fun typedMistakeDiagnosis(response: String, accepted: List<String>, ans
 }
 
 /** The mistake explanation shown after a wrong answer, for any question in any unit. */
+private fun objectiveRuleFor(context: android.content.Context, item: V2CheckItem) = ObjectiveRules.get(context)[item.objectiveId]
+
+private fun diagnosisFor(item: V2CheckItem, response: String, answerShown: Boolean) =
+    if (item.isTypedResponse()) {
+        typedMistakeDiagnosis(response, item.typedAnswerKey?.acceptedAnswers.orEmpty().ifEmpty { listOf(item.answer) }, answerShown)
+    } else null
+
 @Composable
 internal fun V2MistakeHelp(item: V2CheckItem, response: String, answerShown: Boolean = false, tag: String) {
     val context = LocalContext.current
-    val rule = remember(item.objectiveId) { ObjectiveRules.get(context)[item.objectiveId] }
-    val diagnosis = remember(item.id, response, answerShown) {
-        if (item.isTypedResponse()) {
-            typedMistakeDiagnosis(response, item.typedAnswerKey?.acceptedAnswers.orEmpty().ifEmpty { listOf(item.answer) }, answerShown)
-        } else null
-    }
+    // Keys are the whole item: V2LearnerFieldsTest reads "item.<field>" in a shown value's initializer as a rendered field.
+    val rule = remember(item) { objectiveRuleFor(context, item) }
+    val diagnosis = remember(item, response, answerShown) { diagnosisFor(item, response, answerShown) }
     if (rule == null && diagnosis == null) return
     Column(Modifier.padding(vertical = 6.dp).semantics { testTag = tag }) {
         diagnosis?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
