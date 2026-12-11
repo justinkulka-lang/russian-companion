@@ -242,7 +242,7 @@ internal fun advancementRuleSummary(rule: V2AdvancementRule): String {
     val parts = mutableListOf<String>()
     if (rule.requireInstruction) parts += "Finish the required instruction steps"
     if (rule.requireBookSelfAttestation) parts += "Self-attest the book work for this unit"
-    if (rule.requireAppChecks) parts += "Demonstrate at least ${rule.minimumDistinctChecks} distinct in-app checks"
+    if (rule.requireAppChecks) parts += "Demonstrate at least ${rule.minimumDistinctChecks} distinct in-app checks, or pass the unit test"
     if (rule.requireDueReview) parts += "Complete the scheduled review"
     if (rule.tutorOptional) parts += "Tutor review is optional"
     return if (parts.isEmpty()) "This unit has no advancement requirements." else parts.joinToString("; ")
@@ -377,7 +377,8 @@ internal fun ordinaryUnitRequirements(
     if (rule.requireBookSelfAttestation && unit.number !in learner.bookAttestedUnits) {
         remaining += "Self-attest the book work for this unit"
     }
-    if (rule.requireAppChecks) {
+    // Owner decision (12/11/2026): a passed, current unit test satisfies the in-app check requirement on its own.
+    if (rule.requireAppChecks && !unitTestPassedForAdvancement(pack, unit, learner)) {
         val requiredObjectiveIds = unit.objectives.filter { it.gating }.map { it.id }.toSet()
         val checkIds = unit.sessions.flatMap { it.steps }.flatMap { it.itemIds }.distinct()
             .filter { pack.item(it)?.objectiveId in requiredObjectiveIds }
@@ -472,7 +473,7 @@ internal data class V2MissingCheck(val item: V2CheckItem, val objective: V2Objec
  */
 internal fun missingRecognitionChecks(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<V2MissingCheck> {
     val rule = unit.advancement ?: return emptyList()
-    if (!rule.requireAppChecks) return emptyList()
+    if (!rule.requireAppChecks || unitTestPassedForAdvancement(pack, unit, learner)) return emptyList()
     val credit = creditItemIds(pack, learner)
     return unit.objectives.filter { it.kind == "RECOGNITION" && it.gating }
         .filter { objectiveState(it, learner, pack) != V2ObjectiveState.DEMONSTRATED_IN_APP_CHECKS }
@@ -485,3 +486,8 @@ internal fun missingRecognitionChecks(pack: V2CurriculumPack, unit: V2Unit, lear
             }
         }
 }
+
+/** True when the learner's latest submitted attempt at this unit's current test passed. */
+internal fun unitTestPassedForAdvancement(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): Boolean =
+    learner.unitTestAttempts.filter { it.unitNumber == unit.number && it.submittedOrder > 0 && it.passed }
+        .any { unitTestAttemptCurrent(pack, it) }

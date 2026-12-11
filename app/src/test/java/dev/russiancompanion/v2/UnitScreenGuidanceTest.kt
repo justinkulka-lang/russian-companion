@@ -50,11 +50,36 @@ class UnitScreenGuidanceTest {
             compose.waitUntil(30_000) { compose.onAllNodesWithTag("v2-missing-checks").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag("v2-missing-checks").performScrollTo().assertIsDisplayed()
             compose.onNodeWithTag("v2-unit-test-not-advancement").performScrollTo()
-                .assertTextEquals("The unit test is a self-check. Passing it does not advance the unit.")
+                .assertTextEquals("A passing score here counts toward advancing.")
             val first = missing.first()
             compose.onNodeWithTag("v2-missing-${first.item.id}").performScrollTo().performClick()
             compose.waitForIdle()
             assertEquals(first.session!!.id to first.stepIndex, opened)
+        }
+    }
+
+    /** Owner decision 12/11/2026: a passed unit test satisfies the in-app check requirement; a failed one does not. */
+    @Test fun aPassedUnitTestSatisfiesTheInAppCheckRequirement() {
+        store().use { store ->
+            store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 1))
+            val unit = pack.unit(1)!!
+            val epoch = store.learnerMutationEpoch()
+            fun checkRows() = ordinaryUnitRequirements(pack, unit, store.v2LearnerView()).remaining
+                .filter { it.startsWith("Demonstrate") }
+            assertTrue(checkRows().isNotEmpty())
+            val first = store.startUnitTest(pack, 1, epoch)!!
+            first.itemIds.forEachIndexed { i, id -> assertTrue(store.answerUnitTest(pack, first.id, i, "\u0021" + i, epoch) ||
+                store.answerUnitTest(pack, first.id, i, pack.item(id)!!.options.first { it != pack.item(id)!!.answer }, epoch)) }
+            assertFalse(store.submitUnitTest(pack, first.id, epoch)!!.passed)
+            assertTrue(checkRows().isNotEmpty())
+            val retake = store.startUnitTest(pack, 1, epoch)!!
+            retake.itemIds.forEachIndexed { i, id ->
+                val item = pack.item(id)!!
+                assertTrue(store.answerUnitTest(pack, retake.id, i, item.typedAnswerKey?.acceptedAnswers?.first() ?: item.answer, epoch))
+            }
+            assertTrue(store.submitUnitTest(pack, retake.id, epoch)!!.passed)
+            assertEquals(emptyList<String>(), checkRows())
+            assertTrue(missingRecognitionChecks(pack, unit, store.v2LearnerView()).isEmpty())
         }
     }
 

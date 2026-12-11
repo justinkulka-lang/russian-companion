@@ -36,7 +36,7 @@ internal fun V2UnitCourseworkSection(pack: V2CurriculumPack, learner: V2LearnerV
         V2LearnerText("Optional tutor task: bring ${task.bring}", modifier = Modifier.semantics { testTag = "v2-tutor-task" })
     }
     Text("Unit test", style = MaterialTheme.typography.titleMedium)
-    Text("The unit test is a self-check. Passing it does not advance the unit.",
+    Text("A passing score here counts toward advancing.",
         modifier = Modifier.semantics { testTag = "v2-unit-test-not-advancement" })
     val plan = unitTestPlan(pack, unit)
     if (plan == null) {
