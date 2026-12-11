@@ -75,6 +75,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -88,6 +89,14 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], qualifiers = "w411dp-h914dp-xxhdpi")
 class FullAuditCorrectionTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
@@ -161,8 +170,8 @@ class FullAuditCorrectionTest {
         satisfyUnitOne(store)
         val next = pack.unit(2)!!.sessions.first()
         val expected = checkNotNull(resumePositionDigest(pack, next.id, 0))
+        assertTrue(continueTarget(pack, store.v2LearnerView()).opensUnitReview)
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
-        compose.onNodeWithText("Review advancement").assertIsDisplayed()
         compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithTag("v2-advance").performScrollTo().performClick()
         compose.onNodeWithText("Today").performClick()
@@ -371,7 +380,9 @@ class FullAuditCorrectionTest {
 
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
         val target = continueTarget(pack, store.v2LearnerView())
+        compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithText(target.title).assertIsDisplayed()
+        compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithText("Progress").performClick()
         compose.onAllNodesWithText(objective.title, substring = true).onFirst().performScrollTo().assertIsDisplayed()
     }

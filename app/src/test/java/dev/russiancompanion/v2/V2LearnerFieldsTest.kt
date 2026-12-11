@@ -108,10 +108,13 @@ class V2LearnerFieldsTest {
         fun withoutLiterals(text: String): String = Regex("\"(?:[^\"\\\\]|\\\\.)*\"").replace(text) { m ->
             Regex("\\$\\{([^}]*)\\}|\\$(\\w+)").findAll(m.value).joinToString(" ") { it.groupValues[1] + it.groupValues[2] }
         }
-        // Arguments passed to a project function flow into its body, which is followed; they are not shown at the call.
+        // Project helpers supply their result. The arguments to remember are cache keys.
         fun withoutProjectArguments(text: String): String {
             val out = StringBuilder(text)
-            call.findAll(text).toList().asReversed().filter { it.groupValues[1] in bodies && it.groupValues[1] !in composables }.forEach { m ->
+            call.findAll(text).toList().asReversed().filter {
+                val name = it.groupValues[1]
+                name == "remember" || (name in bodies && name !in composables)
+            }.forEach { m ->
                 val open = m.range.last; val close = balanced(text, open, '(', ')')
                 if (close > open + 1) out.replace(open + 1, close, "")
             }
@@ -241,6 +244,8 @@ class V2LearnerFieldsTest {
         // reading the same field only to branch or as a key does not.
         val probe = "@Composable\ninternal fun ProbeScreen(unit: V2Unit, step: V2Step) {\n    if (unit.topicSummary.isNotEmpty()) Text(\"Unit\", modifier = Modifier.semantics { testTag = step.id })\n}\n"
         assertFalse("unit.topicSummary" in renderedByDataflow(mapOf("Probe.kt" to probe)))
+        val remembered = "@Composable\ninternal fun ProbeScreen(unit: V2Unit) {\n    val label = remember(unit.mappingNote) { \"Unit\" }\n    Text(label)\n}\n"
+        assertFalse("unit.mappingNote" in renderedByDataflow(mapOf("Probe.kt" to remembered)))
         val shown = "@Composable\ninternal fun ProbeScreen(unit: V2Unit) {\n    Text(probeLabel(unit))\n}\ninternal fun probeLabel(unit: V2Unit): String = \"About: \${unit.topicSummary}\"\n"
         assertTrue("unit.topicSummary" in renderedByDataflow(mapOf("Probe.kt" to shown)))
         val spoken = "@Composable\ninternal fun ProbeScreen(unit: V2Unit) {\n    V2LearnerText(unit.topicSummary)\n}\n"
@@ -253,7 +258,10 @@ class V2LearnerFieldsTest {
         // T16c-n2 (D37a/D37b): step.kind is no longer rendered raw (stepStatus shows a plain label); it stays scanned as a declared
         // field (was: the first three only, with step.kind in RENDERED).
         // AF-1b (FS15): notice.sourceId rendered -> declared and scanned after the attribution screen drops the visible ID.
-        assertEquals(setOf("unit.topicSummary", "item.answer", "reference.reviewStatus", "step.kind", "notice.sourceId"), V2LearnerFields.DECLARED_NOT_RENDERED)
+        assertEquals(
+            setOf("unit.topicSummary", "unit.mappingNote", "item.answer", "reference.reviewStatus", "step.kind", "notice.sourceId"),
+            V2LearnerFields.DECLARED_NOT_RENDERED,
+        )
         assertTrue(V2LearnerFields.DECLARED_NOT_RENDERED.none { it in renderedByDataflow() })
         // Every kind the shared set emits for the current pack is declared; step.unavailableReason has no value in the
         // current pack, and the regression below shows it is scanned. T15i (WC011): the Units 6-10 binder tasks give

@@ -190,7 +190,6 @@ class RuntimeCorrectionTest {
         assertTrue(target.opensUnitReview)
         assertEquals(null, target.sessionId)
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
-        compose.onNodeWithText("Review advancement").assertIsDisplayed()
         compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithTag("v2-advancement-rule").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("v2-advance").performScrollTo().assertIsDisplayed()
@@ -271,8 +270,7 @@ class RuntimeCorrectionTest {
         }
         awaitEnabled("v2-session-continue")
         compose.onNodeWithTag("v2-session-continue").performClick()
-        awaitText("Review advancement")
-        compose.onNodeWithText("Review advancement").assertIsDisplayed()
+        awaitTag("v2-continue")
         compose.onNodeWithTag("v2-continue").performClick()
         compose.onNodeWithTag("v2-advancement-rule").performScrollTo().assertIsDisplayed()
         awaitTag("v2-advance")
@@ -781,7 +779,6 @@ class RuntimeCorrectionTest {
         store.failAdvanceAfterCompletionForTests = true
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }
         awaitTag("v2-continue")
-        compose.onNodeWithText("Review advancement").assertIsDisplayed()
         compose.onNodeWithTag("v2-continue").performClick()
         awaitTag("v2-advance")
         compose.onNodeWithTag("v2-advance").performScrollTo().performClick()

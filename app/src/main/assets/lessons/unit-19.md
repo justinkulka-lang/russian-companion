@@ -4,7 +4,7 @@ This lesson covers "would" and "if", the ways to say "must" and "should", and ho
 
 ## 1. Real conditions: е́сли + future
 
-When the condition can really happen, use **е́сли** with the future in both halves (Unit 13):
+For a real future condition, each clause often uses a future form. The time and the intended result determine the form in context.
 
 - Е́сли бу́дет дождь, мы оста́немся до́ма. If it rains, we'll stay home.
 - Е́сли ты позвони́шь, я приду́. If you call, I'll come.
@@ -55,7 +55,7 @@ Context tells you whether it's duty or expectation.
 
 ## 4. Prefixes on verbs
 
-Adding a prefix to an imperfective verb usually makes it **perfective**. Sometimes it also changes the meaning.
+A prefix often makes a verb **perfective**. Some prefix combinations also change the meaning.
 
 ### Prefix only makes it perfective
 
@@ -76,7 +76,7 @@ Adding a prefix to an imperfective verb usually makes it **perfective**. Sometim
 | по- | a little, for a while | поговори́ть — have a chat |
 | при- | arrive, attach | приписа́ть — add (in writing) |
 
-A new meaning needs its own imperfective, usually with **-ыва- / -ива-**: переписа́ть → перепи́сывать. So переписа́ть is **not** the aspect partner of писа́ть: it's a different verb.
+A new meaning often has its own imperfective, commonly with **-ыва- / -ива-**: переписа́ть → перепи́сывать (rewrite).
 
 ## Quick self-test
 

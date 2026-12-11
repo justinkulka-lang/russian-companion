@@ -25,7 +25,7 @@ NEXT_TASK.md and the old checkpoint notes are retired and archived (A2-41). Do n
 ## Hard rules
 
 - Offline only. No INTERNET permission. No runtime AI.
-- Generate no Russian. Use only licensed sources already in the source inventory.
+- The Personal edition section governs authored content. Use licensed sources for material authored by others.
 - Do not reproduce Penguin text, exercises, tables, translations or answer keys.
 - Do not score pronunciation or free writing. No speech recognition.
 - Until OWNER_ACCEPTED, do not preserve development learner data or old schemas (A2-08, A2-09).

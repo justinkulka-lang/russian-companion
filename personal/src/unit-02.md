@@ -9,11 +9,11 @@ Russians write in a joined cursive. A few letters look very different from print
 | Print | Handwritten form looks like | Note |
 | --- | --- | --- |
 | д | a "g" with a loop below | |
-| т | an "m" | Often written with a bar on top in lowercase to avoid confusion with ш |
+| т | an "m" | A bar above is an optional way to distinguish it from ш. |
 | и | a "u" | |
 | п | an "n" | |
 | ш | a "w"-like "ш" with three strokes | Sometimes underlined to tell it from т |
-| л, м | start with a small hook at the bottom left | The hook is required |
+| л, м | start with a small hook at the bottom left | Include the hook in the standard school cursive model. |
 | б | a "6"-like shape | |
 | г | a rounded "z"-like stroke in lowercase | |
 
@@ -26,15 +26,15 @@ Only the stressed vowel is said fully. Unstressed vowels weaken.
 | Spelling | Unstressed sound | Example | Said |
 | --- | --- | --- | --- |
 | о | like "a" | окно' (window) | [akno] |
-| о | like a weak "uh" far from stress | хорошо' (good) | [khərashó] |
-| а | like a weak "uh" far from stress | карандаш (pencil) | [kərandásh] |
-| е, я | like "i" | сестра' (sister), язы'к (language) | [sistrá], [yizýk] |
+| о | like a weak "uh" farther from stress | хорошо' (well; okay) | [khərashó] |
+| а | like a weak "uh" far from stress | каранда'ш (pencil) | [kərandásh] |
+| е, я | often "i"-like after a soft consonant or "y" | сестра' (sister), язы'к (language) | [sistrá], [yizýk] |
 
 This is why you must learn each word with its stress: молоко' (milk) is said [məlakó].
 
 ## 3. Devoicing at the end of a word
 
-Voiced consonants become voiceless at the end of a word.
+Voiced obstruents such as б, в and д typically become voiceless before a pause at the end of a word. Sonorants such as м and н remain voiced.
 
 | Voiced | Voiceless | Example | Said |
 | --- | --- | --- | --- |
@@ -47,14 +47,14 @@ Voiced consonants become voiceless at the end of a word.
 
 ## 4. Assimilation inside a word
 
-When two consonants meet, the second one decides whether both are voiced or voiceless.
+In a cluster of obstruents, the last usually determines voicing. Sonorants and в normally do not make a preceding voiceless consonant voiced.
 
 - в before a voiceless consonant becomes ф: всё [fsyo], вчера' [fchirá]
 - a voiceless consonant before a voiced one becomes voiced: сде'лать [zdyélat'], вокза'л [vagzál]
 
 ## 5. Soft and hard consonants
 
-Most consonants have a hard and a soft version. A consonant is soft before **я, е, ё, ю, и, ь**.
+Most consonants have hard and soft versions. The letters **я, е, ё, ю, и, ь** often signal softness. Some loanwords have a hard consonant before е.
 
 | Hard | Soft |
 | --- | --- |
@@ -70,7 +70,7 @@ Three are **always soft**: **ч, щ, й**.
 
 | Spelling | Said | Example |
 | --- | --- | --- |
-| -ого, -его in endings | [-ova], [-yeva] | его' [yivó], сего'дня [sivódnya] |
+| -ого, -его in adjective and pronoun endings | г sounds like в; unstressed vowels reduce | его' [yivó]; сего'дня [sivódnya] has the same г → в exception |
 | что | [shto] | что |
 | конечно (of course) | [kanyéshna] | коне'чно |
 | -тся, -ться | [-tsa] | улыба'ется [ulybáyetsa] |

@@ -29,17 +29,17 @@ class ReferenceDetailSearchTest {
         assertTrue(searchReferences(emptyList(), "и краткое").isEmpty())
     }
 
-    @Test fun searchingDetailsDoesNotExposeUnreachedNoticesOrReclassifyThem() {
+    @Test fun searchingDetailsIncludesLaterNoticesAndPreservesClassification() {
         val p = pack()
         // T16c-n2 expectation change (owner decision D38c): query "completion over a period" -> "Unit 23 time expressions".
         // The old phrase was assessment-scope narration and moved from ref-u2125-attribution to the internal dispositions file
         // (audit/T16c-n2-attribution-dispositions.csv, row 7); the new phrase is attribution text that stays in the same notice.
         val query = "Unit 23 time expressions"
-        assertTrue(searchReferences(visibleReferences(p, referenceSearchLearner(1)), query).isEmpty())
-        val found = searchReferences(visibleReferences(p, referenceSearchLearner(21)), query)
+        val found = searchReferences(visibleReferences(p, referenceSearchLearner(1)), query)
+        assertEquals(found, searchReferences(visibleReferences(p, referenceSearchLearner(21)), query))
         assertTrue(found.any { it.id == "ref-u2125-attribution" })
         assertEquals("LICENSE_OR_ATTRIBUTION", found.single { it.id == "ref-u2125-attribution" }.classification)
-        assertTrue(visibleReferences(p, referenceSearchLearner(1)).all { it.introducedInUnit <= 1 })
+        assertEquals(p.references, visibleReferences(p, referenceSearchLearner(1)))
     }
 
     @Test fun largeDetailLookupPreservesEntriesAndResultOrder() {
@@ -51,7 +51,7 @@ class ReferenceDetailSearchTest {
         assertEquals(before, entries)
     }
 
-    @Test fun curriculumMetadataSearchPreservesTheSameLessonLocksAsCourse() {
+    @Test fun curriculumSearchOpensInstalledLessonsRegardlessOfPrerequisites() {
         val p = pack()
         val unit = p.units[2]
         val learner = referenceSearchLearner(unit.number).copy(startingPoint = V2StartingPoint.RESUME_FROM_BOOK)
@@ -62,11 +62,11 @@ class ReferenceDetailSearchTest {
         assertEquals(step.first.steps.indexOf(step.second), result.stepIndex)
         assertTrue(searchCurriculum(p, learner, unit.title).any { it.id == unit.id })
 
-        val locked = searchCurriculum(p, referenceSearchLearner(1), teaching.title).single { it.id == teaching.id }
-        assertEquals(unit.number, locked.unitNumber)
-        assertNull(locked.sessionId)
+        val open = searchCurriculum(p, referenceSearchLearner(1), teaching.title).single { it.id == teaching.id }
+        assertEquals(unit.number, open.unitNumber)
+        assertEquals(step.first.id, open.sessionId)
         val restoredWithMissingPrerequisites = searchCurriculum(p, referenceSearchLearner(unit.number), teaching.title)
-        assertNull(restoredWithMissingPrerequisites.single { it.id == teaching.id }.sessionId)
+        assertEquals(step.first.id, restoredWithMissingPrerequisites.single { it.id == teaching.id }.sessionId)
         val unavailable = p.copy(units = p.units.map { if (it.id == unit.id) it.copy(installState = "NOT_INSTALLED") else it })
         assertFalse(searchCurriculum(unavailable, learner, unit.title).any { it.id == unit.id })
         assertTrue(searchCurriculum(p, learner, "").isEmpty())

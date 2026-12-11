@@ -46,7 +46,7 @@ You need these to spell your name aloud or read abbreviations.
 
 ### Gender
 
-An abbreviation read as letters takes the gender of its **main word**: МГУ (университе'т) is masculine: МГУ был осно'ван… An abbreviation read as a word often becomes an ordinary masculine noun and declines: в ву'зе, в МИ'Де.
+An initialism often takes the gender of its **main word**: МГУ (университе'т) is masculine. Some initialisms spoken as words also behave like ordinary masculine nouns, as in в ву'зе and в МИ'Де. Learn exceptions individually.
 
 ### Written short forms
 
@@ -56,7 +56,7 @@ An abbreviation read as letters takes the gender of its **main word**: МГУ (�
 | т. е. | то есть | that is, i.e. |
 | напр. | наприме'р | for example |
 | г. | год / го'род | year / city |
-| см. | смотри' | see |
+| см. | смотри' / смотри'те | see |
 
 ## 3. Particles
 
@@ -73,9 +73,9 @@ Particles are short words that add tone. They're essential for natural speech.
 | ещё | still, yet, more | Ещё чаю? More tea? |
 | -то | "as for" (spoken) | Я-то зна'ю. I know, at least. |
 | ну | well | Ну, хорошо'. Well, all right. |
-| вот | here is; so that's | Вот мой дом. Вот почему'. So that's why. |
+| вот | here is; so that's | Вот мой дом. Here is my house. Вот почему'. So that's why. |
 
-**же** after a question word adds impatience: Где же он? Where on earth is he?
+**же** after a question word adds emphasis and can signal impatience: Где же он? Where on earth is he?
 
 ## 4. Using a dictionary
 

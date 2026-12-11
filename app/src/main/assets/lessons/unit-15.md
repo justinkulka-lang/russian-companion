@@ -4,13 +4,13 @@ This lesson covers how to give commands and make requests, how aspect changes th
 
 ## 1. Forming the imperative
 
-Start from the **они́** form of the present (or perfective future), remove the ending, and look at what's left.
+A useful starting point is the stem of the **они́** form in the present or perfective future. The patterns below are common. Learn the imperative of an unfamiliar verb from its dictionary entry.
 
 | Stem ends in | Add | Example |
 | --- | --- | --- |
 | a vowel | -й | чита́-ют → чита́й |
 | a consonant, ending stressed in я form | -и́ | говор-я́т (говорю́) → говори́ |
-| a consonant, stem stressed in я form | -ь | встан-ут (вста́ну) → встань |
+| a consonant, stem stressed in я form | often -ь | встан-ут (вста́ну) → встань |
 
 For **вы** (polite or plural), add **-те**: чита́йте, говори́те, вста́ньте.
 
@@ -24,7 +24,7 @@ For **вы** (polite or plural), add **-те**: чита́йте, говори́
 | идти́ | иди́ | иди́те |
 | забы́ть (forget) | забу́дь | забу́дьте |
 
-Reflexive verbs keep **-ся** after a consonant and use **-сь** after a vowel: занима́йся, занима́йтесь; улыба́йся.
+In these reflexive imperatives, use **-ся** after a consonant sound and **-сь** after a vowel: занима́йся, занима́йтесь; улыба́йся.
 
 ### Irregular imperatives
 
@@ -49,7 +49,7 @@ A **negative** command almost always uses the **imperfective**:
 - Не звони́те мне. Don't call me.
 - Не закрыва́йте окно́. Don't close the window.
 
-The negative perfective is a warning about an accident: Не забу́дь! Don't forget!
+A negative perfective can warn against an unintended outcome: Не забу́дь! Don't forget!
 
 ## 3. Polite requests
 
@@ -70,7 +70,7 @@ The negative perfective is a warning about an accident: Не забу́дь! Don
 | писа́ть | написа́ть | write |
 | де́лать | сде́лать | do |
 | звони́ть | позвони́ть | call |
-| говори́ть | сказа́ть | say |
+| говори́ть | сказа́ть | say (partnership in the sense of saying something) |
 | покупа́ть | купи́ть | buy |
 | дава́ть | дать | give |
 | брать | взять | take |

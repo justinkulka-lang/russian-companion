@@ -43,11 +43,11 @@ class Units1115ReviewStatusLayoutTest {
     }
 
     @Test
-    fun unitElevenGapAtNormalFont() = openAndCheckLayout("unit11-mapping-gap-normal")
+    fun unitElevenDetailAtNormalFont() = openAndCheckLayout("unit11-detail-normal")
 
     @Test
     @Config(sdk = [33], qualifiers = "w411dp-h914dp-xxhdpi", fontScale = 2.0f)
-    fun unitElevenGapAtLargeFont() = openAndCheckLayout("unit11-mapping-gap-large-font")
+    fun unitElevenDetailAtLargeFont() = openAndCheckLayout("unit11-detail-large-font")
 
     private fun openAndCheckLayout(name: String) {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -59,14 +59,12 @@ class Units1115ReviewStatusLayoutTest {
         compose.onNodeWithTag("v2-content").performScrollToIndex(11)
         compose.onNodeWithTag("v2-unit-row-11").performScrollTo().performClick()
         compose.onNodeWithTag("v2-unit-heading").assertIsDisplayed()
-        // T16c-n2 (D37b): the readiness label is plain wording (was "Content complete, review pending").
-        compose.onNodeWithText("Not yet checked by a qualified reviewer.").assertIsDisplayed()
-        compose.onNodeWithTag("v2-mapping-pending").assertIsDisplayed()
-        compose.onNodeWithText("printed pages 122-132", substring = true).assertIsDisplayed()
-        // T16-n1 (D28c): the mapping note is plain learner text; the review token stays in mappingStatus metadata and is not
-        // rendered (was assertIsDisplayed()). The status line above still says the content is review pending.
+        compose.onNodeWithTag("v2-unit-install").assertIsDisplayed()
+        compose.onNodeWithText("Not yet checked by a qualified reviewer.").assertDoesNotExist()
+        compose.onNodeWithTag("v2-mapping-pending").assertDoesNotExist()
         compose.onNodeWithText("PENDING_CURRICULUM_REVIEWER", substring = true).assertDoesNotExist()
         assertRenderedContentGutter(name)
+        compose.onNodeWithTag("v2-open-lesson-notes").performScrollTo().assertIsDisplayed()
     }
 
     private fun assertRenderedContentGutter(name: String) {

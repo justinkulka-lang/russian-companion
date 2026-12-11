@@ -38,7 +38,7 @@ In compound ordinals only the last word is ordinal: два'дцать пе'рв�
 - Сейча'с два часа' два'дцать мину'т. It's 2:20.
 - Сейча'с час. It's one o'clock (оди'н is left out).
 
-### At what time? — в + accusative
+### At what time? — в + accusative for whole hours
 
 В кото'ром часу'? / Во ско'лько? At what time?
 
@@ -56,7 +56,7 @@ In compound ordinals only the last word is ordinal: два'дцать пе'рв�
 | 3:50 | без десяти' четы'ре | four less ten |
 | 3:10 | де'сять мину'т четвёртого | ten minutes of the fourth |
 
-Russian counts minutes **into** the coming hour, using the ordinal of that hour in the genitive.
+For times such as 3:10 and 3:15, use the genitive ordinal of the coming hour. With **без**, name the minutes remaining and then the coming hour: без десяти' четы'ре.
 
 ## 3. Days of the week
 
@@ -106,7 +106,7 @@ Age uses the **dative** for the person, and **год / го'да / лет** afte
 | --- | --- | --- |
 | 1 (not 11) | год | Ему' два'дцать оди'н год. |
 | 2–4 (not 12–14) | го'да | Ей три го'да. |
-| 5–20, 0 | лет | Мне со'рок лет. |
+| 0, 5–9, or 11–14 | лет | Мне со'рок лет. |
 
 Ско'лько вам лет? How old are you? Ско'лько лет ва'шему бра'ту? How old is your brother?
 

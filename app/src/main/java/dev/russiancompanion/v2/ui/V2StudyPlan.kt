@@ -45,7 +45,7 @@ internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
             inputs.wordsNew.takeIf { it > 0 }?.let { "up to ${minOf(it, 10)} new" },
         )
         add(StudyStep(StudyStepKind.WORDS, "Words: ${parts.joinToString(", ")}",
-            "Words for Units 1 to ${inputs.unitNumber}, with recordings."))
+            "Words for Units 1 to ${inputs.unitNumber}, with recordings where available."))
     }
     inputs.unitWorkTitle?.let { add(StudyStep(StudyStepKind.UNIT_WORK, it, inputs.unitWorkReason)) }
     if (inputs.openMistakeTopics > 0) {

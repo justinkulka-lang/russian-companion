@@ -17,13 +17,13 @@ internal object V2CompletionEvidence {
                 historicalReviewCompletionCurrent(pack, unit, learner)
         }
         val verified = linkedSetOf<Int>()
-        // Fixed point also fails closed for unknown or cyclic prerequisite claims.
+        // Open study allows gaps. Recheck any earlier completion the learner actually claims.
         var changed: Boolean
         do {
             changed = false
             eligible.forEach { unit ->
                 if (unit.number !in verified && unit.prerequisiteUnitNumbers.all { prerequisite ->
-                        prerequisite in verified || explicitlySkippedPrerequisite(prerequisite, learner)
+                        prerequisite in verified || (pack.unit(prerequisite) != null && prerequisite !in learner.completedUnitNumbers)
                     }) {
                     verified += unit.number
                     changed = true

@@ -23,7 +23,16 @@ class WordTrainerTest {
         words.forEach { assertTrue(it.id, it.russian.isNotBlank() && it.english.isNotBlank()) }
     }
 
-    @Test fun rightAnswersSpaceOutAndMissesComeBackTomorrow() {
+    @Test fun theRecordingDistinguishesHomeFromHouses() {
+        val home = words.single { it.english == "at home" }
+        val houses = words.single { it.english == "houses" }
+        assertEquals("rus-aa85a0e2", home.clip)
+        assertEquals(null, houses.audioPath)
+        assertFalse(home.russian == houses.russian)
+        assertTrue(words.any { it.clip == "rus-8dd7cbaf" })
+    }
+
+    @Test fun rightAnswersSpaceOutAndMissesAreDueToday() {
         val first = nextWordState(null, correct = true, today = 100)
         assertEquals(WordState(1, 101), first)
         val second = nextWordState(first, correct = true, today = 101)

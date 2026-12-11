@@ -13,6 +13,8 @@ import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.*
 import org.junit.Assert.*
 import org.junit.Rule
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -22,6 +24,14 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class SelectedOptionRationaleUiTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule val compose = createComposeRule()
 
     @Test fun lessonExplainsEachSelectedWrongValueWithoutChangingGradingOrCommonFeedback() {
@@ -114,13 +124,16 @@ class SelectedOptionRationaleUiTest {
             // A placed current unit is available for optional practice without fabricated earlier credit.
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 7))
             val learner = mutableStateOf(store.v2LearnerView())
-            val first = practiceQueue(live, learner.value, "grammar").first()
+            val candidates = practiceQueue(live, learner.value, "grammar")
+            val objectives = live.unit(7)!!.objectives.map { it.id }.toSet()
+            val first = candidates.first { it.objectiveId in objectives && !it.isTypedResponse() }
+            val otherCandidates = candidates.filter { it.id != first.id }.map { it.id }.toSet()
             val firstWrong = first.options.first { it != first.answer }
             // T15b rewrote the live Unit 7 pair-frame rationales; a retired pair-frame rationale naming a different
             // shown form is the fixture for the fallback.
             val other = if (first.promptLetter == "хорошо") "быстро" else "хорошо"
             val retired = "The frozen source pairs the shown form \"$other\" with the admitted gloss \"$firstWrong\"."
-            val p = live.copy(items = live.items.map { candidate ->
+            val p = live.copy(items = live.items.filterNot { it.id in otherCandidates }.map { candidate ->
                 if (candidate.id != first.id) candidate
                 else candidate.copy(distractorRationales = candidate.options.map { if (it == firstWrong) retired else "" })
             })

@@ -1376,7 +1376,7 @@ internal class LocalStore private constructor(
             val current = open.singleOrNull { unitTestAttemptCurrent(pack, it) }
             if (current != null) { result = current; return@runInTransaction }
             open.forEach { database.v2().deleteUnitTestAttempt(it.id) }
-            val attempt = V2UnitTestAttempt(java.util.UUID.randomUUID().toString(), unitNumber, plan.digest, plan.itemIds, plan.passMarkPercent)
+            val attempt = V2UnitTestAttempt(dev.russiancompanion.v2.curriculum.newUnitTestAttemptId(), unitNumber, plan.digest, plan.itemIds, plan.passMarkPercent)
             writeUnitTestAttempt(attempt)
             result = attempt
         }

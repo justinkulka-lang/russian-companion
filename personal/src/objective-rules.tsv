@@ -1,47 +1,47 @@
-obj-u1-letter-identity	Each printed letter has one sound. Re-read the letter table in the Unit 1 lesson and say the sound aloud before you answer.
-obj-u1-confusable	Look-alikes: В = v, Н = n, Р = r, С = s, У = oo, Х = kh, Е = ye. Ignore what the shape means in English.
-obj-u1-iotated	Е Ё Ю Я are the "y" vowels: ye, yo, yu, ya. They also soften the consonant before them.
-obj-u1-signs	Ь softens the consonant before it, Ъ separates, and Й is a short "y" glide after a vowel. None of them is an ordinary vowel.
+obj-u1-letter-identity	Read the printed shape as a Russian letter. Some letters represent different sounds depending on position. Use the Unit 1 table to connect each shape with its common reading.
+obj-u1-confusable	These letters have familiar shapes: В usually reads as v, Н as n, Р as r, С as s, У like the vowel in "moon", Х like the end of "loch", and Е according to its position.
+obj-u1-iotated	Е Ё Ю Я often begin with a y sound at the start of a word, after a vowel, or after a sign. Directly after a consonant they usually mark softness and a following vowel.
+obj-u1-signs	Ь usually marks softness or separates sounds. Ъ separates a consonant from a following vowel that starts with y. Й is a y-like consonant and can stand at the start of a word.
 obj-u1-print-forms	Most lowercase letters are small copies of the capital. Watch б (Б), е (Е), ё (Ё), and the signs ь ъ.
 obj-u1-decoding	Read letter by letter, left to right, then blend. Say each sound, not the English letter it looks like.
 obj-u1-pronunciation	Check the sound in your book's audio and repeat it until it matches.
-obj-u1-stress	Stress can fall on any syllable and must be learned with each word. Unstressed о sounds like "a".
-obj-u1-letter-names	Letter names are mostly the sound plus э: бэ, вэ, эм, эн. Й is "и краткое", Ь is "мягкий знак", Ъ is "твёрдый знак".
+obj-u1-stress	Learn the stress with the word. Unstressed о reduces. The vowel just before the stress often sounds closer to a, and more distant vowels are usually weaker.
+obj-u1-letter-names	Consonant letter names vary: бэ, вэ, эм, эн. Й is "и кра'ткое", Ь is "мя'гкий знак", Ъ is "твёрдый знак".
 obj-u2-review	Review the Unit 1 letter table: sound first, then shape.
 obj-u2-alphabet	Match capitals to lowercase letters. Most are the same shape in a smaller size.
-obj-u2-pairs	Final voiced consonants sound voiceless (хлеб ends in a "p" sound), and the stress mark shows which vowel is said fully.
+obj-u2-pairs	Toward a pause, a final voiced obstruent normally devoices, as in хлеб. In the stress pairs, check which syllable is prominent.
 obj-u2-final-letters	The spelling keeps the voiced letter even where you hear a voiceless one: год is spelled with д but ends in a "t" sound.
-obj-u3-gender	Consonant or -й = masculine; -а or -я = feminine; -о or -е = neuter; -ь must be learned. Men's names in -а (па'па) are masculine.
+obj-u3-gender	Common noun endings give a clue: a consonant or -й often marks masculine, -а or -я feminine, and -о or -е neuter. Learn the gender of -ь nouns and exceptions such as па'па.
 obj-u3-phrases	Match the phrase to its situation: Здра'вствуйте is polite, Приве'т is casual, Спаси'бо is thanks.
 obj-u3-naming	"My name is" is Меня' зову'т + the name in the nominative. "What is this?" is Что э'то?
 obj-u3-words	Type the word as you learned it, including any soft sign. Check the Unit 3 lesson tables.
 obj-u4-pronouns	я, ты, он, она', оно', мы, вы, они'. вы is both polite "you" and plural "you".
-obj-u4-present	First conjugation: -ю -ешь -ет -ем -ете -ют. Second conjugation: -ю -ишь -ит -им -ите -ят. Match the ending to the person.
+obj-u4-present	First conjugation usually has -ешь, -ет, -ем, -ете and -ут or -ют. Second has -ишь, -ит, -им, -ите and -ат or -ят. Both have -у or -ю in the я form.
 obj-u4-present-typing	Remove -ть from чита'ть and add the ending for the person: я чита'ю, ты чита'ешь, он чита'ет, мы чита'ем, вы чита'ете, они' чита'ют.
 obj-u4-stress	The accent mark shows the stressed vowel. It is a learning aid; normal Russian text leaves it out.
-obj-u4-nominative	The subject, the one doing the action, is in the nominative, which is the dictionary form.
-obj-u4-nominative-gloss-reference	The nominative noun is the subject of the sentence.
+obj-u4-nominative	The subject is usually nominative. It can be the doer or the person or thing named or described.
+obj-u4-nominative-gloss-reference	Separate the subject from what is said about it. A noun phrase after the subject may name it or an adjective may describe it, even when English needs is.
 obj-u5-questions	где = where (location), куда' = where to, отку'да = where from; кто = who, что = what, когда' = when, почему' = why.
-obj-u5-prepositional	After в, на (location) and о (about), most nouns end in -е: кни'га → о кни'ге, стол → на столе'. Nouns in -ь (f), -ия, -ие take -и.
+obj-u5-prepositional	After в and на for location or о for a topic, -е is a common noun ending. Feminine -ь nouns and nouns in -ия or -ие commonly take -и.
 obj-u5-indeclinable	Foreign nouns like метро', кино', такси', ко'фе never change their ending. Ordinary nouns like окно' and кни'га do.
 obj-u6-possessive	мой / моя' / моё / мои' agree with the thing owned, not with the owner: моя' кни'га, мой дом.
 obj-u6-third	его' (his), её (her), их (their) never change, whatever the noun.
 obj-u6-object	The subject is nominative; the direct object is accusative. Ask: who does it, and who or what is it done to?
 obj-u6-feminine	Accusative of -а and -я nouns: -а → -у, -я → -ю. Я чита'ю кни'гу.
-obj-u6-animacy	Masculine animate nouns (people, animals) add -а / -я in the accusative: Я ви'жу бра'та. Inanimate ones do not change: Я ви'жу стол.
+obj-u6-animacy	In the singular, most consonant-ending masculine animate nouns take their genitive form as a direct object. Inanimate nouns of this group keep their nominative form.
 obj-u6-pronoun	Object pronouns: меня', тебя', его', её, нас, вас, их.
 obj-u6-direction	в / на + prepositional = location (где?); в / на + accusative = direction (куда'?). в шко'ле vs в шко'лу.
 obj-u7-default	The dictionary form of an adjective is masculine singular, ending in -ый, -ий or stressed -о'й.
 obj-u7-endings	Adjective endings: -ый / -ая / -ое / -ые. They match the noun's gender and number.
-obj-u7-spelling	After г к х ж ш ч щ write и, never ы; after ж ш ч щ ц an unstressed о becomes е: хоро'шее, ру'сские.
+obj-u7-spelling	After г к х ж ш ч щ, write и in these endings. After ж ш ч щ ц, some endings use stressed о but unstressed е: хоро'шее, большо'е.
 obj-u7-question	како'й / кака'я / како'е / каки'е agree with the noun like an adjective.
 obj-u7-demonstrative	э'тот / э'та / э'то / э'ти agree with the noun. "This is" (introducing) is always э'то.
 obj-u7-place	Prepositional adjective endings: masculine and neuter -ом / -ем, feminine -ой / -ей: в но'вом до'ме, в но'вой шко'ле.
-obj-u7-objectadj	Accusative adjectives: feminine -ую / -юю; masculine animate -ого; inanimate and neuter do not change.
+obj-u7-objectadj	In the singular, feminine accusative adjectives use -ую or -юю. Masculine animate adjectives take the genitive form. Masculine inanimate and neuter adjectives generally keep the nominative form.
 obj-u7-adverb	Adverbs answer "how?" and are often the -о form of an adjective: бы'стрый → бы'стро.
 obj-u7-adverb-invariance	Adverbs never change for gender, number or case.
-obj-u7-adverb-pairs	Replace the adjective ending with -о: хоро'ший → хорошо', плохо'й → пло'хо. -ский adjectives give по- … -ски.
-obj-u7-adverb-paradigm	Take the adjective stem and add -о. The stress may move.
+obj-u7-adverb-pairs	Many manner adverbs end in -о. Adverbs for languages often use по- and -ски. Some other -ский adjectives have an adverb in -ски alone.
+obj-u7-adverb-paradigm	Many manner adverbs use -о or -е, and adjectives in -ский may yield -ски: тво'рческий → тво'рчески. Learn the form and stress together.
 obj-u8-plural	Nominative plural: hard -ы / -а, soft -и / -я. стол → столы', окно' → о'кна, неде'ля → неде'ли.
 obj-u8-spelling	After г к х ж ш ч щ the plural is -и, not -ы: кни'ги, ножи'.
 obj-u8-irregular	Learn these as wholes: челове'к → лю'ди, ребёнок → де'ти, брат → бра'тья, друг → друзья'.
@@ -53,43 +53,43 @@ obj-u9-tens	20 and 30 add -дцать; 50–80 add -десят; 40 is со'ро�
 obj-u9-hundreds	сто, две'сти, три'ста, четы'реста, then пятьсо'т to девятьсо'т.
 obj-u9-thousands	ты'сяча is a feminine noun: одна' ты'сяча, две ты'сячи, пять ты'сяч. Compound numbers are said in order with no "and".
 obj-u9-odindva	One and two agree in gender: оди'н / одна' / одно'; два (m, n) / две (f).
-obj-u9-quantity	Last digit 1: nominative singular; 2–4: genitive singular; 5–20 and 0: genitive plural. 11–14 always take the genitive plural.
-obj-u9-pattern	Look only at the last word of the number to choose the noun form: 21 рубль, 22 рубля', 25 рубле'й.
+obj-u9-quantity	For basic counting in the nominative or inanimate accusative, 11–14 take genitive plural. Otherwise check the final digit: 1 takes nominative singular, 2–4 genitive singular, and 0 or 5–9 genitive plural.
+obj-u9-pattern	Check the final two digits for 11–14 first. Otherwise the last digit gives the counting pattern: 21 рубль, 22 рубля', 25 рубле'й.
 obj-u10-have	"I have" is у + genitive owner + есть + nominative thing: У меня' есть брат.
 obj-u10-absence	"There is no" / "I don't have" is нет + genitive: У меня' нет бра'та. Past: не' было; future: не бу'дет.
-obj-u10-pronoun	Genitive pronouns: меня', тебя', его', её, нас, вас, их. After a preposition add н-: у него', у неё, у них.
+obj-u10-pronoun	Genitive personal pronouns include меня', тебя', его', её, нас, вас, их. After many prepositions, third-person forms gain н-: у него', у неё, у них.
 obj-u10-preposition	у, из, с, от, до, без, для, по'сле, о'коло, напро'тив all take the genitive.
 obj-u10-adjective	Genitive adjectives: masculine and neuter -ого / -его, feminine -ой / -ей, plural -ых / -их.
 obj-u10-animate	Animate plural objects use the genitive plural form: Я ви'жу студе'нтов.
-obj-u11-past-read	Past tense: remove -ть, add -л (m), -ла (f), -ло (n), -ли (pl). No person endings.
-obj-u11-past-be	Past of "to be": был, была', бы'ло, бы'ли. The present is left out.
+obj-u11-past-read	For regular -ть verbs, remove -ть and add -л (masculine), -ла, -ло, or -ли. Learn irregular stems separately.
+obj-u11-past-be	Past of "to be": был, была', бы'ло, бы'ли. In the present, descriptions and locations usually omit the verb.
 obj-u11-past-aspect	The past tense agrees with the subject's gender: a woman says я чита'ла, a man я чита'л. With вы always use -ли.
-obj-u11-reflexive	Reflexive past: -лся (m), -лась (f), -лось (n), -лись (pl). -ся after a consonant, -сь after a vowel.
+obj-u11-reflexive	Regular reflexive past forms use -лся, -лась, -лось, -лись. Check the irregular past stem and stress with the verb.
 obj-u12-future-imp	Imperfective future: бу'ду, бу'дешь, бу'дет, бу'дем, бу'дете, бу'дут + imperfective infinitive.
 obj-u12-future-perf	A perfective verb with present endings means the future: я прочита'ю = I will read (it through). Never бу'ду + perfective.
-obj-u12-aspect	Imperfective = process, repetition, or naming the activity. Perfective = one completed action with a result.
+obj-u12-aspect	Imperfective often shows process, repetition or the activity itself. Perfective presents an action as a whole and often highlights its result.
 obj-u12-dative	Dative = "to" someone. Masculine and neuter -у / -ю; feminine -е (-и after -ь and -ия). Pronouns: мне, тебе', ему', ей, нам, вам, им.
-obj-u12-spelling	After ж ш ч щ ц, an unstressed о in an ending is written е.
+obj-u12-spelling	These endings use unstressed е after ж ш ч щ ц and stressed о: му'жем, ножо'м.
 obj-u12-prep-plural	Prepositional plural is -ах / -ях for every gender: в города'х, в моря'х.
 obj-u13-past-aspect	Imperfective past for a process, a repeated action, or "did you ever"; perfective past for one completed result.
-obj-u13-tense-keep	Reported speech keeps the speaker's original tense: Он сказа'л, что живёт в Москве'.
+obj-u13-tense-keep	Russian reported speech does not require automatic tense backshift: Он сказа'л, что живёт в Москве'.
 obj-u13-infinitive	After начина'ть, конча'ть, продолжа'ть, use only an imperfective infinitive.
 obj-u13-reported	A reported yes/no question uses ли; a future after когда' or е'сли stays future.
-obj-u14-future-aspect	Imperfective future for an activity or something repeated; perfective future for one action that will be completed.
+obj-u14-future-aspect	The imperfective future often describes activity or repetition. The perfective future presents a bounded action as a whole.
 obj-u14-future-person	The perfective future uses the present endings and the verb's own stem changes: скажу', ска'жешь; куплю', ку'пишь.
-obj-u14-impersonal	Impersonal sentences have no subject: the verb is neuter (бы'ло, бу'дет) and the person is in the dative: Мне хо'лодно.
-obj-u15-imperative	Imperative from the они' stem: vowel → -й (чита'й), consonant → -и (говори') or -ь (встань). Add -те for вы.
-obj-u15-say-request	Polite requests: imperative + пожа'луйста, or a question: Вы не мо'жете…? Negative commands use the imperfective.
+obj-u14-impersonal	An impersonal clause has no grammatical subject. Past verbs use the neuter, and nonpast verbs are third-person singular. The experiencer often uses dative: Мне хо'лодно.
+obj-u15-imperative	Common imperative endings are -й after a vowel, or -и or -ь after a consonant. Learn irregular forms with the verb. Add -те for plural or polite requests.
+obj-u15-say-request	For a courteous request, add пожа'луйста or use a question such as Вы не мо'жете…? Use imperfective for most negative commands and perfective for warnings such as Не забу'дь!
 obj-u15-aspect-consolidate	Learn verbs in pairs: imperfective / perfective, e.g. говори'ть / сказа'ть, брать / взять, покупа'ть / купи'ть.
 obj-u16-inst-sg	Instrumental singular: masculine and neuter -ом / -ем, feminine -ой / -ей, feminine -ь → -ью.
-obj-u16-inst-pl	Instrumental plural is -ами / -ями for every gender; лю'ди → людьми', де'ти → детьми'.
+obj-u16-inst-pl	Regular instrumental plurals take -ами or -ями. A few forms need separate practice: людьми', детьми', друзья'ми.
 obj-u16-inst-adj	Instrumental adjectives: -ым / -им (m, n), -ой / -ей (f), -ыми / -ими (pl).
 obj-u16-inst-means	Instrument alone = by means of (писа'ть ру'чкой); с + instrumental = together with (чай с молоко'м).
-obj-u16-inst-prep	над, под, пе'ред, за, ме'жду, с take the instrumental. под and за take the accusative with motion.
-obj-u16-complements	рабо'тать, быть (past and future), стать, занима'ться, интересова'ться take a noun in the instrumental.
+obj-u16-inst-prep	For location, над, под, пе'ред, за and ме'жду take the instrumental. For a destination, под and за can take the accusative. С uses the instrumental for accompaniment.
+obj-u16-complements	Use an instrumental noun after стать or рабо'тать in the sense "become" or "work as". It is common after past or future быть for roles and is required by занима'ться and интересова'ться in these senses.
 obj-u17-ordinals	Ordinals are adjectives that agree: пе'рвый, втора'я, тре'тье. Only the last word of a compound ordinal is ordinal.
 obj-u17-hours	1 час, 2–4 часа', 5–20 часо'в: the usual number rule.
-obj-u17-years	1 год, 2–4 го'да, 5–20 лет.
+obj-u17-years	Check the last two digits: 11–14 use лет. Otherwise, those ending in 1 take год, 2–4 го'да, and 0 or 5–9 лет.
 obj-u17-minutes	мину'та is feminine: одна' мину'та, две мину'ты, пять мину'т.
 obj-u17-age	Age: the person in the dative + number + год / го'да / лет: Мне два'дцать оди'н год.
 obj-u17-weekdays	"On" a weekday is в + accusative: в понеде'льник, в сре'ду, в пя'тницу.
@@ -100,67 +100,67 @@ obj-u17-quarter-hour	"At" a time is в + accusative for whole hours (в три �
 obj-u17-clock-productive	Three ways: hour + minutes (три часа' пятна'дцать мину'т), into the next hour (че'тверть четвёртого), or без + genitive (без пяти' четы'ре).
 obj-u17-calendar-date	Dates use the neuter ordinal and the month in the genitive: пя'тое ма'я. "On" a date: both in the genitive: пя'того ма'я.
 obj-u17-clock-vocabulary	час = hour, мину'та = minute, полови'на = half, че'тверть = quarter.
-obj-u18-comparison	One-word comparatives end in -ее and never change: интере'снее. Irregulars: лу'чше, ху'же, бо'льше, ме'ньше. "Than" is чем or the genitive.
+obj-u18-comparison	Simple comparatives often end in -ее and are invariable. Learn irregular forms such as лу'чше, ху'же, бо'льше and ме'ньше. Compare with чем or a genitive noun.
 obj-u18-relative	кото'рый takes gender and number from its noun, and case from its job in its own clause: дом, в кото'ром я живу'.
 obj-u19-prefix-caution	Some prefixes only make a verb perfective (на-писа'ть); others change its meaning (пере-писа'ть = rewrite), which is a new verb, not the partner.
 obj-u19-conditional	Conditional = past tense + бы. The verb agrees with the subject: я бы хоте'л (m), я бы хоте'ла (f). Unreal "if" is е'сли бы.
 obj-u19-obligation	до'лжен / должна' / должно' / должны' + infinitive agree with the subject. на'до / ну'жно take the person in the dative.
 obj-u19-probability	до'лжен can also mean "is expected to": По'езд до'лжен прийти' в пять.
-obj-u20-motion	идти' / е'хать = one direction, now; ходи'ть / е'здить = round trips and habits. On foot vs by vehicle. пойти' / пое'хать = set off.
-obj-u21-svoy	свой refers to the subject of its own clause. With он / она' / они', его' / её / их means someone else's.
+obj-u20-motion	идти' and е'хать describe one direction, on foot and by vehicle respectively. ходи'ть and е'здить describe habitual motion, round trips, or motion in more than one direction. пойти' and пое'хать mean set off.
+obj-u21-svoy	For the examples here, свой normally refers to the subject of its clause. A possessive его', её or их with a third-person subject can point to a different owner, or to someone mentioned in a different clause.
 obj-u21-object-reference	себя' = oneself (referring to the subject); it has no nominative: себя', себе', собо'й.
-obj-u21-purpose	что'бы = in order to (purpose); е'сли = if; потому' что = because; хотя' = although. что'бы + a different subject takes the past tense.
-obj-u22-noun-forms	After 2–4 in the nominative, the noun is genitive singular; in other cases, number and noun both take that case in the plural.
-obj-u22-compounds	The noun form follows the last word of the number, but 11–14 always take the genitive plural.
-obj-u22-declension	Numbers decline: двух, двум, двумя'; пяти', пятью'. The noun follows in the same case, plural.
+obj-u21-purpose	что'бы marks purpose, е'сли condition, потому' что cause, and хотя' concession. With an explicitly different subject, что'бы usually takes a past-shaped verb even for future meaning.
+obj-u22-noun-forms	With two through four in the nominative or inanimate accusative, use a genitive singular noun. In oblique cases, the numeral and the plural noun normally take the same case.
+obj-u22-compounds	Check the final two digits first. In the basic counting pattern, 11–14 take genitive plural even though they end in 1–4.
+obj-u22-declension	Cardinals from two upward decline. Match the case to the phrase and use the plural noun in that case: к двум студе'нтам, с пятью' друзья'ми.
 obj-u22-both-forms	о'ба (m, n) / о'бе (f), like два; other cases обо'их / обе'их.
-obj-u22-half-forms	полтора' (m, n) / полторы' (f) + genitive singular; other cases полу'тора.
-obj-u22-collective	дво'е, тро'е, че'тверо count people as a group and take the genitive plural.
-obj-u23-ranges	Decades: в + accusative plural ordinal + го'ды: в девяно'стые го'ды.
+obj-u22-half-forms	полтора' (m, n) and полторы' (f) take genitive singular in basic counting. In oblique cases, use полу'тора and a plural noun in the required case.
+obj-u22-collective	In the nominative or inanimate accusative, collectives such as дво'е and тро'е take genitive plural. Use them, for example, with male persons or with де'ти.
+obj-u23-ranges	Decades can use в with accusative or prepositional plural: в девяно'стые го'ды, в девяно'стых года'х. Use a century when the decade is ambiguous.
 obj-u23-beginning	в нача'ле / в середи'не / в конце' + genitive: в конце' го'да.
 obj-u23-during-event	во вре'мя + genitive = during an event; пока' = while.
 obj-u23-duration	How long it lasted: accusative with no preposition. How long it took to finish: за + accusative. Planned stay: на + accusative.
-obj-u23-elapsed	наза'д = ago; че'рез = in (from now); до = before; по'сле = after; пе'ред = just before.
+obj-u23-elapsed	наза'д looks back, че'рез forward, до means before or up to, по'сле means after, and пе'ред situates something before an event.
 obj-u24-verbal-ne	не goes right before what it negates: Я не зна'ю vs Не я э'то сде'лал.
-obj-u24-absence	нет + genitive denies existence; past не' было, future не бу'дет, always neuter.
+obj-u24-absence	нет + genitive denies existence. The past uses impersonal neuter не' было and the future third-person singular не бу'дет.
 obj-u24-alternation	Under negation the object may be genitive (indefinite, abstract) or accusative (specific). Keep the noun's number as it is.
-obj-u24-stand-ins	ни- words (никто', ничего') need не on the verb. не'- words (не'кого, не'чего) mean "there is no one / nothing to" + infinitive.
-obj-u24-concord	Russian uses double negation: Никто' не пришёл. Я ничего' не зна'ю.
-obj-u24-word-order-contrast	What comes last carries the new information; не before a word negates that word.
+obj-u24-stand-ins	Negative ни- pronouns usually pair with не on the finite verb or with нет. Stressed не'- forms such as не'кого and не'чего are used with the infinitive.
+obj-u24-concord	Use negative concord: Никто' не пришёл; Я ничего' не зна'ю. When нет expresses absence it supplies the negation: Его' нигде' нет.
+obj-u24-word-order-contrast	In neutral order, new information often comes last. Intonation can highlight other positions. Place не before the contrasted word in these examples.
 obj-u24-placement	Мне не хо'лодно negates the state; Не мне хо'лодно negates who feels it.
-obj-u24-persuasion-reference	Check the reading against its stated context.
-obj-u25-name-structure	First name + patronymic (-ович / -овна) + surname (feminine often adds -а).
+obj-u24-persuasion-reference	Check the speaker's intended reading in the given context. Intonation or an emphasis particle can make a question sound persuasive.
+obj-u25-name-structure	A full name often has a given name, a patronymic and a surname. Patronymics have several patterns, including -ович and -овна. Some surnames add -а in the feminine.
 obj-u25-diminutives	Short forms are learned in pairs: Алекса'ндр → Са'ша, Мари'я → Ма'ша, Ива'н → Ва'ня.
 obj-u25-courtesy	Request: пожа'луйста, Бу'дьте добры'. Thanks: спаси'бо. Apology: извини'те, прости'те.
 obj-u25-name-question	Как вас зову'т? is answered with Меня' зову'т …
-obj-u25-nickname-rule	-енька / -очка add warmth; -ка forms are familiar or rude coming from an adult.
+obj-u25-nickname-rule	-енька and -очка often convey affection. A form such as Са'шка can sound familiar, affectionate or dismissive depending on who uses it and when.
 obj-u25-address	First name + patronymic with вы is respectful; a short name with ты is for friends and family.
 obj-u25-documented-name-form	Use only the name forms you have learned; short forms cannot be predicted.
-obj-u26-word-order	The new or important information comes at the end of the sentence.
-obj-u26-vy-capital	In a letter to one person you address politely, write Вы with a capital.
+obj-u26-word-order	The new information often comes last in neutral speech. A speaker can also use word order and intonation to highlight information elsewhere.
+obj-u26-vy-capital	A letter to one person may capitalize Вы as a courtesy. Use lowercase for plural address.
 obj-u26-address-notation	г. = city, ул. = street, д. = building, кв. = apartment.
-obj-u26-indefinite	-то = a specific one I don't know or name (кто'-то звони'л); -нибудь = any one at all (кто'-нибудь звони'л?).
+obj-u26-indefinite	-то points to a particular unknown or unnamed person or thing. -нибудь leaves the choice open. With ко'е-, the speaker usually knows the identity and leaves it unnamed.
 obj-u26-letter-writing	Formal: Уважа'емый … ! and С уваже'нием. Informal: Дорого'й / Дорога'я … !
 obj-u26-correspondence	Opening, body and closing each have set phrases. Match the fragment to its place in the letter.
-obj-u26-postal-address	A Russian address runs from country and city down to the apartment.
-obj-u27-passive	Past passive participle: -нн- (прочи'танный), -енн- (ку'пленный), or -т- (откры'тый). Short form + быть = passive.
-obj-u27-present-passive	Present passive participle = мы form + -ый: люби'мый, уважа'емый.
+obj-u26-postal-address	In this three-line address, look for the locality and postcode, the street and building fields, and the recipient. Real postal formats vary.
+obj-u27-passive	Common long past passive suffixes are -нн-, -енн-, -ённ- and -т-. A short form makes a passive predicate, with быть in the past or future.
+obj-u27-present-passive	Many transitive imperfectives form present passive participles recognizable from the мы form: чита'ем → чита'емый, люби'м → люби'мый. Other patterns also exist.
 obj-u27-comprehension	Find the main verb first, then work out who did what.
 obj-u27-stress-reference	Participle stress often moves back from the infinitive: прочита'ть → прочи'танный.
-obj-u27-stress	-а'ть infinitives move the stress back one syllable; -и'ть verbs often stress -ённ- (решённый).
+obj-u27-stress	Learn each participle's stress. Compare написа'ть → напи'санный and реши'ть → решённый.
 obj-u28-imperfective-adverb	Imperfective verbal adverb (-я / -а): the two actions happen at the same time.
-obj-u28-perfective-adverb	Perfective verbal adverb (-в / -вшись): its action happened before the main verb.
+obj-u28-perfective-adverb	A perfective verbal adverb often gives the earlier action: прочита'в, верну'вшись. Some forms use -я, as in придя'.
 obj-u28-readings	The subject of the main verb also does the verbal-adverb action.
 obj-u29-active	Present active participle: -ущий / -ющий / -ащий / -ящий. Past active: -вший / -ший.
-obj-u29-short-adjective	Short adjectives are used only as predicates (Она' занята'); they often show a temporary state.
-obj-u29-bookish-note	Bookish style uses participles and verbal adverbs where speech uses кото'рый and two verbs.
-obj-u29-punctuation	A participle phrase after its noun is set off by commas; before its noun it takes no comma.
-obj-u29-register	Bookish forms: participles, явля'ться + instrumental, nouns of action.
-obj-u29-reading	Find the main verb, then attach each participle to the noun it agrees with.
+obj-u29-short-adjective	Long adjectives can agree with a noun in case, gender and number. Short forms are usually predicative. An invariant color adjective such as беж keeps the same form.
+obj-u29-bookish-note	In some formal writing, a participle can replace a кото'рый clause and a verbal adverb can replace a coordinated verb. Both patterns can also occur in speech.
+obj-u29-punctuation	A participial phrase after its noun is usually set off by commas. A phrase before its noun usually has none. Meaning and the type of noun phrase can affect punctuation.
+obj-u29-register	In the pair, compare the verbal-adverb opening with the version that joins two finite verbs. The verbal-adverb opening sounds more formal here.
+obj-u29-reading	Find the main verb and identify its subject. In a verbal-adverb phrase, check what that same subject does before or during the main action.
 obj-u29-adjective-vocabulary	Check the meaning in the lesson's table.
-obj-u29-punctuation-reference	Commas mark off a participle phrase that follows its noun.
+obj-u29-punctuation-reference	Commas usually set off a participial phrase after its noun. Use the full sentence to decide.
 obj-u30-letter-names	Consonant names: бэ, вэ, гэ, дэ; эль, эм, эн, эр, эс, эф; ха, ша, ща.
-obj-u30-abbrev-examples	An abbreviation read as letters takes the gender of its main word: МГУ is masculine.
+obj-u30-abbrev-examples	An initialism often takes the gender of its main word, as in masculine МГУ. Some forms have conventional exceptions, so check their actual agreement.
 obj-u30-address-marks	г. = city, ул. = street, д. = building, кв. = apartment.
 obj-u30-abbreviation	Decide whether the form is read letter by letter (США) or as a word (вуз).
 obj-u30-particle	же adds emphasis, ведь means "after all", ли makes a yes/no question, да'же means "even".

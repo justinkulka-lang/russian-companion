@@ -126,7 +126,7 @@ class CumulativeReviewGateTest {
                 assertTrue(s.v2Attempts().isEmpty())
                 assertTrue(s.v2LearnerView().completedUnitNumbers.isEmpty())
                 assertTrue(currentCompletedUnitNumbers(p, s.v2LearnerView()).isEmpty())
-                assertFalse(canOpenUnit(unitState(p, p.unit(4)!!, s.v2LearnerView())))
+                assertTrue(canOpenUnit(unitState(p, p.unit(4)!!, s.v2LearnerView())))
                 assertTrue(s.governedLearnerDocument().unitCompletions.isEmpty())
                 assertTrue(s.cumulativeReviewHistory().first.isEmpty())
                 assertTrue(s.cumulativeReviewHistory().second.isEmpty())

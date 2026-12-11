@@ -10,6 +10,9 @@ internal object V2UiWork {
     var blockForTests: Boolean? = null
 
     @Volatile
+    var keepPracticeQuestionOrderForTests = false
+
+    @Volatile
     var reconstructionDelay: (suspend () -> Unit)? = null
 
     @Volatile

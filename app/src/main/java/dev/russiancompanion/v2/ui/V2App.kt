@@ -465,6 +465,7 @@ internal fun V2App(
                                 resumePositionDigest(pack, sessionId, index)
                             } ?: return@submit
                             val profile = api.profile()
+                            if (pack.unit(profile.currentUnitNumber)?.sessions?.none { it.id == sessionId } != false) return@submit
                             store.awaitBeforeProfileSaveForTests()
                             if (!writes.positionStillCurrent(ticket) || !store.learnerMutationCurrent(epoch)) {
                                 return@submit
@@ -490,6 +491,7 @@ internal fun V2App(
                         Unit
                     },
                     onSetCurrentUnit = { number ->
+                        writes.nextPositionTicket()
                         val epoch = store.learnerMutationEpoch()
                         writes.submit("current-unit") {
                             val (sessionId, digest) = withContext(Dispatchers.Default) {
@@ -501,8 +503,6 @@ internal fun V2App(
                                 val profile = api.profile()
                                 api.saveProfile(profile.copy(
                                     currentUnitNumber = number,
-                                    // Placement by the learner's own choice: earlier units count as skipped, never completed.
-                                    startingPoint = if (number > 1) V2StartingPoint.RESUME_FROM_BOOK.name else profile.startingPoint,
                                     currentSessionId = sessionId,
                                     currentStepIndex = 0,
                                     resumeContentDigest = digest,

@@ -8,12 +8,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.russiancompanion.data.local.LocalStore
@@ -25,6 +25,7 @@ import dev.russiancompanion.v2.curriculum.V2OwnedEditionMapping
 import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2StartingPoint
 import dev.russiancompanion.v2.curriculum.V2UnitReviewRecord
+import dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers
 import dev.russiancompanion.v2.curriculum.V2UnitState
 import dev.russiancompanion.v2.curriculum.V2Validator
 import dev.russiancompanion.v2.curriculum.advancementDecision
@@ -492,14 +493,14 @@ class V2RebuildTest {
     }
 
     @Test
-    fun unitsThreeToFiveStayDevelopmentAndLaterUnitsStayClosed() {
+    fun developmentUnitsOpenWithoutPrerequisiteCredit() {
         val pack = pack()
         val learner = LocalStore.openInMemory(context()).also { stores += it }.v2LearnerView()
         val unit3 = pack.unit(3)!!
         assertEquals("CONTENT_COMPLETE_REVIEW_PENDING", unit3.readiness)
         assertEquals("DEVELOPMENT", unit3.installState)
-        assertEquals(V2UnitState.LOCKED, unitState(pack, unit3, learner))
-        assertFalse(canOpenUnit(unitState(pack, unit3, learner)))
+        assertEquals(V2UnitState.AVAILABLE, unitState(pack, unit3, learner))
+        assertTrue(canOpenUnit(unitState(pack, unit3, learner)))
         assertTrue(unit3.sessions.isNotEmpty())
         assertTrue((11..15).all { pack.unit(it)!!.installState == "DEVELOPMENT" && pack.unit(it)!!.sessions.isNotEmpty() })
         assertTrue((16..20).all { pack.unit(it)!!.installState == "DEVELOPMENT" && pack.unit(it)!!.sessions.isNotEmpty() })
@@ -511,8 +512,9 @@ class V2RebuildTest {
         store.v2CompleteUnit(1, "2026-09-23T12:00")
         store.v2CompleteUnit(2, "2026-09-23T12:00")
         store.v2SaveProfile(store.v2Profile().copy(currentUnitNumber = 3, onboardingCompleted = true))
-        assertEquals("Unsupported historical prerequisite rows do not unlock current placement", V2UnitState.LOCKED, unitState(pack, unit3, store.v2LearnerView()))
-        assertEquals(V2UnitState.LOCKED, unitState(pack, pack.unit(4)!!, store.v2LearnerView()))
+        assertEquals(V2UnitState.CURRENT, unitState(pack, unit3, store.v2LearnerView()))
+        assertTrue(currentCompletedUnitNumbers(pack, store.v2LearnerView()).isEmpty())
+        assertEquals(V2UnitState.AVAILABLE, unitState(pack, pack.unit(4)!!, store.v2LearnerView()))
         val attested = store.v2LearnerView().copy(
             completedStepIds = unit3.sessions.flatMap { it.steps }.map { it.id }.toSet(),
             bookAttestedUnits = setOf(3),
@@ -737,14 +739,15 @@ class V2RebuildTest {
     }
 
     @Test
-    fun unitTwoRequiresUnitOneAndCannotUseUnrelatedCatalogAudio() {
+    fun unitTwoOpensWithoutUnitOneAndCannotUseUnrelatedCatalogAudio() {
         val pack = pack()
         val store = LocalStore.openInMemory(context()).also { stores += it }
-        val locked = unitState(pack, pack.unit(2)!!, store.v2LearnerView())
-        assertEquals(V2UnitState.LOCKED, locked)
+        val available = unitState(pack, pack.unit(2)!!, store.v2LearnerView())
+        assertEquals(V2UnitState.AVAILABLE, available)
         store.v2CompleteUnit(1, "2026-09-22T12:00")
         store.v2SaveProfile(store.v2Profile().copy(currentUnitNumber = 2, onboardingCompleted = true))
-        assertEquals(V2UnitState.LOCKED, unitState(pack, pack.unit(2)!!, store.v2LearnerView()))
+        assertEquals(V2UnitState.CURRENT, unitState(pack, pack.unit(2)!!, store.v2LearnerView()))
+        assertFalse(1 in currentCompletedUnitNumbers(pack, store.v2LearnerView()))
         val firstUnit = pack.unit(1)!!
         firstUnit.sessions.flatMap { it.steps }.forEach { step ->
             store.v2CompleteGovernedStep(step.id, stepContentDigest(pack, step), "2026-09-22T12:01")
@@ -866,13 +869,16 @@ class V2RebuildTest {
         compose.onNodeWithTag("v2-continue").assertIsDisplayed()
         compose.onNodeWithText("Course").performClick()
         compose.onNodeWithText("Unit 1 · Printed letters", substring = true).assertIsDisplayed()
-        compose.onAllNodesWithText("Not yet installed", substring = true)[0].assertIsDisplayed()
+        compose.onNodeWithTag("v2-content").performScrollToIndex(30)
+        compose.onNodeWithTag("v2-unit-row-30").performScrollTo().performClick()
+        compose.onNodeWithTag("v2-open-lesson-notes").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("v2-back").performClick()
         compose.onNodeWithText("Practice").performClick()
         compose.onNodeWithText("Alphabet Lab").assertIsDisplayed()
         compose.onNodeWithText("Reference").performClick()
         compose.onNodeWithText("Cyrillic print forms").assertIsDisplayed()
         compose.onNodeWithText("Progress").performClick()
-        compose.onNodeWithText("not fluency", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("v2-open-mistakes").assertIsDisplayed()
     }
 
     @Test

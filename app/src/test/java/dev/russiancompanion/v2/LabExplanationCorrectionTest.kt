@@ -8,8 +8,11 @@ import dev.russiancompanion.data.local.LocalStore
 import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.V2App
 import dev.russiancompanion.v2.ui.labExplanationSteps
+import dev.russiancompanion.v2.ui.V2UiWork
 import org.junit.Assert.*
 import org.junit.Rule
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -19,6 +22,14 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class LabExplanationCorrectionTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule val compose = createComposeRule()
     @Test fun wrongGrammarAnswerCanReviewDeclaredTeachingWithoutWritingProgress() = check(8, "grammar", "Grammar Lab", false)
     @Test fun correctVocabularyAnswerCanReviewTeachingAndKeepItsSavedSelection() = check(3, "vocabulary", "Vocabulary and forms", true)
@@ -36,14 +47,19 @@ class LabExplanationCorrectionTest {
         val context: Context = ApplicationProvider.getApplicationContext()
         LocalStore.openInMemory(context).use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = number, startingPoint = "RESUME_FROM_BOOK"))
-            val item = practiceQueue(p, store.v2LearnerView(), lab).first()
+            val candidates = practiceQueue(p, store.v2LearnerView(), lab)
+            val objectives = p.unit(number)!!.objectives.map { it.id }.toSet()
+            val item = candidates.first { it.objectiveId in objectives && !it.isTypedResponse() }
+            val otherCandidates = candidates.filter { it.id != item.id }.map { it.id }.toSet()
+            val labPack = p.copy(items = p.items.filterNot { it.id in otherCandidates })
             val answer = if (correct) item.answer else item.options.first { it != item.answer }
-            store.v2RecordGovernedAttempt(prepareGovernedAttempt(p, item.id, answer, OPTIONAL_PRACTICE, practiceStepId(lab), "2026-10-12T22:00")!!)
+            store.v2RecordGovernedAttempt(prepareGovernedAttempt(labPack, item.id, answer, OPTIONAL_PRACTICE, practiceStepId(lab), "2026-10-12T22:00")!!)
             val before = store.v2LearnerView()
-            val objective = p.unit(number)!!.objectives.single { it.id == item.objectiveId }
-            val teaching = p.unit(number)!!.sessions.flatMap { it.steps }.filter { it.id in objective.instructionStepIds && it.kind == "TEACH" }
+            val owner = p.units.single { unit -> unit.objectives.any { it.id == item.objectiveId } }
+            val objective = owner.objectives.single { it.id == item.objectiveId }
+            val teaching = owner.sessions.flatMap { it.steps }.filter { it.id in objective.instructionStepIds && it.kind == "TEACH" }
             assertTrue(teaching.isNotEmpty())
-            compose.setContent { V2App(store = store, pack = p, onRetryOpen = {}) }
+            compose.setContent { V2App(store = store, pack = labPack, onRetryOpen = {}) }
             compose.onNodeWithText("Practice").performClick()
             compose.onNodeWithText(title).performScrollTo().performClick()
             compose.onNodeWithTag("v2-lab-review").performScrollTo().performClick()
@@ -55,7 +71,7 @@ class LabExplanationCorrectionTest {
             compose.onNodeWithTag("v2-lab-option-$answer").performScrollTo().assertIsSelected()
             assertEquals(before, store.v2LearnerView())
             assertTrue(store.v2StepProgress().isEmpty())
-            assertTrue(creditItemIds(p, store.v2LearnerView()).isEmpty())
+            assertTrue(creditItemIds(labPack, store.v2LearnerView()).isEmpty())
         }
     }
 }

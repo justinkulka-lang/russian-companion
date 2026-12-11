@@ -4,7 +4,7 @@ This lesson covers how numbers themselves decline, the forms for "both" and "one
 
 ## 1. Numbers decline
 
-When the whole phrase is in a case other than nominative or accusative, the **number takes that case** and the **noun goes into the plural of the same case**. The "2–4 genitive singular, 5+ genitive plural" rule applies only to the nominative and inanimate accusative.
+In oblique cases, cardinals from two upward generally decline and the counted noun is plural in the same case: о трёх кни'гах. Оди'н agrees with a singular noun. Unit 9's counting rule describes nominative and inanimate accusative phrases.
 
 | Case | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Every part declines: с двадцатью' пятью' студе'нтами (w
 
 ### The teen exception
 
-The noun form depends on the **last word**, but 11–14 always take the genitive plural: 21 год, 22 го'да, but 12 лет, 112 лет.
+For basic counting phrases, check the last two digits for 11–14 before using the last digit: 21 год, 22 го'да, but 12 лет, 112 лет.
 
 ## 2. "Both": о'ба / о'бе
 
@@ -54,18 +54,18 @@ In the nominative, о'ба/о'бе takes the genitive singular like два.
 | nominative / accusative | полтора' часа' | полторы' мину'ты |
 | other cases | полу'тора | полу'тора |
 
-The noun after полтора'/полторы' is **genitive singular**: полтора' го'да (a year and a half).
+In the nominative and inanimate accusative, these forms take genitive singular, as in полтора' го'да. In oblique cases, use полу'тора and a plural noun in the case needed.
 
 ## 4. Collective numbers
 
-**дво'е, тро'е, че'тверо, пя'теро, ше'стеро** count people as a group. They take the **genitive plural**.
+**дво'е, тро'е, че'тверо, пя'теро, ше'стеро** count people as a group. In the nominative they take a genitive plural noun.
 
 Use them:
 
 - with male persons and mixed groups: дво'е студе'нтов
 - with де'ти, лю'ди: тро'е дете'й
 - with nouns that exist only in the plural: дво'е су'ток (two days and nights), тро'е часо'в (three watches)
-- with personal pronouns: нас бы'ло дво'е (there were two of us)
+- as a predicate with a personal pronoun: нас бы'ло дво'е (there were two of us)
 
 Not with feminine nouns for people: две де'вушки, not дво'е.
 

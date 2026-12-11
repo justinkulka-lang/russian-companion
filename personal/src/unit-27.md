@@ -22,17 +22,17 @@ The active ones are covered in Unit 29. This unit covers the passive ones.
 
 ## 2. The past passive participle
 
-Formed from **perfective** transitive verbs. It has a **long form** (an adjective) and a **short form** (used as a predicate).
+Past passive participles are usually formed from perfective transitive verbs. The long form modifies a noun. The short form acts as the predicate.
 
 ### Formation
 
 | Infinitive ends in | Suffix | Long form | Short form |
 | --- | --- | --- | --- |
-| -ать, -ять | -нн- | прочита'ть → прочи'танный | прочи'тан, прочи'тана, прочи'тано, прочи'таны |
+| many verbs in -ать, -ять | -нн- | прочита'ть → прочи'танный | прочи'тан, прочи'тана, прочи'тано, прочи'таны |
 | -ить, -еть | -енн- / -ённ- | купи'ть → ку'пленный | ку'плен, ку'плена |
 | some short verbs | -т- | откры'ть → откры'тый | откры'т, откры'та |
 
-Verbs in -ить use the я-form consonant change: купи'ть (куплю') → ку'пленный; реши'ть → решённый; пригото'вить (пригото'влю) → пригото'вленный.
+Some verbs in -ить show the same consonant change as their я form: купи'ть (куплю') → ку'пленный, пригото'вить (пригото'влю) → пригото'вленный.
 
 -т- verbs include: откры'ть, закры'ть, забы'ть, нача'ть (на'чатый), взять (взя'тый).
 
@@ -58,14 +58,14 @@ The doer is in the **instrumental**: Письмо' напи'сано бра'то
 
 | Infinitive stress | Participle stress | Example |
 | --- | --- | --- |
-| on the -а'ть / -я'ть ending | moves back one syllable | прочита'ть → прочи'танный, написа'ть → напи'санный |
+| on the -а'ть / -я'ть ending | often moves back one syllable | прочита'ть → прочи'танный, написа'ть → напи'санный |
 | on the stem | stays on the stem | сде'лать → сде'ланный |
 | -и'ть verbs with stressed ending | usually on -ённ- | реши'ть → решённый, решена' |
 | -и'ть verbs with moving stress | on the stem | купи'ть (ку'пишь) → ку'пленный |
 
 ## 4. The present passive participle
 
-Formed from **imperfective** verbs: мы form + **-ый**: чита'ем → чита'емый, люби'м → люби'мый. It is mostly bookish. A few are everyday adjectives: люби'мый (favourite), уважа'емый (respected, "Dear …" in letters).
+Many transitive imperfectives form this participle from a stem recognizable in the мы form: чита'ем → чита'емый, люби'м → люби'мый. There are also forms such as ведо'мый. Learn the form with the verb.
 
 ## Quick self-test
 

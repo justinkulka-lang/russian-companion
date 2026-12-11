@@ -34,6 +34,8 @@
 некому некем некого нечему нечем нечего
 # Names and name forms for Unit 25 (checked by hand).
 пушкин пушкина александр александра сашенька ваня ванечка дмитрий дима маша машенька наталья наташа елена лена леночка сергей серёжа сережа михаил миша ванька машка иванович ивановна петров петрова енька
+# Илья́ and his patronymic Ильи́ч, and the familiar name Са́шка, absent from the four CSVs.
+илья ильич сашка
 # Address abbreviations and name forms.
 ул кв пр ленина иванову петровичу
 # Participle forms (Units 27, 29), checked by hand.

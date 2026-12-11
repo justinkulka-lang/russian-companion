@@ -16,19 +16,19 @@ Ask: **am I talking about a single completed result, or about the activity itsel
 
 ### Two actions together
 
-- **Both imperfective**: happening at the same time. Я чита'л, а он писа'л. I was reading and he was writing.
+- **Two imperfectives** can describe simultaneous activities: Я чита'л, а он писа'л. I was reading and he was writing.
 - **Both perfective**: one after the other. Я прочита'л письмо' и написа'л отве'т. I read the letter, then wrote a reply.
 - **Imperfective + perfective**: one action interrupted another. Когда' я чита'л, он позвони'л.
 
 ### Signal words
 
-| Imperfective | Perfective |
+| Often with imperfective | Often with perfective |
 | --- | --- |
 | всегда', ча'сто, ка'ждый день, обы'чно, до'лго, ме'дленно | вдруг (suddenly), наконе'ц (finally), сра'зу (at once), уже' (already) |
 
-## 2. Reported speech keeps the original tense
+## 2. Reported speech
 
-In English, "He said he **was** tired" shifts the tense back. Russian does **not**. Keep the tense the speaker used.
+Russian does not require the automatic tense backshift found in English. Keep the speaker's time perspective in simple reports such as these.
 
 | Direct speech | Reported speech |
 | --- | --- |
@@ -64,7 +64,7 @@ Some verbs are followed **only by an imperfective** infinitive. They describe th
 
 Others take **either** aspect, chosen as usual: Я хочу' чита'ть (in general) / Я хочу' прочита'ть э'ту кни'гу (this book, to the end).
 
-After **не на'до / не ну'жно** (no need), the infinitive is **imperfective**: Не на'до звони'ть. There's no need to call.
+After **не на'до / не ну'жно**, an imperfective is usual when advising against an activity: Не на'до звони'ть. There's no need to call.
 
 ## 4. Future-time clauses
 

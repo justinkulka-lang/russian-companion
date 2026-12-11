@@ -4,7 +4,7 @@ This lesson covers how to form the past tense, why it changes for gender, the pa
 
 ## 1. Forming the past tense
 
-The past tense is the easiest Russian tense. Take the infinitive, remove **-ть**, and add **-л** plus a gender/number ending.
+For a regular infinitive ending in **-ть**, remove -ть and add the past ending. See section 3 for verbs with a different stem.
 
 | Subject | Ending | чита'ть | говори'ть |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ The present of "to be" is not said, but the past is: **быть** → был, б
 
 The impersonal past uses the neuter: Бы'ло хо'лодно. It was cold.
 
-"Had" and "there was" use the same verb with у and есть: У меня' был брат. У неё была' маши'на. The verb agrees with the thing owned.
+"Had" uses **у** and the past of быть: У меня' был брат. У неё была' маши'на. The verb agrees with the thing owned.
 
 "Didn't have" and "there wasn't" use **не' было** (neuter, always) + genitive: У меня' не' было вре'мени. I had no time. Вчера' Ива'на не' было до'ма.
 

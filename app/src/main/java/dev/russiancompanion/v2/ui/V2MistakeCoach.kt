@@ -13,6 +13,10 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import dev.russiancompanion.v2.curriculum.V2CheckItem
 import dev.russiancompanion.v2.curriculum.isTypedResponse
+import dev.russiancompanion.v2.curriculum.item
+import dev.russiancompanion.v2.curriculum.attemptMatchesCurrentOptional
+import dev.russiancompanion.v2.curriculum.attemptSuppliesStepSelection
+import dev.russiancompanion.v2.curriculum.OPTIONAL_PRACTICE
 import java.text.Normalizer
 
 /**
@@ -22,11 +26,10 @@ import java.text.Normalizer
  */
 private const val RULES_PATH = "feedback/objective-rules.tsv"
 
-// Cyrillic letters by code point: the source guard keeps Cyrillic out of app source.
-private const val YO = 'ё'
-private const val IE = 'е'
-private const val SOFT_SIGN = 'ь'
-private const val HARD_SIGN = 'ъ'
+private val YO = 0x0451.toChar()
+private val IE = 0x0435.toChar()
+private val SOFT_SIGN = 0x044C.toChar()
+private val HARD_SIGN = 0x044A.toChar()
 
 private object ObjectiveRules {
     @Volatile private var cache: Map<String, String>? = null
@@ -50,6 +53,7 @@ private fun plain(text: String): String =
         .trim().lowercase().replace(Regex("\\s+"), " ").trimEnd('.', '!', '?')
 
 private fun distance(a: String, b: String): Int {
+    if (kotlin.math.abs(a.length - b.length) > 2) return 3
     val previous = IntArray(b.length + 1) { it }
     val current = IntArray(b.length + 1)
     for (i in 1..a.length) {
@@ -67,28 +71,20 @@ private fun distance(a: String, b: String): Int {
 internal fun typedMistakeDiagnosis(response: String, accepted: List<String>, answerShown: Boolean): String? {
     val mine = plain(response)
     if (mine.isEmpty() || accepted.isEmpty()) return null
-    val key = accepted.map(::plain).minByOrNull { distance(mine, it) } ?: return null
-    if (mine == key) return null
+    val keys = accepted.map(::plain)
+    if (mine in keys) return null
     val folded = { s: String -> s.replace(YO, IE) }
-    if (folded(mine) == folded(key)) {
-        return if (key.contains(YO)) "Only one letter is off: this word is spelled with $YO, not $IE."
-        else "Only one letter is off: this word is spelled with $IE, not $YO."
+    if (keys.any { folded(mine) == folded(it) }) {
+        return "Check which words need the two dots over the letter."
     }
     val withoutSigns = { s: String -> s.filterNot { it == SOFT_SIGN || it == HARD_SIGN } }
-    if (withoutSigns(mine) == withoutSigns(key)) return "Only the soft or hard sign is off. Check where $SOFT_SIGN or $HARD_SIGN belongs."
-    val prefix = mine.zip(key).takeWhile { it.first == it.second }.size
-    val longer = maxOf(mine.length, key.length)
-    if (prefix >= 2 && longer - prefix in 1..4 && !mine.contains(' ') && !key.contains(' ')) {
-        return if (answerShown) {
-            "The stem is right; the ending is wrong. You wrote -${mine.substring(prefix)}, the answer ends in -${key.substring(prefix)}."
-        } else {
-            "The start of the word is right; the ending is wrong. Work out which case, person or gender the question needs."
-        }
+    if (keys.any { withoutSigns(mine) == withoutSigns(it) }) {
+        return "Check where the soft sign or hard sign belongs."
     }
-    return when (distance(mine, key)) {
-        1 -> "Very close: one letter is wrong, missing or extra."
-        2 -> "Close: two letters are off. Compare your spelling letter by letter."
-        else -> "This is a different word or form from the one the question asks for."
+    return when (keys.minOf { distance(mine, it) }) {
+        1 -> "The spelling differs by one character. Check the word and its form."
+        2 -> "The spelling differs by two characters. Check the word and its form."
+        else -> if (answerShown) "Compare your answer with the example above." else null
     }
 }
 
@@ -124,15 +120,26 @@ internal data class MistakeLogEntry(
 /** Wrong answers grouped by objective, most recent first. "Fixed" means the last answer to each missed question was right. */
 internal fun mistakeLog(pack: dev.russiancompanion.v2.curriculum.V2CurriculumPack,
     learner: dev.russiancompanion.v2.curriculum.V2LearnerView): List<MistakeLogEntry> {
-    val attempts = learner.governedAttempts.orEmpty().filter { it.objectiveId.isNotBlank() }
+    val checked = mutableMapOf<dev.russiancompanion.v2.curriculum.GovernedAttemptView, Boolean>()
+    val attempts = learner.governedAttempts.orEmpty().filter { attempt ->
+        if (attempt.acceptedOrder <= 0) return@filter false
+        // Repeated identical answers use the same content identity, regardless of when they were saved.
+        val evidence = attempt.copy(id = String(), recordedAtLocal = String(), acceptedOrder = 0)
+        checked.getOrPut(evidence) {
+            pack.item(attempt.itemId)?.objectiveId == attempt.objectiveId &&
+                if (attempt.attemptRole == OPTIONAL_PRACTICE) attemptMatchesCurrentOptional(attempt, pack, attempt.stepId)
+                else attemptSuppliesStepSelection(attempt, pack, attempt.stepId)
+        }
+    }
     val titles = pack.units.flatMap { unit -> unit.objectives.map { it.id to (unit.number to it.title) } }.toMap()
     return attempts.groupBy { it.objectiveId }.mapNotNull { (objectiveId, rows) ->
         val wrong = rows.filter { !it.correct }
         if (wrong.isEmpty()) return@mapNotNull null
         val (unitNumber, title) = titles[objectiveId] ?: return@mapNotNull null
-        val fixed = wrong.map { it.itemId }.distinct().all { itemId ->
-            rows.filter { it.itemId == itemId }.maxByOrNull { it.acceptedOrder }?.correct == true
+        val latest = rows.groupingBy { it.itemId }.reduce { _, earlier, later ->
+            if (earlier.acceptedOrder >= later.acceptedOrder) earlier else later
         }
+        val fixed = wrong.all { latest[it.itemId]?.correct == true }
         MistakeLogEntry(objectiveId, unitNumber, title, wrong.size, fixed, wrong.maxOf { it.acceptedOrder })
     }.sortedWith(compareBy<MistakeLogEntry>({ it.fixedSince }, { -it.lastOrder }))
 }
@@ -146,10 +153,14 @@ internal fun V2MistakeLogScreen(
 ) {
     val context = LocalContext.current
     val rules = remember { ObjectiveRules.get(context) }
-    val entries = remember(learner.governedAttempts) { mistakeLog(pack, learner) }
+    val entries = rememberGoverned(pack, learner, label = "mistake-log") { mistakeLog(pack, learner) }
     V2Scaffold(title = "My mistakes", tab = null, onTab = {}, onBack = onBack) {
+        if (entries == null) {
+            Text("Loading your mistakes")
+            return@V2Scaffold
+        }
         if (entries.isEmpty()) {
-            Text("No wrong answers yet. Mistakes you make in lessons, practice and unit tests are collected here by topic.")
+            Text("No wrong answers yet. Mistakes you make in lessons and the practice labs are collected here by topic.")
             return@V2Scaffold
         }
         Text("Topics you have missed, newest first. Topics where your latest answers are all right move to the bottom.")

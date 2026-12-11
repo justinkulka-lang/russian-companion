@@ -10,7 +10,7 @@ This lesson covers the parts of a Russian name, the short and affectionate forms
 | patronymic (о'тчество) | Петро'вич | Петро'вна |
 | surname (фами'лия) | Ивано'в | Ивано'ва |
 
-- The **patronymic** comes from the father's first name: Пётр → Петро'вич (son), Петро'вна (daughter). Endings: -ович / -евич for men, -овна / -евна for women.
+- The **patronymic** normally comes from the father's first name: Пётр → Петро'вич, Петро'вна. Common endings include -ович / -евич for men and -овна / -евна for women. Some names use other patterns: Илья' → Ильи'ч / Ильи'нична.
 - Many **surnames** have a feminine form in -а: Ивано'в / Ивано'ва, Пу'шкин / Пу'шкина. Surnames in -ский become -ская.
 
 ## 2. Forms of address
@@ -40,11 +40,11 @@ Most first names have a standard short form used among friends, and further affe
 
 - Short forms are **not** predictable. Learn each pair.
 - **-енька, -очка, -ечка** add warmth. Use them only with people you are close to.
-- Forms in **-ка** (Ва'нька, Ма'шка) are familiar or rude coming from an adult. Avoid them.
+- Forms in **-ка** (Ва'нька, Ма'шка) can sound affectionate among intimates or dismissive in other settings. Learn how a person prefers to be addressed.
 
 ### Diminutives of ordinary nouns
 
-The same suffixes make things small or dear: дом → до'мик, кни'га → кни'жка, вода' → води'чка, ма'ма → ма'мочка. You'll hear them a lot in speech.
+Diminutive suffixes can suggest small size or affection: дом → до'мик, кни'га → кни'жка, вода' → води'чка, ма'ма → ма'мочка.
 
 ## 4. Asking someone's name
 

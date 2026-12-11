@@ -12,7 +12,7 @@ This lesson covers the personal pronouns, the two ways Russian verbs change in t
 
 ## 2. Present tense: two conjugations
 
-A Russian verb changes its ending for each person. There are **two patterns**, called the first and second conjugation. Remove the infinitive ending **-ть** and add the endings below.
+A Russian verb changes its ending for each person. Learn the present stem and choose one of two sets of endings. In regular first-conjugation verbs such as чита'ть, the main spelling change starts by removing **-ть**.
 
 ### First conjugation: e-endings
 
@@ -31,7 +31,7 @@ Like чита'ть: де'лать (do), знать (know), понима'ть (un
 
 ### Second conjugation: и-endings
 
-Example: **говори'ть** (to speak). Remove **-ить**. Stem: говор-
+Example: **говори'ть** (to speak). Its present stem in this table is говор-. Other verbs may change the stem.
 
 | Person | Ending | Form |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Other second-conjugation verbs: смотре'ть (watch), стро'ить (buil
 - Most verbs ending in **-ать** or **-ять** are **first** conjugation.
 - Most verbs ending in **-ить** are **second** conjugation.
 - A handful in **-еть** and **-ать** are second: смотре'ть, ви'деть, слы'шать (hear), держа'ть (hold), спать (sleep).
-- The clearest signal is the **они'** form: -ют / -ут means first; -ят / -ат means second. Dictionaries show the я and ты forms; learn them together with the infinitive.
+The **они'** form usually gives a clue: -ют / -ут points to first conjugation, -ят / -ат to second. Mixed verbs such as хоте'ть use both patterns. Learn the я and ты forms with the infinitive.
 
 ### The spelling rule again
 
@@ -91,13 +91,13 @@ Some common verbs change their stem in the present. Learn them as wholes:
 | хоте'ть (want) | хочу' | хо'чешь | хотя'т |
 | идти' (go on foot) | иду' | идёшь | иду'т |
 
-When the ending is stressed in the first conjugation, **е** becomes **ё**: живёшь, идёт.
+In first-conjugation verbs such as жить and идти', some stressed endings are spelled with **ё**: живёшь, идёт.
 
 **хоте'ть** is mixed: singular like the first conjugation (хочу', хо'чешь, хо'чет), plural like the second (хоти'м, хоти'те, хотя'т).
 
 ## 5. The nominative case
 
-The **nominative** is the dictionary form. It is used for the **subject**: the person or thing doing the action.
+The **nominative** is the dictionary form of a noun. It commonly marks the subject, including a person or thing being described.
 
 - **Студе'нт** чита'ет. The student is reading.
 - **Мой брат** живёт в Москве'. My brother lives in Moscow.
