@@ -1,0 +1,119 @@
+# Verbs in the present tense, pronouns, stress, and the nominative
+
+This lesson covers the personal pronouns, the two ways Russian verbs change in the present tense, how to spot which way a verb goes, and the nominative case as the case of the subject.
+
+## 1. Personal pronouns
+
+| | Singular | Plural |
+| --- | --- | --- |
+| 1st person | я — I | мы — we |
+| 2nd person | ты — you (one friend) | вы — you (polite, or several people) |
+| 3rd person | он — he, it; она́ — she, it; оно́ — it | они́ — they |
+
+## 2. Present tense: two conjugations
+
+A Russian verb changes its ending for each person. There are **two patterns**, called the first and second conjugation. Remove the infinitive ending **-ть** and add the endings below.
+
+### First conjugation: e-endings
+
+Example: **чита́ть** (to read). Stem: чита-
+
+| Person | Ending | Form |
+| --- | --- | --- |
+| я | -ю (-у) | чита́ю |
+| ты | -ешь | чита́ешь |
+| он, она́ | -ет | чита́ет |
+| мы | -ем | чита́ем |
+| вы | -ете | чита́ете |
+| они́ | -ют (-ут) | чита́ют |
+
+Like чита́ть: де́лать (do), знать (know), понима́ть (understand), рабо́тать (work), слу́шать (listen), отвеча́ть (answer), гуля́ть (walk).
+
+### Second conjugation: и-endings
+
+Example: **говори́ть** (to speak). Remove **-ить**. Stem: говор-
+
+| Person | Ending | Form |
+| --- | --- | --- |
+| я | -ю (-у) | говорю́ |
+| ты | -ишь | говори́шь |
+| он, она́ | -ит | говори́т |
+| мы | -им | говори́м |
+| вы | -ите | говори́те |
+| они́ | -ят (-ат) | говоря́т |
+
+Other second-conjugation verbs: смотре́ть (watch), стро́ить (build), учи́ть (learn, teach), звони́ть (call), по́мнить (remember), люби́ть (love), ви́деть (see).
+
+### How to tell which conjugation
+
+- Most verbs ending in **-ать** or **-ять** are **first** conjugation.
+- Most verbs ending in **-ить** are **second** conjugation.
+- A handful in **-еть** and **-ать** are second: смотре́ть, ви́деть, слы́шать (hear), держа́ть (hold), спать (sleep).
+- The clearest signal is the **они́** form: -ют / -ут means first; -ят / -ат means second. Dictionaries show the я and ты forms; learn them together with the infinitive.
+
+### The spelling rule again
+
+After **ж ш ч щ** and **г к х**, write **у** and **а** instead of ю and я:
+
+- слы́шать: я слы́шу, они́ слы́шат
+- учи́ть: я учу́, они́ у́чат
+
+### Consonant changes in the я form
+
+Some second-conjugation verbs change the last consonant of the stem **only in the я form**:
+
+| Infinitive | я | ты |
+| --- | --- | --- |
+| люби́ть | люблю́ | лю́бишь |
+| ви́деть | ви́жу | ви́дишь |
+| гото́вить (cook) | гото́влю | гото́вишь |
+| сиде́ть (sit) | сижу́ | сиди́шь |
+
+## 3. Stress in verbs
+
+Stress in the present tense follows one of three patterns. Learn the я and ты forms to know which.
+
+| Pattern | я | ты | Rest |
+| --- | --- | --- | --- |
+| fixed on the stem | чита́ю | чита́ешь | stem stressed throughout |
+| fixed on the ending | говорю́ | говори́шь | ending stressed throughout |
+| moving | люблю́ | лю́бишь | stem stressed from ты onward |
+
+## 4. Verbs with a different stem
+
+Some common verbs change their stem in the present. Learn them as wholes:
+
+| Infinitive | я | ты | они́ |
+| --- | --- | --- | --- |
+| жить (live) | живу́ | живёшь | живу́т |
+| писа́ть (write) | пишу́ | пи́шешь | пи́шут |
+| мочь (be able) | могу́ | мо́жешь | мо́гут |
+| хоте́ть (want) | хочу́ | хо́чешь | хотя́т |
+| идти́ (go on foot) | иду́ | идёшь | иду́т |
+
+When the ending is stressed in the first conjugation, **е** becomes **ё**: живёшь, идёт.
+
+**хоте́ть** is mixed: singular like the first conjugation (хочу́, хо́чешь, хо́чет), plural like the second (хоти́м, хоти́те, хотя́т).
+
+## 5. The nominative case
+
+The **nominative** is the dictionary form. It is used for the **subject**: the person or thing doing the action.
+
+- **Студе́нт** чита́ет. The student is reading.
+- **Мой брат** живёт в Москве́. My brother lives in Moscow.
+- **Ма́ма** говори́т по-ру́сски. Mum speaks Russian.
+
+It is also the form after "this is": Э́то **кни́га**. In later lessons the other five cases each take over a different job.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| мы + чита́ть | мы чита́ем |
+| они́ + говори́ть | они́ говоря́т |
+| ты + знать | ты зна́ешь |
+| я + люби́ть | я люблю́ |
+| я + ви́деть | я ви́жу |
+| он + жить | он живёт |
+| я + хоте́ть / мы + хоте́ть | я хочу́ / мы хоти́м |
+| Which conjugation is the verb in -ить usually? | second |

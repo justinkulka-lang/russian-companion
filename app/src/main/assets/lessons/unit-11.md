@@ -1,0 +1,97 @@
+# The past tense and reflexive verbs
+
+This lesson covers how to form the past tense, why it changes for gender, the past of "to be", and reflexive verbs ending in -ся.
+
+## 1. Forming the past tense
+
+The past tense is the easiest Russian tense. Take the infinitive, remove **-ть**, and add **-л** plus a gender/number ending.
+
+| Subject | Ending | чита́ть | говори́ть |
+| --- | --- | --- | --- |
+| он (masculine) | -л | чита́л | говори́л |
+| она́ (feminine) | -ла | чита́ла | говори́ла |
+| оно́ (neuter) | -ло | чита́ло | говори́ло |
+| они́ (any plural) | -ли | чита́ли | говори́ли |
+
+There are **no person endings** in the past. Only gender and number matter.
+
+## 2. Agreement with the subject's gender
+
+With **я** and **ты**, the ending shows the speaker's or listener's real gender:
+
+- A man says: Я чита́л. A woman says: Я чита́ла.
+- To a man: Ты рабо́тал? To a woman: Ты рабо́тала?
+
+With **вы** the verb is **always plural**, even when speaking politely to one person: Вы чита́ли?
+
+With nouns, the ending follows grammatical gender: Окно́ бы́ло откры́то. Ма́ма звони́ла. Мой брат звони́л.
+
+## 3. Irregular pasts
+
+A few verbs have a different past stem. Learn these:
+
+| Infinitive | он | она́ | они́ |
+| --- | --- | --- | --- |
+| идти́ (go) | шёл | шла | шли |
+| мочь (be able) | мог | могла́ | могли́ |
+| есть (eat) | ел | е́ла | е́ли |
+| нести́ (carry) | нёс | несла́ | несли́ |
+
+Verbs that change stem in the present usually keep the infinitive stem in the past: писа́ть → писа́л, жить → жил, жила́, жи́ли.
+
+### Stress in the past
+
+Most verbs keep the infinitive stress. A short group of one-syllable verbs stresses the feminine ending: жить → жила́, быть → была́, дать → дала́.
+
+## 4. The past tense of "to be"
+
+The present of "to be" is not said, but the past is: **быть** → был, была́, бы́ло, бы́ли.
+
+| Present (no verb) | Past |
+| --- | --- |
+| Он до́ма. | Он был до́ма. |
+| Она́ в Москве́. | Она́ была́ в Москве́. |
+| Мы на рабо́те. | Мы бы́ли на рабо́те. |
+
+The impersonal past uses the neuter: Бы́ло хо́лодно. It was cold.
+
+"Had" and "there was" use the same verb with у and есть: У меня́ был брат. У неё была́ маши́на. The verb agrees with the thing owned.
+
+"Didn't have" and "there wasn't" use **не́ было** (neuter, always) + genitive: У меня́ не́ было вре́мени. I had no time. Вчера́ Ива́на не́ было до́ма.
+
+## 5. Reflexive verbs: -ся and -сь
+
+Many verbs end in **-ся** (after a consonant) or **-сь** (after a vowel). The suffix often means "oneself" or makes the action happen to the subject.
+
+| Present | занима́ться (study, do sport) |
+| --- | --- |
+| я | занима́юсь |
+| ты | занима́ешься |
+| он, она́ | занима́ется |
+| мы | занима́емся |
+| вы | занима́етесь |
+| они́ | занима́ются |
+
+Common reflexive verbs: занима́ться (study), учи́ться (study, be a student), одева́ться (get dressed), начина́ться (begin), нра́виться (please, used for "like"), улыба́ться (smile), возвраща́ться (return).
+
+### Reflexive verbs in the past
+
+Add **-ся** after a consonant and **-сь** after a vowel:
+
+| он | она́ | оно́ | они́ |
+| --- | --- | --- | --- |
+| занима́лся | занима́лась | занима́лось | занима́лись |
+
+Фильм начался́ в семь. The film started at seven. Уро́к начался́. Ле́кция начала́сь.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| A woman says "I was reading." | Я чита́ла. |
+| "They were at home." | Они́ бы́ли до́ма. |
+| "He went" (on foot) | он шёл |
+| "She lived in Moscow." | Она́ жила́ в Москве́. |
+| "I had no time." | У меня́ не́ было вре́мени. |
+| A man says "I was studying." (занима́ться) | Я занима́лся. |
+| "The lesson began." | Уро́к начался́. |

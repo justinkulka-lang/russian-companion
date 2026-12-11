@@ -12,3 +12,15 @@
 # Case forms of кто, что and the numbers.
 кого кому кем ком чего чему чем
 двух двум двумя трёх трем трём тремя четырёх четырем четырём четырьмя пяти пятью шести шестью семи семью восьми восемью восьмью девяти девятью десяти десятью
+# Syllables shown as sound examples, not words.
+дя жи ши
+# Future forms of быть; aspect abbreviations; more names.
+буду будешь будет будем будете будут
+нсв св
+мария марии марию марией
+# Verb stems shown while explaining how forms are built.
+встан говор
+# во (form of в); полчетвёртого (half past three); сре́ду = accusative of the weekday среда (the noun "environment" has среду́).
+во полчетвёртого среду
+# сложне́е (more complicated); the suffix -ейший.
+сложнее ейший
