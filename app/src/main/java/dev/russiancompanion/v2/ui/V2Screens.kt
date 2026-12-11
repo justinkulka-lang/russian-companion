@@ -336,6 +336,11 @@ internal fun V2TodayScreen(
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
+        if (target.unavailable) {
+            V2LearnerText(target.title, style = MaterialTheme.typography.titleMedium)
+            Text(target.reason)
+            Spacer(Modifier.height(12.dp))
+        }
         if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan, onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
