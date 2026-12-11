@@ -58,7 +58,7 @@ class UnitScreenGuidanceTest {
         }
     }
 
-    /** Owner decision 12/11/2026: a passed unit test satisfies the in-app check requirement; a failed one does not. */
+    /** Owner decision 12/11/2026: a passed unit test satisfies the in-app check and instruction requirements; a failed one does not. */
     @Test fun aPassedUnitTestSatisfiesTheInAppCheckRequirement() {
         store().use { store ->
             store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 1))
@@ -80,6 +80,10 @@ class UnitScreenGuidanceTest {
             assertTrue(store.submitUnitTest(pack, retake.id, epoch)!!.passed)
             assertEquals(emptyList<String>(), checkRows())
             assertTrue(missingRecognitionChecks(pack, unit, store.v2LearnerView()).isEmpty())
+            // With the test passed, only the one-tap book self-attestation remains for Unit 1.
+            assertEquals(listOf("Self-attest the book work for this unit"), ordinaryUnitRequirements(pack, unit, store.v2LearnerView()).remaining)
+            store.v2AttestBook(1, "guidance-test")
+            assertTrue(advancementDecision(pack, unit, store.v2LearnerView()).allowed)
         }
     }
 

@@ -240,7 +240,7 @@ internal fun reviewedGuidedPractice(pack: V2CurriculumPack, remediationStepId: S
 
 internal fun advancementRuleSummary(rule: V2AdvancementRule): String {
     val parts = mutableListOf<String>()
-    if (rule.requireInstruction) parts += "Finish the required instruction steps"
+    if (rule.requireInstruction) parts += "Finish the required instruction steps (or pass the unit test)"
     if (rule.requireBookSelfAttestation) parts += "Self-attest the book work for this unit"
     if (rule.requireAppChecks) parts += "Demonstrate at least ${rule.minimumDistinctChecks} distinct in-app checks, or pass the unit test"
     if (rule.requireDueReview) parts += "Complete the scheduled review"
@@ -368,7 +368,9 @@ internal fun ordinaryUnitRequirements(
         remaining += V2Validator.unresolvedLateUnitAdvancementBlockers(pack, unit)
     }
     remaining += V2Validator.unresolvedPartialUnitAdvancementBlockers(pack, unit)
-    if (rule.requireInstruction) {
+    // Owner decision (12/11/2026): a passed, current unit test also stands in for the instruction steps.
+    val testPassed by lazy { unitTestPassedForAdvancement(pack, unit, learner) }
+    if (rule.requireInstruction && !testPassed) {
         val instructionSteps = requiredInstructionSteps(unit)
         if (instructionSteps.any { !completedStepCounts(pack, learner, it.id) }) {
             remaining += "Finish the required instruction steps"
@@ -377,8 +379,7 @@ internal fun ordinaryUnitRequirements(
     if (rule.requireBookSelfAttestation && unit.number !in learner.bookAttestedUnits) {
         remaining += "Self-attest the book work for this unit"
     }
-    // Owner decision (12/11/2026): a passed, current unit test satisfies the in-app check requirement on its own.
-    if (rule.requireAppChecks && !unitTestPassedForAdvancement(pack, unit, learner)) {
+    if (rule.requireAppChecks && !testPassed) {
         val requiredObjectiveIds = unit.objectives.filter { it.gating }.map { it.id }.toSet()
         val checkIds = unit.sessions.flatMap { it.steps }.flatMap { it.itemIds }.distinct()
             .filter { pack.item(it)?.objectiveId in requiredObjectiveIds }
