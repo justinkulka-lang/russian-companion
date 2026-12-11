@@ -421,6 +421,7 @@ internal fun V2UnitScreen(
     onBinderSelfCheck: () -> Unit = {},
     onSetCurrentUnit: (Int) -> Unit = {},
     onOpenLessonNotes: () -> Unit = {},
+    onOpenWords: () -> Unit = {},
     onOpenStep: (String, Int) -> Unit = { sessionId, _ -> onOpenSession(sessionId) },
 ) {
     val unit = pack.unit(unitNumber) ?: return
@@ -457,6 +458,7 @@ internal fun V2UnitScreen(
             Spacer(Modifier.height(12.dp))
         }
         V2PrimaryButton("Read the lesson", onOpenLessonNotes, tag = "v2-open-lesson-notes")
+        V2SecondaryButton("Learn this unit's words", onOpenWords, tag = "v2-open-unit-words")
         if (unit.number != learner.currentUnitNumber) {
             V2SecondaryButton("Make this my current unit", { onSetCurrentUnit(unit.number) }, tag = "v2-set-current-unit")
         }
@@ -783,6 +785,7 @@ internal fun V2PracticeScreen(
     onAlphabet: () -> Unit,
     onLab: (String) -> Unit,
     onSavedWork: () -> Unit,
+    onWords: () -> Unit = {},
 ) {
     val minute = rememberReviewMinute()
     val audio = LocalLessonAudio.current?.clips
@@ -803,6 +806,8 @@ internal fun V2PracticeScreen(
         V2PrimaryButton(recommended?.title ?: "Alphabet Lab", {
             if (recommended == null) onAlphabet() else onLab(recommended.id)
         }, tag = "v2-practice-recommended")
+        V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
+            null, onWords, tag = "v2-open-words")
         if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
         val offers = choices?.first

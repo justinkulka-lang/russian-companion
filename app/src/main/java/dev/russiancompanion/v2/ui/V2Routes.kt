@@ -36,6 +36,10 @@ internal data class V2LessonNotesRoute(val unitNumber: Int)
 @Serializable
 internal data object V2MistakeLogRoute
 
+/** unitNumber 0 opens the word trainer on the units up to the current one. */
+@Serializable
+internal data class V2WordsRoute(val unitNumber: Int = 0)
+
 @Serializable
 internal data object V2PracticeRoute
 

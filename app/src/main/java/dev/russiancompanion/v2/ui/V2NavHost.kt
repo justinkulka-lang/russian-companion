@@ -136,6 +136,7 @@ internal fun V2NavHost(
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
                 onSetCurrentUnit = onSetCurrentUnit,
                 onOpenLessonNotes = { navController.navigate(V2LessonNotesRoute(number)) },
+                onOpenWords = { navController.navigate(V2WordsRoute(number)) },
                 onOpenStep = { sessionId, stepIndex ->
                     onResumeAt(sessionId, stepIndex)
                     navController.navigate(V2SessionRoute(sessionId, stepIndex))
@@ -214,7 +215,12 @@ internal fun V2NavHost(
                 onAlphabet = { navController.navigate(V2AlphabetLabRoute) },
                 onLab = { labId -> navController.navigate(V2LabRoute(labId)) },
                 onSavedWork = { navController.navigate(V2SavedWorkRoute) },
+                onWords = { navController.navigate(V2WordsRoute()) },
             )
+        }
+        composable<V2WordsRoute> { entry ->
+            val number = entry.toRoute<V2WordsRoute>().unitNumber
+            V2WordTrainerScreen(number, state.learner?.currentUnitNumber ?: 1, onBack = { navController.popBackStack() })
         }
         composable<V2SavedWorkRoute> {
             val pack = state.pack
