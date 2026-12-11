@@ -119,6 +119,7 @@ v2/ui/V2Screens.kt	v2-unit-heading	Compose test tag (Modifier.testTag / tag para
 v2/ui/V2Screens.kt	v2-unit-state	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-unit-install	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-set-current-unit	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-lesson-notes	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-letter-board	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-sessions	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-advancement-rule	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -359,3 +360,5 @@ v2/ui/V2UnitTestScreen.kt	v2-review-prompt-${}	Compose test tag (Modifier.testTa
 v2/ui/V2UnitTestScreen.kt	v2-review-row-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-review-codepoints-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2UnitTestScreen.kt	v2-review-latin-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	lessons/unit-%02d.md	asset path of the lesson notes; not shown
+v2/ui/V2LessonNotes.kt	v2-notes-heading	Compose test tag (Modifier.testTag / tag parameter); not shown

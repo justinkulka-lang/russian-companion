@@ -8,6 +8,8 @@ import androidx.navigation.toRoute
 import dev.russiancompanion.domain.appearance.AppearancePreference
 import dev.russiancompanion.v2.curriculum.continueTarget
 import dev.russiancompanion.v2.curriculum.step
+import dev.russiancompanion.v2.curriculum.topicLabel
+import dev.russiancompanion.v2.curriculum.unit
 import androidx.compose.material3.Text
 
 @Composable
@@ -133,6 +135,7 @@ internal fun V2NavHost(
                 onOpenUnitTest = { navController.navigate(V2UnitTestRoute(number)) },
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
                 onSetCurrentUnit = onSetCurrentUnit,
+                onOpenLessonNotes = { navController.navigate(V2LessonNotesRoute(number)) },
                 onOpenStep = { sessionId, stepIndex ->
                     onResumeAt(sessionId, stepIndex)
                     navController.navigate(V2SessionRoute(sessionId, stepIndex))
@@ -227,6 +230,11 @@ internal fun V2NavHost(
                 },
                 onOpenReference = { id -> navController.navigate(V2ReferenceEntryRoute(id)) },
             )
+        }
+        composable<V2LessonNotesRoute> { entry ->
+            val number = entry.toRoute<V2LessonNotesRoute>().unitNumber
+            val title = state.pack?.unit(number)?.topicLabel().orEmpty()
+            V2LessonNotesScreen(number, title, onBack = { navController.popBackStack() })
         }
         composable<V2LabRoute> { entry ->
             val pack = state.pack

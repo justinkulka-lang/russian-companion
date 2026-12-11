@@ -420,6 +420,7 @@ internal fun V2UnitScreen(
     onOpenUnitTest: () -> Unit = {},
     onBinderSelfCheck: () -> Unit = {},
     onSetCurrentUnit: (Int) -> Unit = {},
+    onOpenLessonNotes: () -> Unit = {},
     onOpenStep: (String, Int) -> Unit = { sessionId, _ -> onOpenSession(sessionId) },
 ) {
     val unit = pack.unit(unitNumber) ?: return
@@ -455,6 +456,7 @@ internal fun V2UnitScreen(
             V2LetterBoard(pack.letters)
             Spacer(Modifier.height(12.dp))
         }
+        V2PrimaryButton("Read the lesson", onOpenLessonNotes, tag = "v2-open-lesson-notes")
         if (unit.number != learner.currentUnitNumber) {
             V2SecondaryButton("Make this my current unit", { onSetCurrentUnit(unit.number) }, tag = "v2-set-current-unit")
         }

@@ -1,0 +1,120 @@
+# Adjectives, "this" and "that", and adverbs
+
+This lesson covers adjective endings and agreement, the spelling rules that change those endings, the words for "which", "this" and "that", adjectives in the prepositional and accusative cases, and how adverbs are made from adjectives.
+
+## 1. The dictionary form of an adjective
+
+Dictionaries list adjectives in the **masculine singular nominative**. Almost all end in **-ый**, **-ий**, or stressed **-о́й**.
+
+| Ending | Example | Meaning |
+| --- | --- | --- |
+| -ый | но́вый | new |
+| -ий | си́ний | dark blue |
+| -о́й (always stressed) | большо́й | big |
+
+## 2. Agreement
+
+An adjective takes the gender and number of its noun. Learn the full set for но́вый, then the variations.
+
+| | Masculine | Feminine | Neuter | Plural |
+| --- | --- | --- | --- | --- |
+| hard (most adjectives) | но́вый дом | но́вая кни́га | но́вое окно́ | но́вые дома́ |
+| stressed ending | молодо́й челове́к | молода́я же́нщина | молодо́е лицо́ | молоды́е лю́ди |
+| soft | си́ний дом | си́няя ру́чка | си́нее мо́ре | си́ние глаза́ |
+
+- **Soft adjectives** are few. Most end in **-ний**: си́ний, ле́тний (summer), зи́мний (winter), после́дний (last).
+- With an adjective ending in **-о́й**, only the masculine form differs. The rest follow the hard pattern with the stress on the ending.
+
+## 3. Spelling rules that change endings
+
+Russian has fixed spelling rules that apply everywhere, not just to adjectives.
+
+**Rule of seven:** after **г к х ж ш ч щ**, write **и**, never ы.
+
+**Rule after hissing sounds:** after **ж ш ч щ ц**, an unstressed **о** is written **е**.
+
+These explain the "odd" endings:
+
+| Adjective | Masculine | Feminine | Neuter | Plural | Why |
+| --- | --- | --- | --- | --- | --- |
+| ру́сский (Russian) | ру́сский | ру́сская | ру́сское | ру́сские | after к: и, not ы |
+| хоро́ший (good) | хоро́ший | хоро́шая | хоро́шее | хоро́шие | after ш: и, and unstressed е, not о |
+| большо́й (big) | большо́й | больша́я | большо́е | больши́е | stressed о stays о; plural и after ш |
+
+## 4. Which? This, that
+
+**како́й** (which, what kind of) declines like an adjective with a stressed ending: како́й, кака́я, како́е, каки́е.
+
+**э́тот** (this) and **тот** (that) have their own pattern:
+
+| | Masculine | Feminine | Neuter | Plural |
+| --- | --- | --- | --- | --- |
+| this | э́тот | э́та | э́то | э́ти |
+| that | тот | та | то | те |
+
+Don't confuse **э́то** in two jobs:
+
+- Э́то мой брат. **This is** my brother. (э́то does not change: it introduces something)
+- э́то окно́ — **this** window (neuter agreement with окно́)
+
+## 5. Adjectives in the prepositional case
+
+After в, на, о the adjective changes too:
+
+| | Nominative | Prepositional |
+| --- | --- | --- |
+| masculine | но́вый дом | в но́вом до́ме |
+| neuter | большо́е окно́ | на большо́м окне́ |
+| feminine | но́вая шко́ла | в но́вой шко́ле |
+| soft masculine | си́ний дом | в си́нем до́ме |
+| this (m/n) | э́тот дом | в э́том до́ме |
+| this (f) | э́та у́лица | на э́той у́лице |
+
+Possessives: в моём до́ме, в мое́й ко́мнате, в на́шем го́роде, в на́шей шко́ле.
+
+Tip: the masculine/neuter prepositional adjective ending (**-ом / -ем**) echoes the pronoun **нём**; the feminine (**-ой / -ей**) echoes **ней**.
+
+## 6. Adjectives in the accusative case
+
+The accusative follows the same animacy logic as nouns (Unit 6):
+
+| | Nominative | Accusative | Note |
+| --- | --- | --- | --- |
+| feminine | но́вая кни́га | но́вую кни́гу | -ая → -ую |
+| soft feminine | си́няя ру́чка | си́нюю ру́чку | -яя → -юю |
+| neuter | но́вое окно́ | но́вое окно́ | no change |
+| masc. inanimate | но́вый дом | но́вый дом | no change |
+| masc. animate | но́вый студе́нт | но́вого студе́нта | -ого (pronounced -ovo) |
+
+Я чита́ю интере́сную кни́гу. I'm reading an interesting book.
+
+## 7. Adverbs
+
+Many adverbs are made from adjectives by replacing the ending with **-о**:
+
+| Adjective | Adverb |
+| --- | --- |
+| хоро́ший — good | хорошо́ — well |
+| плохо́й — bad | пло́хо — badly |
+| бы́стрый — fast | бы́стро — quickly |
+| ме́дленный — slow | ме́дленно — slowly |
+| интере́сный — interesting | интере́сно — interestingly |
+| тёплый — warm | тепло́ — warmly; it's warm |
+
+Adjectives in **-ский** make adverbs with **по-** and **-ски**: ру́сский → **по-ру́сски** (in Russian), англи́йский → **по-англи́йски**.
+
+Adverbs **never change** their ending. Они́ хорошо́ говоря́т. Она́ хорошо́ говори́т.
+
+The **-о** form also states a condition with no subject: Здесь тепло́. It's warm here. Интере́сно! That's interesting!
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| "a new book" | но́вая кни́га |
+| "good" with окно́ | хоро́шее окно́ |
+| plural of ру́сский | ру́сские |
+| "in this house" | в э́том до́ме |
+| "I see the new student" | Я ви́жу но́вого студе́нта |
+| adverb from бы́стрый | бы́стро |
+| "Do you speak Russian?" | Вы говори́те по-ру́сски? |

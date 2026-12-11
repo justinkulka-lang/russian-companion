@@ -31,6 +31,9 @@ internal data class V2CumulativeReviewRoute(val unitNumber: Int = 3)
 internal data class V2UnitTestRoute(val unitNumber: Int)
 
 @Serializable
+internal data class V2LessonNotesRoute(val unitNumber: Int)
+
+@Serializable
 internal data object V2PracticeRoute
 
 @Serializable

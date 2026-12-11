@@ -1,0 +1,126 @@
+# Numbers, the genitive case, and money
+
+This lesson covers the numbers, the forms of "one" and "two", the genitive case (singular and plural), and the rule that decides the noun's form after a number.
+
+## 1. Numbers 0–20
+
+| | | | |
+| --- | --- | --- | --- |
+| 0 ноль | 5 пять | 10 де'сять | 15 пятна'дцать |
+| 1 оди'н | 6 шесть | 11 оди'ннадцать | 16 шестна'дцать |
+| 2 два | 7 семь | 12 двена'дцать | 17 семна'дцать |
+| 3 три | 8 во'семь | 13 трина'дцать | 18 восемна'дцать |
+| 4 четы'ре | 9 де'вять | 14 четы'рнадцать | 19 девятна'дцать |
+| | | | 20 два'дцать |
+
+The teens are built from the unit plus **-надцать** ("on ten"). The final **ь** of пять, шесть and the others drops before -надцать: пятна'дцать.
+
+## 2. Tens, hundreds, thousands
+
+| Tens | Hundreds | Thousands |
+| --- | --- | --- |
+| 30 три'дцать | 100 сто | 1 000 ты'сяча |
+| 40 со'рок | 200 две'сти | 2 000 две ты'сячи |
+| 50 пятьдеся'т | 300 три'ста | 5 000 пять ты'сяч |
+| 60 шестьдеся'т | 400 четы'реста | 1 000 000 миллио'н |
+| 70 се'мьдесят | 500 пятьсо'т | |
+| 80 во'семьдесят | 600 шестьсо'т | |
+| 90 девяно'сто | 900 девятьсо'т | |
+
+Compound numbers are said in order, with no "and": 245 = две'сти со'рок пять. 1 999 = ты'сяча девятьсо'т девяно'сто де'вять.
+
+## 3. One and two agree with gender
+
+| | Masculine | Feminine | Neuter |
+| --- | --- | --- | --- |
+| one | оди'н стол | одна' кни'га | одно' окно' |
+| two | два стола' | две кни'ги | два окна' |
+
+Only 1 and 2 (and numbers ending in them, like 21, 32) change for gender. ты'сяча is feminine, so 2 000 is **две** ты'сячи.
+
+## 4. The genitive case
+
+### What it is for
+
+The genitive is the "of" case. You need it for:
+
+- possession and "of": кни'га бра'та — brother's book; центр го'рода — the city centre
+- after numbers (section 5)
+- after quantity words: мно'го, ма'ло, ско'лько, не'сколько
+- absence with **нет** (Unit 10)
+- after many prepositions (Unit 10)
+
+### Genitive singular
+
+| Nominative | Genitive | Rule |
+| --- | --- | --- |
+| стол | стола' | m. consonant: add -а |
+| музе'й | музе'я | -й → -я |
+| слова'рь | словаря' | m. -ь → -я |
+| окно' | окна' | -о → -а |
+| мо'ре | мо'ря | -е → -я |
+| кни'га | кни'ги | -а → -ы, and и after к г х ж ш ч щ |
+| ко'мната | ко'мнаты | -а → -ы |
+| неде'ля | неде'ли | -я → -и |
+| дверь | две'ри | f. -ь → -и |
+
+Short rule: **masculine and neuter take -а / -я; feminine takes -ы / -и.**
+
+### Genitive plural
+
+This is the hardest form in basic Russian. Learn the main patterns:
+
+| Nominative singular | Genitive plural | Pattern |
+| --- | --- | --- |
+| стол | столо'в | m. hard consonant: -ов |
+| музе'й | музе'ев | -й → -ев |
+| нож, врач, каранда'ш | ноже'й, враче'й, карандаше'й | after ж ш ч щ: -ей |
+| слова'рь, дверь | словаре'й, двере'й | -ь (m or f): -ей |
+| кни'га, ко'мната | книг, ко'мнат | -а: drop the ending |
+| окно', письмо' | о'кон, пи'сем | -о: drop the ending, often a vowel is inserted |
+| неде'ля | неде'ль | -я: drop, write ь |
+| зда'ние, ста'нция | зда'ний, ста'нций | -ие / -ия: -ий |
+
+Irregular ones you need now: челове'к → **люде'й** (but 5 челове'к after a number), ребёнок → **дете'й**, год → **лет** (after numbers), раз → **раз**.
+
+## 5. The noun after a number
+
+This rule is used constantly: with prices, ages, times, and counting.
+
+| The number ends in | Noun form | Example |
+| --- | --- | --- |
+| 1 (but not 11) | nominative singular | оди'н рубль, два'дцать оди'н рубль |
+| 2, 3, 4 (but not 12–14) | genitive singular | два рубля', три кни'ги |
+| 5–20, 0, and 11–14 | genitive plural | пять рубле'й, оди'ннадцать книг |
+
+Only the **last word** of the number matters: 21 рубль, 22 рубля', 25 рубле'й, 111 рубле'й.
+
+### Money
+
+| | 1 | 2–4 | 5+ |
+| --- | --- | --- | --- |
+| рубль (rouble) | рубль | рубля' | рубле'й |
+| копе'йка (kopeck) | копе'йка | копе'йки | копе'ек |
+| до'ллар | до'ллар | до'ллара | до'лларов |
+
+Ско'лько сто'ит э'та кни'га? — Две'сти пятьдеся'т рубле'й.
+
+### Quantity words take genitive plural (or singular for things you can't count)
+
+- мно'го книг — many books; ма'ло вре'мени — little time
+- ско'лько студе'нтов? — how many students?
+- мно'го рабо'ты — a lot of work (work isn't counted: genitive singular)
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| 47 | со'рок семь |
+| 300 | три'ста |
+| "one book", "two books" | одна' кни'га, две кни'ги |
+| genitive singular of кни'га | кни'ги |
+| genitive plural of стол | столо'в |
+| 5 roubles | пять рубле'й |
+| 3 roubles | три рубля' |
+| 21 roubles | два'дцать оди'н рубль |
+| "many books" | мно'го книг |

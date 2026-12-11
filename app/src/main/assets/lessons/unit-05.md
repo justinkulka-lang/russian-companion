@@ -1,0 +1,126 @@
+# Questions, the prepositional case, and nouns that never change
+
+This lesson covers three things: how to ask questions, how to say where something is or what something is about (the prepositional case), and the small group of nouns that never change their endings.
+
+## 1. Asking questions
+
+Russian has no helper verb like English "do" or "does". You make a yes/no question by keeping the statement exactly as it is and raising your voice on the word you are asking about. In writing, only the question mark shows it.
+
+| Statement | Question |
+| --- | --- |
+| Э́то ко́шка. (This is a cat.) | Э́то ко́шка? (Is this a cat?) |
+| Он до́ма. (He is at home.) | Он до́ма? (Is he at home?) |
+| Вы говори́те по-ру́сски. (You speak Russian.) | Вы говори́те по-ру́сски? (Do you speak Russian?) |
+
+The word order does not change. The voice rises sharply on the stressed syllable of the word in question, then drops. Practise this with your book's audio.
+
+### Question words
+
+A question with a question word puts that word first, and the voice falls at the end, as in a statement.
+
+| Russian | English | Example |
+| --- | --- | --- |
+| кто | who | Кто э́то? Who is this? |
+| что | what | Что э́то? What is this? |
+| где | where (at what place) | Где по́чта? Where is the post office? |
+| куда́ | where to | Куда́ вы идёте? Where are you going? |
+| отку́да | where from | Отку́да вы? Where are you from? |
+| когда́ | when | Когда́ уро́к? When is the lesson? |
+| почему́ | why | Почему́ вы до́ма? Why are you at home? |
+| как | how | Как дела́? How are things? |
+| ско́лько | how much, how many | Ско́лько сто́ит? How much does it cost? |
+| како́й | which, what kind of | Како́й э́то дом? What kind of house is this? |
+
+- **что** is spelled with ч but pronounced as if it were **што**.
+- **где, куда́, отку́да** are three different words. English uses "where" for all three. Russian asks separately about a place (где), a destination (куда́), and a starting point (отку́да). Mixing them is one of the most common beginner mistakes.
+- **кто** is used for people and animals, even when English would say "what": Кто э́то? — Э́то ко́шка.
+
+## 2. The prepositional case
+
+### What it is for
+
+Russian nouns change their endings to show their job in the sentence. These forms are called **cases**. The dictionary form is the **nominative**. The **prepositional** case is used only after certain prepositions. At this stage you need three:
+
+| Preposition | Meaning with the prepositional | Example |
+| --- | --- | --- |
+| в | in, at (inside a place) | в Москве́ — in Moscow |
+| на | on; at (an event or an open place) | на столе́ — on the table |
+| о (об before a vowel) | about | о кни́ге — about the book |
+
+So the prepositional answers **где?** (where?) with в or на, and it answers "about what/whom?" with о.
+
+### How to form it
+
+Most nouns simply replace their last vowel with **-е**, or add **-е** after a final consonant.
+
+| Nominative | Prepositional | Rule |
+| --- | --- | --- |
+| стол (table) | на столе́ | consonant: add -е |
+| теа́тр (theatre) | в теа́тре | consonant: add -е |
+| кни́га (book) | о кни́ге | -а becomes -е |
+| Москва́ | в Москве́ | -а becomes -е |
+| неде́ля (week) | о неде́ле | -я becomes -е |
+| письмо́ (letter) | о письме́ | -о becomes -е |
+| мо́ре (sea) | на мо́ре | -е stays -е |
+| музе́й (museum) | в музе́е | -й becomes -е |
+
+Three groups end in **-и** instead:
+
+| Group | Nominative | Prepositional |
+| --- | --- | --- |
+| feminine nouns ending in -ь | пло́щадь (square) | на пло́щади |
+| nouns ending in -ия | Росси́я | в Росси́и |
+| nouns ending in -ие | зда́ние (building) | в зда́нии |
+
+### в or на?
+
+Both can mean "at" or "in". As a rule of thumb, **в** is for enclosed spaces, cities and countries, and **на** is for surfaces, open spaces, events, and some fixed words that simply take на.
+
+| в | на |
+| --- | --- |
+| в шко́ле — at school | на рабо́те — at work |
+| в теа́тре — at the theatre | на конце́рте — at a concert |
+| в магази́не — in the shop | на по́чте — at the post office |
+| в Москве́ — in Moscow | на у́лице — in the street, outside |
+| в ко́мнате — in the room | на заво́де — at the factory |
+
+The words that take на have to be learned one by one. Note them in your mistake log when you get one wrong.
+
+### Watch out
+
+- The ending changes, but the stress may move: стол becomes **на столе́**, with stress on the ending.
+- Some masculine nouns take a stressed **-у́** after в and на when they mean a place: в саду́ (in the garden), в лесу́ (in the forest), на полу́ (on the floor). After о they take the regular ending: о са́де. Learn these as you meet them.
+- Pronouns have their own prepositional forms: обо мне (about me), о тебе́, о нём, о ней, о нас, о вас, о них.
+
+## 3. Nouns that never change
+
+A small group of nouns borrowed from other languages **never change their ending**, in any case or in the plural. These are called indeclinable.
+
+| Noun | Gender | Example |
+| --- | --- | --- |
+| ра́дио | neuter | по ра́дио — on the radio |
+| такси́ | neuter | в такси́ — in the taxi |
+| метро́ | neuter | в метро́ — in the metro |
+| кино́ | neuter | в кино́ — at the cinema |
+| пальто́ | neuter | в пальто́ — in a coat |
+| кафе́ | neuter | в кафе́ — in the café |
+| меню́ | neuter | в меню́ — on the menu |
+| ко́фе | masculine (neuter is also heard in casual speech) | о ко́фе — about coffee |
+
+- Most of these end in a vowel that is unusual for a Russian noun ending: -о after a foreign stem, -и, -е, -у, -ю.
+- They are almost all **neuter**. The well-known exception is **ко́фе**, which is masculine: чёрный ко́фе (black coffee).
+- Not every noun ending in -о is indeclinable. окно́ (window) and письмо́ (letter) are ordinary Russian nouns and do change: в окне́, о письме́.
+
+## Quick self-test
+
+Cover the right column and answer.
+
+| Question | Answer |
+| --- | --- |
+| "Where are you going?" uses which question word? | куда́ |
+| Prepositional of шко́ла | в шко́ле |
+| Prepositional of Росси́я | в Росси́и |
+| Prepositional of стол | на столе́ |
+| Does метро́ change after в? | No: в метро́ |
+| "At work" | на рабо́те |
+| "About the letter" | о письме́ |
