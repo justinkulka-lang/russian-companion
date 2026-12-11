@@ -2,6 +2,14 @@
 
 Read this first in every session.
 
+## Personal edition (owner decision 12/11/2026)
+
+The owner chose a personal edition. It supersedes "Generate no Russian" and the frozen-source rule for this app:
+authored English explanations and Russian examples are allowed in personal/src/ (built into app/src/main/assets/lessons/
+by personal/build_lessons.py) and must pass personal/check_russian.py against the OpenRussian word lists. Never copy
+Penguin prose, dialogues, exercises, answers or tables. Units never lock. The plan is the project doc
+"Russian Companion: full review and redesign plan".
+
 ## What governs this repo
 
 1. docs/governance/MASTER_AUTHORITY_v2.0.md
@@ -17,7 +25,7 @@ NEXT_TASK.md and the old checkpoint notes are retired and archived (A2-41). Do n
 ## Hard rules
 
 - Offline only. No INTERNET permission. No runtime AI.
-- Generate no Russian. Use only licensed sources already in the source inventory.
+- The Personal edition section governs authored content. Use licensed sources for material authored by others.
 - Do not reproduce Penguin text, exercises, tables, translations or answer keys.
 - Do not score pronunciation or free writing. No speech recognition.
 - Until OWNER_ACCEPTED, do not preserve development learner data or old schemas (A2-08, A2-09).

@@ -57,6 +57,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -66,6 +67,14 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class PracticeRetrievalDigestTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule
     val compose = createComposeRule()
 
@@ -399,15 +408,15 @@ class PracticeRetrievalDigestTest {
     }
 
     @Test
-    fun readingVocabularyGrammarAndMixedStayOptionalAndPrerequisiteFiltered() {
+    fun practiceCoversEarlierOpenUnitsAndMixedUsesCompletedUnits() {
         val pack = pack()
         val store = memory()
         store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted = true, currentUnitNumber = 4))
         val before = store.v2LearnerView()
-        val reading = practiceQueue(pack, before, "reading").first { it.id == "u4-i-stress-6f15e9f1" }
+        val reading = practiceQueue(pack, before, "reading").first()
         assertTrue(practiceQueue(pack, before, "vocabulary").isNotEmpty())
         assertTrue(practiceQueue(pack, before, "grammar").isNotEmpty())
-        assertTrue(practiceQueue(pack, before, "alphabet").isEmpty())
+        assertTrue(practiceQueue(pack, before, "alphabet").isNotEmpty())
         assertTrue(practiceQueue(pack, before, "mixed").isEmpty())
         val wrong = reading.options.first { it != reading.answer }
         compose.setContent { V2App(store = store, pack = pack, onRetryOpen = {}) }

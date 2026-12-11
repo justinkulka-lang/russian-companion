@@ -1,0 +1,132 @@
+# The future, an introduction to aspect, the dative case, and the prepositional plural
+
+This lesson covers the two ways to talk about the future, what verb aspect is, the dative case, one more spelling rule, and the prepositional plural.
+
+## 1. Aspect: two verbs for one English verb
+
+Many verbs have an imperfective and a perfective partner for the same basic action. Some verbs have no simple partner, and some prefixes also change the meaning.
+
+| Imperfective (НСВ) | Perfective (СВ) |
+| --- | --- |
+| views the process, repetition, or activity | views the action as a whole, often with a result |
+| чита́ть — be reading, read (often) | прочита́ть — read (to the end) |
+| писа́ть — be writing | написа́ть — write (and finish) |
+| де́лать — be doing | сде́лать — do, get done |
+| звони́ть — be calling | позвони́ть — make a call |
+
+Many perfectives add a prefix (про-, на-, с-, по-). Others change the suffix: реша́ть / реши́ть (decide), покупа́ть / купи́ть (buy), дава́ть / дать (give).
+
+## 2. Two futures
+
+### Imperfective future: бу́ду + infinitive
+
+For ongoing or repeated future actions, use the future of **быть** plus an imperfective infinitive.
+
+| Person | бу́ду | Example |
+| --- | --- | --- |
+| я | бу́ду | Я бу́ду чита́ть. I will be reading. |
+| ты | бу́дешь | Ты бу́дешь рабо́тать? Will you be working? |
+| он, она́ | бу́дет | Она́ бу́дет звони́ть. She'll be calling. |
+| мы | бу́дем | Мы бу́дем жить в Москве́. |
+| вы | бу́дете | Вы бу́дете отдыха́ть? |
+| они́ | бу́дут | Они́ бу́дут смотре́ть фильм. |
+
+### Perfective future: conjugate the perfective
+
+A perfective verb conjugated with **present-tense endings** has a **future** meaning. It has no present.
+
+| прочита́ть | позвони́ть |
+| --- | --- |
+| я прочита́ю — I'll read (it) | я позвоню́ — I'll call |
+| ты прочита́ешь | ты позвони́шь |
+| он прочита́ет | он позвони́т |
+| мы прочита́ем | мы позвони́м |
+| вы прочита́ете | вы позвони́те |
+| они́ прочита́ют | они́ позвоня́т |
+
+Never say бу́ду прочита́ть: бу́ду goes only with imperfectives.
+
+| Imperfective future | Perfective future |
+| --- | --- |
+| За́втра я бу́ду писа́ть письмо́. Tomorrow I'll be writing a letter (that's my activity). | За́втра я напишу́ письмо́. Tomorrow I'll write the letter (and finish it). |
+
+## 3. The dative case
+
+### What it is for
+
+The dative marks the **indirect object**: the person something is given, said, or shown **to**. It also appears in "I'm cold", "I like", "I need", and after **к** (towards) and **по** (along, by).
+
+- Я дал кни́гу бра́ту. I gave the book to my brother.
+- Позвони́ ма́ме. Call Mum.
+- Мне нра́вится Москва́. I like Moscow (Moscow pleases me).
+
+### Dative singular
+
+| Nominative | Dative | Rule |
+| --- | --- | --- |
+| брат | бра́ту | m. consonant: -у |
+| учи́тель | учи́телю | m. -ь: -ю |
+| окно́ | окну́ | n. -о: -у |
+| ма́ма | ма́ме | f. -а: -е |
+| неде́ля | неде́ле | f. -я: -е |
+| дверь | две́ри | f. -ь: -и |
+| Мари́я | Мари́и | -ия: -ии |
+
+Feminine dative singular is the same as the prepositional.
+
+### Dative pronouns
+
+| я | ты | он | она́ | мы | вы | они́ |
+| --- | --- | --- | --- | --- | --- | --- |
+| мне | тебе́ | ему́ | ей | нам | вам | им |
+
+After a preposition: к нему́, к ней, к ним.
+
+### Dative adjectives
+
+masculine/neuter **-ому / -ему**: но́вому, си́нему, моему́. Feminine **-ой / -ей**: но́вой, мое́й.
+
+### Useful dative constructions
+
+| Russian | English |
+| --- | --- |
+| Мне нра́вится э́та кни́га. | I like this book. |
+| Мне ну́жно рабо́тать. | I need to work. |
+| Ему́ хо́лодно. | He is cold. |
+| Ско́лько вам лет? | How old are you? |
+| Я иду́ к врачу́. | I'm going to the doctor's. |
+
+## 4. Spelling rule of five
+
+After **ж ш ч щ ц**, an **unstressed о** in an ending is written **е**:
+
+| Stressed о | Unstressed → е |
+| --- | --- |
+| большо́й, большо́го | хоро́шего, хоро́шем |
+| ножо́м (instr.) | му́жем (instr.) |
+
+Together with the rule of seven (no ы after г к х ж ш ч щ), this explains most spelling surprises in endings.
+
+## 5. The prepositional plural
+
+All genders take **-ах / -ях**:
+
+| Singular | Prepositional plural |
+| --- | --- |
+| го́род | в города́х |
+| ко́мната | в ко́мнатах |
+| мо́ре | в моря́х |
+| пло́щадь | на площадя́х |
+
+Adjectives in the plural: **-ых / -их**: в но́вых дома́х, в на́ших города́х, о ру́сских кни́гах.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| Perfective of чита́ть | прочита́ть |
+| "I'll be working." | Я бу́ду рабо́тать. |
+| "I'll call you." (perfective, ты) | Я тебе́ позвоню́. |
+| "to my brother" (dative) | моему́ бра́ту |
+| "I like Moscow." | Мне нра́вится Москва́. |
+| "in the new houses" | в но́вых дома́х |

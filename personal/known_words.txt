@@ -1,0 +1,48 @@
+# Words the OpenRussian lists lack, each checked by hand (personal edition, 12/11/2026).
+# Possessive pronouns наш, ваш: all case forms.
+наш наша наше наши нашего нашей нашему нашим нашем нашу нашею наших нашими
+ваш ваша ваше ваши вашего вашей вашему вашим вашем вашу вашею ваших вашими
+# Personal names, patronymics and surnames used as examples.
+иван ивана ивану иваном иване анна анны анне анну анной саша саши саше сашу сашей
+петрович петровна иванов иванова пётр петра петру петром петре
+# Forms of один (one).
+одна одно одни одного одной одному одним одном одну одними одних
+# Word-building piece shown as a suffix.
+надцать
+# Case forms of кто, что and the numbers.
+кого кому кем ком чего чему чем
+двух двум двумя трёх трем трём тремя четырёх четырем четырём четырьмя пяти пятью шести шестью семи семью восьми восемью восьмью девяти девятью десяти десятью
+# Syllables shown as sound examples, not words.
+дя жи ши
+# Future forms of быть; aspect abbreviations; more names.
+буду будешь будет будем будете будут
+нсв св
+мария марии марию марией
+# Verb stems shown while explaining how forms are built.
+встан говор
+# во (form of в); полчетвёртого (half past three); сре́ду = accusative of the weekday среда (the noun "environment" has среду́).
+во полчетвёртого среду
+# сложне́е (more complicated); the suffix -ейший.
+сложнее ейший
+# Prepositions with an added vowel.
+со ко обо изо подо надо передо
+# Numeral forms: сорока́ (of forty; соро́ка is "magpie"), девяно́ста, ста, о́ба/о́бе, полтора́/полторы́.
+сорока девяноста ста обе обоих обеих обоим обеим обоими обеими полторы полутора
+# Plural of год in the sense of decades and periods.
+годы годов годам годами годах
+# Case forms of не́кого / не́чего.
+некому некем некого нечему нечем нечего
+# Names and name forms for Unit 25 (checked by hand).
+пушкин пушкина александр александра сашенька ваня ванечка дмитрий дима маша машенька наталья наташа елена лена леночка сергей серёжа сережа михаил миша ванька машка иванович ивановна петров петрова енька
+# Илья́ and his patronymic Ильи́ч, and the familiar name Са́шка, absent from the four CSVs.
+илья ильич сашка
+# Address abbreviations and name forms.
+ул кв пр ленина иванову петровичу
+# Participle forms (Units 27, 29), checked by hand.
+написанное написанный написано написана написан читающий читавший прочитан прочитана прочитано прочитаны купленный куплен куплена купленную решённый решенный решена начатый взятый сделанный
+# Verbal adverbs (Unit 28) and the stems shown while forming them; сидя́ is the verbal adverb (си́дя is the adverb "seated").
+вернувшись гуляя написав прочитав сидя читая будучи вшись говоря давая занима занимаясь придя сделав слуша слушая слыш слыша улыбаясь сев
+написавшая написавший нёсший несший прочитавший читающая читающего читающими
+# Letter names, abbreviations (Unit 30).
+мгу миде мид бэ вэ гэ дэ жэ зэ пэ сэ тэ цэ ща шэ эф эм эн эр эс эль ха че ша напр см сша рф гум вуз вузе т е д
+дцать десят

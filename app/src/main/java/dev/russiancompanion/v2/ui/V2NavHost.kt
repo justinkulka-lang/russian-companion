@@ -8,6 +8,8 @@ import androidx.navigation.toRoute
 import dev.russiancompanion.domain.appearance.AppearancePreference
 import dev.russiancompanion.v2.curriculum.continueTarget
 import dev.russiancompanion.v2.curriculum.step
+import dev.russiancompanion.v2.curriculum.topicLabel
+import dev.russiancompanion.v2.curriculum.unit
 import androidx.compose.material3.Text
 
 @Composable
@@ -88,6 +90,22 @@ internal fun V2NavHost(
                     onTab = ::goTab,
                     onSavedWork = { navController.navigate(V2SavedWorkRoute) },
                     onSetUnitTarget = onSetUnitTarget,
+                    onStudy = { kind ->
+                        when (kind) {
+                            StudyStepKind.LESSON -> navController.navigate(V2LessonNotesRoute(learner.currentUnitNumber))
+                            StudyStepKind.REVIEW -> navController.navigate(V2LabRoute("spaced"))
+                            StudyStepKind.WORDS -> navController.navigate(V2WordsRoute())
+                            StudyStepKind.MISTAKES -> navController.navigate(V2MistakeLogRoute)
+                            StudyStepKind.UNIT_WORK -> if (target.opensCumulativeReview) {
+                                navController.navigate(V2CumulativeReviewRoute(target.unitNumber))
+                            } else if (target.opensUnitReview) {
+                                navController.navigate(V2UnitRoute(target.unitNumber))
+                            } else if (target.sessionId != null) {
+                                onResumeAt(target.sessionId, target.stepIndex)
+                                navController.navigate(V2SessionRoute(target.sessionId, target.stepIndex))
+                            }
+                        }
+                    },
                     onContinue = { target ->
                         if (target.opensCumulativeReview) {
                             navController.navigate(V2CumulativeReviewRoute(target.unitNumber))
@@ -132,6 +150,9 @@ internal fun V2NavHost(
                 onOpenCumulativeReview = { navController.navigate(V2CumulativeReviewRoute(number)) },
                 onOpenUnitTest = { navController.navigate(V2UnitTestRoute(number)) },
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
+                onSetCurrentUnit = onSetCurrentUnit,
+                onOpenLessonNotes = { navController.navigate(V2LessonNotesRoute(number)) },
+                onOpenWords = { navController.navigate(V2WordsRoute(number)) },
                 onOpenStep = { sessionId, stepIndex ->
                     onResumeAt(sessionId, stepIndex)
                     navController.navigate(V2SessionRoute(sessionId, stepIndex))
@@ -210,7 +231,23 @@ internal fun V2NavHost(
                 onAlphabet = { navController.navigate(V2AlphabetLabRoute) },
                 onLab = { labId -> navController.navigate(V2LabRoute(labId)) },
                 onSavedWork = { navController.navigate(V2SavedWorkRoute) },
+                onWords = { navController.navigate(V2WordsRoute()) },
+                onPlacement = { navController.navigate(V2PlacementRoute) },
+                onMockTest = { navController.navigate(V2MockTestRoute) },
             )
+        }
+        composable<V2PlacementRoute> {
+            val pack = state.pack ?: return@composable
+            V2PlacementScreen(pack, state.learner?.currentUnitNumber ?: 1, onBack = { navController.popBackStack() },
+                onSetCurrentUnit = onSetCurrentUnit)
+        }
+        composable<V2MockTestRoute> {
+            val pack = state.pack ?: return@composable
+            V2MockTestScreen(pack, onBack = { navController.popBackStack() })
+        }
+        composable<V2WordsRoute> { entry ->
+            val number = entry.toRoute<V2WordsRoute>().unitNumber
+            V2WordTrainerScreen(number, state.learner?.currentUnitNumber ?: 1, onBack = { navController.popBackStack() })
         }
         composable<V2SavedWorkRoute> {
             val pack = state.pack
@@ -226,6 +263,11 @@ internal fun V2NavHost(
                 },
                 onOpenReference = { id -> navController.navigate(V2ReferenceEntryRoute(id)) },
             )
+        }
+        composable<V2LessonNotesRoute> { entry ->
+            val number = entry.toRoute<V2LessonNotesRoute>().unitNumber
+            val title = state.pack?.unit(number)?.topicLabel().orEmpty()
+            V2LessonNotesScreen(number, title, onBack = { navController.popBackStack() })
         }
         composable<V2LabRoute> { entry ->
             val pack = state.pack
@@ -298,7 +340,15 @@ internal fun V2NavHost(
                 onTab = ::goTab,
                 onSettings = { navController.navigate(V2SettingsRoute) },
                 onBackup = { navController.navigate(V2BackupRoute) },
+                onMistakes = { navController.navigate(V2MistakeLogRoute) },
             )
+        }
+        composable<V2MistakeLogRoute> {
+            val pack = state.pack
+            val learner = state.learner
+            if (pack == null || learner == null) return@composable
+            V2MistakeLogScreen(pack, learner, onBack = { navController.popBackStack() },
+                onOpenLesson = { navController.navigate(V2LessonNotesRoute(it)) })
         }
         composable<V2SettingsRoute> {
             val learner = state.learner

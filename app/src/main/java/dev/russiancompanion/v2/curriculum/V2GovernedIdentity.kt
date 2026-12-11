@@ -467,11 +467,11 @@ internal fun practiceOffers(
         }
         val count = practiceQueue(pack, learner, id).size
         val body = if (id == "spaced") {
-            "$detail $count items due. This practice does not replace required unit review."
+            "$detail $count due now."
         } else if (count == 0) {
-            "$detail No closed-response items are available for the units you have reached."
+            "$detail None yet for the units up to your current one."
         } else {
-            "$detail $count closed-response items. Optional practice does not complete a required check."
+            "$detail $count questions."
         }
         return PracticeOffer(id, title, body, true, null)
     }
@@ -534,11 +534,14 @@ internal fun practiceOffers(
     )
 }
 
+internal fun practiceUnitNumbers(pack: V2CurriculumPack, learner: V2LearnerView): Set<Int> =
+    (1..maxOf(learner.currentUnitNumber, currentCompletedUnitNumbers(pack, learner).maxOrNull() ?: 1)).toSet()
+
 internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId: String,
     spacedIds: List<String>? = null, nowEpochMillis: Long = System.currentTimeMillis()): List<V2CheckItem> {
     if (pack.schemaVersion != 1) return emptyList()
     if (labId in setOf("pronunciation", "handwriting")) return emptyList()
-    val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
+    val reached = practiceUnitNumbers(pack, learner)
     if (labId == "spaced") {
         val records = if (spacedIds == null) dueSpacedReviews(pack, learner.spacedReviews, reached, nowEpochMillis)
             else spacedIds.distinct().mapNotNull { id -> learner.spacedReviews.singleOrNull { it.itemId == id } }

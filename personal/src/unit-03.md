@@ -1,0 +1,93 @@
+# Gender, everyday phrases, and naming things
+
+This lesson covers noun gender, how to say "this is…", the missing verb "to be", and the everyday phrases you need from the first day.
+
+## 1. Every noun has a gender
+
+Russian nouns normally have masculine, feminine or neuter gender. The dictionary ending often gives a clue. Nouns used only in the plural have no visible singular gender agreement.
+
+| Gender | Ends in | Examples |
+| --- | --- | --- |
+| masculine | a consonant | дом (house), стол (table), брат (brother) |
+| masculine | -й | музе'й (museum), чай (tea) |
+| feminine | -а | ма'ма, кни'га (book), ко'мната (room) |
+| feminine | -я | неде'ля (week), Росси'я |
+| neuter | -о | окно' (window), письмо' (letter) |
+| neuter | -е | мо'ре (sea), зда'ние (building) |
+| either | -ь | слова'рь (dictionary) is masculine; дверь (door) is feminine |
+
+### Exceptions you need now
+
+- Some nouns for men end in -а or -я and are masculine: па'па, дя'дя (uncle), мужчи'на (man). The name Са'ша can refer to a man or a woman.
+- Nouns ending in **-ь** must be learned with their gender. Write (m) or (f) next to every -ь noun in your notes.
+- Nouns ending in **-мя** are neuter: и'мя (name), вре'мя (time).
+
+### Why gender matters
+
+Gender controls agreement in the singular, including adjective and past-tense forms. Plural agreement is shared across genders.
+
+| | he / it | she / it | it |
+| --- | --- | --- | --- |
+| pronoun | он | она' | оно' |
+| "where is it?" | Где стол? — Вот он. | Где кни'га? — Вот она'. | Где окно'? — Вот оно'. |
+
+A table is **он** and a book is **она'**: Russian uses he/she for things according to gender.
+
+## 2. No "is" or "a/the"
+
+Russian has no articles. In the present tense, ordinary statements of identity, description and location usually omit the verb "to be". Есть still occurs in expressions of existence and possession.
+
+| Russian | English |
+| --- | --- |
+| Э'то дом. | This is a house. |
+| Э'то мой брат. | This is my brother. |
+| Он до'ма. | He is at home. |
+| Я студе'нт. | I am a student. |
+| Москва' — столи'ца. | Moscow is the capital. |
+
+A dash often separates two nominative noun phrases in this construction: Москва' — столи'ца.
+
+## 3. Naming things
+
+| Question | Answer |
+| --- | --- |
+| Что э'то? What is this? | Э'то кни'га. It's a book. |
+| Кто э'то? Who is this? | Э'то А'нна. It's Anna. |
+| Как вас зову'т? What's your name? (polite) | Меня' зову'т Ива'н. My name is Ivan. |
+| Как тебя' зову'т? What's your name? (informal) | Меня' зову'т А'нна. |
+
+**Меня' зову'т** means "they call me". The answer to the everyday name question normally gives the name in the nominative.
+
+## 4. Everyday phrases
+
+| Russian | English | Note |
+| --- | --- | --- |
+| Здра'вствуйте! | Hello. | Polite. The first в is silent: [zdrastvuyte] |
+| Приве'т! | Hi. | Informal |
+| До свида'ния! | Goodbye. | |
+| Пока'! | Bye. | Informal |
+| Спаси'бо. | Thank you. | |
+| Пожа'луйста. | Please; you're welcome. | |
+| Извини'те. | Excuse me; sorry. | Polite |
+| Да / нет | Yes / no | |
+| Хорошо'. | Good; OK. | |
+| Как дела'? | How are things? | |
+| Хорошо', спаси'бо. А у вас? | Fine, thanks. And you? | |
+| О'чень прия'тно. | Pleased to meet you. | |
+
+### ты and вы
+
+**ты** is "you" for one friend, a child, or a family member. **вы** is "you" for anyone you address politely, and for more than one person. With a stranger or a teacher, always use вы.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| Gender of стол | masculine |
+| Gender of кни'га | feminine |
+| Gender of окно' | neuter |
+| Gender of па'па | masculine |
+| "This is my brother." | Э'то мой брат. |
+| "My name is …" | Меня' зову'т … |
+| polite "hello" | Здра'вствуйте |
+| Where is the book? Here it is. | Где кни'га? Вот она'. |

@@ -1,0 +1,115 @@
+# Reading Russian: the alphabet
+
+The Russian alphabet has 33 letters. These groups help you learn which shapes have familiar sounds and which ones need extra practice.
+
+## 1. Letters that look and sound like English
+
+| Letter | Sound | Example |
+| --- | --- | --- |
+| А а | a in "father" | мама |
+| К к | k | кот (cat) |
+| М м | m | мы (we) |
+| О о | o in "more" (when stressed) | он (he) |
+| Т т | t | там (there) |
+
+## 2. Look-alikes: familiar shapes, different sounds
+
+These are the letters that trip up English readers. Drill them until you stop seeing the English letter.
+
+| Letter | Sound | Looks like | Example |
+| --- | --- | --- | --- |
+| В в | v | B | вот (here is) |
+| Е е | "ye" in some positions; see section 4 | E | нет (no; the н is soft) |
+| Н н | n | H | нос (nose) |
+| Р р | rolled r | P | рот (mouth) |
+| С с | s | C | сок (juice) |
+| У у | oo in "moon" | y | ум (mind) |
+| Х х | ch in Scottish "loch" | X | хор (choir) |
+
+## 3. New shapes
+
+| Letter | Sound | Example |
+| --- | --- | --- |
+| Б б | b | брат (brother) |
+| Г г | g in "go" | год (year) |
+| Д д | d | дом (house) |
+| Ж ж | s in "pleasure" | жук (beetle) |
+| З з | z | зуб (tooth) |
+| И и | ee in "meet" | и (and) |
+| Й й | consonant like "y" in "yes" | мой (my) |
+| Л л | l | лук (onion) |
+| П п | p | парк |
+| Ф ф | f | факт |
+| Ц ц | ts in "cats" | центр |
+| Ч ч | ch in "church" | чай (tea) |
+| Ш ш | sh (hard) | шум (noise) |
+| Щ щ | long soft sh, as in "fresh sheets" | щи (cabbage soup) |
+| Ы ы | a high unrounded vowel pronounced farther back than и | мы (we) |
+| Э э | e in "met" | э'то (this) |
+| Ю ю | yu in "you" | юг (south) |
+| Я я | ya in "yard" | я (I) |
+| Ё ё | "yo" at the start of ёж (hedgehog); usually stressed | ёж (hedgehog) |
+
+## 4. Hard and soft vowels
+
+Я, е, ё and ю normally begin with a "y" sound at the start of a word, after another vowel, or after ъ or ь. Directly after a consonant they usually signal a soft consonant and a vowel without a separate "y". И also usually signals softness after a consonant and normally begins with a vowel sound.
+
+| Hard | Soft |
+| --- | --- |
+| а | я |
+| э | е |
+| ы | и |
+| о | ё |
+| у | ю |
+
+So **да** (yes) has a hard д, and **дя** in дя'дя (uncle) has a soft one.
+
+## 5. The two signs
+
+| Letter | Name | What it does |
+| --- | --- | --- |
+| Ь ь | soft sign | Usually marks softness or separates a consonant from a following vowel. It has no sound of its own: мать (mother), день (day). After consonants such as ш or ч it can mark a grammatical form. |
+| Ъ ъ | hard sign | Rare. Separates a prefix from a following я, е, ё, ю so that "y" is heard: подъе'зд (entrance) |
+
+Neither sign normally starts a word. Their uppercase forms are used in all-capital text.
+
+## 6. Й is not a vowel
+
+**й** is a short "y" glide. It can follow a vowel (мой, музе'й, чай) or begin a word (йо'га). It never makes a syllable on its own.
+
+## 7. Stress
+
+Most words have one main stress. Short function words often join a neighboring word without a stress of their own. Learning materials mark stress with an accent: кни'га. Ordinary Russian text usually leaves it out.
+
+Unstressed **о** sounds different from stressed **о**. In молоко' (milk) the first vowel is weaker and the second is closer to "a": roughly [məlakó].
+
+## 8. Reading practice
+
+Read these aloud, then check the meaning.
+
+| Word | Meaning |
+| --- | --- |
+| мама | mum |
+| папа | dad |
+| дом | house |
+| кот | cat |
+| нет | no |
+| да | yes |
+| вот | here is |
+| сок | juice |
+| чай | tea |
+| ры'ба | fish |
+| ко'мната | room |
+| спаси'бо | thank you |
+| пожа'луйста | please |
+
+## Quick self-test
+
+| Which letter… | Answer |
+| --- | --- |
+| looks like English H but says n? | Н |
+| looks like English P but says r? | Р |
+| looks like English B but says v? | В |
+| looks like English C but says s? | С |
+| makes the consonant before it soft? | ь |
+| is the soft partner of у? | ю |

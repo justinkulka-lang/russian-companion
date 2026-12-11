@@ -39,6 +39,7 @@ import dev.russiancompanion.v2.curriculum.V2Step
 import dev.russiancompanion.v2.curriculum.example
 import dev.russiancompanion.v2.curriculum.labPresentedOptions
 import dev.russiancompanion.v2.curriculum.isTypedResponse
+import dev.russiancompanion.v2.curriculum.item
 
 @Composable
 internal fun V2SavedWorkScreen(
@@ -92,25 +93,30 @@ internal fun V2LabScreen(
     onBack: () -> Unit,
     onSubmit: (String, String) -> Boolean,
 ) {
-    var spacedIds by rememberSaveable(labId, learner.storageEpoch) { mutableStateOf<List<String>?>(null) }
+    var visitIds by rememberSaveable(labId, learner.storageEpoch) { mutableStateOf<List<String>?>(null) }
     val boundary = rememberSaveable(labId, learner.storageEpoch) { learner.governedAttempts.orEmpty().maxOfOrNull { it.acceptedOrder } ?: 0L }
     val minute = rememberReviewMinute()
-    val capturedIds = spacedIds
+    val capturedIds = visitIds.takeIf { labId == "spaced" }
     val audio = LocalLessonAudio.current?.clips
     val published = rememberGoverned(pack, learner, label = "practice-lab", refreshKey = listOf(labId, learner.storageEpoch, capturedIds, minute, audio)) {
         practiceLabSnapshot(pack, learner, labId, capturedIds, audio = audio)
     }
     val snapshot = published?.takeIf { it.storageEpoch == learner.storageEpoch }
+    val visitSeed = rememberSaveable(labId, learner.storageEpoch) { kotlin.random.Random.nextLong() }
     androidx.compose.runtime.LaunchedEffect(labId, learner.storageEpoch, snapshot) {
-        if (labId == "spaced" && spacedIds == null && snapshot?.offer?.id == "spaced" && snapshot.items.isNotEmpty()) spacedIds = snapshot.items.map { it.id }
+        if (visitIds == null && snapshot?.offer?.id == labId && snapshot.items.isNotEmpty()) {
+            val initial = if (labId == "mixed" || V2UiWork.keepPracticeQuestionOrderForTests) snapshot.items
+                else snapshot.items.shuffled(kotlin.random.Random(visitSeed))
+            visitIds = ArrayList(initial.map { it.id })
+        }
     }
     val offer = snapshot?.offer
-    val items = snapshot?.items.orEmpty()
+    val items = visitIds.orEmpty()
     var index by rememberSaveable(labId, learner.storageEpoch) { mutableIntStateOf(0) }
-    var chosen by rememberSaveable(labId, learner.storageEpoch, index) { mutableStateOf<String?>(null) }
-    val item = items.getOrNull(index.coerceAtMost(items.lastIndex.coerceAtLeast(0)))
+    val itemId = items.getOrNull(index)
+    val item = itemId?.let(pack::item)
+    var chosen by rememberSaveable(labId, learner.storageEpoch, itemId) { mutableStateOf<String?>(null) }
     val recorded = item?.let { snapshot?.recordedByItem[it.id] }?.takeIf { labId != "spaced" || it.acceptedOrder > boundary }
-    val itemId = item?.id
     var explanationOpen by rememberSaveable(labId, learner.storageEpoch, index, itemId) { mutableStateOf(false) }
     var typedDraft by remember(labId, learner.storageEpoch, index, itemId) { mutableStateOf(false) }
     val labExit = V2LessonBackAction(
@@ -157,7 +163,7 @@ internal fun V2LabScreen(
             }
         },
     ) {
-        if (snapshot == null) {
+        if (snapshot == null || (visitIds == null && snapshot.items.isNotEmpty())) {
             Text("Preparing practice", modifier = Modifier.semantics { testTag = "v2-lab-preparing" })
             return@V2Scaffold
         }
@@ -167,22 +173,22 @@ internal fun V2LabScreen(
         }
         if (item == null) {
             Text(
-                if (labId == "spaced") "No app review items are due. Required unit reviews still apply." else "No closed-response items are available for the units you have reached. Nothing was marked complete.",
+                if (labId == "spaced") "Nothing is due for review right now." else "No questions of this kind yet for the units up to your current one.",
                 modifier = Modifier.semantics { testTag = "v2-lab-empty" },
             )
             return@V2Scaffold
         }
         Text(
-            "Item ${index + 1} of ${items.size}. Optional practice does not complete a required check.",
+            "Question ${index + 1} of ${items.size}",
             modifier = Modifier.semantics { heading(); testTag = "v2-lab-progress" },
         )
         Spacer(Modifier.height(8.dp))
         V2QuestionCue(item, "v2-lab-cue")
         V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })
         if (item.isTypedResponse()) {
-            V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
+            V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:${item.id}", recorded?.selected, !pending,
                 tag = "v2-lab-typed-${item.id}", onDraftChanged = { typedDraft = it }) { value -> onSubmit(item.id, value) }
-        } else labPresentedOptions(item, labId).forEach { option ->
+        } else labPresentedOptions(item, labId, visitSeed.toString(16)).forEach { option ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -214,6 +220,7 @@ internal fun V2LabScreen(
             selectedWrongOptionRationale(item, recorded.selected)?.let { rationale ->
                 V2LearnerText(rationale, Modifier.semantics { testTag = "v2-lab-rationale" })
             }
+            if (!recorded.correct && !item.isTypedResponse()) V2MistakeHelp(item, recorded.selected, tag = "v2-lab-mistake")
             val teaching = labExplanationSteps(pack, item)
             if (teaching.isNotEmpty()) {
                 V2SecondaryButton(

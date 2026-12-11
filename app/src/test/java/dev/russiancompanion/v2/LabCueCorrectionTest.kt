@@ -6,7 +6,9 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import dev.russiancompanion.data.local.LocalStore
 import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.V2App
+import dev.russiancompanion.v2.ui.V2UiWork
 import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.After
 import org.junit.runner.RunWith
@@ -16,6 +18,14 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk=[33])
 class LabCueCorrectionTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule val compose=createComposeRule()
     private val stores=mutableListOf<LocalStore>()
     @After fun close() { stores.forEach { it.close() } }
@@ -39,8 +49,12 @@ class LabCueCorrectionTest {
         val context:Context=ApplicationProvider.getApplicationContext()
         val store=LocalStore.openInMemory(context).also { stores+=it }
         store.v2SaveProfile(store.v2Profile().copy(onboardingCompleted=true,currentUnitNumber=n,startingPoint="RESUME_FROM_BOOK"))
-        val item=practiceQueue(p,store.v2LearnerView(),lab).first()
-        compose.setContent { V2App(store=store,pack=p,onRetryOpen={}) }
+        val candidates = practiceQueue(p, store.v2LearnerView(), lab)
+        val objectives = p.unit(n)!!.objectives.map { it.id }.toSet()
+        val item = candidates.first { it.objectiveId in objectives && it.promptLetterRole == "CUE" && !it.promptLetter.isNullOrBlank() }
+        val otherCandidates = candidates.filter { it.id != item.id }.map { it.id }.toSet()
+        val labPack = p.copy(items = p.items.filterNot { it.id in otherCandidates })
+        compose.setContent { V2App(store=store,pack=labPack,onRetryOpen={}) }
         compose.onNodeWithText("Practice").performClick()
         compose.onNodeWithText(title).performScrollTo().performClick()
         // assertTextEquals reads the Text semantics exposed to accessibility, not implementation state.

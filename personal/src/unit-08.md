@@ -1,0 +1,114 @@
+# Plurals, "there is", and shopping
+
+This lesson covers the nominative plural of nouns and adjectives, the spelling rule that shapes plural endings, the common irregular plurals, saying that something exists or is available with **есть**, and the phrases you need in a shop.
+
+## 1. The nominative plural of nouns
+
+| Singular ends in | Plural ending | Example |
+| --- | --- | --- |
+| consonant (m) | -ы | стол → столы' |
+| -й (m) | -и | музе'й → музе'и |
+| -ь (m or f) | -и | слова'рь → словари'; дверь → две'ри |
+| -а (f) | -ы | ко'мната → ко'мнаты |
+| -я (f) | -и | неде'ля → неде'ли |
+| -о (n) | -а | окно' → о'кна |
+| -е (n) | -я | мо'ре → моря' |
+| -ие (n) | -ия | зда'ние → зда'ния |
+
+These are common patterns. Some noun families and individual nouns take other endings, such as the forms in the next two sections.
+
+### The spelling rule changes ы to и
+
+After **г к х ж ш ч щ** you cannot write ы (the rule of seven from Unit 7). So:
+
+| Singular | Plural |
+| --- | --- |
+| кни'га | кни'ги |
+| уро'к | уро'ки |
+| нож (knife) | ножи' |
+| каранда'ш (pencil) | карандаши' |
+| врач (doctor) | врачи' |
+
+### Stress often moves in the plural
+
+Learn the plural stress with the word: стол → столы', окно' → о'кна, письмо' → пи'сьма, сестра' → сёстры, слова'рь → словари'.
+
+## 2. Plurals ending in stressed -а'
+
+Some masculine nouns take **-а'** (always stressed) instead of -ы:
+
+| Singular | Plural |
+| --- | --- |
+| дом | дома' |
+| го'род | города' |
+| глаз (eye) | глаза' |
+| по'езд (train) | поезда' |
+| а'дрес | адреса' |
+| учи'тель | учителя' |
+
+## 3. Irregular plurals to memorise
+
+| Singular | Plural | Meaning |
+| --- | --- | --- |
+| челове'к | лю'ди | person / people |
+| ребёнок | де'ти | child / children |
+| брат | бра'тья | brother / brothers |
+| друг | друзья' | friend / friends |
+| стул | сту'лья | chair / chairs |
+| мать | ма'тери | mother / mothers |
+| дочь | до'чери | daughter / daughters |
+| и'мя | имена' | name / names |
+| вре'мя | времена' | time / times |
+| сосе'д | сосе'ди | neighbour / neighbours |
+
+## 4. Plural adjectives and possessives
+
+In the plural there is **one ending for all genders**:
+
+| | Plural |
+| --- | --- |
+| hard | но'вые дома', но'вые кни'ги, но'вые о'кна |
+| soft / after к г х ж ш ч щ | си'ние, ру'сские, хоро'шие, больши'е |
+| possessives | мои', твои', на'ши, ва'ши |
+| this / that | э'ти, те |
+
+Э'ти ру'сские кни'ги о'чень интере'сные. These Russian books are very interesting.
+
+## 5. Saying something exists: есть
+
+**есть** means "there is / there are" or "is available". It doesn't change for number.
+
+- Здесь есть по'чта? Is there a post office here?
+- Да, есть. Yes, there is.
+- В э'том го'роде есть метро'. This city has a metro.
+- У вас есть хлеб? Do you have bread? (a shop question; the full "having" construction is in Unit 10)
+
+Use **есть** when the point is **whether** something exists. Leave it out when you are describing a thing you already know exists: У него' но'вая маши'на. He has a new car (the point is that it is new, not that a car exists).
+
+To say something **does not** exist you need the genitive case, which is Unit 9 and 10: Здесь нет по'чты.
+
+## 6. Shopping phrases
+
+| Russian | English |
+| --- | --- |
+| Ско'лько сто'ит? | How much does it cost? |
+| Ско'лько сто'ят? | How much do they cost? |
+| Да'йте, пожа'луйста, … | Please give me … |
+| Покажи'те, пожа'луйста, … | Please show me … |
+| Э'то всё. | That's all. |
+| Где ка'сса? | Where is the cash desk? |
+
+**Да'йте** and **Покажи'те** take the accusative: Да'йте, пожа'луйста, газе'ту. Покажи'те, пожа'луйста, э'ту кни'гу.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| plural of кни'га | кни'ги |
+| plural of окно' | о'кна |
+| plural of дом | дома' |
+| plural of челове'к | лю'ди |
+| plural of друг | друзья' |
+| "these new books" | э'ти но'вые кни'ги |
+| "Is there a metro here?" | Здесь есть метро'? |
+| "Please give me the newspaper." | Да'йте, пожа'луйста, газе'ту. |

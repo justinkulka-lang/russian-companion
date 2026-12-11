@@ -117,7 +117,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             } else {
                 // Two steps: a tap only selects; "Save answer" makes it final, so a slip of the finger is never graded.
                 val chosen = saved ?: drafts[index]
-                unitTestPresentedOptions(item, open.unitNumber).forEach { option ->
+                unitTestPresentedOptions(item, open.unitNumber, open.id).forEach { option ->
                     V2SecondaryButton(
                         when {
                             option == saved -> "Saved: $option"
@@ -168,6 +168,7 @@ private fun V2TestTypedAnswer(
 /** One row of the post-submit review: what was asked, exactly what was saved, the key, and the grade. */
 internal data class V2UnitTestReviewRow(
     val number: Int, val prompt: String, val saved: String?, val expected: String, val correct: Boolean, val latinHint: Boolean,
+    val options: List<String>,
 )
 
 internal fun unitTestReviewRows(pack: V2CurriculumPack, attempt: V2UnitTestAttempt): List<V2UnitTestReviewRow> =
@@ -178,7 +179,8 @@ internal fun unitTestReviewRows(pack: V2CurriculumPack, attempt: V2UnitTestAttem
         val cue = item.promptLetter?.takeIf { item.promptLetterRole == "CUE" }?.let { " $it" }.orEmpty()
         V2UnitTestReviewRow(index + 1, item.prompt + cue, saved,
             if (item.isTypedResponse()) item.typedAnswerKey?.acceptedAnswers?.firstOrNull() ?: item.answer else item.answer,
-            correct, !correct && saved != null && item.isTypedResponse() && responseHasLatinLetters(item, saved))
+            correct, !correct && saved != null && item.isTypedResponse() && responseHasLatinLetters(item, saved),
+            if (item.isTypedResponse()) emptyList() else unitTestPresentedOptions(item, attempt.unitNumber, attempt.id))
     }
 
 /** Every character of a saved typed answer, so a keyboard that sends something unexpected can be seen. */
@@ -191,6 +193,7 @@ private fun V2UnitTestReview(pack: V2CurriculumPack, attempt: V2UnitTestAttempt)
     unitTestReviewRows(pack, attempt).forEach { row ->
         val verdict = if (row.correct) "Correct" else "Wrong"
         V2LearnerText("${row.number}. ${row.prompt}", modifier = Modifier.semantics { testTag = "v2-review-prompt-${row.number}" })
+        row.options.forEach { V2LearnerText(it) }
         V2LearnerText("You saved: «${row.saved ?: "(no answer)"}» · Answer: «${row.expected}» · $verdict",
             modifier = Modifier.semantics { testTag = "v2-review-row-${row.number}" })
         if (!row.correct && row.saved != null && pack.item(attempt.itemIds[row.number - 1])?.isTypedResponse() == true) {
@@ -199,5 +202,9 @@ private fun V2UnitTestReview(pack: V2CurriculumPack, attempt: V2UnitTestAttempt)
         }
         if (row.latinHint) Text("Your answer contains Latin letters; switch to the Russian keyboard.",
             modifier = Modifier.semantics { testTag = "v2-review-latin-${row.number}" })
+        val reviewed = pack.item(attempt.itemIds[row.number - 1])
+        if (!row.correct && row.saved != null && !row.latinHint && reviewed != null) {
+            V2MistakeHelp(reviewed, row.saved, answerShown = true, tag = "v2-review-mistake-${row.number}")
+        }
     }
 }

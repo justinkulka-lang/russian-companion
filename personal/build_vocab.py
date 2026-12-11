@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Personal edition, Phase 4: build assets/vocab/words.tsv for the word trainer.
+
+Sources (no Penguin text is used):
+  1. Single words and short phrases already in the curriculum pack (LEXICAL examples with an English note).
+  2. The 1,000 bundled Shtooka recordings (frequency list), glossed from OpenRussian data
+     (Badestrand/russian-dictionary CSVs, CC BY-SA) and hand fixes in personal/src/vocab-glosses.tsv.
+Each word goes to the earliest unit whose pack content or lesson notes use it; frequency words no unit uses
+are spread across the 30 units by frequency rank, so every unit has a word list.
+
+Usage: python3 personal/build_vocab.py DICT_DIR
+"""
+import csv, json, re, sys, unicodedata, pathlib, collections
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "app/src/main/assets"
+STRESS = "́"
+
+def strip(s): return unicodedata.normalize("NFC", s).replace(STRESS, "").replace("'", "").lower().replace("ё", "е").strip()
+def stressed(s): return unicodedata.normalize("NFC", re.sub(r"([аеёиоуыэюяАЕЁИОУЫЭЮЯ])'", lambda m: m.group(1) + STRESS, s))
+
+BAD_NOTE = re.compile(r"Written stress mark|If the subject|^nye$|present tense$|^exists$|capital letter|in the past$|participle$|the named man", re.I)
+GRAMMAR_NOTE = re.compile(r"nominative|accusative|genitive|dative|instrumental|prepositional|plural|singular|past|tense|to one person|\(she\)|\(he\)")
+PROPER = {"александр", "москва", "англия", "борис"}
+VOWELS = "аеёиоуыэюя"
+# Keep distinct meanings for a recorded adverb and an inflected noun with different stress.
+STRESS_HOMOGRAPHS = {"дома"}
+# The corrected gloss also admits this word's earlier pack example. Keep its existing progress key.
+PACK_ID_OVERRIDES = {"ex-u27-passive-1": "ex-u27-stress-2"}
+
+
+def spelling(text):
+    return stressed(text).lower().strip()
+
+
+def word_key(text):
+    normalized = spelling(text)
+    bare = normalized.replace(STRESS, "")
+    return normalized if bare in STRESS_HOMOGRAPHS else bare
+
+
+def clip_key(text):
+    normalized = spelling(text)
+    return normalized.replace(STRESS, "") if sum(c in VOWELS for c in normalized) == 1 else normalized
+
+def gloss_from(raw):
+    senses = [p.strip() for p in re.split(r"[;,]", raw) if p.strip() and not re.search(r"[А-Яа-яЁёA-Za-z]*[А-Яа-яЁё]", p)]
+    out = []
+    for s in senses:
+        if len(out) == 3 or len(", ".join(out + [s])) > 30: break
+        out.append(s)
+    return ", ".join(out or senses[:1])
+
+def main(dict_dir):
+    pack = json.load(open(ASSETS / "content/v2-curriculum.json", encoding="utf-8"))
+    catalog = json.load(open(ASSETS / "content/bundled-content.json", encoding="utf-8"))
+    texts = {t["id"]: t["stressMarkedText"] for t in catalog["sourceTexts"]}
+    freq = [(a["id"], texts[a["sourceTextId"]]) for a in catalog["audioModels"]
+            if (ASSETS / a["localAudioReference"]).is_file()]
+    clip_text = {cid: stressed(text) for cid, text in freq}
+    clip_by_form = {clip_key(t): cid for cid, t in freq}
+    for cid, text in freq:
+        key = word_key(text)
+        if key == spelling(text).replace(STRESS, ""):
+            clip_by_form.setdefault(key, cid)
+
+    dic = {}
+    for name in ["nouns", "verbs", "adjectives", "others"]:
+        for r in csv.DictReader(open(pathlib.Path(dict_dir) / f"{name}.csv", encoding="utf-8"), delimiter="\t"):
+            if r["translations_en"].strip():
+                dic.setdefault(strip(r["bare"]), r["translations_en"])
+    fixes = {}
+    fix_path = ROOT / "personal/src/vocab-glosses.tsv"
+    if fix_path.exists():
+        for line in fix_path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                ru, en = line.split("\t")
+                fixes[word_key(ru)] = en.strip()
+
+    # Where each unit uses words: pack examples/items plus lesson notes.
+    unit_tokens = collections.defaultdict(set)
+    tok = re.compile(r"[А-Яа-яЁё́'-]+")
+    def unit_of(ident, objective=""):
+        m = re.match(r"(?:ex-|)u(\d+)-", ident) or re.match(r"obj-u(\d+)-", objective or "")
+        return int(m.group(1)) if m else None
+    for e in pack["examples"]:
+        u = unit_of(e["id"], e.get("objectiveId"))
+        if u: unit_tokens[u].update(strip(t) for t in tok.findall(e["display"]))
+    for it in pack["items"]:
+        u = unit_of(it["id"], it.get("objectiveId"))
+        if u: unit_tokens[u].update(strip(t) for t in tok.findall(it["prompt"] + " " + it["answer"] + " " + " ".join(it["options"])))
+    for u in range(1, 31):
+        p = ROOT / f"personal/src/unit-{u:02d}.md"
+        if p.exists(): unit_tokens[u].update(strip(t) for t in tok.findall(p.read_text(encoding="utf-8")))
+    def first_unit(form):
+        parts = form.split()
+        for u in range(1, 31):
+            if all(p in unit_tokens[u] for p in parts): return u
+        return None
+
+    rows, seen = [], set()
+    for e in pack["examples"]:
+        if e["kind"] != "LEXICAL": continue
+        disp, note = e["display"].strip(), (e.get("note") or "").strip()
+        if not note or len(note) > 40 or len(disp.split()) > 3 or re.search(r"[.!?…]", disp): continue
+        if re.search(r"[A-Za-z]", disp) or not re.search(r"[А-Яа-яЁё]", disp): continue
+        note = note.rstrip(".").strip()
+        if re.search(r"[А-Яа-яЁё]", note) or BAD_NOTE.search(note): note = ""
+        if len(disp.split()) == 1 and len(note) > 1 and note[0].isupper() and note[1].islower() and not re.match(r"(I|I'm|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|England|USSR|USA)\b", note): note = note[0].lower() + note[1:]
+        u = unit_of(e["id"], e.get("objectiveId"))
+        key = word_key(disp)
+        lookup = strip(disp)
+        if not u or key in seen: continue
+        if key in fixes:
+            note = fixes[key]
+        if len(disp.split()) == 1:
+            # A single word must be a dictionary headword, or carry a note that names its grammatical form.
+            if key not in fixes:
+                if lookup not in dic and not GRAMMAR_NOTE.search(note): continue
+                if lookup in dic and not note: note = gloss_from(dic[lookup])
+            if disp[:1].isupper() and not re.match(r"[А-ЯЁ][а-яё\u0301]*$", disp) is None and lookup not in PROPER: disp = disp[:1].lower() + disp[1:]
+        if not note: continue
+        seen.add(key)
+        row_id = PACK_ID_OVERRIDES.get(e["id"], e["id"])
+        clip = clip_by_form.get(clip_key(disp), "")
+        recorded = clip_text.get(clip, "")
+        if STRESS not in disp and STRESS in recorded:
+            disp = recorded[:1].upper() + recorded[1:] if disp[:1].isupper() else recorded
+        rows.append([f"p-{row_id}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip])
+
+    leftover = []
+    for rank, (cid, text) in enumerate(freq):
+        key = word_key(text)
+        if key in seen: continue
+        lookup = strip(text)
+        en = fixes.get(key) or (gloss_from(dic[lookup]) if lookup in dic else None)
+        if not en:
+            print("NO GLOSS:", text, file=sys.stderr); continue
+        seen.add(key)
+        u = first_unit(key)
+        row = [f"f-{cid}", u, stressed(text), en, cid]
+        if u is None: leftover.append((rank, row))
+        rows.append(row)
+    leftover.sort()
+    per = -(-len(leftover) // 30)
+    for i, (_, row) in enumerate(leftover):
+        row[1] = 1 + i // per
+
+    rows.sort(key=lambda r: (r[1], r[0].startswith("f-")))
+    out = ASSETS / "vocab/words.tsv"
+    out.parent.mkdir(exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# id\tunit\trussian\tenglish\tclip. Built by personal/build_vocab.py; edit sources, not this file.\n")
+        for r in rows: f.write("\t".join(str(c) for c in r) + "\n")
+    c = collections.Counter(r[1] for r in rows)
+    print(len(rows), "words;", sum(1 for r in rows if r[4]), "with recordings;", "per unit:", [c[u] for u in range(1, 31)])
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "/home/user/dict")

@@ -1,0 +1,90 @@
+# Conditionals, obligation, and verb prefixes
+
+This lesson covers "would" and "if", the ways to say "must" and "should", and how prefixes change a verb's meaning or make it perfective.
+
+## 1. Real conditions: е'сли + future
+
+For a real future condition, each clause often uses a future form. The time and the intended result determine the form in context.
+
+- Е'сли бу'дет дождь, мы оста'немся до'ма. If it rains, we'll stay home.
+- Е'сли ты позвони'шь, я приду'. If you call, I'll come.
+
+## 2. The conditional: бы + past tense
+
+For hypothetical or polite "would", use the **past tense** form of the verb plus the particle **бы**. There is no separate tense, so the same form covers present, past and future meanings.
+
+| Russian | English |
+| --- | --- |
+| Я бы купи'л э'ту маши'ну. | I would buy this car. |
+| Она' бы пришла'. | She would come / would have come. |
+| Мы бы пое'хали в Москву'. | We would go to Moscow. |
+
+The verb agrees with the subject in gender and number, as in any past tense: я бы хоте'л (a man), я бы хоте'ла (a woman).
+
+### Unreal conditions: е'сли бы … бы
+
+**бы** appears in both halves:
+
+- Е'сли бы у меня' бы'ли де'ньги, я бы купи'л дом. If I had money, I would buy a house.
+- Е'сли бы ты позвони'л, я бы пришёл. If you had called, I would have come.
+
+Context decides whether it's present ("if I had") or past ("if I had had").
+
+### Polite requests and wishes
+
+- Я бы хоте'л… / Я бы хоте'ла… I would like…
+- Не могли' бы вы мне помо'чь? Could you possibly help me?
+- Вам бы отдохну'ть. You ought to rest.
+
+## 3. Obligation: "must", "have to", "should"
+
+| Form | Use | Example |
+| --- | --- | --- |
+| до'лжен (m), должна' (f), должно' (n), должны' (pl) + infinitive | must, be supposed to; agrees with the subject | Я до'лжен рабо'тать. Она' должна' позвони'ть. |
+| на'до / ну'жно + dative | have to, need to (impersonal) | Мне на'до рабо'тать. |
+| сле'дует + dative | should (formal) | Вам сле'дует отдохну'ть. |
+
+Past and future of до'лжен add быть: Я до'лжен был позвони'ть. I was supposed to call. Она' должна' бу'дет уе'хать. She will have to leave.
+
+### до'лжен can also mean "should be, probably is"
+
+- По'езд до'лжен прийти' в пять. The train should arrive at five (it's expected).
+- Он до'лжен быть до'ма. He must be home (probably).
+
+Context tells you whether it's duty or expectation.
+
+## 4. Prefixes on verbs
+
+A prefix often makes a verb **perfective**. Some prefix combinations also change the meaning.
+
+### Prefix only makes it perfective
+
+| Imperfective | Perfective |
+| --- | --- |
+| писа'ть | написа'ть |
+| чита'ть | прочита'ть |
+| де'лать | сде'лать |
+| звони'ть | позвони'ть |
+
+### Prefix changes the meaning too
+
+| Prefix | Meaning | Example |
+| --- | --- | --- |
+| пере- | re-, over | переписа'ть — rewrite, copy out |
+| вы- | out | вы'писать — write out |
+| за- | start; drop in | запе'ть — start singing |
+| по- | a little, for a while | поговори'ть — have a chat |
+| при- | arrive, attach | приписа'ть — add (in writing) |
+
+A new meaning often has its own imperfective, commonly with **-ыва- / -ива-**: переписа'ть → перепи'сывать (rewrite).
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| "I would like (a woman)" | Я бы хоте'ла |
+| "If I had time, I would read." | Е'сли бы у меня' бы'ло вре'мя, я бы чита'л. |
+| "She must work." | Она' должна' рабо'тать. |
+| "I was supposed to call." (man) | Я до'лжен был позвони'ть. |
+| "Could you help me?" | Не могли' бы вы мне помо'чь? |
+| Is переписа'ть the partner of писа'ть? | No, it means "rewrite" |

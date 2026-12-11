@@ -17,13 +17,13 @@ internal object V2CompletionEvidence {
                 historicalReviewCompletionCurrent(pack, unit, learner)
         }
         val verified = linkedSetOf<Int>()
-        // Fixed point also fails closed for unknown or cyclic prerequisite claims.
+        // Open study allows gaps. Recheck any earlier completion the learner actually claims.
         var changed: Boolean
         do {
             changed = false
             eligible.forEach { unit ->
                 if (unit.number !in verified && unit.prerequisiteUnitNumbers.all { prerequisite ->
-                        prerequisite in verified || explicitlySkippedPrerequisite(prerequisite, learner)
+                        prerequisite in verified || (pack.unit(prerequisite) != null && prerequisite !in learner.completedUnitNumbers)
                     }) {
                     verified += unit.number
                     changed = true
@@ -47,7 +47,14 @@ private fun explicitlySkippedPrerequisite(number: Int, learner: V2LearnerView): 
         V2StartingPoint.NEW_TO_CYRILLIC -> false
     }
 
-internal fun unmetCurrentPrerequisites(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<Int> {
+/**
+ * Personal edition (owner decision 12/11/2026): units never lock. Every openable unit can be studied in any order,
+ * so no prerequisite is ever reported as unmet. [strictUnmetPrerequisites] keeps the old rule for reference.
+ */
+@Suppress("UNUSED_PARAMETER")
+internal fun unmetCurrentPrerequisites(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<Int> = emptyList()
+
+internal fun strictUnmetPrerequisites(pack: V2CurriculumPack, unit: V2Unit, learner: V2LearnerView): List<Int> {
     val current = currentCompletedUnitNumbers(pack, learner)
     return unit.prerequisiteUnitNumbers.filter { it !in current && !explicitlySkippedPrerequisite(it, learner) }
 }

@@ -1,0 +1,87 @@
+# Handwriting and pronunciation rules
+
+This lesson covers Russian cursive and the pronunciation rules that make spoken Russian differ from its spelling. Your book's handwriting charts and audio are the best models for both.
+
+## 1. Handwriting: what changes from print
+
+Russians write in a joined cursive. A few letters look very different from print. Watch for these:
+
+| Print | Handwritten form looks like | Note |
+| --- | --- | --- |
+| д | a "g" with a loop below | |
+| т | an "m" | A bar above is an optional way to distinguish it from ш. |
+| и | a "u" | |
+| п | an "n" | |
+| ш | a "w"-like "ш" with three strokes | Sometimes underlined to tell it from т |
+| л, м | start with a small hook at the bottom left | Include the hook in the standard school cursive model. |
+| б | a "6"-like shape | |
+| г | a rounded "z"-like stroke in lowercase | |
+
+Practise by copying the cursive chart in your book one letter at a time, then joining short words: мама, дом, там, тут, шум.
+
+## 2. Vowel reduction: unstressed о and е
+
+Only the stressed vowel is said fully. Unstressed vowels weaken.
+
+| Spelling | Unstressed sound | Example | Said |
+| --- | --- | --- | --- |
+| о | like "a" | окно' (window) | [akno] |
+| о | like a weak "uh" farther from stress | хорошо' (well; okay) | [khərashó] |
+| а | like a weak "uh" far from stress | каранда'ш (pencil) | [kərandásh] |
+| е, я | often "i"-like after a soft consonant or "y" | сестра' (sister), язы'к (language) | [sistrá], [yizýk] |
+
+This is why you must learn each word with its stress: молоко' (milk) is said [məlakó].
+
+## 3. Devoicing at the end of a word
+
+Voiced obstruents such as б, в and д typically become voiceless before a pause at the end of a word. Sonorants such as м and н remain voiced.
+
+| Voiced | Voiceless | Example | Said |
+| --- | --- | --- | --- |
+| б | п | хлеб (bread) | [khlyep] |
+| в | ф | Ивано'в | [ivanóf] |
+| г | к | друг (friend) | [druk] |
+| д | т | год (year) | [got] |
+| ж | ш | нож (knife) | [nosh] |
+| з | с | раз (once) | [ras] |
+
+## 4. Assimilation inside a word
+
+In a cluster of obstruents, the last usually determines voicing. Sonorants and в normally do not make a preceding voiceless consonant voiced.
+
+- в before a voiceless consonant becomes ф: всё [fsyo], вчера' [fchirá]
+- a voiceless consonant before a voiced one becomes voiced: сде'лать [zdyélat'], вокза'л [vagzál]
+
+## 5. Soft and hard consonants
+
+Most consonants have hard and soft versions. The letters **я, е, ё, ю, и, ь** often signal softness. Some loanwords have a hard consonant before е.
+
+| Hard | Soft |
+| --- | --- |
+| мат | мать |
+| брат | брать |
+| нос | нёс |
+
+Three consonants are **always hard**: **ж, ш, ц**. So жи and ши are said [zhy], [shy], whatever the spelling.
+
+Three are **always soft**: **ч, щ, й**.
+
+## 6. Special spellings
+
+| Spelling | Said | Example |
+| --- | --- | --- |
+| -ого, -его in adjective and pronoun endings | г sounds like в; unstressed vowels reduce | его' [yivó]; сего'дня [sivódnya] has the same г → в exception |
+| что | [shto] | что |
+| конечно (of course) | [kanyéshna] | коне'чно |
+| -тся, -ться | [-tsa] | улыба'ется [ulybáyetsa] |
+
+## Quick self-test
+
+| Word | How is it said? |
+| --- | --- |
+| хлеб | final б sounds like п |
+| год | final д sounds like т |
+| окно' | first о sounds like "a" |
+| всё | в sounds like ф |
+| его' | г sounds like в |
+| что | sounds like "shto" |

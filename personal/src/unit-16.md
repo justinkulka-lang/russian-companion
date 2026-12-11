@@ -1,0 +1,97 @@
+# The instrumental case
+
+This lesson covers the instrumental case: its forms in the singular and plural, adjective agreement, and its main uses: "with", "by means of", professions and roles, and the prepositions that require it.
+
+## 1. Forms
+
+### Nouns, singular
+
+| Nominative | Instrumental | Rule |
+| --- | --- | --- |
+| брат | бра'том | m. consonant: -ом |
+| учи'тель | учи'телем | m. -ь: -ем |
+| музе'й | музе'ем | -й: -ем |
+| окно' | окно'м | n. -о: -ом |
+| мо'ре | мо'рем | n. -е: -ем |
+| ма'ма | ма'мой | f. -а: -ой |
+| неде'ля | неде'лей | f. -я: -ей |
+| дверь | две'рью | f. -ь: -ью |
+
+Spelling rule of five: after ж ш ч щ ц, unstressed -ом/-ой become -ем/-ей: с му'жем, с у'лицей. Stressed stays: ножо'м, с отцо'м.
+
+### Nouns, plural
+
+The regular plural endings are **-ами / -ями**: с бра'тьями, с кни'гами. Learn с друзья'ми, с людьми' and с детьми' separately.
+
+### Pronouns
+
+| я | ты | он, оно' | она' | мы | вы | они' |
+| --- | --- | --- | --- | --- | --- | --- |
+| мной | тобо'й | им (с ним) | ею / ей (с не'ю / с ней) | на'ми | ва'ми | и'ми (с ни'ми) |
+
+### Adjectives
+
+| | Instrumental |
+| --- | --- |
+| masculine / neuter | -ым / -им: но'вым, си'ним, хоро'шим |
+| feminine | -ой / -ей: но'вой, си'ней, хоро'шей |
+| plural | -ыми / -ими: но'выми, си'ними |
+| my / our | мои'м / мое'й / мои'ми; на'шим / на'шей / на'шими |
+| this | э'тим / э'той / э'тими |
+
+## 2. Uses
+
+### "With" = together with: с + instrumental
+
+- Я пью чай с молоко'м. I drink tea with milk.
+- Мы говори'ли с но'вым студе'нтом. We talked with the new student.
+- мы с бра'том = my brother and I (literally "we with brother")
+
+### "By means of": instrumental alone, no preposition
+
+- Я пишу' ру'чкой. I write with a pen.
+- Он е'дет по'ездом. He's travelling by train.
+- Мы еди'м ло'жкой. We eat with a spoon.
+
+Don't use с for an instrument: **ру'чкой**, not с ру'чкой.
+
+### Roles and professions with быть, рабо'тать, стать
+
+| Verb | Example |
+| --- | --- |
+| рабо'тать — work as | Она' рабо'тает врачо'м. She works as a doctor. |
+| быть (past and future) | Он был студе'нтом. He was a student. The instrumental is a common choice for a role or status. |
+| стать — become | Я хочу' стать учи'телем. I want to become a teacher. |
+| занима'ться — be busy with, study | Я занима'юсь спо'ртом. I do sport. |
+| интересова'ться — be interested in | Он интересу'ется исто'рией. He's interested in history. |
+
+In the present, "be" is not said, so the noun stays nominative: Он студе'нт.
+
+### Prepositions of place with the instrumental
+
+| Preposition | Meaning | Example |
+| --- | --- | --- |
+| над | above | над столо'м |
+| под | under | под столо'м |
+| пе'ред | in front of; before | пе'ред до'мом |
+| за | behind | за до'мом |
+| ме'жду | between | ме'жду до'мом и па'рком |
+| ря'дом с | next to | ря'дом с шко'лой |
+
+**под** and **за** take the **accusative** for a destination and the **instrumental** for location: Я положи'л кни'гу под стол. Кни'га лежи'т под столо'м.
+
+### Time expressions
+
+Parts of the day and seasons use the instrumental: у'тром (in the morning), днём, ве'чером, но'чью; весно'й, ле'том, о'сенью, зимо'й.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| "tea with sugar" | чай с са'харом |
+| "I write with a pencil." | Я пишу' карандашо'м. |
+| "She works as a teacher." | Она' рабо'тает учи'телем. |
+| "with my friends" | с мои'ми друзья'ми |
+| "under the table" | под столо'м |
+| "in the evening" | ве'чером |
+| "with him" | с ним |

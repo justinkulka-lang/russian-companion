@@ -113,7 +113,7 @@ internal fun unitAssignmentChecklist(pack: V2CurriculumPack, unit: V2Unit, learn
     if (dueSpacedItems > 0) {
         entries += V2AssignmentEntry("spaced-due", V2AssignmentKind.REVIEW_DUE,
             "Review due: $dueSpacedItems ${if (dueSpacedItems == 1) "item" else "items"} in Due review",
-            V2AssignmentStatus.TODO, "Optional practice; it does not replace required unit review.")
+            V2AssignmentStatus.TODO, "Open Practice, then Due review.")
     }
     return entries
 }
