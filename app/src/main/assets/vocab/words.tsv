@@ -190,14 +190,14 @@ f-rus-b97a67c8	4	учи́ть	learn, teach	rus-b97a67c8
 f-rus-a6e68992	4	гото́вить	cook, prepare	rus-a6e68992
 p-ex-u5-q-kto	5	кто	who	rus-2833e7bf
 p-ex-u5-q-chto	5	что	what	rus-bade482d
-p-ex-u5-q-kogda	5	когда	when	rus-fc8518f0
-p-ex-u5-q-pochemu	5	почему	why	rus-7f304c1c
+p-ex-u5-q-kogda	5	когда́	when	rus-fc8518f0
+p-ex-u5-q-pochemu	5	почему́	why	rus-7f304c1c
 p-ex-u5-q-kak	5	как	how	rus-b00d753d
 p-ex-u5-q-gde	5	где	where (at what place)	rus-2aaba201
-p-ex-u5-q-kuda	5	куда	where to	rus-66442595
-p-ex-u5-q-otkuda	5	откуда	where from	rus-d1829044
+p-ex-u5-q-kuda	5	куда́	where to	rus-66442595
+p-ex-u5-q-otkuda	5	отку́да	where from	rus-d1829044
 p-ex-u5-q-skolko	5	сколько	how much, how many	
-p-ex-u5-q-kakoy	5	какой	which; what kind of	rus-d5e13cae
+p-ex-u5-q-kakoy	5	како́й	which; what kind of	rus-d5e13cae
 p-ex-u5-prep-o-knige	5	О книге	About the book	
 p-ex-u5-prep-o-pisme	5	О письме	About the letter	
 p-ex-u5-prep-o-sade	5	О саде	About the garden	
@@ -297,9 +297,9 @@ p-ex-u7-endings-4	7	синяя книга	the dark blue book
 p-ex-u7-endings-5	7	синее письмо	the dark blue letter	
 p-ex-u7-endings-6	7	синие книги	the dark blue books	
 p-ex-u7-spelling-0	7	хорошее письмо	good letter	
-p-ex-u7-adverb-0	7	быстро	quickly	rus-c9110d71
-p-ex-u7-adverb-1	7	хорошо	well	rus-468a4b0d
-p-ex-u7-adverb-2	7	прекрасно	wonderfully	rus-700c5a69
+p-ex-u7-adverb-0	7	бы́стро	quickly	rus-c9110d71
+p-ex-u7-adverb-1	7	хорошо́	well	rus-468a4b0d
+p-ex-u7-adverb-2	7	прекра́сно	wonderfully	rus-700c5a69
 p-ex-u7-adverb-pairs-0	7	быстрый	fast, quick, rapid	
 p-ex-u7-adverb-pairs-1	7	творческий	creative	
 f-rus-26117270	7	э́тот	this	rus-26117270
@@ -711,12 +711,12 @@ f-rus-311037c1	15	стра́нно	it is strange	rus-311037c1
 f-rus-2dacc217	15	открыва́ть	open (imperfective)	rus-2dacc217
 p-ex-u16-inst-prep-0	16	над	over	rus-e595842a
 p-ex-u16-inst-prep-1	16	под	under	
-p-ex-u16-inst-prep-2	16	перед	before	rus-9f67b698
-p-ex-u16-inst-prep-3	16	между	between	rus-e3b3eaa7
+p-ex-u16-inst-prep-2	16	пе́ред	before	rus-9f67b698
+p-ex-u16-inst-prep-3	16	ме́жду	between	rus-e3b3eaa7
 p-ex-u16-complements-0	16	стать	to become	rus-f5c42b28
-p-ex-u16-complements-1	16	остаться	remain	rus-4f577eac
-p-ex-u16-complements-2	16	казаться	appear to be	rus-40536522
-p-ex-u16-complements-3	16	оказаться	turn out to be	rus-33ecb33a
+p-ex-u16-complements-1	16	оста́ться	remain	rus-4f577eac
+p-ex-u16-complements-2	16	каза́ться	appear to be	rus-40536522
+p-ex-u16-complements-3	16	оказа́ться	turn out to be	rus-33ecb33a
 f-rus-8d58f883	16	за	behind; for	rus-8d58f883
 f-rus-1b4012f1	16	у́тром	in the morning	rus-1b4012f1
 f-rus-dce78217	16	ря́дом	near, next to, side by side	rus-dce78217
@@ -839,7 +839,7 @@ f-rus-496c3587	18	просну́ться	wake up, awake	rus-496c3587
 f-rus-378e3849	18	гора́здо	much, far, by far	rus-378e3849
 p-ex-u19-prefix-caution-0	19	отговорить	to dissuade	
 p-ex-u19-prefix-caution-1	19	договориться	to agree	
-p-ex-u19-prefix-caution-2	19	написать	to write	rus-df635a39
+p-ex-u19-prefix-caution-2	19	написа́ть	to write	rus-df635a39
 p-ex-u19-conditional-0	19	я спал бы	I would sleep (a male speaker)	
 p-ex-u19-conditional-1	19	я спала́ бы	I would sleep (a female speaker)	
 p-ex-u19-conditional-2	19	я бы поспа́л	I would sleep for a while (male)	
@@ -924,10 +924,10 @@ f-rus-1fe3c895	20	води́ть	lead on foot regularly; drive	rus-1fe3c895
 f-rus-f1834506	20	бе́гать	run (regularly or around)	rus-f1834506
 f-rus-e9b53805	20	мяч	ball	rus-e9b53805
 p-ex-u21-object-reference-0	21	Я люблю́ себя́	I love myself	
-p-ex-u21-purpose-0	21	чтобы	so that	rus-391b45cc
-p-ex-u21-purpose-1	21	если	if	rus-ef4bc913
-p-ex-u21-purpose-2	21	потому что	because	rus-e665f1ee
-p-ex-u21-purpose-3	21	хотя	although	rus-510fbd19
+p-ex-u21-purpose-0	21	что́бы	so that	rus-391b45cc
+p-ex-u21-purpose-1	21	е́сли	if	rus-ef4bc913
+p-ex-u21-purpose-2	21	потому́ что	because	rus-e665f1ee
+p-ex-u21-purpose-3	21	хотя́	although	rus-510fbd19
 f-rus-ea0055df	21	так	so, thus, like this	rus-ea0055df
 f-rus-33072f52	21	никогда́	never	rus-33072f52
 f-rus-5ad852aa	21	потому́	for that reason; because of that	rus-5ad852aa

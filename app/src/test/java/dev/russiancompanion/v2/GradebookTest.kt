@@ -41,6 +41,7 @@ class GradebookTest {
             val view = s.v2LearnerView()
             val book = gradebook(f, view)
             assertEquals(listOf(1, 2, 3, 4), book.map { it.unitNumber })
+            assertEquals(book, gradebook(f, view.copy(currentUnitNumber = 1)))
             val attempts = view.governedAttempts!!.filter { it.acceptedOrder > 0 }
             for (unit in book) for (o in unit.objectives) {
                 val own = attempts.filter { it.objectiveId == o.objectiveId && it.unitNumber == unit.unitNumber }

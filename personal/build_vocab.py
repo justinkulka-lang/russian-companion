@@ -57,6 +57,7 @@ def main(dict_dir):
     texts = {t["id"]: t["stressMarkedText"] for t in catalog["sourceTexts"]}
     freq = [(a["id"], texts[a["sourceTextId"]]) for a in catalog["audioModels"]
             if (ASSETS / a["localAudioReference"]).is_file()]
+    clip_text = {cid: stressed(text) for cid, text in freq}
     clip_by_form = {clip_key(t): cid for cid, t in freq}
     for cid, text in freq:
         key = word_key(text)
@@ -121,7 +122,11 @@ def main(dict_dir):
         if not note: continue
         seen.add(key)
         row_id = PACK_ID_OVERRIDES.get(e["id"], e["id"])
-        rows.append([f"p-{row_id}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip_by_form.get(clip_key(disp), "")])
+        clip = clip_by_form.get(clip_key(disp), "")
+        recorded = clip_text.get(clip, "")
+        if STRESS not in disp and STRESS in recorded:
+            disp = recorded[:1].upper() + recorded[1:] if disp[:1].isupper() else recorded
+        rows.append([f"p-{row_id}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip])
 
     leftover = []
     for rank, (cid, text) in enumerate(freq):
