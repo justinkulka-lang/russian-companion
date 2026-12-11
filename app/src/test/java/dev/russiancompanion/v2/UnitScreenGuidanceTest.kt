@@ -94,8 +94,7 @@ class UnitScreenGuidanceTest {
             assertEquals(V2UnitState.CURRENT, unitState(pack, pack.unit(5)!!, learner))
             for (n in 1..4) assertNotEquals(V2UnitState.COMPLETED, unitState(pack, pack.unit(n)!!, learner))
             assertTrue(currentCompletedUnitNumbers(pack, learner).isEmpty())
-            // Personal edition (12/11/2026): no unit is ever locked; later units open as Available.
-            for (n in 6..30) assertEquals(V2UnitState.AVAILABLE, unitState(pack, pack.unit(n)!!, learner))
+            assertEquals(V2UnitState.LOCKED, unitState(pack, pack.unit(6)!!, learner))
         }
     }
 }

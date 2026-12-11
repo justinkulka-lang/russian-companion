@@ -406,8 +406,8 @@ internal fun ordinaryUnitRequirements(
 }
 
 internal fun visibleReferences(pack: V2CurriculumPack, learner: V2LearnerView): List<V2ReferenceEntry> {
-    // Personal edition (12/11/2026): the whole grammar reference is open from day one.
-    return pack.references
+    val reached = (currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber).maxOrNull() ?: 1
+    return pack.references.filter { it.introducedInUnit <= reached }
 }
 
 internal fun searchReferences(entries: List<V2ReferenceEntry>, query: String): List<V2ReferenceEntry> {

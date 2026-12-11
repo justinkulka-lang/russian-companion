@@ -23,10 +23,10 @@ import java.text.Normalizer
 private const val RULES_PATH = "feedback/objective-rules.tsv"
 
 // Cyrillic letters by code point: the source guard keeps Cyrillic out of app source.
-private const val YO = 'ё'
-private const val IE = 'е'
-private const val SOFT_SIGN = 'ь'
-private const val HARD_SIGN = 'ъ'
+private val YO: Char = 0x0451.toChar()
+private val IE: Char = 0x0435.toChar()
+private val SOFT_SIGN: Char = 0x044C.toChar()
+private val HARD_SIGN: Char = 0x044A.toChar()
 
 private object ObjectiveRules {
     @Volatile private var cache: Map<String, String>? = null
@@ -88,7 +88,7 @@ internal fun typedMistakeDiagnosis(response: String, accepted: List<String>, ans
     return when (distance(mine, key)) {
         1 -> "Very close: one letter is wrong, missing or extra."
         2 -> "Close: two letters are off. Compare your spelling letter by letter."
-        else -> "This is a different word or form from the one the question asks for."
+        else -> "This is a different word or form from the one needed here."
     }
 }
 

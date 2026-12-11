@@ -538,10 +538,7 @@ internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId
     spacedIds: List<String>? = null, nowEpochMillis: Long = System.currentTimeMillis()): List<V2CheckItem> {
     if (pack.schemaVersion != 1) return emptyList()
     if (labId in setOf("pronunciation", "handwriting")) return emptyList()
-    // Personal edition (12/11/2026): practice covers every unit up to the furthest one you have bookmarked or finished,
-    // with no gaps, so moving the current-unit bookmark in Settings chooses the practice range.
-    val furthest = (currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber).maxOrNull() ?: 1
-    val reached = (1..furthest).toSet()
+    val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
     if (labId == "spaced") {
         val records = if (spacedIds == null) dueSpacedReviews(pack, learner.spacedReviews, reached, nowEpochMillis)
             else spacedIds.distinct().mapNotNull { id -> learner.spacedReviews.singleOrNull { it.itemId == id } }

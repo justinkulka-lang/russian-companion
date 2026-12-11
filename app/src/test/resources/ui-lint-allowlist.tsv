@@ -378,7 +378,7 @@ v2/ui/V2WordTrainer.kt	v2-words-finish	Compose test tag (Modifier.testTag / tag 
 v2/ui/V2WordTrainer.kt	v2-words-play	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-russian	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-next	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2WordTrainer.kt	v2-words-option-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	v2-words-option-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-english	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-typed	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-check	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -386,14 +386,14 @@ v2/ui/V2WordTrainer.kt	word_trainer	SharedPreferences file name; not shown
 v2/ui/V2Screens.kt	v2-open-unit-words	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-open-words	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2StudyPlan.kt	v2-study-plan	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2StudyPlan.kt	v2-study-step-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2StudyPlan.kt	v2-study-step-$index	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2StudyPlan.kt	v2-study-now	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2StudyPlan.kt	study_plan	SharedPreferences file name; not shown
 v2/ui/V2StudyPlan.kt	lessons_read	SharedPreferences key; not shown
 v2/ui/V2Assessments.kt	v2-quiz-cue	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	v2-quiz-prompt	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	v2-quiz-play	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2Assessments.kt	v2-quiz-option-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	v2-quiz-option-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	v2-quiz-next	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	v2-placement-intro	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	v2-placement-start	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -405,6 +405,7 @@ v2/ui/V2Assessments.kt	v2-mock-result	Compose test tag (Modifier.testTag / tag p
 v2/ui/V2Assessments.kt	v2-mock-done	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	practice_tests	SharedPreferences file name; not shown
 v2/ui/V2Assessments.kt	a1_scores	SharedPreferences key; not shown
-v2/ui/V2Assessments.kt	;	separator of stored practice-test results; not shown
 v2/ui/V2Screens.kt	v2-open-mock-test	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-open-placement	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	today-study	record, route, schema or rule identifier; not shown
+v2/ui/V2Screens.kt	v2-readiness	Compose test tag (Modifier.testTag / tag parameter); not shown

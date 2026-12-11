@@ -149,7 +149,7 @@ private fun pickOthers(word: VocabWord, pool: List<VocabWord>, random: Random, l
     return source.filter { it != label(word) && plainWord(it) != plainWord(label(word)) }.distinct().take(3)
 }
 
-/** Stress marks, case, ё/е and spacing do not count when a word is spelled. */
+/** Stress marks, case, yo/ye and spacing do not count when a word is spelled. */
 internal fun plainWord(value: String): String =
     lenientTypedForm(Normalizer.normalize(value, Normalizer.Form.NFC)).trim().replace(Regex("\\s+"), " ")
 
