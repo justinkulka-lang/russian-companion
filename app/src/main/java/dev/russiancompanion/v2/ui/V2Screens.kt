@@ -263,9 +263,27 @@ internal fun V2TodayScreen(
     onContinue: (V2ContinueTarget) -> Unit,
     onSavedWork: () -> Unit,
     onSetUnitTarget: (Int, Long?) -> Unit = { _, _ -> },
+    onStudy: (StudyStepKind) -> Unit = { if (it == StudyStepKind.UNIT_WORK) onContinue(target) },
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val plan = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute) {
+        val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
+        val words = wordsInScope(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber, learner.currentUnitNumber)
+        val counts = wordCounts(words, WordProgressStore(context).all(), java.time.LocalDate.now().toEpochDay())
+        studyPlan(StudyInputs(
+            unitNumber = learner.currentUnitNumber,
+            lessonRead = learner.currentUnitNumber in LessonReadStore(context).read(),
+            hasLesson = learner.currentUnitNumber in 1..30,
+            dueReviews = dueSpacedReviews(pack, learner.spacedReviews, reached, minute * 60_000).size,
+            wordsDue = counts.due,
+            wordsNew = counts.fresh,
+            unitWorkTitle = target.title.takeUnless { target.unavailable },
+            unitWorkReason = target.reason,
+            openMistakeTopics = mistakeLog(pack, learner).count { !it.fixedSince },
+        ))
+    }
     val checklist = rememberGoverned(pack, learner, label = "today-checklist", refreshKey = minute) {
         unit?.let { current ->
             val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
@@ -303,7 +321,7 @@ internal fun V2TodayScreen(
         footer = {
             androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
                 V2PrimaryButton(
-                    text = if (target.unavailable) "Unavailable" else "Continue",
+                    text = if (target.unavailable) "Unavailable" else "Continue unit work",
                     onClick = { onContinue(target) },
                     enabled = !target.unavailable,
                     tag = "v2-continue",
@@ -318,8 +336,7 @@ internal fun V2TodayScreen(
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
-        V2LearnerText(target.title, style = MaterialTheme.typography.titleLarge)
-        Text(target.reason)
+        V2StudyPlanList(plan.orEmpty(), onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)

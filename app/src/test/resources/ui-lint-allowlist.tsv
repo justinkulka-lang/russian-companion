@@ -385,3 +385,8 @@ v2/ui/V2WordTrainer.kt	v2-words-check	Compose test tag (Modifier.testTag / tag p
 v2/ui/V2WordTrainer.kt	word_trainer	SharedPreferences file name; not shown
 v2/ui/V2Screens.kt	v2-open-unit-words	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-open-words	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2StudyPlan.kt	v2-study-plan	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2StudyPlan.kt	v2-study-step-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2StudyPlan.kt	v2-study-now	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2StudyPlan.kt	study_plan	SharedPreferences file name; not shown
+v2/ui/V2StudyPlan.kt	lessons_read	SharedPreferences key; not shown

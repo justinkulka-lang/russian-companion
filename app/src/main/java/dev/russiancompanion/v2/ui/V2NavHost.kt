@@ -90,6 +90,22 @@ internal fun V2NavHost(
                     onTab = ::goTab,
                     onSavedWork = { navController.navigate(V2SavedWorkRoute) },
                     onSetUnitTarget = onSetUnitTarget,
+                    onStudy = { kind ->
+                        when (kind) {
+                            StudyStepKind.LESSON -> navController.navigate(V2LessonNotesRoute(learner.currentUnitNumber))
+                            StudyStepKind.REVIEW -> navController.navigate(V2LabRoute("spaced"))
+                            StudyStepKind.WORDS -> navController.navigate(V2WordsRoute())
+                            StudyStepKind.MISTAKES -> navController.navigate(V2MistakeLogRoute)
+                            StudyStepKind.UNIT_WORK -> if (target.opensCumulativeReview) {
+                                navController.navigate(V2CumulativeReviewRoute(target.unitNumber))
+                            } else if (target.opensUnitReview) {
+                                navController.navigate(V2UnitRoute(target.unitNumber))
+                            } else if (target.sessionId != null) {
+                                onResumeAt(target.sessionId, target.stepIndex)
+                                navController.navigate(V2SessionRoute(target.sessionId, target.stepIndex))
+                            }
+                        }
+                    },
                     onContinue = { target ->
                         if (target.opensCumulativeReview) {
                             navController.navigate(V2CumulativeReviewRoute(target.unitNumber))

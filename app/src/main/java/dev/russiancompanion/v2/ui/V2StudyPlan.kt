@@ -1,0 +1,85 @@
+package dev.russiancompanion.v2.ui
+
+import android.content.Context
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+
+/**
+ * Personal edition, Phase 5 (owner decision 12/11/2026): one Study button. Today lists what to do next in a fixed teaching
+ * order, and the button opens the first item: read the lesson, clear due review, do the words, do the unit's next session,
+ * then go back over missed topics.
+ */
+internal enum class StudyStepKind { LESSON, REVIEW, WORDS, UNIT_WORK, MISTAKES }
+
+internal data class StudyStep(val kind: StudyStepKind, val title: String, val detail: String)
+
+internal data class StudyInputs(
+    val unitNumber: Int,
+    val lessonRead: Boolean,
+    val hasLesson: Boolean,
+    val dueReviews: Int,
+    val wordsDue: Int,
+    val wordsNew: Int,
+    val unitWorkTitle: String?,
+    val unitWorkReason: String,
+    val openMistakeTopics: Int,
+)
+
+internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
+    if (inputs.hasLesson && !inputs.lessonRead) {
+        add(StudyStep(StudyStepKind.LESSON, "Read the Unit ${inputs.unitNumber} lesson",
+            "Start here: the explanation and examples for this unit, about 15 minutes."))
+    }
+    if (inputs.dueReviews > 0) {
+        add(StudyStep(StudyStepKind.REVIEW, "Due review: ${inputs.dueReviews} questions",
+            "Questions from earlier units that are due again today."))
+    }
+    if (inputs.wordsDue > 0 || inputs.wordsNew > 0) {
+        val parts = listOfNotNull(
+            inputs.wordsDue.takeIf { it > 0 }?.let { "$it due" },
+            inputs.wordsNew.takeIf { it > 0 }?.let { "up to ${minOf(it, 10)} new" },
+        )
+        add(StudyStep(StudyStepKind.WORDS, "Words: ${parts.joinToString(", ")}",
+            "Words for Units 1 to ${inputs.unitNumber}, with recordings."))
+    }
+    inputs.unitWorkTitle?.let { add(StudyStep(StudyStepKind.UNIT_WORK, it, inputs.unitWorkReason)) }
+    if (inputs.openMistakeTopics > 0) {
+        add(StudyStep(StudyStepKind.MISTAKES, "Go over ${inputs.openMistakeTopics} missed topics",
+            "Topics you have missed and not yet answered right since."))
+    }
+    if (inputs.hasLesson && inputs.lessonRead) {
+        add(StudyStep(StudyStepKind.LESSON, "Reread the Unit ${inputs.unitNumber} lesson", "Any time you want the rules again."))
+    }
+}
+
+/** Which unit lessons have been opened. Kept in app preferences, outside the course record. */
+internal class LessonReadStore(context: Context) {
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    fun read(): Set<Int> = prefs.getStringSet(KEY, emptySet()).orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
+    fun markRead(unitNumber: Int) {
+        prefs.edit().putStringSet(KEY, (read() + unitNumber).map { it.toString() }.toSet()).apply()
+    }
+    private companion object {
+        const val PREFS_NAME = "study_plan"
+        const val KEY = "lessons_read"
+    }
+}
+
+@Composable
+internal fun V2StudyPlanList(steps: List<StudyStep>, onStep: (StudyStepKind) -> Unit) {
+    Text("Your study plan", style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading(); testTag = "v2-study-plan" })
+    if (steps.isEmpty()) {
+        V2Status("Everything for today is done. Pick a unit or practise words if you want more.")
+        return
+    }
+    V2PrimaryButton("Study now: ${steps.first().title}", { onStep(steps.first().kind) }, tag = "v2-study-now")
+    steps.forEachIndexed { index, step ->
+        V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step.kind) }, tag = "v2-study-step-$index")
+    }
+}

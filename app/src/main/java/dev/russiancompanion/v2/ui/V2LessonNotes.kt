@@ -109,6 +109,7 @@ internal fun readLessonNotes(context: android.content.Context, unitNumber: Int):
 internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val blocks = remember(unitNumber) { readLessonNotes(context, unitNumber) }
+    androidx.compose.runtime.LaunchedEffect(unitNumber, blocks) { if (blocks != null) LessonReadStore(context).markRead(unitNumber) }
     V2Scaffold(title = "Unit $unitNumber lesson", tab = null, onTab = {}, onBack = onBack) {
         V2LearnerText(unitTitle, style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-notes-heading" })
