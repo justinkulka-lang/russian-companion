@@ -132,6 +132,7 @@ internal fun V2NavHost(
                 onOpenCumulativeReview = { navController.navigate(V2CumulativeReviewRoute(number)) },
                 onOpenUnitTest = { navController.navigate(V2UnitTestRoute(number)) },
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
+                onSetCurrentUnit = onSetCurrentUnit,
                 onOpenStep = { sessionId, stepIndex ->
                     onResumeAt(sessionId, stepIndex)
                     navController.navigate(V2SessionRoute(sessionId, stepIndex))

@@ -105,7 +105,11 @@ internal fun V2LabScreen(
         if (labId == "spaced" && spacedIds == null && snapshot?.offer?.id == "spaced" && snapshot.items.isNotEmpty()) spacedIds = snapshot.items.map { it.id }
     }
     val offer = snapshot?.offer
-    val items = snapshot?.items.orEmpty()
+    // A new question and option order on each visit; mixed review keeps recent misses first.
+    val visitSeed = rememberSaveable(labId) { kotlin.random.Random.nextLong() }
+    val items = snapshot?.items.orEmpty().let { list ->
+        if (labId == "mixed") list else list.shuffled(kotlin.random.Random(visitSeed))
+    }
     var index by rememberSaveable(labId, learner.storageEpoch) { mutableIntStateOf(0) }
     var chosen by rememberSaveable(labId, learner.storageEpoch, index) { mutableStateOf<String?>(null) }
     val item = items.getOrNull(index.coerceAtMost(items.lastIndex.coerceAtLeast(0)))
@@ -167,13 +171,13 @@ internal fun V2LabScreen(
         }
         if (item == null) {
             Text(
-                if (labId == "spaced") "No app review items are due. Required unit reviews still apply." else "No closed-response items are available for the units you have reached. Nothing was marked complete.",
+                if (labId == "spaced") "Nothing is due for review right now." else "No questions of this kind yet for the units up to your current one.",
                 modifier = Modifier.semantics { testTag = "v2-lab-empty" },
             )
             return@V2Scaffold
         }
         Text(
-            "Item ${index + 1} of ${items.size}. Optional practice does not complete a required check.",
+            "Question ${index + 1} of ${items.size}",
             modifier = Modifier.semantics { heading(); testTag = "v2-lab-progress" },
         )
         Spacer(Modifier.height(8.dp))
@@ -182,7 +186,7 @@ internal fun V2LabScreen(
         if (item.isTypedResponse()) {
             V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
                 tag = "v2-lab-typed-${item.id}", onDraftChanged = { typedDraft = it }) { value -> onSubmit(item.id, value) }
-        } else labPresentedOptions(item, labId).forEach { option ->
+        } else labPresentedOptions(item, labId, visitSeed.toString(16)).forEach { option ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

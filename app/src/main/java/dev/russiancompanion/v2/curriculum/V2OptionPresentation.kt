@@ -40,8 +40,9 @@ internal fun reviewPresentedOptions(item: V2CheckItem, assignment: CumulativeRev
 internal fun reviewOptionContext(assignmentId: String, slotIndex: Int): String =
     canonicalParts(listOf("review", assignmentId, slotIndex.toString()))
 
-internal fun lessonPresentedOptions(item: V2CheckItem, stepId: String): List<String> =
-    presentedOptions(item, canonicalParts(listOf("lesson", stepId)))
+/** [visit] is a per-visit salt so options move between visits; empty keeps the legacy fixed order. */
+internal fun lessonPresentedOptions(item: V2CheckItem, stepId: String, visit: String = ""): List<String> =
+    presentedOptions(item, canonicalParts(listOfNotNull("lesson", stepId, visit.ifEmpty { null })))
 
-internal fun labPresentedOptions(item: V2CheckItem, labId: String): List<String> =
-    presentedOptions(item, canonicalParts(listOf("lab", labId)))
+internal fun labPresentedOptions(item: V2CheckItem, labId: String, visit: String = ""): List<String> =
+    presentedOptions(item, canonicalParts(listOfNotNull("lab", labId, visit.ifEmpty { null })))

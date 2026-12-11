@@ -467,11 +467,11 @@ internal fun practiceOffers(
         }
         val count = practiceQueue(pack, learner, id).size
         val body = if (id == "spaced") {
-            "$detail $count items due. This practice does not replace required unit review."
+            "$detail $count due now."
         } else if (count == 0) {
-            "$detail No closed-response items are available for the units you have reached."
+            "$detail None yet for the units up to your current one."
         } else {
-            "$detail $count closed-response items. Optional practice does not complete a required check."
+            "$detail $count questions."
         }
         return PracticeOffer(id, title, body, true, null)
     }
@@ -538,7 +538,10 @@ internal fun practiceQueue(pack: V2CurriculumPack, learner: V2LearnerView, labId
     spacedIds: List<String>? = null, nowEpochMillis: Long = System.currentTimeMillis()): List<V2CheckItem> {
     if (pack.schemaVersion != 1) return emptyList()
     if (labId in setOf("pronunciation", "handwriting")) return emptyList()
-    val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
+    // Personal edition (12/11/2026): practice covers every unit up to the furthest one you have bookmarked or finished,
+    // with no gaps, so moving the current-unit bookmark in Settings chooses the practice range.
+    val furthest = (currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber).maxOrNull() ?: 1
+    val reached = (1..furthest).toSet()
     if (labId == "spaced") {
         val records = if (spacedIds == null) dueSpacedReviews(pack, learner.spacedReviews, reached, nowEpochMillis)
             else spacedIds.distinct().mapNotNull { id -> learner.spacedReviews.singleOrNull { it.itemId == id } }

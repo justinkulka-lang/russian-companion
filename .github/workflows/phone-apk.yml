@@ -11,6 +11,7 @@ on:
     branches:
       - claude/fix-startup-hang
       - claude/project-thread-36oxmj
+      - claude/project-thread-oru2w7
     paths-ignore:
       - WORK_QUEUE.md
 

@@ -118,9 +118,7 @@ v2/ui/V2Screens.kt	v2-course-intro	Compose test tag (Modifier.testTag / tag para
 v2/ui/V2Screens.kt	v2-unit-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-unit-state	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-unit-install	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2Screens.kt	v2-readiness	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2Screens.kt	PENDING_CURRICULUM_REVIEWER	enum or status identifier (stored, compared or when label); not shown
-v2/ui/V2Screens.kt	v2-mapping-pending	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-set-current-unit	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-letter-board	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-section-sessions	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-advancement-rule	Compose test tag (Modifier.testTag / tag parameter); not shown
