@@ -14,7 +14,7 @@ Dictionaries list adjectives in the **masculine singular nominative**. Almost al
 
 ## 2. Agreement
 
-An adjective takes the gender and number of its noun. Learn the full set for но'вый, then the variations.
+An adjective agrees with its noun in gender, number and case. Start with the nominative forms of но'вый.
 
 | | Masculine | Feminine | Neuter | Plural |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ An adjective takes the gender and number of its noun. Learn the full set for н�
 | soft | си'ний дом | си'няя ру'чка | си'нее мо'ре | си'ние глаза' |
 
 - **Soft adjectives** are few. Most end in **-ний**: си'ний, ле'тний (summer), зи'мний (winter), после'дний (last).
-- With an adjective ending in **-о'й**, only the masculine form differs. The rest follow the hard pattern with the stress on the ending.
+With an adjective such as молодо'й, the other nominative endings follow the hard pattern with stress on the ending. Spelling rules may change their vowels.
 
 ## 3. Spelling rules that change endings
 
@@ -31,7 +31,7 @@ Russian has fixed spelling rules that apply everywhere, not just to adjectives.
 
 **Rule of seven:** after **г к х ж ш ч щ**, write **и**, never ы.
 
-**Rule after hissing sounds:** after **ж ш ч щ ц**, an unstressed **о** is written **е**.
+**Rule after hissing sounds:** in endings such as those in the table, **о** after **ж ш ч щ ц** occurs when stressed and **е** when unstressed.
 
 These explain the "odd" endings:
 
@@ -101,7 +101,7 @@ Many adverbs are made from adjectives by replacing the ending with **-о**:
 | интере'сный — interesting | интере'сно — interestingly |
 | тёплый — warm | тепло' — warmly; it's warm |
 
-Adjectives in **-ский** make adverbs with **по-** and **-ски**: ру'сский → **по-ру'сски** (in Russian), англи'йский → **по-англи'йски**.
+Adverbs of language often use **по-** and **-ски**: ру'сский → **по-ру'сски**, англи'йский → **по-англи'йски**. Other -ский adjectives can use plain -ски: дру'жеский → дру'жески.
 
 Adverbs **never change** their ending. Они' хорошо' говоря'т. Она' хорошо' говори'т.
 

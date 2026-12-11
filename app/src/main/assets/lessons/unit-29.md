@@ -6,7 +6,7 @@ This lesson covers the active participles, short-form adjectives, how written Ru
 
 ### Present active: "who is doing"
 
-From the **они́** form of an imperfective verb: replace **-т** with **-щий**.
+A useful pattern is to replace the final **-т** of the они́ form with **-щий**. In reflexive verbs, work from the stem before -ся and put the suffix back.
 
 | они́ | Participle |
 | --- | --- |
@@ -43,7 +43,7 @@ An active participle is a written alternative to a кото́рый clause where
 
 ## 2. Short-form adjectives
 
-Many adjectives have a **short form**, used only as a predicate after the noun (with no "is" in the present):
+Many adjectives have a **short form** used as a predicate. It can appear on either side of the subject.
 
 | Long | Short m / f / n / pl |
 | --- | --- |
@@ -60,7 +60,7 @@ Many adjectives have a **short form**, used only as a predicate after the noun (
 | a temporary state: Он бо́лен. He's ill (now). | a permanent quality: Он больно́й челове́к. He's a sick man. |
 | "too" for this purpose: Э́ти ту́фли мне малы́. These shoes are too small for me. | a description: ма́ленькие ту́фли |
 
-Some words exist **only** in the short form: рад (glad), до́лжен (must), гото́в in the sense "prepared to".
+**рад** and **до́лжен** usually appear as short forms in these meanings. **гото́в** has a long partner, **гото́вый**.
 
 ## 3. Bookish style
 
@@ -73,13 +73,13 @@ Written and official Russian prefers:
 | a noun of action: по́сле оконча́ния рабо́ты | по́сле того́ как ко́нчил рабо́тать |
 | явля́ться + instrumental: Москва́ явля́ется столи́цей. | Москва́ — столи́ца. |
 
-Recognise the bookish forms when reading. In speech, use the everyday ones.
+Recognise these differences in register. Some participles also occur in ordinary speech.
 
 ## 4. Commas with participles
 
-- A participle phrase **after** its noun is set off by commas: Студе́нт, чита́ющий кни́гу, сиди́т у окна́.
-- A participle phrase **before** its noun has no comma: Чита́ющий кни́гу студе́нт сиди́т у окна́.
-- A verbal adverb phrase is **always** set off by commas (Unit 28).
+- A participial phrase **after** its noun is usually set off by commas: Студе́нт, чита́ющий кни́гу, сиди́т у окна́.
+- A participial phrase **before** its noun usually has no comma. A causal or concessive reading can require one.
+- A verbal-adverb phrase normally takes commas (Unit 28).
 
 ## Quick self-test
 

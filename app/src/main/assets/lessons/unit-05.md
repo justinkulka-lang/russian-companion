@@ -4,7 +4,7 @@ This lesson covers three things: how to ask questions, how to say where somethin
 
 ## 1. Asking questions
 
-Russian has no helper verb like English "do" or "does". You make a yes/no question by keeping the statement exactly as it is and raising your voice on the word you are asking about. In writing, only the question mark shows it.
+Russian needs no helper verb like English "do" or "does". A yes/no question can keep the statement's words and use a rise on the part being questioned. A question mark signals this pattern in writing.
 
 | Statement | Question |
 | --- | --- |
@@ -12,11 +12,11 @@ Russian has no helper verb like English "do" or "does". You make a yes/no questi
 | Он до́ма. (He is at home.) | Он до́ма? (Is he at home?) |
 | Вы говори́те по-ру́сски. (You speak Russian.) | Вы говори́те по-ру́сски? (Do you speak Russian?) |
 
-The word order does not change. The voice rises sharply on the stressed syllable of the word in question, then drops. Practise this with your book's audio.
+In this pattern the word order may stay the same. The voice usually rises sharply on the stressed syllable in focus, then drops.
 
 ### Question words
 
-A question with a question word puts that word first, and the voice falls at the end, as in a statement.
+A question word often comes near the start. In a neutral information question, the voice typically falls at the end.
 
 | Russian | English | Example |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Russian nouns change their endings to show their job in the sentence. These form
 | --- | --- | --- |
 | в | in, at (inside a place) | в Москве́ — in Moscow |
 | на | on; at (an event or an open place) | на столе́ — on the table |
-| о (об before a vowel) | about | о кни́ге — about the book |
+| о (often об before a vowel sound; обо in expressions such as обо мне) | about | о кни́ге — about the book |
 
 So the prepositional answers **где?** (where?) with в or на, and it answers "about what/whom?" with о.
 
@@ -108,7 +108,7 @@ A small group of nouns borrowed from other languages **never change their ending
 | ко́фе | masculine (neuter is also heard in casual speech) | о ко́фе — about coffee |
 
 - Most of these end in a vowel that is unusual for a Russian noun ending: -о after a foreign stem, -и, -е, -у, -ю.
-- They are almost all **neuter**. The well-known exception is **ко́фе**, which is masculine: чёрный ко́фе (black coffee).
+Many borrowed inanimate nouns are **neuter**. **Ко́фе** is conventionally masculine; neuter also occurs in casual speech.
 - Not every noun ending in -о is indeclinable. окно́ (window) and письмо́ (letter) are ordinary Russian nouns and do change: в окне́, о письме́.
 
 ## Quick self-test

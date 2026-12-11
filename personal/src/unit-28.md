@@ -4,7 +4,7 @@ This lesson covers verbal adverbs (gerunds), which join two actions by the same 
 
 ## 1. What they do
 
-A verbal adverb replaces a second verb when **the same person** does both actions.
+A verbal adverb usually presents a second action by the same subject as the main verb. The subject need not be a person.
 
 | Two clauses | With a verbal adverb |
 | --- | --- |
@@ -15,7 +15,7 @@ They never change form. They're common in writing and formal speech; in conversa
 
 ## 2. Imperfective verbal adverb: "while doing"
 
-**Same time** as the main verb. Formed from the **они'** form of an imperfective verb: remove the ending, add **-я** (or **-а** after ж ш ч щ).
+For an overlapping action, many imperfectives take **-я** or **-а** on the present stem. The stem often resembles the stem in the они' form: чита'ют → чита'я. Some verbs do not have a common imperfective verbal adverb.
 
 | Infinitive | они' | Verbal adverb |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Irregular: быть → бу'дучи; дава'ть → дава'я.
 
 ## 3. Perfective verbal adverb: "having done"
 
-The action happened **before** the main verb. Formed from the infinitive of a perfective verb: replace **-ть** with **-в**.
+For an earlier action, many perfectives with a past stem ending in a vowel take **-в**. Reflexive forms commonly use **-вшись**. Learn additional forms such as придя' and сев separately.
 
 | Infinitive | Verbal adverb |
 | --- | --- |
@@ -40,7 +40,7 @@ The action happened **before** the main verb. Formed from the infinitive of a pe
 | написа'ть | написа'в |
 | сде'лать | сде'лав |
 | верну'ться | верну'вшись (reflexive: -вшись) |
-| прийти' | придя' (motion verbs in -йти: -я) |
+| прийти' | придя' (learn this form separately) |
 
 - Прочита'в кни'гу, я дал её дру'гу. Having read the book, I gave it to a friend.
 - Верну'вшись домо'й, она' легла' спать. Having come home, she went to bed.
@@ -50,14 +50,14 @@ The action happened **before** the main verb. Formed from the infinitive of a pe
 1. Find the **main verb** (the one with a person ending or past -л). Its subject does **both** actions.
 2. Check the **aspect** of the verbal adverb:
     - imperfective (-я / -а) = the two actions overlap
-    - perfective (-в / -вшись) = the verbal-adverb action came first
+    - perfective (often -в / -вшись) = the verbal-adverb action usually came first
 
 | Sentence | Order |
 | --- | --- |
 | Сидя' у окна', она' чита'ла. | sitting and reading at the same time |
 | Сев у окна', она' начала' чита'ть. | first sat down, then began to read |
 
-A comma always separates the verbal adverb phrase.
+A verbal-adverb phrase is normally separated from the rest of the sentence by commas. Fixed expressions and some adverb-like uses are exceptions.
 
 ## Quick self-test
 

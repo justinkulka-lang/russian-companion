@@ -30,7 +30,7 @@ The perfective future uses the present-tense endings, with any stem changes the 
 
 ## 3. Impersonal sentences
 
-Russian often has **no subject** where English uses "it". The verb, if any, is neuter singular (-о in the past, -ет in the future), and a person involved goes into the **dative**.
+Russian often has **no subject** where English uses "it". A finite verb is third-person singular in the nonpast and neuter singular in the past. A person experiencing the state often goes into the **dative**.
 
 ### Weather and surroundings
 
@@ -59,7 +59,7 @@ Russian often has **no subject** where English uses "it". The verb, if any, is n
 
 Past: Мне на́до бы́ло рабо́тать. Future: Мне на́до бу́дет рабо́тать.
 
-**нельзя́** + imperfective = not allowed. **нельзя́** + perfective = impossible: Э́то нельзя́ сде́лать. It can't be done.
+**нельзя́** + imperfective often signals a prohibition, and **нельзя́** + perfective often signals impossibility. The context decides: Э́то нельзя́ сде́лать. It can't be done.
 
 ## Quick self-test
 

@@ -75,6 +75,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -88,6 +89,14 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], qualifiers = "w411dp-h914dp-xxhdpi")
 class FullAuditCorrectionTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

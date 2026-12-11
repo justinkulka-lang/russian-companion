@@ -39,6 +39,7 @@ import dev.russiancompanion.v2.curriculum.V2Step
 import dev.russiancompanion.v2.curriculum.example
 import dev.russiancompanion.v2.curriculum.labPresentedOptions
 import dev.russiancompanion.v2.curriculum.isTypedResponse
+import dev.russiancompanion.v2.curriculum.item
 
 @Composable
 internal fun V2SavedWorkScreen(
@@ -92,29 +93,30 @@ internal fun V2LabScreen(
     onBack: () -> Unit,
     onSubmit: (String, String) -> Boolean,
 ) {
-    var spacedIds by rememberSaveable(labId, learner.storageEpoch) { mutableStateOf<List<String>?>(null) }
+    var visitIds by rememberSaveable(labId, learner.storageEpoch) { mutableStateOf<List<String>?>(null) }
     val boundary = rememberSaveable(labId, learner.storageEpoch) { learner.governedAttempts.orEmpty().maxOfOrNull { it.acceptedOrder } ?: 0L }
     val minute = rememberReviewMinute()
-    val capturedIds = spacedIds
+    val capturedIds = visitIds.takeIf { labId == "spaced" }
     val audio = LocalLessonAudio.current?.clips
     val published = rememberGoverned(pack, learner, label = "practice-lab", refreshKey = listOf(labId, learner.storageEpoch, capturedIds, minute, audio)) {
         practiceLabSnapshot(pack, learner, labId, capturedIds, audio = audio)
     }
     val snapshot = published?.takeIf { it.storageEpoch == learner.storageEpoch }
+    val visitSeed = rememberSaveable(labId, learner.storageEpoch) { kotlin.random.Random.nextLong() }
     androidx.compose.runtime.LaunchedEffect(labId, learner.storageEpoch, snapshot) {
-        if (labId == "spaced" && spacedIds == null && snapshot?.offer?.id == "spaced" && snapshot.items.isNotEmpty()) spacedIds = snapshot.items.map { it.id }
+        if (visitIds == null && snapshot?.offer?.id == labId && snapshot.items.isNotEmpty()) {
+            val initial = if (labId == "mixed" || V2UiWork.keepPracticeQuestionOrderForTests) snapshot.items
+                else snapshot.items.shuffled(kotlin.random.Random(visitSeed))
+            visitIds = ArrayList(initial.map { it.id })
+        }
     }
     val offer = snapshot?.offer
-    // A new question and option order on each visit; mixed review keeps recent misses first.
-    val visitSeed = rememberSaveable(labId) { kotlin.random.Random.nextLong() }
-    val items = snapshot?.items.orEmpty().let { list ->
-        if (labId == "mixed") list else list.shuffled(kotlin.random.Random(visitSeed))
-    }
+    val items = visitIds.orEmpty()
     var index by rememberSaveable(labId, learner.storageEpoch) { mutableIntStateOf(0) }
-    var chosen by rememberSaveable(labId, learner.storageEpoch, index) { mutableStateOf<String?>(null) }
-    val item = items.getOrNull(index.coerceAtMost(items.lastIndex.coerceAtLeast(0)))
+    val itemId = items.getOrNull(index)
+    val item = itemId?.let(pack::item)
+    var chosen by rememberSaveable(labId, learner.storageEpoch, itemId) { mutableStateOf<String?>(null) }
     val recorded = item?.let { snapshot?.recordedByItem[it.id] }?.takeIf { labId != "spaced" || it.acceptedOrder > boundary }
-    val itemId = item?.id
     var explanationOpen by rememberSaveable(labId, learner.storageEpoch, index, itemId) { mutableStateOf(false) }
     var typedDraft by remember(labId, learner.storageEpoch, index, itemId) { mutableStateOf(false) }
     val labExit = V2LessonBackAction(
@@ -161,7 +163,7 @@ internal fun V2LabScreen(
             }
         },
     ) {
-        if (snapshot == null) {
+        if (snapshot == null || (visitIds == null && snapshot.items.isNotEmpty())) {
             Text("Preparing practice", modifier = Modifier.semantics { testTag = "v2-lab-preparing" })
             return@V2Scaffold
         }
@@ -184,7 +186,7 @@ internal fun V2LabScreen(
         V2QuestionCue(item, "v2-lab-cue")
         V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })
         if (item.isTypedResponse()) {
-            V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:$index", recorded?.selected, !pending,
+            V2TypedResponseInput(item, "$labId:${learner.storageEpoch}:${item.id}", recorded?.selected, !pending,
                 tag = "v2-lab-typed-${item.id}", onDraftChanged = { typedDraft = it }) { value -> onSubmit(item.id, value) }
         } else labPresentedOptions(item, labId, visitSeed.toString(16)).forEach { option ->
             Row(

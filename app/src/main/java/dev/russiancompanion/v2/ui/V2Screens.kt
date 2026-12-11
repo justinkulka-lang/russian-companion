@@ -268,8 +268,8 @@ internal fun V2TodayScreen(
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
     val context = androidx.compose.ui.platform.LocalContext.current
-    val plan = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute) {
-        val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
+    val plan = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
+        val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
         val words = wordsInScope(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber, learner.currentUnitNumber)
         val counts = wordCounts(words, WordProgressStore(context).all(), java.time.LocalDate.now().toEpochDay())
         studyPlan(StudyInputs(
@@ -286,7 +286,7 @@ internal fun V2TodayScreen(
     }
     val checklist = rememberGoverned(pack, learner, label = "today-checklist", refreshKey = minute) {
         unit?.let { current ->
-            val reached = currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber
+            val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
             val due = dueSpacedReviews(pack, learner.spacedReviews, reached, minute * 60_000).size
             unitAssignmentChecklist(pack, current, learner, due)
         }
@@ -336,7 +336,7 @@ internal fun V2TodayScreen(
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
-        V2StudyPlanList(plan.orEmpty(), onStudy)
+        if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan, onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
@@ -1164,10 +1164,7 @@ internal fun stepStatus(index: Int, count: Int, kind: String): String =
     "Step ${index + 1} of $count" + (STEP_KIND_LABELS[kind]?.let { " · $it" } ?: "")
 
 
-/**
- * Start where you are in the book. Choosing a later unit marks earlier units as skipped by your choice (the existing
- * RESUME_FROM_BOOK placement rule); it records nothing as completed and grants no credit.
- */
+/** Choose which unit Today opens. */
 @Composable
 private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetCurrentUnit: (Int) -> Unit) {
     val numbers = pack.units.map { it.number }.sorted()
@@ -1186,7 +1183,7 @@ private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetC
     Text("Unit $pick: ${unit?.topicLabel().orEmpty()} · Penguin Lesson ${unit?.penguinLesson ?: "?"}",
         modifier = Modifier.semantics { testTag = "v2-current-unit-pick" })
     if (pick != currentUnit) {
-        V2Status("Earlier units stay open and count as skipped by your choice, not completed. No credit is given.")
+        V2Status("Your current unit is where Today picks up. You can study any unit.")
         V2PrimaryButton("Make Unit $pick my current unit", { onSetCurrentUnit(pick) }, tag = "v2-current-unit-set")
     }
 }

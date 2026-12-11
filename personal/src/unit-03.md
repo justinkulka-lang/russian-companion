@@ -4,7 +4,7 @@ This lesson covers noun gender, how to say "this is…", the missing verb "to be
 
 ## 1. Every noun has a gender
 
-Russian nouns are **masculine**, **feminine**, or **neuter**. You can almost always tell from the last letter of the dictionary form.
+Russian nouns normally have masculine, feminine or neuter gender. The dictionary ending often gives a clue. Nouns used only in the plural have no visible singular gender agreement.
 
 | Gender | Ends in | Examples |
 | --- | --- | --- |
@@ -18,13 +18,13 @@ Russian nouns are **masculine**, **feminine**, or **neuter**. You can almost alw
 
 ### Exceptions you need now
 
-- Nouns for **men** that end in -а or -я are masculine: па'па, дя'дя (uncle), Са'ша, мужчи'на (man).
+- Some nouns for men end in -а or -я and are masculine: па'па, дя'дя (uncle), мужчи'на (man). The name Са'ша can refer to a man or a woman.
 - Nouns ending in **-ь** must be learned with their gender. Write (m) or (f) next to every -ь noun in your notes.
 - Nouns ending in **-мя** are neuter: и'мя (name), вре'мя (time).
 
 ### Why gender matters
 
-Gender decides the form of every word that agrees with the noun: "my", "this", adjectives, and past-tense verbs. Get the gender right and the rest follows.
+Gender controls agreement in the singular, including adjective and past-tense forms. Plural agreement is shared across genders.
 
 | | he / it | she / it | it |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ A table is **он** and a book is **она'**: Russian uses he/she for things ac
 
 ## 2. No "is" or "a/the"
 
-Russian has no word for "a" or "the", and the present tense of "to be" is left out.
+Russian has no articles. In the present tense, ordinary statements of identity, description and location usually omit the verb "to be". Есть still occurs in expressions of existence and possession.
 
 | Russian | English |
 | --- | --- |
@@ -45,7 +45,7 @@ Russian has no word for "a" or "the", and the present tense of "to be" is left o
 | Я студе'нт. | I am a student. |
 | Москва' — столи'ца. | Moscow is the capital. |
 
-In writing, a dash replaces "is" between two nouns: Москва' — столи'ца.
+A dash often separates two nominative noun phrases in this construction: Москва' — столи'ца.
 
 ## 3. Naming things
 
@@ -56,7 +56,7 @@ In writing, a dash replaces "is" between two nouns: Москва' — столи
 | Как вас зову'т? What's your name? (polite) | Меня' зову'т Ива'н. My name is Ivan. |
 | Как тебя' зову'т? What's your name? (informal) | Меня' зову'т А'нна. |
 
-**Меня' зову'т** means "they call me". The name stays in the nominative.
+**Меня' зову'т** means "they call me". The answer to the everyday name question normally gives the name in the nominative.
 
 ## 4. Everyday phrases
 

@@ -39,12 +39,12 @@ The question word agrees like мой: чей дом? чья кни́га? чьё
 
 The accusative marks the **direct object**: the person or thing the action is done to.
 
-- Я чита́ю кни́гу. I am reading a book. (кни́га is the object)
+- Я чита́ю кни́гу. I am reading a book. (кни́гу is the accusative object.)
 - Она́ зна́ет Ива́на. She knows Ivan.
 
 Because the ending shows who does what, Russian word order is flexible. Кни́гу чита́ет А́нна still means "Anna is reading the book."
 
-### Feminine nouns: the only change you see often
+### Feminine singular nouns
 
 | Ending | Nominative | Accusative |
 | --- | --- | --- |
@@ -54,13 +54,13 @@ Because the ending shows who does what, Russian word order is flexible. Кни́
 
 Я люблю́ Москву́. I love Moscow. Я ви́жу дверь. I see the door.
 
-### Neuter nouns never change in the accusative
+### Most neuter singular nouns keep their form
 
 Я ви́жу окно́. Я ви́жу мо́ре. The accusative is the same as the nominative.
 
 ### Masculine nouns: depends on animacy
 
-Russian sorts nouns into **animate** (people and animals) and **inanimate** (everything else). This matters for masculine nouns:
+People and animals are usually grammatically **animate**. Most other nouns are **inanimate**. Learn exceptions with the noun. For masculine singular nouns ending in a consonant, the distinction affects the accusative.
 
 | Type | Rule | Example |
 | --- | --- | --- |
@@ -95,11 +95,11 @@ Possessives follow the same logic as the noun:
 
 These pronouns usually come **before** the verb in normal speech: Я его́ зна́ю. Both orders are correct.
 
-After a preposition, the him/her/them forms gain an **н-**: для него́, на неё, про них.
+After many prepositions, third-person object forms gain an **н-**: для него́, на неё, про них.
 
 ## 4. Going somewhere vs being somewhere
 
-The same prepositions в and на take **different cases** depending on whether there is movement.
+With places, в and на take different cases for a location and a destination. Movement within a place still uses the location pattern.
 
 | Question | Meaning | Case | Example |
 | --- | --- | --- | --- |
@@ -128,12 +128,13 @@ If the place takes на for location, it takes на for direction too.
 
 Куда́ ты идёшь? — Я иду́ в парк. Where are you going? I'm going to the park.
 
-Russian distinguishes walking and riding. If the trip is to another city, always use е́хать: Я е́ду в Москву́.
+For a trip by road or rail, choose е́хать: Я е́ду в Москву́. Use the verb that fits the means of travel.
 
 ### Home: two special words
 
-| до́ма | at home (location) | Я до́ма. |
+| Location or direction | Meaning | Example |
 | --- | --- | --- |
+| до́ма | at home (location) | Я до́ма. |
 | домо́й | home (direction) | Я иду́ домо́й. |
 
 ## 5. Personal names

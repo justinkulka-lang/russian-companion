@@ -22,6 +22,26 @@ def stressed(s): return unicodedata.normalize("NFC", re.sub(r"([аеёиоуыэ
 BAD_NOTE = re.compile(r"Written stress mark|If the subject|^nye$|present tense$|^exists$|capital letter|in the past$|participle$|the named man", re.I)
 GRAMMAR_NOTE = re.compile(r"nominative|accusative|genitive|dative|instrumental|prepositional|plural|singular|past|tense|to one person|\(she\)|\(he\)")
 PROPER = {"александр", "москва", "англия", "борис"}
+VOWELS = "аеёиоуыэюя"
+# Keep distinct meanings for a recorded adverb and an inflected noun with different stress.
+STRESS_HOMOGRAPHS = {"дома"}
+# The corrected gloss also admits this word's earlier pack example. Keep its existing progress key.
+PACK_ID_OVERRIDES = {"ex-u27-passive-1": "ex-u27-stress-2"}
+
+
+def spelling(text):
+    return stressed(text).lower().strip()
+
+
+def word_key(text):
+    normalized = spelling(text)
+    bare = normalized.replace(STRESS, "")
+    return normalized if bare in STRESS_HOMOGRAPHS else bare
+
+
+def clip_key(text):
+    normalized = spelling(text)
+    return normalized.replace(STRESS, "") if sum(c in VOWELS for c in normalized) == 1 else normalized
 
 def gloss_from(raw):
     senses = [p.strip() for p in re.split(r"[;,]", raw) if p.strip() and not re.search(r"[А-Яа-яЁёA-Za-z]*[А-Яа-яЁё]", p)]
@@ -35,8 +55,13 @@ def main(dict_dir):
     pack = json.load(open(ASSETS / "content/v2-curriculum.json", encoding="utf-8"))
     catalog = json.load(open(ASSETS / "content/bundled-content.json", encoding="utf-8"))
     texts = {t["id"]: t["stressMarkedText"] for t in catalog["sourceTexts"]}
-    freq = [(a["id"], texts[a["sourceTextId"]]) for a in catalog["audioModels"]]
-    clip_by_form = {strip(t): cid for cid, t in freq}
+    freq = [(a["id"], texts[a["sourceTextId"]]) for a in catalog["audioModels"]
+            if (ASSETS / a["localAudioReference"]).is_file()]
+    clip_by_form = {clip_key(t): cid for cid, t in freq}
+    for cid, text in freq:
+        key = word_key(text)
+        if key == spelling(text).replace(STRESS, ""):
+            clip_by_form.setdefault(key, cid)
 
     dic = {}
     for name in ["nouns", "verbs", "adjectives", "others"]:
@@ -49,7 +74,7 @@ def main(dict_dir):
         for line in fix_path.read_text(encoding="utf-8").splitlines():
             if line.strip() and not line.startswith("#"):
                 ru, en = line.split("\t")
-                fixes[strip(ru)] = en.strip()
+                fixes[word_key(ru)] = en.strip()
 
     # Where each unit uses words: pack examples/items plus lesson notes.
     unit_tokens = collections.defaultdict(set)
@@ -82,24 +107,28 @@ def main(dict_dir):
         if re.search(r"[А-Яа-яЁё]", note) or BAD_NOTE.search(note): note = ""
         if len(disp.split()) == 1 and len(note) > 1 and note[0].isupper() and note[1].islower() and not re.match(r"(I|I'm|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|England|USSR|USA)\b", note): note = note[0].lower() + note[1:]
         u = unit_of(e["id"], e.get("objectiveId"))
-        key = strip(disp)
+        key = word_key(disp)
+        lookup = strip(disp)
         if not u or key in seen: continue
+        if key in fixes:
+            note = fixes[key]
         if len(disp.split()) == 1:
             # A single word must be a dictionary headword, or carry a note that names its grammatical form.
-            if key in fixes: note = fixes[key]
-            elif key not in dic: 
-                if not GRAMMAR_NOTE.search(note): continue
-            elif not note: note = gloss_from(dic[key])
-            if disp[:1].isupper() and not re.match(r"[А-ЯЁ][а-яё\u0301]*$", disp) is None and key not in PROPER: disp = disp[:1].lower() + disp[1:]
+            if key not in fixes:
+                if lookup not in dic and not GRAMMAR_NOTE.search(note): continue
+                if lookup in dic and not note: note = gloss_from(dic[lookup])
+            if disp[:1].isupper() and not re.match(r"[А-ЯЁ][а-яё\u0301]*$", disp) is None and lookup not in PROPER: disp = disp[:1].lower() + disp[1:]
         if not note: continue
         seen.add(key)
-        rows.append([f"p-{e['id']}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip_by_form.get(key, "")])
+        row_id = PACK_ID_OVERRIDES.get(e["id"], e["id"])
+        rows.append([f"p-{row_id}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip_by_form.get(clip_key(disp), "")])
 
     leftover = []
     for rank, (cid, text) in enumerate(freq):
-        key = strip(text)
+        key = word_key(text)
         if key in seen: continue
-        en = fixes.get(key) or (gloss_from(dic[key]) if key in dic else None)
+        lookup = strip(text)
+        en = fixes.get(key) or (gloss_from(dic[lookup]) if lookup in dic else None)
         if not en:
             print("NO GLOSS:", text, file=sys.stderr); continue
         seen.add(key)

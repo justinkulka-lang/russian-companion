@@ -21,13 +21,13 @@ Spelling rule of five: after ж ш ч щ ц, unstressed -ом/-ой become -ем
 
 ### Nouns, plural
 
-All genders: **-ами / -ями**: с бра'тьями, с кни'гами, с друзья'ми, с людьми' (irregular), с детьми' (irregular).
+The regular plural endings are **-ами / -ями**: с бра'тьями, с кни'гами. Learn с друзья'ми, с людьми' and с детьми' separately.
 
 ### Pronouns
 
 | я | ты | он, оно' | она' | мы | вы | они' |
 | --- | --- | --- | --- | --- | --- | --- |
-| мной | тобо'й | им (с ним) | ей (с ней) | на'ми | ва'ми | и'ми (с ни'ми) |
+| мной | тобо'й | им (с ним) | ею / ей (с не'ю / с ней) | на'ми | ва'ми | и'ми (с ни'ми) |
 
 ### Adjectives
 
@@ -60,7 +60,7 @@ Don't use с for an instrument: **ру'чкой**, not с ру'чкой.
 | Verb | Example |
 | --- | --- |
 | рабо'тать — work as | Она' рабо'тает врачо'м. She works as a doctor. |
-| быть (past and future) | Он был студе'нтом. He was a student. |
+| быть (past and future) | Он был студе'нтом. He was a student. The instrumental is a common choice for a role or status. |
 | стать — become | Я хочу' стать учи'телем. I want to become a teacher. |
 | занима'ться — be busy with, study | Я занима'юсь спо'ртом. I do sport. |
 | интересова'ться — be interested in | Он интересу'ется исто'рией. He's interested in history. |
@@ -78,7 +78,7 @@ In the present, "be" is not said, so the noun stays nominative: Он студе'
 | ме'жду | between | ме'жду до'мом и па'рком |
 | ря'дом с | next to | ря'дом с шко'лой |
 
-**под** and **за** take the **accusative** when there is movement: Я положи'л кни'гу под стол. I put the book under the table. Кни'га лежи'т под столо'м. The book is lying under the table.
+**под** and **за** take the **accusative** for a destination and the **instrumental** for location: Я положи'л кни'гу под стол. Кни'га лежи'т под столо'м.
 
 ### Time expressions
 

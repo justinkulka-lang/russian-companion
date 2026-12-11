@@ -31,14 +31,14 @@ Both members are **imperfective**.
 | они́ | иду́т | хо́дят | е́дут | е́здят |
 | past | шёл, шла, шли | ходи́л | е́хал | е́здил |
 
-Use е́хать / е́здить for any trip to another town, even if you'd walk the last bit.
+Use е́хать / е́здить for travel by vehicle. Choose another motion verb when the means changes.
 
 ### The multidirectional past = a round trip
 
 - Вчера́ я ходи́л в кино́. Yesterday I went to the cinema (and came back).
 - Ле́том мы е́здили в Москву́. In summer we went to Moscow (a trip there and back).
 
-This is the same as Вчера́ я был в кино́.
+Вчера́ я был в кино́ says where you were, while ходи́л describes the visit or trip.
 
 ## 3. Carrying and leading
 
@@ -67,7 +67,7 @@ Adding **по-** to the unidirectional verb gives a **perfective** meaning "set 
 
 ## 5. Direction prefixes
 
-Prefixes give the path. The prefixed verb on the unidirectional stem is **perfective**; on the multidirectional stem it is the **imperfective** partner.
+With many path prefixes, the unidirectional stem gives a perfective and the multidirectional stem gives its imperfective partner. This pattern does not apply to every prefixed motion verb.
 
 | Prefix | Meaning | Perfective (on foot) | Imperfective |
 | --- | --- | --- | --- |

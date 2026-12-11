@@ -56,6 +56,31 @@ import dev.russiancompanion.v2.curriculum.isDictation
 
 internal val LocalLessonAudio = staticCompositionLocalOf<LessonAudio?> { null }
 
+/** Stop the shared player when a word or test question leaves the screen. */
+@Composable
+internal fun rememberWordPlayback(key: Any?): (String, (Boolean) -> Unit) -> Unit {
+    val audio = LocalLessonAudio.current
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(audio, owner, key) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) audio?.engine?.stopPlayback()
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            audio?.engine?.stopPlayback()
+        }
+    }
+    return { path, finished ->
+        val clip = audio?.clips?.verifiedClip(path)
+        if (audio != null && clip != null) {
+            audio.engine.playVerifiedModel(clip.reference, clip.sha256, 1.0f, {}, finished)
+        } else {
+            finished(false)
+        }
+    }
+}
+
 @Composable
 internal fun V2WordListen(
     modelReference: String?,

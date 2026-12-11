@@ -15,7 +15,7 @@ This lesson covers the nominative plural of nouns and adjectives, the spelling r
 | -е (n) | -я | мо́ре → моря́ |
 | -ие (n) | -ия | зда́ние → зда́ния |
 
-Think of it as hard and soft pairs: hard **ы / а**, soft **и / я**.
+These are common patterns. Some noun families and individual nouns take other endings, such as the forms in the next two sections.
 
 ### The spelling rule changes ы to и
 
@@ -52,14 +52,14 @@ Some masculine nouns take **-а́** (always stressed) instead of -ы:
 | --- | --- | --- |
 | челове́к | лю́ди | person / people |
 | ребёнок | де́ти | child / children |
-| брат | бра́тья | brother |
-| друг | друзья́ | friend |
-| стул | сту́лья | chair |
-| мать | ма́тери | mother |
-| дочь | до́чери | daughter |
-| и́мя | имена́ | name |
-| вре́мя | времена́ | time |
-| сосе́д | сосе́ди | neighbour |
+| брат | бра́тья | brother / brothers |
+| друг | друзья́ | friend / friends |
+| стул | сту́лья | chair / chairs |
+| мать | ма́тери | mother / mothers |
+| дочь | до́чери | daughter / daughters |
+| и́мя | имена́ | name / names |
+| вре́мя | времена́ | time / times |
+| сосе́д | сосе́ди | neighbour / neighbours |
 
 ## 4. Plural adjectives and possessives
 

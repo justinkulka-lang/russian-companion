@@ -4,7 +4,7 @@ This lesson covers how Russian says "I have", how it says "there isn't" or "I do
 
 ## 1. "I have": у + genitive + есть
 
-Russian has no everyday verb for "have". It says **"by me there is"**:
+For ordinary possession, Russian usually uses **у + genitive + есть**. The verb име'ть also means "have" and is common in expressions such as име'ть пра'во.
 
 | Russian | Word for word | English |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ The **owner** goes into the genitive after **у**. The **thing owned** stays in 
 | вы | вас | у вас |
 | они' | их | у них |
 
-The н- appears whenever his/her/their follows a preposition: у него', для неё, без них. The possessives его', её, их ("his", "her", "their") never take н-: у его' бра'та = at his brother's.
+A third-person personal pronoun usually gains н- after a simple preposition: у него', для неё, без них. Possessive его', её, их keep their original forms: у его' бра'та = at his brother's.
 
 ## 2. "There isn't" and "I don't have": нет + genitive
 
@@ -82,7 +82,7 @@ This pattern also works in the past and future, covered in Units 11–12: не' 
 | our | наш / на'ша / на'ши | на'шего / на'шей / на'ших |
 | this | э'тот / э'та / э'ти | э'того / э'той / э'тих |
 
-The masculine/neuter **-ого / -его** is always pronounced with **в**: [-ovo], [-yevo].
+In masculine/neuter adjective endings **-ого / -его**, pronounce the **г** as **в**. The sound of the vowels depends on stress.
 
 Examples: У моего' бра'та нет маши'ны. My brother doesn't have a car. Я живу' о'коло на'шей шко'лы. I live near our school.
 
@@ -103,10 +103,10 @@ The same is true of adjectives: Я ви'жу но'вых студе'нтов.
 - "of" and possession: маши'на бра'та
 - the owner in у кого' есть: у бра'та есть …
 - absence with нет: нет бра'та
-- after numbers 2–4 (singular) and 5+ (plural)
+- in basic counting phrases, after 2–4 (singular) and after 0 or 5–9 (plural), with 11–14 taking the plural
 - after мно'го, ма'ло, ско'лько, не'сколько
 - after у, из, с, от, до, без, для, по'сле, о'коло, напро'тив
-- animate objects in the plural, and animate masculine objects in the singular
+- animate direct objects often use the same **form** as the genitive (all genders in the plural, and consonant-ending masculine nouns in the singular)
 
 ## Quick self-test
 

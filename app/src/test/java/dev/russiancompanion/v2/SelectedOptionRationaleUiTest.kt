@@ -13,6 +13,8 @@ import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.*
 import org.junit.Assert.*
 import org.junit.Rule
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -22,6 +24,14 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class SelectedOptionRationaleUiTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule val compose = createComposeRule()
 
     @Test fun lessonExplainsEachSelectedWrongValueWithoutChangingGradingOrCommonFeedback() {

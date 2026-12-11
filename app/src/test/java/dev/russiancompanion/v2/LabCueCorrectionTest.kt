@@ -6,7 +6,9 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import dev.russiancompanion.data.local.LocalStore
 import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.V2App
+import dev.russiancompanion.v2.ui.V2UiWork
 import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.After
 import org.junit.runner.RunWith
@@ -16,6 +18,14 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk=[33])
 class LabCueCorrectionTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule val compose=createComposeRule()
     private val stores=mutableListOf<LocalStore>()
     @After fun close() { stores.forEach { it.close() } }

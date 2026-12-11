@@ -36,7 +36,7 @@ Compound numbers are said in order, with no "and": 245 = две́сти со́р
 | one | оди́н стол | одна́ кни́га | одно́ окно́ |
 | two | два стола́ | две кни́ги | два окна́ |
 
-Only 1 and 2 (and numbers ending in them, like 21, 32) change for gender. ты́сяча is feminine, so 2 000 is **две** ты́сячи.
+Among the simple cardinals, 1 and 2 change for gender, including at the end of a compound number such as 21 or 32. Ты́сяча is feminine, so 2 000 is **две** ты́сячи.
 
 ## 4. The genitive case
 
@@ -64,7 +64,7 @@ The genitive is the "of" case. You need it for:
 | неде́ля | неде́ли | -я → -и |
 | дверь | две́ри | f. -ь → -и |
 
-Short rule: **masculine and neuter take -а / -я; feminine takes -ы / -и.**
+For the regular classes shown, masculine and neuter usually take -а / -я, and feminine usually takes -ы / -и. Nouns like па́па follow the -а pattern regardless of gender.
 
 ### Genitive plural
 
@@ -85,15 +85,15 @@ Irregular ones you need now: челове́к → **люде́й** (but 5 чел
 
 ## 5. The noun after a number
 
-This rule is used constantly: with prices, ages, times, and counting.
+Use these forms when the counted phrase is a subject or an inanimate direct object. Unit 22 covers counting in other cases.
 
 | The number ends in | Noun form | Example |
 | --- | --- | --- |
 | 1 (but not 11) | nominative singular | оди́н рубль, два́дцать оди́н рубль |
 | 2, 3, 4 (but not 12–14) | genitive singular | два рубля́, три кни́ги |
-| 5–20, 0, and 11–14 | genitive plural | пять рубле́й, оди́ннадцать книг |
+| 0, 5–9, or 11–14 | genitive plural | пять рубле́й, оди́ннадцать книг |
 
-Only the **last word** of the number matters: 21 рубль, 22 рубля́, 25 рубле́й, 111 рубле́й.
+Check the last two digits first for 11–14. Otherwise use the last digit: 21 рубль, 22 рубля́, 25 рубле́й, 111 рубле́й.
 
 ### Money
 

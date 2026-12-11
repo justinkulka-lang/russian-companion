@@ -36,18 +36,18 @@ Rules of thumb: **-нибудь** in questions, commands, the future, and repeat
 
 ## 3. Capital Вы in letters
 
-In a letter to one person you address politely, **Вы** and its forms (Вас, Вам, Ваш) are written with a **capital letter**. To several people, or in ordinary text, use a small вы.
+**Вы**, **Вас**, **Вам** and **Ваш** can be capitalized as a courtesy to one person in a formal or personal letter. Use lowercase when addressing several people.
 
 ## 4. Writing an address
 
-A Russian address goes from the **largest** unit to the **smallest**:
+Address formats vary. The course uses three-line examples with the locality, street or building, and recipient. For mail, use the postal operator's current format and include the postcode.
 
 | Line | Example |
 | --- | --- |
-| Country, city | Росси'я, г. Москва' |
+| Locality | г. Москва' |
 | Street, building, apartment | ул. Ле'нина, д. 5, кв. 12 |
 | Postcode | 125009 |
-| Recipient (in the dative: "to whom") | Ивано'ву Ива'ну Петро'вичу |
+| Recipient in this practice example | Ивано'ву Ива'ну Петро'вичу |
 
 | Abbreviation | Stands for | Meaning |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ A Russian address goes from the **largest** unit to the **smallest**:
 | closing | Пиши'! Обнима'ю. | С уваже'нием, … |
 | sign-off | Твой Серге'й / Твоя' Ле'на | your name and surname |
 
-The greeting is followed by an exclamation mark, and the first line begins with a capital.
+An exclamation mark after the greeting is common. Begin the next sentence with a capital.
 
 ## Quick self-test
 

@@ -13,6 +13,8 @@ import dev.russiancompanion.v2.curriculum.*
 import dev.russiancompanion.v2.ui.*
 import org.junit.Assert.*
 import org.junit.Rule
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -21,6 +23,14 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class OptionPresentationUiTest {
+    @Before fun keepFixtureQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = true
+    }
+
+    @After fun restorePracticeQuestionOrder() {
+        V2UiWork.keepPracticeQuestionOrderForTests = false
+    }
+
     @get:Rule val compose = createComposeRule()
 
     @Test fun lessonRendersPermutedOrderAndKeepsValueSelectionAfterStateRestore() {
@@ -46,13 +56,14 @@ class OptionPresentationUiTest {
                     }, { _, _ -> }, { _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}, {}, { _, _ -> }, {})
             }
             val prefix = "v2-option-${item.id}-"
-            assertEquals(lessonPresentedOptions(item, step.id), displayed(prefix))
+            val before = displayed(prefix)
+            assertEquals(item.options.toSet(), before.toSet())
             val wrong = item.options.first { it != item.answer }
             compose.onNodeWithTag(prefix + wrong).performScrollTo().performClick()
             compose.onNodeWithTag(prefix + wrong).assertIsSelected()
             assertFalse(store.v2Attempts().last().correct)
             restore.emulateSavedInstanceStateRestore()
-            assertEquals(lessonPresentedOptions(item, step.id), displayed(prefix))
+            assertEquals(before, displayed(prefix))
             compose.onNodeWithTag(prefix + wrong).performScrollTo().assertIsSelected()
             compose.onNodeWithTag(prefix + item.answer).performScrollTo().performClick()
             assertTrue(store.v2Attempts().last().correct)
@@ -76,7 +87,7 @@ class OptionPresentationUiTest {
             }) }
             compose.waitUntil(30_000) { displayed("v2-lab-option-").isNotEmpty() }
             val before = displayed("v2-lab-option-")
-            assertEquals(labPresentedOptions(item, lab), before)
+            assertEquals(item.options.toSet(), before.toSet())
             val option = item.options.first { it != item.answer }
             compose.onNodeWithTag("v2-lab-option-$option").performScrollTo().performClick()
             restore.emulateSavedInstanceStateRestore()

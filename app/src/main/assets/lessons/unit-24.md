@@ -4,7 +4,7 @@ This lesson covers where не goes, the genitive after negation, negative words 
 
 ## 1. не goes right before what it negates
 
-**не** negates the word that follows it.
+**не** usually goes directly before the word or phrase it negates.
 
 | Sentence | Meaning |
 | --- | --- |
@@ -23,7 +23,7 @@ From Unit 10: нет replaces есть and the missing thing goes into the genit
 | Его́ нет до́ма. | Его́ не́ было до́ма. | Его́ не бу́дет до́ма. |
 | Здесь нет метро́. | Здесь не́ было метро́. | Здесь не бу́дет метро́. |
 
-The verb is always neuter singular (не́ было, не бу́дет), whatever the noun.
+The construction uses the impersonal **не́ было** (neuter singular past) and **не бу́дет** (third-person singular future).
 
 Compare existence and location:
 
@@ -37,11 +37,11 @@ With a negated verb, the object may go into the **genitive** instead of the accu
 - Genitive is preferred when the object is indefinite or abstract: Я не ви́жу никако́й ра́зницы. I see no difference at all. Он не име́ет пра́ва. He has no right.
 - Accusative is usual for specific, concrete things: Я не чита́л э́ту кни́гу. I haven't read this book.
 
-At A1 the accusative is never wrong with a specific object. Recognise the genitive when you read it.
+For a specific direct object, the accusative is a useful default. Some negative expressions strongly favor the genitive, so learn these as you meet them.
 
 ## 4. Negative pronouns: ни- + double negation
 
-**ни-** words mean "no one", "nothing", "never". The verb **also** takes не. Russian requires double negation.
+Negative pronouns and adverbs such as никто́ and никогда́ normally occur with не on a finite verb, or with нет. This is called negative concord.
 
 | Word | Meaning | Example |
 | --- | --- | --- |

@@ -17,15 +17,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
+import dev.russiancompanion.v2.audio.LessonAudioClips
 import dev.russiancompanion.v2.curriculum.lenientTypedForm
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.text.Normalizer
 import java.time.LocalDate
 import kotlin.random.Random
@@ -58,6 +63,21 @@ internal object VocabBank {
     } catch (_: java.io.IOException) {
         emptyList()
     }.also { cached = it }
+}
+
+internal fun withPlayableWordAudio(words: List<VocabWord>, clips: LessonAudioClips?): List<VocabWord> =
+    words.map { word ->
+        if (word.audioPath?.let { clips?.verifiedClip(it) } != null) word else word.copy(clip = String())
+    }
+
+@Composable
+internal fun rememberWordBank(): List<VocabWord>? {
+    val context = LocalContext.current
+    val clips = LocalLessonAudio.current?.clips
+    val words by produceState<List<VocabWord>?>(null, context, clips) {
+        value = withContext(Dispatchers.IO) { withPlayableWordAudio(VocabBank.get(context), clips) }
+    }
+    return words
 }
 
 /** Box 0 = never seen. A right answer moves a word up one box; a wrong answer sends it back to box 1, due again today. */
@@ -125,10 +145,11 @@ internal fun buildWordSession(
         .sortedBy { states.getValue(it.id).dueDay }.take(maxCards)
     val fresh = pool.filter { states[it.id] == null }.take(newLimit.coerceAtMost((maxCards - due.size).coerceAtLeast(0)))
     val meet = fresh.map { WordCard(it, WordCardKind.MEET) }
+    val englishSenseCounts = pool.asSequence().flatMap { englishSenses(it.english).asSequence() }.groupingBy { it }.eachCount()
     val asked = (due + fresh).shuffled(random).map { word ->
         val box = states[word.id]?.box ?: 0
         when {
-            box >= 3 -> WordCard(word, WordCardKind.SPELL)
+            box >= 3 && englishSenses(word.english).all { englishSenseCounts[it] == 1 } -> WordCard(word, WordCardKind.SPELL)
             word.audioPath != null && box >= 1 && random.nextBoolean() ->
                 WordCard(word, WordCardKind.LISTEN, russianOptions(word, pool, random))
             else -> WordCard(word, WordCardKind.MEANING, englishOptions(word, pool, random))
@@ -137,19 +158,36 @@ internal fun buildWordSession(
     return meet + asked
 }
 
-private fun englishOptions(word: VocabWord, pool: List<VocabWord>, random: Random): List<String> =
-    (pickOthers(word, pool, random) { it.english } + word.english).shuffled(random)
+private val englishSenseSeparator = Regex("[,;]\\s+")
 
-private fun russianOptions(word: VocabWord, pool: List<VocabWord>, random: Random): List<String> =
-    (pickOthers(word, pool, random) { it.russian } + word.russian).shuffled(random)
+internal fun englishSenses(label: String): Set<String> =
+    englishSenseSeparator.split(label.lowercase()).map { it.trim().removePrefix("to ") }.toSet()
 
-private fun pickOthers(word: VocabWord, pool: List<VocabWord>, random: Random, label: (VocabWord) -> String): List<String> {
-    val near = pool.filter { kotlin.math.abs(it.unit - word.unit) <= 3 }
-    val source = (near.shuffled(random) + pool.shuffled(random)).map(label)
-    return source.filter { it != label(word) && plainWord(it) != plainWord(label(word)) }.distinct().take(3)
+internal fun englishOptions(word: VocabWord, pool: List<VocabWord>, random: Random): List<String> {
+    val senses = englishSenses(word.english)
+    val source = nearbyWords(word, pool, random).map { it.english }.distinct()
+    val used = senses.toMutableSet()
+    val others = source.asSequence().filter { candidate ->
+        val meanings = englishSenses(candidate)
+        if (meanings.any { it in used }) false else {
+            used.addAll(meanings)
+            true
+        }
+    }.take(3).toList()
+    return (others + word.english).shuffled(random)
 }
 
-/** Stress marks, case, ё/е and spacing do not count when a word is spelled. */
+internal fun russianOptions(word: VocabWord, pool: List<VocabWord>, random: Random): List<String> {
+    val target = plainWord(word.russian)
+    val others = nearbyWords(word, pool, random).map { it.russian }.asSequence()
+        .filter { plainWord(it) != target }.distinctBy(::plainWord).take(3).toList()
+    return (others + word.russian).shuffled(random)
+}
+
+private fun nearbyWords(word: VocabWord, pool: List<VocabWord>, random: Random): List<VocabWord> =
+    pool.filter { kotlin.math.abs(it.unit - word.unit) <= 3 }.shuffled(random) + pool.shuffled(random)
+
+/** Stress marks, case, optional dots and spacing do not count when a word is spelled. */
 internal fun plainWord(value: String): String =
     lenientTypedForm(Normalizer.normalize(value, Normalizer.Form.NFC)).trim().replace(Regex("\\s+"), " ")
 
@@ -158,21 +196,20 @@ internal fun spelledRight(response: String, word: VocabWord): Boolean = plainWor
 @Composable
 internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -> Unit) {
     val context = LocalContext.current
-    val words = remember { VocabBank.get(context) }
+    val wordBank = rememberWordBank()
+    val words = wordBank.orEmpty()
     val store = remember { WordProgressStore(context) }
     var states by remember { mutableStateOf(store.all()) }
     val today = remember { LocalDate.now().toEpochDay() }
     var scope by rememberSaveable { mutableStateOf(if (unitNumber > 0) WordScope.UNIT else WordScope.UP_TO_CURRENT) }
     val focusUnit = if (unitNumber > 0) unitNumber else currentUnit
-    val pool = remember(scope, words) { wordsInScope(words, scope, focusUnit, currentUnit) }
+    val pool = remember(scope, words, focusUnit, currentUnit) { wordsInScope(words, scope, focusUnit, currentUnit) }
     var session by remember { mutableStateOf<List<WordCard>?>(null) }
     var showList by rememberSaveable { mutableStateOf(false) }
-    val audio = LocalLessonAudio.current?.engine
-    val play: (VocabWord) -> Unit = { word -> word.audioPath?.let { path -> audio?.playModel(path) { } } }
 
     val running = session
     if (running != null) {
-        V2WordSession(running, pool, play, onAnswer = { word, correct ->
+        V2WordSession(running, pool, onAnswer = { word, correct ->
             val next = nextWordState(states[word.id], correct, today)
             store.save(word.id, next)
             states = states + (word.id to next)
@@ -180,13 +217,18 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
         return
     }
 
+    val play = rememberWordPlayback(Unit)
     V2Scaffold(title = "Words", tab = null, onTab = {}, onBack = onBack) {
+        if (wordBank == null) {
+            Text("Loading words")
+            return@V2Scaffold
+        }
         if (words.isEmpty()) {
             Text("The word list could not be opened on this device.")
             return@V2Scaffold
         }
         Text(
-            "Learn the words for your units with their recordings. Words you know come back less often; words you miss come back tomorrow.",
+            "Learn the words for your units with recordings where available. Words you know come back less often; words you miss are due again today.",
             modifier = Modifier.semantics { testTag = "v2-words-heading" },
         )
         Spacer(Modifier.height(8.dp))
@@ -214,14 +256,14 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
         if (showList) {
             pool.groupBy { it.unit }.toSortedMap().forEach { (unit, unitWords) ->
                 Text("Unit $unit", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
-                unitWords.forEach { word -> WordRow(word, states[word.id], play) }
+                unitWords.forEach { word -> WordRow(word, states[word.id]) { word.audioPath?.let { play(it) {} } } }
             }
         }
     }
 }
 
 @Composable
-private fun WordRow(word: VocabWord, state: WordState?, play: (VocabWord) -> Unit) {
+private fun WordRow(word: VocabWord, state: WordState?, play: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Column(Modifier.weight(1f)) {
             V2LearnerText(word.russian, style = MaterialTheme.typography.titleMedium, russianExample = true)
@@ -232,7 +274,7 @@ private fun WordRow(word: VocabWord, state: WordState?, play: (VocabWord) -> Uni
             style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
         )
-        if (word.audioPath != null) TextButton(onClick = { play(word) }) { Text("Play") }
+        if (word.audioPath != null) TextButton(onClick = play, modifier = Modifier.semantics { contentDescription = "Play ${word.russian}" }) { Text("Play") }
     }
 }
 
@@ -240,7 +282,6 @@ private fun WordRow(word: VocabWord, state: WordState?, play: (VocabWord) -> Uni
 private fun V2WordSession(
     cards: List<WordCard>,
     pool: List<VocabWord>,
-    play: (VocabWord) -> Unit,
     onAnswer: (VocabWord, Boolean) -> Unit,
     onDone: () -> Unit,
     onBack: () -> Unit,
@@ -253,11 +294,22 @@ private fun V2WordSession(
     var typed by remember(cards, index) { mutableStateOf("") }
     val retried = remember(cards) { mutableSetOf<String>() }
     val card = queue.getOrNull(index)
+    val playClip = rememberWordPlayback(index)
+    var heard by remember(index) { mutableStateOf(false) }
+    var audioFailed by remember(index) { mutableStateOf(false) }
+    fun play(word: VocabWord) {
+        word.audioPath?.let { path ->
+            playClip(path) { success ->
+                heard = heard || success
+                audioFailed = !success
+            }
+        }
+    }
 
     V2Scaffold(title = "Words", tab = null, onTab = {}, onBack = onBack) {
         if (card == null) {
             Text("Done. $right of $asked right.", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { testTag = "v2-words-done" })
-            Text("Missed words come back tomorrow. Words you got right come back in a few days, then less and less often.")
+            Text("Missed words are due again today. Words you got right come back at longer intervals.")
             V2PrimaryButton("Back to Words", onDone, tag = "v2-words-finish")
             return@V2Scaffold
         }
@@ -269,14 +321,12 @@ private fun V2WordSession(
         fun answer(correct: Boolean) {
             asked += 1
             if (correct) right += 1
-            // The second try at a missed word does not move it: it stays due tomorrow.
+            // The second try at a missed word does not move it: it stays due today.
             if (card.word.id !in retried) onAnswer(card.word, correct)
             // A missed word is asked once more at the end of the sitting.
             if (!correct && card.word.id !in retried) {
                 retried += card.word.id
-                val options = if (card.kind == WordCardKind.MEANING) card.options else
-                    (pool.filter { it.id != card.word.id && it.english != card.word.english }.shuffled().map { it.english }
-                        .distinct().take(3) + card.word.english).shuffled()
+                val options = englishOptions(card.word, pool, Random.Default)
                 queue = queue + WordCard(card.word, WordCardKind.MEANING, options)
             }
         }
@@ -287,7 +337,7 @@ private fun V2WordSession(
                     modifier = Modifier.semantics { testTag = "v2-words-russian" })
                 Text(card.word.english, style = MaterialTheme.typography.titleLarge)
                 if (card.word.audioPath != null) V2SecondaryButton("Play again", { play(card.word) }, tag = "v2-words-play")
-                Text("Say it out loud with the recording, then go on.")
+                if (card.word.audioPath != null) Text("Say it out loud with the recording, then go on.")
                 V2PrimaryButton("Next", { advance() }, tag = "v2-words-next")
             }
             WordCardKind.MEANING, WordCardKind.LISTEN -> {
@@ -300,6 +350,10 @@ private fun V2WordSession(
                 } else {
                     Text("Which word do you hear?", style = MaterialTheme.typography.labelLarge)
                     V2PrimaryButton("Play again", { play(card.word) }, tag = "v2-words-play")
+                    if (audioFailed && !heard) {
+                        Text("The recording could not play.")
+                        V2SecondaryButton("Skip this word", { advance() })
+                    }
                 }
                 Spacer(Modifier.height(8.dp))
                 card.options.forEachIndexed { i, option ->
@@ -316,7 +370,7 @@ private fun V2WordSession(
                             answer(option == target)
                             if (card.kind == WordCardKind.MEANING) play(card.word)
                         }
-                    }, tag = "v2-words-option-$i")
+                    }, enabled = card.kind != WordCardKind.LISTEN || heard, tag = "v2-words-option-$i")
                 }
                 picked?.let { chosen ->
                     WordResult(card.word, chosen == target)
@@ -341,12 +395,12 @@ private fun V2WordSession(
                         play(card.word)
                     }, enabled = typed.isNotBlank(), tag = "v2-words-check")
                     TextButton(onClick = {
-                        picked = typed.ifBlank { " " }
+                        picked = ""
                         answer(false)
                         play(card.word)
                     }) { Text("I don't know") }
                 } else {
-                    WordResult(card.word, spelledRight(typed, card.word))
+                    WordResult(card.word, picked?.let { spelledRight(it, card.word) } == true)
                     V2PrimaryButton("Next", { advance() }, tag = "v2-words-next")
                 }
             }
@@ -357,7 +411,7 @@ private fun V2WordSession(
 @Composable
 private fun WordResult(word: VocabWord, correct: Boolean) {
     Column(Modifier.padding(vertical = 8.dp)) {
-        Text(if (correct) "Right." else "Not quite. It comes back at the end and again tomorrow.", style = MaterialTheme.typography.titleMedium)
+        Text(if (correct) "Right." else "Not quite. This word is due again today.", style = MaterialTheme.typography.titleMedium)
         V2LearnerText(word.russian, style = MaterialTheme.typography.headlineSmall, russianExample = true)
         Text(word.english)
     }

@@ -4,7 +4,7 @@ This lesson covers the reflexive possessive свой ("one's own"), the reflexiv
 
 ## 1. свой: "one's own"
 
-**свой** means "my / your / his / her / our / their **own**", always referring back to the **subject of the same clause**. It declines like мой.
+**свой** means "my / your / his / her / our / their **own**". In the patterns here it refers to the subject of its own clause and declines like мой.
 
 | | Masculine | Feminine | Neuter | Plural |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ With a **third-person** subject (он, она́, они́, a noun), you must cho
 | Ива́н говори́т со свои́м бра́том. | Ivan is talking to **his own** brother. |
 | Ива́н говори́т с его́ бра́том. | Ivan is talking to **his** (someone else's) brother. |
 
-With я, ты, мы, вы, both мой and свой are possible: Я люблю́ мою́ / свою́ рабо́ту.
+With я, ты, мы and вы, **свой** is the usual neutral choice for the subject's own possession. Another possessive can emphasize the owner.
 
 ### When свой is not used
 
@@ -59,7 +59,7 @@ Useful phrases: как ты себя́ чу́вствуешь? (how do you feel?
 | result | поэ́тому | Шёл дождь, поэ́тому мы оста́лись до́ма. |
 | concession | хотя́ | Хотя́ бы́ло хо́лодно, мы гуля́ли. Although it was cold, we went for a walk. |
 
-After что́бы with a **different** subject, the verb is always **past tense**, whatever the time: Скажи́ ему́, что́бы он позвони́л. Tell him to call.
+With a different explicit subject, что́бы usually takes the past-shaped verb form. This form can refer to a future action: Скажи́ ему́, что́бы он позвони́л. Tell him to call.
 
 ## Quick self-test
 

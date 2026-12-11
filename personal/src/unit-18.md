@@ -53,7 +53,7 @@ The genitive works only with the one-word comparative. Use **чем** whenever t
 - бо'лее интере'сная кни'га — a more interesting book
 - в бо'лее дешёвом магази'не — in a cheaper shop
 
-Use this form **before a noun** and in any case other than the nominative.
+This form can go before a noun or after it as a predicate. The adjective has its normal agreement and case endings.
 
 ## 4. The superlative
 
@@ -63,7 +63,7 @@ The most common form is **са'мый** + adjective. Both agree:
 - са'мая интере'сная кни'га — the most interesting book
 - в са'мом большо'м до'ме — in the biggest house
 
-Other patterns you will meet: лу'чше всех (best of all, of people), лу'чше всего' (best of all, of things), and bookish -ейший: интере'снейший.
+Other patterns include лу'чше всех (better than everyone), лу'чше всего' (best of all) and formal forms in -ейший, such as интере'снейший, which can mean "extremely interesting" or "most interesting" in context.
 
 ## 5. кото'рый: "which, who, that"
 
@@ -80,7 +80,7 @@ Other patterns you will meet: лу'чше всех (best of all, of people), л�
 | Э'то друг, с кото'рым я рабо'таю. | друг (m) | after с → instrumental |
 | Э'то лю'ди, кото'рым я помога'ю. | лю'ди (pl) | помога'ть takes dative |
 
-A comma always comes before кото'рый.
+Separate the relative clause with a comma. A preposition at the start of that clause comes after the comma: дом, в кото'ром я живу'.
 
 ### Question or relative clause?
 

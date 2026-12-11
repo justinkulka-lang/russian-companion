@@ -100,9 +100,14 @@ internal fun unitTestAttemptCurrent(pack: V2CurriculumPack, attempt: V2UnitTestA
         attempt.itemIds == plan.itemIds && attempt.passMarkPercent == plan.passMarkPercent
 }
 
-/** [attemptId] reorders options for each new attempt; empty keeps the legacy fixed order. */
+private const val SHUFFLED_UNIT_TEST_PREFIX = "shuffled:"
+
+internal fun newUnitTestAttemptId(): String = SHUFFLED_UNIT_TEST_PREFIX + java.util.UUID.randomUUID()
+
+/** Existing attempts used the unit alone to order options. New ones carry their visit in the ID. */
 internal fun unitTestPresentedOptions(item: V2CheckItem, unitNumber: Int, attemptId: String = ""): List<String> =
-    presentedOptions(item, canonicalParts(listOfNotNull("unit-test", unitNumber.toString(), attemptId.ifEmpty { null })))
+    presentedOptions(item, canonicalParts(listOfNotNull("unit-test", unitNumber.toString(),
+        attemptId.takeIf { it.startsWith(SHUFFLED_UNIT_TEST_PREFIX) })))
 
 /** Scores every answered index against the current reviewed items; unanswered items count as wrong. */
 internal fun scoreUnitTest(pack: V2CurriculumPack, attempt: V2UnitTestAttempt): Int =

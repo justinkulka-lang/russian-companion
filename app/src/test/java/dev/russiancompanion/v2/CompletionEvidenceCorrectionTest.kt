@@ -17,7 +17,7 @@ import java.io.ByteArrayOutputStream
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk=[33])
 class CompletionEvidenceCorrectionTest {
-    @Test fun changedContentCannotKeepAnOldCompletionOrUnlockItsSuccessor() {
+    @Test fun changedContentCannotKeepAnOldCompletionAndTheSuccessorStaysOpen() {
         val p=pack()
         LocalStore.openInMemory(context()).use { store ->
             completeEvidence(p,store,6)
@@ -29,12 +29,12 @@ class CompletionEvidenceCorrectionTest {
             val changed=p.copy(items=p.items.map { if(it.id==item.id) it.copy(answer=it.options.first { a->a!=it.answer }) else it })
             assertFalse(advancementDecision(changed,changed.unit(6)!!,learner).allowed)
             assertNotEquals("Historical completion is not current completion",V2UnitState.COMPLETED,unitState(changed,changed.unit(6)!!,learner))
-            assertEquals(V2UnitState.LOCKED,unitState(changed,changed.unit(7)!!,learner))
+            assertEquals(V2UnitState.AVAILABLE,unitState(changed,changed.unit(7)!!,learner))
             assertTrue("History must survive content changes",store.governedLearnerDocument().unitCompletions.any { it.unitNumber==6 })
         }
     }
 
-    @Test fun hashCorrectRestoredUnsupportedCompletionIsHistoricalAndCannotUnlock() {
+    @Test fun hashCorrectRestoredUnsupportedCompletionIsHistorical() {
         val p=pack()
         val ctx = context()
         val databaseName = "historical-completion-${System.nanoTime()}.db"
@@ -54,7 +54,7 @@ class CompletionEvidenceCorrectionTest {
                     val learner = restored.v2LearnerView()
                     assertTrue(6 in learner.completedUnitNumbers)
                     assertNotEquals(V2UnitState.COMPLETED, unitState(p, p.unit(6)!!, learner))
-                    assertEquals(V2UnitState.LOCKED, unitState(p, p.unit(7)!!, learner))
+                    assertEquals(V2UnitState.AVAILABLE, unitState(p, p.unit(7)!!, learner))
                 }
             }
         } finally {
@@ -64,12 +64,12 @@ class CompletionEvidenceCorrectionTest {
         }
     }
 
-    @Test fun changedEvidenceIsRecomputedAndLaterPlacementDoesNotUnlockFutureUnits() {
+    @Test fun changedEvidenceIsRecomputedWithoutLockingFutureUnits() {
         val p=pack()
         LocalStore.openInMemory(context()).use { store ->
             completeEvidence(p,store,6)
             val first=store.v2LearnerView()
-            assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(8)!!,first))
+            assertEquals(V2UnitState.AVAILABLE,unitState(p,p.unit(8)!!,first))
             val unit=p.unit(6)!!
             // T14-A1 (D82a): first check -> u6-st-check-possessive / u6-i-possessive-1.
             // Dictation now comes first and has no alternate option to plant.
@@ -78,17 +78,15 @@ class CompletionEvidenceCorrectionTest {
             val item = p.item(step.itemIds.single { it == "u6-i-possessive-1" })!!
             val missingAttestation=first.copy(bookAttestedUnits=first.bookAttestedUnits - 6)
             assertEquals(V2UnitState.CURRENT,unitState(p,unit,missingAttestation))
-            assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(7)!!,missingAttestation))
+            assertEquals(V2UnitState.AVAILABLE,unitState(p,p.unit(7)!!,missingAttestation))
             assertEquals(V2UnitState.COMPLETED,unitState(p,unit,first))
-            // An already advanced profile still cannot bypass its now-stale claimed prerequisite.
+            // The bookmarked unit stays open even when older completion evidence becomes stale.
             store.v2SaveProfile(store.v2Profile().copy(currentUnitNumber=7))
             val advanced=store.v2LearnerView()
             val changed=p.copy(items=p.items.map { if(it.id==item.id) it.copy(answer=it.options.first { a->a!=it.answer }) else it })
-            assertEquals(V2UnitState.LOCKED,unitState(changed,changed.unit(7)!!,advanced))
-            val repair=continueTarget(changed,advanced)
-            assertEquals(6,repair.unitNumber)
-            assertTrue(repair.opensUnitReview)
-            assertNull(repair.sessionId)
+            assertEquals(V2UnitState.CURRENT,unitState(changed,changed.unit(7)!!,advanced))
+            assertFalse(6 in currentCompletedUnitNumbers(changed, advanced))
+            assertEquals(7, continueTarget(changed, advanced).unitNumber)
         }
     }
 
@@ -99,11 +97,11 @@ class CompletionEvidenceCorrectionTest {
             val current=store.v2LearnerView()
             assertEquals(V2UnitState.COMPLETED,unitState(p,p.unit(6)!!,current))
             val claimedPrerequisites=current.copy(governedAttempts=null,governedStepDigests=null,governedStepSchemas=null)
-            assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(6)!!,claimedPrerequisites))
+            assertEquals(V2UnitState.CURRENT,unitState(p,p.unit(6)!!,claimedPrerequisites))
             // Preserve the original resume-placement case: only Unit6 is claimed, without evidence.
             val unbound=claimedPrerequisites.copy(completedUnitNumbers=setOf(6))
             assertEquals(V2UnitState.CURRENT,unitState(p,p.unit(6)!!,unbound))
-            assertEquals(V2UnitState.LOCKED,unitState(p,p.unit(7)!!,unbound))
+            assertEquals(V2UnitState.AVAILABLE,unitState(p,p.unit(7)!!,unbound))
         }
     }
     private fun completeEvidence(p:V2CurriculumPack,store:LocalStore,n:Int) {

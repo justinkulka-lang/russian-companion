@@ -45,8 +45,10 @@ internal const val GRADEBOOK_NOTE =
  * Only rows with a recorded insertion order count; nothing is inferred.
  */
 internal fun gradebook(pack: V2CurriculumPack, learner: V2LearnerView): List<V2GradebookUnit> {
-    val reached = (currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber).toSortedSet()
     val attempts = learner.governedAttempts.orEmpty().filter { it.acceptedOrder > 0 }
+    val reached = (currentCompletedUnitNumbers(pack, learner) + learner.currentUnitNumber +
+        attempts.map { it.unitNumber } + learner.unitTestAttempts.filter { it.submittedOrder > 0 }.map { it.unitNumber } +
+        learner.spacedReviews.map { it.unitNumber } + learner.reviewAssignments.flatMap { it.slots }.map { it.ownerUnit }).toSortedSet()
     val assignments = learner.reviewAssignments.associateBy { it.id }
     // Each review answer resolves to its slot's objective; correctness uses the current reviewed item.
     val reviewRows = learner.reviewAnswers.mapNotNull { answer ->

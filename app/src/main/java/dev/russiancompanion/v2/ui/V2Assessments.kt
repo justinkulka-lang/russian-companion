@@ -10,10 +10,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
@@ -46,13 +46,23 @@ internal data class QuizQuestion(
     val audioPath: String? = null,
 )
 
-internal fun itemUnit(item: V2CheckItem): Int? = Regex("^u(\\d+)\\b").find(item.id)?.groupValues?.get(1)?.toIntOrNull()
+// These cues are fragments of a larger example, story or comparison in the course.
+private val contextualQuizItems = setOf(
+    "u1-g-guided-iotated",
+    "u24-g-concord-0",
+    "u29-g-register-1", "u29-i-register-1", "u29-i-register-2", "u29-i-register-3", "u29-i-register-4", "u29-i-register-5",
+    "u29-g-reading-1", "u29-i-reading-1", "u29-i-reading-2", "u29-i-reading-3",
+    "u30-g-capstone-0", "u30-i-capstone-1", "u30-i-capstone-2",
+)
 
-/** Closed questions with a fixed answer; typed questions are left to the lessons. */
-internal fun choiceItemsByUnit(pack: V2CurriculumPack): Map<Int, List<V2CheckItem>> = pack.items
-    .filter { !it.isTypedResponse() && it.options.size >= 2 && it.answer in it.options && it.prompt.isNotBlank() }
-    .mapNotNull { item -> itemUnit(item)?.let { it to item } }
-    .groupBy({ it.first }, { it.second })
+internal fun choiceItemsByUnit(pack: V2CurriculumPack): Map<Int, List<V2CheckItem>> {
+    val unitsByObjective = pack.units.flatMap { unit -> unit.objectives.map { it.id to unit.number } }.toMap()
+    return pack.items.asSequence()
+        .filter { item -> !item.isTypedResponse() && item.options.distinct().size >= 2 && item.answer in item.options &&
+            item.prompt.isNotBlank() && !item.id.startsWith("u5-i-prep-field-") && item.id !in contextualQuizItems }
+        .mapNotNull { item -> unitsByObjective[item.objectiveId]?.let { it to item } }
+        .groupBy({ it.first }, { it.second })
+}
 
 private fun itemQuestion(item: V2CheckItem, unit: Int, random: Random) =
     QuizQuestion(QuizPart.GRAMMAR, unit, item.options.shuffled(random), item.answer, item = item)
@@ -62,33 +72,36 @@ internal val PLACEMENT_BANDS: List<IntRange> = (0 until 10).map { (it * 3 + 1)..
 internal const val PLACEMENT_PER_BAND = 4
 internal const val PLACEMENT_PASS = 3
 
-internal fun placementBand(pack: V2CurriculumPack, band: IntRange, random: Random): List<QuizQuestion> {
-    val byUnit = choiceItemsByUnit(pack)
-    val pool = band.flatMap { unit -> byUnit[unit].orEmpty().map { unit to it } }.shuffled(random)
-    // Spread the four questions over the band's units where possible.
-    val picked = pool.groupBy { it.first }.values.flatMap { it.take(2) }.shuffled(random).take(PLACEMENT_PER_BAND)
-    return picked.map { (unit, item) -> itemQuestion(item, unit, random) }
+internal fun placementBand(pack: V2CurriculumPack, band: IntRange, random: Random): List<QuizQuestion> =
+    placementBand(choiceItemsByUnit(pack), band, random)
+
+private fun placementBand(byUnit: Map<Int, List<V2CheckItem>>, band: IntRange, random: Random): List<QuizQuestion> {
+    val byBandUnit = band.map { unit -> byUnit[unit].orEmpty().shuffled(random).map { unit to it } }
+    val first = byBandUnit.mapNotNull { it.firstOrNull() }
+    val remaining = byBandUnit.flatMap { it.drop(1) }.shuffled(random)
+    val usedObjectives = first.map { it.second.objectiveId }.toSet()
+    val extra = remaining.sortedBy { it.second.objectiveId in usedObjectives }.take(PLACEMENT_PER_BAND - first.size)
+    return (first + extra).shuffled(random).map { (unit, item) -> itemQuestion(item, unit, random) }
 }
 
-/** The unit to start at, given how many were right in each band tried, in order. */
+/** The first unpassed or untried band, or the last unit if the learner passed all bands. */
 internal fun placementResult(rightPerBand: List<Int>): Int {
-    val failed = rightPerBand.indexOfFirst { it < PLACEMENT_PASS }
-    return if (failed < 0) PLACEMENT_BANDS[(rightPerBand.size - 1).coerceIn(0, PLACEMENT_BANDS.lastIndex)].last.coerceAtMost(30)
-    else PLACEMENT_BANDS[failed].first
+    val passed = rightPerBand.take(PLACEMENT_BANDS.size).takeWhile { it in PLACEMENT_PASS..PLACEMENT_PER_BAND }.size
+    return PLACEMENT_BANDS.getOrNull(passed)?.first ?: PLACEMENT_BANDS.last().last
 }
 
 internal const val MOCK_LAST_UNIT = 20
 
 internal fun buildMockTest(pack: V2CurriculumPack, words: List<VocabWord>, random: Random): List<QuizQuestion> {
-    val inRange = words.filter { it.unit <= MOCK_LAST_UNIT }
-    val meaning = inRange.shuffled(random).take(15).map { word ->
-        val others = inRange.filter { it.english != word.english }.shuffled(random).map { it.english }.distinct().take(3)
-        QuizQuestion(QuizPart.WORDS, word.unit, (others + word.english).shuffled(random), word.english, russian = word.russian)
+    val inRange = words.filter { it.unit in 1..MOCK_LAST_UNIT }
+    // Reserve the audio questions before drawing meanings so a meaning cannot remove a needed clip.
+    val listeningWords = inRange.filter { it.audioPath != null }.distinctBy { plainWord(it.russian) }.shuffled(random).take(10)
+    val listeningIds = listeningWords.map { it.id }.toSet()
+    val meaning = inRange.filter { it.id !in listeningIds }.shuffled(random).take(15).map { word ->
+        QuizQuestion(QuizPart.WORDS, word.unit, englishOptions(word, inRange, random), word.english, russian = word.russian)
     }
-    val used = meaning.map { it.russian }.toSet()
-    val listening = inRange.filter { it.audioPath != null && it.russian !in used }.shuffled(random).take(10).map { word ->
-        val others = inRange.filter { plainWord(it.russian) != plainWord(word.russian) }.shuffled(random).map { it.russian }.distinct().take(3)
-        QuizQuestion(QuizPart.LISTENING, word.unit, (others + word.russian).shuffled(random), word.russian, audioPath = word.audioPath)
+    val listening = listeningWords.map { word ->
+        QuizQuestion(QuizPart.LISTENING, word.unit, russianOptions(word, inRange, random), word.russian, audioPath = word.audioPath)
     }
     val byUnit = choiceItemsByUnit(pack)
     val grammar = (1..MOCK_LAST_UNIT).flatMap { unit -> byUnit[unit].orEmpty().map { unit to it } }
@@ -104,7 +117,10 @@ internal fun scoreQuiz(questions: List<QuizQuestion>, answers: List<String?>, da
     QuizPart.entries.associateWith { part -> questions.count { it.part == part } },
 )
 
-internal fun MockScore.passedPart(part: QuizPart): Boolean = (total[part] ?: 0) == 0 || (right[part] ?: 0) * 3 >= (total[part] ?: 0) * 2
+internal fun MockScore.passedPart(part: QuizPart): Boolean {
+    val count = total[part] ?: return false
+    return count > 0 && (right[part] ?: 0) * 3 >= count * 2
+}
 
 internal class MockHistoryStore(context: Context) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -119,10 +135,16 @@ internal class MockHistoryStore(context: Context) {
     }
     private fun decode(text: String): MockScore? {
         val cells = text.split(',')
-        val day = cells.firstOrNull()?.toLongOrNull() ?: return null
+        val day = cells.firstOrNull()?.toLongOrNull()?.takeIf { it in LocalDate.MIN.toEpochDay()..LocalDate.MAX.toEpochDay() } ?: return null
         if (cells.size != QuizPart.entries.size + 1) return null
-        val pairs = cells.drop(1).map { cell -> cell.split('/').mapNotNull { it.toIntOrNull() } }
-        if (pairs.any { it.size != 2 }) return null
+        val pairs = cells.drop(1).map { cell ->
+            val values = cell.split('/')
+            if (values.size != 2) return null
+            val right = values[0].toIntOrNull() ?: return null
+            val total = values[1].toIntOrNull() ?: return null
+            if (total !in 0..45 || right !in 0..total) return null
+            listOf(right, total)
+        }
         return MockScore(day, QuizPart.entries.zip(pairs) { p, v -> p to v[0] }.toMap(), QuizPart.entries.zip(pairs) { p, v -> p to v[1] }.toMap())
     }
     private companion object {
@@ -133,9 +155,18 @@ internal class MockHistoryStore(context: Context) {
 
 @Composable
 private fun V2QuizQuestionView(question: QuizQuestion, number: Int, count: Int, onAnswer: (String) -> Unit) {
-    val audio = LocalLessonAudio.current?.engine
-    var chosen by remember(question, number) { mutableStateOf<String?>(null) }
-    LaunchedEffect(question, number) { question.audioPath?.let { audio?.playModel(it) { } } }
+    val playClip = rememberWordPlayback(question to number)
+    var chosen by rememberSaveable(question.answer, number) { mutableStateOf<String?>(null) }
+    var heard by remember(question, number) { mutableStateOf(false) }
+    var audioFailed by remember(question, number) { mutableStateOf(false) }
+    val path = question.audioPath
+    fun play() {
+        if (path != null) playClip(path) { success ->
+            heard = heard || success
+            audioFailed = !success
+        }
+    }
+    LaunchedEffect(question, number) { play() }
     V2Status("${question.part.label} · Question $number of $count")
     Spacer(Modifier.height(8.dp))
     when {
@@ -146,7 +177,8 @@ private fun V2QuizQuestionView(question: QuizQuestion, number: Int, count: Int, 
         }
         question.audioPath != null -> {
             Text("Which word do you hear?", style = MaterialTheme.typography.titleMedium)
-            V2SecondaryButton("Play again", { audio?.playModel(question.audioPath) { } }, tag = "v2-quiz-play")
+            V2SecondaryButton("Play again", { play() }, tag = "v2-quiz-play")
+            if (audioFailed && !heard) Text("The recording could not play. Try playing it again.")
         }
         else -> {
             Text("What does this mean?", style = MaterialTheme.typography.titleMedium)
@@ -157,9 +189,9 @@ private fun V2QuizQuestionView(question: QuizQuestion, number: Int, count: Int, 
     Spacer(Modifier.height(8.dp))
     question.options.forEachIndexed { i, option ->
         val mark = if (chosen == option) "●  " else ""
-        V2SecondaryButton(mark + option, { chosen = option }, tag = "v2-quiz-option-$i")
+        V2SecondaryButton(mark + option, { chosen = option }, enabled = path == null || heard, tag = "v2-quiz-option-$i")
     }
-    V2PrimaryButton(if (number == count) "Finish" else "Next", { chosen?.let(onAnswer) }, enabled = chosen != null, tag = "v2-quiz-next")
+    V2PrimaryButton(if (number == count) "Finish" else "Next", { chosen?.let(onAnswer) }, enabled = chosen != null && (path == null || heard), tag = "v2-quiz-next")
 }
 
 @Composable
@@ -172,7 +204,10 @@ private fun V2QuizReview(questions: List<QuizQuestion>, answers: List<String?>) 
         Column(Modifier.padding(vertical = 6.dp)) {
             V2Status("${q.part.label} · Unit ${q.unit}")
             when {
-                q.item != null -> V2LearnerText(q.item.prompt)
+                q.item != null -> {
+                    V2QuestionCue(q.item, "v2-quiz-review-cue")
+                    V2LearnerText(q.item.prompt)
+                }
                 q.russian != null -> V2LearnerText(q.russian, russianExample = true)
                 else -> Text("A recording")
             }
@@ -184,63 +219,49 @@ private fun V2QuizReview(questions: List<QuizQuestion>, answers: List<String?>) 
 
 @Composable
 internal fun V2PlacementScreen(pack: V2CurriculumPack, currentUnit: Int, onBack: () -> Unit, onSetCurrentUnit: (Int) -> Unit) {
-    var started by remember { mutableStateOf(false) }
-    var band by remember { mutableIntStateOf(0) }
-    var questions by remember { mutableStateOf<List<QuizQuestion>>(emptyList()) }
-    var answers by remember { mutableStateOf<List<String?>>(emptyList()) }
-    var index by remember { mutableIntStateOf(0) }
-    var rightPerBand by remember { mutableStateOf<List<Int>>(emptyList()) }
-    var allAsked by remember { mutableStateOf<List<QuizQuestion>>(emptyList()) }
-    var allAnswers by remember { mutableStateOf<List<String?>>(emptyList()) }
-    var result by remember { mutableStateOf<Int?>(null) }
+    var seed by rememberSaveable { mutableStateOf<Long?>(null) }
+    var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    val bands = remember(pack, seed) {
+        seed?.let { value ->
+            val byUnit = choiceItemsByUnit(pack)
+            val random = Random(value)
+            PLACEMENT_BANDS.map { placementBand(byUnit, it, random) }
+        }
+    }
+    val rightPerBand = bands.orEmpty().take(answers.size / PLACEMENT_PER_BAND)
+        .mapIndexed { index, questions ->
+            questions.indices.count { question -> questions[question].answer == answers[index * PLACEMENT_PER_BAND + question] }
+        }
+    val done = rightPerBand.any { it < PLACEMENT_PASS } || rightPerBand.size == PLACEMENT_BANDS.size
     V2Scaffold(title = "Placement test", tab = null, onTab = {}, onBack = onBack) {
-        val done = result
-        if (!started) {
-            Text("Find the right unit to work on. Questions start at Unit 1 and get harder while you keep getting them right; it stops at the first set you find hard. It takes 5 to 15 minutes and does not change your progress.",
+        if (bands == null) {
+            Text("Find a unit to work on. The test starts at Unit 1 and ends at the first set you find hard. It takes about 5 to 15 minutes.",
                 modifier = Modifier.semantics { testTag = "v2-placement-intro" })
-            V2PrimaryButton("Start", {
-                started = true
-                questions = placementBand(pack, PLACEMENT_BANDS[0], Random.Default)
-            }, tag = "v2-placement-start")
+            V2PrimaryButton("Start", { seed = Random.nextLong() }, tag = "v2-placement-start")
             return@V2Scaffold
         }
-        if (done != null) {
-            Text("Start at Unit $done", style = MaterialTheme.typography.headlineSmall,
+        if (done) {
+            val result = placementResult(rightPerBand)
+            Text("Start at Unit $result", style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading(); testTag = "v2-placement-result" })
             Text(rightPerBand.mapIndexed { i, right ->
                 val units = PLACEMENT_BANDS[i]
                 "Units ${units.first} to ${units.last}: $right of $PLACEMENT_PER_BAND"
             }.joinToString("\n"))
-            if (done != currentUnit) V2PrimaryButton("Make Unit $done my current unit", { onSetCurrentUnit(done); onBack() }, tag = "v2-placement-apply")
+            if (result != currentUnit) V2PrimaryButton("Make Unit $result my current unit", { onSetCurrentUnit(result); onBack() }, tag = "v2-placement-apply")
             else V2Status("That is already your current unit.")
-            Text("All units stay open. Read the lessons for anything below Unit $done that felt shaky.")
-            V2QuizReview(allAsked, allAnswers)
+            Text("All units stay open. Read the lessons for anything below Unit $result that felt shaky.")
+            V2QuizReview(bands.flatten().take(answers.size), answers)
             return@V2Scaffold
         }
-        val question = questions.getOrNull(index)
-        if (question == null) {
-            Text("No questions are available for this part of the course.")
+        val band = bands[rightPerBand.size]
+        if (band.size != PLACEMENT_PER_BAND) {
+            Text("There are too few questions to score this set.")
             return@V2Scaffold
         }
-        V2QuizQuestionView(question, index + 1, questions.size) { answer ->
+        val index = answers.size % PLACEMENT_PER_BAND
+        V2QuizQuestionView(band[index], index + 1, PLACEMENT_PER_BAND) { answer ->
             answers = answers + answer
-            if (index + 1 < questions.size) {
-                index += 1
-            } else {
-                val right = questions.indices.count { answers[it] == questions[it].answer }
-                rightPerBand = rightPerBand + right
-                allAsked = allAsked + questions
-                allAnswers = allAnswers + answers
-                val next = band + 1
-                if (right < PLACEMENT_PASS || next > PLACEMENT_BANDS.lastIndex) {
-                    result = placementResult(rightPerBand)
-                } else {
-                    band = next
-                    questions = placementBand(pack, PLACEMENT_BANDS[next], Random.Default)
-                    answers = emptyList()
-                    index = 0
-                }
-            }
         }
     }
 }
@@ -250,24 +271,39 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     val context = LocalContext.current
     val store = remember { MockHistoryStore(context) }
     var history by remember { mutableStateOf(store.all()) }
-    var questions by remember { mutableStateOf<List<QuizQuestion>?>(null) }
-    var answers by remember { mutableStateOf<List<String?>>(emptyList()) }
-    var score by remember { mutableStateOf<MockScore?>(null) }
+    val words = rememberWordBank()
+    var seed by rememberSaveable { mutableStateOf<Long?>(null) }
+    var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var finishedDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    val running = remember(pack, words, seed) {
+        seed?.let { value -> words?.let { buildMockTest(pack, it, Random(value)) } }
+    }
+    val score = remember(running, answers, finishedDay) {
+        finishedDay?.let { day -> running?.let { scoreQuiz(it, answers, day) } }
+    }
     V2Scaffold(title = "A1 practice test", tab = null, onTab = {}, onBack = onBack) {
-        val running = questions
         val finished = score
         if (running == null) {
-            Text("A practice test on Units 1 to $MOCK_LAST_UNIT, the units you plan to finish before your rating test: 15 word meanings, 10 words by ear, and 20 grammar and reading questions. About 20 minutes. Aim for at least 2 in 3 right in every part. It does not change your progress.",
+            Text("Practise Units 1 to $MOCK_LAST_UNIT with 15 word meanings, 10 words by ear, and 20 grammar and reading questions. Allow about 20 minutes. This app sets a practice target of 2 in 3 correct in each part.",
                 modifier = Modifier.semantics { testTag = "v2-mock-intro" })
             V2PrimaryButton("Start the practice test", {
-                questions = buildMockTest(pack, VocabBank.get(context), Random.Default)
+                seed = Random.nextLong()
                 answers = emptyList()
-                score = null
-            }, tag = "v2-mock-start")
+                finishedDay = null
+            }, enabled = words != null && words.count { it.unit in 1..MOCK_LAST_UNIT && it.audioPath != null } >= 10,
+                tag = "v2-mock-start")
+            if (words == null) Text("Loading words and recordings")
+            else if (words.count { it.unit in 1..MOCK_LAST_UNIT && it.audioPath != null } < 10) {
+                Text("This test needs ten playable recordings.")
+            }
             if (history.isNotEmpty()) {
                 Text("Earlier results", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
                 history.asReversed().forEach { past -> V2Status(scoreLine(past)) }
             }
+            return@V2Scaffold
+        }
+        if (running.size != 45) {
+            Text("There are too few questions to score this test.")
             return@V2Scaffold
         }
         if (finished != null) {
@@ -278,7 +314,7 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 V2Status("${part.label}: $right of $total${if (finished.passedPart(part)) ", on target" else ", below 2 in 3"}")
             }
             V2QuizReview(running, answers)
-            V2PrimaryButton("Done", { questions = null; score = null }, tag = "v2-mock-done")
+            V2PrimaryButton("Done", { seed = null; finishedDay = null; answers = emptyList() }, tag = "v2-mock-done")
             return@V2Scaffold
         }
         val index = answers.size
@@ -286,10 +322,10 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
         V2QuizQuestionView(question, index + 1, running.size) { answer ->
             answers = answers + answer
             if (answers.size == running.size) {
-                val result = scoreQuiz(running, answers, LocalDate.now().toEpochDay())
-                store.add(result)
+                val day = LocalDate.now().toEpochDay()
+                store.add(scoreQuiz(running, answers, day))
+                finishedDay = day
                 history = store.all()
-                score = result
             }
         }
     }

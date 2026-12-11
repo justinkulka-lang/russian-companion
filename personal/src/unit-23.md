@@ -10,7 +10,7 @@ Duration takes the **accusative** with no preposition, usually with an **imperfe
 - Мы ждём уже' час. We've been waiting for an hour.
 - Она' рабо'тала всю неде'лю. She worked all week.
 
-With a perfective verb, "how long it took" uses **за** + accusative:
+For the time needed to complete something, use **за** + accusative, commonly with a perfective verb.
 
 - Я прочита'л кни'гу за неде'лю. I read the book in a week.
 
@@ -34,7 +34,7 @@ And a planned period afterwards uses **на** + accusative:
 | пе'ред + instrumental | just before | пе'ред обе'дом — just before lunch |
 | по'сле + genitive | after | по'сле рабо'ты — after work |
 
-че'рез looks forward from a point; наза'д looks back from now.
+че'рез looks forward from a reference point; наза'д usually looks back from the time of speaking.
 
 ## 3. During and while
 
@@ -69,7 +69,7 @@ Decades use the **ordinal in the plural** with **го'ды**:
 - в девяно'стые го'ды двадца'того ве'ка — in the 1990s
 - в двухты'сячные го'ды — in the 2000s
 
-"In" a decade: **в** + accusative plural (в девяно'стые го'ды). "Of" a decade: genitive (му'зыка семидеся'тых годо'в — the music of the seventies).
+For decades, both **в девяно'стые го'ды** (accusative) and **в девяно'стых года'х** (prepositional) are used. For "of the seventies", use the genitive: му'зыка семидеся'тых годо'в.
 
 ## Quick self-test
 

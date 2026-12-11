@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -52,10 +52,10 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
                 blocks += NoteBlock.Heading(level, line.drop(level).trim())
                 i++
             }
-            line.startsWith('|') -> {
+            line.trimStart().startsWith('|') -> {
                 val rows = mutableListOf<List<String>>()
                 while (i < lines.size && lines[i].trimStart().startsWith('|')) {
-                    val cells = lines[i].trim().trim('|').split('|').map { it.trim() }
+                    val cells = lines[i].trim().removePrefix("|").removeSuffix("|").split('|').map { it.trim() }
                     if (!cells.all { cell -> cell.isNotEmpty() && cell.all { it == '-' || it == ':' } }) rows += cells
                     i++
                 }
@@ -144,11 +144,13 @@ private fun NoteBlockView(block: NoteBlock) {
         is NoteBlock.Table -> Column(Modifier.padding(vertical = 6.dp).horizontalScroll(rememberScrollState())) {
             block.rows.forEachIndexed { rowIndex, cells ->
                 Row {
-                    cells.forEach { cell ->
+                    val columns = block.rows.maxOf { it.size }
+                    repeat(columns) { column ->
+                        val cell = cells.getOrNull(column).orEmpty()
                         Text(
                             noteInline(cell, allBold = rowIndex == 0),
                             modifier = Modifier
-                                .widthIn(min = 96.dp, max = 220.dp)
+                                .width(if (columns <= 3) 172.dp else 126.dp)
                                 .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant)
                                 .padding(6.dp),
                         )

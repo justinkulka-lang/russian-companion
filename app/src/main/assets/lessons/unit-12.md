@@ -4,11 +4,11 @@ This lesson covers the two ways to talk about the future, what verb aspect is, t
 
 ## 1. Aspect: two verbs for one English verb
 
-Most Russian verbs come in **pairs**. Both mean the same action, but they look at it differently.
+Many verbs have an imperfective and a perfective partner for the same basic action. Some verbs have no simple partner, and some prefixes also change the meaning.
 
 | Imperfective (НСВ) | Perfective (СВ) |
 | --- | --- |
-| the process, a repeated action, or just naming the activity | one completed action with a result |
+| views the process, repetition, or activity | views the action as a whole, often with a result |
 | чита́ть — be reading, read (often) | прочита́ть — read (to the end) |
 | писа́ть — be writing | написа́ть — write (and finish) |
 | де́лать — be doing | сде́лать — do, get done |

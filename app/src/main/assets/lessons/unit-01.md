@@ -1,6 +1,6 @@
 # Reading Russian: the alphabet
 
-The Russian alphabet has 33 letters. About a third look and sound like English letters, a third look familiar but sound different, and a third are new. Learn them in those three groups.
+The Russian alphabet has 33 letters. These groups help you learn which shapes have familiar sounds and which ones need extra practice.
 
 ## 1. Letters that look and sound like English
 
@@ -19,7 +19,7 @@ These are the letters that trip up English readers. Drill them until you stop se
 | Letter | Sound | Looks like | Example |
 | --- | --- | --- | --- |
 | В в | v | B | вот (here is) |
-| Е е | ye in "yes" | E | нет (no) |
+| Е е | "ye" in some positions; see section 4 | E | нет (no; the н is soft) |
 | Н н | n | H | нос (nose) |
 | Р р | rolled r | P | рот (mouth) |
 | С с | s | C | сок (juice) |
@@ -36,7 +36,7 @@ These are the letters that trip up English readers. Drill them until you stop se
 | Ж ж | s in "pleasure" | жук (beetle) |
 | З з | z | зуб (tooth) |
 | И и | ee in "meet" | и (and) |
-| Й й | y in "boy" (short, after a vowel) | мой (my) |
+| Й й | consonant like "y" in "yes" | мой (my) |
 | Л л | l | лук (onion) |
 | П п | p | парк |
 | Ф ф | f | факт |
@@ -44,15 +44,15 @@ These are the letters that trip up English readers. Drill them until you stop se
 | Ч ч | ch in "church" | чай (tea) |
 | Ш ш | sh (hard) | шум (noise) |
 | Щ щ | long soft sh, as in "fresh sheets" | щи (cabbage soup) |
-| Ы ы | a sound between "i" and "u" (no English match) | мы (we) |
+| Ы ы | a high unrounded vowel pronounced farther back than и | мы (we) |
 | Э э | e in "met" | э́то (this) |
 | Ю ю | yu in "you" | юг (south) |
 | Я я | ya in "yard" | я (I) |
-| Ё ё | yo in "yonder" (always stressed) | ёж (hedgehog) |
+| Ё ё | "yo" at the start of ёж (hedgehog); usually stressed | ёж (hedgehog) |
 
 ## 4. Hard and soft vowels
 
-Russian vowels come in pairs. The second letter of each pair adds a "y" sound at the start of a word or after a vowel, and makes the consonant before it **soft** (said with the tongue raised, as if starting a "y").
+Я, е, ё and ю normally begin with a "y" sound at the start of a word, after another vowel, or after ъ or ь. Directly after a consonant they usually signal a soft consonant and a vowel without a separate "y". И also usually signals softness after a consonant and normally begins with a vowel sound.
 
 | Hard | Soft |
 | --- | --- |
@@ -68,20 +68,20 @@ So **да** (yes) has a hard д, and **дя** in дя́дя (uncle) has a soft o
 
 | Letter | Name | What it does |
 | --- | --- | --- |
-| Ь ь | soft sign | Makes the consonant before it soft. No sound of its own. мать (mother), день (day) |
+| Ь ь | soft sign | Usually marks softness or separates a consonant from a following vowel. It has no sound of its own: мать (mother), день (day). After consonants such as ш or ч it can mark a grammatical form. |
 | Ъ ъ | hard sign | Rare. Separates a prefix from a following я, е, ё, ю so that "y" is heard: подъе́зд (entrance) |
 
-Neither sign is ever written at the start of a word, and neither has a capital in normal use.
+Neither sign normally starts a word. Their uppercase forms are used in all-capital text.
 
 ## 6. Й is not a vowel
 
-**й** is a short "y" glide. It always follows a vowel and never makes a syllable on its own: мой, музе́й, чай.
+**й** is a short "y" glide. It can follow a vowel (мой, музе́й, чай) or begin a word (йо́га). It never makes a syllable on its own.
 
 ## 7. Stress
 
-Each Russian word has one stressed syllable, and its position is not predictable. Learning materials mark it with an accent: кни́га. Normal Russian text does not.
+Most words have one main stress. Short function words often join a neighboring word without a stress of their own. Learning materials mark stress with an accent: кни́га. Ordinary Russian text usually leaves it out.
 
-Stress matters because unstressed **о** sounds like "a": молоко́ (milk) is said [malakó]. Always learn a word with its stress.
+Unstressed **о** sounds different from stressed **о**. In молоко́ (milk) the first vowel is weaker and the second is closer to "a": roughly [məlakó].
 
 ## 8. Reading practice
 
