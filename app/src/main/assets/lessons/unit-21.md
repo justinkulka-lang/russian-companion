@@ -1,0 +1,73 @@
+# свой, себя́, and joining clauses
+
+This lesson covers the reflexive possessive свой ("one's own"), the reflexive pronoun себя́ ("oneself"), and conjunctions of purpose, condition, cause and concession.
+
+## 1. свой: "one's own"
+
+**свой** means "my / your / his / her / our / their **own**", always referring back to the **subject of the same clause**. It declines like мой.
+
+| | Masculine | Feminine | Neuter | Plural |
+| --- | --- | --- | --- | --- |
+| nominative | свой | своя́ | своё | свои́ |
+| accusative | свой / своего́ | свою́ | своё | свои́ / свои́х |
+| genitive | своего́ | свое́й | своего́ | свои́х |
+| prepositional | своём | свое́й | своём | свои́х |
+| dative | своему́ | свое́й | своему́ | свои́м |
+| instrumental | свои́м | свое́й | свои́м | свои́ми |
+
+### When свой is required
+
+With a **third-person** subject (он, она́, они́, a noun), you must choose:
+
+| Sentence | Meaning |
+| --- | --- |
+| Ива́н говори́т со свои́м бра́том. | Ivan is talking to **his own** brother. |
+| Ива́н говори́т с его́ бра́том. | Ivan is talking to **his** (someone else's) brother. |
+
+With я, ты, мы, вы, both мой and свой are possible: Я люблю́ мою́ / свою́ рабо́ту.
+
+### When свой is not used
+
+- In the **subject** itself: Его́ брат живёт в Москве́ (not свой брат).
+- Across clauses: Он сказа́л, что его́ брат прие́дет. (his own brother, but in a new clause; свой would refer to its own subject)
+
+## 2. себя́: "oneself"
+
+**себя́** refers back to the subject. It has no nominative and does not change for person.
+
+| Case | Form | Example |
+| --- | --- | --- |
+| accusative / genitive | себя́ | Он ви́дит себя́ в зе́ркале. He sees himself in the mirror. |
+| dative / prepositional | себе́ | Я купи́л себе́ пода́рок. I bought myself a present. |
+| instrumental | собо́й | Возьми́ зонт с собо́й. Take an umbrella with you. |
+
+Useful phrases: как ты себя́ чу́вствуешь? (how do you feel?), у себя́ (at one's own place), о себе́ (about oneself).
+
+### -ся or себя́?
+
+-ся often means the same, but себя́ is used for emphasis or when the verb has no -ся form: Он мо́ется (he washes) / Он мо́ет себя́, а не соба́ку (he washes himself, not the dog).
+
+## 3. Conjunctions
+
+| Meaning | Conjunction | Example |
+| --- | --- | --- |
+| purpose | что́бы + infinitive (same subject) | Я пришёл, что́бы помо́чь. I came to help. |
+| purpose | что́бы + past (different subject) | Я пришёл, что́бы ты не скуча́л. I came so that you wouldn't be bored. |
+| condition | е́сли | Е́сли хо́чешь, пойдём. If you want, let's go. |
+| cause | потому́ что | Я до́ма, потому́ что бо́лен. I'm home because I'm ill. |
+| cause | так как (often first) | Так как шёл дождь, мы оста́лись до́ма. Since it was raining, we stayed in. |
+| result | поэ́тому | Шёл дождь, поэ́тому мы оста́лись до́ма. |
+| concession | хотя́ | Хотя́ бы́ло хо́лодно, мы гуля́ли. Although it was cold, we went for a walk. |
+
+After что́бы with a **different** subject, the verb is always **past tense**, whatever the time: Скажи́ ему́, что́бы он позвони́л. Tell him to call.
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| "She loves her (own) work." | Она́ лю́бит свою́ рабо́ту. |
+| "He talked about himself." | Он говори́л о себе́. |
+| "I bought myself a book." | Я купи́л себе́ кни́гу. |
+| "I came to help." | Я пришёл, что́бы помо́чь. |
+| "Tell her to call." | Скажи́ ей, что́бы она́ позвони́ла. |
+| "Although it was cold…" | Хотя́ бы́ло хо́лодно… |

@@ -1,0 +1,90 @@
+# Numbers in every case, "both", "one and a half", and collective numbers
+
+This lesson covers how numbers themselves decline, the forms for "both" and "one and a half", and the collective numbers дво́е, тро́е.
+
+## 1. Numbers decline
+
+When the whole phrase is in a case other than nominative or accusative, the **number takes that case** and the **noun goes into the plural of the same case**. The "2–4 genitive singular, 5+ genitive plural" rule applies only to the nominative and inanimate accusative.
+
+| Case | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- |
+| nominative | два / две | три | четы́ре | пять |
+| genitive | двух | трёх | четырёх | пяти́ |
+| dative | двум | трём | четырём | пяти́ |
+| instrumental | двумя́ | тремя́ | четырьмя́ | пятью́ |
+| prepositional | двух | трёх | четырёх | пяти́ |
+
+Numbers ending in **-ь** (5–20, 30) decline like a feminine -ь noun: пяти́, пятью́.
+
+| Phrase | Case |
+| --- | --- |
+| три кни́ги | nominative: genitive singular noun |
+| о трёх кни́гах | prepositional: number and noun in the prepositional |
+| с пятью́ друзья́ми | instrumental: number and noun in the instrumental |
+| к двум студе́нтам | dative |
+| без двух мину́т | genitive |
+
+### со́рок, девяно́сто, сто
+
+These have only two forms: со́рок / сорока́, девяно́сто / девяно́ста, сто / ста (in every case except nominative and accusative).
+
+### Compound numbers
+
+Every part declines: с двадцатью́ пятью́ студе́нтами (with 25 students). In speech, people often simplify this.
+
+### The teen exception
+
+The noun form depends on the **last word**, but 11–14 always take the genitive plural: 21 год, 22 го́да, but 12 лет, 112 лет.
+
+## 2. "Both": о́ба / о́бе
+
+| | Masculine / neuter | Feminine |
+| --- | --- | --- |
+| nominative | о́ба бра́та | о́бе сестры́ |
+| genitive / prepositional | обо́их | обе́их |
+| dative | обо́им | обе́им |
+| instrumental | обо́ими | обе́ими |
+
+In the nominative, о́ба/о́бе takes the genitive singular like два.
+
+## 3. "One and a half": полторы́ / полтора́
+
+| | Masculine / neuter | Feminine |
+| --- | --- | --- |
+| nominative / accusative | полтора́ часа́ | полторы́ мину́ты |
+| other cases | полу́тора | полу́тора |
+
+The noun after полтора́/полторы́ is **genitive singular**: полтора́ го́да (a year and a half).
+
+## 4. Collective numbers
+
+**дво́е, тро́е, че́тверо, пя́теро, ше́стеро** count people as a group. They take the **genitive plural**.
+
+Use them:
+
+- with male persons and mixed groups: дво́е студе́нтов
+- with де́ти, лю́ди: тро́е дете́й
+- with nouns that exist only in the plural: дво́е су́ток (two days and nights), тро́е часо́в (three watches)
+- with personal pronouns: нас бы́ло дво́е (there were two of us)
+
+Not with feminine nouns for people: две де́вушки, not дво́е.
+
+### Cardinal, ordinal, collective
+
+| Type | Example | Meaning |
+| --- | --- | --- |
+| cardinal | три студе́нта | three students |
+| ordinal | тре́тий студе́нт | the third student |
+| collective | тро́е студе́нтов | three students (as a group) |
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| "about three books" | о трёх кни́гах |
+| "with five friends" | с пятью́ друзья́ми |
+| "without two minutes" | без двух мину́т |
+| "both brothers" | о́ба бра́та |
+| "both sisters" | о́бе сестры́ |
+| "an hour and a half" | полтора́ часа́ |
+| "There were three of us." | Нас бы́ло тро́е. |

@@ -1,0 +1,79 @@
+# Participles: the passive forms
+
+This lesson covers participles, the verb-adjectives that mean "written", "being read", and so on. It focuses on the past passive participle, which you'll meet most often, and on its stress.
+
+## 1. What a participle is
+
+A participle is an adjective made from a verb. It describes a noun by an action:
+
+- напи'санное письмо' — the written letter
+- прочи'танная кни'га — the book that has been read
+
+Russian has four kinds:
+
+| Type | Example | Meaning |
+| --- | --- | --- |
+| present active | чита'ющий | (who is) reading |
+| past active | чита'вший | (who was) reading |
+| present passive | чита'емый | (being) read |
+| past passive | прочи'танный | (having been) read |
+
+The active ones are covered in Unit 29. This unit covers the passive ones.
+
+## 2. The past passive participle
+
+Formed from **perfective** transitive verbs. It has a **long form** (an adjective) and a **short form** (used as a predicate).
+
+### Formation
+
+| Infinitive ends in | Suffix | Long form | Short form |
+| --- | --- | --- | --- |
+| -ать, -ять | -нн- | прочита'ть → прочи'танный | прочи'тан, прочи'тана, прочи'тано, прочи'таны |
+| -ить, -еть | -енн- / -ённ- | купи'ть → ку'пленный | ку'плен, ку'плена |
+| some short verbs | -т- | откры'ть → откры'тый | откры'т, откры'та |
+
+Verbs in -ить use the я-form consonant change: купи'ть (куплю') → ку'пленный; реши'ть → решённый; пригото'вить (пригото'влю) → пригото'вленный.
+
+-т- verbs include: откры'ть, закры'ть, забы'ть, нача'ть (на'чатый), взять (взя'тый).
+
+### Long form: an adjective
+
+It agrees in gender, number and case like any adjective:
+
+- Я чита'ю ку'пленную вчера' кни'гу. I'm reading the book bought yesterday.
+- в откры'том окне' — in the open window
+
+### Short form: "was done"
+
+The short form with быть makes a passive sentence:
+
+| Present (no verb) | Past | Future |
+| --- | --- | --- |
+| Дверь откры'та. The door is open. | Дверь была' откры'та. | Дверь бу'дет откры'та. |
+| Письмо' напи'сано. The letter is written. | Письмо' бы'ло напи'сано. | Письмо' бу'дет напи'сано. |
+
+The doer is in the **instrumental**: Письмо' напи'сано бра'том. The letter was written by my brother.
+
+## 3. Stress in past passive participles
+
+| Infinitive stress | Participle stress | Example |
+| --- | --- | --- |
+| on the -а'ть / -я'ть ending | moves back one syllable | прочита'ть → прочи'танный, написа'ть → напи'санный |
+| on the stem | stays on the stem | сде'лать → сде'ланный |
+| -и'ть verbs with stressed ending | usually on -ённ- | реши'ть → решённый, решена' |
+| -и'ть verbs with moving stress | on the stem | купи'ть (ку'пишь) → ку'пленный |
+
+## 4. The present passive participle
+
+Formed from **imperfective** verbs: мы form + **-ый**: чита'ем → чита'емый, люби'м → люби'мый. It is mostly bookish. A few are everyday adjectives: люби'мый (favourite), уважа'емый (respected, "Dear …" in letters).
+
+## Quick self-test
+
+| Question | Answer |
+| --- | --- |
+| "the written letter" | напи'санное письмо' |
+| "The door is closed." | Дверь закры'та. |
+| "The book was bought yesterday." | Кни'га была' ку'плена вчера'. |
+| past passive participle of реши'ть | решённый |
+| past passive participle of прочита'ть | прочи'танный |
+| What is люби'мый? | the present passive participle of люби'ть: "favourite" |
