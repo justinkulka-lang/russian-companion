@@ -441,3 +441,6 @@ v2/ui/V2StudyPlan.kt	fast_read	storage, identity or route key; not shown
 v2/ui/V2LessonNotes.kt	fast/fast-%02d.md	asset path; not shown
 v2/ui/V2LessonNotes.kt	unit-$unitNumber	storage, identity or route key; not shown
 v2/ui/V2LessonNotes.kt	fast-$fastNumber	storage, identity or route key; not shown
+v2/ui/V2Assessments.kt	v2-mock-level-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	a1_scores	SharedPreferences key; not shown
+v2/ui/V2Assessments.kt	a2_scores	SharedPreferences key; not shown

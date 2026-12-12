@@ -862,7 +862,7 @@ internal fun V2PracticeScreen(
         }, tag = "v2-practice-recommended")
         V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
             null, onWords, tag = "v2-open-words")
-        V2Card("A1 practice test", "Words, listening, grammar and reading from Units 1 to 20, scored by part.",
+        V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
         if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)

@@ -36,5 +36,8 @@ internal object FastLessons {
     /** The FAST lessons that go with a unit (unit N follows Penguin Lesson N). */
     fun forUnit(unitNumber: Int): List<Int> = unitsByFast.filterValues { unitNumber in it }.keys.sorted()
 
+    /** The first unit a FAST lesson goes with, used to place its lines in the unit range of a practice test. */
+    fun firstUnit(fastNumber: Int): Int? = unitsByFast[fastNumber]?.minOrNull()
+
     fun label(fastNumber: Int): String = "FAST $fastNumber: ${titles[fastNumber].orEmpty()}"
 }
