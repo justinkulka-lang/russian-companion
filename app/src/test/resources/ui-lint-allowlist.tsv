@@ -444,3 +444,11 @@ v2/ui/V2LessonNotes.kt	fast-$fastNumber	storage, identity or route key; not show
 v2/ui/V2Assessments.kt	v2-mock-level-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	a1_scores	SharedPreferences key; not shown
 v2/ui/V2Assessments.kt	a2_scores	SharedPreferences key; not shown
+v2/ui/V2FastAudio.kt	S	album track id prefix for supplement tracks; not shown
+v2/ui/V2FastAudio.kt	fast-audio/tracks.tsv	asset path; not shown
+v2/ui/V2FastAudio.kt	fast-audio/	asset folder; not shown
+v2/ui/V2FastAudio.kt	fast-audio-$fastNumber	playback owner key; not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-speed	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-play-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-open-fast-audio	Compose test tag (Modifier.testTag / tag parameter); not shown

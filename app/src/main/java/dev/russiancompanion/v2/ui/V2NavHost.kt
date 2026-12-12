@@ -271,7 +271,12 @@ internal fun V2NavHost(
             V2LessonNotesScreen(number, title, onBack = { navController.popBackStack() })
         }
         composable<V2FastLessonRoute> { entry ->
-            V2FastLessonScreen(entry.toRoute<V2FastLessonRoute>().fastNumber, onBack = { navController.popBackStack() })
+            val fast = entry.toRoute<V2FastLessonRoute>().fastNumber
+            V2FastLessonScreen(fast, onBack = { navController.popBackStack() },
+                onOpenAudio = { navController.navigate(V2FastAudioRoute(fast)) })
+        }
+        composable<V2FastAudioRoute> { entry ->
+            V2FastAudioScreen(entry.toRoute<V2FastAudioRoute>().fastNumber, onBack = { navController.popBackStack() })
         }
         composable<V2LabRoute> { entry ->
             val pack = state.pack

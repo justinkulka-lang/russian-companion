@@ -37,6 +37,9 @@ internal data class V2LessonNotesRoute(val unitNumber: Int)
 internal data class V2FastLessonRoute(val fastNumber: Int)
 
 @Serializable
+internal data class V2FastAudioRoute(val fastNumber: Int)
+
+@Serializable
 internal data object V2MistakeLogRoute
 
 /** unitNumber 0 opens the word trainer on the units up to the current one. */

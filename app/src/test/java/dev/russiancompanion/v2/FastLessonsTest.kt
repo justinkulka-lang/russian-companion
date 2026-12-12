@@ -48,3 +48,22 @@ class FastLessonsTest {
         }
     }
 }
+
+/** FAST recordings: every FAST 1-10 lesson has its album tracks bundled, and FAST 11 has none. */
+class FastAudioTracksTest {
+    private val root = listOf(java.io.File("."), java.io.File("..")).first { java.io.File(it, "app/src/main").isDirectory }
+
+    @org.junit.Test fun everyListedTrackIsBundledAndEveryLessonHasTracks() {
+        val assets = java.io.File(root, "app/src/main/assets")
+        val tracks = dev.russiancompanion.v2.ui.parseFastTracks(java.io.File(assets, dev.russiancompanion.v2.ui.FAST_TRACKS_PATH).readText())
+        org.junit.Assert.assertEquals(68, tracks.size)
+        org.junit.Assert.assertEquals((1..10).toSet(), tracks.map { it.fast }.toSet())
+        tracks.forEach { track ->
+            val file = java.io.File(assets, track.path)
+            org.junit.Assert.assertTrue(track.path, file.isFile && file.length() > 10_000)
+            org.junit.Assert.assertTrue(track.path, track.seconds in 30..900)
+        }
+        org.junit.Assert.assertEquals(tracks.size, tracks.map { it.path }.distinct().size)
+        org.junit.Assert.assertFalse(java.io.File(assets, "fast-audio").list()!!.any { it.startsWith("fast-11") })
+    }
+}

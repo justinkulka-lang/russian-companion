@@ -1,11 +1,6 @@
-# Fix check for the 12/12/2026 full-suite failures on PR 84.
-dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
-dev.russiancompanion.acceptance.AcceptanceBoundaryTest.at006_interfaceDoesNotOriginateRussianAndUnavailableAudioStaysUnavailable
-*HostActivityRecreationTest.retryDropsAFailedReadFromTheReplacedStore
-*LearnerReloadRecoveryTest.failedLearnerReadRetriesThenPersistsAnAnswerOnTheReopenedStore
-*PracticeRetrievalDigestTest.mismatchedResumeDigestStaysClosed
-*PracticeRetrievalDigestTest.emptyAndUnverifiedSavedPositionsStayClosed
-*V2RebuildTest.todayShowsOneBoundedSessionInsteadOfTheUnitInventory
-dev.russiancompanion.v2.V2PackLoaderPinTest
+# FAST recordings (12/12/2026).
 dev.russiancompanion.v2.FastLessonsTest
-dev.russiancompanion.v2.ui.A2PracticeTestTest
+dev.russiancompanion.v2.FastAudioTracksTest
+*UiStringLintTest
+dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
+dev.russiancompanion.acceptance.AcceptanceBoundaryTest

@@ -302,7 +302,7 @@ internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () 
 
 /** FAST companion lesson (FSI FAST Russian, U.S. Government work), read in the same one-idea-per-page reader. */
 @Composable
-internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit) {
+internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit, onOpenAudio: () -> Unit = {}) {
     val context = LocalContext.current
     val blocks = remember(fastNumber) { readFastLesson(context, fastNumber) }
     val store = remember(context) { LessonReadStore(context) }
@@ -316,6 +316,9 @@ internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit) {
         onLastPage = { store.markFastRead(fastNumber) },
         audioOwner = 100 + fastNumber,
         onBack = onBack,
+        firstPageAction = {
+            V2SecondaryButton("Listen to the FAST $fastNumber recordings", onOpenAudio, tag = "v2-open-fast-audio")
+        },
     )
 }
 
@@ -330,6 +333,7 @@ private fun LessonReader(
     onLastPage: () -> Unit,
     audioOwner: Int,
     onBack: () -> Unit,
+    firstPageAction: (@Composable () -> Unit)? = null,
 ) {
     val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
     var page by rememberSaveable(readerKey) {
@@ -379,6 +383,7 @@ private fun LessonReader(
                 return@V2Scaffold
             }
             val current = pages.getOrNull(page) ?: return@V2Scaffold
+            if (page == 0) firstPageAction?.invoke()
             Text("Page ${page + 1} of ${pages.size}", style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             V2ProgressLine(page + 1, pages.size, Modifier.padding(top = 4.dp, bottom = 8.dp))
