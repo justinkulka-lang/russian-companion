@@ -1,0 +1,54 @@
+name: Targeted tests
+
+# Runs only the test classes listed in .github/targeted-tests.txt (one Gradle --tests filter per line) and prints each
+# failure's message into the log, so a fix for a few failing tests can be checked without the 2-3 hour full suite.
+on:
+  push:
+    paths:
+      - .github/targeted-tests.txt
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: 'true'
+          log-accepted-android-sdk-licenses: 'false'
+      - name: Install SDK packages
+        run: |
+          sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"
+      - name: Listed tests
+        run: |
+          args=()
+          while IFS= read -r line; do
+            line="${line%%#*}"; line="$(echo "$line" | xargs)"
+            [ -n "$line" ] && args+=(--tests "$line")
+          done < .github/targeted-tests.txt
+          ./gradlew testDebugUnitTest --stacktrace "${args[@]}"
+      - name: Print failures
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          for path in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+              for case in ET.parse(path).getroot().iter("testcase"):
+                  for failure in case.findall("failure"):
+                      print("=" * 80)
+                      print(case.get("classname"), ">", case.get("name"))
+                      print((failure.text or "")[:4000])
+          PY

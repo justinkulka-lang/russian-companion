@@ -338,20 +338,6 @@ internal fun V2TodayScreen(
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
-        val sessionCount = unit?.sessions?.size ?: 0
-        V2UnitProgressBar(recorded, sessionCount)
-        if (inputs != null) {
-            Spacer(Modifier.height(12.dp))
-            V2StatRow(
-                listOf(
-                    V2Stat("Words due", inputs.wordsDue),
-                    V2Stat("New words", inputs.wordsNew),
-                    V2Stat("Reviews due", inputs.dueReviews),
-                    V2Stat("Mistakes to fix", inputs.openMistakeTopics),
-                ),
-            )
-        }
-        Spacer(Modifier.height(12.dp))
         if (target.unavailable) {
             V2LearnerText(target.title, style = MaterialTheme.typography.titleMedium)
             Text(target.reason)
@@ -366,6 +352,7 @@ internal fun V2TodayScreen(
             Text("Today’s session is complete for this unit.")
         }
         V2Status("$recorded of ${unit?.sessions?.size ?: 0} sessions recorded")
+        V2UnitProgressBar(recorded, unit?.sessions?.size ?: 0)
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
         if (unit != null) {
             V2SecondaryButton(
@@ -378,6 +365,18 @@ internal fun V2TodayScreen(
                     V2Status("${session.title} — ${if (done) "Recorded" else "Not finished"} · ${session.estimatedMinutes} min")
                 }
             }
+        }
+        // The count tiles sit below the plan so the plan and today's session stay at the top of a phone screen.
+        if (inputs != null) {
+            Spacer(Modifier.height(12.dp))
+            V2StatRow(
+                listOf(
+                    V2Stat("Words due", inputs.wordsDue),
+                    V2Stat("New words", inputs.wordsNew),
+                    V2Stat("Reviews due", inputs.dueReviews),
+                    V2Stat("Mistakes to fix", inputs.openMistakeTopics),
+                ),
+            )
         }
         if (unit != null) {
             Spacer(Modifier.height(12.dp))

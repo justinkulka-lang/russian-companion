@@ -61,7 +61,7 @@ internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>): List<DialogueLin
         else -> emptyList()
     }
 }.map { (ru, en) -> DialogueLine(unit, ru.removePrefix("—").trim(), en.trim()) }
-    .filter { it.russian.length >= 8 && it.english.isNotBlank() && it.russian.any { c -> c in '\u0400'..'\u04FF' } }
+    .filter { it.russian.length >= 8 && it.english.isNotBlank() && it.russian.any { c -> Character.UnicodeBlock.of(c) == Character.UnicodeBlock.CYRILLIC } }
 
 internal fun buildDialogueQuestions(lines: List<DialogueLine>, count: Int, random: Random): List<QuizQuestion> {
     val pool = lines.filter { it.unit in 1..MOCK_LAST_UNIT }.distinctBy { it.russian }
