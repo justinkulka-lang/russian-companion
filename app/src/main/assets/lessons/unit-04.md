@@ -2,6 +2,22 @@
 
 This lesson covers the personal pronouns, the two ways Russian verbs change in the present tense, how to spot which way a verb goes, and the nominative case as the case of the subject.
 
+## Story: Breakfast with Nina Petrovna
+
+The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: they change their ending for я, вы, он, она.
+
+> — Макс, вы рабо́таете в Яросла́вле? || Max, do you work in Yaroslavl?
+> — Да, я рабо́таю здесь. Я инжене́р. || Yes, I work here. I'm an engineer.
+> — Вы говори́те по-ру́сски! || You speak Russian!
+> — Я понима́ю, но говорю́ ещё пло́хо. || I understand, but I still speak badly.
+> — Ничего́. Мой внук Ко́ля то́же у́чит англи́йский. || Never mind. My grandson Kolya is learning English too.
+> — А что он де́лает сейча́с? || And what's he doing now?
+> — Он спит! || He's asleep!
+
+## What to notice
+
+рабо́тать gives я рабо́таю, вы рабо́таете: these are e-endings (first conjugation). говори́ть gives я говорю́, вы говори́те: и-endings (second conjugation). Спать is irregular: он спит.
+
 ## 1. Personal pronouns
 
 | | Singular | Plural |
@@ -104,6 +120,28 @@ The **nominative** is the dictionary form of a noun. It commonly marks the subje
 - **Ма́ма** говори́т по-ру́сски. Mum speaks Russian.
 
 It is also the form after "this is": Э́то **кни́га**. In later lessons the other five cases each take over a different job.
+
+## Say it aloud
+
+!! я рабо́таю, ты рабо́таешь, он рабо́тает || I work, you work, he works
+!! мы рабо́таем, вы рабо́таете, они́ рабо́тают || we work, you work, they work
+!! я говорю́, ты говори́шь, они́ говоря́т || I speak, you speak, they speak
+!! Я понима́ю. Я не понима́ю. || I understand. I don't understand.
+
+## Build it
+
+?? I work in Moscow. || Я рабо́таю в Москве́.
+?? Do you (вы) speak Russian? || Вы говори́те по-ру́сски?
+?? He understands. || Он понима́ет.
+?? They speak English. || Они́ говоря́т по-англи́йски.
+?? What are you (ты) doing? || Что ты де́лаешь?
+?? We are reading. || Мы чита́ем.
+?? She knows. || Она́ зна́ет.
+
+## Remember from earlier
+
+?? Gender of ку́хня || feminine
+?? Say "This is a window." || Э́то окно́.
 
 ## Quick self-test
 

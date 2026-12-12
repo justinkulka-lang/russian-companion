@@ -2,6 +2,19 @@
 
 This lesson covers Russian cursive and the pronunciation rules that make spoken Russian differ from its spelling. Your book's handwriting charts and audio are the best models for both.
 
+## Story: Max writes a note
+
+Max needs to leave a note for his landlady, Nina Petrovna. He writes it by hand. Read it aloud and listen for the rules in this lesson: unstressed о sounds like а, and a final voiced consonant goes voiceless.
+
+> Ни́на Петро́вна! || Nina Petrovna!
+> Я до́ма ве́чером. || I'm home in the evening.
+> Хлеб и молоко́ на столе́. || The bread and the milk are on the table.
+> Спаси́бо! Макс || Thank you! Max
+
+## What to notice
+
+In молоко́ only the last о is stressed, so the word sounds like "malakó". Хлеб ends in б, but you say "khlep". До́ма has a stressed о and a clear "dóma".
+
 ## 1. Handwriting: what changes from print
 
 Russians write in a joined cursive. A few letters look very different from print. Watch for these:
@@ -74,6 +87,25 @@ Three are **always soft**: **ч, щ, й**.
 | что | [shto] | что |
 | конечно (of course) | [kanyéshna] | коне́чно |
 | -тся, -ться | [-tsa] | улыба́ется [ulybáyetsa] |
+
+## Say it aloud
+
+Watch the unstressed о and the voiceless endings.
+
+!! молоко́, хорошо́, Москва́ || milk, good, Moscow
+!! хлеб, сад, друг, муж || bread, garden, friend, husband
+!! во́дка, ло́жка, за́втра || vodka, spoon, tomorrow
+!! вокза́л, всё, вход || station, everything, entrance
+
+## Build it
+
+How does it sound? Reveal to check.
+
+?? хлеб ends with which sound? || п, like "khlep"
+?? го́род: how does the second о sound? || like a short а: "górat"
+?? друг ends with which sound? || к, like "druk"
+?? молоко́: which о is clear? || only the last one
+?? во́дка: what happens to д? || it sounds like т before к
 
 ## Quick self-test
 
