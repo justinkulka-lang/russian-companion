@@ -542,9 +542,13 @@ class FullAuditCorrectionTest {
             V2App(store = store, pack = pack, onRetryOpen = {}, recordedAt = { at })
         }
         compose.onNodeWithTag("v2-continue").performClick()
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput(question)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().performClick()
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextReplacement(note)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-save-note").performScrollTo().performClick()
         assertEquals(note, store.v2Notes().single().text)
         assertEquals(question, store.v2TutorQueue().single().note)

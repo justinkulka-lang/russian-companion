@@ -2,6 +2,20 @@
 
 This lesson covers verbal adverbs (gerunds), which join two actions by the same person: one at the same time, or one before the other.
 
+## Story: Max's morning
+
+Kolya reads Max a short newspaper story about a man's morning, written in literary style. Listen to verbal adverbs: "while doing" and "having done".
+
+> — Просну́вшись, он сра́зу включи́л ра́дио. || Having woken up, he immediately turned on the radio.
+> — Слу́шая но́вости, он пил ко́фе. || While listening to the news, he drank coffee.
+> — Вы́пив ко́фе, он оде́лся и вы́шел. || Having drunk his coffee, he got dressed and went out.
+> — Идя́ на рабо́ту, он ду́мал о пла́нах на день. || While walking to work, he thought about his plans for the day.
+> — Ко́ля, э́то про меня́! || Kolya, that's about me!
+
+## What to notice
+
+Imperfective verbal adverbs end in -я or -а and mean "while doing": слу́шая, идя́. Perfective ones end in -в or -вшись and mean "having done": вы́пив, просну́вшись. The doer is always the same person as the subject of the main verb. You will meet these mostly in reading; in speech, people usually say когда́ or и instead.
+
 ## 1. What they do
 
 A verbal adverb usually presents a second action by the same subject as the main verb. The subject need not be a person.
@@ -58,6 +72,29 @@ For an earlier action, many perfectives with a past stem ending in a vowel take 
 | Сев у окна́, она́ начала́ чита́ть. | first sat down, then began to read |
 
 A verbal-adverb phrase is normally separated from the rest of the sentence by commas. Fixed expressions and some adverb-like uses are exceptions.
+
+## Say it aloud
+
+!! Чита́я кни́гу, она́ улыба́лась. || While reading the book, she was smiling.
+!! Прочита́в письмо́, он позвони́л ма́ме. || Having read the letter, he called his mother.
+!! Уходя́, выключа́йте свет. || When leaving, turn off the light.
+!! Верну́вшись домо́й, я лёг спать. || Having returned home, I went to bed.
+
+## Build it
+
+?? while reading || чита́я
+?? while speaking || говоря́
+?? having read || прочита́в
+?? having written || написа́в
+?? having returned || верну́вшись
+?? having done || сде́лав
+
+## Remember from earlier
+
+?? The shop is closed. || Магази́н закры́т.
+?? The letter has been written. || Письмо́ напи́сано.
+?? my favourite city || мой люби́мый го́род
+?? Someone is knocking at the door. || Кто́-то стучи́т в дверь.
 
 ## Quick self-test
 

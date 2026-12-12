@@ -12,6 +12,7 @@ on:
       - claude/fix-startup-hang
       - claude/project-thread-36oxmj
       - claude/project-thread-oru2w7
+      - claude/project-thread-o4w5kh
     paths-ignore:
       - WORK_QUEUE.md
 
@@ -98,6 +99,14 @@ jobs:
           sha256sum "$name" | tee "$name.sha256"
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "short=$short" >> "$GITHUB_OUTPUT"
+      - name: Build the faster APK (R8-optimized, not debuggable)
+        id: fast
+        run: |
+          ./gradlew assembleDebug --stacktrace -PphoneOptimized=true -PphoneVersionCode=$((100 + GITHUB_RUN_NUMBER))
+          name="RussianCompanion-${{ steps.apk.outputs.short }}-fast.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$name"
+          sha256sum "$name" | tee "$name.sha256"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - name: Attach to a draft release (collaborators only)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -107,6 +116,7 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Phone test build ${{ steps.apk.outputs.short }} (not a release)" \
             --notes "Debug APK built by GitHub from ${GITHUB_SHA} on ${GITHUB_REF_NAME}. Phone test only; public release stays NOT_APPROVED. Do not publish this draft." \
+            "${{ steps.fast.outputs.name }}" "${{ steps.fast.outputs.name }}.sha256" \
             "${{ steps.apk.outputs.name }}" "${{ steps.apk.outputs.name }}.sha256"
       - name: Keep the APK as a run artifact too
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -114,5 +124,7 @@ jobs:
           name: phone-apk
           retention-days: 30
           path: |
+            ${{ steps.fast.outputs.name }}
+            ${{ steps.fast.outputs.name }}.sha256
             ${{ steps.apk.outputs.name }}
             ${{ steps.apk.outputs.name }}.sha256

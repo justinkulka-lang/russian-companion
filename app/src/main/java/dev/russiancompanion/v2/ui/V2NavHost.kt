@@ -152,6 +152,7 @@ internal fun V2NavHost(
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
                 onSetCurrentUnit = onSetCurrentUnit,
                 onOpenLessonNotes = { navController.navigate(V2LessonNotesRoute(number)) },
+                onOpenFast = { navController.navigate(V2FastLessonRoute(it)) },
                 onOpenWords = { navController.navigate(V2WordsRoute(number)) },
                 onOpenStep = { sessionId, stepIndex ->
                     onResumeAt(sessionId, stepIndex)
@@ -268,6 +269,14 @@ internal fun V2NavHost(
             val number = entry.toRoute<V2LessonNotesRoute>().unitNumber
             val title = state.pack?.unit(number)?.topicLabel().orEmpty()
             V2LessonNotesScreen(number, title, onBack = { navController.popBackStack() })
+        }
+        composable<V2FastLessonRoute> { entry ->
+            val fast = entry.toRoute<V2FastLessonRoute>().fastNumber
+            V2FastLessonScreen(fast, onBack = { navController.popBackStack() },
+                onOpenAudio = { navController.navigate(V2FastAudioRoute(fast)) })
+        }
+        composable<V2FastAudioRoute> { entry ->
+            V2FastAudioScreen(entry.toRoute<V2FastAudioRoute>().fastNumber, onBack = { navController.popBackStack() })
         }
         composable<V2LabRoute> { entry ->
             val pack = state.pack

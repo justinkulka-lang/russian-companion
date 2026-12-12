@@ -1,6 +1,7 @@
 package dev.russiancompanion.v2.curriculum
 
 import android.content.Context
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.*
 import java.security.MessageDigest
 
@@ -24,8 +25,9 @@ internal object V2PackLoader {
         json.decodeFromJsonElement(V2CurriculumPack.serializer(), expandedDocument(text))
 
     /** Expand storage references before strict model decoding; retain legacy inline packs. */
-    internal fun expandedDocument(text: String): JsonObject {
-        val document = json.parseToJsonElement(text)
+    internal fun expandedDocument(text: String): JsonObject = expandedDocument(json.parseToJsonElement(text))
+
+    private fun expandedDocument(document: JsonElement): JsonObject {
         require(document is JsonObject) { "The curriculum must be an object" }
         val poolValue = document["sourceTextPool"]
         require(poolValue == null || poolValue is JsonObject) { "sourceTextPool must be an object" }
@@ -90,12 +92,107 @@ internal object V2PackLoader {
         return loadBytes(bytes)
     }
 
+    /**
+     * The pinned asset skips the validator. It still gets the full parse: unit screens read the provenance records
+     * (content checks and rule-context pins), so a pack without them would hide or misjudge items (full suite 12/12/2026).
+     */
     internal fun loadBytes(bytes: ByteArray, validated: String = VALIDATED_ASSET_SHA256): V2CurriculumPack {
         val pack = parse(String(bytes, Charsets.UTF_8))
-        if (sha256(bytes) != validated) {
-            val validation = V2Validator.validate(pack)
-            if (!validation.ok) error(validation.errors.joinToString("; "))
-        }
+        if (sha256(bytes) == validated) return pack
+        val validation = V2Validator.validate(pack)
+        if (!validation.ok) error(validation.errors.joinToString("; "))
         return pack
+    }
+
+    /** The members that hold the provenance records and their pooled source texts. */
+    internal val RUNTIME_OMITTED_MEMBERS = setOf("provenanceRecords", "sourceTextPool")
+
+    /** The full provenance records (source texts expanded from the pool), read on demand for the Attributions screen. */
+    internal fun provenanceRecords(bytes: ByteArray): List<V2ProvenanceRecord> {
+        val expanded = expandedDocument(json.parseToJsonElement(topLevelMembers(bytes) { it in RUNTIME_OMITTED_MEMBERS }))
+        return json.decodeFromJsonElement(ListSerializer(V2ProvenanceRecord.serializer()), expanded.getValue("provenanceRecords"))
+    }
+
+    fun provenanceRecords(context: Context): List<V2ProvenanceRecord> =
+        provenanceRecords(readAssetBytes(context) ?: error("The v2 curriculum pack is missing"))
+
+    /**
+     * Copies the top-level members of a JSON object whose names pass [keep] into a new object, without parsing the
+     * values. The scan only tracks strings and nesting, so it is linear in the size of the pack.
+     */
+    internal fun topLevelMembers(bytes: ByteArray, keep: (String) -> Boolean): String {
+        val out = java.io.ByteArrayOutputStream(bytes.size)
+        var i = skipSpace(bytes, 0)
+        require(i < bytes.size && bytes[i] == '{'.code.toByte()) { "The curriculum must be an object" }
+        out.write('{'.code)
+        i = skipSpace(bytes, i + 1)
+        var first = true
+        while (i < bytes.size && bytes[i] != '}'.code.toByte()) {
+            require(bytes[i] == '"'.code.toByte()) { "Expected a member name" }
+            val nameEnd = skipString(bytes, i)
+            val name = String(bytes, i + 1, nameEnd - i - 2, Charsets.UTF_8)
+            var j = skipSpace(bytes, nameEnd)
+            require(j < bytes.size && bytes[j] == ':'.code.toByte()) { "Expected a colon" }
+            j = skipSpace(bytes, j + 1)
+            val valueEnd = skipValue(bytes, j)
+            if (keep(name)) {
+                if (!first) out.write(','.code)
+                out.write(bytes, i, nameEnd - i)
+                out.write(':'.code)
+                out.write(bytes, j, valueEnd - j)
+                first = false
+            }
+            i = skipSpace(bytes, valueEnd)
+            if (i < bytes.size && bytes[i] == ','.code.toByte()) i = skipSpace(bytes, i + 1)
+        }
+        require(i < bytes.size) { "The curriculum object is not closed" }
+        out.write('}'.code)
+        return out.toString(Charsets.UTF_8.name())
+    }
+
+    private fun skipSpace(b: ByteArray, start: Int): Int {
+        var i = start
+        while (i < b.size && (b[i] == ' '.code.toByte() || b[i] == '\n'.code.toByte() || b[i] == '\r'.code.toByte() || b[i] == '\t'.code.toByte())) i++
+        return i
+    }
+
+    /** Index just past the string that opens at [start]. */
+    private fun skipString(b: ByteArray, start: Int): Int {
+        var i = start + 1
+        while (i < b.size) {
+            when (b[i]) {
+                '\\'.code.toByte() -> i += 2
+                '"'.code.toByte() -> return i + 1
+                else -> i++
+            }
+        }
+        throw IllegalArgumentException("Unterminated string")
+    }
+
+    /** Index just past the value that starts at [start]. */
+    private fun skipValue(b: ByteArray, start: Int): Int {
+        require(start < b.size) { "Missing value" }
+        return when (b[start]) {
+            '"'.code.toByte() -> skipString(b, start)
+            '{'.code.toByte(), '['.code.toByte() -> {
+                var depth = 0
+                var i = start
+                while (i < b.size) {
+                    when (b[i]) {
+                        '"'.code.toByte() -> { i = skipString(b, i); continue }
+                        '{'.code.toByte(), '['.code.toByte() -> depth++
+                        '}'.code.toByte(), ']'.code.toByte() -> { depth--; if (depth == 0) return i + 1 }
+                    }
+                    i++
+                }
+                throw IllegalArgumentException("Unterminated value")
+            }
+            else -> {
+                var i = start
+                while (i < b.size && b[i] != ','.code.toByte() && b[i] != '}'.code.toByte() && b[i] != ']'.code.toByte() &&
+                    b[i] != ' '.code.toByte() && b[i] != '\n'.code.toByte() && b[i] != '\r'.code.toByte() && b[i] != '\t'.code.toByte()) i++
+                i
+            }
+        }
     }
 }

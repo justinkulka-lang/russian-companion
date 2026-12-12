@@ -2,6 +2,21 @@
 
 This lesson covers how numbers themselves decline, the forms for "both" and "one and a half", and the collective numbers дво́е, тро́е.
 
+## Story: Counting guests
+
+Nina Petrovna is planning New Year's dinner. Listen to numbers in different cases, о́ба / о́бе, полтора́ and collective numbers.
+
+> — Ско́лько у нас бу́дет госте́й? || How many guests will we have?
+> — Пять челове́к: мы тро́е, А́нна и её сестра́. || Five people: the three of us, Anna and her sister.
+> — Я ду́маю, нам ну́жно полтора́ килогра́мма мя́са. || I think we need one and a half kilograms of meat.
+> — И две буты́лки шампа́нского. || And two bottles of champagne.
+> — Я пригласи́ла о́бе сестры́ к семи́ часа́м. || I invited both sisters for seven o'clock.
+> — Хорошо́. Я помогу́ с пятью́ сала́тами! || Good. I'll help with the five salads!
+
+## What to notice
+
+Numbers change by case: к семи́ часа́м (dative), с пятью́ сала́тами (instrumental). О́ба goes with masculine and neuter nouns, о́бе with feminine: о́бе сестры́. Полтора́ (one and a half) is followed by the genitive singular: полтора́ килогра́мма. Collective numbers like дво́е and тро́е count people: мы тро́е.
+
 ## 1. Numbers decline
 
 In oblique cases, cardinals from two upward generally decline and the counted noun is plural in the same case: о трёх кни́гах. Оди́н agrees with a singular noun. Unit 9's counting rule describes nominative and inanimate accusative phrases.
@@ -76,6 +91,29 @@ Not with feminine nouns for people: две де́вушки, not дво́е.
 | cardinal | три студе́нта | three students |
 | ordinal | тре́тий студе́нт | the third student |
 | collective | тро́е студе́нтов | three students (as a group) |
+
+## Say it aloud
+
+!! У меня́ дво́е дете́й. || I have two children.
+!! О́ба бра́та живу́т в Москве́. || Both brothers live in Moscow.
+!! Я ждал полтора́ часа́. || I waited an hour and a half.
+!! Мы говори́ли о трёх кни́гах. || We talked about three books.
+
+## Build it
+
+?? both sisters || о́бе сестры́
+?? both friends (male) || о́ба дру́га
+?? one and a half hours || полтора́ часа́
+?? the three of us || мы тро́е
+?? with two friends || с двумя́ друзья́ми
+?? to five o'clock || к пяти́ часа́м
+
+## Remember from earlier
+
+?? He loves his (own) work. || Он лю́бит свою́ рабо́ту.
+?? She talks about herself. || Она́ говори́т о себе́.
+?? We are going to the dacha (by car). || Мы е́дем на да́чу.
+?? I would like a cup of coffee. || Я бы хоте́л ча́шку ко́фе.
 
 ## Quick self-test
 

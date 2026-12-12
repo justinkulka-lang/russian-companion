@@ -2,6 +2,21 @@
 
 This lesson covers the numbers, the forms of "one" and "two", the genitive case (singular and plural), and the rule that decides the noun's form after a number.
 
+## Story: How much is it?
+
+At the cheese stall Max has to deal with numbers. After a number, the noun changes form.
+
+> — Ско́лько сто́ит э́тот сыр? || How much is this cheese?
+> — Пятьсо́т рубле́й килогра́мм. || Five hundred roubles a kilo.
+> — Да́йте, пожа́луйста, полкило́. И три я́блока. || Half a kilo, please. And three apples.
+> — Вот, пожа́луйста. Две́сти се́мьдесят рубле́й. || Here you are. Two hundred and seventy roubles.
+> — У меня́ то́лько ты́сяча. || I only have a thousand.
+> — Ничего́. Вот сда́ча: семьсо́т три́дцать. || That's fine. Here's your change: seven hundred and thirty.
+
+## What to notice
+
+After 2, 3, 4 the noun is genitive singular: три я́блока, два рубля́. After 5 and above it is genitive plural: пятьсо́т рубле́й. After 1 it stays nominative: оди́н рубль. Ско́лько and quantity words also take the genitive: мно́го сы́ра.
+
 ## 1. Numbers 0–20
 
 | | | | |
@@ -110,6 +125,30 @@ Check the last two digits first for 11–14. Otherwise use the last digit: 21 р
 - мно́го книг — many books; ма́ло вре́мени — little time
 - ско́лько студе́нтов? — how many students?
 - мно́го рабо́ты — a lot of work (work isn't counted: genitive singular)
+
+## Say it aloud
+
+!! оди́н рубль, два рубля́, пять рубле́й || one rouble, two roubles, five roubles
+!! одна́ кни́га, две кни́ги, пять книг || one book, two books, five books
+!! Ско́лько сто́ит? Ско́лько у вас дете́й? || How much does it cost? How many children do you have?
+!! стака́н ча́я, ча́шка ко́фе, буты́лка воды́ || a glass of tea, a cup of coffee, a bottle of water
+
+## Build it
+
+?? three tables || три стола́
+?? five tables || пять столо́в
+?? two books || две кни́ги
+?? ten roubles || де́сять рубле́й
+?? a cup of tea || ча́шка ча́я
+?? How much does it cost? || Ско́лько сто́ит?
+?? twenty-one roubles || два́дцать оди́н рубль
+?? many cities || мно́го городо́в
+
+## Remember from earlier
+
+?? Is there cheese here? || Здесь есть сыр?
+?? beautiful apples || краси́вые я́блоки
+?? friends || друзья́
 
 ## Quick self-test
 

@@ -1,0 +1,254 @@
+# FAST 5 · Где вы рабо́таете? (Where do you work?)
+Source: FSI FAST Russian, Lesson 5 (U.S. Government work). Album "FAST 05 Where do you work".
+
+## Dialogue 1: Where do you work?
+> — Скажи́те, пожа́луйста, где вы рабо́таете? || Tell me, please, where do you work?
+> — В америка́нском посо́льстве. || At the American Embassy.
+> — Кто вы по специа́льности? || What is your profession?
+> — По специа́льности я экономи́ст. Я о́чень люблю́ свою́ специа́льность. А кто вы? || I'm an economist. I really like my profession. And what do you do?
+> — Я инжене́р-меха́ник. Рабо́таю на авиацио́нном заво́де. || I'm a mechanical engineer. I work at an aviation factory.
+
+## Variant: at the ministry
+> — Скажи́те, пожа́луйста, где вы рабо́таете? || Tell me, please, where do you work?
+> — Я рабо́таю в Министе́рстве иностра́нных дел (в МИДе). || I work at the Ministry of Foreign Affairs.
+> — А кто вы по специа́льности? || And what do you do?
+> — Я секрета́рь, рабо́таю в информацио́нном отде́ле. || I'm a secretary; I work in the information department.
+> — Вы лю́бите свою́ рабо́ту? || Do you like your work?
+> — Да, коне́чно. О́чень люблю́. || Yes, of course. I like it very much.
+
+## Drill: choose the answer (Упражне́ние 1)
+?? Скажи́те, пожа́луйста, где вы рабо́таете? || В америка́нском посо́льстве.
+?? Кто вы по специа́льности? || По специа́льности я экономи́ст.
+?? Вы лю́бите свою́ рабо́ту? || Да, коне́чно. О́чень люблю́.
+
+## Who works where (Упражне́ние 2)
+> Он диплома́т. Он рабо́тает в посо́льстве. || He's a diplomat. He works at the embassy.
+> Она́ секрета́рь. Она́ рабо́тает в отде́ле культу́ры. || She's a secretary. She works in the cultural section.
+> Она́ учи́тельница. Она́ рабо́тает в шко́ле. || She's a teacher. She works at a school.
+> Он врач. Он рабо́тает в больни́це. || He's a doctor. He works at a hospital.
+
+## Embassy sections
+Полити́ческий отде́л || Political Section
+Администрати́вный отде́л || Administrative Section
+Ко́нсульский отде́л || Consular Section
+Экономи́ческий отде́л || Economic Section
+Вое́нный отде́л || Military Affairs
+Нау́чный отде́л || Science Section
+Отде́л культу́ры || Cultural Affairs
+Отде́л торго́вли || Commercial Section
+Отде́л свя́зи || Communications
+Отде́л безопа́сности || Security
+Ко́рпус ми́ра || Peace Corps
+Медпу́нкт || Medical unit
+Секретариа́т посла́ || Executive Office
+
+## Say where you work (Упражне́ние 3)
+!! Я рабо́таю в нау́чном отде́ле. А вы? || I work in the science section. And you?
+!! Я рабо́таю в отде́ле свя́зи. А вы? || I work in communications. And you?
+?? I work in the political section. And you? || Я рабо́таю в полити́ческом отде́ле. А вы?
+?? I work in the consular section. || Я рабо́таю в ко́нсульском отде́ле.
+
+## Short exchanges (Упражне́ние 4)
+> — Где вы рабо́таете? — В вое́нном отде́ле. Я вое́нный атташе́. || Where do you work? In military affairs. I'm the military attaché.
+> — Мы рабо́таем в америка́нском посо́льстве. — Кто вы по специа́льности? — Я экономи́ст, а она́ секрета́рь. || We work at the American embassy. What do you do? I'm an economist, and she's a secretary.
+> — Ната́ша и Га́ля рабо́тают в «Гастроно́ме» и́ли в универма́ге? — В «Гастроно́ме». || Do Natasha and Galya work at the grocery or the department store? At the grocery.
+> — И́ра рабо́тает на по́чте? — Нет, в гости́нице. Она́ администра́тор. || Does Ira work at the post office? No, at a hotel. She's the manager.
+> — Где рабо́тает Ро́берт Джо́рдан? — В отде́ле свя́зи. Он связи́ст. || Where does Robert Jordan work? In communications. He's a communications officer.
+> — Где рабо́тает Марк Смит? — В ко́нсульском отде́ле. Он секрета́рь. || Where does Mark Smith work? In the consular section. He's a secretary.
+Note: some places take на, not в: на по́чте (at the post office), на заво́де (at the factory).
+
+## Drill: which word doesn't belong? (Упражне́ние 5)
+?? связи́ст, диплома́т, телефони́стка, посо́льство, секрета́рь || посо́льство (a place, not a person)
+?? посо́льство, больни́ца, посо́л, шко́ла, гастроно́м || посо́л (a person, not a place)
+?? поли́тика, эконо́мика, докуме́нт, культу́ра, нау́ка || докуме́нт (a thing, not a field)
+
+## Drill: what they love, where they work (Упражне́ние 6)
+Люби́ть takes the accusative: поли́тика → лю́бит поли́тику.
+?? Она́ лю́бит поли́тику. || Она́ рабо́тает в полити́ческом отде́ле.
+?? Он лю́бит эконо́мику. || Он рабо́тает в экономи́ческом отде́ле.
+?? Она́ лю́бит электро́нику. || Она́ рабо́тает в отде́ле свя́зи.
+?? Он лю́бит теа́тр. || Он рабо́тает в отде́ле культу́ры.
+?? Он лю́бит докуме́нты. || Он рабо́тает в ко́нсульском отде́ле.
+
+## Drill: who works where (Упражне́ние 7)
+?? америка́нский диплома́т || Посо́льство США
+?? мини́стр иностра́нных дел || Министе́рство иностра́нных дел
+?? госуда́рственный секрета́рь США || Госуда́рственный департа́мент
+?? мини́стр культу́ры || Министе́рство культу́ры
+?? президе́нт Росси́и || Кремль
+?? росси́йский диплома́т || Посо́льство Росси́и
+?? президе́нт США || Бе́лый дом
+
+## Numbers 11 to 20
+оди́ннадцать, двена́дцать, трина́дцать || 11, 12, 13
+четы́рнадцать, пятна́дцать, шестна́дцать || 14, 15, 16
+семна́дцать, восемна́дцать, девятна́дцать || 17, 18, 19
+два́дцать || 20
+Note: -надцать is "on ten": оди́н-на-дцать = one-on-ten. The stress falls on на except in оди́ннадцать and четы́рнадцать.
+!! пятна́дцать, двена́дцать, четы́рнадцать, трина́дцать, оди́ннадцать, шестна́дцать, девятна́дцать, восемна́дцать, семна́дцать, два́дцать || 15-12-14-13-11-16-19-18-17-20
+?? 13 || трина́дцать
+?? 17 || семна́дцать
+?? 14 || четы́рнадцать
+?? 19 || девятна́дцать
+?? 11 || оди́ннадцать
+!! два, де́сять, девятна́дцать, двена́дцать, шесть, шестна́дцать, во́семь, два́дцать, оди́ннадцать, трина́дцать || 2-10-19-12-6-16-8-20-11-13
+
+## In the classroom (Упражне́ние 12)
+стол || table, desk
+стул || chair
+доска́ || board
+мел || chalk
+гу́бка || sponge
+шкаф || cupboard
+ка́рта || map
+ука́зка || pointer
+гло́бус || globe
+портре́т || portrait
+табли́ца || chart
+
+## Drill: crossword clues (Упражне́ние 14)
+?? Столи́ца Росси́и || Москва́
+?? Где рабо́тают диплома́ты? || в посо́льстве
+?? Он рабо́тает в посо́льстве. || диплома́т
+?? Он рабо́тает в вое́нном отде́ле. || атташе́
+
+## Jobs and workplaces (Упражне́ние 15)
+> Диплома́т рабо́тает в посо́льстве. || A diplomat works at an embassy.
+> Секрета́рь рабо́тает в ко́нсульском отде́ле. || The secretary works in the consular section.
+> Бухга́лтер рабо́тает в бухгалте́рии. || An accountant works in the accounts department.
+> Библиоте́карь рабо́тает в библиоте́ке. || A librarian works in a library.
+> Касси́р рабо́тает в магази́не. || A cashier works in a store.
+> Администра́тор рабо́тает в гости́нице. || A manager works in a hotel.
+> Официа́нт рабо́тает в рестора́не. || A waiter works in a restaurant.
+> Парикма́хер рабо́тает в парикма́херской. || A hairdresser works at a hair salon.
+?? Where does a librarian work? || Библиоте́карь рабо́тает в библиоте́ке.
+?? Where does a waiter work? || Официа́нт рабо́тает в рестора́не.
+?? Where does a cashier work? || Касси́р рабо́тает в магази́не.
+
+## Drill: who works where? (Упражне́ния 16-17)
+Model: — Кто рабо́тает в ци́рке? — Кло́ун. / — Где рабо́тает кло́ун? — Кло́ун рабо́тает в ци́рке.
+?? Где рабо́тает балери́на? || Балери́на рабо́тает в теа́тре.
+?? Где рабо́тает учи́тель? || Учи́тель рабо́тает в шко́ле.
+?? Где рабо́тает фармаце́вт? || Фармаце́вт рабо́тает в апте́ке.
+?? Где рабо́тает меха́ник? || Меха́ник рабо́тает в гараже́.
+?? Где рабо́тает пило́т? || Пило́т рабо́тает в аэропорту́.
+?? Где рабо́тает инжене́р? || Инжене́р рабо́тает на заво́де.
+?? Где рабо́тает агроно́м? || Агроно́м рабо́тает на фе́рме.
+?? Где рабо́тает музыка́нт? || Музыка́нт рабо́тает в консервато́рии.
+?? Где рабо́тает астроно́м? || Астроно́м рабо́тает в планета́рии.
+?? Где рабо́тает ветерина́р? || Ветерина́р рабо́тает в ветерина́рной больни́це.
+?? Кто рабо́тает в библиоте́ке? || Библиоте́карь.
+?? Кто рабо́тает в магази́не? || Продаве́ц.
+Note: аэропо́рт has a special ending after в: в аэропорту́.
+
+## Professions (Упражне́ние 18)
+атле́т || athlete
+фото́граф || photographer
+студе́нт || student
+архите́ктор || architect
+худо́жник || artist
+профе́ссор || professor
+шофёр || driver
+до́ктор, врач || doctor
+продаве́ц || salesperson
+
+## Drill: the best answer (Упражне́ние 19)
+?? Где вы рабо́таете? || В америка́нском посо́льстве.
+?? Кто вы по специа́льности? || Я экономи́ст.
+?? Вы лю́бите свою́ профе́ссию? || Да, коне́чно.
+?? Где америка́нское посо́льство? || На Нови́нском бульва́ре.
+
+## Days of the week
+The Russian week starts on Monday, and the days are not capitalized. "On" a day is в + accusative.
+понеде́льник (в понеде́льник) || Monday (on Monday)
+вто́рник (во вто́рник) || Tuesday
+среда́ (в сре́ду) || Wednesday
+четве́рг (в четве́рг) || Thursday
+пя́тница (в пя́тницу) || Friday
+суббо́та (в суббо́ту) || Saturday
+воскресе́нье (в воскресе́нье) || Sunday
+Note: вто́рник comes from второ́й (second), четве́рг from четвёртый (fourth), пя́тница from пя́тый (fifth). Среда́ is related to середи́на (middle).
+
+## Your week (Упражне́ния 21-24)
+!! Я люблю́ пя́тницу. || I love Friday.
+!! Я за́нят (занята́) в понеде́льник. || I'm busy on Monday.
+!! Я свобо́ден (свобо́дна) в суббо́ту. || I'm free on Saturday.
+Model: В суббо́ту — бассе́йн. || On Saturday: the pool.
+?? On Monday: the movies. || В понеде́льник — кино́.
+?? On Saturday: the theater. || В суббо́ту — теа́тр.
+?? On Sunday: a concert. || В воскресе́нье — конце́рт.
+?? On Friday: a restaurant. || В пя́тницу — рестора́н.
+?? On Tuesday: the library. || Во вто́рник — библиоте́ка.
+?? On Thursday: the store. || В четве́рг — магази́н.
+?? On Wednesday: the museum. || В сре́ду — музе́й.
+
+## Months of the year
+"In" a month is в + prepositional (-е). Months after август stress the ending.
+янва́рь (в январе́) || January (in January)
+февра́ль (в феврале́) || February
+март (в ма́рте) || March
+апре́ль (в апре́ле) || April
+май (в ма́е) || May
+ию́нь (в ию́не) || June
+ию́ль (в ию́ле) || July
+а́вгуст (в а́вгусте) || August
+сентя́брь (в сентябре́) || September
+октя́брь (в октябре́) || October
+ноя́брь (в ноябре́) || November
+дека́брь (в декабре́) || December
+
+## Drill: when was it built? (Упражне́ние 26)
+Model: — Когда́ постро́или клуб? — В ма́рте. || When did they build the club? In March.
+?? Когда́ постро́или институ́т? (January) || В январе́.
+?? Когда́ постро́или министе́рство? (February) || В феврале́.
+?? Когда́ постро́или кана́дское посо́льство? (November) || В ноябре́.
+?? Когда́ постро́или америка́нское посо́льство? (December) || В декабре́.
+?? Когда́ постро́или рестора́н? (May) || В ма́е.
+?? (September) || В сентябре́.
+?? (August) || В а́вгусте.
+
+## Prepositional case: where? and about what?
+With в and на it answers Где? (Where?).
+— Где кни́га? — Кни́га на столе́. || Where's the book? On the table.
+— Где де́ти? — Де́ти в шко́ле. || Where are the children? At school.
+— Где они́ живу́т? — Они́ живу́т в Москве́. || Where do they live? In Moscow.
+— Где он рабо́тает? — Он рабо́тает в америка́нском посо́льстве. || Where does he work? At the American embassy.
+— Где нахо́дится магази́н? — Магази́н на Тверско́й у́лице. || Where is the store? On Tverskaya Street.
+With о (об) it answers О ком? О чём? (About whom? About what?)
+— О ком вы говори́те? — Мы говори́м о президе́нте. || Who are you talking about? About the president.
+— О ком вы ду́маете? — Мы ду́маем об учи́тельнице. || Who are you thinking about? About the teacher.
+— О чём он спра́шивает? — Он спра́шивает о мое́й рабо́те. || What is he asking about? About my work.
+
+## Prepositional endings
+но́вый студе́нт → о но́вом студе́нте || about the new student
+ста́рый дом → в ста́ром до́ме || in the old house
+но́вая студе́нтка → о но́вой студе́нтке || about the new student (f.)
+ста́рая кварти́ра → в ста́рой кварти́ре || in the old apartment
+но́вое сло́во → о но́вом сло́ве || about the new word
+ста́рое кре́сло → в ста́ром кре́сле || in the old armchair
+но́вые студе́нты → о но́вых студе́нтах || about the new students
+ста́рые костю́мы → в ста́рых костю́мах || in the old suits
+Pronouns: обо мне́, о тебе́, о нём, о ней, о нас, о вас, о них.
+?? I'm thinking about you (вы). || Я ду́маю о вас.
+?? They're talking about him. || Они́ говоря́т о нём.
+?? She lives in an old house. || Она́ живёт в ста́ром до́ме.
+
+## Useful words and expressions
+администра́тор || administrator
+вое́нный атташе́ || defense attaché
+диплома́т || diplomat
+инжене́р (-меха́ник) || (mechanical) engineer
+ко́нсул || consul
+люби́ть (я люблю́, он лю́бит, вы лю́бите) || to love, to like
+министе́рство || ministry
+отде́л || section
+посо́л || ambassador
+посо́льство || embassy
+рабо́тать (я рабо́таю, он рабо́тает, вы рабо́таете) || to work
+рабо́та || work, job
+секрета́рь || secretary
+специа́льность || specialty, profession
+Коне́чно! || Of course!
+Кто вы по специа́льности? || What do you do?
+Где америка́нское посо́льство? || Where is the American embassy?
+Вы лю́бите свою́ рабо́ту? || Do you like your job?

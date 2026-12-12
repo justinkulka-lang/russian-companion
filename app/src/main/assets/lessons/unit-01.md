@@ -2,6 +2,23 @@
 
 The Russian alphabet has 33 letters. These groups help you learn which shapes have familiar sounds and which ones need extra practice.
 
+## Story: Max reads his first signs
+
+Max has just arrived in Russia. Before you learn the letters, read what he sees. Every sign uses letters from this lesson. Sound each one out, then check the English.
+
+> МЕТРО́ || metro
+> КА́ССА || ticket office
+> ТАКСИ́ || taxi
+> КАФЕ́ || café
+> РЕСТОРА́Н || restaurant
+> ВЫ́ХОД || exit
+> ВХОД || entrance
+> ТЕА́ТР || theatre
+
+## What to notice
+
+Some letters look English and sound English: К, М, А, О, Т. Some look English but are not: Р is r, С is s, Н is n, В is v, Х is a breathy h. Some are new: Ы, Д, Ф. You will meet them all on the next pages.
+
 ## 1. Letters that look and sound like English
 
 | Letter | Sound | Example |
@@ -102,6 +119,28 @@ Read these aloud, then check the meaning.
 | ко́мната | room |
 | спаси́бо | thank you |
 | пожа́луйста | please |
+
+## Say it aloud
+
+Read each word slowly, then at normal speed. Put the weight on the marked vowel.
+
+!! ма́ма, па́па, кот, дом || mum, dad, cat, house
+!! ко́мната, ла́мпа, ка́рта || room, lamp, map
+!! Москва́, Росси́я, Яросла́вль || Moscow, Russia, Yaroslavl
+!! спаси́бо, пожа́луйста || thank you, please
+
+## Build it
+
+Read the word, say it, then reveal the meaning.
+
+?? СУП || soup
+?? ЧАЙ || tea
+?? ПО́ЧТА || post office
+?? АПТЕ́КА || pharmacy
+?? БАНК || bank
+?? ВОКЗА́Л || railway station
+?? МАГАЗИ́Н || shop
+?? БИЛЕ́Т || ticket
 
 ## Quick self-test
 

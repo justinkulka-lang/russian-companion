@@ -2,6 +2,21 @@
 
 This lesson covers how to choose aspect in the future, the full future forms, and the impersonal sentences Russian uses for weather, feelings, and necessity.
 
+## Story: A cold day
+
+It is minus twenty outside. Nina Petrovna doesn't want Max to go out. Listen to the perfective future forms and to impersonal sentences, which have no "it" in Russian.
+
+> — Макс, сего́дня о́чень хо́лодно. Тебе́ не ну́жно выходи́ть. || Max, it's very cold today. You don't need to go out.
+> — Мне на́до купи́ть хлеб. Я бы́стро схожу́ и верну́сь. || I need to buy bread. I'll go quickly and come back.
+> — Хлеб ку́пит Ко́ля. Он ско́ро придёт. || Kolya will buy bread. He'll come soon.
+> — Тогда́ я позвоню́ ему́ и скажу́. || Then I'll call him and tell him.
+> — Не на́до, я уже́ позвони́ла. Тебе́ не хо́лодно в ко́мнате? || No need, I already called. Aren't you cold in your room?
+> — Нет, мне тепло́. Спаси́бо! || No, I'm warm. Thank you!
+
+## What to notice
+
+The perfective future uses present-tense endings but means "will do": позвоню́, скажу́, верну́сь, придёт. In impersonal sentences the person is in the dative and there is no subject: мне хо́лодно (I'm cold), мне тепло́ (I'm warm), тебе́ не ну́жно (you don't need to), мне на́до (I need to).
+
 ## 1. Choosing aspect in the future
 
 The same logic as the past applies.
@@ -60,6 +75,31 @@ Russian often has **no subject** where English uses "it". A finite verb is third
 Past: Мне на́до бы́ло рабо́тать. Future: Мне на́до бу́дет рабо́тать.
 
 **нельзя́** + imperfective often signals a prohibition, and **нельзя́** + perfective often signals impossibility. The context decides: Э́то нельзя́ сде́лать. It can't be done.
+
+## Say it aloud
+
+!! Мне хо́лодно. Ему́ жа́рко. || I'm cold. He's hot.
+!! Нам на́до идти́. || We need to go.
+!! Мо́жно войти́? — Мо́жно. || May I come in? You may.
+!! Здесь нельзя́ кури́ть. || You can't smoke here.
+
+## Build it
+
+?? I'll call (and be done). || Я позвоню́.
+?? She will come. || Она́ придёт.
+?? We'll buy bread. || Мы ку́пим хлеб.
+?? I need to work. || Мне на́до рабо́тать.
+?? Are you (вы) cold? || Вам хо́лодно?
+?? It's interesting to me. || Мне интере́сно.
+?? He is bored. || Ему́ ску́чно.
+?? You can't (it is forbidden). || Нельзя́.
+
+## Remember from earlier
+
+?? I haven't finished reading yet. || Я ещё не прочита́л.
+?? She said that she is busy. || Она́ сказа́ла, что занята́.
+?? When I arrive, I'll call. || Когда́ я прие́ду, я позвоню́.
+?? to her || ей
 
 ## Quick self-test
 

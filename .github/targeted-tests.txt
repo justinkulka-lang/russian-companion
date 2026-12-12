@@ -1,0 +1,6 @@
+# FAST recordings (12/12/2026).
+dev.russiancompanion.v2.FastLessonsTest
+dev.russiancompanion.v2.FastAudioTracksTest
+*UiStringLintTest
+dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
+dev.russiancompanion.acceptance.AcceptanceBoundaryTest

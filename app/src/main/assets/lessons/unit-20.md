@@ -2,6 +2,21 @@
 
 This lesson covers the Russian system for "go", "carry" and "lead": one-direction and multi-direction verbs, on foot or by vehicle, and the prefixes that give a direction.
 
+## Story: Going around town
+
+Max wants to see the city on his own. Nina Petrovna explains how to get around. Listen to the two kinds of "go": one trip in one direction, or going regularly and round trips.
+
+> — Ни́на Петро́вна, я иду́ в музе́й. Как туда́ дойти́? || Nina Petrovna, I'm going to the museum. How do I get there on foot?
+> — Пешко́м далеко́. Лу́чше езжа́й на тролле́йбусе. || It's far on foot. Better to go by trolleybus.
+> — А вы ча́сто е́здите в центр? || And do you often go to the centre?
+> — Ка́ждую суббо́ту. Я хожу́ на ры́нок, а пото́м е́ду домо́й на авто́бусе. || Every Saturday. I go to the market, and then I take the bus home.
+> — Мо́жно, я пойду́ с ва́ми в суббо́ту? Я понесу́ су́мки. || May I go with you on Saturday? I'll carry the bags.
+> — Коне́чно! Ко́ля нас отвезёт на маши́не. || Of course! Kolya will drive us in the car.
+
+## What to notice
+
+Идти́ and е́хать mean one trip in one direction, now: я иду́ в музе́й, е́ду домо́й. Ходи́ть and е́здить mean going regularly or round trips: хожу́ на ры́нок, ча́сто е́здите. Идти́ / ходи́ть are on foot; е́хать / е́здить are by vehicle. По- starts a single trip: пойду́. Нести́ (carry) and везти́ (transport) follow the same pattern: понесу́, отвезёт.
+
 ## 1. Two kinds of "go"
 
 Russian splits each motion verb into a pair:
@@ -87,6 +102,31 @@ By vehicle the stems are **-е́хать** (perfective) and **-езжа́ть** 
 | у- (leave) | из / с + genitive; от + genitive (from a person) |
 | в- (enter) | в + accusative |
 | вы- (exit) | из + genitive |
+
+## Say it aloud
+
+!! Куда́ ты идёшь? — Я иду́ в магази́н. || Where are you going? I'm going to the shop.
+!! Я ка́ждый день хожу́ на рабо́ту. || I walk to work every day.
+!! За́втра я е́ду в Москву́. || Tomorrow I'm going to Moscow.
+!! Он вошёл в ко́мнату и вы́шел. || He came into the room and went out.
+
+## Build it
+
+?? We are going (by car) to the dacha. || Мы е́дем на да́чу.
+?? I often go (by vehicle) to Moscow. || Я ча́сто е́зжу в Москву́.
+?? She goes to school (every day). || Она́ хо́дит в шко́лу.
+?? Let's go! (on foot) || Пойдём!
+?? I'm carrying a bag. || Я несу́ су́мку.
+?? Come in! (вы) || Входи́те!
+?? He came (arrived on foot). || Он пришёл.
+?? They left (by vehicle). || Они́ уе́хали.
+
+## Remember from earlier
+
+?? If I had a car, I would go. || Е́сли бы у меня́ была́ маши́на, я бы пое́хал.
+?? I must work. || Я до́лжен рабо́тать.
+?? worse || ху́же
+?? at what time? || в кото́ром часу́?
 
 ## Quick self-test
 

@@ -1,0 +1,32 @@
+## Story: Max writes a note
+
+Max needs to leave a note for his landlady, Nina Petrovna. He writes it by hand. Read it aloud and listen for the rules in this lesson: unstressed о sounds like а, and a final voiced consonant goes voiceless.
+
+> Ни'на Петро'вна! || Nina Petrovna!
+> Я до'ма ве'чером. || I'm home in the evening.
+> Хлеб и молоко' на столе'. || The bread and the milk are on the table.
+> Спаси'бо! Макс || Thank you! Max
+
+## What to notice
+
+In молоко' only the last о is stressed, so the word sounds like "malakó". Хлеб ends in б, but you say "khlep". До'ма has a stressed о and a clear "dóma".
+
+@@BOTTOM@@
+## Say it aloud
+
+Watch the unstressed о and the voiceless endings.
+
+!! молоко', хорошо', Москва' || milk, good, Moscow
+!! хлеб, сад, друг, муж || bread, garden, friend, husband
+!! во'дка, ло'жка, за'втра || vodka, spoon, tomorrow
+!! вокза'л, всё, вход || station, everything, entrance
+
+## Build it
+
+How does it sound? Reveal to check.
+
+?? хлеб ends with which sound? || п, like "khlep"
+?? го'род: how does the second о sound? || like a short а: "górat"
+?? друг ends with which sound? || к, like "druk"
+?? молоко': which о is clear? || only the last one
+?? во'дка: what happens to д? || it sounds like т before к

@@ -2,6 +2,7 @@ package dev.russiancompanion.v2.notices
 
 import android.content.Context
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
+import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.curriculum.V2SourceRecord
 import dev.russiancompanion.v2.curriculum.installed
 import java.io.File
@@ -49,7 +50,11 @@ internal fun loadOfflineNotices(context: Context, pack: V2CurriculumPack): Offli
     }
     val catalog = readAsset(context, "content/catalog-notice.txt")
     if (!catalog.isNullOrBlank()) files += PackagedNoticeFile("catalog-notice.txt", catalog)
-    return offlineNoticeCatalog(pack, files)
+    // Startup leaves the provenance records out of the pack (V2PackLoader.parseRuntime); this screen reads them here.
+    val withRecords = if (pack.provenanceRecords.isNotEmpty()) pack else {
+        pack.copy(provenanceRecords = runCatching { V2PackLoader.provenanceRecords(context) }.getOrDefault(emptyList()))
+    }
+    return offlineNoticeCatalog(withRecords, files)
 }
 
 internal fun offlineNoticeCatalog(pack: V2CurriculumPack, files: List<PackagedNoticeFile>): OfflineNoticeCatalog {

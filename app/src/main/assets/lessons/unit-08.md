@@ -2,6 +2,21 @@
 
 This lesson covers the nominative plural of nouns and adjectives, the spelling rule that shapes plural endings, the common irregular plurals, saying that something exists or is available with **есть**, and the phrases you need in a shop.
 
+## Story: Shopping at the market
+
+On Saturday Max goes to the market with Nina Petrovna. Look for plurals and for есть ("there is").
+
+> — Ни́на Петро́вна, здесь есть помидо́ры? || Nina Petrovna, are there tomatoes here?
+> — Коне́чно, есть. Вот помидо́ры, огурцы́ и я́блоки. || Of course. Here are tomatoes, cucumbers and apples.
+> — Каки́е краси́вые я́блоки! || What beautiful apples!
+> — Да, они́ здесь всегда́ хоро́шие. || Yes, they're always good here.
+> — А где сыр? || And where's the cheese?
+> — Сыр вон там. Пойдём! || The cheese is over there. Let's go!
+
+## What to notice
+
+Most plurals end in -ы or -и: помидо́р → помидо́ры, стол → столы́, магази́н → магази́ны. After к, г, х, ж, ш, ч, щ you write -и, not -ы: кни́га → кни́ги. Some you just learn: я́блоко → я́блоки. In огуре́ц → огурцы́ the е drops out. Есть means "there is" or "there are": Здесь есть помидо́ры?
+
 ## 1. The nominative plural of nouns
 
 | Singular ends in | Plural ending | Example |
@@ -99,6 +114,30 @@ To say something **does not** exist you need the genitive case, which is Unit 9 
 | Где ка́сса? | Where is the cash desk? |
 
 **Да́йте** and **Покажи́те** take the accusative: Да́йте, пожа́луйста, газе́ту. Покажи́те, пожа́луйста, э́ту кни́гу.
+
+## Say it aloud
+
+!! стол, столы́; кни́га, кни́ги; окно́, о́кна || table, tables; book, books; window, windows
+!! дом, дома́; го́род, города́ || house, houses; city, cities
+!! друг, друзья́; брат, бра́тья; ребёнок, де́ти || friend, friends; brother, brothers; child, children
+!! Здесь есть кафе́? Там есть магази́н? || Is there a café here? Is there a shop there?
+
+## Build it
+
+?? books || кни́ги
+?? houses || дома́
+?? new shops || но́вые магази́ны
+?? Is there a pharmacy here? || Здесь есть апте́ка?
+?? My friends are in Moscow. || Мои́ друзья́ в Москве́.
+?? children || де́ти
+?? Where are the apples? || Где я́блоки?
+?? These cities are big. || Э́ти города́ больши́е.
+
+## Remember from earlier
+
+?? a new flat || но́вая кварти́ра
+?? I see the park. || Я ви́жу парк.
+?? We are going to the market. || Мы идём на ры́нок.
 
 ## Quick self-test
 

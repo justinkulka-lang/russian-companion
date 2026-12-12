@@ -49,3 +49,37 @@ class AssessmentsTest {
         assertFalse(score.passedPart(QuizPart.GRAMMAR))
     }
 }
+
+/** Binder rev 17: the A2 practice test adds dialogue lines from the lesson stories and FAST 1-10. */
+class A2PracticeTestTest {
+    private val root = listOf(File("."), File("..")).first { File(it, "app/src/main").isDirectory }
+
+    private fun allDialogueLines(): List<DialogueLine> =
+        (1..MOCK_LAST_UNIT).flatMap { unit ->
+            dialogueLines(unit, parseLessonNotes(File(root, "app/src/main/assets/" + lessonNotesPath(unit)).readText()))
+        } + FastLessons.titles.keys.flatMap { fast ->
+            dialogueLines(FastLessons.firstUnit(fast)!!, parseLessonNotes(File(root, "app/src/main/assets/" + fastLessonPath(fast)).readText()))
+        }
+
+    @Test fun everyUnitAndFastLessonGivesDialogueLines() {
+        val lines = allDialogueLines()
+        assertEquals((1..MOCK_LAST_UNIT).toSet(), lines.map { it.unit }.toSet())
+        assertTrue(lines.size > 200)
+        assertFalse(lines.any { it.russian.startsWith("—") })
+    }
+
+    @Test fun dialogueQuestionsHaveFourDistinctOptionsAndOneRightAnswer() {
+        val lines = allDialogueLines()
+        repeat(20) { seed ->
+            val questions = buildDialogueQuestions(lines, MockLevel.A2.dialogueCount, Random(seed))
+            assertEquals(MockLevel.A2.dialogueCount, questions.size)
+            questions.forEach { q ->
+                assertEquals(QuizPart.DIALOGUE, q.part)
+                assertEquals(4, q.options.distinct().size)
+                assertTrue(q.answer in q.options)
+                assertTrue(q.unit in 1..MOCK_LAST_UNIT)
+            }
+        }
+        assertTrue(buildDialogueQuestions(lines, MockLevel.A1.dialogueCount, Random(1)).isEmpty())
+    }
+}

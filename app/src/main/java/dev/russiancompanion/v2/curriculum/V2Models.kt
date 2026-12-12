@@ -511,10 +511,11 @@ internal fun V2Unit.installed(): Boolean = installState == "INSTALLED"
 /**
  * Development units stay usable in a debug build. A production build opens
  * only units whose install state is INSTALLED, which still requires the
- * review and mapping gates in [dev.russiancompanion.v2.curriculum.V2Validator].
+ * review and mapping gates in [dev.russiancompanion.v2.curriculum.V2Validator]. The optimized phone build
+ * (-PphoneOptimized=true, not debuggable) sets DEVELOPMENT_UNITS so it opens the same units as a debug build.
  */
 internal fun V2Unit.openable(
-    developmentVisible: Boolean = dev.russiancompanion.BuildConfig.DEBUG,
+    developmentVisible: Boolean = dev.russiancompanion.BuildConfig.DEBUG || dev.russiancompanion.BuildConfig.DEVELOPMENT_UNITS,
 ): Boolean = installState == "INSTALLED" || (installState == "DEVELOPMENT" && developmentVisible)
 
 internal fun V2Unit.topicLabel(): String = shortLabel.ifBlank { title }

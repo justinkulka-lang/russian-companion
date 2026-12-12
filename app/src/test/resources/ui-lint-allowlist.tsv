@@ -50,6 +50,7 @@ v2/ui/V2Chrome.kt	v2-unit-row-$number	Compose test tag (Modifier.testTag / tag p
 v2/ui/V2Chrome.kt	v2-letter-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-letter-board	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-print-pair-grid	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Chrome.kt	v2-today-stats	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-confusable-$cyrillic	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2CumulativeReviewScreen.kt	cumulative-review	record, route, schema or rule identifier; not shown
 v2/ui/V2CumulativeReviewScreen.kt	eligibility-preview	record, route, schema or rule identifier; not shown
@@ -426,3 +427,28 @@ v2/ui/V2PracticeFlows.kt	$labId:${}:${}	typed answer state key
 v2/ui/V2Screens.kt	today-study	background computation label
 v2/ui/V2StudyPlan.kt	v2-study-step-$index	Compose test tag
 v2/ui/V2WordTrainer.kt	v2-words-option-$i	Compose test tag
+v2/ui/V2StudyPlan.kt	lesson_page_	storage, identity or route key; not shown
+v2/ui/V2LessonNotes.kt	v2-notes-previous	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-notes-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-notes-finish	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	self-test	matcher fragment: compared against a lesson heading to find the self-test section; never shown
+v2/ui/V2LessonNotes.kt	[\\p{IsCyrillic}\\p{Mn}]+(?:-[\\p{IsCyrillic}\\p{Mn}]+)*	regular expression matching Russian words for tap-to-hear; never shown
+v2/ui/V2Screens.kt	v2-step-tools	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-step-tools-panel	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-fast-$fast	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2StudyPlan.kt	fast_page_	storage, identity or route key; not shown
+v2/ui/V2StudyPlan.kt	fast_read	storage, identity or route key; not shown
+v2/ui/V2LessonNotes.kt	fast/fast-%02d.md	asset path; not shown
+v2/ui/V2LessonNotes.kt	unit-$unitNumber	storage, identity or route key; not shown
+v2/ui/V2LessonNotes.kt	fast-$fastNumber	storage, identity or route key; not shown
+v2/ui/V2Assessments.kt	v2-mock-level-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	a1_scores	SharedPreferences key; not shown
+v2/ui/V2Assessments.kt	a2_scores	SharedPreferences key; not shown
+v2/ui/V2FastAudio.kt	S	album track id prefix for supplement tracks; not shown
+v2/ui/V2FastAudio.kt	fast-audio/tracks.tsv	asset path; not shown
+v2/ui/V2FastAudio.kt	fast-audio/	asset folder; not shown
+v2/ui/V2FastAudio.kt	fast-audio-$fastNumber	playback owner key; not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-speed	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-play-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-open-fast-audio	Compose test tag (Modifier.testTag / tag parameter); not shown

@@ -2,6 +2,22 @@
 
 This lesson covers the instrumental case: its forms in the singular and plural, adjective agreement, and its main uses: "with", "by means of", professions and roles, and the prepositions that require it.
 
+## Story: Kolya's future
+
+Over dinner Nina Petrovna asks Kolya what he wants to be. Listen to the instrumental case: it follows "to be" a profession, "with", and "by means of".
+
+> — Ко́ля, кем ты хо́чешь быть? || Kolya, what do you want to be?
+> — Я хочу́ быть инжене́ром, как Макс. || I want to be an engineer, like Max.
+> — А я ду́мала, что ты бу́дешь врачо́м. || And I thought you would be a doctor.
+> — Нет, ба́бушка. Я интересу́юсь те́хникой. || No, Grandma. I'm interested in technology.
+> — Макс, вы дово́льны свое́й рабо́той? || Max, are you happy with your work?
+> — Да, о́чень. Я рабо́таю с хоро́шими людьми́. || Yes, very. I work with good people.
+> — Ну, хорошо́. Е́шьте суп с хле́бом, пока́ горя́чий. || Well, all right. Eat your soup with bread while it's hot.
+
+## What to notice
+
+After быть, рабо́тать and стать a profession goes into the instrumental: быть инжене́ром, быть врачо́м. С (with) takes the instrumental: с хле́бом, с хоро́шими людьми́. Some verbs always take it: интересова́ться те́хникой. Masculine and neuter nouns end in -ом or -ем, feminine nouns in -ой or -ей, plurals in -ами or -ями.
+
 ## 1. Forms
 
 ### Nouns, singular
@@ -83,6 +99,31 @@ In the present, "be" is not said, so the noun stays nominative: Он студе�
 ### Time expressions
 
 Parts of the day and seasons use the instrumental: у́тром (in the morning), днём, ве́чером, но́чью; весно́й, ле́том, о́сенью, зимо́й.
+
+## Say it aloud
+
+!! Я пишу́ ру́чкой. || I write with a pen.
+!! Мы е́дем по́ездом. || We're going by train.
+!! Ко́фе с молоко́м, пожа́луйста. || Coffee with milk, please.
+!! Он рабо́тает учи́телем. || He works as a teacher.
+
+## Build it
+
+?? with my brother || с бра́том
+?? with my sister || с сестро́й
+?? with friends || с друзья́ми
+?? He wants to be a doctor. || Он хо́чет быть врачо́м.
+?? tea with lemon || чай с лимо́ном
+?? I am interested in music. || Я интересу́юсь му́зыкой.
+?? in front of the house || пе́ред до́мом
+?? between the bank and the school || ме́жду ба́нком и шко́лой
+
+## Remember from earlier
+
+?? Open the door! (вы) || Откро́йте дверь!
+?? Don't be late! (вы) || Не опа́здывайте!
+?? I'm warm. || Мне тепло́.
+?? I'll call him. || Я позвоню́ ему́.
 
 ## Quick self-test
 

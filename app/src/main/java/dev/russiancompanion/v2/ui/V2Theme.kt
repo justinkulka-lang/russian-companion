@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import dev.russiancompanion.R
@@ -28,36 +29,86 @@ internal val RussianReadingFont = FontFamily(
 
 internal val RussianExampleSize = 28.sp
 
+// Design refresh (12/12/2026): a deep-blue primary, a warm terracotta accent and a green for right answers, on
+// neutral paper backgrounds. Every text/background pair below meets WCAG AA (4.5:1) in both modes.
 internal val CompanionDarkColors = darkColorScheme(
-    primary = Color(0xFFE4D6C0),
-    onPrimary = Color(0xFF1C160C),
-    primaryContainer = Color(0xFF3D3426),
-    onPrimaryContainer = Color(0xFFF4E8D6),
-    secondary = Color(0xFFB8C4C0),
-    onSecondary = Color(0xFF121212),
-    background = Color(0xFF121212),
-    onBackground = Color(0xFFF4EFE7),
-    surface = Color(0xFF1C1B1A),
-    onSurface = Color(0xFFF4EFE7),
-    surfaceVariant = Color(0xFF2C2A28),
-    onSurfaceVariant = Color(0xFFE3DCD3),
-    outline = Color(0xFF9A9188),
+    primary = Color(0xFFAFC6FF),
+    onPrimary = Color(0xFF0E2D5E),
+    primaryContainer = Color(0xFF2A4677),
+    onPrimaryContainer = Color(0xFFDCE6FF),
+    secondary = Color(0xFFFFB59E),
+    onSecondary = Color(0xFF5A1B06),
+    secondaryContainer = Color(0xFF6E3220),
+    onSecondaryContainer = Color(0xFFFFDBD0),
+    tertiary = Color(0xFF9DD4A6),
+    onTertiary = Color(0xFF00391A),
+    tertiaryContainer = Color(0xFF1F5130),
+    onTertiaryContainer = Color(0xFFB9F0C1),
+    background = Color(0xFF111318),
+    onBackground = Color(0xFFE3E2E8),
+    surface = Color(0xFF181A20),
+    onSurface = Color(0xFFE3E2E8),
+    surfaceVariant = Color(0xFF262A33),
+    onSurfaceVariant = Color(0xFFC6C8D2),
+    surfaceContainer = Color(0xFF1E2027),
+    surfaceContainerHigh = Color(0xFF282A31),
+    outline = Color(0xFF8E909A),
+    outlineVariant = Color(0xFF44474F),
     error = Color(0xFFFFB4AB),
     onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
 )
 
 internal val CompanionLightColors = lightColorScheme(
-    primary = Color(0xFF5C4A32),
-    onPrimary = Color(0xFFFFF8EE),
-    primaryContainer = Color(0xFFE8D7C0),
-    onPrimaryContainer = Color(0xFF241A0D),
-    background = Color(0xFFF7F2EA),
-    onBackground = Color(0xFF1C1B1A),
-    surface = Color(0xFFFFFBF6),
-    onSurface = Color(0xFF1C1B1A),
-    surfaceVariant = Color(0xFFE8E1D7),
-    onSurfaceVariant = Color(0xFF4A453E),
-    outline = Color(0xFF7A736B),
+    primary = Color(0xFF2F5597),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFDAE4FF),
+    onPrimaryContainer = Color(0xFF001A43),
+    secondary = Color(0xFF9A4A31),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFFFDBD0),
+    onSecondaryContainer = Color(0xFF3A0B00),
+    tertiary = Color(0xFF2E6B40),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFB9F0C1),
+    onTertiaryContainer = Color(0xFF00210C),
+    background = Color(0xFFF7F6F2),
+    onBackground = Color(0xFF1A1B20),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF1A1B20),
+    surfaceVariant = Color(0xFFECEDF3),
+    onSurfaceVariant = Color(0xFF43474F),
+    surfaceContainer = Color(0xFFF1F1F5),
+    surfaceContainerHigh = Color(0xFFE8E9EF),
+    outline = Color(0xFF6F7380),
+    outlineVariant = Color(0xFFC4C6D0),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+)
+
+private val BaseTypography = androidx.compose.material3.Typography()
+
+/** Slightly larger, firmer headings and roomier body text than the Material defaults. */
+internal val CompanionTypography = BaseTypography.copy(
+    headlineMedium = BaseTypography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
+    headlineSmall = BaseTypography.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
+    titleLarge = BaseTypography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+    titleMedium = BaseTypography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+    titleSmall = BaseTypography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+    bodyLarge = BaseTypography.bodyLarge.copy(lineHeight = 26.sp),
+    bodyMedium = BaseTypography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
+    labelLarge = BaseTypography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+)
+
+internal val CompanionShapes = androidx.compose.material3.Shapes(
+    extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(6.dp),
+    small = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+    medium = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+    large = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+    extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
 )
 
 @Composable
@@ -81,7 +132,7 @@ internal fun CompanionTheme(
             controller.isAppearanceLightNavigationBars = !useDark
         }
     }
-    MaterialTheme(colorScheme = colors) {
+    MaterialTheme(colorScheme = colors, typography = CompanionTypography, shapes = CompanionShapes) {
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background,

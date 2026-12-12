@@ -2,6 +2,22 @@
 
 This lesson covers the two ways to talk about the future, what verb aspect is, the dative case, one more spelling rule, and the prepositional plural.
 
+## Story: Plans for the weekend
+
+Kolya wants Max to help him with his English homework. Listen for two kinds of future: бу́ду + infinitive (I will be doing) and one-word perfective forms (I will get it done). Listen also for the dative: who something is given or said to.
+
+> — Макс, что ты бу́дешь де́лать в суббо́ту? || Max, what will you be doing on Saturday?
+> — Бу́ду рабо́тать у́тром. А что? || I'll be working in the morning. Why?
+> — Помоги́ мне, пожа́луйста. Я пишу́ сочине́ние по-англи́йски. || Help me, please. I'm writing an essay in English.
+> — Хорошо́. Я тебе́ помогу́. Когда́ ты его́ напи́шешь? || All right. I'll help you. When will you finish writing it?
+> — Я напишу́ его́ в пя́тницу и покажу́ тебе́ в суббо́ту. || I'll write it on Friday and show it to you on Saturday.
+> — А ба́бушке ты сказа́л? || And did you tell Grandma?
+> — Нет. Ты ей ска́жешь? || No. Will you tell her?
+
+## What to notice
+
+Бу́ду рабо́тать is a process in the future (imperfective). Напишу́ and покажу́ are single forms that mean "will get it done" (perfective). There is no бу́ду написа́ть. The dative answers "to whom" or "for whom": мне, тебе́, ей, ба́бушке. Помога́ть / помо́чь (to help) takes the dative too: помоги́ мне.
+
 ## 1. Aspect: two verbs for one English verb
 
 Many verbs have an imperfective and a perfective partner for the same basic action. Some verbs have no simple partner, and some prefixes also change the meaning.
@@ -119,6 +135,31 @@ All genders take **-ах / -ях**:
 | пло́щадь | на площадя́х |
 
 Adjectives in the plural: **-ых / -их**: в но́вых дома́х, в на́ших города́х, о ру́сских кни́гах.
+
+## Say it aloud
+
+!! Я бу́ду чита́ть весь ве́чер. || I'll be reading all evening.
+!! Я прочита́ю э́ту кни́гу за́втра. || I'll finish this book tomorrow.
+!! Я дал бра́ту кни́гу. || I gave my brother a book.
+!! Позвони́ мне за́втра. || Call me tomorrow.
+
+## Build it
+
+?? I will be writing. || Я бу́ду писа́ть.
+?? I will write (and finish) the letter. || Я напишу́ письмо́.
+?? Tell me. || Скажи́те мне.
+?? I'm writing to my mother. || Я пишу́ ма́ме.
+?? Give it to Kolya. || Да́йте Ко́ле.
+?? to him || ему́
+?? to us || нам
+?? in the shops || в магази́нах
+
+## Remember from earlier
+
+?? Where were you yesterday? || Где вы бы́ли вчера́?
+?? She was at home. || Она́ была́ до́ма.
+?? We played chess. || Мы игра́ли в ша́хматы.
+?? I don't have a car. || У меня́ нет маши́ны.
 
 ## Quick self-test
 

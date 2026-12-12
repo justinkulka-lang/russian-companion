@@ -1,0 +1,449 @@
+# FAST 9 · Тра'нспорт (Getting around)
+Source: FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
+
+## Road signs
+Предупрежда'ющие зна'ки || warning signs
+Запреща'ющие зна'ки || prohibition signs
+Перекрёсток || intersection
+Поворо'т напра'во / нале'во || right / left turn
+Круто'й спуск || steep descent
+Ско'льзкая доро'га || slippery road
+Пешехо'ды || pedestrians
+Де'ти || children
+Ремо'нтные рабо'ты || road work
+Въезд запрещён || no entry
+Движе'ние запрещено' || no traffic
+Разворо'т запрещён || no U-turn
+Обго'н запрещён || no passing
+Ограниче'ние ско'рости || speed limit
+Остано'вка запрещена' || no stopping
+Стоя'нка запрещена' || no parking
+Коне'ц ограниче'ний || end of restrictions
+Кругово'е движе'ние || roundabout
+Объе'зд || detour
+Береги'сь по'езда! || Watch out for trains!
+Ме'сто стоя'нки || parking
+Пункт пита'ния || food
+Пункт медици'нской по'мощи || first aid
+Телефо'н || telephone
+Автозапра'вочная ста'нция || gas station
+Гла'вная доро'га || main road
+?? Стоя'нка запрещена' || no parking
+?? Въезд запрещён || no entry
+?? Автозапра'вочная ста'нция || gas station
+
+## What does this sign mean? (Упражне'ние 1)
+!! — Что означа'ет э'тот знак? — Он означа'ет, что... || What does this sign mean? It means that...
+больни'ца || hospital
+мо'йка автомоби'лей || car wash
+питьева'я вода' || drinking water
+гости'ница и'ли моте'ль || hotel or motel
+ке'мпинг || campground
+ме'сто о'тдыха || rest area
+пост ГАИ' || traffic police post
+
+## Dialogue 1: How do I get to...?
+> — Скажи'те, пожа'луйста, как дое'хать до америка'нского посо'льства? || Could you tell me how to get to the American Embassy?
+> — Вы хоти'те е'хать на метро'? || Do you want to take the metro?
+> — Да, коне'чно. || Yes, of course.
+> — Вам ну'жно дое'хать до ста'нции «Краснопре'сненская». Э'то тре'тья ста'нция. Отту'да вы мо'жете дойти' пешко'м до посо'льства. || Ride to Krasnopresnenskaya station. It's the third stop. From there you can walk to the embassy.
+> — Спаси'бо большо'е! || Thank you very much!
+> — Не' за что. || Don't mention it.
+Note: дое'хать до + genitive = get to (by vehicle); дойти' до = get to (on foot).
+
+## Variant 1: from the train station to the hotel
+> — Прости'те, пожа'луйста, как дое'хать до гости'ницы «Метропо'ль»? || Excuse me, how do I get to the Metropol hotel?
+> — Отсю'да о'чень про'сто. Вам ну'жно дое'хать до ста'нции «Охо'тный ряд». Пото'м пешко'м до гости'ницы. || It's easy from here. Ride to Okhotny Ryad station, then walk to the hotel.
+> — «Охо'тный ряд»? Э'то кака'я ста'нция? || Okhotny Ryad? Which stop is that?
+> — Э'то тре'тья ста'нция. || It's the third stop.
+> — Поня'тно. Спаси'бо. || Got it. Thanks.
+> — Пожа'луйста. || You're welcome.
+
+## Variant 2: changing lines
+> — Скажи'те, пожа'луйста, как дое'хать до ста'нции «Изма'йловский парк»? || Could you tell me how to get to Izmailovsky Park station?
+> — Вам ну'жно дое'хать по «Кольцу'» до ста'нции «Ку'рская» и там сде'лать переса'дку. || Take the Ring line to Kurskaya and change there.
+> — Спаси'бо. А пото'м? || Thanks. And then?
+> — А пото'м до ста'нции «Изма'йловский парк». || Then on to Izmailovsky Park.
+переса'дка || transfer (between lines)
+Кольцо' || the Ring line
+!! Комсомо'льская, Охо'тный ряд, Ку'рская, Белору'сская, Па'рк культу'ры || Moscow metro station names
+
+## Drill: which station? (Упражне'ния 3-5)
+!! — Э'то кака'я ста'нция? — Э'то ста'нция «Тага'нская». || Which station is this? It's Taganskaya.
+?? How do I get to University station? || Скажи'те, пожа'луйста, как дое'хать до ста'нции «Университе'т»?
+?? How do I get to the National hotel? || Прости'те, пожа'луйста, как дое'хать до гости'ницы «Национа'ль»?
+?? How do I get to Sokolniki station? || Скажи'те, пожа'луйста, как дое'хать до ста'нции «Соко'льники»?
+
+## Drill: what did they say? (Упражне'ние 6)
+?? Вам ну'жно дое'хать до ста'нции «Парк культу'ры» и сде'лать переса'дку на «Кольцеву'ю ли'нию». || Ride to Park Kultury and change to the Ring line.
+?? Вам ну'жно дое'хать до ста'нции «Баррика'дная». Отту'да вы мо'жете дойти' до посо'льства пешко'м. || Ride to Barrikadnaya. From there you can walk to the embassy.
+?? Вам ну'жно дое'хать до ста'нции «ВДНХ». Отту'да вы мо'жете дойти' до Ботани'ческого са'да пешко'м. || Ride to VDNKh. From there you can walk to the Botanical Garden.
+
+## Drill: say it in Russian (Упражне'ние 7)
+?? Please tell me how to get to the American Embassy. || Скажи'те, пожа'луйста, как дое'хать до америка'нского посо'льства?
+?? Thanks a lot. || Спаси'бо большо'е.
+?? Which station is that? || Э'то кака'я ста'нция?
+?? Got it. || Поня'тно.
+?? And then what? || А пото'м?
+
+## Beyond the metro
+е'хать на + prepositional names the vehicle.
+Я е'ду на авто'бусе. || I'm taking the bus.
+Ты е'дешь на тролле'йбусе. || You're taking the trolleybus.
+Он е'дет на трамва'е. || He's taking the tram.
+Она' е'дет на маши'не. || She's going by car.
+Мы е'дем на такси'. || We're taking a taxi.
+Вы е'дете на метро'. || You're taking the metro.
+Они' е'дут на микроавто'бусе. || They're taking the minibus.
+Туда' мо'жно дое'хать на метро' и'ли на авто'бусе. || You can get there by metro or by bus.
+
+## Drill: how will you go? (Упражне'ние 8)
+?? Вы хоти'те е'хать на маши'не? (yes) || Да, на маши'не.
+?? Вы хоти'те е'хать на такси'? (yes) || Да, на такси'.
+?? Вы хоти'те е'хать на маши'не? (no, metro) || Нет, на метро'.
+?? Вы хоти'те е'хать на трамва'е? (no, trolleybus) || Нет, на тролле'йбусе.
+
+## Drill: which is better? (Упражне'ние 9)
+Model: — Туда' лу'чше е'хать на авто'бусе и'ли на трамва'е? — Лу'чше на трамва'е.
+?? the metro or a bus? || Туда' лу'чше е'хать на метро' и'ли на авто'бусе?
+?? a car or the metro? || Туда' лу'чше е'хать на маши'не и'ли на метро'?
+?? the metro or a taxi? || Туда' лу'чше е'хать на метро' и'ли на такси'?
+
+## Dialogue 2: What's the next station?
+> — Извини'те, кака'я сле'дующая ста'нция? || Excuse me, what's the next station?
+> — «Бегова'я». || Begovaya.
+> — А ско'ро бу'дет «Краснопре'сненская»? || Is Krasnopresnenskaya coming up soon?
+> — «Краснопре'сненскую» уже' прое'хали. || We've already passed Krasnopresnenskaya.
+> — Что же мне де'лать? || What should I do?
+> — Вам на'до вы'йти на сле'дующей ста'нции и е'хать в обра'тную сто'рону. || Get off at the next station and go back the other way.
+> — Спаси'бо. || Thanks.
+
+## Dialogue 3: Are you getting off?
+> — Вы сейча'с выхо'дите? || Are you getting off now?
+> — Э'то кака'я ста'нция? || What station is this?
+> — «Кропо'ткинская». || Kropotkinskaya.
+> — Нет, не выхожу'. || No, I'm not.
+> — Тогда' разреши'те пройти'. || Then let me through.
+> — Пожа'луйста. || Go ahead.
+> — Спаси'бо. || Thanks.
+Note: on a crowded train, Вы сейча'с выхо'дите? is how you ask people to make way.
+
+## Drill: say it in Russian (Упражне'ние 12)
+?? Excuse me, what's the next station? || Извини'те, кака'я сле'дующая ста'нция?
+?? Is Krasnopresnenskaya coming up soon? || А ско'ро бу'дет «Краснопре'сненская»?
+?? What should I do? || Что же мне де'лать?
+?? Are you getting off now? || Вы сейча'с выхо'дите?
+?? Let me through. || Разреши'те пройти'.
+
+## Metro phrases (Упражне'ние 17)
+!! Извини'те, кака'я сле'дующая ста'нция? || Excuse me, what's the next station?
+!! Извини'те, э'то кака'я ста'нция? || Excuse me, what station is this?
+!! Прости'те, сле'дующая ста'нция «Проспе'кт Верна'дского»? || Excuse me, is the next station Prospekt Vernadskogo?
+!! Ско'ро бу'дет ста'нция «Октя'брьская»? || Is Oktyabrskaya coming up soon?
+!! Вы выхо'дите на сле'дующей? || Are you getting off at the next one?
+!! Да, выхожу'. / Нет, не выхожу'. || Yes, I am. / No, I'm not.
+!! Да'йте пройти', пожа'луйста. || Let me through, please.
+
+## Dialogue 4: Where's the transfer?
+> — Скажи'те, пожа'луйста, э'то перехо'д на «Кольцеву'ю ли'нию»? || Excuse me, is this the transfer to the Ring line?
+> — Нет, э'то вы'ход в го'род. || No, this is the exit to the street.
+> — А где здесь перехо'д? || Then where's the transfer?
+> — Перехо'д на «Кольцеву'ю ли'нию» напра'во. || The transfer to the Ring line is on the right.
+перехо'д || transfer passage
+вы'ход в го'род || exit to the street
+
+## Drill: say it in Russian (Упражне'ние 21)
+?? Is this the transfer to the Ring line? || Э'то перехо'д на «Кольцеву'ю ли'нию»?
+?? Is this the exit to the street? || Э'то вы'ход в го'род?
+?? The exit is to the right. || Вы'ход в го'род напра'во.
+
+## Metro signs (Упражне'ние 22)
+?? ВХОД || entrance
+?? ВЫ'ХОД || exit
+?? ПЕРЕХО'Д || crossing, passage
+?? ПЕРЕСА'ДКА || transfer
+?? ВВЕРХ || up
+?? ВНИЗ || down
+?? ПРЯ'МО || straight ahead
+
+## Where's the transfer? (Упражне'ние 23)
+!! Прости'те, э'то перехо'д на Тага'нско-Краснопре'сненскую ли'нию? || Excuse me, is this the transfer to the Tagansko-Krasnopresnenskaya line?
+!! Скажи'те, пожа'луйста, где здесь перехо'д на Замоскворе'цкую ли'нию? || Where's the transfer to the Zamoskvoretskaya line?
+Перехо'д напра'во / нале'во / пря'мо. || The transfer is on the right / left / straight ahead.
+Перехо'д вверх по эскала'тору / вниз по эскала'тору. || Up / down the escalator.
+Перехо'д в це'нтре за'ла. || In the middle of the hall.
+
+## Dialogue 5: How do I walk to the embassy?
+> — Прости'те, как дойти' до америка'нского посо'льства? || Excuse me, how do I get to the American Embassy?
+> — Э'то о'чень про'сто. Вам на'до вы'йти из метро' на Нови'нский бульва'р и пройти' два кварта'ла. || It's very simple. Go out of the metro onto Novinsky Boulevard and walk two blocks.
+> — В каку'ю сто'рону? || Which way?
+> — Напра'во. Вы уви'дите большо'е жёлтое зда'ние с америка'нским фла'гом. Э'то и есть посо'льство. || To the right. You'll see a big yellow building with an American flag. That's the embassy.
+> — Большо'е спаси'бо. || Thank you very much.
+> — Не' за что. || Don't mention it.
+
+## Variant: the Canadian embassy
+> — Вы не ска'жете, как дойти' до кана'дского посо'льства? || Could you tell me how to get to the Canadian Embassy?
+> — Вам ну'жно пройти' три кварта'ла, пото'м поверну'ть напра'во. Там бу'дет кана'дское посо'льство. || Go three blocks, then turn right. The Canadian Embassy will be there.
+> — Зна'чит, пря'мо, а пото'м нале'во? || So straight, and then left?
+> — Нет, нет! Пря'мо, а пото'м напра'во. || No, no! Straight, then right.
+> — По'нял, напра'во. Спаси'бо. || Got it, right. Thanks.
+> — Пожа'луйста. || You're welcome.
+
+## Drill: say it in Russian (Упражне'ние 25)
+?? How do I get to the American Embassy? || Как дойти' до америка'нского посо'льства?
+?? First I go out of the metro, and then right or left? || Снача'ла вы'йти из метро', а пото'м напра'во и'ли нале'во?
+?? Three blocks and then left? || Три кварта'ла, а пото'м нале'во?
+?? I understand: right. || По'нял (поняла'), напра'во.
+
+## Drill: how do I get to...? (Упражне'ние 26)
+?? кана'дское посо'льство || Прости'те, как дойти' до кана'дского посо'льства?
+?? брита'нское посо'льство || Прости'те, как дойти' до брита'нского посо'льства?
+?? зоопа'рк || Прости'те, как дойти' до зоопа'рка?
+?? вокза'л || Прости'те, как дойти' до вокза'ла?
+?? больни'ца || Прости'те, как дойти' до больни'цы?
+?? шко'ла || Прости'те, как дойти' до шко'лы?
+
+## Drill: check the directions (Упражне'ния 27-28)
+> — Зна'чит, снача'ла вы'йти, пото'м нале'во? — Соверше'нно ве'рно. || So first go out, then left? Exactly right.
+> — Зна'чит, снача'ла вы'йти, пото'м напра'во? — Нет, нале'во. — Хорошо', по'нял. Нале'во. || So first out, then right? No, left. OK, got it. Left.
+> — Снача'ла вверх по эскала'тору, пото'м напра'во? — Нет, нале'во. — Поня'тно. Нале'во. || Up the escalator first, then right? No, left. Got it. Left.
+
+## Drill: what does it mean? (Упражне'ние 29)
+?? — Скажи'те, пожа'луйста, где магази'н «Сувени'р»? — Э'то недалеко', на проспе'кте Верна'дского. || Where's the Suvenir store? Not far, on Vernadsky Prospekt.
+?? — Прости'те, где кинотеа'тр «Октя'брь»? — Извини'те, я не зна'ю, я не москви'ч. || Where's the Oktyabr cinema? Sorry, I don't know, I'm not from Moscow.
+?? — Молодо'й челове'к, ско'ро бу'дет ста'нция «Университе'т»? — «Университе'т» уже' прое'хали. || Is University station coming up? We've already passed it.
+?? — Вы выхо'дите на сле'дующей ста'нции? — А кака'я сле'дующая? || Are you getting off at the next station? Which is the next one?
+
+## Drill: match the answer (Упражне'ние 30)
+?? Де'вушка, ско'ро бу'дет ста'нция «Кузне'цкий мост»? || «Кузне'цкий мост» уже' прое'хали.
+?? Прости'те, где кинотеа'тр «Уда'рник»? || Я не зна'ю, я не москви'ч.
+?? Вы выхо'дите на сле'дующей ста'нции? || А кака'я сле'дующая?
+?? Скажи'те, пожа'луйста, где магази'н «Пода'рки»? || Э'то недалеко', на Тверско'й у'лице.
+
+## Follow the directions (Упражне'ние 31)
+!! Иди'те пря'мо! Иди'те напра'во! Иди'те нале'во! || Go straight! Go right! Go left!
+!! Иди'те вниз по ле'стнице! Иди'те вверх по ле'стнице! || Go down the stairs! Go up the stairs!
+!! Иди'те сюда'! Иди'те туда'! || Come here! Go there!
+!! Дойди'те до две'ри! Вы'йдите из кла'сса! || Walk to the door! Leave the classroom!
+!! Пройди'те по коридо'ру! Зайди'те в ко'мнату! || Walk down the hall! Go into the room!
+!! Подойди'те к столу'! Подойди'те ко мне! Отойди'те от меня'! || Come to the table! Come to me! Step away from me!
+
+## Around Moscow
+Где здесь Тверска'я у'лица? || Where's Tverskaya Street?
+Где здесь Кра'сная пло'щадь? || Where's Red Square?
+Где здесь Третьяко'вская галере'я? || Where's the Tretyakov Gallery?
+Где здесь Кремль? ГУМ? Большо'й теа'тр? || Where's the Kremlin? GUM? The Bolshoi Theater?
+— До Центра'льного ры'нка далеко'? — Нет, он совсе'м бли'зко. || Is it far to the Central Market? No, it's very close.
+— До Кра'сной пло'щади далеко'? — Нет, она' ря'дом. || Is it far to Red Square? No, it's right nearby.
+— До Третьяко'вской галере'и далеко'? — Нет, она' ря'дом. || Is it far to the Tretyakov Gallery? No, it's nearby.
+Вам ну'жно идти' пря'мо, пря'мо и че'рез перехо'д. || Go straight, straight and through the crossing.
+Вам ну'жно идти' пря'мо два кварта'ла. || Go straight two blocks.
+Вам ну'жно поверну'ть нале'во / напра'во / напра'во на углу' / за' угол. || Turn left / right / right at the corner / around the corner.
+?? Is it far to the Bolshoi Theater? || До Большо'го теа'тра далеко'?
+?? Go straight two blocks, then turn left. || Иди'те пря'мо два кварта'ла, пото'м поверни'те нале'во.
+
+## Going somewhere on foot: идти' в + accusative
+Я иду' в гастроно'м. || I'm going to the grocery store.
+Ты идёшь в кафете'рий. || You're going to the cafeteria.
+Он идёт в посо'льство. || He's going to the embassy.
+Она' идёт в министе'рство. || She's going to the ministry.
+Мы идём в кино'. || We're going to the movies.
+Вы идёте в библиоте'ку. || You're going to the library.
+Они' иду'т в шко'лу. || They're going to school.
+?? I'm going to the library. || Я иду' в библиоте'ку.
+?? We're going to the embassy. || Мы идём в посо'льство.
+
+## Street signs (Упражне'ния 32-33)
+?? ПРОХО'Д || passageway
+?? ИДИ'ТЕ! || walk
+?? СТО'ЙТЕ! || don't walk
+?? СТОП! || stop
+?? ОБЪЕ'ЗД || detour
+?? СТОЯ'НКА ТАКСИ' || taxi stand
+?? ПРОХО'Д ЗАКРЫ'Т || passage closed
+?? ПОДЗЕ'МНЫЙ ПЕШЕХО'ДНЫЙ ПЕРЕХО'Д || underground pedestrian crossing
+?? ОСТАНО'ВКА АВТО'БУСА || bus stop
+?? ПЕШЕХО'ДНЫЙ ПЕРЕХО'Д || pedestrian crossing
+?? ОСТАНО'ВКА ТРАМВА'Я || tram stop
+?? МЕ'СТО СТОЯ'НКИ || parking
+
+## Dialogue 6: At the bus stop
+> — Вы не зна'ете, како'й авто'бус идёт в центр? || Do you know which bus goes downtown?
+> — А куда' и'менно? || Where exactly?
+> — Я е'ду в Большо'й теа'тр. || I'm going to the Bolshoi Theater.
+> — Вам ну'жно сесть на авто'бус но'мер сто два'дцать два и дое'хать до остано'вки «Большо'й теа'тр». || Take bus number 122 to the Bolshoi Teatr stop.
+> — Спаси'бо. || Thank you.
+> — Не' за что. || Don't mention it.
+
+## Variant: wrong side of the street
+> — Прости'те, э'тот авто'бус идёт до ста'нции метро' «Аэропо'рт»? || Excuse me, does this bus go to Aeroport metro station?
+> — Нет. Вам в другу'ю сто'рону. Ва'ша остано'вка там, напро'тив. Ви'дите? || No. You need the other direction. Your stop is over there, across the street. See it?
+> — Да, ви'жу. Спаси'бо. || Yes, I see it. Thanks.
+> — Пожа'луйста. || You're welcome.
+?? Which bus goes downtown? || Како'й авто'бус идёт в центр?
+?? Does this bus go to the metro? || Э'тот авто'бус идёт до метро'?
+
+## Drill: say it in Russian (Упражне'ние 35)
+?? Does bus 122 go downtown? || Авто'бус но'мер сто два'дцать два идёт в центр?
+?? I'm going to the museum. || Я е'ду в музе'й.
+?? Is my stop over there? || Моя' остано'вка там?
+?? I don't see it. Where is it? || Я не ви'жу. Где она'?
+?? Do I have to go in the opposite direction? || Мне ну'жно в другу'ю сто'рону?
+
+## Drill: which bus? (Упражне'ния 36-38)
+?? Цветно'й бульва'р || Э'тот авто'бус идёт до ста'нции метро' «Цветно'й бульва'р»?
+?? Со'кол || Э'тот авто'бус идёт до ста'нции метро' «Со'кол»?
+?? Академи'ческая || Како'й авто'бус идёт до ста'нции метро' «Академи'ческая»?
+?? Кита'й-го'род || Како'й авто'бус идёт до ста'нции метро' «Кита'й-го'род»?
+?? Bus 115 is coming. Does it go to the embassy? || Э'тот авто'бус идёт до америка'нского посо'льства?
+?? Which bus goes to the Pushkin Museum? || Како'й авто'бус идёт до Пу'шкинского музе'я?
+?? Where is this bus going? || Куда' идёт э'тот авто'бус?
+
+## Riding the bus
+On the bus you buy a кни'жечка (booklet of tickets) from the води'тель (driver), who sells them only at stops. Validate a тало'н (ticket) in the компо'стер (punch) or risk a штраф (fine). If you can't reach the punch, pass your ticket along: Переда'йте, пожа'луйста.
+
+## Dialogue 7: Buying tickets
+> — Прости'те, у вас есть кни'жечки? || Excuse me, do you have ticket booklets?
+> — Есть. || Yes.
+> — Ско'лько сто'ит? || How much?
+> — Шесть ты'сяч. || Six thousand.
+> — Да'йте, пожа'луйста, одну'. || One, please.
+> — Пожа'луйста. || Here you go.
+Тало'ны продаю'тся то'лько на остано'вках! || Tickets are sold only at stops!
+
+## Dialogue 8: Validating the ticket
+> — Прости'те, где проби'ть тало'н? || Excuse me, where do I punch my ticket?
+> — Вон там компо'стер. || The punch is over there.
+> — Переда'йте, пожа'луйста. || Pass it along, please.
+
+## Dialogue 9: Getting off
+> — Вы выхо'дите на сле'дующей? || Are you getting off at the next stop?
+> — Нет, не выхожу'. || No, I'm not.
+> — Разреши'те пройти'. || Then let me through.
+> — Пожа'луйста. || Go ahead.
+
+## Dialogue 10: The next stop
+> — Молодо'й челове'к, кака'я сле'дующая остано'вка? || Young man, what's the next stop?
+> — «Апте'ка». || Apteka.
+> — Вы выхо'дите на сле'дующей? || Are you getting off then?
+> — Да, выхожу'. || Yes, I am.
+
+## Drill: say it in Russian (Упражне'ние 41)
+?? Do you have ticket booklets? || У вас есть кни'жечки?
+?? How much do they cost? || Ско'лько сто'ит?
+?? Give me one, please. || Да'йте, пожа'луйста, одну'.
+?? Where do I validate this ticket? || Где проби'ть тало'н?
+?? Are you getting off at the next stop? || Вы выхо'дите на сле'дующей?
+?? Let me through, please. || Разреши'те пройти'.
+
+## Drill: where can I buy...? (Упражне'ние 42)
+> — Где мо'жно купи'ть тало'ны? — Тало'ны продаю'тся в авто'бусах. — В авто'бусах? Спаси'бо. || Where can I buy tickets? They're sold on the buses. On the buses? Thanks.
+?? Where can I buy a ticket booklet? || Где мо'жно купи'ть кни'жечку?
+
+## What would you say? (Упражне'ние 44)
+?? Your stop is coming up on a crowded bus. || Вы выхо'дите на сле'дующей? Разреши'те пройти'.
+?? Someone asks about the next stop and you're not sure. || Извини'те, я не зна'ю.
+?? You can't see the ticket punch. || Прости'те, где компо'стер?
+?? The punch is behind several people. || Переда'йте, пожа'луйста.
+
+## City maps (Упражне'ние 47)
+гости'ницы || hotels
+ста'нция техни'ческого обслу'живания || car service station
+автозапра'вочные ста'нции || gas stations
+ке'мпинг || campground
+!! Яросла'вль, Курск, Влади'мир, Смоле'нск || four cities near Moscow
+
+## How far? (Упражне'ние 48)
+> — Ско'лько киломе'тров от Москвы' до Яросла'вля? — Две'сти со'рок во'семь. || How many kilometers from Moscow to Yaroslavl? 248.
+Note: Го'рький is now Ни'жний Но'вгород; Кали'нин is now Тверь.
+
+## Verbs of motion: "going" on foot
+Russian has three verbs for simply "going": ходи'ть, идти', пойти'.
+### ходи'ть: round trips, habits, no single direction
+Де'ти хо'дят в шко'лу. || The children go to school (regularly).
+Де'ти хо'дят по па'рку. || The children are walking around the park.
+Де'ти ходи'ли в кино'. || The children went to the movies (and came back).
+Ребёнок уже' хо'дит. || The child can already walk.
+### идти': one direction, in progress
+Он идёт по у'лице. || He's walking down the street.
+Когда' он шёл в магази'н, он встре'тил своего' дру'га. || On his way to the store he met his friend.
+### пойти': setting out, intending to go
+Где ва'ша сестра'? Она' пошла' в библиоте'ку. || Where's your sister? She's gone to the library.
+За'втра мы пойдём в музе'й. || Tomorrow we'll go to the museum.
+To stress walking, add пешко'м:
+У'тром де'ти иду'т в шко'лу пешко'м. || In the morning the children walk to school.
+Я люблю' ходи'ть пешко'м. || I like to walk.
+?? I go to the library every week. || Я хожу' в библиоте'ку ка'ждую неде'лю.
+?? I'm on my way to the store now. || Я сейча'с иду' в магази'н.
+?? Tomorrow I'll go to the theater. || За'втра я пойду' в теа'тр.
+?? Yesterday we went to the museum (and came back). || Вчера' мы ходи'ли в музе'й.
+
+## Verbs of motion: going by vehicle
+е'здить (like ходи'ть), е'хать (like идти'), пое'хать (like пойти'), plus на маши'не, на авто'бусе, на трамва'е, на метро'.
+Мы е'здили туда' на маши'не. || We went there by car.
+Он лю'бит е'здить на метро'. || He likes to ride the metro.
+Мы пое'дем в Москву' на по'езде. || We'll take the train to Moscow.
+Note: buses, trams and trains хо'дят / иду'т; a car е'здит / е'дет.
+Вот идёт наш авто'бус. || Here comes our bus.
+Вы не зна'ете, како'й трамва'й идёт до библиоте'ки? || Do you know which tram goes to the library?
+Смотри'те! Вот е'дет маши'на президе'нта! || Look! There goes the president's car!
+?? We'll go to St. Petersburg by train. || Мы пое'дем в Петербу'рг на по'езде.
+?? Here comes the tram. || Вот идёт трамва'й.
+
+## Prefixes on verbs of motion
+до- (get as far as): Как дойти' до америка'нского посо'льства? Мы дое'хали до Москвы'. || How do I get to the American Embassy? We got as far as Moscow.
+вы- (go out, get off): Вам ну'жно вы'йти из метро'. Вам ну'жно вы'йти на сле'дующей остано'вке. || Go out of the metro. Get off at the next stop.
+пере- (cross): Вам ну'жно перейти' у'лицу. Где здесь подзе'мный перехо'д? || Cross the street. Where's the underpass?
+про- (cover a distance): Вам ну'жно пройти' два кварта'ла. || Go two blocks.
+?? You need to cross the street. || Вам ну'жно перейти' у'лицу.
+?? Get off at the next stop. || Вы'йдите на сле'дующей остано'вке.
+?? Go three blocks. || Пройди'те три кварта'ла.
+
+## Useful words and expressions
+биле'т || ticket
+вверх, вниз || up, down
+вход, вы'ход || entrance, exit
+выходи'ть, вы'йти || to go out, get off
+гости'ница || hotel
+де'лать || to do, make
+дое'хать до... || to get as far as (by vehicle)
+жето'н || token
+за' угол (куда'?), за угло'м (где?) || around the corner (direction, location)
+кварта'л || block
+кни'жечка || booklet
+Кольцева'я ли'ния || the Ring line
+куда'? || where to?
+на углу' || on the corner
+нале'во, напра'во || to/on the left, right
+напро'тив || opposite, across
+обра'тный || return, reverse
+объе'зд || detour
+отсю'да || from here
+переда'ть || to pass, hand over
+переса'дка || transfer
+перехо'д || crossing
+пешко'м || on foot
+поверну'ть || to turn
+подзе'мный перехо'д || underpass
+пото'м || then, after
+проби'ть || to punch (a ticket)
+прое'хать || to pass, ride past
+прохо'д || passage
+пря'мо || straight ahead
+ско'ро || soon
+сле'дующий (-ая, -ее, -ие) || next
+стоя'нка такси' || taxi stand
+тало'н || ticket
+туда' || there (direction)
+Как дойти' до...? Как дое'хать до...? || How do I get to...? (on foot, by vehicle)
+Кака'я сле'дующая остано'вка? || What's the next stop?
+Не' за что. || Don't mention it.
+
+## Reading tickets
+> На 1 пое'здку в авто'бусе, трамва'е, тролле'йбусе. || Good for one ride on a bus, tram or trolleybus.
+> Без компо'стера недействи'телен. || Not valid unless punched.
+> По'езд № 1 Ленингра'д — Москва'. Ваго'н № 12, ме'сто № 27. || Train no. 1, Leningrad to Moscow. Car 12, seat 27.
+> Отправля'ется с Моско'вского вокза'ла в 23 часа' 55 мину'т. || Departs from the Moscow Station at 23:55.
+ваго'н || train car
+ме'сто || seat, berth
+отправля'ется || departs

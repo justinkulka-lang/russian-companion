@@ -1,0 +1,194 @@
+# FAST 6 · Где вы живёте? (Where do you live?)
+Source: FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where do you live".
+
+## Dialogue 1: A new apartment
+> — Ли́нда, я перее́хал на но́вую кварти́ру. || Linda, I moved to a new apartment.
+> — Поздравля́ю! А где ва́ша но́вая кварти́ра? || Congratulations! Where is your new apartment?
+> — Недалеко́ от ста́нции метро́ «Проспе́кт Ми́ра». || Not far from the Prospekt Mira metro station.
+> — А како́й у вас а́дрес? || And what's your address?
+> — Проспе́кт Ми́ра, дом 2, кварти́ра 5. || 2 Prospekt Mira, apartment 5.
+
+## Variant: a new house
+> — Ка́тя, я перее́хал в но́вый дом. || Katya, I moved to a new house.
+> — Поздравля́ю! А где ваш но́вый дом? || Congratulations! Where is your new house?
+> — Далеко́, в но́вом райо́не, в Роси́нке. || Far away, in a new district, in Rosinka.
+> — А како́й у вас а́дрес? || And what's your address?
+> — Роси́нка 720. || 720 Rosinka.
+
+## Dialogue 2: Where did you live before?
+> — Ли́нда, скажи́те, пожа́луйста, где вы сейча́с живёте? || Linda, tell me please, where do you live now?
+> — Сейча́с я живу́ в Роси́нке, недалеко́ от Москвы́. || Now I live in Rosinka, not far from Moscow.
+> — А где вы жи́ли в Аме́рике? || And where did you live in America?
+> — Я жила́ в шта́те Мэриле́нд. || I lived in Maryland.
+> — Вы жи́ли в до́ме и́ли в кварти́ре? || Did you live in a house or an apartment?
+> — Я жила́ в до́ме. || I lived in a house.
+
+## Variant 2
+> — Марк, скажи́те, пожа́луйста, где вы сейча́с живёте? || Mark, tell me please, where do you live now?
+> — Сейча́с я живу́ на Ле́нинском проспе́кте, недалеко́ от це́нтра го́рода. || Now I live on Leninsky Prospekt, not far from downtown.
+> — А где вы жи́ли в Аме́рике? || And where did you live in America?
+> — Я жил в Нью-Йо́рке. || I lived in New York.
+> — Вы жи́ли в до́ме и́ли в кварти́ре? || Did you live in a house or an apartment?
+> — Я жил в кварти́ре. || I lived in an apartment.
+Note: the past tense agrees with the speaker: a man says я жил, перее́хал; a woman says я жила́, перее́хала.
+
+## Drill: choose the answer (Упражне́ние 1)
+?? Где ва́ша но́вая кварти́ра? || Недалеко́ от ста́нции метро́ «Проспе́кт Ми́ра».
+?? Како́й у вас а́дрес? || Проспе́кт Ми́ра, дом 2, кварти́ра 5.
+?? Где вы сейча́с живёте? || Сейча́с я живу́ в Роси́нке.
+?? А где вы жи́ли в Аме́рике? || Я жил в шта́те Мэриле́нд.
+?? Вы жи́ли в кварти́ре и́ли в до́ме? || В до́ме.
+
+## Drill: where do you live now? (Упражне́ние 2a)
+Model: — Где вы сейча́с живёте? — Сейча́с я живу́ в Москве́.
+?? Ки́ев || Сейча́с я живу́ в Ки́еве.
+?? Ри́га || Сейча́с я живу́ в Ри́ге.
+?? Ерева́н || Сейча́с я живу́ в Ерева́не.
+?? Минск || Сейча́с я живу́ в Ми́нске.
+?? Екатеринбу́рг || Сейча́с я живу́ в Екатеринбу́рге.
+?? Владивосто́к || Сейча́с я живу́ во Владивосто́ке.
+?? Петербу́рг || Сейча́с я живу́ в Петербу́рге.
+?? Тбили́си || Сейча́с я живу́ в Тбили́си. (no ending change)
+
+## Drill: where did you live in America? (Упражне́ние 2b)
+Model: — А где вы жи́ли в Аме́рике? — В Аме́рике я жил (жила́) в Нью-Йо́рке.
+?? Теха́с || В Аме́рике я жил в Теха́се.
+?? Мичига́н || В Аме́рике я жил в Мичига́не.
+?? Флори́да || В Аме́рике я жил во Флори́де.
+?? Нева́да || В Аме́рике я жил в Нева́де.
+?? Айо́ва || В Аме́рике я жил в Айо́ве.
+?? Индиа́на || В Аме́рике я жил в Индиа́не.
+
+## Drill: say it in Russian (Упражне́ние 3)
+?? Where do you live? || Где вы живёте?
+?? I live in Moscow. || Я живу́ в Москве́.
+?? Where did you live? || Где вы жи́ли?
+?? I lived in America. || Я жил (жила́) в Аме́рике.
+?? What's your address? || Како́й у вас а́дрес?
+?? Washington is a beautiful city. || Вашингто́н — краси́вый го́род.
+?? New York is a big city. || Нью-Йо́рк — большо́й го́род.
+?? Congratulations! || Поздравля́ю!
+?? Do you live in a house or an apartment? || Вы живёте в до́ме и́ли в кварти́ре?
+?? I live in an apartment. || Я живу́ в кварти́ре.
+
+## Numbers 20 to 100
+два́дцать, три́дцать, со́рок || 20, 30, 40
+пятьдеся́т, шестьдеся́т, се́мьдесят || 50, 60, 70
+во́семьдесят, девяно́сто, сто || 80, 90, 100
+Note: со́рок and девяно́сто don't follow the pattern. Compound numbers just add: два́дцать оди́н (21), со́рок пять (45).
+?? 40 || со́рок
+?? 90 || девяно́сто
+?? 70 || се́мьдесят
+?? 50 || пятьдеся́т
+?? 35 || три́дцать пять
+?? 82 || во́семьдесят два
+!! сто, пятьдеся́т, два́дцать, со́рок, три́дцать, шестьдеся́т, девяно́сто, се́мьдесят || 100-50-20-40-30-60-90-70
+
+## Moscow addresses (Упражне́ние 8)
+A Russian address runs street, building (дом), then block (ко́рпус), entrance (подъе́зд) and apartment (кварти́ра).
+!! Америка́нское посо́льство, Нови́нский бульва́р 19/23 || American Embassy, 19/23 Novinsky Boulevard
+!! Куту́зовский проспе́кт 7/4, ко́рпус 2 || 7/4 Kutuzovsky Prospekt, block 2
+!! Ле́нинский проспе́кт 93, ко́рпус 2, подъе́зд 3 || 93 Leninsky Prospekt, block 2, entrance 3
+!! Ломоно́совский проспе́кт 38 || 38 Lomonosovsky Prospekt
+!! Ул. Вави́лова 83 || 83 Vavilov Street
+ко́рпус || block, building wing
+подъе́зд || entrance, stairwell
+у́лица (ул.) || street
+проспе́кт || avenue
+бульва́р || boulevard
+
+## Drill: where have they been? (Упражне́ние 12)
+Model: Они́ бы́ли в Росто́ве. Они́ бы́ли в Оде́ссе. || They have been to Rostov. They have been to Odessa.
+?? Новосиби́рск || Они́ бы́ли в Новосиби́рске.
+?? Су́здаль || Они́ бы́ли в Су́здале.
+?? Омск || Они́ бы́ли в О́мске.
+?? Ирку́тск || Они́ бы́ли в Ирку́тске.
+?? Яку́тск || Они́ бы́ли в Яку́тске.
+?? Тверь || Они́ бы́ли в Тве́ри.
+?? Сочи || Они́ бы́ли в Со́чи. (no ending change)
+?? Баку́ || Они́ бы́ли в Баку́. (no ending change)
+?? Но́вгород || Они́ бы́ли в Но́вгороде.
+?? Волгогра́д || Они́ бы́ли в Волгогра́де.
+?? Влади́мир || Они́ бы́ли во Влади́мире.
+
+## Drill: my new friends (Упражне́ние 13)
+Model: Э́то мой знако́мый Ива́н. Он живёт в Москве́. / Э́то моя́ знако́мая Мари́я. Она́ живёт в Ки́еве.
+?? Никола́й, Ташке́нт || Э́то мой знако́мый Никола́й. Он живёт в Ташке́нте.
+?? Алекса́ндр, Санкт-Петербу́рг || Э́то мой знако́мый Алекса́ндр. Он живёт в Санкт-Петербу́рге.
+?? Григо́рий, Кострома́ || Э́то мой знако́мый Григо́рий. Он живёт в Костроме́.
+?? Ната́ша, Минск || Э́то моя́ знако́мая Ната́ша. Она́ живёт в Ми́нске.
+?? О́льга, Бишке́к || Э́то моя́ знако́мая О́льга. Она́ живёт в Бишке́ке.
+!! Не́вский проспе́кт 22, кварти́ра 15 || 22 Nevsky Prospekt, apartment 15
+!! ул. Ма́лая Садо́вая 9, кварти́ра 10 || 9 Malaya Sadovaya Street, apartment 10
+!! Ры́бный переу́лок 30, кварти́ра 2 || 30 Rybny Lane, apartment 2
+знако́мый, знако́мая || acquaintance, friend (m., f.)
+переу́лок || lane, side street
+
+## Drill: the best answer (Упражне́ние 15)
+?? Где вы живёте? || Я живу́ в шта́те Вирджи́ния.
+?? В како́м го́роде вы жи́ли? || В Балтимо́ре.
+?? Како́й у вас дом? || Но́вый и краси́вый.
+?? Что есть на ва́шей у́лице? || Магази́ны, библиоте́ка, банк, кинотеа́тр и шко́ла.
+Метро́ напра́во за угло́м. || The metro is around the corner on the right.
+Э́то недалеко́, два кварта́ла. || It's not far, two blocks.
+
+## Now and before (Упражне́ние 17)
+!! Скажи́те, пожа́луйста, где вы сейча́с живёте? || Tell me please, where do you live now?
+!! А где вы ра́ньше жи́ли? || And where did you live before?
+?? Ask a child (ты) where he lives. || Где ты живёшь?
+?? Ask a child his name. || Как тебя́ зову́т?
+
+## The Russian verb: only three tenses
+Я рабо́тал. || I worked / was working / had worked.
+Я рабо́таю. || I work / am working / have been working.
+Я бу́ду рабо́тать. || I will work / will be working / am going to work.
+
+## Past tense
+Drop -ть from the infinitive and add -л, -ла, -ло, -ли to match the subject's gender or number.
+я, ты, он рабо́тал || I, you, he worked (male speaker)
+я, ты, она́ рабо́тала || I, you, she worked (female speaker)
+оно́ рабо́тало || it worked
+мы, вы, они́ рабо́тали || we, you, they worked
+?? She lived in Moscow. || Она́ жила́ в Москве́.
+?? We worked at the embassy. || Мы рабо́тали в посо́льстве.
+?? He lived in New York. || Он жил в Нью-Йо́рке.
+
+## Present tense: two conjugations
+First conjugation (рабо́тать): я рабо́таю, ты рабо́таешь, он рабо́тает, мы рабо́таем, вы рабо́таете, они́ рабо́тают || I work, you work...
+Second conjugation (говори́ть): я говорю́, ты говори́шь, он говори́т, мы говори́м, вы говори́те, они́ говоря́т || I speak, you speak...
+?? they work || они́ рабо́тают
+?? you (ты) speak || ты говори́шь
+?? we speak || мы говори́м
+?? you (вы) work || вы рабо́таете
+
+## Future tense: two ways
+1. бу́ду + imperfective infinitive (the action as a process):
+я бу́ду рабо́тать, ты бу́дешь рабо́тать, он бу́дет рабо́тать || I will work, you will work, he will work
+мы бу́дем рабо́тать, вы бу́дете рабо́тать, они́ бу́дут рабо́тать || we, you, they will work
+2. A perfective verb conjugated like a present (the action reaches a limit, a result or a start):
+я порабо́таю, ты порабо́таешь, он порабо́тает, мы порабо́таем, вы порабо́таете, они́ порабо́тают || I'll do some work...
+?? They will work. || Они́ бу́дут рабо́тать.
+?? We will work. || Мы бу́дем рабо́тать.
+
+## Useful words and expressions
+а́дрес || address
+бульва́р || boulevard
+далеко́ || far
+дом || house, home
+кварти́ра || apartment
+недалеко́ || not far
+но́вый (но́вая, но́вое, но́вые) || new
+перее́хать || to move
+переу́лок || lane
+проспе́кт || avenue
+райо́н || district
+у́лица || street
+штат || state (in the U.S.)
+я перее́хал(а) || I moved
+Поздравля́ю! || Congratulations!
+Где вы живёте? Где вы жи́ли? || Where do you live? Where did you live?
+Вы живёте в до́ме? в кварти́ре? || Do you live in a house? an apartment?
+Я жил(а́) в шта́те... || I lived in the state of...
+?? 46 || со́рок шесть
+?? 69 || шестьдеся́т де́вять
+?? 101 || сто оди́н

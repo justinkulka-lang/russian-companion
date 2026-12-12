@@ -2,6 +2,21 @@
 
 This lesson covers how to say "bigger", "more interesting", "the biggest", and how to join sentences with кото́рый ("which", "who").
 
+## Story: Moscow or Yaroslavl?
+
+Max is back from a trip to Moscow. Kolya wants to know which city is better. Listen to comparatives and to кото́рый.
+
+> — Ну, Макс, что лу́чше: Москва́ и́ли Яросла́вль? || So, Max, which is better: Moscow or Yaroslavl?
+> — Москва́ бо́льше и интере́снее, но Яросла́вль споко́йнее. || Moscow is bigger and more interesting, but Yaroslavl is calmer.
+> — А где доро́же? || And where is it more expensive?
+> — В Москве́ всё доро́же, чем здесь. || In Moscow everything is more expensive than here.
+> — Како́е са́мое краси́вое ме́сто, кото́рое ты ви́дел? || What is the most beautiful place that you saw?
+> — Кра́сная пло́щадь. Но на́ша на́бережная не ху́же! || Red Square. But our embankment is no worse!
+
+## What to notice
+
+Most comparatives end in -ее: интере́снее, споко́йнее. Some are irregular: лу́чше (better), ху́же (worse), бо́льше (bigger), доро́же (more expensive). "Than" is чем, or the genitive with no word at all: Москва́ бо́льше Яросла́вля. The superlative uses са́мый: са́мое краси́вое ме́сто. Кото́рый (which, that) agrees with the noun in gender: ме́сто, кото́рое.
+
 ## 1. The simple comparative: -ее
 
 Most adjectives form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
@@ -87,6 +102,31 @@ Separate the relative clause with a comma. A preposition at the start of that cl
 **како́й** asks a question: Како́й дом ваш? Which house is yours?
 **кото́рый** joins clauses: Дом, кото́рый вы ви́дите, наш. The house that you see is ours.
 **кото́рый** can also ask "which one" from a set: Кото́рый из них ваш?
+
+## Say it aloud
+
+!! Сего́дня тепле́е, чем вчера́. || Today is warmer than yesterday.
+!! Говори́те ме́дленнее, пожа́луйста. || Speak more slowly, please.
+!! Э́то са́мый большо́й дом в го́роде. || This is the biggest house in the city.
+!! Вот дом, в кото́ром я живу́. || Here is the house I live in.
+
+## Build it
+
+?? more interesting || интере́снее
+?? better || лу́чше
+?? worse || ху́же
+?? cheaper || деше́вле
+?? My brother is older than me. || Мой брат ста́рше меня́.
+?? the most interesting book || са́мая интере́сная кни́га
+?? the man who lives here || челове́к, кото́рый живёт здесь
+?? more and more || всё бо́льше и бо́льше
+
+## Remember from earlier
+
+?? at seven o'clock || в семь часо́в
+?? on Saturday || в суббо́ту
+?? I'm thirty. || Мне три́дцать лет.
+?? I'm interested in music. || Я интересу́юсь му́зыкой.
 
 ## Quick self-test
 
