@@ -93,7 +93,7 @@ A dash often separates two nominative noun phrases in this construction: Мос�
 
 ### ты and вы
 
-**ты** is "you" for one friend, a child, or a family member. **вы** is "you" for anyone you address politely, and for more than one person. With a stranger or a teacher, always use вы.
+**ты** is "you" for one friend, a child, or a family member. **вы** is "you" for anyone you address politely, and for more than one person. Start with вы when addressing an unfamiliar adult or a teacher.
 
 ## Say it aloud
 

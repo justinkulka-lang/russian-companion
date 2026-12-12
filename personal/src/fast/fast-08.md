@@ -1,5 +1,5 @@
 # FAST 8 · В рестора'не (At the restaurant)
-Source: FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant".
+Selected and adapted from FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant".
 
 ## Going out to eat
 For many Russians a night out in a restaurant is an event, and there's no reason to rush. If you are in a hurry, tell the официа'нт (waiter) or официа'нтка (waitress) ahead of time. Reservations are a good idea.

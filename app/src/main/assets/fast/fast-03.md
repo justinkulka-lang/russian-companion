@@ -1,5 +1,5 @@
 # FAST 3 · Знако́мство (Meeting people)
-Source: FSI FAST Russian, Lesson 3 (U.S. Government work). Binder pp. 93-120; album "FAST 03 Meeting people".
+Selected and adapted from FSI FAST Russian, Lesson 3 (U.S. Government work). Binder pp. 93-120; album "FAST 03 Meeting people".
 
 ## Hello
 Здра́вствуйте! || Hello! (formal; Здра́вствуй to one friend)

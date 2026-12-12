@@ -1,5 +1,5 @@
 # FAST 5 · Где вы рабо́таете? (Where do you work?)
-Source: FSI FAST Russian, Lesson 5 (U.S. Government work). Album "FAST 05 Where do you work".
+Selected and adapted from FSI FAST Russian, Lesson 5 (U.S. Government work). Album "FAST 05 Where do you work".
 
 ## Dialogue 1: Where do you work?
 > — Скажи́те, пожа́луйста, где вы рабо́таете? || Tell me, please, where do you work?

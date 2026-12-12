@@ -1,5 +1,5 @@
 # FAST 7 · Поку'пки (Shopping)
-Source: FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
+Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
 
 ## Prices
 A comma separates decimals. Thousands are usually grouped with a space (12 000 руб.). The older course uses a period for grouping. Here 12.000 руб. means 12,000 rubles and 7,5 руб. means 7 rubles 50 kopecks.

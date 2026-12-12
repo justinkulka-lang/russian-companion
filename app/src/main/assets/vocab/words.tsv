@@ -122,7 +122,7 @@ f-rus-69d64243	3	вид	view, look, appearance	rus-69d64243
 f-rus-0f33ae8d	3	позво́лить	allow, permit	rus-0f33ae8d
 f-rus-aa85a0e2	3	до́ма	at home	rus-aa85a0e2
 f-rus-d48fc5f8	3	счастли́вый	happy, fortunate, lucky	rus-d48fc5f8
-f-rus-12eda911	3	вещь	thing, things, belongings	rus-12eda911
+f-rus-12eda911	3	вещь	thing, item	rus-12eda911
 f-rus-40d574da	3	прости́ть	to excuse, to forgive	rus-40d574da
 f-rus-e89a9161	3	поду́мать	think about it; think for a while	rus-e89a9161
 f-rus-1ee1a16c	3	произойти́	happen, occur, take place	rus-1ee1a16c
@@ -157,7 +157,7 @@ f-rus-99270010	4	смотре́ть	look, watch	rus-99270010
 f-rus-92361af9	4	слы́шать	hear	rus-92361af9
 f-rus-29eeb8e1	4	слу́шать	listen to	rus-29eeb8e1
 f-rus-20e2b1dd	4	по́мнить	remember, keep in mind	rus-20e2b1dd
-f-rus-fc323b03	4	ста́рый	old, ancient, the old	rus-fc323b03
+f-rus-fc323b03	4	ста́рый	old, long-standing	rus-fc323b03
 f-rus-e52ed6d1	4	пото́м	afterwards, then, later on	rus-e52ed6d1
 f-rus-de858b78	4	про́шлый	past, last	rus-de858b78
 f-rus-f13aca6f	4	то́чно	exactly, precisely	rus-f13aca6f
@@ -224,7 +224,7 @@ f-rus-1274510b	5	остава́ться	remain, stay, be left	rus-1274510b
 f-rus-e6e128e1	5	слу́чай	case, occasion, chance	rus-e6e128e1
 f-rus-29bc67cd	5	земля́	earth, ground, the Earth	rus-29bc67cd
 f-rus-007875b6	5	игра́	game; play	rus-007875b6
-f-rus-3441a20c	5	нога́	leg	rus-3441a20c
+f-rus-3441a20c	5	нога́	leg, foot	rus-3441a20c
 f-rus-ff995fd9	5	попро́бовать	try, taste	rus-ff995fd9
 f-rus-fe646f54	5	хвати́ть	be enough	rus-fe646f54
 f-rus-0a341994	5	при	near, in the presence of, at	rus-0a341994
@@ -284,6 +284,7 @@ f-rus-aaa6b4e6	6	по́лный	full	rus-aaa6b4e6
 f-rus-03b7f2f9	6	сесть	sit down	rus-03b7f2f9
 f-rus-fdf1be28	6	причи́на	reason	rus-fdf1be28
 f-rus-2746f35d	6	не́который	some; a certain (one)	rus-2746f35d
+f-rus-f9b107d3	6	живо́тное	animal	rus-f9b107d3
 f-rus-c54719ba	6	друг друга	each other	rus-c54719ba
 f-rus-bd2249fe	6	чей	whose	rus-bd2249fe
 p-ex-or-u7-default-0	7	но́вый	new	rus-4bd321e5
@@ -333,7 +334,7 @@ f-rus-b1718707	7	давно́	long ago, for a long time	rus-b1718707
 f-rus-def9cccb	7	но́вость	news item; piece of news	rus-def9cccb
 f-rus-6617736c	7	пло́хо	badly; things are bad	rus-6617736c
 f-rus-ca0006a8	7	услы́шать	hear	rus-ca0006a8
-f-rus-0486d107	7	объясни́ть	explain, account	rus-0486d107
+f-rus-0486d107	7	объясни́ть	explain, account for	rus-0486d107
 f-rus-1fd5e58a	7	попа́сть	get to, end up; hit	rus-1fd5e58a
 f-rus-628290aa	7	отноше́ние	relation, attitude	rus-628290aa
 f-rus-556069f6	7	внима́ние	attention	rus-556069f6
@@ -467,7 +468,6 @@ f-rus-6349d86c	9	ра́но	it is early, it is too early	rus-6349d86c
 f-rus-aeb27e54	9	привести́	bring (a person)	rus-aeb27e54
 f-rus-ce142495	9	хвата́ть	be enough; grab	rus-ce142495
 f-rus-c4ad6b66	9	ма́ло	little, few, not enough	rus-c4ad6b66
-f-rus-f9b107d3	9	живо́тное	animal	rus-f9b107d3
 f-rus-af240549	9	миллио́н	million	rus-af240549
 f-rus-c297544f	9	ста́нция	station	rus-c297544f
 p-ex-u10-pronoun-0	10	Для него́	For him/it	
@@ -503,7 +503,7 @@ f-rus-8d43c632	10	переда́ть	deliver, pass, hand over	rus-8d43c632
 f-rus-821ceec6	10	стра́нный	strange, odd	rus-821ceec6
 f-rus-326862ed	10	ми́лый	sweet, dear	rus-326862ed
 f-rus-3bc43ce2	10	класс	class; classroom	rus-3bc43ce2
-f-rus-327f4584	10	во́лос	hair	rus-327f4584
+f-rus-327f4584	10	во́лос	a hair, strand of hair	rus-327f4584
 f-rus-572dd763	10	у́мный	smart, intelligent, clever	rus-572dd763
 f-rus-e381e3bb	10	прове́рить	verify, check, test	rus-e381e3bb
 f-rus-c8ff9304	10	называ́ть	name, call	rus-c8ff9304
@@ -798,7 +798,7 @@ f-rus-53b03308	17	число́	number, quantity, date	rus-53b03308
 f-rus-50d4da63	17	конце́рт	concert, recital	rus-50d4da63
 f-rus-82017bf5	17	я́блоко	apple	rus-82017bf5
 p-ex-u18-comparison-0	18	бо́льший	bigger	rus-c84ee7be
-p-ex-u18-comparison-1	18	лу́чший	better	rus-b5a69c98
+p-ex-u18-comparison-1	18	лу́чший	best, better	rus-b5a69c98
 p-ex-u18-comparison-3	18	наибо́льший	the biggest	
 f-rus-a43d2f01	18	бо́льше	bigger, larger, greater	rus-a43d2f01
 f-rus-94ba8a42	18	лу́чше	better, it is better	rus-94ba8a42
@@ -831,7 +831,7 @@ f-rus-a34a626b	18	преступле́ние	crime, offence, felony	rus-a34a626b
 f-rus-954d2097	18	сло́жный	complicated, complex	rus-954d2097
 f-rus-a77c98b4	18	звоно́к	call; bell	rus-a77c98b4
 f-rus-6130760d	18	повезти́	carry, take; be lucky	rus-6130760d
-f-rus-8ca8325d	18	грани́ца	border (за границей = abroad)	rus-8ca8325d
+f-rus-8ca8325d	18	грани́ца	border, boundary	rus-8ca8325d
 f-rus-bc0a658c	18	ку́хня	kitchen; cuisine	rus-bc0a658c
 f-rus-e28ebb43	18	защити́ть	defend, protect	rus-e28ebb43
 f-rus-8a3f0624	18	мечта́	dream, aspiration	rus-8a3f0624
@@ -889,7 +889,7 @@ f-rus-0baee91d	20	уходи́ть	leave, depart	rus-0baee91d
 f-rus-cb433194	20	приходи́ть	arrive	rus-cb433194
 f-rus-baeab638	20	носи́ть	wear, carry	rus-baeab638
 f-rus-9b6cd43c	20	войти́	enter, go in, come in	rus-9b6cd43c
-f-rus-a3bb6aa1	20	бежа́ть	run	rus-a3bb6aa1
+f-rus-a3bb6aa1	20	бежа́ть	run (one direction)	rus-a3bb6aa1
 f-rus-81c4ea2e	20	зайти́	go in, call in at, drop in	rus-81c4ea2e
 f-rus-9a7b6b4d	20	е́здить	go by vehicle (regularly or around)	rus-9a7b6b4d
 f-rus-b32d02dd	20	уезжа́ть	leave, depart	rus-b32d02dd
@@ -911,7 +911,7 @@ f-rus-6cba24cf	20	днём	during the day	rus-6cba24cf
 f-rus-f6e7be4c	20	бли́зкий	near, close	rus-f6e7be4c
 f-rus-40b82b97	20	заня́ться	take up, get busy with	rus-40b82b97
 f-rus-76cab723	20	прибы́ть	arrive	rus-76cab723
-f-rus-21ab6be3	20	уда́рить	strike, hit, stab	rus-21ab6be3
+f-rus-21ab6be3	20	уда́рить	strike, hit	rus-21ab6be3
 f-rus-4624d7f1	20	член	member	rus-4624d7f1
 f-rus-6309b2ad	20	дли́нный	long, lengthy	rus-6309b2ad
 f-rus-45dd7c9a	20	проще́ние	forgiveness, pardon	rus-45dd7c9a
@@ -941,7 +941,7 @@ f-rus-4a11f868	21	у́хо	ear	rus-4a11f868
 f-rus-f8242d2a	21	чи́стый	clean, neat, tidy	rus-f8242d2a
 f-rus-924ef49d	21	жена́тый	married (of a man)	rus-924ef49d
 f-rus-eed04585	21	извини́ться	apologise	rus-eed04585
-f-rus-05086611	21	рождество́	Christmas, Xmas	rus-05086611
+f-rus-05086611	21	рождество́	nativity, Christmas (capitalized)	rus-05086611
 f-rus-e91231ae	21	че́стный	honest, honest-minded, upright	rus-e91231ae
 f-rus-63ce027e	21	очки́	glasses, spectacles, goggles	rus-63ce027e
 f-rus-47452451	21	забыва́ть	forget	rus-47452451
@@ -1179,7 +1179,7 @@ p-ex-u29-adjective-context-books	29	новые книги	new books
 f-rus-77782bb8	29	рад	glad	rus-77782bb8
 f-rus-8848b489	29	гото́вый	ready, prepared, willing	rus-8848b489
 f-rus-ac0e547f	29	за́нятый	busy	rus-ac0e547f
-f-rus-bde4bf04	29	свобо́дный	free, natural, easy	rus-bde4bf04
+f-rus-bde4bf04	29	свобо́дный	free, available, unoccupied	rus-bde4bf04
 f-rus-6e5e7f5f	29	больно́й	sick, ill; patient	rus-6e5e7f5f
 f-rus-1cba3688	29	относи́ться	treat, belong to	rus-1cba3688
 f-rus-9fae96df	29	иску́сство	art, skill, proficiency	rus-9fae96df
@@ -1213,7 +1213,7 @@ f-rus-2896a890	30	и́ли	or	rus-2896a890
 f-rus-68486fda	30	да́же	even	rus-68486fda
 f-rus-26042d02	30	ну	well	rus-26042d02
 f-rus-86e2b8b7	30	ведь	after all; you know	rus-86e2b8b7
-f-rus-0d9f1271	30	пусть	let (пусть он идёт = let him go)	rus-0d9f1271
+f-rus-0d9f1271	30	пусть	let (a command or wish)	rus-0d9f1271
 f-rus-16690611	30	возмо́жность	possibility, opportunity	rus-16690611
 f-rus-3502d0d5	30	знак	sign, token, symbol	rus-3502d0d5
 f-rus-570d5ce9	30	сего́дняшний	today's	rus-570d5ce9

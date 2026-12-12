@@ -61,9 +61,9 @@ And a planned period afterwards uses **на** + accusative:
 | пока́ (while) | Пока́ я чита́л, он спал. While I read, he slept. |
 | пока́ не (until) | Жди, пока́ я не приду́. Wait until I come. |
 
-## 4. Within periods: в + prepositional or accusative
+## 4. Time expressions with в or на
 
-| Unit of time | Case after в | Example |
+| Unit of time | Form | Example |
 | --- | --- | --- |
 | month, year, century | prepositional | в ма́рте, в э́том году́, в двадца́том ве́ке |
 | day of the week, hour | accusative | в сре́ду, в три часа́ |

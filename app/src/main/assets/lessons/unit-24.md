@@ -1,6 +1,6 @@
 # Negation
 
-This lesson covers where не goes, the genitive after negation, negative words like никто́ and ничего́, the нé- words like не́кого, and how word order changes what is negated.
+This lesson covers where не goes, the genitive after negation, negative words like никто́ and ничего́, the не́- words like не́кого, and how word order changes what is negated.
 
 ## Story: Nobody came
 
@@ -71,7 +71,7 @@ With a preposition, it splits the word: **ни с кем** (with no one), **ни
 
 ## 5. не́- words: "there is no one to…"
 
-**не́кого, не́чего, не́где, не́когда, не́куда** say there is no one / nothing / nowhere **to do something**. The stress is always on **не́**. The person goes in the **dative**, and the verb is an **infinitive**.
+**не́кого, не́чего, не́где, не́когда, не́куда** can express a lack of anyone or anything to act on, a place to act, a time to act or a destination. The stress is always on **не́**. The person goes in the dative. You can omit the infinitive when the activity is understood.
 
 | Sentence | Meaning |
 | --- | --- |

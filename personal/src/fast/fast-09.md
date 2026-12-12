@@ -1,5 +1,5 @@
 # FAST 9 · Тра'нспорт (Getting around)
-Source: FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
+Selected and adapted from FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
 
 ## Road signs
 Предупрежда'ющие зна'ки || warning signs

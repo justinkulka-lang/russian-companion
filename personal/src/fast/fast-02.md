@@ -1,5 +1,5 @@
 # FAST 2 · Геогра'фия (Geography)
-Source: FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; album "FAST 02 Geography".
+Selected and adapted from FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; album "FAST 02 Geography".
 
 ## Russia's neighbours (Упражне'ние 1)
 Норве'гия || Norway
@@ -144,7 +144,7 @@ Pattern: Таджи'ки живу'т в Таджикиста'не? → Да, о�
 Покажи'те столи'цу Росси'и. || Show the capital of Russia.
 
 ## Grammar notes (In case you were wondering)
-Gender by ending: masculine ends in a consonant or -ь (па'спорт, автомоби'ль, портфе'ль → он); neuter in -о or -е (о'зеро, мо'ре, пальто' → оно'); feminine in -а, -я or -ь (ви'за, фами'лия, Сиби'рь → она').
+Gender clues for these examples. Masculine ends in a consonant or -ь (па'спорт, автомоби'ль, портфе'ль → он); neuter in -о or -е (о'зеро, мо'ре, пальто' → оно'); feminine in -а, -я or -ь (ви'за, фами'лия, Сиби'рь → она').
 но'вый дом || a new house
 но'вое зда'ние || a new building
 но'вая кварти'ра || a new flat
@@ -158,7 +158,7 @@ Gender by ending: masculine ends in a consonant or -ь (па'спорт, авт�
 Они' живу'т в Аме'рике. || They live in America.
 Кто живёт в Украи'не? || Who lives in Ukraine?
 я живу', ты живёшь, он живёт, мы живём, вы живёте, они' живу'т || to live: all present forms
-како'й, како'е, кака'я, каки'е || which, what kind of (he, it, she, they forms)
+како'й, како'е, кака'я, каки'е || which, what kind of (masculine, neuter, feminine, plural)
 Я иду' в теа'тр. || I am going to the theatre.
 Кни'га на столе'. || The book is on the table.
 Э'то моя' ру'чка. || This is my pen.

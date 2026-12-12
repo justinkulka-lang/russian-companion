@@ -8,7 +8,7 @@ The same logic as the past applies.
 
 | Imperfective future (бу'ду + infinitive) | Perfective future (conjugated perfective) |
 | --- | --- |
-| an activity, a process, or something repeated | one action that will be completed |
+| an activity, a process, or something repeated | an action viewed as a whole, often with a result |
 | За'втра я бу'ду рабо'тать весь день. Tomorrow I'll be working all day. | За'втра я сде'лаю э'ту рабо'ту. Tomorrow I'll get this work done. |
 | Я бу'ду звони'ть тебе' ка'ждый день. I'll call you every day. | Я позвоню' тебе' за'втра. I'll call you tomorrow. |
 | Что ты бу'дешь де'лать ве'чером? What will you be doing tonight? | Что ты сде'лаешь? What will you do (to solve this)? |

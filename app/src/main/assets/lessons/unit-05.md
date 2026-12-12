@@ -81,12 +81,13 @@ Most nouns simply replace their last vowel with **-е**, or add **-е** after a 
 | мо́ре (sea) | на мо́ре | -е stays -е |
 | музе́й (museum) | в музе́е | -й becomes -е |
 
-Three groups end in **-и** instead:
+Several groups end in -и instead. Here are four common ones.
 
 | Group | Nominative | Prepositional |
 | --- | --- | --- |
 | feminine nouns ending in -ь | пло́щадь (square) | на пло́щади |
 | nouns ending in -ия | Росси́я | в Росси́и |
+| nouns ending in -ий | санато́рий (health resort) | в санато́рии |
 | nouns ending in -ие | зда́ние (building) | в зда́нии |
 
 ### в or на?
@@ -154,7 +155,7 @@ Many borrowed inanimate nouns are **neuter**. **Ко́фе** is conventionally m
 
 ## Quick self-test
 
-Cover the right column and answer.
+Try each question before you reveal the answer.
 
 | Question | Answer |
 | --- | --- |

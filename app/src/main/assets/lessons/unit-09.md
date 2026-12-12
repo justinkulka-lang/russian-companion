@@ -100,7 +100,7 @@ Irregular ones you need now: челове́к → **люде́й** (but 5 чел
 
 ## 5. The noun after a number
 
-Use these forms when the counted phrase is a subject or an inanimate direct object. Unit 22 covers counting in other cases.
+Use these forms when the counted phrase is a subject. With an inanimate direct object the forms shown here usually stay the same, but a final одна́ takes the accusative with its noun, as in Я купи́л одну́ кни́гу. Unit 22 covers counting in other cases.
 
 | The number ends in | Noun form | Example |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Check the last two digits first for 11–14. Otherwise use the last digit: 21 р
 
 ### Money
 
-| | 1 | 2–4 | 5+ |
+| | 1 | 2–4 | 5–9 |
 | --- | --- | --- | --- |
 | рубль (rouble) | рубль | рубля́ | рубле́й |
 | копе́йка (kopeck) | копе́йка | копе́йки | копе́ек |

@@ -61,7 +61,7 @@ Most verbs keep the infinitive stress. A short group of one-syllable verbs stres
 
 ## 4. The past tense of "to be"
 
-The present of "to be" is not said, but the past is: **быть** → был, была́, бы́ло, бы́ли.
+In ordinary statements of location the present form of “to be” is usually omitted. The past is explicit. **быть** → был, была́, бы́ло, бы́ли.
 
 | Present (no verb) | Past |
 | --- | --- |
@@ -131,7 +131,7 @@ Add **-ся** after a consonant and **-сь** after a vowel:
 | --- | --- |
 | A woman says "I was reading." | Я чита́ла. |
 | "They were at home." | Они́ бы́ли до́ма. |
-| "He went" (on foot) | он шёл |
+| "He was walking" | он шёл |
 | "She lived in Moscow." | Она́ жила́ в Москве́. |
 | "I had no time." | У меня́ не́ было вре́мени. |
 | A man says "I was studying." (занима́ться) | Я занима́лся. |

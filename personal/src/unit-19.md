@@ -2,7 +2,7 @@
 
 This lesson covers "would" and "if", the ways to say "must" and "should", and how prefixes change a verb's meaning or make it perfective.
 
-## 1. Real conditions: е'сли + future
+## 1. Possible future conditions with е'сли + future
 
 For a real future condition, each clause often uses a future form. The time and the intended result determine the form in context.
 
@@ -41,8 +41,8 @@ Context decides whether it's present ("if I had") or past ("if I had had").
 | Form | Use | Example |
 | --- | --- | --- |
 | до'лжен (m), должна' (f), должно' (n), должны' (pl) + infinitive | must, be supposed to; agrees with the subject | Я до'лжен рабо'тать. Она' должна' позвони'ть. |
-| на'до / ну'жно + dative | have to, need to (impersonal) | Мне на'до рабо'тать. |
-| сле'дует + dative | should (formal) | Вам сле'дует отдохну'ть. |
+| на'до / ну'жно + infinitive (person in dative) | have to, need to (impersonal) | Мне на'до рабо'тать. |
+| сле'дует + infinitive (person in dative) | should (formal) | Вам сле'дует отдохну'ть. |
 
 Past and future of до'лжен add быть: Я до'лжен был позвони'ть. I was supposed to call. Она' должна' бу'дет уе'хать. She will have to leave.
 

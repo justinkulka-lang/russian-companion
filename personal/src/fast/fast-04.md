@@ -1,5 +1,5 @@
 # FAST 4 · Семья' (Family)
-Source: FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family".
+Selected and adapted from FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family".
 
 ## Dialogue 1: About the family
 > — Вы жена'ты? || Are you married? (to a man)
@@ -12,7 +12,7 @@ Source: FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family
 > — Да, за'мужем. / Нет, не за'мужем. || Yes, I'm married. / No, I'm not married.
 > — У вас есть де'ти? || Do you have any children?
 > — У меня' оди'н сын. || I have one son.
-Note: a man is жена'т ("has a wife"); a woman is за'мужем ("behind a husband"). Asking a couple: вы жена'ты?
+Note: For “married” use жена'т for a man and за'мужем for a woman. Asking a couple: вы жена'ты?
 
 ## Dialogue 2: A big family or a small one?
 > — Скажи'те, пожа'луйста, у вас семья' больша'я и'ли ма'ленькая? || Tell me, please, is your family large or small?

@@ -17,7 +17,7 @@ Max and Anna are planning a trip to Rostov the Great. Listen to е́сли with 
 
 A possible future condition can use е́сли + the future. Compare е́сли бу́дет хоро́шая пого́да, мы пое́дем (if the weather is good, we’ll go). An unreal one uses бы + the past in both halves: е́сли бы была́ маши́на, мы бы пое́хали. The forms до́лжен, должна́, должно́ and должны́ (must) agree with the subject. На́до and сле́дует take the person in the dative: нам на́до, тебе́ сле́дует.
 
-## 1. Real conditions: е́сли + future
+## 1. Possible future conditions with е́сли + future
 
 For a real future condition, each clause often uses a future form. The time and the intended result determine the form in context.
 
@@ -56,8 +56,8 @@ Context decides whether it's present ("if I had") or past ("if I had had").
 | Form | Use | Example |
 | --- | --- | --- |
 | до́лжен (m), должна́ (f), должно́ (n), должны́ (pl) + infinitive | must, be supposed to; agrees with the subject | Я до́лжен рабо́тать. Она́ должна́ позвони́ть. |
-| на́до / ну́жно + dative | have to, need to (impersonal) | Мне на́до рабо́тать. |
-| сле́дует + dative | should (formal) | Вам сле́дует отдохну́ть. |
+| на́до / ну́жно + infinitive (person in dative) | have to, need to (impersonal) | Мне на́до рабо́тать. |
+| сле́дует + infinitive (person in dative) | should (formal) | Вам сле́дует отдохну́ть. |
 
 Past and future of до́лжен add быть: Я до́лжен был позвони́ть. I was supposed to call. Она́ должна́ бу́дет уе́хать. She will have to leave.
 

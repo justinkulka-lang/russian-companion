@@ -81,7 +81,7 @@ Don't use с for an instrument: **ру́чкой**, not с ру́чкой.
 | занима́ться — be busy with, study | Я занима́юсь спо́ртом. I do sport. |
 | интересова́ться — be interested in | Он интересу́ется исто́рией. He's interested in history. |
 
-In the present, "be" is not said, so the noun stays nominative: Он студе́нт.
+In a simple present-tense statement of identity, omit “be” and use the nominative. Он студе́нт.
 
 ### Prepositions of place with the instrumental
 

@@ -59,7 +59,7 @@ In these reflexive imperatives, use **-ся** after a consonant sound and **-с�
 | Позвони́те мне за́втра. Call me tomorrow. | Звони́те в любо́е вре́мя. Call any time. |
 | Закро́йте окно́. Close the window. | Входи́те! Come in! |
 
-A **negative** command almost always uses the **imperfective**:
+Use the imperfective for a straightforward prohibition.
 
 - Не звони́те мне. Don't call me.
 - Не закрыва́йте окно́. Don't close the window.

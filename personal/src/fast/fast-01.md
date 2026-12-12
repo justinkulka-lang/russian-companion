@@ -1,11 +1,11 @@
 # FAST 1 · Алфави'т (The alphabet)
-Source: FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet".
+Selected and adapted from FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet".
 
 ## The Cyrillic alphabet
 The alphabet is named for St. Cyril, a Greek missionary who brought writing to the Slavs in the 9th century. It has 33 letters: 10 vowels, 20 consonants, 1 semivowel (й) and 2 signs with no sound of their own (ъ, ь).
 
 ## Letters that look and sound like English
-А, К, М, О, Т, Е sound roughly as you'd expect.
+А, К, М, О and Т have familiar sounds in these examples. Listen for the extra y sound in Е at the start of a word. After most consonants Е marks softness instead.
 !! ма'ма, коме'та, кот || mom, comet, cat
 !! а'том, кака'о, мо'кко || atom, cocoa, mocha
 !! те'ма, том, Ме'кка || theme, volume, Mecca

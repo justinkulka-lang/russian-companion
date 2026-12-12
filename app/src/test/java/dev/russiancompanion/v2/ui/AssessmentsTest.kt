@@ -27,6 +27,16 @@ class AssessmentsTest {
         val pack = V2PackLoader.parse(File(root, "app/src/main/assets/content/v2-curriculum.json").readText())
         val candidates = choiceItemsByUnit(pack).values.flatten()
         assertFalse(candidates.any { it.id.startsWith("u5-i-prep-field-") || it.id.startsWith("u30-i-capstone-") })
+        val objectOrder = candidates.single { it.id == "u6-g-object-0" }
+        assertEquals("Which sentence moves the object before the verb?", objectOrder.prompt)
+        assertEquals("Я люблю тебя", objectOrder.promptLetter)
+        assertEquals("Я тебя люблю", objectOrder.answer)
+        assertFalse(candidates.any { it.id in setOf("u4-i-pronoun-вы", "u4-i-pronoun-ты", "u14-i-future-aspect-1",
+            "u17-g-clock-reading-0", "u28-i-readings-1", "u28-i-readings-2") })
+        for ((_, choices) in choiceItemsByUnit(pack)) {
+            assertEquals(choices.size, choices.distinctBy { it.prompt to it.promptLetter }.size)
+            assertTrue(choices.all { item -> item.options.count { it == item.answer } == 1 })
+        }
         PLACEMENT_BANDS.forEach { band ->
             val questions = placementBand(pack, band, Random(band.first))
             assertEquals(4, questions.size)

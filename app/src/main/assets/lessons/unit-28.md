@@ -1,6 +1,6 @@
 # Verbal adverbs: "while doing" and "having done"
 
-This lesson covers verbal adverbs (gerunds), which join two actions by the same person: one at the same time, or one before the other.
+This lesson covers verbal adverbs (gerunds), which join two actions by the same subject: one at the same time, or one before the other.
 
 ## Story: Max's morning
 
@@ -42,7 +42,7 @@ For an overlapping action, many imperfectives take **-я** or **-а** on the pre
 Irregular: быть → бу́дучи; дава́ть → дава́я.
 
 - Гуля́я по па́рку, я встре́тил дру́га. While walking in the park, I met a friend.
-- Он говори́л, улыба́ясь. He spoke smiling.
+- Он говори́л, улыба́ясь. He smiled as he spoke.
 
 ## 3. Perfective verbal adverb: "having done"
 
@@ -61,7 +61,7 @@ For an earlier action, many perfectives with a past stem ending in a vowel take 
 
 ## 4. Reading them: who does what, and in what order
 
-1. Find the **main verb** (the one with a person ending or past -л). Its subject does **both** actions.
+1. Find the **main verb** (look for a personal ending or a past form, sometimes without -л as in нёс). Its subject does **both** actions.
 2. Check the **aspect** of the verbal adverb:
     - imperfective (-я / -а) = the two actions overlap
     - perfective (often -в / -вшись) = the verbal-adverb action usually came first

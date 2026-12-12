@@ -405,6 +405,14 @@ v2/ui/V2Assessments.kt	a1_scores	SharedPreferences key; not shown
 v2/ui/V2Screens.kt	v2-open-mock-test	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-open-placement	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Assessments.kt	u1-g-guided-iotated	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u14-i-future-aspect-1	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u17-g-clock-reading-0	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u17-i-clock-reading-2	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u27-i-comp-3	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u28-g-readings-0	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u28-i-readings-1	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u28-i-readings-2	pack item excluded from standalone assessments
+v2/ui/V2Assessments.kt	u30-i-abbrev-examples-2	pack item excluded from standalone assessments
 v2/ui/V2Assessments.kt	u24-g-concord-0	pack item excluded from standalone assessments
 v2/ui/V2Assessments.kt	u29-g-register-1	pack item excluded from standalone assessments
 v2/ui/V2Assessments.kt	u29-i-register-1	pack item excluded from standalone assessments

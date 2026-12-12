@@ -14,7 +14,7 @@ Many verbs have an imperfective and a perfective partner for the same basic acti
 | де'лать — be doing | сде'лать — do, get done |
 | звони'ть — be calling | позвони'ть — make a call |
 
-Many perfectives add a prefix (про-, на-, с-, по-). Others change the suffix: реша'ть / реши'ть (decide), покупа'ть / купи'ть (buy), дава'ть / дать (give).
+Many perfectives add a prefix (про-, на-, с-, по-). Some pairs differ in their suffixes, as in реша'ть / реши'ть (decide). Learn less predictable pairs as wholes, including покупа'ть / купи'ть (buy) and дава'ть / дать (give).
 
 ## 2. Two futures
 

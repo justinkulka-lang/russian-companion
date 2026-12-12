@@ -10,3 +10,6 @@ dev.russiancompanion.v2.ui.AssessmentsTest
 dev.russiancompanion.v2.ui.A2PracticeTestTest
 dev.russiancompanion.v2.UxBAccessibilityTest
 *V2PackLoaderPinTest
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.Unit6FactProvenanceTest
+dev.russiancompanion.v2.Unit6FeedbackCorrectionTest

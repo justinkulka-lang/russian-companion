@@ -19,7 +19,7 @@ Most comparatives end in -ее: интере́снее, споко́йнее. So
 
 ## 1. The simple comparative: -ее
 
-Most adjectives form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
+Many adjectives that express a degree form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
 
 | Adjective | Comparative | Meaning |
 | --- | --- | --- |
