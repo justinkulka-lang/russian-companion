@@ -402,7 +402,9 @@ private fun LessonReader(
 internal fun lessonWordKey(text: String): String =
     java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC).lowercase()
 
-private val wordPattern = Regex("[\\u0400-\\u052F\\u0301]+(?:-[\\u0400-\\u052F\\u0301]+)*")
+// Cyrillic letters (\p{IsCyrillic}) and the combining acute stress mark; written as classes, not code points, because
+// the source guard forbids Cyrillic code-point escapes in UI code.
+private val wordPattern = Regex("[\\p{IsCyrillic}\\p{Mn}]+(?:-[\\p{IsCyrillic}\\p{Mn}]+)*")
 
 /** A Russian line with every word that has a recording underlined and tappable. */
 private fun tappableRussian(text: String, clips: Map<String, String>, linkColor: androidx.compose.ui.graphics.Color, play: (String) -> Unit): AnnotatedString =

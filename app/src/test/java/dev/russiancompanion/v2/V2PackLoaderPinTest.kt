@@ -44,14 +44,14 @@ class V2PackLoaderPinTest {
         assertEquals(30, pack.units.size)
     }
 
-    /** The fast startup path (no provenance records) must decode every other field exactly as the full parse does. */
+    /** Unit screens read provenance records, so the pinned load must keep them: it equals the full parse. */
     @Test
-    fun runtimePackEqualsTheFullPackWithoutProvenance() {
+    fun pinnedLoadEqualsTheFullParse() {
         val bytes = assetBytes()
         val full = V2PackLoader.parse(String(bytes, Charsets.UTF_8))
         val runtime = V2PackLoader.loadBytes(bytes)
-        assertTrue(runtime.provenanceRecords.isEmpty())
-        assertEquals(full.copy(provenanceRecords = emptyList()), runtime)
+        assertTrue(runtime.provenanceRecords.isNotEmpty())
+        assertEquals(full, runtime)
     }
 
     /** The Attributions screen reads the provenance records on demand; they must match the full parse. */

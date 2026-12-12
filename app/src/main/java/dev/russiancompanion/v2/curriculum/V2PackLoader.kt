@@ -93,24 +93,19 @@ internal object V2PackLoader {
     }
 
     /**
-     * The pinned asset loads on the fast path: [parseRuntime] leaves out the provenance records and the source-text
-     * pool, which are about 26 MB of the 31 MB pack and which no study screen reads, and decodes the rest straight
-     * from text without building a JSON tree. Any other bytes still get the full parse and the full validator.
+     * The pinned asset skips the validator. It still gets the full parse: unit screens read the provenance records
+     * (content checks and rule-context pins), so a pack without them would hide or misjudge items (full suite 12/12/2026).
      */
     internal fun loadBytes(bytes: ByteArray, validated: String = VALIDATED_ASSET_SHA256): V2CurriculumPack {
-        if (sha256(bytes) == validated) return parseRuntime(bytes)
         val pack = parse(String(bytes, Charsets.UTF_8))
+        if (sha256(bytes) == validated) return pack
         val validation = V2Validator.validate(pack)
         if (!validation.ok) error(validation.errors.joinToString("; "))
         return pack
     }
 
-    /** Top-level members the study screens never read; only the Attributions screen needs the provenance records. */
+    /** The members that hold the provenance records and their pooled source texts. */
     internal val RUNTIME_OMITTED_MEMBERS = setOf("provenanceRecords", "sourceTextPool")
-
-    /** The pack without [RUNTIME_OMITTED_MEMBERS]; equal to [parse] with an empty provenanceRecords list. */
-    internal fun parseRuntime(bytes: ByteArray): V2CurriculumPack =
-        json.decodeFromString(V2CurriculumPack.serializer(), topLevelMembers(bytes) { it !in RUNTIME_OMITTED_MEMBERS })
 
     /** The full provenance records (source texts expanded from the pool), read on demand for the Attributions screen. */
     internal fun provenanceRecords(bytes: ByteArray): List<V2ProvenanceRecord> {

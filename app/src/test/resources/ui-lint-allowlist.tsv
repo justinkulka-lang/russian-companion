@@ -432,7 +432,7 @@ v2/ui/V2LessonNotes.kt	v2-notes-previous	Compose test tag (Modifier.testTag / ta
 v2/ui/V2LessonNotes.kt	v2-notes-next	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2LessonNotes.kt	v2-notes-finish	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2LessonNotes.kt	self-test	matcher fragment: compared against a lesson heading to find the self-test section; never shown
-v2/ui/V2LessonNotes.kt	[\\u0400-\\u052F\\u0301]+(?:-[\\u0400-\\u052F\\u0301]+)*	regular expression matching Russian words for tap-to-hear; never shown
+v2/ui/V2LessonNotes.kt	[\\p{IsCyrillic}\\p{Mn}]+(?:-[\\p{IsCyrillic}\\p{Mn}]+)*	regular expression matching Russian words for tap-to-hear; never shown
 v2/ui/V2Screens.kt	v2-step-tools	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-step-tools-panel	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-open-fast-$fast	Compose test tag (Modifier.testTag / tag parameter); not shown
