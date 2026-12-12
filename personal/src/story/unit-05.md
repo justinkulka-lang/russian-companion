@@ -3,7 +3,7 @@
 Max needs a pharmacy, a bank and the post office. He asks Nina Petrovna. Look for where-words and for nouns ending in -е after в and на.
 
 > — Ни'на Петро'вна, где здесь апте'ка? || Nina Petrovna, where's a pharmacy around here?
-> — Апте'ка на у'лице Сове'тской. || The pharmacy is on Sovetskaya Street.
+> — Апте'ка на Сове'тской у'лице. || The pharmacy is on Sovetskaya Street.
 > — А банк? || And a bank?
 > — Банк в це'нтре, в большо'м до'ме. || The bank is in the centre, in a big building.
 > — А куда' вы идёте сейча'с? || And where are you going now?

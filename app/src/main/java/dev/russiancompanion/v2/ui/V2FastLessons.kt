@@ -2,7 +2,7 @@ package dev.russiancompanion.v2.ui
 
 /**
  * FAST companion lessons (FSI FAST Russian, Lessons 1-10; U.S. Government work, public domain), transcribed into
- * personal/src/fast and built into assets/fast. FAST 11 is held back for the owner's mock test and is not bundled.
+ * personal/src/fast and built into assets/fast.
  * Pairing follows the owner's Year One binder rev 17: FAST 1 -> Penguin 1-2, 2 -> 3, 3 -> 4, 4 -> 5-6, 5 -> 7,
  * 6 -> 8 and 12, 7 -> 9-12, 8 -> 13, 14 and 17, 9 -> 20, 10 -> 16, 18 and 19.
  */

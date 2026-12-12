@@ -36,7 +36,7 @@ The alphabet is named for St. Cyril, a Greek missionary who brought writing to t
 З z as in zoo · И ee as in meet · Й y as in boy · К k as in kite || (sound guide)
 Л l as in loan · М m as in mop · Н n as in no · О o as in know · П p as in rope || (sound guide)
 Р trilled r · С s as in sew · Т t as in top · У oo as in food · Ф f as in foot || (sound guide)
-Х like Spanish j in junta · Ц ts as in lets · Ч ch as in chair · Ш sh as in show · Щ long soft shch || (sound guide)
+Х like Spanish j in junta · Ц ts as in lets · Ч ch as in chair · Ш sh as in show · Щ long soft sh || (sound guide)
 Ъ hard sign · Ы like the i in milk, further back · Ь soft sign || (sound guide)
 Э e as in let · Ю yu as in you · Я ya as in yard || (sound guide)
 

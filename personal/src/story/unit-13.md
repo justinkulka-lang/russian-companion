@@ -1,6 +1,6 @@
 ## Story: Did you read it?
 
-Max borrowed a book from Anna. Now she asks about it. Listen to the choice between imperfective past (an activity) and perfective past (a finished result).
+Max borrowed a book from Anna. In the first line, кото'рую я тебе' дала' means “that I gave you” (Unit 18). Now she asks about it. Listen to the choice between imperfective past (an activity) and perfective past (a finished result).
 
 > — Макс, ты чита'л кни'гу, кото'рую я тебе' дала'? || Max, have you been reading the book I gave you?
 > — Чита'л, но ещё не прочита'л. Она' дли'нная! || I've been reading it, but I haven't finished it yet. It's long!
@@ -11,7 +11,7 @@ Max borrowed a book from Anna. Now she asks about it. Listen to the choice betwe
 
 ## What to notice
 
-Чита'л says the activity happened. Прочита'л says it reached the end. Написа'л and отпра'вил are perfective because each action was done once and completed. In reported speech Russian keeps the original tense: Ко'ля сказа'л, что ты хо'чешь (Kolya said you want). After когда' about the future, Russian uses the future tense: когда' я зако'нчу.
+Чита'л says the activity happened. Прочита'л says it reached the end. Написа'л and отпра'вил are perfective here because the speaker presents each action as a completed whole. Even a single action can be described with the imperfective when the result is beside the point. In reported speech Russian keeps the original tense: Ко'ля сказа'л, что ты хо'чешь (Kolya said you want). After когда' about the future, Russian uses the future tense: когда' я зако'нчу.
 
 @@BOTTOM@@
 ## Say it aloud

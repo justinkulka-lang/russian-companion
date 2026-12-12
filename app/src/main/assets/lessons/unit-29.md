@@ -6,9 +6,9 @@ This lesson covers the active participles, short-form adjectives, how written Ru
 
 Nina Petrovna reads a news report aloud. Listen to active participles, short adjectives and bookish style.
 
-> — «Учёные, рабо́тающие в Яросла́вском университе́те, откры́ли но́вый ме́тод.» || "Scientists working at Yaroslavl University have discovered a new method."
+> — «Учёные, рабо́тающие в Яросла́вском университе́те, откры́ли но́вый ме́тод». || "Scientists working at Yaroslavl University have discovered a new method."
 > — Что за ме́тод? || What kind of method?
-> — Не зна́ю, тут не напи́сано. «Студе́нты, принима́вшие уча́стие в рабо́те, получи́ли пре́мию.» || I don't know, it doesn't say. "The students who took part in the work received a prize."
+> — Не зна́ю, тут не напи́сано. «Студе́нты, принима́вшие уча́стие в рабо́те, получи́ли пре́мию». || I don't know, it doesn't say. "The students who took part in the work received a prize."
 > — Ко́ля то́же там у́чится! || Kolya studies there too!
 > — Он, наве́рное, не был в э́той гру́ппе. Ко́ля, ты гото́в? У́жин гото́в! || He probably wasn't in that group. Kolya, are you ready? Dinner is ready!
 

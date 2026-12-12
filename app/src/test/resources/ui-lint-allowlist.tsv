@@ -448,7 +448,8 @@ v2/ui/V2FastAudio.kt	S	album track id prefix for supplement tracks; not shown
 v2/ui/V2FastAudio.kt	fast-audio/tracks.tsv	asset path; not shown
 v2/ui/V2FastAudio.kt	fast-audio/	asset folder; not shown
 v2/ui/V2FastAudio.kt	fast-audio-$fastNumber	playback owner key; not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-help	Compose test tag for fast_audio_help, "Play the tracks in order. Repeat each line aloud in the pause. Stop a track to change speed."
 v2/ui/V2FastAudio.kt	v2-fast-audio-speed	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2FastAudio.kt	v2-fast-audio-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2FastAudio.kt	v2-fast-audio-play-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown (fast_audio_stop resource, "Stop %1$s")
+v2/ui/V2FastAudio.kt	v2-fast-audio-play-${}	Compose test tag (Modifier.testTag / tag parameter); not shown (fast_audio_play resource, "Play %1$s")
 v2/ui/V2LessonNotes.kt	v2-open-fast-audio	Compose test tag (Modifier.testTag / tag parameter); not shown

@@ -4,7 +4,7 @@ This lesson covers Russian cursive and the pronunciation rules that make spoken 
 
 ## Story: Max writes a note
 
-Max needs to leave a note for his landlady, Nina Petrovna. He writes it by hand. Read it aloud and listen for the rules in this lesson: unstressed о sounds like а, and a final voiced consonant goes voiceless.
+Before meeting his landlady, Nina Petrovna, Max practises writing a note to her by hand. Read it aloud and listen for the rules in this lesson: unstressed о often sounds closer to а, and a final voiced consonant goes voiceless.
 
 > Ни́на Петро́вна! || Nina Petrovna!
 > Я до́ма ве́чером. || I'm home in the evening.

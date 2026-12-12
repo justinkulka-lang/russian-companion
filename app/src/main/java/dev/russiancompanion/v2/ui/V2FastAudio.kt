@@ -15,13 +15,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.russiancompanion.R
 
 /**
  * FAST recordings (owner's FSI FAST albums 1-10, 12/12/2026): one Ogg file per album track under assets/fast-audio,
- * listed in assets/fast-audio/tracks.tsv. FAST 11 is held for the mock test and is not bundled.
+ * listed in assets/fast-audio/tracks.tsv.
  */
 internal data class FastTrack(val fast: Int, val track: String, val path: String, val seconds: Int, val note: String) {
     val label: String get() = if (track.startsWith("S")) "Supplement ${track.drop(1).trimStart('0')}" else "Track ${track.trimStart('0')}"
@@ -35,6 +38,7 @@ internal fun parseFastTracks(text: String): List<FastTrack> = text.lineSequence(
     .mapNotNull { line ->
         val cells = line.split('\t')
         val fast = cells.getOrNull(0)?.toIntOrNull() ?: return@mapNotNull null
+        if (fast !in FastLessons.titles) return@mapNotNull null
         val seconds = cells.getOrNull(3)?.toIntOrNull() ?: return@mapNotNull null
         FastTrack(fast, cells[1], "fast-audio/" + cells[2], seconds, cells.getOrElse(4) { String() }.trim())
     }.toList()
@@ -52,21 +56,46 @@ internal fun fastTrackNote(track: FastTrack): String = when {
     else -> "Continues from the track before"
 }
 
+/** A delayed interruption from the previous play of the same file must not clear the new Stop button. */
+internal class FastPlayback {
+    var playing by mutableStateOf<String?>(null)
+        private set
+    var failed by mutableStateOf<String?>(null)
+        private set
+    private var generation = 0L
+
+    fun start(path: String): (Boolean) -> Unit {
+        val request = ++generation
+        playing = path
+        failed = null
+        return { ok ->
+            if (generation == request) {
+                playing = null
+                if (!ok) failed = path
+            }
+        }
+    }
+
+    fun stop() {
+        generation++
+        playing = null
+    }
+}
+
 @Composable
 internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
     val context = LocalContext.current
     val tracks = remember(fastNumber) { readFastTracks(context).filter { it.fast == fastNumber } }
     val engine = LocalLessonAudio.current?.engine
-    // Registers the stop-on-leave and stop-on-background behaviour shared with the word recordings.
+    // Share the lesson player and its stop-on-leave and background handling.
     rememberWordPlayback("fast-audio-$fastNumber")
-    var playing by remember { mutableStateOf<String?>(null) }
-    var failed by remember { mutableStateOf<String?>(null) }
+    val playback = remember(engine, fastNumber) { FastPlayback() }
     var slow by rememberSaveable { mutableStateOf(false) }
     V2Scaffold(title = "FAST $fastNumber recordings", tab = null, onTab = {}, onBack = onBack) {
         Text(FastLessons.label(fastNumber), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-        Text("Play the tracks in order with the FAST lesson open. Repeat each line aloud in the pause.")
+        Text(stringResource(R.string.fast_audio_help), modifier = Modifier.semantics { testTag = "v2-fast-audio-help" })
         Spacer(Modifier.height(8.dp))
-        V2SecondaryButton(if (slow) "Speed: slower (0.75×)" else "Speed: normal", { slow = !slow }, tag = "v2-fast-audio-speed")
+        V2SecondaryButton(if (slow) "Speed: slower (0.75×)" else "Speed: normal", { slow = !slow }, enabled = playback.playing == null, tag = "v2-fast-audio-speed")
         if (tracks.isEmpty()) {
             Text("No recordings are bundled for this lesson.")
             return@V2Scaffold
@@ -74,32 +103,20 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
         tracks.forEach { track ->
             Column(Modifier.padding(vertical = 6.dp)) {
                 Text("${track.label} · ${track.length}", style = MaterialTheme.typography.titleMedium)
-                V2Status(fastTrackNote(track))
-                if (playing == track.path) {
-                    V2PrimaryButton("Stop", {
+                if (track.note.isNotBlank() || track != tracks.first()) V2Status(fastTrackNote(track))
+                if (playback.playing == track.path) {
+                    V2PrimaryButton(stringResource(R.string.fast_audio_stop, track.label), {
+                        playback.stop()
                         engine?.stopPlayback()
-                        playing = null
                     }, tag = "v2-fast-audio-stop-${track.track}")
                 } else {
-                    V2SecondaryButton("Play", {
-                        failed = null
-                        playing = track.path
-                        val path = track.path
-                        if (engine == null) {
-                            failed = path
-                            playing = null
-                        } else {
-                            engine.playModel(path, if (slow) 0.75f else 1.0f) { ok ->
-                                // A track stopped with the Stop button has already cleared [playing]; that is not a failure.
-                                if (playing == path) {
-                                    if (!ok) failed = path
-                                    playing = null
-                                }
-                            }
-                        }
+                    V2SecondaryButton(stringResource(R.string.fast_audio_play, track.label), {
+                        val finish = playback.start(track.path)
+                        if (engine == null) finish(false)
+                        else engine.playModel(track.path, if (slow) 0.75f else 1.0f, finish)
                     }, tag = "v2-fast-audio-play-${track.track}")
                 }
-                if (failed == track.path) Text("This recording stopped or could not play.")
+                if (playback.failed == track.path) Text("This recording stopped or could not play.")
             }
         }
     }

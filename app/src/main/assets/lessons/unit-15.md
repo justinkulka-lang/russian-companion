@@ -4,7 +4,7 @@ This lesson covers how to give commands and make requests, how aspect changes th
 
 ## Story: At the doctor's
 
-Max has caught a cold. Anna takes him to the doctor. Listen to the commands: the doctor tells Max what to do, and Anna asks him politely.
+Max has caught a cold. Anna takes him to the doctor. Listen to the commands: the doctor tells Max what to do, and Anna gives him some friendly advice.
 
 > — Сади́тесь, пожа́луйста. Что у вас боли́т? || Sit down, please. What hurts?
 > — У меня́ боли́т го́рло и голова́. || My throat and head hurt.

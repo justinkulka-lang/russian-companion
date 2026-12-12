@@ -45,7 +45,7 @@ A. Full name (Влади́мир, Татья́на): neutral, for вы or ты.
 B. Short form (Воло́дя, Та́ня): some closeness, for вы or ты.
 C. With -ка (Воло́дька, Та́нька): familiar, can sound rude.
 D. Affectionate (Воло́денька, Та́нечка, Таню́ша): only on ты terms.
-E. Zero ending (Воло́дь, Тань): calling someone; young people only, avoid.
+E. Zero ending (Воло́дь, Тань): calling someone; a very informal way to call someone you know well.
 
 ## Men's names: name, patronymic (son, daughter), short form
 Алекса́ндр — Алекса́ндрович, Алекса́ндровна — Са́ша, Шу́ра
@@ -84,17 +84,17 @@ E. Zero ending (Воло́дь, Тань): calling someone; young people only, a
 Со́фья — Со́ня
 Татья́на — Та́ня
 
-## Dialogue 1: Познако́мьтесь, пожа́луйста! (Please meet...)
+## Dialogue 1: Познако́мьтесь, пожа́луйста! (Let me introduce you...)
 A Russian (Р) introduces himself and his wife to an American (А) at a reception.
 > Р: Здра́вствуйте. Дава́йте познако́мимся. Меня́ зову́т Влади́мир Никола́евич. || Hello. Let me introduce myself. My name is Vladimir Nikolaevich.
 > А: О́чень прия́тно. Меня́ зову́т Джон Марти́нез. А как ва́ша фами́лия? || Pleased to meet you. My name is John Martinez. And what is your last name?
-> Р: Моя́ фами́лия Петро́в. Рад познако́миться. А э́то моя́ жена́, Екатери́на Васи́льевна. Познако́мьтесь, пожа́луйста. || My last name is Petrov. Pleased to meet you. And this is my wife, Yekaterina Vasilyevna. Please meet.
+> Р: Моя́ фами́лия Петро́в. Рад познако́миться. А э́то моя́ жена́, Екатери́на Васи́льевна. Познако́мьтесь, пожа́луйста. || My last name is Petrov. Pleased to meet you. And this is my wife, Yekaterina Vasilyevna. Let me introduce you.
 > А: О́чень рад познако́миться, Екатери́на Васи́льевна. || Very pleased to meet you, Yekaterina Vasilyevna.
 
 ## Dialogue 1, variant (a woman speaks)
 > Р: Здра́вствуйте. Дава́йте познако́мимся. Меня́ зову́т А́нна Алекса́ндровна. || Hello. Let me introduce myself. My name is Anna Aleksandrovna.
 > А: О́чень прия́тно. Меня́ зову́т Си́нди Пе́терсон. А как ва́ша фами́лия? || Pleased to meet you. My name is Cindy Peterson. And your last name?
-> Р: Моя́ фами́лия Моро́зова. Ра́да познако́миться. А э́то мой муж, Макси́м Дми́триевич. Познако́мьтесь, пожа́луйста. || My last name is Morozova. Pleased to meet you. And this is my husband, Maxim Dmitrievich. Please meet.
+> Р: Моя́ фами́лия Моро́зова. Ра́да познако́миться. А э́то мой муж, Макси́м Дми́триевич. Познако́мьтесь, пожа́луйста. || My last name is Morozova. Pleased to meet you. And this is my husband, Maxim Dmitrievich. Let me introduce you.
 > А: О́чень ра́да познако́миться, Макси́м Дми́триевич. || Very pleased to meet you, Maxim Dmitrievich.
 Note: a man says рад, a woman says ра́да.
 
@@ -146,7 +146,7 @@ Add -ович (-евич) to the father's name for a son, -овна (-евна) 
 ?? Здра́вствуйте! (you are Бори́с Семёнович) || Здра́вствуйте! Меня́ зову́т Бори́с Семёнович.
 
 ## Accusative case: who or what the action is done to
-The accusative marks the direct object, and the destination after в or на with a verb of motion. Feminine -а/-я becomes -у/-ю; masculine people (and plural people) take the genitive-style ending; things that are masculine, neuter or plural stay the same.
+The accusative marks the direct object, and the destination after в or на with a verb of motion. Nouns in -а/-я usually take -у/-ю in the singular. Most other masculine singular nouns and all plurals use genitive forms for animate objects (including animals) and nominative forms for inanimate ones. Neuter singular nouns normally keep their nominative form.
 но́вый студе́нт → но́вого студе́нта || new student (m.)
 ста́рый дом → ста́рый дом || old house (no change)
 но́вая студе́нтка → но́вую студе́нтку || new student (f.)

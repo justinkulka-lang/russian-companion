@@ -2,7 +2,7 @@
 
 Max is confused that Kolya has so many names. Nina Petrovna explains. Listen to the full name, patronymic and affectionate short forms.
 
-> — Ни'на Петро'вна, почему' вы называ'ете Ко'лю «Ко'ленька», а учи'тель — «Никола'й»? || Nina Petrovna, why do you call Kolya "Kolenka", and his teacher calls him "Nikolai"?
+> — Ни'на Петро'вна, почему' вы называ'ете Ко'лю «Ко'ленька», а учи'тель — «Никола'й»? || Nina Petrovna, why do you call Kolya "Kolenka" while his teacher calls him "Nikolai"?
 > — Никола'й — по'лное и'мя. Ко'ля — коро'ткое. А Ко'ленька — ла'сковое. || Nikolai is the full name. Kolya is the short one. And Kolenka is the affectionate one.
 > — А как его' о'тчество? || And what is his patronymic?
 > — Никола'й Серге'евич. Его' па'пу зову'т Серге'й. || Nikolai Sergeyevich. His father is called Sergei.
@@ -19,7 +19,7 @@ A Russian name has three parts: и'мя, о'тчество and фами'лия. 
 !! Как вас зову'т? — Меня' зову'т Ни'на Петро'вна. || What's your name? My name is Nina Petrovna.
 !! Как ва'ше о'тчество? || What is your patronymic?
 !! Прости'те, пожа'луйста. || Excuse me, please.
-!! Бу'дьте добры', переда'йте соль. || Would you be so kind as to pass the salt.
+!! Бу'дьте добры', переда'йте соль. || Would you be so kind as to pass the salt?
 
 ## Build it
 

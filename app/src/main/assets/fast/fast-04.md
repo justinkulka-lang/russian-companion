@@ -45,10 +45,10 @@ Note: a man is жена́т ("has a wife"); a woman is за́мужем ("behind
 Model: Э́то Петро́вы: оте́ц, мать, дочь, сын. || These are the Petrovs: father, mother, daughter, son.
 ?? The Ivanovs: father, mother, daughter || Э́то Ивано́вы: оте́ц, мать, дочь.
 ?? The Novikovs: mother and son || Э́то Но́виковы: мать и сын.
-Note: a family name in the plural ends in -ы: Петро́в → Петро́вы, Соловьёв → Соловьёвы.
+Note: family names in -ов or -ев form the plural with -ы. Compare Петро́в → Петро́вы, Соловьёв → Соловьёвы.
 
 ## Drill: read the relationship from the names (Упражне́ние 5)
-The patronymic gives it away: the middle name is the father's first name.
+A patronymic is formed from a parent’s given name, usually the father’s. Use it and the surname as clues to suggest a possible relationship. Names alone cannot prove one.
 ?? Влади́мир Петро́вич Ивано́в и Пётр Никола́евич Ивано́в || сын и оте́ц (Vladimir is Pyotr's son)
 ?? Васи́лий Никола́евич Алексе́ев и Валенти́н Никола́евич Алексе́ев || бра́тья (same father)
 ?? Мари́я Влади́мировна Каза́нцева и Михаи́л Влади́мирович Каза́нцев || сестра́ и брат (same father)

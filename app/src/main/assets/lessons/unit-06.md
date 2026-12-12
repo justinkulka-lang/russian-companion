@@ -12,11 +12,11 @@ Nina Petrovna's grandson Kolya drops by. Watch the objects of verbs: feminine no
 > — Я чита́ю кни́гу о Москве́. А вы зна́ете Москву́? || I'm reading a book about Moscow. Do you know Moscow?
 > — Немно́го. Я люблю́ Кра́сную пло́щадь. || A little. I love Red Square.
 > — Ко́ля, ты идёшь домо́й? || Kolya, are you going home?
-> — Нет, я иду́ в шко́лу. Пока́! || No, I'm going to school. Bye!
+> — Нет, я иду́ в университе́т. Пока́! || No, I'm going to university. Bye!
 
 ## What to notice
 
-The thing a verb acts on goes into the accusative: чита́ю кни́гу, зна́ете Москву́, люблю́ Кра́сную пло́щадь (an adjective with a feminine noun takes -ую). After a motion verb, в or на plus the accusative means "to": иду́ в шко́лу. Домо́й means "(to) home"; до́ма means "at home".
+The thing a verb acts on goes into the accusative: чита́ю кни́гу, зна́ете Москву́, люблю́ Кра́сную пло́щадь (here the feminine adjective changes from -ая to -ую). After a motion verb, в or на plus the accusative means "to": иду́ в шко́лу. Домо́й means "(to) home"; до́ма means "at home".
 
 ## 1. Possessives: my, your, our
 

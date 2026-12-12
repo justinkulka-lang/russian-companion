@@ -6,7 +6,7 @@ This lesson covers ordinal numbers, telling the time, days of the week, months, 
 
 Anna invites Max to her birthday party. Listen to ordinals, times, days and dates.
 
-> — Макс, у меня́ день рожде́ния в суббо́ту, два́дцать пя́того января́. Приходи́! || Max, my birthday is on Saturday, the twenty-fifth of January. Come!
+> — Макс, у меня́ день рожде́ния в суббо́ту, два́дцать пя́того декабря́. Приходи́! || Max, my birthday is on Saturday, the twenty-fifth of December. Come!
 > — С удово́льствием! В кото́ром часу́? || With pleasure! At what time?
 > — В семь часо́в ве́чера. || At seven in the evening.
 > — Ско́лько тебе́ исполня́ется, е́сли не секре́т? || How old are you turning, if it isn't a secret?
@@ -16,7 +16,7 @@ Anna invites Max to her birthday party. Listen to ordinals, times, days and date
 
 ## What to notice
 
-A date uses the ordinal in the genitive: два́дцать пя́того января́. Times use в + the hour: в семь часо́в. Days take в + accusative: в суббо́ту. Age uses the dative of the person: мне бу́дет три́дцать лет. Ordinals are adjectives, so they agree: на тре́тьем этаже́, на четвёртом.
+To say on which date something happens, use the genitive of the ordinal and the month, as in два́дцать пя́того декабря́. Times use в + the hour: в семь часо́в. Days take в + accusative: в суббо́ту. Age uses the dative of the person: мне бу́дет три́дцать лет. Ordinals are adjectives, so they agree: на тре́тьем этаже́, на четвёртом.
 
 ## 1. Ordinal numbers
 

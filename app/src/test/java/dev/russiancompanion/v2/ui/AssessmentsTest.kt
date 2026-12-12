@@ -58,7 +58,7 @@ class A2PracticeTestTest {
         (1..MOCK_LAST_UNIT).flatMap { unit ->
             dialogueLines(unit, parseLessonNotes(File(root, "app/src/main/assets/" + lessonNotesPath(unit)).readText()))
         } + FastLessons.titles.keys.flatMap { fast ->
-            dialogueLines(FastLessons.firstUnit(fast)!!, parseLessonNotes(File(root, "app/src/main/assets/" + fastLessonPath(fast)).readText()))
+            dialogueLines(FastLessons.firstUnit(fast)!!, parseLessonNotes(File(root, "app/src/main/assets/" + fastLessonPath(fast)).readText()), fromFast = true)
         }
 
     @Test fun everyUnitAndFastLessonGivesDialogueLines() {

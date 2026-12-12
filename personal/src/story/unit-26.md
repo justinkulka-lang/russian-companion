@@ -2,7 +2,7 @@
 
 Max writes to his parents in America, then asks Anna to check it. Listen to word order, to -то and -нибудь words, and to how a letter is written.
 
-> — А'нна, ты мо'жешь прове'рить моё письмо'? Мо'жет быть, там есть каки'е-нибудь оши'бки. || Anna, can you check my letter? Maybe there are some mistakes in it.
+> — А'нна, ты мо'жешь прове'рить моё письмо'? Мо'жет быть, там есть каки'е-нибудь оши'бки? || Anna, can you check my letter? Could there be any mistakes in it?
 > — Дава'й. «Дороги'е ма'ма и па'па!» Хорошо'. || Go ahead. "Dear Mom and Dad!" Good.
 > — Тут кто'-то звони'л тебе', пока' тебя' не' было. || By the way, someone called you while you were out.
 > — Кто? || Who?

@@ -15,7 +15,7 @@ Max wants to see the city on his own. Nina Petrovna explains how to get around. 
 
 ## What to notice
 
-Идти́ and е́хать mean one trip in one direction, now: я иду́ в музе́й, е́ду домо́й. Ходи́ть and е́здить mean going regularly or round trips: хожу́ на ры́нок, ча́сто е́здите. Идти́ / ходи́ть are on foot; е́хать / е́здить are by vehicle. По- starts a single trip: пойду́. Нести́ (carry) and везти́ (transport) follow the same pattern: понесу́, отвезёт.
+Идти́ and е́хать describe movement in one direction, for example on a trip in progress or a planned journey. Compare я иду́ в музе́й, е́ду домо́й. Ходи́ть and е́здить mean going regularly or round trips: хожу́ на ры́нок, ча́сто е́здите. Идти́ / ходи́ть are on foot; е́хать / е́здить are by vehicle. По- starts a single trip: пойду́. Нести́ (carry) and везти́ (transport) also take prefixes. Compare понесу́ (I’ll set off carrying) and отвезёт (will give a ride to a destination).
 
 ## 1. Two kinds of "go"
 

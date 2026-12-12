@@ -26,7 +26,7 @@ The past passive participle means "done to": постро'ен (built), напи
 ?? The shop is closed. || Магази'н закры'т.
 ?? The book was read. || Кни'га была' прочи'тана.
 ?? The work is done. || Рабо'та сде'лана.
-?? the bought bread || ку'пленный хлеб
+?? the bread that was bought || ку'пленный хлеб
 ?? my favourite city || мой люби'мый го'род
 
 ## Remember from earlier

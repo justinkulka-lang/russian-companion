@@ -2,16 +2,16 @@
 
 Nina Petrovna is planning New Year's dinner. Listen to numbers in different cases, о'ба / о'бе, полтора' and collective numbers.
 
-> — Ско'лько у нас бу'дет госте'й? || How many guests will we have?
+> — Ско'лько нас бу'дет? || How many of us will there be?
 > — Пять челове'к: мы тро'е, А'нна и её сестра'. || Five people: the three of us, Anna and her sister.
 > — Я ду'маю, нам ну'жно полтора' килогра'мма мя'са. || I think we need one and a half kilograms of meat.
 > — И две буты'лки шампа'нского. || And two bottles of champagne.
-> — Я пригласи'ла о'бе сестры' к семи' часа'м. || I invited both sisters for seven o'clock.
+> — Я пригласи'ла обе'их сестёр к семи' часа'м. || I invited both sisters for seven o'clock.
 > — Хорошо'. Я помогу' с пятью' сала'тами! || Good. I'll help with the five salads!
 
 ## What to notice
 
-Numbers change by case: к семи' часа'м (dative), с пятью' сала'тами (instrumental). О'ба goes with masculine and neuter nouns, о'бе with feminine: о'бе сестры'. Полтора' (one and a half) is followed by the genitive singular: полтора' килогра'мма. Collective numbers like дво'е and тро'е count people: мы тро'е.
+Numbers change by case: к семи' часа'м (dative), с пятью' сала'тами (instrumental). О'ба goes with masculine and neuter nouns, о'бе with feminine (о'бе сестры'). As the direct object referring to people, “both sisters” becomes обе'их сестёр. Полтора' (one and a half) is followed by the genitive singular: полтора' килогра'мма. Collective numbers like дво'е and тро'е count people: мы тро'е.
 
 @@BOTTOM@@
 ## Say it aloud
@@ -28,7 +28,7 @@ Numbers change by case: к семи' часа'м (dative), с пятью' сал
 ?? one and a half hours || полтора' часа'
 ?? the three of us || мы тро'е
 ?? with two friends || с двумя' друзья'ми
-?? to five o'clock || к пяти' часа'м
+?? by five o'clock || к пяти' часа'м
 
 ## Remember from earlier
 

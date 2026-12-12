@@ -300,7 +300,7 @@ Note: on a crowded train, Вы сейча'с выхо'дите? is how you ask p
 ?? Where is this bus going? || Куда' идёт э'тот авто'бус?
 
 ## Riding the bus
-On the bus you buy a кни'жечка (booklet of tickets) from the води'тель (driver), who sells them only at stops. Validate a тало'н (ticket) in the компо'стер (punch) or risk a штраф (fine). If you can't reach the punch, pass your ticket along: Переда'йте, пожа'луйста.
+In this older course scenario, you buy a кни'жечка (booklet of tickets) from the води'тель (driver), who sells them only at stops. Validate a тало'н (ticket) in the компо'стер (punch) or risk a штраф (fine). If you can't reach the punch, pass your ticket along: Переда'йте, пожа'луйста.
 
 ## Dialogue 7: Buying tickets
 > — Прости'те, у вас есть кни'жечки? || Excuse me, do you have ticket booklets?
@@ -358,7 +358,7 @@ On the bus you buy a кни'жечка (booklet of tickets) from the води'т
 Note: Го'рький is now Ни'жний Но'вгород; Кали'нин is now Тверь.
 
 ## Verbs of motion: "going" on foot
-Russian has three verbs for simply "going": ходи'ть, идти', пойти'.
+Here are three ways to talk about going on foot. ходи'ть, идти', пойти'.
 ### ходи'ть: round trips, habits, no single direction
 Де'ти хо'дят в шко'лу. || The children go to school (regularly).
 Де'ти хо'дят по па'рку. || The children are walking around the park.

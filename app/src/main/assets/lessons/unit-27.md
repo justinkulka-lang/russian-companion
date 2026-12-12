@@ -94,7 +94,7 @@ Many transitive imperfectives form this participle from a stem recognizable in t
 ?? The shop is closed. || Магази́н закры́т.
 ?? The book was read. || Кни́га была́ прочи́тана.
 ?? The work is done. || Рабо́та сде́лана.
-?? the bought bread || ку́пленный хлеб
+?? the bread that was bought || ку́пленный хлеб
 ?? my favourite city || мой люби́мый го́род
 
 ## Remember from earlier

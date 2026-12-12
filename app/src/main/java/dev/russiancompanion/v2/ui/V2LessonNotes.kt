@@ -61,7 +61,7 @@ import androidx.compose.ui.unit.dp
 internal sealed interface NoteBlock {
     data class Heading(val level: Int, val text: String) : NoteBlock
     data class Paragraph(val text: String) : NoteBlock
-    data class Bullets(val items: List<String>) : NoteBlock
+    data class Bullets(val items: List<String>, val nested: Boolean = false) : NoteBlock
     data class Table(val rows: List<List<String>>) : NoteBlock
     /** "> Russian || English" lines: a short story or dialogue, read first, English on request. */
     data class Story(val lines: List<Pair<String, String>>) : NoteBlock
@@ -80,16 +80,18 @@ private fun splitPair(text: String): Pair<String, String> {
     return parts[0].trim() to parts.getOrElse(1) { String() }.trim()
 }
 
+private fun isBullet(line: String) = line.trimStart().startsWith("- ")
+
 private fun isMarkedLine(line: String) = line.startsWith("> ") || line.startsWith("!! ") || line.startsWith("?? ")
 
-internal fun lessonNotesPath(unitNumber: Int): String = "lessons/unit-%02d.md".format(unitNumber)
+internal fun lessonNotesPath(unitNumber: Int): String = "lessons/unit-%02d.md".format(java.util.Locale.ROOT, unitNumber)
 
 internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
     val blocks = mutableListOf<NoteBlock>()
-    val lines = markdown.replace("\r\n", "\n").split("\n")
+    val lines = markdown.replace("\r\n", "\n").split("\n").map { it.trimEnd() }
     var i = 0
     while (i < lines.size) {
-        val line = lines[i].trimEnd()
+        val line = lines[i]
         when {
             line.isBlank() -> i++
             line.startsWith('#') -> {
@@ -104,7 +106,7 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
                     if (!cells.all { cell -> cell.isNotEmpty() && cell.all { it == '-' || it == ':' } }) rows += cells
                     i++
                 }
-                blocks += NoteBlock.Table(rows)
+                if (rows.isNotEmpty()) blocks += NoteBlock.Table(rows)
             }
             line.startsWith("> ") || line.startsWith("!! ") -> {
                 val marker = line.substring(0, line.indexOf(' ') + 1)
@@ -120,28 +122,29 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
                 blocks += NoteBlock.Recall(prompt, answer)
                 i++
             }
-            line.contains("||") -> {
+            line.contains("||") && !isBullet(line) -> {
                 val items = mutableListOf<Pair<String, String>>()
                 while (i < lines.size && lines[i].isNotBlank() && lines[i].contains("||") && !lines[i].startsWith('#') &&
-                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i])
+                    !isBullet(lines[i]) && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i])
                 ) {
                     items += splitPair(lines[i].trim())
                     i++
                 }
                 items.chunked(PHRASES_PER_BLOCK).forEach { blocks += NoteBlock.Phrases(it) }
             }
-            line.startsWith("- ") -> {
+            isBullet(line) -> {
                 val items = mutableListOf<String>()
-                while (i < lines.size && lines[i].startsWith("- ")) {
-                    items += lines[i].removePrefix("- ").trim()
+                val indent = line.length - line.trimStart().length
+                while (i < lines.size && isBullet(lines[i]) && lines[i].indexOf('-') == indent) {
+                    items += lines[i].trimStart().removePrefix("- ").trim()
                     i++
                 }
-                blocks += NoteBlock.Bullets(items)
+                blocks += NoteBlock.Bullets(items, nested = indent > 0)
             }
             else -> {
                 val text = StringBuilder()
                 while (i < lines.size && lines[i].isNotBlank() && !lines[i].startsWith('#') &&
-                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i]) &&
+                    !isBullet(lines[i]) && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i]) &&
                     !(text.isNotEmpty() && lines[i].contains("||"))
                 ) {
                     if (text.isNotEmpty()) text.append(' ')
@@ -160,7 +163,7 @@ private val BOLD_MARK = String(charArrayOf('*', '*'))
 /** One screen of a lesson: the heading it starts with (if any) and its blocks. */
 internal data class NotePage(val title: String, val blocks: List<NoteBlock>)
 
-private fun NoteBlock.textLength(): Int = when (this) {
+internal fun NoteBlock.textLength(): Int = when (this) {
     is NoteBlock.Heading -> text.length
     is NoteBlock.Paragraph -> text.length
     is NoteBlock.Bullets -> items.sumOf { it.length }
@@ -225,7 +228,7 @@ private fun splitLongPage(page: NotePage, maxChars: Int): List<NotePage> {
     return out
 }
 
-private fun isCyrillic(c: Char) = c.code in 0x0400..0x052F || c == '\u0301'
+private fun isCyrillic(c: Char) = Character.UnicodeBlock.of(c) == Character.UnicodeBlock.CYRILLIC || c == '\u0301'
 
 /** Design refresh (12/12/2026): Russian runs are set in the serif reading face, a little larger than the English. */
 private fun AnnotatedString.Builder.appendWithRussian(text: String) {
@@ -235,7 +238,7 @@ private fun AnnotatedString.Builder.appendWithRussian(text: String) {
             var j = i
             // A run of Russian keeps its spaces, hyphens and stress marks together.
             while (j < text.length && (isCyrillic(text[j]) || ((text[j] == ' ' || text[j] == '-') && j + 1 < text.length && isCyrillic(text[j + 1])))) j++
-            withStyle(SpanStyle(fontFamily = RussianReadingFont, fontSize = 1.08.em)) { append(text.substring(i, j)) }
+            withStyle(russianSpeechStyle.copy(fontSize = 1.08.em)) { append(text.substring(i, j)) }
             i = j
         } else {
             var j = i
@@ -268,10 +271,10 @@ internal fun cellHeadword(cell: String): String =
         java.text.Normalizer.Form.NFC,
     )
 
-internal fun fastLessonPath(fastNumber: Int): String = "fast/fast-%02d.md".format(fastNumber)
+internal fun fastLessonPath(fastNumber: Int): String = "fast/fast-%02d.md".format(java.util.Locale.ROOT, fastNumber)
 
 internal fun readFastLesson(context: android.content.Context, fastNumber: Int): List<NoteBlock>? = try {
-    context.assets.open(fastLessonPath(fastNumber)).bufferedReader(Charsets.UTF_8).use { parseLessonNotes(it.readText()) }
+    if (fastNumber !in FastLessons.titles) null else context.assets.open(fastLessonPath(fastNumber)).bufferedReader(Charsets.UTF_8).use { parseLessonNotes(it.readText()) }
 } catch (_: java.io.IOException) {
     null
 }
@@ -423,13 +426,13 @@ private fun tappableRussian(text: String, clips: Map<String, String>, linkColor:
                 withLink(
                     LinkAnnotation.Clickable(
                         tag = path,
-                        styles = TextLinkStyles(SpanStyle(fontFamily = RussianReadingFont, color = linkColor,
+                        styles = TextLinkStyles(russianSpeechStyle.copy(color = linkColor,
                             textDecoration = TextDecoration.Underline)),
                         linkInteractionListener = { play(path) },
                     ),
-                ) { append(match.value) }
+                ) { withStyle(russianSpeechStyle) { append(match.value) } }
             } else {
-                withStyle(style) { append(match.value) }
+                withStyle(russianSpeechStyle) { append(match.value) }
             }
             last = match.range.last + 1
         }
@@ -537,7 +540,7 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
         is NoteBlock.Phrases -> PhraseList(block.lines, clips, play)
         is NoteBlock.Paragraph -> Text(noteInline(block.text), style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(vertical = 4.dp))
-        is NoteBlock.Bullets -> Column(Modifier.padding(vertical = 4.dp)) {
+        is NoteBlock.Bullets -> Column(Modifier.padding(start = if (block.nested) 18.dp else 0.dp).padding(vertical = 4.dp)) {
             block.items.forEach { item ->
                 Row(Modifier.padding(vertical = 3.dp)) {
                     Text("• ", color = scheme.primary, style = MaterialTheme.typography.bodyLarge,

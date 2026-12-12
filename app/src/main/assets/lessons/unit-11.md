@@ -4,7 +4,7 @@ This lesson covers how to form the past tense, why it changes for gender, the pa
 
 ## Story: What did you do yesterday?
 
-On Sunday morning Nina Petrovna asks Max about his Saturday. Listen for the past tense: the verb ends in -л, -ла, -ло or -ли depending on who did it.
+The following Sunday morning Nina Petrovna asks Max about his Saturday. Listen for the past tense: the verb ends in -л, -ла, -ло or -ли depending on who did it.
 
 > — Макс, что вы де́лали вчера́? || Max, what did you do yesterday?
 > — Вчера́ я гуля́л по го́роду и смотре́л на Во́лгу. || Yesterday I walked around the city and looked at the Volga.
@@ -16,7 +16,7 @@ On Sunday morning Nina Petrovna asks Max about his Saturday. Listen for the past
 
 ## What to notice
 
-The past tense agrees with the speaker's gender, not with a person form: Max says я гуля́л, Nina Petrovna says я занима́лась. Anna is female, so она́ гото́вила. Plural is always -ли: мы игра́ли. Был, была́, бы́ло, бы́ли is the past of "to be". Занима́лась keeps the reflexive -сь after a vowel.
+In the singular, past tense forms agree with the subject’s gender. Max says я гуля́л, Nina Petrovna says я занима́лась. Anna is female, so она́ гото́вила. Plural is always -ли: мы игра́ли. Был, была́, бы́ло, бы́ли is the past of "to be". Занима́лась keeps the reflexive -сь after a vowel.
 
 ## 1. Forming the past tense
 

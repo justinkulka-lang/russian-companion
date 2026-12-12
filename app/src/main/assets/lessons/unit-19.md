@@ -15,7 +15,7 @@ Max and Anna are planning a trip to Rostov the Great. Listen to е́сли with 
 
 ## What to notice
 
-A real condition uses е́сли + the future: е́сли бу́дет пого́да, мы пое́дем. An unreal one uses бы + the past in both halves: е́сли бы была́ маши́на, мы бы пое́хали. Должен, должна́, должны́ (must) agrees with the subject. На́до and сле́дует take the person in the dative: нам на́до, тебе́ сле́дует.
+A possible future condition can use е́сли + the future. Compare е́сли бу́дет хоро́шая пого́да, мы пое́дем (if the weather is good, we’ll go). An unreal one uses бы + the past in both halves: е́сли бы была́ маши́на, мы бы пое́хали. The forms до́лжен, должна́, должно́ and должны́ (must) agree with the subject. На́до and сле́дует take the person in the dative: нам на́до, тебе́ сле́дует.
 
 ## 1. Real conditions: е́сли + future
 

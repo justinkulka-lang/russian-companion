@@ -12,7 +12,7 @@ Max arrives at the flat. Nina Petrovna names things as they walk through. Read t
 
 ## What to notice
 
-Russian has no "is" and no "a" or "the": Э'то ку'хня means "This is the kitchen", though word for word it is "This kitchen". Ку'хня and ко'мната end in -а or -я, so they are feminine. Окно' ends in -о, so it is neuter. Парк ends in a consonant, so it is masculine.
+Russian has no articles and usually leaves out “is” in the present tense. Э'то ку'хня means "This is the kitchen", with э'то pointing to the thing being named. “This kitchen” as a noun phrase would need э'та ку'хня. Ку'хня and ко'мната end in -а or -я, so they are feminine. Окно' ends in -о, so it is neuter. Парк ends in a consonant, so it is masculine.
 
 @@BOTTOM@@
 ## Say it aloud

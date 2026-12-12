@@ -32,6 +32,7 @@ import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.ui.V2SessionScreen
 import dev.russiancompanion.v2.ui.V2PracticeScreen
 import dev.russiancompanion.v2.ui.V2TodayScreen
+import dev.russiancompanion.v2.ui.V2FastAudioScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -82,6 +83,14 @@ class UxBAccessibilityTest {
         }
         compose.onNodeWithTag("v2-continue").assertIsDisplayed()
         compose.onNodeWithText("Reference").assertIsDisplayed()
+        assertTextFits()
+    }
+
+    @Test fun fastTrackNamesAndControlsWrapAt200Percent() {
+        showLarge { V2FastAudioScreen(1, {}) }
+        compose.onNodeWithTag("v2-fast-audio-help").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Play Track 1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Play Supplement 2").performScrollTo().assertIsDisplayed()
         assertTextFits()
     }
 

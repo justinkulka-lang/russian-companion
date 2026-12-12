@@ -51,25 +51,32 @@ internal enum class MockLevel(val title: String, val storeKey: String, val dialo
 
 internal const val MOCK_BASE_QUESTIONS = 45
 
-internal data class DialogueLine(val unit: Int, val russian: String, val english: String)
+internal data class DialogueLine(val unit: Int, val russian: String, val english: String, val fromFast: Boolean = false)
 
-/** Story and say-aloud lines from one lesson or FAST file; a dash that opens a dialogue line is dropped. */
-internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>): List<DialogueLine> = blocks.flatMap { block ->
-    when (block) {
-        is NoteBlock.Story -> block.lines
-        is NoteBlock.Say -> block.lines
-        else -> emptyList()
+/** The reader also uses Story for signs, lists and adverts. Only use dialogue turns from FAST. */
+internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>, fromFast: Boolean = false): List<DialogueLine> =
+    blocks.filterIsInstance<NoteBlock.Story>().flatMap { it.lines }.mapNotNull { (ru, en) ->
+        val speaker = ru.length >= 3 && ru[0].isLetter() && ru[1] == ':' && ru[2].isWhitespace()
+        if (fromFast && !speaker && !ru.startsWith('—')) return@mapNotNull null
+        val text = (if (speaker) ru.drop(2) else ru.removePrefix("—")).trim()
+        if (text.length < 8 || en.isBlank() || text.none { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC }) null
+        else DialogueLine(unit, text, en.trim(), fromFast)
     }
-}.map { (ru, en) -> DialogueLine(unit, ru.removePrefix("—").trim(), en.trim()) }
-    .filter { it.russian.length >= 8 && it.english.isNotBlank() && it.russian.any { c -> Character.UnicodeBlock.of(c) == Character.UnicodeBlock.CYRILLIC } }
 
 internal fun buildDialogueQuestions(lines: List<DialogueLine>, count: Int, random: Random): List<QuizQuestion> {
-    val pool = lines.filter { it.unit in 1..MOCK_LAST_UNIT }.distinctBy { it.russian }
-    val englishCounts = pool.groupingBy { it.english }.eachCount()
-    // A line whose English is shared with another line would have two right answers among the options.
-    val usable = pool.filter { englishCounts[it.english] == 1 }
-    return usable.shuffled(random).take(count).map { line ->
-        val wrong = usable.asSequence().map { it.english }.filter { it != line.english }.distinct().toList().shuffled(random).take(3)
+    if (count == 0) return emptyList()
+    val sentenceEnds = setOf('.', '!', '?')
+    val pool = lines.filter { it.unit in 1..MOCK_LAST_UNIT && it.russian.lastOrNull() in sentenceEnds && '/' !in it.russian }
+        .groupBy { it.russian }
+        .values.mapNotNull { matches -> matches.first().takeIf { line -> matches.all { it.english == line.english } } }
+    val englishCounts = pool.groupingBy { it.english.lowercase().trimEnd('.', '?', '!') }.eachCount()
+    val usable = pool.filter { englishCounts[it.english.lowercase().trimEnd('.', '?', '!')] == 1 }
+    if (usable.size < 4) return emptyList()
+    val shuffled = usable.shuffled(random)
+    // Include both sources when available, even on a draw that would otherwise contain just one.
+    val selected = (shuffled.distinctBy { it.fromFast } + shuffled).distinct().take(count).shuffled(random)
+    return selected.map { line ->
+        val wrong = usable.map { it.english }.filter { it != line.english }.shuffled(random).take(3)
         QuizQuestion(QuizPart.DIALOGUE, line.unit, (wrong + line.english).shuffled(random), line.english, russian = line.russian)
     }
 }
@@ -328,7 +335,7 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             (1..MOCK_LAST_UNIT).flatMap { unit -> readLessonNotes(context, unit)?.let { dialogueLines(unit, it) }.orEmpty() } +
                 FastLessons.titles.keys.flatMap { fast ->
                     val unit = FastLessons.firstUnit(fast) ?: return@flatMap emptyList<DialogueLine>()
-                    readFastLesson(context, fast)?.let { dialogueLines(unit, it) }.orEmpty()
+                    readFastLesson(context, fast)?.let { dialogueLines(unit, it, fromFast = true) }.orEmpty()
                 }
         }
     }
@@ -344,6 +351,11 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     V2Scaffold(title = "${level.title} test", tab = null, onTab = {}, onBack = onBack) {
         val finished = score
         if (running == null) {
+            // A restored attempt owns its level and answers while the assets reload.
+            if (seed != null) {
+                Text("Loading words, recordings and dialogues")
+                return@V2Scaffold
+            }
             MockLevel.entries.forEach { option ->
                 val mark = if (option == level) "●  " else ""
                 V2SecondaryButton(mark + option.title, { levelName = option.name }, tag = "v2-mock-level-${option.name}")

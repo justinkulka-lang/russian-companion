@@ -1,5 +1,5 @@
 # FAST 10 · В гости'нице (At the hotel)
-Source: FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 At the hotel".
+Source: FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 In a hotel".
 
 ## Hotel services
 по'чта || post office
@@ -106,6 +106,7 @@ Model: Во вто'рник я е'ду в Санкт-Петербу'рг.
 > — Нет, э'то не пра'вильно. Для меня' заброни'рован но'мер на одного'. || No, that's not right. I reserved a single.
 > — Ах, да. Прости'те, я оши'блась. Соверше'нно пра'вильно. Но'мер на одного', на пя'том этаже'. Ско'лько вы у нас пробу'дете? || Oh yes. Sorry, my mistake. Quite right. A single on the fifth floor. How long will you stay?
 > — Тро'е су'ток. || Three nights.
+
 > — Прошу' вас запо'лнить э'ту анке'ту. И, пожа'луйста, оста'вьте ваш па'спорт для регистра'ции. За'втра у'тром вы мо'жете его' получи'ть обра'тно. || Please fill out this form. And leave your passport for registration. You can pick it up tomorrow morning.
 > — Где? Тут? || Where? Here?
 > — Нет, в па'спортном столе' на тре'тьем этаже'. Прости'те, вы забы'ли расписа'ться. || No, at the passport desk on the third floor. Excuse me, you forgot to sign.
@@ -384,7 +385,7 @@ Minutes, the easy way (24-hour clock):
 You'll also hear the traditional way:
 В полови'не пя'того утра'. || At 4:30 a.m. ("half of the fifth")
 Без пятна'дцати де'сять утра'. || At 9:45 a.m. ("ten less fifteen")
-В де'сять мину'т второ'го. || At 1:10 p.m. ("ten minutes of the second hour")
+В де'сять мину'т второ'го дня. || At 1:10 p.m. ("ten minutes of the second hour")
 В полови'не шесто'го ве'чера. || At 5:30 p.m.
 ?? At 8 a.m. || В во'семь часо'в утра'.
 ?? At 3 p.m. || В три часа' дня.
@@ -402,7 +403,7 @@ You'll also hear the traditional way:
 ?? У них не бу'дет свобо'дного вре'мени. || They won't have any free time.
 
 ## Collective numbers: дво'е, тро'е, че'тверо
-Used with су'тки, де'ти and plural-only nouns, always followed by the genitive plural.
+These forms are used with де'ти and plural-only nouns such as су'тки. In the nominative, the counted noun takes the genitive plural.
 одни' су'тки, дво'е су'ток, тро'е су'ток, че'тверо су'ток, пя'теро су'ток || 1, 2, 3, 4, 5 days (24-hour periods)
 дво'е дете'й, тро'е дете'й, че'тверо дете'й || 2, 3, 4 children (but оди'н ребёнок, оди'н сын, одна' дочь)
 Мне ну'жен но'мер на дво'е су'ток. || I need a room for two nights.

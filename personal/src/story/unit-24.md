@@ -11,7 +11,7 @@ Max goes to a meeting at the office, but no one is there. Listen to negation: н
 
 ## What to notice
 
-Russian stacks negatives: никто' ничего' не сказа'л (literally "nobody nothing not said"). Every ни- word still needs не before the verb. Absence uses нет + genitive: никого' нет. Не'кому (there is no one to) is a не'- word with the stress on не'.
+Russian stacks negatives: никто' ничего' не сказа'л (literally "nobody nothing not said"). With an ordinary verb, these negative words go with не. With нет, the negative meaning is already there. Absence uses нет + genitive: никого' нет. Не'кому (there is no one to) is a не'- word with the stress on не'.
 
 @@BOTTOM@@
 ## Say it aloud

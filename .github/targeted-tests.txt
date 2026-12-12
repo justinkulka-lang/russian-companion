@@ -4,3 +4,9 @@ dev.russiancompanion.v2.FastAudioTracksTest
 *UiStringLintTest
 dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
 dev.russiancompanion.acceptance.AcceptanceBoundaryTest
+dev.russiancompanion.v2.ui.CompanionAuditTest
+dev.russiancompanion.v2.ui.CompanionPersistenceTest
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.ui.A2PracticeTestTest
+dev.russiancompanion.v2.UxBAccessibilityTest
+*V2PackLoaderPinTest

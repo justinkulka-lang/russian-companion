@@ -51,7 +51,7 @@ Source: FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; alb
 Новосиби'рск в Сиби'ри. || Novosibirsk is in Siberia.
 Владивосто'к на Да'льнем Восто'ке. || Vladivostok is in the Far East.
 
-## Renamed cities (after 1991)
+## Cities whose earlier names were restored in 1990–91
 Санкт-Петербу'рг (was Ленингра'д) || St Petersburg (was Leningrad)
 Ни'жний Но'вгород (was Го'рький) || Nizhny Novgorod (was Gorky)
 Екатеринбу'рг (was Свердло'вск) || Yekaterinburg (was Sverdlovsk)
@@ -122,21 +122,21 @@ Pattern: replace the noun with он, она', оно'.
 Ми'нск — столи'ца Белору'ссии. В Белору'ссии живу'т белору'сы. || Minsk is the capital of Belarus. Belarusians live there.
 Тбили'си — столи'ца Гру'зии. В Гру'зии живу'т грузи'ны. || Tbilisi is the capital of Georgia. Georgians live there.
 Ерева'н — столи'ца Арме'нии. В Арме'нии живу'т армя'не. || Yerevan is the capital of Armenia. Armenians live there.
-Баку' — столи'ца Азербайджа'на. В Азербайджа'не живу'т азербайджа'нцы. || Baku is the capital of Azerbaijan.
-Ташке'нт — столи'ца Узбекиста'на. В Узбекиста'не живу'т узбе'ки. || Tashkent is the capital of Uzbekistan.
+Баку' — столи'ца Азербайджа'на. В Азербайджа'не живу'т азербайджа'нцы. || Baku is the capital of Azerbaijan. Azerbaijanis live in Azerbaijan.
+Ташке'нт — столи'ца Узбекиста'на. В Узбекиста'не живу'т узбе'ки. || Tashkent is the capital of Uzbekistan. Uzbeks live in Uzbekistan.
 
-## Drill: do they live there? (Упражне'ние 17)
-Pattern: Таджи'ки живу'т в Таджикиста'не? → Да, они' живу'т в Таджикиста'не. / Эсто'нцы живу'т в Ла'твии? → Нет, они' живу'т в Эсто'нии.
+## Drill: match the nationality to the country (Упражне'ние 17)
+Pattern: Таджи'ки живу'т в Таджикиста'не? → Да, они' живу'т в Таджикиста'не. / Где живу'т эсто'нцы? → В Эсто'нии.
 ?? Ру'сские живу'т в Росси'и? || Да, они' живу'т в Росси'и.
 ?? Грузи'ны живу'т в Гру'зии? || Да, они' живу'т в Гру'зии.
-?? Узбе'ки живу'т в Ла'твии? || Нет, они' живу'т в Узбекиста'не.
-?? Азербайджа'нцы живу'т в Литве'? || Нет, они' живу'т в Азербайджа'не.
+?? Где живу'т узбе'ки? (Узбекиста'н) || В Узбекиста'не.
+?? Где живу'т азербайджа'нцы? (Азербайджа'н) || В Азербайджа'не.
 
 ## True or false? (Упражне'ние 20)
 пра'вильно || true, correct
 непра'вильно || false, wrong
 ?? В Узбекиста'не живу'т узбе'ки. || Пра'вильно.
-?? Ру'сские живу'т в Азербайджа'не. || Непра'вильно: ру'сские живу'т в Росси'и.
+?? Баку' — столи'ца Росси'и. || Непра'вильно. Баку' — столи'ца Азербайджа'на.
 ?? Латыши' живу'т в Ла'твии. || Пра'вильно.
 
 ## Покажи'те... (Упражне'ния 18-19)

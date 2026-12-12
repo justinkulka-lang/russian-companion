@@ -1,5 +1,5 @@
 # FAST 8 · В рестора́не (At the restaurant)
-Source: FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 At the restaurant".
+Source: FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant".
 
 ## Going out to eat
 For many Russians a night out in a restaurant is an event, and there's no reason to rush. If you are in a hurry, tell the официа́нт (waiter) or официа́нтка (waitress) ahead of time. Reservations are a good idea.
@@ -51,7 +51,7 @@ For many Russians a night out in a restaurant is an event, and there's no reason
 масли́ны || olives
 
 ## Salads
-A plain сала́т is usually potato salad unless the menu says otherwise.
+Сала́т means salad. Ask what is in it, as ingredients vary.
 зелёный сала́т || green salad
 сала́т из огурцо́в || cucumber salad
 сала́т из лу́ка || spring onion salad
@@ -59,7 +59,7 @@ A plain сала́т is usually potato salad unless the menu says otherwise.
 сала́т из реди́ски || radish salad
 
 ## Soup: the first course (пе́рвое)
-Soup is an important part of the midday meal, often with sour cream, dill or spring onions, and sometimes пирожки́ (meat pies) or ка́ша (buckwheat).
+Soup is an important part of the midday meal, often with sour cream, dill or spring onions, and sometimes пирожки́ (meat pies) or ка́ша (porridge, often buckwheat).
 борщ || borscht: beef stock, beets, onions, cabbage, potatoes, carrots; served with sour cream
 щи || shchi: cabbage soup without beets (Russian; borscht is Ukrainian)
 мясны́е щи, вегетариа́нские щи || meat shchi, vegetarian shchi
@@ -99,19 +99,19 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 соси́ски || frankfurters
 поджа́рка || roast meat with potatoes
 азу́ || spicy stew
-### Meatless dishes
+### Pancakes, pastries, eggs and dairy dishes
 блины́ || Russian pancakes, with caviar, herring, butter, sour cream or jam
 бли́нчики || crepes filled with farmer's cheese, meat or jam
 пирожки́ || pastries filled with meat, cabbage, egg or rice
 сы́рники || fried farmer's-cheese patties
 ола́дьи || fritters
 макаро́ны, лапша́ || pasta, egg noodles
-омле́т, я́ичница || omelet, fried or scrambled eggs
+омле́т, яи́чница || omelet, fried or scrambled eggs
 творо́г, смета́на || farmer's cheese, sour cream
 
 ## Dessert (сла́дкое)
 пиро́жное, торт || pastry, layer cake
-моро́женое сли́вочное, шокола́дное || vanilla ice cream, chocolate ice cream
+моро́женое сли́вочное, шокола́дное || cream-based ice cream, chocolate ice cream
 бли́нчики с варе́ньем || crepes with jam
 све́жие фру́кты, компо́т, конфе́ты || fresh fruit, stewed fruit, candy
 ?? chocolate ice cream || шокола́дное моро́женое
@@ -231,7 +231,7 @@ Model: Принеси́те мне, пожа́луйста, я́блочный �
 > — Вме́сте, пожа́луйста. || Together, please.
 > — Вот ваш счёт. || Here's your bill.
 > — Пожа́луйста, получи́те. Сда́чи не на́до. || Here you are. Keep the change.
-Note: a service charge is often included, but people still tip about 15%: leave it on the table or say Сда́чи не на́до. You pay your server, not at the door.
+In this course scenario, check the bill for service. Tipping varies. To leave the change, say Сда́чи не на́до. Here you pay your server.
 ?? Bring the check, please. || Принеси́те, пожа́луйста, счёт.
 ?? Separate checks, please. || Отде́льно, пожа́луйста.
 ?? Keep the change. || Сда́чи не на́до.
@@ -295,7 +295,7 @@ Model: У меня́ нет стака́на. Принеси́те стака́�
 сто́лик в ти́хом ме́сте || a table in a quiet spot
 
 ## The imperative: asking someone to do something
-In Russian, пожа́луйста alone doesn't turn a command into a request; aspect does that (more later). To build the imperative, start from the они́ form and drop the ending:
+Aspect, intonation, context and the word пожа́луйста all help shape how a request sounds. To build the imperative, start from the они́ form and drop the ending:
 принесу́т → принес- || they will bring
 пока́жут → покаж- || they will show
 ска́жут → скаж- || they will say

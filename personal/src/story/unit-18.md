@@ -11,7 +11,7 @@ Max is back from a trip to Moscow. Kolya wants to know which city is better. Lis
 
 ## What to notice
 
-Most comparatives end in -ее: интере'снее, споко'йнее. Some are irregular: лу'чше (better), ху'же (worse), бо'льше (bigger), доро'же (more expensive). "Than" is чем, or the genitive with no word at all: Москва' бо'льше Яросла'вля. The superlative uses са'мый: са'мое краси'вое ме'сто. Кото'рый (which, that) agrees with the noun in gender: ме'сто, кото'рое.
+Most comparatives end in -ее: интере'снее, споко'йнее. Some are irregular: лу'чше (better), ху'же (worse), бо'льше (bigger), доро'же (more expensive). "Than" is чем, or the genitive with no word at all: Москва' бо'льше Яросла'вля. The superlative uses са'мый: са'мое краси'вое ме'сто. Кото'рый (which, that) agrees with its noun in gender and number. Its case depends on its job in the relative clause. Here the neuter form is accusative (what you saw) — ме'сто, кото'рое.
 
 @@BOTTOM@@
 ## Say it aloud

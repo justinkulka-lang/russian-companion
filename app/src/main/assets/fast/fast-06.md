@@ -30,7 +30,7 @@ Source: FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where 
 > — Я жил в Нью-Йо́рке. || I lived in New York.
 > — Вы жи́ли в до́ме и́ли в кварти́ре? || Did you live in a house or an apartment?
 > — Я жил в кварти́ре. || I lived in an apartment.
-Note: the past tense agrees with the speaker: a man says я жил, перее́хал; a woman says я жила́, перее́хала.
+Note: when the subject is я, the past tense agrees with the speaker’s gender. a man says я жил, перее́хал; a woman says я жила́, перее́хала.
 
 ## Drill: choose the answer (Упражне́ние 1)
 ?? Где ва́ша но́вая кварти́ра? || Недалеко́ от ста́нции метро́ «Проспе́кт Ми́ра».
@@ -144,7 +144,7 @@ Model: Э́то мой знако́мый Ива́н. Он живёт в Мос�
 Я бу́ду рабо́тать. || I will work / will be working / am going to work.
 
 ## Past tense
-Drop -ть from the infinitive and add -л, -ла, -ло, -ли to match the subject's gender or number.
+For many regular verbs, drop -ть from the infinitive and add -л, -ла, -ло, -ли to match the subject's gender or number.
 я, ты, он рабо́тал || I, you, he worked (male speaker)
 я, ты, она́ рабо́тала || I, you, she worked (female speaker)
 оно́ рабо́тало || it worked
