@@ -2,6 +2,21 @@
 
 This lesson covers the parts of a Russian name, the short and affectionate forms of first names, how to address people, and the phrases for requests, thanks, and apologies.
 
+## Story: Names and nicknames
+
+Max is confused that Kolya has so many names. Nina Petrovna explains. Listen to the full name, patronymic and affectionate short forms.
+
+> — Ни́на Петро́вна, почему́ вы называ́ете Ко́лю «Ко́ленька», а учи́тель — «Никола́й»? || Nina Petrovna, why do you call Kolya "Kolenka", and his teacher calls him "Nikolai"?
+> — Никола́й — по́лное и́мя. Ко́ля — коро́ткое. А Ко́ленька — ла́сковое. || Nikolai is the full name. Kolya is the short one. And Kolenka is the affectionate one.
+> — А как его́ о́тчество? || And what is his patronymic?
+> — Никола́й Серге́евич. Его́ па́пу зову́т Серге́й. || Nikolai Sergeyevich. His father is called Sergei.
+> — А как мне называ́ть вас? || And what should I call you?
+> — Как всегда́: Ни́на Петро́вна. Так ве́жливо. || As always: Nina Petrovna. That's polite.
+
+## What to notice
+
+A Russian name has three parts: и́мя, о́тчество and фами́лия. The patronymic comes from the father's name: Серге́й gives Серге́евич (son) and Серге́евна (daughter). To an older person or someone you don't know well, use the first name and patronymic with вы. Short and affectionate forms (Ко́ля, Ко́ленька) are for family and friends.
+
 ## 1. The three parts of a name
 
 | Part | Example (man) | Example (woman) |
@@ -81,6 +96,29 @@ Diminutive suffixes can suggest small size or affection: дом → до́мик
 | Прости́те. / Прости́. | sorry (a bit stronger) |
 | Прошу́ проще́ния. | I beg your pardon (formal) |
 | Ничего́. | It's nothing; that's fine (reply) |
+
+## Say it aloud
+
+!! Как вас зову́т? — Меня́ зову́т Ни́на Петро́вна. || What's your name? My name is Nina Petrovna.
+!! Как ва́ше о́тчество? || What is your patronymic?
+!! Прости́те, пожа́луйста. || Excuse me, please.
+!! Бу́дьте добры́, переда́йте соль. || Would you be so kind as to pass the salt.
+
+## Build it
+
+?? What is your name? (вы) || Как вас зову́т?
+?? His name is Sergei. || Его́ зову́т Серге́й.
+?? daughter of Ivan (patronymic) || Ива́новна
+?? son of Pyotr (patronymic) || Петро́вич
+?? Thank you very much. || Большо́е спаси́бо.
+?? You're welcome. || Пожа́луйста.
+
+## Remember from earlier
+
+?? Nobody knows. || Никто́ не зна́ет.
+?? I don't know anything. || Я ничего́ не зна́ю.
+?? There's no one here. || Здесь никого́ нет.
+?? I'll be back in a week. || Я верну́сь че́рез неде́лю.
 
 ## Quick self-test
 

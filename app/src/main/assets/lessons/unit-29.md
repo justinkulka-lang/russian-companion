@@ -2,6 +2,20 @@
 
 This lesson covers the active participles, short-form adjectives, how written Russian differs from spoken Russian, and where commas go around participle phrases.
 
+## Story: The news
+
+Nina Petrovna reads a news report aloud. Listen to active participles, short adjectives and bookish style.
+
+> — «Учёные, рабо́тающие в Яросла́вском университе́те, откры́ли но́вый ме́тод.» || "Scientists working at Yaroslavl University have discovered a new method."
+> — Что за ме́тод? || What kind of method?
+> — Не зна́ю, тут не напи́сано. «Студе́нты, принима́вшие уча́стие в рабо́те, получи́ли пре́мию.» || I don't know, it doesn't say. "The students who took part in the work received a prize."
+> — Ко́ля то́же там у́чится! || Kolya studies there too!
+> — Он, наве́рное, не был в э́той гру́ппе. Ко́ля, ты гото́в? У́жин гото́в! || He probably wasn't in that group. Kolya, are you ready? Dinner is ready!
+
+## What to notice
+
+Active participles describe the doer: рабо́тающие (who are working) from -ущ/-ющ/-ащ/-ящ, принима́вшие (who took part) from -вш. Commas surround a participle phrase that follows its noun. In speech people say кото́рые рабо́тают instead. Short adjectives such as гото́в, прав, за́нят work as the predicate: Ко́ля гото́в, у́жин гото́в.
+
 ## 1. Active participles
 
 ### Present active: "who is doing"
@@ -80,6 +94,29 @@ Recognise these differences in register. Some participles also occur in ordinary
 - A participial phrase **after** its noun is usually set off by commas: Студе́нт, чита́ющий кни́гу, сиди́т у окна́.
 - A participial phrase **before** its noun usually has no comma. A causal or concessive reading can require one.
 - A verbal-adverb phrase normally takes commas (Unit 28).
+
+## Say it aloud
+
+!! Челове́к, сидя́щий там, мой брат. || The man sitting there is my brother.
+!! Де́вушка, чита́вшая кни́гу, ушла́. || The girl who was reading the book left.
+!! Я гото́в. Она́ гото́ва. || I'm ready. She's ready.
+!! Вы пра́вы. || You are right.
+
+## Build it
+
+?? the man working here || челове́к, рабо́тающий здесь
+?? the student who read the letter || студе́нт, прочита́вший письмо́
+?? I'm busy. (male) || Я за́нят.
+?? She's busy. || Она́ занята́.
+?? He is right. || Он прав.
+?? We're ready. || Мы гото́вы.
+
+## Remember from earlier
+
+?? while reading || чита́я
+?? having returned home || верну́вшись домо́й
+?? The door is open. || Дверь откры́та.
+?? Do you want anything? (ты) || Ты что́-нибудь хо́чешь?
 
 ## Quick self-test
 

@@ -2,6 +2,20 @@
 
 This lesson covers participles, the verb-adjectives that mean "written", "being read", and so on. It focuses on the past passive participle, which you'll meet most often, and on its stress.
 
+## Story: The museum guide
+
+Max takes a guided tour of a church in Yaroslavl. Guides speak in a bookish style full of participles. Listen to the passive forms: "built", "painted", "loved".
+
+> — Э́та це́рковь была́ постро́ена в семна́дцатом ве́ке. || This church was built in the seventeenth century.
+> — А фре́ски? || And the frescoes?
+> — Фре́ски бы́ли напи́саны по́зже. Они́ хорошо́ сохранены́. || The frescoes were painted later. They are well preserved.
+> — Музе́й сейча́с откры́т? || Is the museum open now?
+> — Да, откры́т до шести́. Э́то люби́мое ме́сто тури́стов. || Yes, it's open until six. It's a favourite place of tourists.
+
+## What to notice
+
+The past passive participle means "done to": постро́ен (built), напи́сан (written, painted), откры́т (open, opened). Its short forms agree with the subject: це́рковь постро́ена, фре́ски напи́саны. With был, была́ it describes the past. Люби́мый (loved, favourite) is a present passive participle that is now an ordinary adjective.
+
 ## 1. What a participle is
 
 A participle is an adjective made from a verb. It describes a noun by an action:
@@ -66,6 +80,29 @@ The doer is in the **instrumental**: Письмо́ напи́сано бра́�
 ## 4. The present passive participle
 
 Many transitive imperfectives form this participle from a stem recognizable in the мы form: чита́ем → чита́емый, люби́м → люби́мый. There are also forms such as ведо́мый. Learn the form with the verb.
+
+## Say it aloud
+
+!! Магази́н закры́т. || The shop is closed.
+!! Письмо́ уже́ напи́сано. || The letter has already been written.
+!! Дом был постро́ен в про́шлом году́. || The house was built last year.
+!! Э́то моя́ люби́мая кни́га. || This is my favourite book.
+
+## Build it
+
+?? The door is open. || Дверь откры́та.
+?? The shop is closed. || Магази́н закры́т.
+?? The book was read. || Кни́га была́ прочи́тана.
+?? The work is done. || Рабо́та сде́лана.
+?? the bought bread || ку́пленный хлеб
+?? my favourite city || мой люби́мый го́род
+
+## Remember from earlier
+
+?? Someone called. || Кто́-то звони́л.
+?? Did anyone call? || Кто́-нибудь звони́л?
+?? Dear friends! || Дороги́е друзья́!
+?? I waited an hour and a half. || Я ждал полтора́ часа́.
 
 ## Quick self-test
 
