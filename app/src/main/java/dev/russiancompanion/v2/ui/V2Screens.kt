@@ -268,11 +268,11 @@ internal fun V2TodayScreen(
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
     val context = androidx.compose.ui.platform.LocalContext.current
-    val plan = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
+    val inputs = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
         val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
         val words = wordsInScope(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber, learner.currentUnitNumber)
         val counts = wordCounts(words, WordProgressStore(context).all(), java.time.LocalDate.now().toEpochDay())
-        studyPlan(StudyInputs(
+        StudyInputs(
             unitNumber = learner.currentUnitNumber,
             lessonRead = learner.currentUnitNumber in LessonReadStore(context).read(),
             hasLesson = learner.currentUnitNumber in 1..30,
@@ -282,8 +282,9 @@ internal fun V2TodayScreen(
             unitWorkTitle = target.title.takeUnless { target.unavailable },
             unitWorkReason = target.reason,
             openMistakeTopics = mistakeLog(pack, learner).count { !it.fixedSince },
-        ))
+        )
     }
+    val plan = remember(inputs) { inputs?.let(::studyPlan) }
     val checklist = rememberGoverned(pack, learner, label = "today-checklist", refreshKey = minute) {
         unit?.let { current ->
             val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
@@ -335,6 +336,20 @@ internal fun V2TodayScreen(
             modifier = Modifier.semantics { heading(); testTag = "v2-today-unit" },
         )
         V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
+        Spacer(Modifier.height(12.dp))
+        val sessionCount = unit?.sessions?.size ?: 0
+        V2UnitProgressBar(recorded, sessionCount)
+        if (inputs != null) {
+            Spacer(Modifier.height(12.dp))
+            V2StatRow(
+                listOf(
+                    V2Stat("Words due", inputs.wordsDue),
+                    V2Stat("New words", inputs.wordsNew),
+                    V2Stat("Reviews due", inputs.dueReviews),
+                    V2Stat("Mistakes to fix", inputs.openMistakeTopics),
+                ),
+            )
+        }
         Spacer(Modifier.height(12.dp))
         if (target.unavailable) {
             V2LearnerText(target.title, style = MaterialTheme.typography.titleMedium)
@@ -666,6 +681,7 @@ internal fun V2SessionScreen(
     ) {
         V2LearnerText(step.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-step-title" })
         V2Status(stepStatus(index, session.steps.size, step.kind))
+        V2ProgressLine(index + 1, session.steps.size, Modifier.padding(bottom = 8.dp))
             V2LearnerText(step.body)
             if (requiredItemIds.any { selectedAnswer(step.id, it) == null }) {
                 V2Status(if (requiredItemIds.size == step.itemIds.size) {

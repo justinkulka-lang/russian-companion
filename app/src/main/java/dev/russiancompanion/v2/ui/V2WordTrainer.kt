@@ -318,6 +318,7 @@ private fun V2WordSession(
             return@V2Scaffold
         }
         V2Status("Card ${index + 1} of ${queue.size}")
+        V2ProgressLine(index + 1, queue.size, Modifier.padding(bottom = 8.dp))
         LaunchedEffect(card, index) {
             if (card.kind == WordCardKind.MEET || card.kind == WordCardKind.LISTEN) play(card.word)
         }

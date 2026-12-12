@@ -50,6 +50,7 @@ v2/ui/V2Chrome.kt	v2-unit-row-$number	Compose test tag (Modifier.testTag / tag p
 v2/ui/V2Chrome.kt	v2-letter-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-letter-board	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-print-pair-grid	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Chrome.kt	v2-today-stats	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Chrome.kt	v2-confusable-$cyrillic	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2CumulativeReviewScreen.kt	cumulative-review	record, route, schema or rule identifier; not shown
 v2/ui/V2CumulativeReviewScreen.kt	eligibility-preview	record, route, schema or rule identifier; not shown
