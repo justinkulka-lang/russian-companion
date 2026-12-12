@@ -37,7 +37,21 @@ android {
     }
 
     buildTypes {
+        // Phone builds from GitHub can pass -PphoneOptimized=true for a faster APK: R8-optimized and not debuggable,
+        // so ART compiles the bundled Compose baseline profiles. It still uses debug signing and still opens the
+        // development units (BuildConfig.DEVELOPMENT_UNITS), so it is a personal phone build, never a public release.
+        // Without the property (CI, tests, lint) the debug build is unchanged.
+        debug {
+            val phoneOptimized = providers.gradleProperty("phoneOptimized").orNull == "true"
+            buildConfigField("boolean", "DEVELOPMENT_UNITS", phoneOptimized.toString())
+            if (phoneOptimized) {
+                isDebuggable = false
+                isMinifyEnabled = true
+                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "src/main/proguard-rules.pro")
+            }
+        }
         release {
+            buildConfigField("boolean", "DEVELOPMENT_UNITS", "false")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "src/main/proguard-rules.pro")
