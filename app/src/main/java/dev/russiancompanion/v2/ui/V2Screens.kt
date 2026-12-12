@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FilterChip
@@ -778,8 +779,16 @@ internal fun V2SessionScreen(
             }
         }
         Spacer(Modifier.height(12.dp))
-        V2SecondaryButton("Bookmark this step", { onBookmark(step.id, "STEP") })
         val note = noteDrafts[step.id].orEmpty()
+        // Owner feedback 12/12/2026 ("too much crammed into every page"): bookmark, note and tutor tools sit behind one
+        // button, open by default only while a note draft exists.
+        var toolsOpen by rememberSaveable(step.id) { mutableStateOf(note.isNotBlank()) }
+        TextButton(
+            onClick = { toolsOpen = !toolsOpen },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { testTag = "v2-step-tools" },
+        ) { Text(if (toolsOpen) "Hide notes and bookmarks" else "Notes, bookmark and tutor") }
+        if (toolsOpen) androidx.compose.foundation.layout.Column(Modifier.semantics { testTag = "v2-step-tools-panel" }) {
+        V2SecondaryButton("Bookmark this step", { onBookmark(step.id, "STEP") })
         OutlinedTextField(
             value = note,
             onValueChange = { onNoteDraft(step.id, it) },
@@ -800,6 +809,7 @@ internal fun V2SessionScreen(
             enabled = "tutor:${step.id}" !in pendingKeys,
             tag = "v2-tutor",
         )
+        }
         learner.notes.filter { it.targetId == step.id }.forEach { saved ->
             Text(
                 "Saved note: ${saved.text}",

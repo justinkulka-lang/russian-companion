@@ -203,6 +203,7 @@ class HostActivityRecreationTest {
         val index = located.first.steps.indexOfFirst { it.id == "u1-st-confusable-rest" }
         openSeededStep(located.second.id, index, located.first.id)
         val item = pack.item(located.second.itemIds[0])!!
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("lifecycle draft")
         choose(compose, item, wrong = true)
         awaitText(compose, "Saved")
@@ -224,6 +225,7 @@ class HostActivityRecreationTest {
         val first = session.steps[0]
         val second = session.steps[1]
         openSeededStep(first.id, 0, session.id)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("pending draft")
         awaitNotSaving(compose)
         val stepEntered = CountDownLatch(1)

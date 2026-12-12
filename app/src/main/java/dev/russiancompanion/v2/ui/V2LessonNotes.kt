@@ -1,6 +1,24 @@
 package dev.russiancompanion.v2.ui
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -45,7 +63,20 @@ internal sealed interface NoteBlock {
     data class Paragraph(val text: String) : NoteBlock
     data class Bullets(val items: List<String>) : NoteBlock
     data class Table(val rows: List<List<String>>) : NoteBlock
+    /** "> Russian || English" lines: a short story or dialogue, read first, English on request. */
+    data class Story(val lines: List<Pair<String, String>>) : NoteBlock
+    /** "!! Russian || English" lines: say these aloud. */
+    data class Say(val lines: List<Pair<String, String>>) : NoteBlock
+    /** "?? prompt || answer": try it, then reveal. */
+    data class Recall(val prompt: String, val answer: String) : NoteBlock
 }
+
+private fun splitPair(text: String): Pair<String, String> {
+    val parts = text.split("||", limit = 2)
+    return parts[0].trim() to parts.getOrElse(1) { String() }.trim()
+}
+
+private fun isMarkedLine(line: String) = line.startsWith("> ") || line.startsWith("!! ") || line.startsWith("?? ")
 
 internal fun lessonNotesPath(unitNumber: Int): String = "lessons/unit-%02d.md".format(unitNumber)
 
@@ -71,6 +102,20 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
                 }
                 blocks += NoteBlock.Table(rows)
             }
+            line.startsWith("> ") || line.startsWith("!! ") -> {
+                val marker = line.substring(0, line.indexOf(' ') + 1)
+                val items = mutableListOf<Pair<String, String>>()
+                while (i < lines.size && lines[i].startsWith(marker)) {
+                    items += splitPair(lines[i].removePrefix(marker))
+                    i++
+                }
+                blocks += if (marker == "> ") NoteBlock.Story(items) else NoteBlock.Say(items)
+            }
+            line.startsWith("?? ") -> {
+                val (prompt, answer) = splitPair(line.removePrefix("?? "))
+                blocks += NoteBlock.Recall(prompt, answer)
+                i++
+            }
             line.startsWith("- ") -> {
                 val items = mutableListOf<String>()
                 while (i < lines.size && lines[i].startsWith("- ")) {
@@ -82,7 +127,7 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
             else -> {
                 val text = StringBuilder()
                 while (i < lines.size && lines[i].isNotBlank() && !lines[i].startsWith('#') &&
-                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|')
+                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i])
                 ) {
                     if (text.isNotEmpty()) text.append(' ')
                     text.append(lines[i].trim())
@@ -96,6 +141,53 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
 }
 
 private val BOLD_MARK = String(charArrayOf('*', '*'))
+
+/** One screen of a lesson: the heading it starts with (if any) and its blocks. */
+internal data class NotePage(val title: String, val blocks: List<NoteBlock>)
+
+private fun NoteBlock.textLength(): Int = when (this) {
+    is NoteBlock.Heading -> text.length
+    is NoteBlock.Paragraph -> text.length
+    is NoteBlock.Bullets -> items.sumOf { it.length }
+    is NoteBlock.Table -> rows.sumOf { row -> row.sumOf { it.length } }
+    is NoteBlock.Story -> lines.sumOf { it.first.length + it.second.length }
+    is NoteBlock.Say -> lines.sumOf { it.first.length + it.second.length }
+    is NoteBlock.Recall -> prompt.length + answer.length
+}
+
+/**
+ * Design change (owner feedback 12/12/2026, "too much crammed into every page"): a lesson is read one section per
+ * screen. A new page starts at every level-2 heading; a long section is split again at its level-3 headings. The
+ * level-1 title and its introduction are the first page.
+ */
+internal fun paginateLessonNotes(blocks: List<NoteBlock>, maxChars: Int = 1400): List<NotePage> {
+    val sections = mutableListOf<MutableList<NoteBlock>>()
+    for (block in blocks) {
+        if (sections.isEmpty() || (block is NoteBlock.Heading && block.level <= 2)) sections += mutableListOf<NoteBlock>()
+        sections.last() += block
+    }
+    val pages = mutableListOf<NotePage>()
+    for (section in sections) {
+        val title = (section.firstOrNull() as? NoteBlock.Heading)?.takeIf { it.level <= 2 }?.text.orEmpty()
+        val total = section.sumOf { it.textLength() }
+        if (total <= maxChars || section.none { it is NoteBlock.Heading && it.level == 3 }) {
+            pages += NotePage(title, section)
+            continue
+        }
+        var current = mutableListOf<NoteBlock>()
+        var subtitle = title
+        for (block in section) {
+            if (block is NoteBlock.Heading && block.level == 3 && current.any { it !is NoteBlock.Heading }) {
+                pages += NotePage(subtitle, current)
+                current = mutableListOf()
+                subtitle = if (title.isEmpty()) block.text else title
+            }
+            current += block
+        }
+        if (current.isNotEmpty()) pages += NotePage(subtitle, current)
+    }
+    return pages
+}
 
 private fun isCyrillic(c: Char) = c.code in 0x0400..0x052F || c == '\u0301'
 
@@ -150,21 +242,162 @@ internal fun readLessonNotes(context: android.content.Context, unitNumber: Int):
 internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val blocks = remember(unitNumber) { readLessonNotes(context, unitNumber) }
-    androidx.compose.runtime.LaunchedEffect(unitNumber, blocks) { if (blocks != null) LessonReadStore(context).markRead(unitNumber) }
+    val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
+    val store = remember(context) { LessonReadStore(context) }
+    var page by rememberSaveable(unitNumber) {
+        mutableIntStateOf(store.page(unitNumber).coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
+    }
+    LaunchedEffect(unitNumber, page, pages.size) {
+        store.setPage(unitNumber, page)
+        // The lesson counts as read once its last page is reached.
+        if (pages.isNotEmpty() && page == pages.lastIndex) store.markRead(unitNumber)
+    }
     val bank = rememberWordBank()
     val clips = remember(bank) {
-        bank.orEmpty().mapNotNull { word -> word.audioPath?.let { java.text.Normalizer.normalize(word.russian, java.text.Normalizer.Form.NFC) to it } }.toMap()
+        bank.orEmpty().mapNotNull { word -> word.audioPath?.let { lessonWordKey(word.russian) to it } }.toMap()
     }
     val play = rememberWordPlayback(unitNumber)
-    V2Scaffold(title = "Unit $unitNumber lesson", tab = null, onTab = {}, onBack = onBack) {
-        V2LearnerText(unitTitle, style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading(); testTag = "v2-notes-heading" })
-        Spacer(Modifier.height(8.dp))
-        if (blocks == null) {
-            Text("The written lesson for this unit is still being prepared.")
-            return@V2Scaffold
+    val playPath: (String) -> Unit = { path -> play(path) {} }
+    key(page) {
+        V2Scaffold(
+            title = "Unit $unitNumber lesson",
+            tab = null,
+            onTab = {},
+            onBack = onBack,
+            footer = if (pages.size > 1) {
+                {
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Box(Modifier.weight(1f)) {
+                            V2SecondaryButton("Previous", { page -= 1 }, enabled = page > 0, tag = "v2-notes-previous")
+                        }
+                        Box(Modifier.weight(1f)) {
+                            if (page < pages.lastIndex) V2PrimaryButton("Next", { page += 1 }, tag = "v2-notes-next")
+                            else V2PrimaryButton("Finish", onBack, tag = "v2-notes-finish")
+                        }
+                    }
+                }
+            } else null,
+        ) {
+            if (page == 0) {
+                V2LearnerText(unitTitle, style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.semantics { heading(); testTag = "v2-notes-heading" })
+                Spacer(Modifier.height(8.dp))
+            }
+            if (blocks == null) {
+                Text("The written lesson for this unit is still being prepared.")
+                return@V2Scaffold
+            }
+            val current = pages.getOrNull(page) ?: return@V2Scaffold
+            Text("Page ${page + 1} of ${pages.size}", style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            V2ProgressLine(page + 1, pages.size, Modifier.padding(top = 4.dp, bottom = 8.dp))
+            val selfTest = current.title.contains("self-test", ignoreCase = true)
+            current.blocks.forEachIndexed { index, block ->
+                if (selfTest && block is NoteBlock.Table) {
+                    block.rows.drop(1).forEach { row ->
+                        NoteBlockView(NoteBlock.Recall(row.getOrElse(0) { String() }, row.getOrElse(1) { String() }),
+                            first = false, clips = clips, play = playPath)
+                    }
+                } else {
+                    NoteBlockView(block, first = index == 0, clips = clips, play = playPath)
+                }
+            }
+            Spacer(Modifier.height(16.dp))
         }
-        blocks.forEachIndexed { index, block -> NoteBlockView(block, first = index == 0, clips = clips) { path -> play(path) {} } }
+    }
+}
+
+/** Lookup key for tap-to-hear: NFC, lower case, stress marks kept. */
+internal fun lessonWordKey(text: String): String =
+    java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC).lowercase()
+
+private val wordPattern = Regex("[\\u0400-\\u052F\\u0301]+(?:-[\\u0400-\\u052F\\u0301]+)*")
+
+/** A Russian line with every word that has a recording underlined and tappable. */
+private fun tappableRussian(text: String, clips: Map<String, String>, linkColor: androidx.compose.ui.graphics.Color, play: (String) -> Unit): AnnotatedString =
+    buildAnnotatedString {
+        var last = 0
+        val style = SpanStyle(fontFamily = RussianReadingFont)
+        for (match in wordPattern.findAll(text)) {
+            withStyle(style) { append(text.substring(last, match.range.first)) }
+            val path = clips[lessonWordKey(match.value)]
+            if (path != null) {
+                withLink(
+                    LinkAnnotation.Clickable(
+                        tag = path,
+                        styles = TextLinkStyles(SpanStyle(fontFamily = RussianReadingFont, color = linkColor,
+                            textDecoration = TextDecoration.Underline)),
+                        linkInteractionListener = { play(path) },
+                    ),
+                ) { append(match.value) }
+            } else {
+                withStyle(style) { append(match.value) }
+            }
+            last = match.range.last + 1
+        }
+        withStyle(style) { append(text.substring(last)) }
+    }
+
+@Composable
+private fun StoryCard(lines: List<Pair<String, String>>, clips: Map<String, String>, play: (String) -> Unit, say: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    var showEnglish by rememberSaveable(lines) { mutableStateOf(false) }
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = if (say) scheme.secondaryContainer else scheme.primaryContainer,
+        contentColor = if (say) scheme.onSecondaryContainer else scheme.onPrimaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(
+                if (say) "Say it aloud" else "Read it first. Tap an underlined word to hear it.",
+                style = MaterialTheme.typography.labelLarge,
+            )
+            Spacer(Modifier.height(8.dp))
+            lines.forEach { (russian, english) ->
+                Text(
+                    tappableRussian(russian, clips, if (say) scheme.secondary else scheme.primary, play),
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal),
+                    modifier = Modifier.padding(vertical = 4.dp),
+                )
+                if ((showEnglish || say) && english.isNotEmpty()) {
+                    Text(english, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp))
+                }
+            }
+            if (!say && lines.any { it.second.isNotEmpty() }) {
+                TextButton(onClick = { showEnglish = !showEnglish }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(if (showEnglish) "Hide the English" else "Show the English")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecallCard(prompt: String, answer: String) {
+    val scheme = MaterialTheme.colorScheme
+    var shown by rememberSaveable(prompt, answer) { mutableStateOf(false) }
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(noteInline(prompt), style = MaterialTheme.typography.titleMedium)
+            if (shown) {
+                Spacer(Modifier.height(6.dp))
+                Text(noteInline(answer), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal),
+                    color = scheme.tertiary)
+            } else {
+                Text("Say or write your answer, then check.", style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant)
+                TextButton(onClick = { shown = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Show the answer") }
+            }
+        }
     }
 }
 
@@ -184,6 +417,9 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
                 modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(4.dp))
         }
+        is NoteBlock.Story -> StoryCard(block.lines, clips, play, say = false)
+        is NoteBlock.Say -> StoryCard(block.lines, clips, play, say = true)
+        is NoteBlock.Recall -> RecallCard(block.prompt, block.answer)
         is NoteBlock.Paragraph -> Text(noteInline(block.text), style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(vertical = 4.dp))
         is NoteBlock.Bullets -> Column(Modifier.padding(vertical = 4.dp)) {
@@ -214,7 +450,7 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
                     Row(Modifier.background(background).height(IntrinsicSize.Min)) {
                         repeat(columns) { column ->
                             val cell = cells.getOrNull(column).orEmpty()
-                            val clip = if (rowIndex == 0) null else clips[cellHeadword(cell)]
+                            val clip = if (rowIndex == 0) null else clips[lessonWordKey(cellHeadword(cell))]
                             Row(
                                 Modifier.width(cellWidth).fillMaxHeight().padding(horizontal = 8.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,

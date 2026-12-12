@@ -64,9 +64,15 @@ internal class LessonReadStore(context: Context) {
     fun markRead(unitNumber: Int) {
         prefs.edit().putStringSet(KEY, (read() + unitNumber).map { it.toString() }.toSet()).apply()
     }
+    /** The lesson page last open for a unit (one section per page). */
+    fun page(unitNumber: Int): Int = prefs.getInt(PAGE_KEY_PREFIX + unitNumber, 0)
+    fun setPage(unitNumber: Int, page: Int) {
+        prefs.edit().putInt(PAGE_KEY_PREFIX + unitNumber, page).apply()
+    }
     private companion object {
         const val PREFS_NAME = "study_plan"
         const val KEY = "lessons_read"
+        const val PAGE_KEY_PREFIX = "lesson_page_"
     }
 }
 
