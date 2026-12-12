@@ -2,6 +2,21 @@
 
 This lesson covers how to give commands and make requests, how aspect changes the tone of a request, and a review of the aspect pairs so far.
 
+## Story: At the doctor's
+
+Max has caught a cold. Anna takes him to the doctor. Listen to the commands: the doctor tells Max what to do, and Anna asks him politely.
+
+> — Сади́тесь, пожа́луйста. Что у вас боли́т? || Sit down, please. What hurts?
+> — У меня́ боли́т го́рло и голова́. || My throat and head hurt.
+> — Откро́йте рот. Скажи́те «а». || Open your mouth. Say "ah".
+> — А-а-а. || Ah-h-h.
+> — Ничего́ стра́шного. Пе́йте чай с мёдом и не выходи́те на у́лицу три дня. || Nothing serious. Drink tea with honey and don't go outside for three days.
+> — Макс, слу́шай врача́! Дай мне реце́пт, я схожу́ в апте́ку. || Max, listen to the doctor! Give me the prescription, I'll go to the pharmacy.
+
+## What to notice
+
+The imperative is built from the present stem: сади́тесь, откро́йте, скажи́те, пе́йте. Add -те for вы: слу́шай (ты), слу́шайте (вы). A single action asked for once is usually perfective: откро́йте, скажи́те. Ongoing advice and "don't" are usually imperfective: пе́йте, не выходи́те.
+
 ## 1. Forming the imperative
 
 A useful starting point is the stem of the **они́** form in the present or perfective future. The patterns below are common. Learn the imperative of an unfamiliar verb from its dictionary entry.
@@ -80,6 +95,30 @@ A negative perfective can warn against an unintended outcome: Не забу́д�
 | конча́ть | ко́нчить | finish |
 | понима́ть | поня́ть | understand |
 | реша́ть | реши́ть | decide |
+
+## Say it aloud
+
+!! Входи́те, пожа́луйста. || Come in, please.
+!! Повтори́те, пожа́луйста. || Repeat, please.
+!! Не опа́здывайте! || Don't be late!
+!! Да́йте, пожа́луйста, ча́шку ча́я. || Give me a cup of tea, please.
+
+## Build it
+
+?? Read! (ты) || Чита́й!
+?? Read! (вы) || Чита́йте!
+?? Write it down! (вы, once) || Запиши́те!
+?? Don't worry! (вы) || Не волну́йтесь!
+?? Tell me, please. (вы) || Скажи́те, пожа́луйста.
+?? Sit down! (вы) || Сади́тесь!
+?? Call me! (ты) || Позвони́ мне!
+
+## Remember from earlier
+
+?? I'm cold. || Мне хо́лодно.
+?? We need to go. || Нам на́до идти́.
+?? She will come. || Она́ придёт.
+?? I read the book to the end. || Я прочита́л кни́гу.
 
 ## Quick self-test
 

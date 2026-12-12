@@ -2,6 +2,21 @@
 
 This lesson covers "would" and "if", the ways to say "must" and "should", and how prefixes change a verb's meaning or make it perfective.
 
+## Story: If I had a car
+
+Max and Anna are planning a trip to Rostov the Great. Listen to е́сли with a real plan, е́сли бы with an unreal wish, and words of obligation.
+
+> — Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем в Росто́в. || If the weather is good tomorrow, we'll go to Rostov.
+> — На авто́бусе? || By bus?
+> — Да. Е́сли бы у меня́ была́ маши́на, мы бы пое́хали на маши́не. || Yes. If I had a car, we would go by car.
+> — Нам на́до вы́йти ра́но? || Do we have to leave early?
+> — Да, мы должны́ быть на вокза́ле в во́семь. Тебе́ сле́дует лечь пора́ньше. || Yes, we must be at the station at eight. You should go to bed earlier.
+> — Ты права́. Я бы ещё посиде́л, но пора́ спать. || You're right. I'd stay up a bit longer, but it's time to sleep.
+
+## What to notice
+
+A real condition uses е́сли + the future: е́сли бу́дет пого́да, мы пое́дем. An unreal one uses бы + the past in both halves: е́сли бы была́ маши́на, мы бы пое́хали. Должен, должна́, должны́ (must) agrees with the subject. На́до and сле́дует take the person in the dative: нам на́до, тебе́ сле́дует.
+
 ## 1. Real conditions: е́сли + future
 
 For a real future condition, each clause often uses a future form. The time and the intended result determine the form in context.
@@ -77,6 +92,29 @@ A prefix often makes a verb **perfective**. Some prefix combinations also change
 | при- | arrive, attach | приписа́ть — add (in writing) |
 
 A new meaning often has its own imperfective, commonly with **-ыва- / -ива-**: переписа́ть → перепи́сывать (rewrite).
+
+## Say it aloud
+
+!! Е́сли у меня́ бу́дет вре́мя, я позвоню́. || If I have time, I'll call.
+!! Я бы хоте́л ча́шку ко́фе. || I would like a cup of coffee.
+!! Я до́лжен рабо́тать. || I must work.
+!! Вам не сто́ит волнова́ться. || You shouldn't worry.
+
+## Build it
+
+?? If it rains, I'll stay at home. || Е́сли бу́дет дождь, я оста́нусь до́ма.
+?? If I knew, I would say. || Е́сли бы я знал, я бы сказа́л.
+?? She must go. || Она́ должна́ идти́.
+?? We must work. || Мы должны́ рабо́тать.
+?? I would like (female) to go. || Я бы хоте́ла пое́хать.
+?? You need to rest. (вам) || Вам на́до отдохну́ть.
+
+## Remember from earlier
+
+?? better || лу́чше
+?? Today is warmer than yesterday. || Сего́дня тепле́е, чем вчера́.
+?? the biggest house || са́мый большо́й дом
+?? on the eighth of March || восьмо́го ма́рта
 
 ## Quick self-test
 

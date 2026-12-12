@@ -2,6 +2,22 @@
 
 This lesson covers ordinal numbers, telling the time, days of the week, months, dates, years, and saying how old someone is.
 
+## Story: Anna's birthday
+
+Anna invites Max to her birthday party. Listen to ordinals, times, days and dates.
+
+> — Макс, у меня́ день рожде́ния в суббо́ту, два́дцать пя́того января́. Приходи́! || Max, my birthday is on Saturday, the twenty-fifth of January. Come!
+> — С удово́льствием! В кото́ром часу́? || With pleasure! At what time?
+> — В семь часо́в ве́чера. || At seven in the evening.
+> — Ско́лько тебе́ исполня́ется, е́сли не секре́т? || How old are you turning, if it isn't a secret?
+> — Мне бу́дет три́дцать лет. || I'll be thirty.
+> — Ты живёшь на тре́тьем этаже́? || You live on the third floor?
+> — Нет, на четвёртом. Кварти́ра девятна́дцать. Не забу́дь! || No, on the fourth. Flat nineteen. Don't forget!
+
+## What to notice
+
+A date uses the ordinal in the genitive: два́дцать пя́того января́. Times use в + the hour: в семь часо́в. Days take в + accusative: в суббо́ту. Age uses the dative of the person: мне бу́дет три́дцать лет. Ordinals are adjectives, so they agree: на тре́тьем этаже́, на четвёртом.
+
 ## 1. Ordinal numbers
 
 Ordinals ("first", "second") are adjectives and agree with their noun.
@@ -109,6 +125,31 @@ Age uses the **dative** for the person, and **год / го́да / лет** aft
 | 0, 5–9, or 11–14 | лет | Мне со́рок лет. |
 
 Ско́лько вам лет? How old are you? Ско́лько лет ва́шему бра́ту? How old is your brother?
+
+## Say it aloud
+
+!! Кото́рый час? — Сейча́с три часа́. || What time is it? It's three o'clock.
+!! Сего́дня пе́рвое ма́я. || Today is the first of May.
+!! Я роди́лся в ты́сяча девятьсо́т девяно́сто пе́рвом году́. || I was born in 1991.
+!! Ему́ два́дцать оди́н год. || He is twenty-one.
+
+## Build it
+
+?? on Monday || в понеде́льник
+?? on Wednesday || в сре́ду
+?? at five o'clock || в пять часо́в
+?? It's one o'clock. || Сейча́с час.
+?? the second lesson || второ́й уро́к
+?? on the eighth of March || восьмо́го ма́рта
+?? I am forty years old. || Мне со́рок лет.
+?? She is twenty-two. || Ей два́дцать два го́да.
+
+## Remember from earlier
+
+?? I want to be an engineer. || Я хочу́ быть инжене́ром.
+?? with my brother || с бра́том
+?? coffee with milk || ко́фе с молоко́м
+?? Sit down! (вы) || Сади́тесь!
 
 ## Quick self-test
 
