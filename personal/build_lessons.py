@@ -8,6 +8,15 @@ for f in sorted(src.glob("unit-*.md")):
     text = re.sub("([аеёиоуыэюяАЕЁИОУЫЭЮЯ])'", "\\1\u0301", f.read_text(encoding="utf-8"))
     (out / f.name).write_text(unicodedata.normalize("NFC", text), encoding="utf-8")
     print("built", f.name)
+# FAST companion lessons (FSI FAST Russian 1-10, U.S. Government work). FAST 11 stays out: it is the mock test.
+fast_out = root / "app" / "src" / "main" / "assets" / "fast"
+fast_out.mkdir(parents=True, exist_ok=True)
+for f in sorted((src / "fast").glob("fast-*.md")):
+    if f.name == "fast-11.md":
+        continue
+    text = re.sub("([аеёиоуыэюяАЕЁИОУЫЭЮЯ])'", "\\1\u0301", f.read_text(encoding="utf-8"))
+    (fast_out / f.name).write_text(unicodedata.normalize("NFC", text), encoding="utf-8")
+    print("built", f.name)
 rules = src / "objective-rules.tsv"
 if rules.exists():
     fb = root / "app" / "src" / "main" / "assets" / "feedback"

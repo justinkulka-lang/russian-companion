@@ -459,6 +459,7 @@ internal fun V2UnitScreen(
     onBinderSelfCheck: () -> Unit = {},
     onSetCurrentUnit: (Int) -> Unit = {},
     onOpenLessonNotes: () -> Unit = {},
+    onOpenFast: (Int) -> Unit = {},
     onOpenWords: () -> Unit = {},
     onOpenStep: (String, Int) -> Unit = { sessionId, _ -> onOpenSession(sessionId) },
 ) {
@@ -496,6 +497,9 @@ internal fun V2UnitScreen(
             Spacer(Modifier.height(12.dp))
         }
         V2PrimaryButton("Read the lesson", onOpenLessonNotes, tag = "v2-open-lesson-notes")
+        FastLessons.forUnit(unit.number).forEach { fast ->
+            V2SecondaryButton(FastLessons.label(fast), { onOpenFast(fast) }, tag = "v2-open-fast-$fast")
+        }
         V2SecondaryButton("Learn this unit's words", onOpenWords, tag = "v2-open-unit-words")
         if (unit.number != learner.currentUnitNumber) {
             V2SecondaryButton("Make this my current unit", { onSetCurrentUnit(unit.number) }, tag = "v2-set-current-unit")

@@ -333,7 +333,7 @@ Model: — Де'вушка, разбуди'те меня' за'втра в ше�
 > Гости'ница «Золото'е кольцо'» постро'ена в 1973 году'. || The Golden Ring hotel was built in 1973.
 > Располо'жена в 2 км от це'нтра го'рода — Кра'сной пло'щади и Кремля'. || It's 2 km from the city center, Red Square and the Kremlin.
 > Мы ждём вас! || We look forward to seeing you!
-> Гости'ница в Москве' для вас. 200 комна'т и номеро'в-люкс. || A hotel in Moscow for you. 200 rooms and suites.
+> Гости'ница в Москве' для вас. 200 ко'мнат и номеро'в-люкс. || A hotel in Moscow for you. 200 rooms and suites.
 > Спорти'вный и тренажёрный зал, са'уна, бассе'йн, химчи'стка. || Gym and fitness room, sauna, pool, dry cleaning.
 > Беспла'тный маршру'тный авто'бус до це'нтра и обра'тно. || Free shuttle bus downtown and back.
 
@@ -351,7 +351,7 @@ Model: — Де'вушка, разбуди'те меня' за'втра в ше�
 за телефо'нные перегово'ры || for phone calls
 ремо'нт, сти'рка, утю'жка || repairs, laundry, ironing
 химчи'стка || dry cleaning
-и'того || total
+ито'го || total
 
 ## Booking a Moscow hotel (Упражне'ние 36)
 Pick a hotel, call the agent, read back the address, ask about sights nearby, services, price and breakfast.

@@ -1,0 +1,542 @@
+# FAST 7 · Поку́пки (Shopping)
+Source: FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
+
+## Prices
+Russians write large numbers with a period and decimals with a comma: 12.000 руб. = 12,000 rubles; 7,5 руб. = 7 rubles 50 kopecks.
+
+## Dialogue 1: At the "Gifts" store
+> — Де́вушка! || Miss!
+> — Да. Что вы хоти́те? || Yes. What would you like?
+> — Покажи́те, пожа́луйста, матрёшку. || Show me a matryoshka, please.
+> — Каку́ю матрёшку вам показа́ть? Вот э́ту? || Which matryoshka shall I show you? This one?
+> — Да, пожа́луйста, э́ту. Ско́лько она́ сто́ит? || Yes, please, this one. How much is it?
+> — Три́дцать пять ты́сяч рубле́й. || Thirty-five thousand rubles.
+> — Ско́лько? || How much?
+> — Три́дцать пять ты́сяч рубле́й. Плати́те в ка́ссу. || Thirty-five thousand rubles. Pay at the register.
+
+## Variant: a shawl
+> — Молодо́й челове́к! || Young man!
+> — Да... || Yes?
+> — Я хочу́ купи́ть плато́к. || I want to buy a shawl.
+> — Како́й плато́к вам показа́ть? Вот э́тот? || Which shawl shall I show you? This one?
+> — Да, пожа́луйста, э́тот. Ско́лько он сто́ит? || Yes, please, this one. How much is it?
+> — Се́мьдесят ты́сяч рубле́й. Плати́те в ка́ссу. || Seventy thousand rubles. Pay at the register.
+Note: in a Russian store you often choose at the counter, pay at the ка́сса, then collect the item with the receipt.
+
+## Drill: choose the answer (Упражне́ние 1)
+?? Что вы хоти́те? || Покажи́те, пожа́луйста, вот э́ту матрёшку.
+?? Како́й плато́к вам показа́ть? || Вот э́тот, пожа́луйста.
+?? Ско́лько сто́ит э́та матрёшка? || Три́дцать пять ты́сяч рубле́й.
+
+## Drill: say it in Russian (Упражне́ние 2)
+?? Miss! || Де́вушка!
+?? I want to buy a matryoshka. || Я хочу́ купи́ть матрёшку.
+?? Please show me that matryoshka. || Покажи́те, пожа́луйста, э́ту матрёшку.
+?? How much does this matryoshka cost? || Ско́лько сто́ит э́та матрёшка?
+?? Please show me that shawl. || Покажи́те, пожа́луйста, э́тот плато́к.
+?? How much does it cost? || Ско́лько он (она́) сто́ит?
+?? Where is the register? || Где ка́сса?
+
+## Beyond matryoshka
+Покажи́те, пожа́луйста... takes the accusative, so feminine -а becomes -у.
+Покажи́те, пожа́луйста, самова́р. || Please show me a samovar.
+Покажи́те, пожа́луйста, блу́зку. || Please show me a blouse.
+Покажи́те, пожа́луйста, кольцо́. || Please show me a ring.
+Покажи́те, пожа́луйста, се́рьги. || Please show me the earrings.
+"Which one?" and "this one" change with the noun:
+— Како́й самова́р вам показа́ть? — Вот э́тот. || Which samovar? This one.
+— Каку́ю матрёшку вам показа́ть? — Вот э́ту. || Which matryoshka? This one.
+— Како́е кольцо́ вам показа́ть? — Вот э́то. || Which ring? This one.
+— Каки́е часы́ вам показа́ть? — Вот э́ти. || Which watch? This one.
+Я хочу́ купи́ть ру́сский сувени́р. || I want to buy a Russian souvenir.
+Я хочу́ купи́ть хохлому́. || I want to buy some Khokhloma.
+Я хочу́ купи́ть золоты́е се́рьги. || I want to buy the gold earrings.
+?? Which blouse shall I show you? This one? || Каку́ю блу́зку вам показа́ть? Вот э́ту?
+?? Which ring? This one. || Како́е кольцо́? Вот э́то.
+
+## Drill: this one, please (Упражне́ние 4)
+Model: Покажи́те, пожа́луйста, э́тот плато́к / э́ту матрёшку / э́то кольцо́ / э́ти часы́.
+?? самова́р || Покажи́те, пожа́луйста, э́тот самова́р.
+?? брасле́т || Покажи́те, пожа́луйста, э́тот брасле́т.
+?? ша́пка || Покажи́те, пожа́луйста, э́ту ша́пку.
+?? игру́шка || Покажи́те, пожа́луйста, э́ту игру́шку.
+?? балала́йка || Покажи́те, пожа́луйста, э́ту балала́йку.
+?? зе́ркало || Покажи́те, пожа́луйста, э́то зе́ркало.
+?? бу́сы || Покажи́те, пожа́луйста, э́ти бу́сы.
+?? се́рьги || Покажи́те, пожа́луйста, э́ти се́рьги.
+
+## Drill: I want to buy... (Упражне́ние 5)
+Model: Я хочу́ купи́ть эсто́нский янта́рь / хоро́шую хохлому́ / золото́е кольцо́ / золоты́е се́рьги.
+?? ту́льский самова́р || Я хочу́ купи́ть ту́льский самова́р.
+?? шёлковый плато́к || Я хочу́ купи́ть шёлковый плато́к.
+?? мехова́я ша́пка || Я хочу́ купи́ть мехову́ю ша́пку.
+?? больша́я ку́кла || Я хочу́ купи́ть большу́ю ку́клу.
+?? украи́нская кера́мика || Я хочу́ купи́ть украи́нскую кера́мику.
+?? ма́ленькое зе́ркало || Я хочу́ купи́ть ма́ленькое зе́ркало.
+?? янта́рные бу́сы || Я хочу́ купи́ть янта́рные бу́сы.
+?? де́тские игру́шки || Я хочу́ купи́ть де́тские игру́шки.
+
+## Drill: which store? (Упражне́ние 6)
+?? ту́фли || О́бувь
+?? кни́га || «Дом кни́ги»
+?? кольцо́, брасле́т || Ювели́рный
+?? карандаши́, ру́чка || Канцеля́рские това́ры
+?? сигаре́ты || Таба́к
+?? телеви́зор, ра́дио || Электро́ника
+?? костю́м, блу́зка || Оде́жда
+?? игру́шки || «Дом игру́шки» и́ли «Де́тский мир»
+?? раке́тка, рюкза́к || «Спорт»
+?? стол, дива́н || Ме́бель
+?? шампу́нь, одеколо́н || Косме́тика
+?? мы́ло, ла́мпа || Хозя́йственный
+
+## Drill: shop for a gift (Упражне́ния 7-8)
+For each item: say what you want, ask to see it, ask the price.
+?? самова́р || Я хочу́ купи́ть самова́р. Покажи́те, пожа́луйста, э́тот самова́р. Ско́лько он сто́ит?
+?? ку́кла || Я хочу́ купи́ть ку́клу. Покажи́те, пожа́луйста, э́ту ку́клу. Ско́лько она́ сто́ит?
+?? зе́ркало || Я хочу́ купи́ть зе́ркало. Покажи́те, пожа́луйста, э́то зе́ркало. Ско́лько оно́ сто́ит?
+?? портфе́ль || Я хочу́ купи́ть портфе́ль. Покажи́те, пожа́луйста, э́тот портфе́ль. Ско́лько он сто́ит?
+календа́рь || calendar
+портфе́ль || briefcase
+ва́за || vase
+
+## How much? (Упражне́ние 11)
+After numbers ending in 5-9 and 0 (and 11-19), рубль becomes рубле́й.
+!! девяно́сто рубле́й, се́мьдесят рубле́й, два́дцать рубле́й || 90, 70, 20 rubles
+!! две́сти пятьдеся́т рубле́й, пятьсо́т два́дцать рубле́й || 250, 520 rubles
+!! четы́реста пятьдеся́т рубле́й, восемьсо́т шестьдеся́т рубле́й || 450, 860 rubles
+!! девятьсо́т рубле́й, сто во́семьдесят рубле́й || 900, 180 rubles
+?? 630 rubles || шестьсо́т три́дцать рубле́й
+?? 770 rubles || семьсо́т се́мьдесят рубле́й
+?? 340 rubles || три́ста со́рок рубле́й
+
+## Colors
+кра́сный || red
+си́ний || dark blue
+зелёный || green
+кори́чневый || brown
+чёрный || black
+се́рый || gray
+ора́нжевый || orange
+жёлтый || yellow
+бе́лый || white
+ро́зовый || pink
+фиоле́товый || purple
+голубо́й || light blue
+Note: Russian treats си́ний (dark blue) and голубо́й (light blue) as two different colors.
+
+## Colors in use
+The color ending matches the noun.
+кра́сный флаг || a red flag
+жёлтый лимо́н || a yellow lemon
+зелёный пе́рец || a green pepper
+си́няя маши́на || a blue car
+голуба́я река́ || a light-blue river
+чёрная доска́ || a blackboard
+жёлтое со́лнце || a yellow sun
+кра́сное я́блоко || a red apple
+бе́лое яйцо́ || a white egg
+зелёные глаза́ || green eyes
+ора́нжевые апельси́ны || orange oranges
+фиоле́товые шары́ || purple balls
+?? a white car || бе́лая маши́на
+?? a black flag || чёрный флаг
+?? green apples || зелёные я́блоки
+
+## Dialogue 2: At the central market
+> — Де́вушка, почём я́блоки? || Miss, how much are the apples?
+> — Три ты́сячи рубле́й килогра́мм. || 3,000 rubles a kilogram.
+> — Да́йте два килогра́мма. || Give me two kilograms.
+> — Вот, пожа́луйста. || Here you go.
+> — Спаси́бо. || Thank you.
+
+## Variant: oranges
+> — Молодо́й челове́к! Ско́лько сто́ит кило́ апельси́нов? || Young man! How much is a kilo of oranges?
+> — Шесть ты́сяч рубле́й. || 6,000 rubles.
+> — Да́йте, пожа́луйста, три кило́. || Please give me three kilos.
+> — Вот, пожа́луйста. || Here you go.
+> — Спаси́бо. || Thanks.
+Note: почём? is the market way to ask "how much per unit?"
+
+## Drill: choose the answer (Упражне́ние 12)
+?? Де́вушка, есть апельси́ны? || Коне́чно, есть!
+?? Ско́лько сто́ит кило́ я́блок? || Пять ты́сяч рубле́й.
+?? Помидо́ры сто́ят де́сять ты́сяч? || Да, де́сять ты́сяч.
+
+## Drill: say it in Russian (Упражне́ние 13)
+?? I want to buy apples. || Я хочу́ купи́ть я́блоки.
+?? Miss, do you have any oranges? || Де́вушка, у вас есть апельси́ны?
+?? Young man, how much are the apples? || Молодо́й челове́к, почём я́блоки?
+?? Please give me 3 kilograms. || Да́йте, пожа́луйста, три килогра́мма.
+?? Give me 2 kilos, please. || Да́йте, пожа́луйста, два кило́.
+
+## Beyond apples and oranges
+У вас есть капу́ста? || Do you have any cabbage?
+У вас есть карто́фель? || Do you have any potatoes?
+У вас есть помидо́ры? || Do you have any tomatoes?
+У вас есть молоко́? || Do you have any milk?
+У вас есть колбаса́? || Do you have any sausage?
+Да́йте килогра́мм, пожа́луйста. || Give me a kilogram, please.
+Да́йте полкило́, пожа́луйста. || Give me half a kilo, please.
+Да́йте одну́ шту́ку, пожа́луйста. || Give me one (piece), please.
+Да́йте пять штук, пожа́луйста. || Give me five (pieces), please.
+
+## Drill: do you have...? (Упражне́ние 15)
+Model: — У вас есть помидо́ры? — Коне́чно, есть!
+?? хлеб || — У вас есть хлеб? — Коне́чно, есть!
+?? са́хар || — У вас есть са́хар? — Коне́чно, есть!
+?? мя́со || — У вас есть мя́со? — Коне́чно, есть!
+?? конфе́ты || — У вас есть конфе́ты? — Коне́чно, есть!
+?? огурцы́ || — У вас есть огурцы́? — Коне́чно, есть!
+
+## Drill: how many? (Упражне́ние 16)
+1 takes the nominative, 2-4 the genitive singular, 5 and up the genitive plural.
+?? 2 kilograms || два килогра́мма
+?? 5 kilograms || пять килогра́мм
+?? 3 pieces || три шту́ки
+?? 5 pieces || пять штук
+?? 1 piece || одну́ шту́ку
+
+## Hundreds (Упражне́ние 17)
+сто, две́сти, три́ста, четы́реста || 100, 200, 300, 400
+пятьсо́т, шестьсо́т, семьсо́т || 500, 600, 700
+восемьсо́т, девятьсо́т || 800, 900
+?? 300 р. || три́ста рубле́й
+?? 750 р. || семьсо́т пятьдеся́т рубле́й
+?? 990 р. || девятьсо́т девяно́сто рубле́й
+?? 200 р. || две́сти рубле́й
+
+## At the market (Упражне́ние 18)
+Model: Ско́лько сто́ит капу́ста? || How much is the cabbage?
+карто́фель || potatoes
+баклажа́н || eggplant
+капу́ста || cabbage
+цветна́я капу́ста || cauliflower
+помидо́р || tomato
+морко́вь || carrots
+реди́с || radishes
+пе́рец || pepper
+лук || onions
+огуре́ц || cucumber
+гру́ша || pear
+виногра́д || grapes
+ви́шня || cherries
+мали́на || raspberries
+сли́ва || plum
+я́блоко || apple
+?? How much are the grapes? || Ско́лько сто́ит виногра́д?
+?? How much are the carrots? || Ско́лько сто́ит морко́вь?
+?? How much are the pears? (plural) || Ско́лько сто́ят гру́ши?
+
+## Flowers (Упражне́ние 21)
+рома́шки || daisies
+ро́зы || roses
+тюльпа́ны || tulips
+ли́лии || lilies
+нарци́ссы || daffodils
+?? How much are the roses? || Ско́лько сто́ят ро́зы?
+?? How much are the tulips? || Ско́лько сто́ят тюльпа́ны?
+
+## Dialogue 3: At the grocery store
+> — Скажи́те, пожа́луйста, у вас есть молоко́? || Please tell me, do you have any milk?
+> — У́тром бы́ло, а сейча́с уже́ нет. || There was some this morning, but now there's none.
+> — А творо́г есть? || What about cottage cheese?
+> — Творо́г есть. || We have cottage cheese.
+> — А ско́лько сто́ит творо́г? || And how much is the cottage cheese?
+> — Восемьсо́т рубле́й килогра́мм. || 800 rubles a kilogram.
+> — Взве́сьте, пожа́луйста, полкило́. || Please weigh out half a kilo.
+> — Четы́реста рубле́й. Плати́те в ка́ссу. || 400 rubles. Pay at the register.
+> — Хорошо́. || OK.
+
+## At the register
+> — Четы́реста рубле́й, пожа́луйста. || 400 rubles, please.
+> — В како́й отде́л? || Which department?
+> — В моло́чный. || Dairy.
+> — Пожа́луйста. || Here you go.
+> — Спаси́бо. || Thank you.
+
+## Back at the dairy counter
+> — Вот чек, пожа́луйста. || Here's my receipt.
+> — Пожа́луйста, ваш творо́г. || Here's your cottage cheese.
+
+## Drill: choose the answer (Упражне́ние 22)
+?? Скажи́те, пожа́луйста, у вас есть молоко́? || У́тром бы́ло, а сейча́с нет.
+?? А ско́лько сто́ит творо́г? || Восемьсо́т рубле́й килогра́мм.
+?? В како́й отде́л? || В моло́чный.
+
+## Drill: say it in Russian (Упражне́ние 23)
+?? Do you have any milk? || У вас есть молоко́?
+?? I want to buy some milk. || Я хочу́ купи́ть молоко́.
+?? How about cottage cheese? || А творо́г есть?
+?? Please weigh half a kilo. || Взве́сьте, пожа́луйста, полкило́.
+?? Where's the cash register? || Где ка́сса?
+
+## Dialogue 4: At the deli counter
+> — Скажи́те, пожа́луйста, у вас есть до́кторская колбаса́? || Please tell me, do you have "Doktorskaya" sausage?
+> — Да, есть. Вам ско́лько? || Yes. How much would you like?
+> — Да́йте, пожа́луйста, три́ста грамм. || Give me 300 grams, please.
+> — Что ещё? || What else?
+> — Э́то всё. || That's all.
+> — Пятьсо́т рубле́й. Плати́те в ка́ссу. || 500 rubles. Pay at the register.
+
+## Variant: at the bakery
+> — Прости́те, у вас есть бе́лый хлеб? || Excuse me, do you have white bread?
+> — Коне́чно, есть. Како́й вам? || Of course. What kind would you like?
+> — Да́йте, пожа́луйста, бато́н. || A long loaf, please.
+> — Пожа́луйста. Что ещё? || Here you are. What else?
+> — И буха́нку чёрного хле́ба. || And a loaf of black bread.
+> — Пожа́луйста. Две ты́сячи четы́реста рубле́й. Плати́те в ка́ссу. || Here. 2,400 rubles. Pay at the register.
+
+## Grocery store signs
+МЯ́СО, мясно́й отде́л || meat, including пельме́ни (meat dumplings)
+Сего́дня в прода́же || on sale today
+МОЛОКО́, моло́чный отде́л || milk, sour cream, butter, cottage cheese
+ГАСТРОНО́МИЯ, гастрономи́ческий отде́л || deli: sausage, cold cuts, some canned goods
+БАКАЛЕ́Я, бакале́йный отде́л || dry goods: sugar, salt, tea, coffee
+О́ВОЩИ-ФРУ́КТЫ, овощно́й отде́л || vegetables and fruit
+ХЛЕБ, хле́бный отде́л || bread
+РЫ́БА, ры́бный отде́л || fish
+ВИНО́, ви́нный отде́л || wine and beer
+СО́КИ-ВО́ДЫ || juices and mineral water
+
+## Drill: which department? (Упражне́ние 25)
+Model: — В како́м отде́ле мо́жно купи́ть мя́со? — В мясно́м.
+?? В како́м отде́ле мо́жно купи́ть кефи́р? || В моло́чном.
+?? В како́м отде́ле мо́жно купи́ть колбасу́? || В гастрономи́ческом.
+?? В како́м отде́ле мо́жно купи́ть са́хар? || В бакале́йном.
+?? В како́м отде́ле мо́жно купи́ть морко́вь? || В овощно́м.
+?? В како́м отде́ле мо́жно купи́ть чёрный хлеб? || В хле́бном.
+?? В како́м отде́ле мо́жно купи́ть кра́сное вино́? || В ви́нном.
+?? В како́м отде́ле мо́жно купи́ть свини́ну? || В мясно́м.
+?? В како́м отде́ле мо́жно купи́ть смета́ну? || В моло́чном.
+говя́дина || beef
+свини́на || pork
+свёкла || beets
+смета́на || sour cream
+ветчина́ || ham
+соль || salt
+
+## Shopping phrases (Упражне́ние 27)
+!! Скажи́те, пожа́луйста... || Tell me, please...
+!! Де́вушка! / Молодо́й челове́к! || Miss! / Young man! (to get attention)
+!! Покажи́те, пожа́луйста... || Please show me...
+!! У вас есть сыр? || Do you have cheese?
+!! Ско́лько? Да́йте, пожа́луйста... || How much? Please give me...
+!! Где мо́жно купи́ть газе́ту? || Where can I buy a newspaper?
+!! Где ка́сса? Где чек? || Where's the register? Where's the receipt?
+!! Я не понима́ю. Что э́то? || I don't understand. What is it?
+
+## Drill: the best response (Упражне́ние 28)
+?? Ско́лько сто́ит кило́ колбасы́? || Пятна́дцать ты́сяч рубле́й.
+?? У вас есть карто́фель? || Коне́чно, есть.
+?? Да́йте, пожа́луйста, две́сти грамм сы́ра. || Пожа́луйста.
+?? Что вы хоти́те? || Да́йте бато́н бе́лого хле́ба.
+?? Плати́те в ка́ссу. || А где ка́сса?
+Говори́те ме́дленно. || Speak slowly.
+
+## Drill: the category word (Упражне́ние 29)
+?? апельси́н, бана́н, грейпфру́т, лимо́н, мандари́н, фру́кты, я́блоко || фру́кты
+?? молоко́, мя́со, хлеб, проду́кты, ры́ба, фру́кты || проду́кты
+?? бакале́я, моло́чный, овощно́й, хле́бный отде́л, гастроно́м, конди́терский отде́л || гастроно́м
+
+## Groceries by department
+### Dry goods (бакале́я)
+са́хар, соль, крупа́, горчи́ца || sugar, salt, grain, mustard
+макаро́ны, ко́фе, мука́, спи́чки, чай || pasta, coffee, flour, matches, tea
+### Deli (гастроно́мия)
+колбаса́, ма́сло, сыр, консе́рвы, я́йца || sausage, butter, cheese, canned goods, eggs
+### Meat and fish
+мя́со, ры́ба, икра́, соси́ски, котле́ты || meat, fish, caviar, hot dogs, patties
+### Bread and baked goods
+бе́лый хлеб, чёрный хлеб, бато́н, бу́блики || white bread, black bread, long loaf, bagels
+торт, пиро́жное, пече́нье, сухари́, ватру́шки || cake, pastry, cookies, rusks, cheese buns
+### Drinks
+пи́во, лимона́д, минера́льная вода́ || beer, soda, mineral water
+конья́к, портве́йн, во́дка, ликёр || brandy, port, vodka, liqueur
+### Sweets
+кака́о, торт, шокола́д, конфе́ты, пече́нье || cocoa, cake, chocolate, candy, cookies
+### Dairy
+молоко́, кефи́р, сли́вки, сгущённое молоко́ || milk, kefir, cream, condensed milk
+сыр, ма́сло, творо́г, моро́женое || cheese, butter, cottage cheese, ice cream
+
+## Drill: sort the groceries (Упражне́ние 32)
+?? колбаса́, сыр, консе́рвы || гастроно́мия
+?? са́хар, чай, макаро́ны, горчи́ца || бакале́я
+?? бе́лый хлеб, чёрный хлеб || хлеб
+?? моро́женое, ма́сло || молоко́
+?? котле́ты, ры́ба, соси́ски, икра́ || мя́со-ры́ба
+?? лук, реди́с, гру́ши, виногра́д || о́вощи-фру́кты
+?? торт, шокола́д, конфе́ты || конди́терский
+?? во́дка, конья́к, вино́ || ви́нный
+?? лимона́д, минера́льная вода́ || со́ки-во́ды
+
+## Numbers 100 to 1,000 (Упражне́ние 33)
+сто, две́сти, три́ста, четы́реста, пятьсо́т || 100, 200, 300, 400, 500
+шестьсо́т, семьсо́т, восемьсо́т, девятьсо́т, ты́сяча || 600, 700, 800, 900, 1,000
+!! семьсо́т, две́сти, четы́реста, три́ста, сто, пятьсо́т, восемьсо́т, шестьсо́т, девятьсо́т, ты́сяча || 700-200-400-300-100-500-800-600-900-1000
+?? 835 || восемьсо́т три́дцать пять
+?? 629 || шестьсо́т два́дцать де́вять
+?? 912 || девятьсо́т двена́дцать
+?? 440 || четы́реста со́рок
+?? 354 || три́ста пятьдеся́т четы́ре
+?? 888 || восемьсо́т во́семьдесят во́семь
+?? 419 || четы́реста девятна́дцать
+
+## Drill: prices (Упражне́ние 36)
+?? 910 р. || девятьсо́т де́сять рубле́й
+?? 150 р. || сто пятьдеся́т рубле́й
+?? 690 р. || шестьсо́т девяно́сто рубле́й
+?? 440 р. || четы́реста со́рок рубле́й
+?? 1500 р. || ты́сяча пятьсо́т рубле́й
+
+## Years: год, го́да, лет (Упражне́ние 38)
+оди́н год || one year
+два, три, четы́ре го́да || two, three, four years
+пять... сто... ты́сяча лет || five... a hundred... a thousand years
+?? 988 to 1988 || ты́сяча лет
+?? 1492 to 1992 || пятьсо́т лет
+?? 1776 to 1976 || две́сти лет
+?? 1865 to 1965 || сто лет
+?? 2 years || два го́да
+?? 21 years || два́дцать оди́н год
+
+## Dialogue 5: At the consignment store
+A комиссио́нный магази́н is a second-hand store: a good place for antiques, samovars and silver.
+> — Я хочу́ купи́ть самова́р. || I want to buy a samovar.
+> — У нас есть ра́зные самова́ры. Посмотри́те, пожа́луйста. || We have all kinds of samovars. Take a look.
+> — Покажи́те э́тот ма́ленький. || Show me that little one.
+> — Э́то о́чень хоро́ший ста́рый ту́льский самова́р. || This is a very good old samovar from Tula.
+> — Да, он мне нра́вится! Ско́лько он сто́ит? || Oh yes, I like it! How much is it?
+> — Четы́реста ты́сяч рубле́й. || Four hundred thousand rubles.
+> — А самова́ры мо́жно вывози́ть из страны́? || Can samovars be taken out of the country?
+> — Да, коне́чно, мо́жно. || Yes, of course.
+> — Прекра́сно! Я беру́. || Great! I'll take it.
+
+## Drill: choose the answer (Упражне́ние 39)
+?? Что вы хоти́те? || Я хочу́ купи́ть самова́р.
+?? Ско́лько сто́ит э́тот ту́льский самова́р? || Четы́реста ты́сяч рубле́й.
+?? Самова́ры мо́жно вывози́ть из страны́? || Коне́чно, мо́жно.
+
+## Drill: say it in Russian (Упражне́ние 40)
+?? I want to buy a samovar. || Я хочу́ купи́ть самова́р.
+?? Show me this little samovar. || Покажи́те э́тот ма́ленький самова́р.
+?? How much does it cost? || Ско́лько он сто́ит?
+?? I like it. || Он мне нра́вится.
+?? OK. I'll take it. || Хорошо́. Я беру́.
+
+## Beyond samovars
+Я хочу́ купи́ть ико́ну. || I want to buy an icon.
+Я хочу́ купи́ть часы́. || I want to buy a watch.
+Ско́лько сто́ит ико́на? || How much does the icon cost?
+Ско́лько сто́ят часы́? || How much does the watch cost? (часы́ is plural)
+Ико́ны мо́жно вывози́ть из страны́? || Can icons be taken out of the country?
+
+## Drill: can it leave the country? (Упражне́ние 42)
+Model: Ико́ны мо́жно вывози́ть из страны́?
+?? карти́на || Карти́ны мо́жно вывози́ть из страны́?
+?? ва́за || Ва́зы мо́жно вывози́ть из страны́?
+?? кни́га || Кни́ги мо́жно вывози́ть из страны́?
+?? игру́шка || Игру́шки мо́жно вывози́ть из страны́?
+?? самова́р || Самова́ры мо́жно вывози́ть из страны́?
+?? брасле́т || Брасле́ты мо́жно вывози́ть из страны́?
+?? янта́рь || Янта́рь мо́жно вывози́ть из страны́?
+?? хруста́ль || Хруста́ль мо́жно вывози́ть из страны́?
+
+## Reading real ads (Упражне́ние 43)
+> Све́жие фру́кты и со́ки. || Fresh fruit and juices.
+> Бана́ны, апельси́ны со скла́да в Москве́. || Bananas and oranges from a Moscow warehouse.
+> Осуществля́ем доста́вку покупа́телям. || We deliver to customers.
+> Вкус, знако́мый с де́тства! || A taste you've known since childhood!
+> Стаби́льно ни́зкие це́ны! || Consistently low prices!
+> Косме́тика, туале́тная вода́, шампу́ни. || Cosmetics, eau de toilette, shampoos.
+> Шокола́д, 100 гр — 620 руб. || Chocolate, 100 g: 620 rubles.
+> Но́вые кварти́ры. || New apartments.
+> Офи́сная ме́бель. Доста́вка и сбо́рка. || Office furniture. Delivery and assembly.
+
+## Drill: crossword clues (Упражне́ние 44)
+?? ру́сская ку́кла || матрёшка
+?? карти́на в хра́ме, це́ркви || ико́на
+?? фру́кты из Флори́ды || апельси́ны
+?? где мы покупа́ем проду́кты || гастроно́м
+?? сла́дкий десе́рт || торт
+?? америка́нцы его́ пьют ка́ждое у́тро || ко́фе
+
+## Dative case: "to" or "for" someone
+The dative marks the indirect object; Russian needs no preposition.
+Я написа́л письмо́ бра́ту. || I wrote a letter to my brother.
+Я купи́ла э́ту кни́гу сестре́. || I bought this book for my sister.
+### Age
+Мне пятьдеся́т лет. || I'm 50 years old.
+Ей пятна́дцать лет. || She's 15.
+Ива́ну со́рок лет. || Ivan is 40.
+### How you feel
+Мне хо́лодно. || I'm cold.
+Ему́ ску́чно. || He's bored.
+Та́не интере́сно. || Tanya is interested.
+### Liking: the thing liked is the subject
+Э́тот самова́р мне нра́вится. || I like that samovar.
+Нам нра́вится наш преподава́тель. || We like our teacher.
+Де́тям не нра́вится учи́тельница. || The kids don't like their teacher.
+### After к, по and some verbs
+Я иду́ к врачу́. || I'm going to the doctor.
+Он идёт по у́лице. || He's walking along the street.
+Вы мне меша́ете. || You're bothering me.
+### Endings
+но́вому студе́нту, ста́рому до́му || (m.)
+но́вой студе́нтке, ста́рой кварти́ре || (f.)
+но́вому сло́ву, ста́рому кре́слу || (n.)
+но́вым студе́нтам, ста́рым костю́мам || (pl.)
+Pronouns: мне, тебе́, ему́, ей, нам, вам, им (after a preposition: к нему́, к ней, к ним).
+?? I'm 30 years old. || Мне три́дцать лет.
+?? She likes the samovar. || Ей нра́вится самова́р.
+?? He's cold. || Ему́ хо́лодно.
+?? I bought a book for my brother. || Я купи́л кни́гу бра́ту.
+
+## Useful words and expressions
+бу́сы || beads
+буты́лка || bottle
+гастроно́м || grocery store
+де́ньги || money
+игру́шка || toy
+каранда́ш || pencil
+карти́на || painting
+ка́сса || cash register
+кни́га || book
+колбаса́ || sausage
+кольцо́ || ring
+купи́ть || to buy
+магази́н || store
+матрёшка || nesting doll
+молоко́, моло́чный || milk, dairy (adj.)
+о́бувь || footwear
+оде́жда || clothes
+плати́ть || to pay
+плато́к || shawl, scarf
+пода́рок || present, gift
+показа́ть || to show
+понима́ть || to understand
+портфе́ль || briefcase
+проду́кты || groceries
+рубль (рубля́, рубле́й) || ruble (rubles)
+ру́чка || pen
+ры́нок (на ры́нке) || market (at the market)
+сейча́с || now
+се́рьги || earrings
+ско́лько? || how much? how many?
+су́мка || bag
+творо́г || cottage cheese
+тка́ни || fabrics
+ту́фли || shoes
+уже́ || already
+у́тром || in the morning
+хлеб || bread
+хоте́ть (я хочу́, он хо́чет, вы хоти́те) || to want
+часы́ || watch, clock
+ша́пка || hat
+шту́ка || piece
+э́тот, э́та, э́то, э́ти || this, these
+ювели́рный || jewelry (adj.)
+янта́рь || amber
+
+две, три, четы́ре ты́сячи || 2, 3, 4 thousand
+пять ты́сяч || 5 thousand

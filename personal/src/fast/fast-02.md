@@ -1,4 +1,4 @@
-# FAST 2 · География (Geography)
+# FAST 2 · Геогра'фия (Geography)
 Source: FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; album "FAST 02 Geography".
 
 ## Russia's neighbours (Упражне'ние 1)

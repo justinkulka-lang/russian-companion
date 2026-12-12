@@ -69,7 +69,11 @@ internal sealed interface NoteBlock {
     data class Say(val lines: List<Pair<String, String>>) : NoteBlock
     /** "?? prompt || answer": try it, then reveal. */
     data class Recall(val prompt: String, val answer: String) : NoteBlock
+    /** Unmarked "Russian || English" lines: a phrase list (FAST word lists and examples), at most [PHRASES_PER_BLOCK]. */
+    data class Phrases(val lines: List<Pair<String, String>>) : NoteBlock
 }
+
+private const val PHRASES_PER_BLOCK = 8
 
 private fun splitPair(text: String): Pair<String, String> {
     val parts = text.split("||", limit = 2)
@@ -116,6 +120,16 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
                 blocks += NoteBlock.Recall(prompt, answer)
                 i++
             }
+            line.contains("||") -> {
+                val items = mutableListOf<Pair<String, String>>()
+                while (i < lines.size && lines[i].isNotBlank() && lines[i].contains("||") && !lines[i].startsWith('#') &&
+                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i])
+                ) {
+                    items += splitPair(lines[i].trim())
+                    i++
+                }
+                items.chunked(PHRASES_PER_BLOCK).forEach { blocks += NoteBlock.Phrases(it) }
+            }
             line.startsWith("- ") -> {
                 val items = mutableListOf<String>()
                 while (i < lines.size && lines[i].startsWith("- ")) {
@@ -127,7 +141,8 @@ internal fun parseLessonNotes(markdown: String): List<NoteBlock> {
             else -> {
                 val text = StringBuilder()
                 while (i < lines.size && lines[i].isNotBlank() && !lines[i].startsWith('#') &&
-                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i])
+                    !lines[i].startsWith("- ") && !lines[i].trimStart().startsWith('|') && !isMarkedLine(lines[i]) &&
+                    !(text.isNotEmpty() && lines[i].contains("||"))
                 ) {
                     if (text.isNotEmpty()) text.append(' ')
                     text.append(lines[i].trim())
@@ -153,6 +168,7 @@ private fun NoteBlock.textLength(): Int = when (this) {
     is NoteBlock.Story -> lines.sumOf { it.first.length + it.second.length }
     is NoteBlock.Say -> lines.sumOf { it.first.length + it.second.length }
     is NoteBlock.Recall -> prompt.length + answer.length
+    is NoteBlock.Phrases -> lines.sumOf { it.first.length + it.second.length }
 }
 
 /**
@@ -186,7 +202,27 @@ internal fun paginateLessonNotes(blocks: List<NoteBlock>, maxChars: Int = 1400):
         }
         if (current.isNotEmpty()) pages += NotePage(subtitle, current)
     }
-    return pages
+    return pages.flatMap { page -> splitLongPage(page, maxChars) }
+}
+
+/** A page still over budget (a long word list or drill) is cut between blocks so each screen stays short. */
+private fun splitLongPage(page: NotePage, maxChars: Int): List<NotePage> {
+    if (page.blocks.size < 2 || page.blocks.sumOf { it.textLength() } <= maxChars) return listOf(page)
+    val out = mutableListOf<NotePage>()
+    var current = mutableListOf<NoteBlock>()
+    var size = 0
+    for (block in page.blocks) {
+        val length = block.textLength()
+        if (current.any { it !is NoteBlock.Heading } && size + length > maxChars) {
+            out += NotePage(page.title, current)
+            current = mutableListOf()
+            size = 0
+        }
+        current += block
+        size += length
+    }
+    if (current.isNotEmpty()) out += NotePage(page.title, current)
+    return out
 }
 
 private fun isCyrillic(c: Char) = c.code in 0x0400..0x052F || c == '\u0301'
@@ -232,6 +268,14 @@ internal fun cellHeadword(cell: String): String =
         java.text.Normalizer.Form.NFC,
     )
 
+internal fun fastLessonPath(fastNumber: Int): String = "fast/fast-%02d.md".format(fastNumber)
+
+internal fun readFastLesson(context: android.content.Context, fastNumber: Int): List<NoteBlock>? = try {
+    context.assets.open(fastLessonPath(fastNumber)).bufferedReader(Charsets.UTF_8).use { parseLessonNotes(it.readText()) }
+} catch (_: java.io.IOException) {
+    null
+}
+
 internal fun readLessonNotes(context: android.content.Context, unitNumber: Int): List<NoteBlock>? = try {
     context.assets.open(lessonNotesPath(unitNumber)).bufferedReader(Charsets.UTF_8).use { parseLessonNotes(it.readText()) }
 } catch (_: java.io.IOException) {
@@ -242,25 +286,69 @@ internal fun readLessonNotes(context: android.content.Context, unitNumber: Int):
 internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val blocks = remember(unitNumber) { readLessonNotes(context, unitNumber) }
-    val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
     val store = remember(context) { LessonReadStore(context) }
-    var page by rememberSaveable(unitNumber) {
-        mutableIntStateOf(store.page(unitNumber).coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
+    LessonReader(
+        readerKey = "unit-$unitNumber",
+        blocks = blocks,
+        headingText = unitTitle,
+        screenTitle = "Unit $unitNumber lesson",
+        savedPage = { store.page(unitNumber) },
+        onPage = { store.setPage(unitNumber, it) },
+        onLastPage = { store.markRead(unitNumber) },
+        audioOwner = unitNumber,
+        onBack = onBack,
+    )
+}
+
+/** FAST companion lesson (FSI FAST Russian, U.S. Government work), read in the same one-idea-per-page reader. */
+@Composable
+internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val blocks = remember(fastNumber) { readFastLesson(context, fastNumber) }
+    val store = remember(context) { LessonReadStore(context) }
+    LessonReader(
+        readerKey = "fast-$fastNumber",
+        blocks = blocks,
+        headingText = String(),
+        screenTitle = "FAST $fastNumber",
+        savedPage = { store.fastPage(fastNumber) },
+        onPage = { store.setFastPage(fastNumber, it) },
+        onLastPage = { store.markFastRead(fastNumber) },
+        audioOwner = 100 + fastNumber,
+        onBack = onBack,
+    )
+}
+
+@Composable
+private fun LessonReader(
+    readerKey: String,
+    blocks: List<NoteBlock>?,
+    headingText: String,
+    screenTitle: String,
+    savedPage: () -> Int,
+    onPage: (Int) -> Unit,
+    onLastPage: () -> Unit,
+    audioOwner: Int,
+    onBack: () -> Unit,
+) {
+    val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
+    var page by rememberSaveable(readerKey) {
+        mutableIntStateOf(savedPage().coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
     }
-    LaunchedEffect(unitNumber, page, pages.size) {
-        store.setPage(unitNumber, page)
+    LaunchedEffect(readerKey, page, pages.size) {
+        onPage(page)
         // The lesson counts as read once its last page is reached.
-        if (pages.isNotEmpty() && page == pages.lastIndex) store.markRead(unitNumber)
+        if (pages.isNotEmpty() && page == pages.lastIndex) onLastPage()
     }
     val bank = rememberWordBank()
     val clips = remember(bank) {
         bank.orEmpty().mapNotNull { word -> word.audioPath?.let { lessonWordKey(word.russian) to it } }.toMap()
     }
-    val play = rememberWordPlayback(unitNumber)
+    val play = rememberWordPlayback(audioOwner)
     val playPath: (String) -> Unit = { path -> play(path) {} }
     key(page) {
         V2Scaffold(
-            title = "Unit $unitNumber lesson",
+            title = screenTitle,
             tab = null,
             onTab = {},
             onBack = onBack,
@@ -281,8 +369,8 @@ internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () 
                 }
             } else null,
         ) {
-            if (page == 0) {
-                V2LearnerText(unitTitle, style = MaterialTheme.typography.headlineSmall,
+            if (page == 0 && headingText.isNotEmpty()) {
+                V2LearnerText(headingText, style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.semantics { heading(); testTag = "v2-notes-heading" })
                 Spacer(Modifier.height(8.dp))
             }
@@ -377,6 +465,25 @@ private fun StoryCard(lines: List<Pair<String, String>>, clips: Map<String, Stri
 }
 
 @Composable
+private fun PhraseList(lines: List<Pair<String, String>>, clips: Map<String, String>, play: (String) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        lines.forEachIndexed { index, (russian, english) ->
+            if (index > 0) HorizontalDivider(color = scheme.outlineVariant)
+            Column(Modifier.padding(vertical = 8.dp)) {
+                Text(
+                    tappableRussian(russian, clips, scheme.primary, play),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal),
+                )
+                if (english.isNotEmpty()) {
+                    Text(english, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun RecallCard(prompt: String, answer: String) {
     val scheme = MaterialTheme.colorScheme
     var shown by rememberSaveable(prompt, answer) { mutableStateOf(false) }
@@ -420,6 +527,7 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
         is NoteBlock.Story -> StoryCard(block.lines, clips, play, say = false)
         is NoteBlock.Say -> StoryCard(block.lines, clips, play, say = true)
         is NoteBlock.Recall -> RecallCard(block.prompt, block.answer)
+        is NoteBlock.Phrases -> PhraseList(block.lines, clips, play)
         is NoteBlock.Paragraph -> Text(noteInline(block.text), style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(vertical = 4.dp))
         is NoteBlock.Bullets -> Column(Modifier.padding(vertical = 4.dp)) {

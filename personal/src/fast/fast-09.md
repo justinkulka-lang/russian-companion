@@ -21,7 +21,7 @@ Source: FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transp
 Коне'ц ограниче'ний || end of restrictions
 Кругово'е движе'ние || roundabout
 Объе'зд || detour
-Бере'гись по'езда! || Watch out for trains!
+Береги'сь по'езда! || Watch out for trains!
 Ме'сто стоя'нки || parking
 Пункт пита'ния || food
 Пункт медици'нской по'мощи || first aid

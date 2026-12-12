@@ -151,7 +151,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 десе'рты || desserts
 
 ## Dialogue 2: Ordering lunch
-> — Де'вушка, приими'те, пожа'луйста, зака'з. || Excuse me, miss, could you take my order?
+> — Де'вушка, прими'те, пожа'луйста, зака'з. || Excuse me, miss, could you take my order?
 > — Я вас слу'шаю. || I'm listening.
 > — На заку'ску принеси'те, пожа'луйста, чёрную икру'. || For a starter, please bring black caviar.
 > — Чёрной икры' нет. Есть то'лько кра'сная. || There's no black caviar. Only red.
@@ -167,14 +167,14 @@ Note: нет + genitive: чёрная икра' → чёрной икры' не�
 > — Э'то всё. Спаси'бо. || That's all. Thank you.
 
 ## Drill: choose the answer (Упражне'ние 3)
-?? Де'вушка, приими'те, пожа'луйста, зака'з. || Я вас слу'шаю.
+?? Де'вушка, прими'те, пожа'луйста, зака'з. || Я вас слу'шаю.
 ?? Что вы хоти'те на пе'рвое? || На пе'рвое борщ.
 ?? А что на второ'е? || На второ'е котле'ты по-ки'евски с гарни'ром.
 ?? Сла'дкое бу'дете зака'зывать? || Принеси'те моро'женое и ко'фе.
 ?? Что ещё? || Э'то всё. Спаси'бо.
 
 ## Drill: say it in Russian (Упражне'ние 4)
-?? Take my order, please. || Приими'те, пожа'луйста, зака'з.
+?? Take my order, please. || Прими'те, пожа'луйста, зака'з.
 ?? I'd like salad as a starter. || На заку'ску принеси'те сала'т.
 ?? I'd like borscht for the first course. || На пе'рвое да'йте мне борщ.
 ?? I'd like chicken Kiev for the main course. || На второ'е принеси'те котле'ты по-ки'евски.
@@ -394,6 +394,6 @@ Pronouns: мной, тобо'й, им (с ним), ей (с ней), на'ми, 
 у'жин || supper
 ча'шка || cup
 Э'тот сто'лик за'нят. || This table is taken.
-Приими'те зака'з. || Take our order.
+Прими'те зака'з. || Take our order.
 Бо'льше ничего'. || Nothing else.
 Получи'те, пожа'луйста. || Here you are (when paying).

@@ -1,0 +1,175 @@
+# FAST 2 · Геогра́фия (Geography)
+Source: FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; album "FAST 02 Geography".
+
+## Russia's neighbours (Упражне́ние 1)
+Норве́гия || Norway
+Финля́ндия || Finland
+Эсто́ния || Estonia
+Ла́твия || Latvia
+Литва́ || Lithuania
+По́льша || Poland
+Белору́ссия || Belarus
+Украи́на || Ukraine
+Гру́зия || Georgia
+Азербайджа́н || Azerbaijan
+Казахста́н || Kazakhstan
+Кита́й || China
+Монго́лия || Mongolia
+Се́верная Коре́я || North Korea
+
+## Seas and oceans
+Балти́йское мо́ре || the Baltic Sea
+Фи́нский зали́в || the Gulf of Finland
+Чёрное мо́ре || the Black Sea
+Азо́вское мо́ре || the Sea of Azov
+Каспи́йское мо́ре || the Caspian Sea
+Се́верный Ледови́тый океа́н || the Arctic Ocean
+Ти́хий океа́н || the Pacific Ocean
+Япо́нское мо́ре || the Sea of Japan
+Охо́тское мо́ре || the Sea of Okhotsk
+Бе́рингово мо́ре || the Bering Sea
+
+## Compass points (Упражне́ние 2)
+се́вер || north
+юг || south
+за́пад || west
+восто́к || east
+на се́вере || in the north
+на ю́ге || in the south
+на за́паде || in the west
+на восто́ке || in the east
+
+## Regions of Russia
+Центра́льный райо́н || Central Russia
+Ура́л || the Urals
+Пово́лжье || the Volga region
+Сиби́рь || Siberia
+Да́льний Восто́к || the Far East
+Москва́ в Центра́льном райо́не. || Moscow is in Central Russia.
+Екатеринбу́рг на Ура́ле. || Yekaterinburg is in the Urals.
+Волгогра́д в Пово́лжье. || Volgograd is in the Volga region.
+Новосиби́рск в Сиби́ри. || Novosibirsk is in Siberia.
+Владивосто́к на Да́льнем Восто́ке. || Vladivostok is in the Far East.
+
+## Renamed cities (after 1991)
+Санкт-Петербу́рг (was Ленингра́д) || St Petersburg (was Leningrad)
+Ни́жний Но́вгород (was Го́рький) || Nizhny Novgorod (was Gorky)
+Екатеринбу́рг (was Свердло́вск) || Yekaterinburg (was Sverdlovsk)
+Тверь (was Кали́нин) || Tver (was Kalinin)
+Се́ргиев Поса́д (was Заго́рск) || Sergiev Posad (was Zagorsk)
+
+## Drill: is it the capital? (Упражне́ния 6-7)
+Pattern: Москва́ — столи́ца Росси́и? → Да, Москва́ — столи́ца Росси́и.
+?? Пари́ж — столи́ца Фра́нции? || Да, Пари́ж — столи́ца Фра́нции.
+?? Варша́ва — столи́ца По́льши? || Да, Варша́ва — столи́ца По́льши.
+?? Отта́ва — столи́ца Кана́ды? || Да, Отта́ва — столи́ца Кана́ды.
+?? Ло́ндон — столи́ца А́нглии? || Да, Ло́ндон — столи́ца А́нглии.
+?? Мадри́д — столи́ца Испа́нии? || Да, Мадри́д — столи́ца Испа́нии.
+?? Рим — столи́ца Ита́лии? || Да, Рим — столи́ца Ита́лии.
+?? То́кио — столи́ца Кита́я? (Пеки́н) || Нет, Пеки́н — столи́ца Кита́я.
+?? Анкара́ — столи́ца Ира́на? (Тегера́н) || Нет, Тегера́н — столи́ца Ира́на.
+?? Канбе́рра — столи́ца А́встрии? (Ве́на) || Нет, Ве́на — столи́ца А́встрии.
+?? Мадри́д — столи́ца Португа́лии? (Лиссабо́н) || Нет, Лиссабо́н — столи́ца Португа́лии.
+
+## Како́й? Which? (Упражне́ние 8)
+Како́й го́род — столи́ца А́нглии? || Which city is the capital of England?
+Ло́ндон. || London.
+
+## Что э́то? What is this? (Упражне́ние 9)
+Что э́то? || What is this?
+Э́то Москва́. || That is Moscow.
+
+## Где? Вот. Where is it? Here it is. (Упражне́ние 10)
+Pattern: replace the noun with он, она́, оно́.
+?? Где Москва́? || Вот она́.
+?? Где Ло́ндон? || Вот он.
+?? Где Чёрное мо́ре? || Вот оно́.
+?? Где Пра́га? || Вот она́.
+?? Где Берли́н? || Вот он.
+?? Где Росси́я? || Вот она́.
+?? Где Кана́да? || Вот она́.
+?? Где Каспи́йское мо́ре? || Вот оно́.
+?? Где о́зеро Байка́л? || Вот оно́.
+
+## Покажи́те... Show me... (Упражне́ние 12)
+Покажи́те Во́лгу. || Show me the Volga.
+Покажи́те Сиби́рь. || Show me Siberia.
+Покажи́те Ти́хий океа́н. || Show me the Pacific Ocean.
+Покажи́те Чёрное мо́ре. || Show me the Black Sea.
+
+## Климат Росси́и. Пого́да. (Climate. Weather.)
+> Росси́я — больша́я страна́. || Russia is a large country.
+> Кли́мат Росси́и разнообра́зный: || The climate of Russia is varied:
+> на Кра́йнем Се́вере — аркти́ческий; || in the Far North, arctic;
+> на ю́ге, в Со́чи — субтропи́ческий. || in the south, in Sochi, subtropical.
+> В европе́йской ча́сти Росси́и и в Сиби́ри кли́мат уме́ренный, континента́льный; || In European Russia and in Siberia the climate is moderate, continental;
+> на за́паде — мя́гкий, || in the west it is mild,
+> на восто́ке и се́веро-восто́ке — о́чень холо́дный и суро́вый. || in the east and northeast, very cold and severe.
+> На Да́льнем Восто́ке кли́мат морско́й. || In the Far East the climate is maritime.
+
+## Weather words (Упражне́ние 14)
+со́лнечно || sunny
+о́блачно || overcast
+дождь || rain
+снег || snow
+
+## Russia and its neighbours: who lives where
+Москва́ — столи́ца Росси́и. В Росси́и живу́т ру́сские. || Moscow is the capital of Russia. Russians live in Russia.
+Ки́ев — столи́ца Украи́ны. В Украи́не живу́т украи́нцы. || Kyiv is the capital of Ukraine. Ukrainians live in Ukraine.
+Ри́га — столи́ца Ла́твии. В Ла́твии живу́т латыши́. || Riga is the capital of Latvia. Latvians live in Latvia.
+Ви́льнюс — столи́ца Литвы́. В Литве́ живу́т лито́вцы. || Vilnius is the capital of Lithuania. Lithuanians live there.
+Та́ллин — столи́ца Эсто́нии. В Эсто́нии живу́т эсто́нцы. || Tallinn is the capital of Estonia. Estonians live there.
+Ми́нск — столи́ца Белору́ссии. В Белору́ссии живу́т белору́сы. || Minsk is the capital of Belarus. Belarusians live there.
+Тбили́си — столи́ца Гру́зии. В Гру́зии живу́т грузи́ны. || Tbilisi is the capital of Georgia. Georgians live there.
+Ерева́н — столи́ца Арме́нии. В Арме́нии живу́т армя́не. || Yerevan is the capital of Armenia. Armenians live there.
+Баку́ — столи́ца Азербайджа́на. В Азербайджа́не живу́т азербайджа́нцы. || Baku is the capital of Azerbaijan.
+Ташке́нт — столи́ца Узбекиста́на. В Узбекиста́не живу́т узбе́ки. || Tashkent is the capital of Uzbekistan.
+
+## Drill: do they live there? (Упражне́ние 17)
+Pattern: Таджи́ки живу́т в Таджикиста́не? → Да, они́ живу́т в Таджикиста́не. / Эсто́нцы живу́т в Ла́твии? → Нет, они́ живу́т в Эсто́нии.
+?? Ру́сские живу́т в Росси́и? || Да, они́ живу́т в Росси́и.
+?? Грузи́ны живу́т в Гру́зии? || Да, они́ живу́т в Гру́зии.
+?? Узбе́ки живу́т в Ла́твии? || Нет, они́ живу́т в Узбекиста́не.
+?? Азербайджа́нцы живу́т в Литве́? || Нет, они́ живу́т в Азербайджа́не.
+
+## True or false? (Упражне́ние 20)
+пра́вильно || true, correct
+непра́вильно || false, wrong
+?? В Узбекиста́не живу́т узбе́ки. || Пра́вильно.
+?? Ру́сские живу́т в Азербайджа́не. || Непра́вильно: ру́сские живу́т в Росси́и.
+?? Латыши́ живу́т в Ла́твии. || Пра́вильно.
+
+## Покажи́те... (Упражне́ния 18-19)
+Покажи́те, где живу́т украи́нцы. || Show where Ukrainians live.
+Покажи́те столи́цу Росси́и. || Show the capital of Russia.
+
+## Grammar notes (In case you were wondering)
+Gender by ending: masculine ends in a consonant or -ь (па́спорт, автомоби́ль, портфе́ль → он); neuter in -о or -е (о́зеро, мо́ре, пальто́ → оно́); feminine in -а, -я or -ь (ви́за, фами́лия, Сиби́рь → она́).
+но́вый дом || a new house
+но́вое зда́ние || a new building
+но́вая кварти́ра || a new flat
+но́вые дома́ || new houses
+хоро́ший студе́нт || a good student
+хоро́шая студе́нтка || a good (female) student
+Где бага́ж? — Вот он. || Where's the luggage? Here it is.
+Где Ли́нда? — Вот она́. || Where's Linda? Here she is.
+Он живёт в Москве́. || He lives in Moscow.
+Она́ живёт в Ки́еве. || She lives in Kyiv.
+Они́ живу́т в Аме́рике. || They live in America.
+Кто живёт в Украи́не? || Who lives in Ukraine?
+я живу́, ты живёшь, он живёт, мы живём, вы живёте, они́ живу́т || to live: all present forms
+како́й, како́е, кака́я, каки́е || which, what kind of (he, it, she, they forms)
+Я иду́ в теа́тр. || I am going to the theatre.
+Кни́га на столе́. || The book is on the table.
+Э́то моя́ ру́чка. || This is my pen.
+Мой брат — инжене́р. || My brother is an engineer.
+Э́то Бе́лый дом. || This is the White House.
+Ру́сский язы́к о́чень интере́сный, но тру́дный. || Russian is very interesting but difficult.
+
+## Useful words
+Где? || Where?
+го́род || city, town
+Добро́ пожа́ловать! || Welcome!
+кто; Кто э́то? || who; Who is that?
+пого́да || weather
+столи́ца || capital

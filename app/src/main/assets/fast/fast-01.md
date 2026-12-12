@@ -1,0 +1,49 @@
+# FAST 1 · Алфави́т (The alphabet)
+Source: FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet".
+
+## The Cyrillic alphabet
+The alphabet is named for St. Cyril, a Greek missionary who brought writing to the Slavs in the 9th century. It has 33 letters: 10 vowels, 20 consonants, 1 semivowel (й) and 2 signs with no sound of their own (ъ, ь).
+
+## Letters that look and sound like English
+А, К, М, О, Т, Е sound roughly as you'd expect.
+!! ма́ма, коме́та, кот || mom, comet, cat
+!! а́том, кака́о, мо́кко || atom, cocoa, mocha
+!! те́ма, том, Ме́кка || theme, volume, Mecca
+
+## Look-alikes with different sounds
+Р is a flapped r (like the tt in "letter"); У is oo; С is s; В is v; Н is n.
+!! ка́сса, метро́, тра́ктор || cash register, metro, tractor
+!! ка́ктус, Москва́ || cactus, Moscow
+!! метр, курс, ма́сса, кво́та || meter, course, mass, quota
+!! мото́р, текст, торт, ма́ска || motor, text, cake, mask
+!! квас, а́рка, ао́рта, ка́рта || kvass, arch, aorta, map
+!! акт, а́втор, ко́смос, теа́тр || act, author, cosmos, theater
+!! арома́т, сорт, самова́р, автома́т || aroma, sort, samovar, vending machine
+!! но́та, танк || musical note, tank
+!! сена́тор, нерв, нос || senator, nerve, nose
+!! ветера́н, океа́н, мане́ра || veteran, ocean, manner
+!! моме́нт, но́рма, но́мер || moment, norm, number
+!! рестора́н, ва́нна, НА́ТО || restaurant, bathtub, NATO
+?? КА́ССА || cash register
+?? ТЕА́ТР || theater
+?? РЕСТОРА́Н || restaurant
+?? САМОВА́Р || samovar
+?? НО́МЕР || number, hotel room
+
+## Sound guide
+А a as in father · Б b as in boat · В v as in vote · Г g as in goat || vowels and consonants
+Д d as in dog · Е ye as in yet · Ё yo as in yo-yo · Ж s as in measure || (sound guide)
+З z as in zoo · И ee as in meet · Й y as in boy · К k as in kite || (sound guide)
+Л l as in loan · М m as in mop · Н n as in no · О o as in know · П p as in rope || (sound guide)
+Р trilled r · С s as in sew · Т t as in top · У oo as in food · Ф f as in foot || (sound guide)
+Х like Spanish j in junta · Ц ts as in lets · Ч ch as in chair · Ш sh as in show · Щ long soft shch || (sound guide)
+Ъ hard sign · Ы like the i in milk, further back · Ь soft sign || (sound guide)
+Э e as in let · Ю yu as in you · Я ya as in yard || (sound guide)
+
+## Reading headlines
+!! Росси́я, Москва́, старт, диало́г || Russia, Moscow, start, dialogue
+!! пресс-конфере́нция, ю́мор, культу́ра, спорт || press conference, humor, culture, sport
+!! поли́тика, эконо́мика, факт || politics, economics, fact
+?? ДИАЛО́Г || dialogue
+?? ЭКОНО́МИКА || economics
+?? КУЛЬТУ́РА || culture

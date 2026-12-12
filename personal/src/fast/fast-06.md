@@ -87,7 +87,7 @@ Note: со'рок and девяно'сто don't follow the pattern. Compound num
 ## Moscow addresses (Упражне'ние 8)
 A Russian address runs street, building (дом), then block (ко'рпус), entrance (подъе'зд) and apartment (кварти'ра).
 !! Америка'нское посо'льство, Нови'нский бульва'р 19/23 || American Embassy, 19/23 Novinsky Boulevard
-!! Ку'тузовский проспе'кт 7/4, ко'рпус 2 || 7/4 Kutuzovsky Prospekt, block 2
+!! Куту'зовский проспе'кт 7/4, ко'рпус 2 || 7/4 Kutuzovsky Prospekt, block 2
 !! Ле'нинский проспе'кт 93, ко'рпус 2, подъе'зд 3 || 93 Leninsky Prospekt, block 2, entrance 3
 !! Ломоно'совский проспе'кт 38 || 38 Lomonosovsky Prospekt
 !! Ул. Вави'лова 83 || 83 Vavilov Street
