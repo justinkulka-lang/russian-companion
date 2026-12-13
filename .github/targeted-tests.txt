@@ -18,3 +18,5 @@ dev.russiancompanion.v2.Unit6FeedbackCorrectionTest
 dev.russiancompanion.v2.audio.V2ClipPlaybackTest
 dev.russiancompanion.v2.audio.V2ListenPanelTest
 dev.russiancompanion.v2.FullAuditCorrectionTest.f10_repeatedTapsDuringADelayedWriteLockTheItem
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+dev.russiancompanion.v2.ui.TestPlanTest

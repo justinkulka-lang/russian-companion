@@ -42,6 +42,18 @@ internal data class V2FastAudioRoute(val fastNumber: Int)
 @Serializable
 internal data object V2MistakeLogRoute
 
+@Serializable
+internal data object V2ListeningRoute
+
+@Serializable
+internal data object V2SpeakingRoute
+
+@Serializable
+internal data object V2TutorBriefRoute
+
+@Serializable
+internal data object V2TestPlanRoute
+
 /** unitNumber 0 opens the word trainer on the units up to the current one. */
 @Serializable
 internal data class V2WordsRoute(val unitNumber: Int = 0)

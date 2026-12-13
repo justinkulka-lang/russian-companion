@@ -1,0 +1,21 @@
+# FAST listening practice (gap analysis 12/13/2026). Built into assets/fast-listen by personal/build_listening.py.
+# id	fast	section title in fast-NN.md	track	start	end	question	answer	wrong (|)	gap word (apostrophe stress)	held for a later check (1) or practice (0)
+# Start and end: the first normal-speed reading in the track, timed with Whisper small and matched to every line (match 0.92-1.00).
+f04-a	4	Dialogue 1: About the family	fast-04-01.ogg	10.71	25.16	What children does the second speaker have?	A son and a daughter	One son|Two daughters|No children	дочь	0
+f04-b	4	Variant: asking a woman	fast-04-01.ogg	58.66	74.61	How many children does Linda have?	One son	A son and a daughter|Two sons|No children	оди'н	0
+f04-c	4	Dialogue 2: A big family or a small one?	fast-04-01.ogg	106.70	131.86	Where do the grandparents live?	In Washington	In Moscow|In New York|With the speaker	Вашингто'не	0
+f04-d	4	Variant 2	fast-04-01.ogg	193.38	208.96	Who is in the second speaker's family?	Mother, father, brother and sister	Just parents|A wife and a son|Two brothers and a grandmother	оте'ц	0
+f05-a	5	Dialogue 1: Where do you work?	fast-05-01.ogg	14.07	37.38	Where does the engineer work?	At an aviation factory	At the American Embassy|At the Ministry of Foreign Affairs|At a bank	заво'де	0
+f05-b	5	Variant: at the ministry	fast-05-01.ogg	92.09	115.72	What is the speaker's job?	Secretary in the information department	Economist at the embassy|Mechanical engineer at a factory|Teacher at a school	секрета'рь	0
+f06-a	6	Dialogue 1: A new apartment	fast-06-01.ogg	17.68	41.50	What is the new address?	2 Prospekt Mira, apartment 5	5 Prospekt Mira, apartment 2|720 Rosinka|12 Prospekt Mira, apartment 5	кварти'ра	0
+f06-b	6	Variant: a new house	fast-06-01.ogg	93.98	116.53	Where is the new house?	Far away, in a new district	Near a metro station|Downtown|On Leninsky Prospekt	райо'не	0
+f06-c	6	Dialogue 2: Where did you live before?	fast-06-01.ogg	166.46	195.49	Where did Linda live in America?	In a house in Maryland	In an apartment in Maryland|In a house in New York|In an apartment in New York	жила'	0
+f06-d	6	Variant 2	fast-06-01.ogg	251.41	280.13	Where did Mark live in America?	In an apartment in New York	In a house in New York|In an apartment in Maryland|In a house in Maryland	Нью-Йо'рке	1
+f07-a	7	Dialogue 1: At the "Gifts" store	fast-07-01.ogg	13.05	44.36	How much is the matryoshka?	35,000 rubles	25,000 rubles|30,000 rubles|53,000 rubles	пять	0
+f07-b	7	Variant: a shawl	fast-07-01.ogg	116.59	146.10	How much is the shawl?	70,000 rubles	17,000 rubles|60,000 rubles|7,000 rubles	Се'мьдесят	0
+f07-c	7	Dialogue 2: At the central market	fast-07-05.ogg	8.31	23.93	What does the customer buy?	Two kilos of apples at 3,000 rubles a kilo	Three kilos of apples at 2,000 rubles a kilo|Two kilos of oranges at 3,000 rubles a kilo|One kilo of apples at 3,000 rubles	два	0
+f07-d	7	Variant: oranges	fast-07-05.ogg	58.55	74.98	How many kilos of oranges, at what price?	Three kilos at 6,000 rubles a kilo	Six kilos at 3,000 rubles a kilo|Three kilos at 7,000 rubles a kilo|Two kilos at 6,000 rubles a kilo	три	1
+f07-e	7	Dialogue 3: At the grocery store	fast-07-06.ogg	154.19	182.92	What does the customer buy, and for how much?	Half a kilo of cottage cheese for 400 rubles	A kilo of cottage cheese for 800 rubles|Milk for 400 rubles|Half a kilo of milk for 800 rubles	полкило'	0
+f07-f	7	Dialogue 4: At the deli counter	fast-07-07.ogg	65.02	86.44	How much sausage does the customer ask for?	300 grams	3 kilos|500 grams|200 grams	три'ста	0
+f07-g	7	Variant: at the bakery	fast-07-07.ogg	135.65	158.99	What does the customer buy?	A long white loaf and a loaf of black bread	Two long white loaves|Only black bread|White bread and milk	чёрного	0
+f07-h	7	Dialogue 5: At the consignment store	fast-07-11.ogg	86.79	123.40	What does the customer decide?	To buy the small old samovar for 400,000 rubles	Not to buy, because samovars cannot leave the country|To buy a big new samovar|To come back later	беру'	1

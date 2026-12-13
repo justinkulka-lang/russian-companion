@@ -468,3 +468,44 @@ v2/ui/V2WordTrainer.kt	word_plan	preference file name; not shown
 v2/ui/V2WordTrainer.kt	daily_new_limit	preference key; not shown
 v2/ui/V2WordTrainer.kt	new_day	preference key; not shown
 v2/ui/V2WordTrainer.kt	new_count	preference key; not shown
+v2/ui/V2Listening.kt	v2-listening-check	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-finish	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-gap	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-open-${clip.id}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-option-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-play	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-question	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-slow	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-stop	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	fast-listen/	asset folder path; not shown
+v2/ui/V2Listening.kt	fast-listen/clips.tsv	asset path; not shown
+v2/ui/V2Listening.kt	fast_listening	preference file name; not shown
+v2/ui/V2Listening.kt	listening-${clip.id}	audio owner key; not shown
+v2/ui/V2Speaking.kt	v2-brief-goal	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-brief-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-add-brief	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-brief	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-finish	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-model	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-open-${s.id}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-record	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-replay	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-stop	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-task	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	speaking_turns	preference file name; not shown
+v2/ui/V2Screens.kt	v2-open-listening	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-speaking	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-test-plan	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-add-$m	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-finish-lesson	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-forecast	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-interim	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-save-interim	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-score	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-save-result	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	test_plan	preference file name; not shown

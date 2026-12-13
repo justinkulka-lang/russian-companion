@@ -1,0 +1,249 @@
+package dev.russiancompanion.v2.ui
+
+import android.content.Context
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+import kotlin.random.Random
+
+/**
+ * Gap analysis 12/13/2026, step 3: connected listening from the FAST albums. Each clip is one FAST dialogue at normal
+ * speed, cut by personal/build_listening.py into assets/fast-listen. The learner hears it with the text hidden and answers
+ * a question on a detail, then fills one gap with the text shown (replay and slower speed allowed), then reads along at
+ * normal speed. Clips marked held stay out of practice so they are unheard for a later check. FAST 11 is never used.
+ */
+internal data class ListeningClip(
+    val id: String,
+    val fast: Int,
+    val path: String,
+    val question: String,
+    val answer: String,
+    val wrong: List<String>,
+    val gap: String,
+    val transcript: List<String>,
+    val english: List<String>,
+    val held: Boolean,
+)
+
+internal const val LISTENING_PATH = "fast-listen/clips.tsv"
+private const val GAP_MARK = "_____"
+
+internal fun parseListeningClips(text: String): List<ListeningClip> = text.lineSequence()
+    .filter { it.isNotBlank() && !it.startsWith("#") }
+    .mapNotNull { line ->
+        val c = line.split('\t')
+        if (c.size < 10) return@mapNotNull null
+        val fast = c[1].toIntOrNull() ?: return@mapNotNull null
+        if (fast !in FastLessons.titles) return@mapNotNull null
+        ListeningClip(c[0], fast, "fast-listen/" + c[2], c[3], c[4], c[5].split('|').map { it.trim() }, c[6],
+            c[7].split('|').map { it.trim() }, c[8].split('|').map { it.trim() }, c[9].trim().firstOrNull() == '1')
+    }.toList()
+
+internal fun readListeningClips(context: Context): List<ListeningClip> = try {
+    context.assets.open(LISTENING_PATH).bufferedReader(Charsets.UTF_8).use { parseListeningClips(it.readText()) }
+} catch (_: java.io.IOException) {
+    emptyList()
+}
+
+/** The transcript with the first use of the gap word blanked out. */
+internal fun gappedTranscript(clip: ListeningClip): List<String> {
+    var done = false
+    return clip.transcript.map { line ->
+        if (!done && clip.gap in line) {
+            done = true
+            line.replaceFirst(clip.gap, GAP_MARK)
+        } else line
+    }
+}
+
+internal fun gapAnswerRight(response: String, clip: ListeningClip): Boolean = plainWord(response) == plainWord(clip.gap)
+
+/** One result per clip: the day, whether the first answer was right and whether the gap was right. */
+internal data class ListeningResult(val day: Long, val firstRight: Boolean, val gapRight: Boolean)
+
+internal class ListeningStore(context: Context) {
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    fun all(): Map<String, ListeningResult> = prefs.all.mapNotNull { (key, value) ->
+        val parts = (value as? String)?.split(':') ?: return@mapNotNull null
+        val day = parts.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null
+        val flags = parts.getOrNull(1).orEmpty()
+        key to ListeningResult(day, flags.getOrNull(0) == '1', flags.getOrNull(1) == '1')
+    }.toMap()
+    fun save(id: String, result: ListeningResult) {
+        prefs.edit().putString(id, buildString {
+            append(result.day)
+            append(':')
+            append(if (result.firstRight) '1' else '0')
+            append(if (result.gapRight) '1' else '0')
+        }).apply()
+    }
+    private companion object { const val PREFS_NAME = "fast_listening" }
+}
+
+@Composable
+internal fun V2ListeningScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val clips = remember { readListeningClips(context).filterNot { it.held } }
+    val store = remember { ListeningStore(context) }
+    var results by remember { mutableStateOf(store.all()) }
+    var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    val open = clips.firstOrNull { it.id == openId }
+    if (open != null) {
+        V2ListeningTask(open, onDone = { result ->
+            store.save(open.id, result)
+            results = store.all()
+            openId = null
+        }, onBack = { openId = null })
+        return
+    }
+    V2Scaffold(title = "Listening", tab = null, onTab = {}, onBack = onBack) {
+        Text(
+            "Short FAST conversations at normal speed. Listen once with the text hidden and answer, then fill a gap, then read along.",
+            modifier = Modifier.semantics { testTag = "v2-listening-heading" },
+        )
+        if (clips.isEmpty()) {
+            Text("The listening clips could not be opened on this device.")
+            return@V2Scaffold
+        }
+        val firstTry = clips.count { results[it.id]?.firstRight == true }
+        val tried = clips.count { it.id in results }
+        V2Status("$tried of ${clips.size} clips done. Right on the first listen: $firstTry.")
+        clips.groupBy { it.fast }.toSortedMap().forEach { (fast, fastClips) ->
+            Text(FastLessons.label(fast), style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+            fastClips.forEachIndexed { i, clip ->
+                val result = results[clip.id]
+                val status = when {
+                    result == null -> "New"
+                    result.firstRight -> "Right first time"
+                    else -> "Try again"
+                }
+                V2Card("Conversation ${i + 1}", clip.question, status, { openId = clip.id }, tag = "v2-listening-open-${clip.id}")
+            }
+        }
+    }
+}
+
+private enum class ListeningStage { HIDDEN, GAP, READ }
+
+@Composable
+private fun V2ListeningTask(clip: ListeningClip, onDone: (ListeningResult) -> Unit, onBack: () -> Unit) {
+    val engine = LocalLessonAudio.current?.engine
+    rememberWordPlayback("listening-${clip.id}")
+    val playback = remember(clip.id) { FastPlayback() }
+    var stage by rememberSaveable(clip.id) { mutableStateOf(ListeningStage.HIDDEN) }
+    var plays by rememberSaveable(clip.id) { mutableIntStateOf(0) }
+    var picked by rememberSaveable(clip.id) { mutableStateOf<String?>(null) }
+    var typed by rememberSaveable(clip.id) { mutableStateOf("") }
+    var gapChecked by rememberSaveable(clip.id) { mutableStateOf(false) }
+    val options = remember(clip.id) { (clip.wrong + clip.answer).shuffled(Random(clip.id.hashCode())) }
+    fun play(slow: Boolean) {
+        val finish = playback.start(clip.path)
+        plays += 1
+        if (engine == null) finish(false) else engine.playModel(clip.path, if (slow) 0.75f else 1.0f, finish)
+    }
+    @Composable
+    fun PlayButtons(allowSlow: Boolean) {
+        if (playback.playing == clip.path) {
+            V2PrimaryButton("Stop", {
+                playback.stop()
+                engine?.stopPlayback()
+            }, tag = "v2-listening-stop")
+        } else {
+            V2PrimaryButton(if (plays == 0) "Play at normal speed" else "Play again", { play(false) }, tag = "v2-listening-play")
+            if (allowSlow) V2SecondaryButton("Play slower (0.75×)", { play(true) }, tag = "v2-listening-slow")
+        }
+        if (playback.failed == clip.path) Text("This recording stopped or could not play.")
+    }
+
+    V2Scaffold(title = "Listening", tab = null, onTab = {}, onBack = onBack) {
+        Text(FastLessons.label(clip.fast), style = MaterialTheme.typography.labelLarge)
+        when (stage) {
+            ListeningStage.HIDDEN -> {
+                Text("1. Listen with the text hidden", style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() })
+                Text(clip.question, style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.semantics { testTag = "v2-listening-question" })
+                PlayButtons(allowSlow = false)
+                if (picked == null && plays > 1) Text("Try to answer after one listen. That is what a test asks of you.")
+                Spacer(Modifier.height(8.dp))
+                options.forEachIndexed { i, option ->
+                    val mark = when {
+                        picked == null -> ""
+                        option == clip.answer -> "  ✓"
+                        option == picked -> "  ✗"
+                        else -> ""
+                    }
+                    V2SecondaryButton(option + mark, { if (picked == null) picked = option },
+                        enabled = plays > 0, tag = "v2-listening-option-$i")
+                }
+                picked?.let { choice ->
+                    Text(if (choice == clip.answer) "Right." else "Not this time. The answer is: ${clip.answer}",
+                        style = MaterialTheme.typography.titleMedium)
+                    V2PrimaryButton("Next: fill the gap", { stage = ListeningStage.GAP }, tag = "v2-listening-next")
+                }
+            }
+            ListeningStage.GAP -> {
+                Text("2. Fill the gap", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                Text("Play it again, slower if you like, and write the missing word.")
+                PlayButtons(allowSlow = true)
+                gappedTranscript(clip).forEach { line ->
+                    V2LearnerText(line, style = MaterialTheme.typography.bodyLarge, russianExample = true,
+                        modifier = Modifier.padding(vertical = 2.dp))
+                }
+                OutlinedTextField(
+                    value = typed,
+                    onValueChange = { if (!gapChecked) typed = it },
+                    label = { Text("Missing word") },
+                    singleLine = true,
+                    keyboardOptions = RussianAnswerKeyboardOptions,
+                    modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-listening-gap" },
+                )
+                if (!gapChecked) {
+                    V2PrimaryButton("Check", { gapChecked = true }, enabled = typed.isNotBlank(), tag = "v2-listening-check")
+                } else {
+                    Text(if (gapAnswerRight(typed, clip)) "Right." else "The word is:", style = MaterialTheme.typography.titleMedium)
+                    V2LearnerText(clip.gap, style = MaterialTheme.typography.headlineSmall, russianExample = true)
+                    V2PrimaryButton("Next: read along", { stage = ListeningStage.READ }, tag = "v2-listening-next")
+                }
+            }
+            ListeningStage.READ -> {
+                Text("3. Read along at normal speed", style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() })
+                PlayButtons(allowSlow = false)
+                clip.transcript.forEachIndexed { i, line ->
+                    Column(Modifier.padding(vertical = 4.dp)) {
+                        V2LearnerText(line, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+                        Text(clip.english.getOrElse(i) { String() }, style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Text("Say each line along with the recording, then finish.")
+                V2PrimaryButton("Finish", {
+                    playback.stop()
+                    engine?.stopPlayback()
+                    onDone(ListeningResult(LocalDate.now().toEpochDay(), picked == clip.answer, gapAnswerRight(typed, clip)))
+                }, tag = "v2-listening-finish")
+            }
+        }
+    }
+}

@@ -20,6 +20,8 @@ A comma separates decimals. Thousands are usually grouped with a space (12 000 �
 > — Я хочу' купи'ть плато'к. || I want to buy a shawl.
 > — Како'й плато'к вам показа'ть? Вот э'тот? || Which shawl shall I show you? This one?
 > — Да, пожа'луйста, э'тот. Ско'лько он сто'ит? || Yes, please, this one. How much is it?
+> — Се'мьдесят ты'сяч рубле'й. || Seventy thousand rubles.
+> — Ско'лько? || How much?
 > — Се'мьдесят ты'сяч рубле'й. Плати'те в ка'ссу. || Seventy thousand rubles. Pay at the register.
 Note: in the store described in this lesson you choose at the counter, pay at the ка'сса, then collect the item with the receipt.
 

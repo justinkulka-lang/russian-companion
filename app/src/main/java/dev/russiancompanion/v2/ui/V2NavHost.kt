@@ -90,6 +90,7 @@ internal fun V2NavHost(
                     onTab = ::goTab,
                     onSavedWork = { navController.navigate(V2SavedWorkRoute) },
                     onSetUnitTarget = onSetUnitTarget,
+                    onTestPlan = { navController.navigate(V2TestPlanRoute) },
                     onStudy = { kind ->
                         when (kind) {
                             StudyStepKind.LESSON -> navController.navigate(V2LessonNotesRoute(learner.currentUnitNumber))
@@ -235,6 +236,8 @@ internal fun V2NavHost(
                 onWords = { navController.navigate(V2WordsRoute()) },
                 onPlacement = { navController.navigate(V2PlacementRoute) },
                 onMockTest = { navController.navigate(V2MockTestRoute) },
+                onListening = { navController.navigate(V2ListeningRoute) },
+                onSpeaking = { navController.navigate(V2SpeakingRoute) },
             )
         }
         composable<V2PlacementRoute> {
@@ -274,6 +277,18 @@ internal fun V2NavHost(
             val fast = entry.toRoute<V2FastLessonRoute>().fastNumber
             V2FastLessonScreen(fast, onBack = { navController.popBackStack() },
                 onOpenAudio = { navController.navigate(V2FastAudioRoute(fast)) })
+        }
+        composable<V2ListeningRoute> {
+            V2ListeningScreen(onBack = { navController.popBackStack() })
+        }
+        composable<V2SpeakingRoute> {
+            V2SpeakingScreen(onBack = { navController.popBackStack() }, onBrief = { navController.navigate(V2TutorBriefRoute) })
+        }
+        composable<V2TestPlanRoute> {
+            V2TestPlanScreen(onBack = { navController.popBackStack() })
+        }
+        composable<V2TutorBriefRoute> {
+            V2TutorBriefScreen(onBack = { navController.popBackStack() })
         }
         composable<V2FastAudioRoute> { entry ->
             V2FastAudioScreen(entry.toRoute<V2FastAudioRoute>().fastNumber, onBack = { navController.popBackStack() })

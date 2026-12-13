@@ -264,6 +264,7 @@ internal fun V2TodayScreen(
     onSavedWork: () -> Unit,
     onSetUnitTarget: (Int, Long?) -> Unit = { _, _ -> },
     onStudy: (StudyStepKind) -> Unit = { if (it == StudyStepKind.UNIT_WORK) onContinue(target) },
+    onTestPlan: () -> Unit = {},
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
@@ -343,6 +344,9 @@ internal fun V2TodayScreen(
             Spacer(Modifier.height(12.dp))
         }
         if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan, onStudy)
+        Spacer(Modifier.height(12.dp))
+        val testPlan = remember(minute) { testPlanSummary(TestPlanStore(context), java.time.LocalDate.now().toEpochDay()) }
+        V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
@@ -838,6 +842,8 @@ internal fun V2PracticeScreen(
     onWords: () -> Unit = {},
     onPlacement: () -> Unit = {},
     onMockTest: () -> Unit = {},
+    onListening: () -> Unit = {},
+    onSpeaking: () -> Unit = {},
 ) {
     val minute = rememberReviewMinute()
     val audio = LocalLessonAudio.current?.clips
@@ -860,6 +866,10 @@ internal fun V2PracticeScreen(
         }, tag = "v2-practice-recommended")
         V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
             null, onWords, tag = "v2-open-words")
+        V2Card("Listening: FAST conversations", "Hear a short conversation once at normal speed, answer, fill a gap, then read along.",
+            null, onListening, tag = "v2-open-listening")
+        V2Card("Speaking turns", "Answer aloud in $SPEAKING_SECONDS seconds, change a detail, ask a question back. Build a tutor brief.",
+            null, onSpeaking, tag = "v2-open-speaking")
         V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
