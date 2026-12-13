@@ -1,4 +1,4 @@
-# PR 84 audit regressions and the existing FAST checks.
+# PR 84 audit regressions and FAST and A2 dialogue checks.
 dev.russiancompanion.v2.FastLessonsTest
 dev.russiancompanion.v2.FastAudioTracksTest
 *UiStringLintTest

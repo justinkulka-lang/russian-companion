@@ -76,7 +76,10 @@ internal fun buildDialogueQuestions(lines: List<DialogueLine>, count: Int, rando
     // Include both sources when available, even on a draw that would otherwise contain just one.
     val selected = (shuffled.distinctBy { it.fromFast } + shuffled).distinct().take(count).shuffled(random)
     return selected.map { line ->
-        val wrong = usable.map { it.english }.filter { it != line.english }.shuffled(random).take(3)
+        // A lesson often teaches several ways to say the same thing. In particular the hotel
+        // dialogues ask for a room number in two ways and have two equivalent farewells.
+        val wrong = usable.filter { it.unit != line.unit }.shuffled(random).take(3).map { it.english }
+        if (wrong.size < 3) return emptyList()
         QuizQuestion(QuizPart.DIALOGUE, line.unit, (wrong + line.english).shuffled(random), line.english, russian = line.russian)
     }
 }

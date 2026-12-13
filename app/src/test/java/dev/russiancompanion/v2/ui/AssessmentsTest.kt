@@ -78,6 +78,20 @@ class A2PracticeTestTest {
         assertFalse(lines.any { it.russian.startsWith("—") })
     }
 
+    @Test fun alternatePhrasingsFromOneLessonAreNeverCompetingAnswers() {
+        val lines = allDialogueLines()
+        val byUnit = lines.groupBy { it.unit }.mapValues { (_, rows) -> rows.map { it.english }.toSet() }
+        // These seeds gave competing send-offs, embassy directions, occupations and room questions.
+        for (seed in listOf(657, 1699, 1849, 2583)) {
+            val questions = buildDialogueQuestions(lines, MockLevel.A2.dialogueCount, Random(seed))
+            assertEquals(15, questions.size)
+            for (question in questions) {
+                assertEquals(listOf(question.answer), question.options.filter { it in byUnit.getValue(question.unit) })
+            }
+        }
+        assertTrue(buildDialogueQuestions(lines.filter { it.unit == 16 }, 15, Random(657)).isEmpty())
+    }
+
     @Test fun dialogueQuestionsHaveFourDistinctOptionsAndOneRightAnswer() {
         val lines = allDialogueLines()
         repeat(20) { seed ->
