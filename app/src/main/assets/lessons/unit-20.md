@@ -4,10 +4,10 @@ This lesson covers the Russian system for "go", "carry" and "lead": one-directio
 
 ## Story: Going around town
 
-Max wants to see the city on his own. Nina Petrovna explains how to get around. Listen to the two kinds of "go": one trip in one direction, or going regularly and round trips.
+Max wants to see the city on his own. Nina Petrovna now uses the familiar form with Max. He still addresses her politely. She explains how to get around. Listen to the two kinds of "go": one trip in one direction, or going regularly and round trips.
 
 > — Ни́на Петро́вна, я иду́ в музе́й. Как туда́ дойти́? || Nina Petrovna, I'm going to the museum. How do I get there on foot?
-> — Пешко́м далеко́. Лу́чше езжа́й на тролле́йбусе. || It's far on foot. Better to go by trolleybus.
+> — Пешко́м далеко́. Лу́чше езжа́й на тролле́йбусе. || It's far on foot. You’d better take the trolleybus.
 > — А вы ча́сто е́здите в центр? || And do you often go to the centre?
 > — Ка́ждую суббо́ту. Я хожу́ на ры́нок, а пото́м е́ду домо́й на авто́бусе. || Every Saturday. I go to the market, and then I take the bus home.
 > — Мо́жно, я пойду́ с ва́ми в суббо́ту? Я понесу́ су́мки. || May I go with you on Saturday? I'll carry the bags.

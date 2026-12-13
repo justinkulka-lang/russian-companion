@@ -11,7 +11,7 @@ The alphabet is named for St. Cyril, a Greek missionary who brought writing to t
 !! те́ма, том, Ме́кка || theme, volume, Mecca
 
 ## Look-alikes with different sounds
-Р is a flapped r (like the tt in "letter"); У is oo; С is s; В is v; Н is n.
+Р is a tapped or trilled r. У sounds like oo, С like s, В like v and Н like n in these examples.
 !! ка́сса, метро́, тра́ктор || cash register, metro, tractor
 !! ка́ктус, Москва́ || cactus, Moscow
 !! метр, курс, ма́сса, кво́та || meter, course, mass, quota

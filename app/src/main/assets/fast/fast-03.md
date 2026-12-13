@@ -7,7 +7,7 @@ Selected and adapted from FSI FAST Russian, Lesson 3 (U.S. Government work). Bin
 До́брый день! || Good afternoon!
 До́брый ве́чер! || Good evening!
 Приве́т! || Hi!
-Note: Здра́вствуйте is said once a day; later the same day use another greeting. Приве́т and the slangy Салю́т! are informal.
+You usually say Здра́вствуйте when you first meet someone that day. A nod can be enough if you meet again. Приве́т and the slangy Салю́т! are informal.
 
 ## How are you?
 Как пожива́ете? || How are you?
@@ -36,7 +36,7 @@ Note: Здра́вствуйте is said once a day; later the same day use anot
 Моё и́мя... || My (first) name is...
 
 ## Вы and ты
-Вы is formal and plural: work, older people, strangers. Ты is for family, friends, children and pets. Adults start with вы; one may later suggest ты:
+Use вы for more than one person or to address one person politely. Ты is common with close friends, family, children and pets. Adults who first meet often start with вы. One may later suggest ты.
 Дава́йте перейдём на ты. || Let's switch to ты.
 Мо́жно на ты? || May we say ты?
 
@@ -44,7 +44,7 @@ Note: Здра́вствуйте is said once a day; later the same day use anot
 A. Full name (Влади́мир, Татья́на): neutral, for вы or ты.
 B. Short form (Воло́дя, Та́ня): some closeness, for вы or ты.
 C. With -ка (Воло́дька, Та́нька): familiar, can sound rude.
-D. Affectionate (Воло́денька, Та́нечка, Таню́ша): only on ты terms.
+D. Affectionate (Воло́денька, Та́нечка, Таню́ша): usually among people who use ты with each other.
 E. Zero ending (Воло́дь, Тань): calling someone; a very informal way to call someone you know well.
 
 ## Men's names: name, patronymic (son, daughter), short form

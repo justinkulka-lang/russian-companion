@@ -1,4 +1,4 @@
-# FAST recordings (12/12/2026).
+# PR 84 audit regressions and the existing FAST checks.
 dev.russiancompanion.v2.FastLessonsTest
 dev.russiancompanion.v2.FastAudioTracksTest
 *UiStringLintTest

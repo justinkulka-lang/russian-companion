@@ -1,6 +1,6 @@
 ## Story: Max writes a note
 
-Before meeting his landlady, Nina Petrovna, Max practises writing a note to her by hand. Read it aloud and listen for the rules in this lesson: unstressed о often sounds closer to а, and a final voiced consonant goes voiceless.
+Before meeting his landlady, Nina Petrovna, Max practises writing a note to her by hand. Read it aloud and listen for the rules in this lesson: unstressed о often sounds closer to а, and voiced sounds like б and д usually lose their voice before a pause at the end of a word.
 
 > Ни'на Петро'вна! || Nina Petrovna!
 > Я до'ма ве'чером. || I'm home in the evening.
@@ -9,7 +9,7 @@ Before meeting his landlady, Nina Petrovna, Max practises writing a note to her 
 
 ## What to notice
 
-In молоко' only the last о is stressed, so the word sounds like "malakó". Хлеб ends in б, but you say "khlep". До'ма has a stressed о and a clear "dóma".
+In молоко' only the last о is stressed, so the word sounds like "malakó". Хлеб ends in б, but you say roughly "khlyep". До'ма has a stressed о and a clear "dóma".
 
 @@BOTTOM@@
 ## Say it aloud

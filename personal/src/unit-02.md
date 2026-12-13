@@ -50,7 +50,7 @@ Voiced obstruents such as б, в and д typically become voiceless before a paus
 In a cluster of obstruents, the last usually determines voicing. Sonorants and в normally do not make a preceding voiceless consonant voiced.
 
 - в before a voiceless consonant becomes ф: всё [fsyo], вчера' [fchirá]
-- a voiceless consonant before a voiced one becomes voiced: сде'лать [zdyélat'], вокза'л [vagzál]
+- a voiceless obstruent usually becomes voiced before a voiced obstruent other than в: сде'лать [zdyélat'], вокза'л [vagzál]
 
 ## 5. Soft and hard consonants
 

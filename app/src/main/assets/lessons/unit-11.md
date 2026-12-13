@@ -16,7 +16,7 @@ The following Sunday morning Nina Petrovna asks Max about his Saturday. Listen f
 
 ## What to notice
 
-In the singular, past tense forms agree with the subject’s gender. Max says я гуля́л, Nina Petrovna says я занима́лась. Anna is female, so она́ гото́вила. Plural is always -ли: мы игра́ли. Был, была́, бы́ло, бы́ли is the past of "to be". Занима́лась keeps the reflexive -сь after a vowel.
+In the singular, past tense forms agree with the subject’s gender. Max says я гуля́л, Nina Petrovna says я занима́лась. Anna is female, so она́ гото́вила. Compare the plural endings in мы игра́ли and мы занима́лись. The past forms of "to be" are был, была́, бы́ло and бы́ли. Занима́лась keeps the reflexive -сь after a vowel.
 
 ## 1. Forming the past tense
 
