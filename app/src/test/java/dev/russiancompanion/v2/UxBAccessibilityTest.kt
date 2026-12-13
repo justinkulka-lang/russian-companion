@@ -16,6 +16,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.intl.LocaleList
@@ -32,6 +33,8 @@ import dev.russiancompanion.v2.curriculum.isDictation
 import dev.russiancompanion.v2.ui.V2SessionScreen
 import dev.russiancompanion.v2.ui.V2PracticeScreen
 import dev.russiancompanion.v2.ui.V2TodayScreen
+import dev.russiancompanion.v2.ui.V2SettingsScreen
+import dev.russiancompanion.domain.appearance.AppearancePreference
 import dev.russiancompanion.v2.ui.V2FastAudioScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -83,6 +86,25 @@ class UxBAccessibilityTest {
         }
         compose.onNodeWithTag("v2-continue").assertIsDisplayed()
         compose.onNodeWithText("Reference").assertIsDisplayed()
+        assertTextFits()
+    }
+
+    @Test fun currentUnitPickerCanMoveInBothDirectionsAt200Percent() {
+        var applied = 1
+        showLarge {
+            V2SettingsScreen(
+                AppearancePreference.FOLLOW_SYSTEM, false, false, {}, {}, {}, {},
+                pack = pack, currentUnit = 1, onSetCurrentUnit = { applied = it },
+            )
+        }
+        val later = compose.onNodeWithTag("v2-current-unit-later")
+        val earlier = compose.onNodeWithTag("v2-current-unit-earlier")
+        later.performScrollTo().assertIsDisplayed().performClick()
+        earlier.performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithTag("v2-current-unit-set").assertDoesNotExist()
+        later.performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithTag("v2-current-unit-set").performScrollTo().assertIsDisplayed().performClick()
+        assertEquals(2, applied)
         assertTextFits()
     }
 

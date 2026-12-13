@@ -9,7 +9,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.TextButton
@@ -1207,13 +1206,11 @@ private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetC
     val unit = pack.unit(pick)
     Text("Current unit", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-current-unit-heading" })
     Text("Now: Unit $currentUnit. Pick the unit that matches the Penguin lesson you are on.")
-    androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-        V2SecondaryButton("Earlier", { pick = (pick - 1).coerceAtLeast(numbers.first()) }, enabled = pick > numbers.first(),
-            tag = "v2-current-unit-earlier")
-        Spacer(Modifier.width(8.dp))
-        V2SecondaryButton("Later", { pick = (pick + 1).coerceAtMost(numbers.last()) }, enabled = pick < numbers.last(),
-            tag = "v2-current-unit-later")
-    }
+    // Both buttons use the full width. Stack them so Later has room even at large font sizes.
+    V2SecondaryButton("Earlier", { pick = (pick - 1).coerceAtLeast(numbers.first()) }, enabled = pick > numbers.first(),
+        tag = "v2-current-unit-earlier")
+    V2SecondaryButton("Later", { pick = (pick + 1).coerceAtMost(numbers.last()) }, enabled = pick < numbers.last(),
+        tag = "v2-current-unit-later")
     Text("Unit $pick: ${unit?.topicLabel().orEmpty()} · Penguin Lesson ${unit?.penguinLesson ?: "?"}",
         modifier = Modifier.semantics { testTag = "v2-current-unit-pick" })
     if (pick != currentUnit) {
