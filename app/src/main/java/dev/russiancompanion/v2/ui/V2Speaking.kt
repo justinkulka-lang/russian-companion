@@ -38,7 +38,16 @@ import java.time.LocalDate
  */
 internal data class SpeakingTurn(val task: String, val model: String)
 
-internal data class SpeakingSituation(val id: String, val unit: Int, val situation: String, val turns: List<SpeakingTurn>)
+/** A question a tutor may ask next, in Russian with its English. */
+internal data class FollowUp(val russian: String, val english: String)
+
+internal data class SpeakingSituation(
+    val id: String,
+    val unit: Int,
+    val situation: String,
+    val turns: List<SpeakingTurn>,
+    val followUps: List<FollowUp> = emptyList(),
+)
 
 internal const val SPEAKING_PATH = "speaking/turns.tsv"
 internal const val SPEAKING_SECONDS = 45
@@ -49,7 +58,12 @@ internal fun parseSpeaking(text: String): List<SpeakingSituation> = text.lineSeq
         val c = line.split('\t')
         if (c.size < 9) return@mapNotNull null
         val unit = c[1].toIntOrNull() ?: return@mapNotNull null
-        SpeakingSituation(c[0], unit, c[2], listOf(SpeakingTurn(c[3], c[4]), SpeakingTurn(c[5], c[6]), SpeakingTurn(c[7], c[8])))
+        val followUps = c.getOrNull(9).orEmpty().split('|').mapNotNull { q ->
+            val ru = q.substringBefore('=', String()).trim()
+            val en = q.substringAfter('=', String()).trim()
+            if (ru.isEmpty() || en.isEmpty()) null else FollowUp(ru, en)
+        }
+        SpeakingSituation(c[0], unit, c[2], listOf(SpeakingTurn(c[3], c[4]), SpeakingTurn(c[5], c[6]), SpeakingTurn(c[7], c[8])), followUps)
     }.toList()
 
 internal fun readSpeaking(context: Context): List<SpeakingSituation> = try {
@@ -58,12 +72,43 @@ internal fun readSpeaking(context: Context): List<SpeakingSituation> = try {
     emptyList()
 }
 
+/**
+ * Speaking takes are not course recordings, so they are moved out of filesDir/recordings, where the course store deletes
+ * every file its database does not list (LocalStore.sweepOrphanRecordingFiles runs at each start). A new take replaces
+ * the old file for the same turn.
+ */
+internal const val SPEAKING_TAKES_DIR = "speaking"
+
+internal fun keepSpeakingTake(context: Context, store: SpeakingStore, id: String, turn: Int, reference: String): Boolean {
+    val source = java.io.File(context.filesDir, reference)
+    val folder = java.io.File(context.filesDir, SPEAKING_TAKES_DIR)
+    if (!folder.isDirectory && !folder.mkdirs()) return false
+    val kept = java.io.File(folder, source.name)
+    if (!source.renameTo(kept)) return false
+    val previous = store.take(id, turn)
+    val keptReference = SPEAKING_TAKES_DIR + "/" + source.name
+    if (!store.saveTake(id, turn, keptReference)) {
+        kept.delete()
+        return false
+    }
+    if (previous != null && previous != keptReference && previous.startsWith(SPEAKING_TAKES_DIR + "/")) {
+        java.io.File(context.filesDir, previous).delete()
+    }
+    return true
+}
+
 internal class SpeakingStore(context: Context) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     fun lastDay(id: String): Long? = prefs.getLong(dayKey(id), -1L).takeIf { it >= 0 }
     fun markDone(id: String, day: Long) { prefs.edit().putLong(dayKey(id), day).apply() }
     fun take(id: String, turn: Int): String? = prefs.getString(takeKey(id, turn), null)
     fun saveTake(id: String, turn: Int, reference: String): Boolean = prefs.edit().putString(takeKey(id, turn), reference).commit()
+    /** Forgets a take and deletes its file when it is a speaking take. */
+    fun removeTake(context: Context, id: String, turn: Int) {
+        val reference = take(id, turn) ?: return
+        prefs.edit().remove(takeKey(id, turn)).apply()
+        if (reference.startsWith(SPEAKING_TAKES_DIR + "/")) java.io.File(context.filesDir, reference).delete()
+    }
     fun inBrief(id: String): Boolean = prefs.getBoolean(briefKey(id), false)
     fun setBrief(id: String, on: Boolean) { prefs.edit().putBoolean(briefKey(id), on).apply() }
     var goal: String
@@ -132,8 +177,8 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     fun stop() {
         if (!recording) return
         recording = false
-        val saved = engine?.saveCapture { reference -> store.saveTake(situation.id, turn, reference) }
-        if (saved != null) take = saved else message = "The recording could not be saved. Try again."
+        val saved = engine?.saveCapture { reference -> keepSpeakingTake(context, store, situation.id, turn, reference) }
+        if (saved != null) take = store.take(situation.id, turn) else message = "The recording could not be saved. Try again."
     }
     fun start() {
         val started = engine?.startCapture() != null
@@ -191,6 +236,12 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
             if (turn < situation.turns.lastIndex) {
                 V2PrimaryButton("Next turn", { turn += 1 }, tag = "v2-speaking-next")
             } else {
+                if (situation.followUps.isNotEmpty()) {
+                    Text("A tutor may ask you next. Answer each one aloud, in a full sentence:",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-speaking-follow-ups" })
+                    situation.followUps.forEach { q -> FollowUpLine(q) }
+                }
                 V2SecondaryButton(if (brief) "In the tutor brief ✓" else "Add to the tutor brief", {
                     brief = !brief
                     store.setBrief(situation.id, brief)
@@ -239,6 +290,10 @@ internal fun V2TutorBriefScreen(onBack: () -> Unit) {
                         V2SecondaryButton("Play my answer to turn ${i + 1}", { engine?.playRecording(reference) {} })
                     }
                 }
+                if (s.followUps.isNotEmpty()) {
+                    Text("Ask me:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
+                    s.followUps.forEach { q -> FollowUpLine(q) }
+                }
                 V2SecondaryButton("Take out of the brief", {
                     store.setBrief(s.id, false)
                     refresh += 1
@@ -252,5 +307,13 @@ internal fun V2TutorBriefScreen(onBack: () -> Unit) {
             Text("Ask your tutor to say something similar at normal speed and check that you catch it.")
             missed.forEach { clip -> Text("${FastLessons.label(clip.fast)}: ${clip.question}") }
         }
+    }
+}
+
+@Composable
+private fun FollowUpLine(question: FollowUp) {
+    Column(Modifier.padding(vertical = 2.dp)) {
+        V2LearnerText(question.russian, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+        Text(question.english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

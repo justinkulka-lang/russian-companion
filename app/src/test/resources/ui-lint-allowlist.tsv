@@ -509,3 +509,63 @@ v2/ui/V2TestPlan.kt	v2-plan-save-interim	Compose test tag (Modifier.testTag / ta
 v2/ui/V2TestPlan.kt	v2-plan-score	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TestPlan.kt	v2-plan-save-result	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TestPlan.kt	test_plan	preference file name; not shown
+v2/ui/V2Speaking.kt	v2-speaking-follow-ups	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	reading_tasks	preference file name; not shown
+v2/ui/V2Reading.kt	v2-reading-check-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-english	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-finish	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-model	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-open-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-option-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-question	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-writing	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-writing-task	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	exam-	speaking take id prefix for exam recordings; not shown
+v2/ui/V2MockExam.kt	mock-exam	playback owner key; not shown
+v2/ui/V2MockExam.kt	practice_exam	preference file name; not shown
+v2/ui/V2MockExam.kt	v2-exam-cue	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-done	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-focus	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-intro	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-next-part	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-option-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-play	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-prompt	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-record	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-replay-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-result	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-speaking-task	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-start	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-stop	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-writing	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2MockExam.kt	v2-exam-writing-task	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-brief	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-exam	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-fast-$fast	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-lesson	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-listening	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-log	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-reader-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-reader-undo	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-reading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-speaking	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-exam	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-reading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-week	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-today-listening	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-notes-fast-audio	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-notes-listening	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-notes-reading	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	fast-audio/follow.tsv	asset path; not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-back	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-forward	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-line-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-loop-off	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-mark-a	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-mark-b	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-open-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-repeat-$i	Compose test tag (Modifier.testTag / tag parameter); not shown

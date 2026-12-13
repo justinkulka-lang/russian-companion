@@ -64,6 +64,12 @@ internal fun readListeningClips(context: Context): List<ListeningClip> = try {
     emptyList()
 }
 
+/** The FAST lesson whose practice clips a unit's lesson page opens, or 0 for all clips when its FAST lessons have none. */
+internal fun listeningFastFor(context: Context, unitNumber: Int): Int {
+    val withClips = readListeningClips(context).filterNot { it.held }.map { it.fast }.toSet()
+    return FastLessons.forUnit(unitNumber).firstOrNull { it in withClips } ?: 0
+}
+
 /** The transcript with the first use of the gap word blanked out. */
 internal fun gappedTranscript(clip: ListeningClip): List<String> {
     var done = false
@@ -100,9 +106,11 @@ internal class ListeningStore(context: Context) {
 }
 
 @Composable
-internal fun V2ListeningScreen(onBack: () -> Unit) {
+internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null) {
     val context = LocalContext.current
-    val clips = remember { readListeningClips(context).filterNot { it.held } }
+    val clips = remember(onlyFast) {
+        readListeningClips(context).filterNot { it.held }.filter { onlyFast == null || it.fast == onlyFast }
+    }
     val store = remember { ListeningStore(context) }
     var results by remember { mutableStateOf(store.all()) }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }

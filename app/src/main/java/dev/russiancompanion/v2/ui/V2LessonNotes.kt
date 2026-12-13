@@ -286,7 +286,13 @@ internal fun readLessonNotes(context: android.content.Context, unitNumber: Int):
 }
 
 @Composable
-internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () -> Unit) {
+internal fun V2LessonNotesScreen(
+    unitNumber: Int,
+    unitTitle: String,
+    onBack: () -> Unit,
+    onListening: (() -> Unit)? = null,
+    onReading: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     val blocks = remember(unitNumber) { readLessonNotes(context, unitNumber) }
     val store = remember(context) { LessonReadStore(context) }
@@ -300,12 +306,23 @@ internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () 
         onLastPage = { store.markRead(unitNumber) },
         audioOwner = unitNumber,
         onBack = onBack,
+        everyPageAction = if (onListening == null && onReading == null) null else {
+            {
+                onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
+                if (unitNumber in 1..MOCK_LAST_UNIT) onReading?.let { V2SecondaryButton("Read and write: Unit $unitNumber", it, tag = "v2-notes-reading") }
+            }
+        },
     )
 }
 
 /** FAST companion lesson (FSI FAST Russian, U.S. Government work), read in the same one-idea-per-page reader. */
 @Composable
-internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit, onOpenAudio: () -> Unit = {}) {
+internal fun V2FastLessonScreen(
+    fastNumber: Int,
+    onBack: () -> Unit,
+    onOpenAudio: () -> Unit = {},
+    onListening: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     val blocks = remember(fastNumber) { readFastLesson(context, fastNumber) }
     val store = remember(context) { LessonReadStore(context) }
@@ -322,6 +339,10 @@ internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit, onOpenAudio
         firstPageAction = {
             V2SecondaryButton("Listen to the FAST $fastNumber recordings", onOpenAudio, tag = "v2-open-fast-audio")
         },
+        everyPageAction = {
+            V2SecondaryButton("Recordings with the text", onOpenAudio, tag = "v2-notes-fast-audio")
+            onListening?.let { V2SecondaryButton("Listen: FAST $fastNumber conversations", it, tag = "v2-notes-listening") }
+        },
     )
 }
 
@@ -337,6 +358,8 @@ private fun LessonReader(
     audioOwner: Int,
     onBack: () -> Unit,
     firstPageAction: (@Composable () -> Unit)? = null,
+    /** Shown under every page: ways out to listening and reading practice. */
+    everyPageAction: (@Composable () -> Unit)? = null,
 ) {
     val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
     var page by rememberSaveable(readerKey) {
@@ -415,6 +438,10 @@ private fun LessonReader(
                 } else {
                     NoteBlockView(block, first = index == 0, clips = clips, play = playPath)
                 }
+            }
+            everyPageAction?.let {
+                Spacer(Modifier.height(12.dp))
+                it()
             }
             Spacer(Modifier.height(16.dp))
         }

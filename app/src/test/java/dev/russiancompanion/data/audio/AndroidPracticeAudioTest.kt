@@ -252,6 +252,34 @@ class AndroidPracticeAudioTest {
         assertNull(sha256File(empty))
     }
 
+    @Test
+    fun aRangeStartsAtItsStartReportsItsPositionAndEndsAtItsEnd() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        writeModelCache(context, MODEL_REF)
+        val factory = RecordingPlayerFactory()
+        val ticks = ArrayDeque<() -> Unit>()
+        val audio = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() },
+            schedulePlaybackTick = { ticks.addLast(it) })
+        var finished: Boolean? = null
+        audio.playModelRange(MODEL_REF, 1.0f, 2_000, 5_000) { finished = it }
+        val player = factory.created.single()
+        assertTrue(player.started)
+        assertEquals(2_000, player.seekedTo)
+        player.positionMs = 3_000
+        ticks.removeFirst()()
+        assertEquals(3_000, audio.playbackPositionMs())
+        assertNull(finished)
+        player.positionMs = 5_050
+        ticks.removeFirst()()
+        assertEquals(true, finished)
+        assertFalse(player.started)
+        assertTrue(ticks.isEmpty())
+        // A plain play neither seeks nor watches the position.
+        audio.playModel(MODEL_REF) {}
+        assertEquals(-1, factory.created.last().seekedTo)
+        assertTrue(ticks.isEmpty())
+    }
+
     private fun preparedAudio(context: Context, factory: RecordingPlayerFactory): AndroidPracticeAudio {
         writeModelCache(context, MODEL_REF)
         writeRecording(context, RECORDING_REF)
@@ -313,6 +341,7 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
         check(!released)
         path = null
         started = false
+        seekedTo = -1
         appliedSpeed = 1.0f
         completionCallback = null
         errorCallback = null
@@ -339,6 +368,16 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
     override fun setSpeed(speed: Float) {
         appliedSpeed = speed
     }
+
+    var seekedTo: Int = -1
+    var positionMs: Int = 0
+
+    override fun seekTo(positionMs: Int) {
+        seekedTo = positionMs
+        this.positionMs = positionMs
+    }
+
+    override fun currentPositionMs(): Int = positionMs
 
     override fun start() {
         starts++

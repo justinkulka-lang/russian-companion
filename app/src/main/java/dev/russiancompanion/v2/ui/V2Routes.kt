@@ -54,6 +54,20 @@ internal data object V2TutorBriefRoute
 @Serializable
 internal data object V2TestPlanRoute
 
+/** unitNumber 0 opens the list; a unit number opens that unit's reading and writing task. */
+@Serializable
+internal data class V2ReadingRoute(val unitNumber: Int = 0)
+
+/** Listening clips for one FAST lesson, opened from a lesson page. */
+@Serializable
+internal data class V2ListeningFastRoute(val fastNumber: Int)
+
+@Serializable
+internal data object V2MockExamRoute
+
+@Serializable
+internal data object V2WeekRoute
+
 /** unitNumber 0 opens the word trainer on the units up to the current one. */
 @Serializable
 internal data class V2WordsRoute(val unitNumber: Int = 0)

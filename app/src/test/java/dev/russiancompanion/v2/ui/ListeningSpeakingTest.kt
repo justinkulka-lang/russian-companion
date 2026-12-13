@@ -33,9 +33,15 @@ class ListeningSpeakingTest {
 
     @Test fun everySpeakingSituationHasThreeTurnsWithModels() {
         val situations = parseSpeaking(File(assets, SPEAKING_PATH).readText())
-        assertEquals(12, situations.size)
+        assertEquals(30, situations.size)
+        assertEquals(situations.size, situations.map { it.id }.toSet().size)
         situations.forEach { s ->
             assertEquals(s.id, 3, s.turns.size)
+            assertEquals(s.id, 3, s.followUps.size)
+            s.followUps.forEach { q ->
+                assertTrue(s.id, q.russian.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC })
+                assertTrue(s.id, q.english.isNotBlank() && q.english.none { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC })
+            }
             assertTrue(s.id, s.unit in 1..20)
             s.turns.forEach { t ->
                 assertTrue(s.id, t.task.isNotBlank() && t.model.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC })

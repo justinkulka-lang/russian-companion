@@ -33,7 +33,9 @@ internal class AndroidPracticeAudio(
     private val dispatchPlayback: (() -> Unit) -> Unit = { task -> playbackHandler.post { task() } },
     private val dispatchResult: (() -> Unit) -> Unit = { task -> mainHandler.post { task() } },
     schedulePreparationTimeout: (() -> Unit) -> (() -> Unit) = ::scheduleTimeout,
+    private val schedulePlaybackTick: (() -> Unit) -> Unit = { task -> playbackHandler.postDelayed({ task() }, TICK_MS) },
 ) : PracticeAudio {
+    private val positionMs = java.util.concurrent.atomic.AtomicInteger(-1)
     private val appContext: Context
         get() = context.applicationContext
     private val playback = SequentialPlayback(playerFactory, schedulePreparationTimeout)
@@ -101,6 +103,13 @@ internal class AndroidPracticeAudio(
         playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, null) }, {}, onFinished)
     }
 
+    override fun playModelRange(localAudioReference: String, speed: Float, startMs: Int, endMs: Int, onFinished: (Boolean) -> Unit) {
+        playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, null) }, {}, onFinished,
+            startMs = startMs.coerceAtLeast(0), endMs = endMs, watch = true)
+    }
+
+    override fun playbackPositionMs(): Int = positionMs.get()
+
     override fun playVerifiedModel(
         localAudioReference: String, sha256: String, speed: Float,
         onStarted: () -> Unit, onFinished: (Boolean) -> Unit, onInterrupted: () -> Unit,
@@ -116,7 +125,11 @@ internal class AndroidPracticeAudio(
     private fun playFile(
         speed: Float, file: () -> File?, onStarted: () -> Unit, onFinished: (Boolean) -> Unit,
         onInterrupted: () -> Unit = { onFinished(false) },
+        startMs: Int = 0,
+        endMs: Int = 0,
+        watch: Boolean = false,
     ) {
+        positionMs.set(-1)
         if (!requestFocus()) {
             onFinished(false)
             return
@@ -150,9 +163,23 @@ internal class AndroidPracticeAudio(
                     onStarted = { dispatchResult { if (current()) onStarted() } },
                     onFinished = { succeeded -> settle { onFinished(succeeded) } },
                     onInterrupted = { settle(onInterrupted) },
+                    startMs = startMs,
                 )
+                if (watch) watchPosition(::current, endMs)
             }
         }
+    }
+
+    /** On the playback looper: keeps [positionMs] current and ends a range at [endMs]. */
+    private fun watchPosition(current: () -> Boolean, endMs: Int) {
+        if (!current() || !playback.isActive) return
+        val at = playback.positionMs()
+        if (at >= 0) positionMs.set(at)
+        if (endMs > 0 && at >= endMs) {
+            playback.complete()
+            return
+        }
+        schedulePlaybackTick { watchPosition(current, endMs) }
     }
 
     private fun observeAudioDisconnects(): Boolean {
@@ -402,5 +429,6 @@ internal class AndroidPracticeAudio(
 
         const val RECORDINGS_DIR = "recordings"
         const val RECORDING_SPEED = 1.0f
+        const val TICK_MS = 120L
     }
 }

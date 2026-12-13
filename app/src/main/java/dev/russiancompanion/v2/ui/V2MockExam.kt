@@ -1,0 +1,484 @@
+package dev.russiancompanion.v2.ui
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.SystemClock
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import dev.russiancompanion.v2.curriculum.V2CheckItem
+import dev.russiancompanion.v2.curriculum.V2CurriculumPack
+import kotlinx.coroutines.delay
+import java.time.LocalDate
+import kotlin.random.Random
+
+/**
+ * Year-one plan, Phase B: a timed practice exam in the shape of a rating test. Five timed parts in a fixed order, no going
+ * back: listening (FAST conversations, including the clips held out of practice, and words by ear, each heard once),
+ * reading (three unit texts), grammar and words, writing (one task, never scored) and speaking (three recorded answers,
+ * never scored). Listening, reading and grammar are scored against the app's own practice target of 2 in 3. That target
+ * is this app's, not an official CEFR, ILR, ACTFL or TORFL standard. Nothing here writes to the course record.
+ */
+internal enum class ExamSection(val label: String, val minutes: Int, val skill: TestSkill) {
+    LISTENING("Listening", 12, TestSkill.LISTENING),
+    READING("Reading", 15, TestSkill.READING),
+    LANGUAGE("Grammar and words", 12, TestSkill.LANGUAGE),
+    WRITING("Writing", 10, TestSkill.WRITING),
+    SPEAKING("Speaking", 6, TestSkill.SPEAKING),
+}
+
+internal val SCORED_SECTIONS = listOf(ExamSection.LISTENING, ExamSection.READING, ExamSection.LANGUAGE)
+
+internal data class ExamQuestion(
+    val section: ExamSection,
+    val unit: Int,
+    val prompt: String,
+    val options: List<String>,
+    val answer: String,
+    val russian: String? = null,
+    val audioPath: String? = null,
+    val text: List<String>? = null,
+    val item: V2CheckItem? = null,
+)
+
+internal data class ExamPaper(val questions: List<ExamQuestion>, val writing: ReadingTask?, val speaking: List<SpeakingSituation>)
+
+internal const val EXAM_CLIPS = 6
+internal const val EXAM_WORDS_BY_EAR = 6
+internal const val EXAM_READING_TEXTS = 3
+internal const val EXAM_MEANINGS = 10
+internal const val EXAM_GRAMMAR = 15
+internal const val EXAM_SPEAKING = 3
+
+/** The units each reading text is drawn from: one early, one middle and one late text. */
+internal val EXAM_READING_BANDS = listOf(3..8, 9..14, 15..MOCK_LAST_UNIT)
+
+internal fun buildExamPaper(
+    pack: V2CurriculumPack,
+    words: List<VocabWord>,
+    clips: List<ListeningClip>,
+    tasks: List<ReadingTask>,
+    situations: List<SpeakingSituation>,
+    random: Random,
+): ExamPaper {
+    // Held clips have never been heard in practice, so they go first; practice clips fill the rest.
+    val usable = clips.filter { it.fast in FastLessons.titles }
+    val chosenClips = (usable.filter { it.held }.shuffled(random) + usable.filterNot { it.held }.shuffled(random)).take(EXAM_CLIPS)
+    val clipQuestions = chosenClips.map { clip ->
+        ExamQuestion(ExamSection.LISTENING, FastLessons.firstUnit(clip.fast) ?: 0, clip.question,
+            (clip.wrong + clip.answer).shuffled(random), clip.answer, audioPath = clip.path)
+    }
+    val base = buildMockTest(pack, words, random)
+    val byEar = base.filter { it.part == QuizPart.LISTENING }.take(EXAM_WORDS_BY_EAR).map { q ->
+        ExamQuestion(ExamSection.LISTENING, q.unit, "Which word do you hear?", q.options, q.answer, audioPath = q.audioPath)
+    }
+    val readingTasks = EXAM_READING_BANDS.mapNotNull { band -> tasks.filter { it.unit in band }.randomOrNull(random) }
+    val reading = readingTasks.flatMap { task ->
+        task.questions.map { q ->
+            ExamQuestion(ExamSection.READING, task.unit, q.question, (q.wrong + q.answer).shuffled(random), q.answer, text = task.text)
+        }
+    }
+    val meanings = base.filter { it.part == QuizPart.WORDS }.take(EXAM_MEANINGS).map { q ->
+        ExamQuestion(ExamSection.LANGUAGE, q.unit, "What does this mean?", q.options, q.answer, russian = q.russian)
+    }
+    val grammar = base.filter { it.part == QuizPart.GRAMMAR }.shuffled(random).take(EXAM_GRAMMAR).sortedBy { it.unit }.map { q ->
+        ExamQuestion(ExamSection.LANGUAGE, q.unit, q.item?.prompt.orEmpty(), q.options, q.answer, item = q.item)
+    }
+    val usedIds = readingTasks.map { it.id }.toSet()
+    val writing = tasks.filter { it.unit in 9..MOCK_LAST_UNIT && it.id !in usedIds }.randomOrNull(random)
+    val speaking = situations.filter { it.unit in 1..MOCK_LAST_UNIT }.shuffled(random).take(EXAM_SPEAKING)
+    return ExamPaper(clipQuestions + byEar + reading + meanings + grammar, writing, speaking)
+}
+
+internal data class ExamScore(
+    val day: Long,
+    val right: Map<ExamSection, Int>,
+    val total: Map<ExamSection, Int>,
+    val wrote: Boolean,
+    val spoken: Int,
+)
+
+internal fun scoreExam(paper: ExamPaper, answers: List<String>, day: Long, wrote: Boolean, spoken: Int) = ExamScore(
+    day,
+    SCORED_SECTIONS.associateWith { s -> paper.questions.indices.count { paper.questions[it].section == s && answers.getOrNull(it) == paper.questions[it].answer } },
+    SCORED_SECTIONS.associateWith { s -> paper.questions.count { it.section == s } },
+    wrote,
+    spoken,
+)
+
+internal fun ExamScore.onTarget(section: ExamSection): Boolean {
+    val count = total[section] ?: 0
+    return count > 0 && (right[section] ?: 0) * 3 >= count * 2
+}
+
+/** The scored part with the lowest share right, or null when every part is on target. */
+internal fun ExamScore.weakest(): ExamSection? = SCORED_SECTIONS.filter { (total[it] ?: 0) > 0 && !onTarget(it) }
+    .minByOrNull { (right[it] ?: 0).toDouble() / (total[it] ?: 1) }
+
+internal fun encodeExamScore(score: ExamScore): String = buildString {
+    append(score.day)
+    SCORED_SECTIONS.forEach { append(','); append(score.right[it] ?: 0); append('/'); append(score.total[it] ?: 0) }
+    append(','); append(if (score.wrote) 1 else 0)
+    append(','); append(score.spoken)
+}
+
+internal fun decodeExamScore(text: String): ExamScore? {
+    val cells = text.split(',')
+    if (cells.size != SCORED_SECTIONS.size + 3) return null
+    val day = cells[0].toLongOrNull() ?: return null
+    val pairs = cells.subList(1, 1 + SCORED_SECTIONS.size).map { cell ->
+        val v = cell.split('/')
+        val r = v.getOrNull(0)?.toIntOrNull() ?: return null
+        val t = v.getOrNull(1)?.toIntOrNull() ?: return null
+        if (t !in 0..100 || r !in 0..t) return null
+        r to t
+    }
+    val spoken = cells.last().toIntOrNull()?.takeIf { it in 0..EXAM_SPEAKING } ?: return null
+    return ExamScore(day, SCORED_SECTIONS.zip(pairs) { s, p -> s to p.first }.toMap(),
+        SCORED_SECTIONS.zip(pairs) { s, p -> s to p.second }.toMap(), cells[cells.size - 2] == "1", spoken)
+}
+
+internal class ExamHistoryStore(context: Context) {
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    fun all(): List<ExamScore> = prefs.getString(KEY, null).orEmpty().split(';').filter { it.isNotBlank() }.mapNotNull(::decodeExamScore)
+    fun add(score: ExamScore) {
+        prefs.edit().putString(KEY, (all() + score).takeLast(20).joinToString(";") { encodeExamScore(it) }).apply()
+    }
+    private companion object {
+        const val PREFS_NAME = "practice_exam"
+        const val KEY = "history"
+    }
+}
+
+private fun examLine(score: ExamScore): String = planDay(score.day) + ": " +
+    SCORED_SECTIONS.joinToString(", ") { "${it.label} ${score.right[it] ?: 0}/${score.total[it] ?: 0}" } +
+    ", speaking ${score.spoken}/$EXAM_SPEAKING recorded"
+
+@Composable
+internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val engine = LocalLessonAudio.current?.engine
+    rememberWordPlayback("mock-exam")
+    val store = remember { ExamHistoryStore(context) }
+    var history by remember { mutableStateOf(store.all()) }
+    val words = rememberWordBank()
+    val clips = remember { readListeningClips(context) }
+    val tasks = remember { readReadingTasks(context) }
+    val situations = remember { readSpeaking(context) }
+    var seed by rememberSaveable { mutableStateOf<Long?>(null) }
+    var section by rememberSaveable { mutableIntStateOf(0) }
+    // The section deadline on the elapsed-time clock, so rotation and the back button cannot reset it.
+    var deadline by rememberSaveable { mutableLongStateOf(0L) }
+    var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var played by rememberSaveable { mutableStateOf(String()) }
+    var written by rememberSaveable { mutableStateOf(String()) }
+    var speakingTurn by rememberSaveable { mutableIntStateOf(0) }
+    var finishedDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    val paper = remember(seed, words) {
+        seed?.let { s -> words?.let { buildExamPaper(pack, it, clips, tasks, situations, Random(s)) } }
+    }
+    val speakingStore = remember { SpeakingStore(context) }
+    var secondsLeft by remember { mutableIntStateOf(0) }
+    val current = ExamSection.entries.getOrNull(section)
+
+    fun startSection(index: Int) {
+        engine?.stopPlayback()
+        section = index
+        deadline = SystemClock.elapsedRealtime() + (ExamSection.entries.getOrNull(index)?.minutes ?: 0) * 60_000L
+    }
+    fun finishExam() {
+        val p = paper ?: return
+        val day = LocalDate.now().toEpochDay()
+        val spoken = p.speaking.count { speakingStore.take(examTakeId(it), 0) != null }
+        store.add(scoreExam(p, answers, day, written.isNotBlank(), spoken))
+        history = store.all()
+        finishedDay = day
+        section = ExamSection.entries.size
+    }
+    fun endSection() {
+        val p = paper ?: return
+        val s = current ?: return
+        // Time is up or the part is done: unanswered questions in this part count as wrong.
+        val last = p.questions.indexOfLast { it.section == s }
+        if (last >= 0 && answers.size <= last) answers = answers + List(last + 1 - answers.size) { String() }
+        if (section + 1 < ExamSection.entries.size) startSection(section + 1) else finishExam()
+    }
+    LaunchedEffect(seed, section, deadline, finishedDay) {
+        while (seed != null && finishedDay == null && current != null) {
+            val left = ((deadline - SystemClock.elapsedRealtime()) / 1000).toInt()
+            secondsLeft = left.coerceAtLeast(0)
+            if (left <= 0) {
+                endSection()
+                break
+            }
+            delay(500)
+        }
+    }
+    DisposableEffect(Unit) { onDispose { engine?.stopPlayback() } }
+
+    V2Scaffold(title = "Practice exam", tab = null, onTab = {}, onBack = onBack) {
+        val p = paper
+        if (seed == null || p == null) {
+            if (seed != null) {
+                Text("Loading words and recordings")
+                return@V2Scaffold
+            }
+            Text(
+                "Five timed parts in a row, like a rating test: listening, reading, grammar and words, writing, speaking. " +
+                    "About ${ExamSection.entries.sumOf { it.minutes }} minutes. Each recording plays once and you cannot go back. " +
+                    "When a part's time runs out, it ends.",
+                modifier = Modifier.semantics { testTag = "v2-exam-intro" },
+            )
+            ExamSection.entries.forEach { V2Status("${it.label}: ${it.minutes} min") }
+            Text("Listening, reading and grammar are scored against this app's practice target of 2 in 3 per part. " +
+                "That target is the app's, not an official standard. Writing and speaking are not scored: you compare with models.")
+            Text("Find a quiet place with headphones and the microphone free before you start.")
+            V2PrimaryButton("Start the exam", {
+                seed = Random.nextLong()
+                answers = emptyList()
+                played = String()
+                written = String()
+                speakingTurn = 0
+                finishedDay = null
+                // Takes from an earlier exam must not count as answers in this one.
+                situations.forEach { speakingStore.removeTake(context, examTakeId(it), 0) }
+                startSection(0)
+            }, enabled = words != null && clips.isNotEmpty() && tasks.isNotEmpty(), tag = "v2-exam-start")
+            if (words == null) Text("Loading words and recordings")
+            if (history.isNotEmpty()) {
+                Text("Earlier results", style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+                history.asReversed().forEach { V2Status(examLine(it)) }
+            }
+            return@V2Scaffold
+        }
+        val day = finishedDay
+        if (day != null || current == null) {
+            V2ExamResult(p, answers, written, history.lastOrNull(), speakingStore, onFocus = { skill ->
+                TestPlanStore(context).focus = skill to LocalDate.now().toEpochDay()
+            }, onDone = {
+                seed = null
+                finishedDay = null
+                section = 0
+            })
+            return@V2Scaffold
+        }
+        Text("${current.label} · part ${section + 1} of ${ExamSection.entries.size}", style = MaterialTheme.typography.labelLarge)
+        V2Status("Time left: %d:%02d".format(secondsLeft / 60, secondsLeft % 60))
+        when (current) {
+            ExamSection.LISTENING, ExamSection.READING, ExamSection.LANGUAGE -> {
+                val indices = p.questions.indices.filter { p.questions[it].section == current }
+                val index = answers.size
+                if (index !in indices) {
+                    // Every question in this part is answered.
+                    V2PrimaryButton("Next part", { endSection() }, tag = "v2-exam-next-part")
+                    return@V2Scaffold
+                }
+                V2Status("Question ${indices.indexOf(index) + 1} of ${indices.size}")
+                V2ExamQuestionView(p.questions[index], index, index.toString() in played.split(','), onPlay = { path ->
+                    played = (played.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
+                    engine?.playModel(path) {}
+                }) { answer ->
+                    engine?.stopPlayback()
+                    answers = answers + answer
+                    if (answers.size > indices.last()) endSection()
+                }
+            }
+            ExamSection.WRITING -> {
+                val task = p.writing
+                if (task == null) {
+                    Text("No writing task is available.")
+                } else {
+                    Text(task.writingTask, style = MaterialTheme.typography.headlineSmall,
+                        modifier = Modifier.semantics { heading(); testTag = "v2-exam-writing-task" })
+                    OutlinedTextField(
+                        value = written,
+                        onValueChange = { written = it },
+                        label = { Text("Your answer") },
+                        keyboardOptions = RussianAnswerKeyboardOptions,
+                        minLines = 4,
+                        modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-exam-writing" },
+                    )
+                }
+                V2PrimaryButton("Finish writing", { endSection() }, tag = "v2-exam-next-part")
+            }
+            ExamSection.SPEAKING -> {
+                val situation = p.speaking.getOrNull(speakingTurn)
+                if (situation == null) {
+                    V2PrimaryButton("Finish the exam", { endSection() }, tag = "v2-exam-next-part")
+                } else {
+                    V2ExamSpeakingTurn(situation, speakingTurn, p.speaking.size, speakingStore) {
+                        if (speakingTurn + 1 < p.speaking.size) speakingTurn += 1 else endSection()
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun examTakeId(situation: SpeakingSituation) = "exam-" + situation.id
+
+@Composable
+private fun V2ExamQuestionView(
+    question: ExamQuestion,
+    index: Int,
+    alreadyPlayed: Boolean,
+    onPlay: (String) -> Unit,
+    onAnswer: (String) -> Unit,
+) {
+    var chosen by rememberSaveable(index) { mutableStateOf<String?>(null) }
+    question.text?.let { lines ->
+        lines.forEach { V2LearnerText(it, style = MaterialTheme.typography.bodyLarge, russianExample = true) }
+    }
+    question.item?.let { V2QuestionCue(it, "v2-exam-cue") }
+    V2LearnerText(question.prompt, style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.padding(top = 8.dp).semantics { testTag = "v2-exam-prompt" })
+    question.russian?.let { V2LearnerText(it, style = MaterialTheme.typography.headlineMedium, russianExample = true) }
+    val path = question.audioPath
+    if (path != null) {
+        V2SecondaryButton(if (alreadyPlayed) "Played (once only)" else "Play (once only)", { onPlay(path) },
+            enabled = !alreadyPlayed, tag = "v2-exam-play")
+    }
+    question.options.forEachIndexed { i, option ->
+        val mark = if (chosen == option) "●  " else ""
+        V2SecondaryButton(mark + option, { chosen = option }, enabled = path == null || alreadyPlayed, tag = "v2-exam-option-$i")
+    }
+    V2PrimaryButton("Next", { chosen?.let(onAnswer) }, enabled = chosen != null, tag = "v2-exam-next")
+}
+
+@Composable
+private fun V2ExamSpeakingTurn(situation: SpeakingSituation, turn: Int, count: Int, store: SpeakingStore, onNext: () -> Unit) {
+    val context = LocalContext.current
+    val engine = LocalLessonAudio.current?.engine
+    var recording by remember(situation.id) { mutableStateOf(false) }
+    var secondsLeft by remember(situation.id) { mutableIntStateOf(SPEAKING_SECONDS) }
+    var message by remember(situation.id) { mutableStateOf<String?>(null) }
+    var saved by remember(situation.id) { mutableStateOf(false) }
+    fun stop() {
+        if (!recording) return
+        recording = false
+        val ok = engine?.saveCapture { ref -> keepSpeakingTake(context, store, examTakeId(situation), 0, ref) } != null
+        saved = ok
+        if (!ok) message = "The recording could not be saved."
+    }
+    fun start() {
+        recording = engine?.startCapture() != null
+        secondsLeft = SPEAKING_SECONDS
+        if (!recording) message = "Recording could not start. Answer aloud anyway."
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) start() else message = "Microphone permission is needed to record. Answer aloud anyway."
+    }
+    LaunchedEffect(recording) {
+        while (recording && secondsLeft > 0) {
+            delay(1000)
+            secondsLeft -= 1
+        }
+        if (recording) stop()
+    }
+    DisposableEffect(situation.id) { onDispose { if (recording) engine?.stopCapture(keep = false) } }
+    V2Status("Answer ${turn + 1} of $count")
+    Text(situation.situation, style = MaterialTheme.typography.labelLarge)
+    Text(situation.turns.first().task, style = MaterialTheme.typography.headlineSmall,
+        modifier = Modifier.semantics { heading(); testTag = "v2-exam-speaking-task" })
+    message?.let { V2Status(it) }
+    when {
+        recording -> {
+            Text("Recording: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
+            V2PrimaryButton("Stop", { stop() }, tag = "v2-exam-stop")
+        }
+        !saved -> V2PrimaryButton("Record my answer ($SPEAKING_SECONDS s)", {
+            message = null
+            val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+            if (granted) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
+        }, enabled = engine != null, tag = "v2-exam-record")
+        else -> V2Status("Recorded. You can play it back at the end.")
+    }
+    if (!recording) V2SecondaryButton(if (turn + 1 < count) "Next answer" else "Finish the exam", onNext, tag = "v2-exam-next")
+}
+
+@Composable
+private fun V2ExamResult(
+    paper: ExamPaper,
+    answers: List<String>,
+    written: String,
+    score: ExamScore?,
+    speakingStore: SpeakingStore,
+    onFocus: (TestSkill) -> Unit,
+    onDone: () -> Unit,
+) {
+    val engine = LocalLessonAudio.current?.engine
+    var focusSet by rememberSaveable { mutableStateOf(false) }
+    Text("Your result", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-exam-result" })
+    score?.let { s ->
+        SCORED_SECTIONS.forEach { section ->
+            V2Status("${section.label}: ${s.right[section] ?: 0} of ${s.total[section] ?: 0}" +
+                if (s.onTarget(section)) ", on the 2-in-3 target" else ", below 2 in 3")
+        }
+        s.weakest()?.let { weak ->
+            Text("Weakest part: ${weak.label}. ${focusAdvice(weak.skill)}")
+            V2SecondaryButton(if (focusSet) "Focus set for two weeks ✓" else "Make ${weak.label.lowercase()} my focus for two weeks", {
+                onFocus(weak.skill)
+                focusSet = true
+            }, enabled = !focusSet, tag = "v2-exam-focus")
+        }
+    }
+    paper.writing?.let { task ->
+        Text("Writing", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        Text(task.writingTask)
+        V2LearnerText(if (written.isBlank()) "You wrote nothing." else written, style = MaterialTheme.typography.bodyLarge)
+        Text("One good answer:", style = MaterialTheme.typography.labelLarge)
+        V2LearnerText(task.model, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+        task.selfCheck.forEach { V2LearnerText("• $it") }
+    }
+    if (paper.speaking.isNotEmpty()) {
+        Text("Speaking", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        paper.speaking.forEachIndexed { i, s ->
+            Column(Modifier.padding(vertical = 4.dp)) {
+                Text("${i + 1}. ${s.turns.first().task}")
+                speakingStore.take(examTakeId(s), 0)?.let { ref ->
+                    V2SecondaryButton("Play my answer ${i + 1}", { engine?.playRecording(ref) {} }, tag = "v2-exam-replay-$i")
+                }
+                V2LearnerText(s.turns.first().model, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+            }
+        }
+    }
+    val missed = paper.questions.indices.filter { answers.getOrNull(it) != paper.questions[it].answer }
+    if (missed.isNotEmpty()) {
+        Text("What you missed", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        missed.forEach { i ->
+            val q = paper.questions[i]
+            Column(Modifier.padding(vertical = 4.dp)) {
+                V2Status("${q.section.label} · Unit ${q.unit}")
+                V2LearnerText(q.prompt)
+                q.russian?.let { V2LearnerText(it, russianExample = true) }
+                V2LearnerText("Right answer: ${q.answer}")
+                answers.getOrNull(i)?.takeIf { it.isNotEmpty() }?.let { V2LearnerText("You chose: $it") } ?: Text("No answer in time.")
+            }
+        }
+    }
+    V2PrimaryButton("Done", onDone, tag = "v2-exam-done")
+}

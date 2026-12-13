@@ -15,6 +15,17 @@ internal interface PracticeAudio {
         playModel(localAudioReference, onFinished)
     }
 
+    /**
+     * Plays part of a bundled recording, from [startMs] to [endMs] (0 or less = to the end). Engines without seeking
+     * play the whole file.
+     */
+    fun playModelRange(localAudioReference: String, speed: Float, startMs: Int, endMs: Int, onFinished: (Boolean) -> Unit) {
+        playModel(localAudioReference, speed, onFinished)
+    }
+
+    /** The position of the recording now playing, in milliseconds, or -1 when unknown. */
+    fun playbackPositionMs(): Int = -1
+
     fun playVerifiedModel(
         localAudioReference: String,
         sha256: String,

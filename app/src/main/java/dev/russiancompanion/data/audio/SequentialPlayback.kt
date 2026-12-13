@@ -14,6 +14,8 @@ internal interface PlaybackPlayer {
     fun setErrorListener(listener: (() -> Unit)?)
     fun prepareAsync(onPrepared: () -> Unit)
     fun setSpeed(speed: Float)
+    fun seekTo(positionMs: Int) = Unit
+    fun currentPositionMs(): Int = 0
     fun start()
     fun pause()
     fun release()
@@ -58,6 +60,8 @@ internal class MediaPlaybackPlayer(
         player.playbackParams = player.playbackParams.setSpeed(speed)
     }
 
+    override fun seekTo(positionMs: Int) = player.seekTo(positionMs)
+    override fun currentPositionMs(): Int = player.currentPosition
     override fun start() = player.start()
     override fun pause() = player.pause()
     override fun release() = player.release()
@@ -86,6 +90,7 @@ internal class SequentialPlayback(
         onStarted: () -> Unit,
         onFinished: (Boolean) -> Unit,
         onInterrupted: () -> Unit,
+        startMs: Int = 0,
     ) {
         stop()
         if (!canStart()) {
@@ -111,6 +116,7 @@ internal class SequentialPlayback(
                             attempt.cancelTimeout?.invoke()
                             attempt.cancelTimeout = null
                             current.setSpeed(speed)
+                            if (startMs > 0) current.seekTo(startMs)
                             current.start()
                             attempt.started = true
                             onStarted()
@@ -123,6 +129,22 @@ internal class SequentialPlayback(
         } catch (_: Exception) {
             fail(attempt)
         }
+    }
+
+    val isActive: Boolean get() = active != null
+
+    /** Where the started attempt is playing, or -1 before it starts. */
+    fun positionMs(): Int {
+        val attempt = active ?: return -1
+        if (!attempt.started) return -1
+        return runCatching { player?.currentPositionMs() }.getOrNull() ?: -1
+    }
+
+    /** Ends the active attempt as a normal finish (used when a range reaches its end). */
+    fun complete() {
+        val attempt = active ?: return
+        resetPlayer()
+        finish(attempt, succeeded = true)
     }
 
     fun pause() {

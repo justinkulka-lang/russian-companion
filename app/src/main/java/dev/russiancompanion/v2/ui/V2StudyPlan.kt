@@ -14,9 +14,9 @@ import androidx.compose.ui.semantics.testTag
  * order, and the button opens the first item: read the lesson, clear due review, do the words, do the unit's next session,
  * then go back over missed topics.
  */
-internal enum class StudyStepKind { LESSON, REVIEW, WORDS, UNIT_WORK, MISTAKES }
+internal enum class StudyStepKind { LESSON, REVIEW, WORDS, UNIT_WORK, MISTAKES, LISTENING, READING, SPEAKING }
 
-internal data class StudyStep(val kind: StudyStepKind, val title: String, val detail: String)
+internal data class StudyStep(val kind: StudyStepKind, val title: String, val detail: String, val unit: Int? = null)
 
 internal data class StudyInputs(
     val unitNumber: Int,
@@ -28,6 +28,9 @@ internal data class StudyInputs(
     val unitWorkTitle: String?,
     val unitWorkReason: String,
     val openMistakeTopics: Int,
+    /** Weak-spot practice from [skillSteps]: the focus skill (if any) comes right after due review, the rest after unit work. */
+    val skills: List<SkillStep> = emptyList(),
+    val skillFocus: Boolean = false,
 )
 
 internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
@@ -39,6 +42,8 @@ internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
         add(StudyStep(StudyStepKind.REVIEW, "Due review: ${inputs.dueReviews} questions",
             "Questions from earlier units that are due again today."))
     }
+    val skills = inputs.skills.map { StudyStep(it.kind, it.title, it.detail, it.unit) }
+    if (inputs.skillFocus) skills.firstOrNull()?.let(::add)
     if (inputs.wordsDue > 0 || inputs.wordsNew > 0) {
         val parts = listOfNotNull(
             inputs.wordsDue.takeIf { it > 0 }?.let { "$it due" },
@@ -48,6 +53,7 @@ internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
             "Words for Units 1 to ${inputs.unitNumber}, with recordings where available."))
     }
     inputs.unitWorkTitle?.let { add(StudyStep(StudyStepKind.UNIT_WORK, it, inputs.unitWorkReason)) }
+    addAll(if (inputs.skillFocus) skills.drop(1) else skills)
     if (inputs.openMistakeTopics > 0) {
         add(StudyStep(StudyStepKind.MISTAKES, "Go over ${inputs.openMistakeTopics} missed topics",
             "Topics you have missed and not yet answered right since."))
@@ -88,15 +94,15 @@ internal class LessonReadStore(context: Context) {
 }
 
 @Composable
-internal fun V2StudyPlanList(steps: List<StudyStep>, onStep: (StudyStepKind) -> Unit) {
+internal fun V2StudyPlanList(steps: List<StudyStep>, onStep: (StudyStep) -> Unit) {
     Text("Your study plan", style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.semantics { heading(); testTag = "v2-study-plan" })
     if (steps.isEmpty()) {
         V2Status("Everything for today is done. Pick a unit or practise words if you want more.")
         return
     }
-    V2PrimaryButton("Study now: ${steps.first().title}", { onStep(steps.first().kind) }, tag = "v2-study-now")
+    V2PrimaryButton("Study now: ${steps.first().title}", { onStep(steps.first()) }, tag = "v2-study-now")
     steps.forEachIndexed { index, step ->
-        V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step.kind) }, tag = "v2-study-step-$index")
+        V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step) }, tag = "v2-study-step-$index")
     }
 }

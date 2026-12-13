@@ -29,7 +29,7 @@ class CompanionAuditTest {
         assertEquals((1..10).map { File(fastLessonPath(it)).name }.toSet(), assets.resolve("fast").list()!!.toSet())
         val tracks = parseFastTracks(assets.resolve(FAST_TRACKS_PATH).readText())
         assertEquals((1..10).toSet(), tracks.map { it.fast }.toSet())
-        assertEquals(tracks.map { File(it.path).name }.toSet() + "tracks.tsv", assets.resolve("fast-audio").list()!!.toSet())
+        assertEquals(tracks.map { File(it.path).name }.toSet() + "tracks.tsv" + "follow.tsv", assets.resolve("fast-audio").list()!!.toSet())
         tracks.forEach {
             val name = "fast-%02d-%s.ogg".format(Locale.ROOT, it.fast, it.track.lowercase())
             assertEquals("fast-audio/$name", it.path)

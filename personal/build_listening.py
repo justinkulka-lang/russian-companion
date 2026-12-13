@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Gap analysis 12/13/2026, steps 3 and 4: FAST listening practice and timed speaking turns (personal/src/speaking.tsv).
+"""Gap analysis 12/13/2026: FAST listening practice, timed speaking turns (personal/src/speaking.tsv) and reading and
+writing tasks (personal/src/reading.tsv).
 
 Source: personal/src/listening.tsv. Each row names a dialogue section of personal/src/fast/fast-NN.md and the place in a
 FAST album track where it is first read at normal speed (timed with Whisper and checked line by line against the section).
@@ -41,7 +42,7 @@ def main():
         if not any(gap in ru for ru, _ in lines): raise SystemExit(f"{cid}: gap word {gap} is not in the transcript")
         clip = f"{cid}.ogg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-to", end, "-i", str(ASSETS / "fast-audio" / track),
-                        "-map_metadata", "-1", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
+                        "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
         transcript = " | ".join(ru for ru, _ in lines)
         english = " | ".join(en for _, en in lines)
         rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held])
@@ -52,14 +53,63 @@ def main():
     # Speaking turns: copied with stress marks into assets/speaking/turns.tsv.
     speak = ASSETS / "speaking"
     speak.mkdir(exist_ok=True)
-    out = ["# id\tunit\tsituation\ttask 1\tmodel 1\ttask 2\tmodel 2\ttask 3\tmodel 3. Built by personal/build_listening.py from personal/src/speaking.tsv."]
+    out = ["# id\tunit\tsituation\ttask 1\tmodel 1\ttask 2\tmodel 2\ttask 3\tmodel 3\ttutor follow-ups (Russian=English, |). Built by personal/build_listening.py from personal/src/speaking.tsv."]
     for line in (ROOT / "personal/src/speaking.tsv").read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"): continue
         c = line.split("\t")
-        if len(c) != 9: raise SystemExit("speaking.tsv row needs 9 cells: " + line)
+        if len(c) != 10: raise SystemExit("speaking.tsv row needs 10 cells: " + line)
+        follow = []
+        for q in c[9].split("|"):
+            ru, sep, en = q.partition("=")
+            if not sep or not ru.strip() or not en.strip(): raise SystemExit("follow-up needs Russian=English: " + q)
+            follow.append(stressed(ru.strip()) + "=" + en.strip())
+        c[9] = "|".join(follow)
         out.append("\t".join(stressed(x) if i in (4, 6, 8) else x for i, x in enumerate(c)))
     (speak / "turns.tsv").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(len(out) - 1, "speaking turns")
+    # Reading and writing tasks: copied with stress marks into assets/reading/tasks.tsv.
+    read = ASSETS / "reading"
+    read.mkdir(exist_ok=True)
+    out = ["# id\tunit\ttitle\ttext (|)\tenglish (|)\tquestions (question~answer~wrong~wrong, |)\twriting task\tmodel\tself-check (|). "
+           "Built by personal/build_listening.py from personal/src/reading.tsv."]
+    units = set()
+    for line in (ROOT / "personal/src/reading.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        c = line.split("\t")
+        if len(c) != 9: raise SystemExit("reading.tsv row needs 9 cells: " + line)
+        if len(c[3].split("|")) != len(c[4].split("|")): raise SystemExit(c[0] + ": Russian and English line counts differ")
+        for q in c[5].split("|"):
+            if len(q.split("~")) != 4: raise SystemExit(c[0] + ": a question needs question~answer~wrong~wrong: " + q)
+        units.add(int(c[1]))
+        out.append(stressed(line))
+    if units != set(range(1, 21)): raise SystemExit("reading.tsv must cover Units 1-20 once each")
+    (read / "tasks.tsv").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(len(out) - 1, "reading tasks")
+    # Follow-along text for the FAST album tracks: personal/src/fast-follow.tsv (timed by personal/align_fast_follow.py)
+    # with each line's English from the lesson file.
+    cyr = re.compile("[А-Яа-яЁё]")
+    english = {}
+    for fast in range(1, 11):
+        for line in (ROOT / f"personal/src/fast/fast-{fast:02d}.md").read_text(encoding="utf-8").splitlines():
+            body = line[2:] if line.startswith("> ") else line[3:] if line[:3] in ("!! ", "?? ") else None
+            if body is None or "||" not in body: continue
+            left, right = (x.strip() for x in body.split("||", 1))
+            english.setdefault((fast, left), right if not cyr.search(right) else "")
+            english.setdefault((fast, right), left if not cyr.search(left) else "")
+    tracks = {l.split("\t")[2] for l in (ASSETS / "fast-audio/tracks.tsv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
+    out = ["# track\tstart ms\tend ms\tRussian\tEnglish. Approximate timing. Built by personal/build_listening.py from personal/src/fast-follow.tsv."]
+    for line in (ROOT / "personal/src/fast-follow.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        track, start, end, text = line.split("\t")
+        fast = int(track[5:7])
+        if fast == 11 or fast > 10: raise SystemExit("fast-follow.tsv: FAST 11 must stay out of the app")
+        if track not in tracks: raise SystemExit(f"fast-follow.tsv: unknown track {track}")
+        if (fast, text) not in english: raise SystemExit(f"fast-follow.tsv: {track}: line not in fast-{fast:02d}.md: {text}")
+        a, b = round(float(start) * 1000), round(float(end) * 1000)
+        if b <= a: raise SystemExit(f"fast-follow.tsv: {track}: end before start at {start}")
+        out.append("\t".join([track, str(a), str(b), stressed(text), english[(fast, text)]]))
+    (ASSETS / "fast-audio/follow.tsv").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(len(out) - 1, "follow-along lines")
 
 if __name__ == "__main__":
     main()

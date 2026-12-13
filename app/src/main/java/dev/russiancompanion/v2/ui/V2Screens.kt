@@ -263,8 +263,10 @@ internal fun V2TodayScreen(
     onContinue: (V2ContinueTarget) -> Unit,
     onSavedWork: () -> Unit,
     onSetUnitTarget: (Int, Long?) -> Unit = { _, _ -> },
-    onStudy: (StudyStepKind) -> Unit = { if (it == StudyStepKind.UNIT_WORK) onContinue(target) },
+    onStudy: (StudyStep) -> Unit = { if (it.kind == StudyStepKind.UNIT_WORK) onContinue(target) },
     onTestPlan: () -> Unit = {},
+    onWeek: () -> Unit = {},
+    onListening: () -> Unit = {},
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
@@ -283,7 +285,12 @@ internal fun V2TodayScreen(
             unitWorkTitle = target.title.takeUnless { target.unavailable },
             unitWorkReason = target.reason,
             openMistakeTopics = mistakeLog(pack, learner).count { !it.fixedSince },
-        )
+        ).let { base ->
+            val skillInputs = readSkillInputs(context, learner.currentUnitNumber, java.time.LocalDate.now().toEpochDay())
+            val steps = skillSteps(skillInputs)
+            base.copy(skills = steps, skillFocus = skillInputs.focus != null && steps.isNotEmpty() &&
+                (steps.first().skill == skillInputs.focus || (skillInputs.focus == TestSkill.WRITING && steps.first().skill == TestSkill.READING)))
+        }
     }
     val plan = remember(inputs) { inputs?.let(::studyPlan) }
     val checklist = rememberGoverned(pack, learner, label = "today-checklist", refreshKey = minute) {
@@ -347,6 +354,9 @@ internal fun V2TodayScreen(
         Spacer(Modifier.height(12.dp))
         val testPlan = remember(minute) { testPlanSummary(TestPlanStore(context), java.time.LocalDate.now().toEpochDay()) }
         V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
+        V2Card("This week", "Your hours, the binder lesson, the reader, your tutor and app practice in one place.", null, onWeek,
+            tag = "v2-open-week")
+        V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-today-listening")
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
@@ -844,6 +854,8 @@ internal fun V2PracticeScreen(
     onMockTest: () -> Unit = {},
     onListening: () -> Unit = {},
     onSpeaking: () -> Unit = {},
+    onReading: () -> Unit = {},
+    onExam: () -> Unit = {},
 ) {
     val minute = rememberReviewMinute()
     val audio = LocalLessonAudio.current?.clips
@@ -870,6 +882,10 @@ internal fun V2PracticeScreen(
             null, onListening, tag = "v2-open-listening")
         V2Card("Speaking turns", "Answer aloud in $SPEAKING_SECONDS seconds, change a detail, ask a question back. Build a tutor brief.",
             null, onSpeaking, tag = "v2-open-speaking")
+        V2Card("Reading and writing", "A short text for each of Units 1 to 20, three questions, then a few sentences of your own.",
+            null, onReading, tag = "v2-open-reading")
+        V2Card("Practice exam: timed", "Five timed parts like a rating test: listening, reading, grammar and words, writing, speaking.",
+            null, onExam, tag = "v2-open-exam")
         V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")

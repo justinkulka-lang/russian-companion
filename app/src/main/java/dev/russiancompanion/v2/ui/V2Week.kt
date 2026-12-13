@@ -1,0 +1,131 @@
+package dev.russiancompanion.v2.ui
+
+import android.content.Context
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+
+/**
+ * Year-one plan, Phase B: one page for the week across everything the owner studies with (project plan: 10-15 hours a
+ * week, about one Penguin lesson a week, the binder with its FAST lesson, the reader, the tutor and the app). It reads the
+ * minutes logged on the test plan and the app's own practice records; the reader chapter is a number the learner keeps.
+ */
+internal const val WEEK_TARGET_LOW_MINUTES = 10 * 60
+internal const val WEEK_TARGET_HIGH_MINUTES = 15 * 60
+
+internal data class WeekSummary(
+    val minutes: Map<StudyKind, Int>,
+    val listeningDone: Int,
+    val readingDone: Int,
+    val speakingDone: Int,
+    val examsDone: Int,
+)
+
+internal fun weekTargetLine(total: Int): String = when {
+    total >= WEEK_TARGET_HIGH_MINUTES -> "At or above the 15-hour top of your weekly range."
+    total >= WEEK_TARGET_LOW_MINUTES -> "Inside your 10 to 15 hour weekly range."
+    else -> "${(WEEK_TARGET_LOW_MINUTES - total) / 60} h ${(WEEK_TARGET_LOW_MINUTES - total) % 60} min to reach 10 hours."
+}
+
+internal fun readWeekSummary(context: Context, today: Long): WeekSummary {
+    val week = (today - 6)..today
+    return WeekSummary(
+        minutes = TestPlanStore(context).weekMinutes(today),
+        listeningDone = ListeningStore(context).all().values.count { it.day in week },
+        readingDone = ReadingStore(context).all().values.count { it.day in week },
+        speakingDone = readSpeaking(context).count { s -> SpeakingStore(context).lastDay(s.id)?.let { it in week } == true },
+        examsDone = ExamHistoryStore(context).all().count { it.day in week },
+    )
+}
+
+/** The reader chapter the learner is on (First Russian Reader for Beginners), kept by hand. */
+internal class ReaderStore(context: Context) {
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    var chapter: Int
+        get() = prefs.getInt(KEY_CHAPTER, 0)
+        set(value) { prefs.edit().putInt(KEY_CHAPTER, value.coerceAtLeast(0)).apply() }
+    private companion object {
+        const val PREFS_NAME = "reader"
+        const val KEY_CHAPTER = "chapter"
+    }
+}
+
+@Composable
+internal fun V2WeekScreen(
+    unitNumber: Int,
+    onBack: () -> Unit,
+    onTestPlan: () -> Unit,
+    onLesson: () -> Unit,
+    onFast: (Int) -> Unit,
+    onTutorBrief: () -> Unit,
+    onListening: () -> Unit,
+    onReading: () -> Unit,
+    onSpeaking: () -> Unit,
+    onExam: () -> Unit,
+) {
+    val context = LocalContext.current
+    val today = remember { LocalDate.now().toEpochDay() }
+    val summary = remember { readWeekSummary(context, today) }
+    val plan = remember { TestPlanStore(context) }
+    val reader = remember { ReaderStore(context) }
+    var chapter by remember { mutableIntStateOf(reader.chapter) }
+    val total = summary.minutes.values.sum()
+    V2Scaffold(title = "This week", tab = null, onTab = {}, onBack = onBack) {
+        Text("The last seven days, across the binder, the reader, your tutor and this app.",
+            modifier = Modifier.semantics { testTag = "v2-week-heading" })
+        Text("Time", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+        V2Status("${total / 60} h ${total % 60} min logged. ${weekTargetLine(total)}")
+        StudyKind.entries.forEach { kind ->
+            val m = summary.minutes[kind] ?: 0
+            V2Status("${kind.label}: ${m / 60} h ${m % 60} min")
+        }
+        V2SecondaryButton("Log minutes", onTestPlan, tag = "v2-week-log")
+
+        Text("Binder", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        val finished = plan.finishedLessons()
+        Text("Penguin Lesson $unitNumber" + if (unitNumber in finished) ", marked finished on ${planDay(finished.getValue(unitNumber))}." else ".")
+        V2SecondaryButton("Open the Unit $unitNumber lesson", onLesson, tag = "v2-week-lesson")
+        FastLessons.forUnit(unitNumber).forEach { fast ->
+            V2SecondaryButton("Open ${FastLessons.label(fast)}", { onFast(fast) }, tag = "v2-week-fast-$fast")
+        }
+        if (finished.size >= 2) V2Status("Your pace: %.1f days per lesson.".format(daysPerLesson(finished)))
+
+        Text("Reader", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        Text(if (chapter == 0) "First Russian Reader: no chapter marked yet." else "First Russian Reader: on chapter $chapter.")
+        V2SecondaryButton("I finished a chapter", {
+            chapter += 1
+            reader.chapter = chapter
+        }, tag = "v2-week-reader-next")
+        if (chapter > 0) V2SecondaryButton("Undo the last chapter", {
+            chapter -= 1
+            reader.chapter = chapter
+        }, tag = "v2-week-reader-undo")
+
+        Text("Tutor", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        val tutor = summary.minutes[StudyKind.TUTOR] ?: 0
+        Text(if (tutor == 0) "No tutor time logged this week." else "Tutor time this week: ${tutor / 60} h ${tutor % 60} min.")
+        V2SecondaryButton("Tutor brief", onTutorBrief, tag = "v2-week-brief")
+
+        Text("App practice", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        Column {
+            V2Card("Listening", "${summary.listeningDone} FAST conversations this week.", null, onListening, tag = "v2-week-listening")
+            V2Card("Reading and writing", "${summary.readingDone} tasks this week.", null, onReading, tag = "v2-week-reading")
+            V2Card("Speaking", "${summary.speakingDone} situations this week.", null, onSpeaking, tag = "v2-week-speaking")
+            V2Card("Practice exam", if (summary.examsDone == 0) "None this week." else "${summary.examsDone} this week.", null, onExam,
+                tag = "v2-week-exam")
+        }
+    }
+}
