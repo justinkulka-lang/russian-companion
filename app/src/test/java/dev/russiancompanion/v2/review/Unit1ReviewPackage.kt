@@ -392,7 +392,9 @@ internal fun curriculumCommitForUnit(unitNumber: Int): String =
     // T19c (D77c, D78a): a3164282 -> cf06337f after the Unit 28 refit and rationale fix.
     // T19c integration: cf06337f / 490beeb3 -> 9600ba4e for the merged curriculum.
     // T19f: 9600ba4e -> f10db07cb39d353eb6f8715d8045ef8a9bce26a2 after C17 voice rewrite.
-    if (unitNumber in DELTA_FIX_UNITS) DELTA_FIX_CURRICULUM_COMMIT
+    // The guided question now asks for the object before the verb. Other units keep their own source.
+    if (unitNumber == 6) "f4680ab913a969f7b2a1d9fa373cc212d301525d"
+    else if (unitNumber in DELTA_FIX_UNITS) DELTA_FIX_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_REPLAY_UNITS) T21_FIX_B_REPLAY_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_D100_UNITS) T21_FIX_B_D100_CURRICULUM_COMMIT
     else if (unitNumber in T21_FIX_B_GROUP_3_UNITS) T21_FIX_B_GROUP_3_CURRICULUM_COMMIT

@@ -13,3 +13,8 @@ dev.russiancompanion.v2.UxBAccessibilityTest
 dev.russiancompanion.v2.ui.WordTrainerTest
 dev.russiancompanion.v2.Unit6FactProvenanceTest
 dev.russiancompanion.v2.Unit6FeedbackCorrectionTest
+
+# Exercise playback, timeout handling and navigation after asynchronous writes.
+dev.russiancompanion.v2.audio.V2ClipPlaybackTest
+dev.russiancompanion.v2.audio.V2ListenPanelTest
+dev.russiancompanion.v2.FullAuditCorrectionTest.f10_repeatedTapsDuringADelayedWriteLockTheItem

@@ -595,6 +595,8 @@ class FullAuditCorrectionTest {
         hold.complete(Unit)
         awaitAttempts(store, 1)
         assertEquals(first, store.v2Attempts().single().selected)
+        // The database write can finish before the UI has published the answer.
+        awaitTag("v2-item-feedback-${item.id}")
 
         val labItem = practiceQueue(pack, store.v2LearnerView(), "alphabet").first { it.options.size >= 2 }
         val labHold = kotlinx.coroutines.CompletableDeferred<Unit>()

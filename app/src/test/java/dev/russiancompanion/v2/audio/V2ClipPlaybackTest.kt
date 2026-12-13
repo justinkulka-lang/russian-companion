@@ -26,7 +26,18 @@ class V2ClipPlaybackTest {
         val sourceBefore = context.assets.open(model).use { it.readBytes() }
         assertTrue(sourceBefore.isNotEmpty())
         val factory = RecordingPlayerFactory()
-        val engine = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() })
+        // The fake player prepares synchronously. Keep the timeout on the same test
+        // dispatcher too, and verify each preparation cancels it before playback.
+        var timeout: (() -> Unit)? = null
+        val engine = AndroidPracticeAudio(
+            context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() },
+            schedulePreparationTimeout = { action ->
+                check(timeout == null)
+                timeout = action
+                val cancel: () -> Unit = { if (timeout === action) timeout = null }
+                cancel
+            },
+        )
         val audio = TakeAudio(engine, context)
         val session = V2ClipSession(audio, model, saveTake = { true })
 
@@ -54,10 +65,17 @@ class V2ClipPlaybackTest {
         assertTrue(session.takeHeard)
         assertTrue(player.path!!.endsWith("v2-take.m4a"))
 
-        session.compare(0.75f)
+        val outcomes = mutableListOf<Boolean>()
+        session.compare(0.75f, onFinished = { outcomes.add(it) })
         assertEquals(0.75f, player.appliedSpeed)
+        assertEquals(cached.absolutePath, player.path)
+        assertTrue(timeout == null)
         player.complete()
+        assertTrue(outcomes.isEmpty())
+        assertTrue(player.path!!.endsWith("v2-take.m4a"))
+        assertTrue(timeout == null)
         player.complete()
+        assertEquals(listOf(true), outcomes)
         assertTrue(session.compared)
         assertTrue(session.takeHeard)
         assertEquals(1.0f, player.appliedSpeed)
