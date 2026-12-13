@@ -473,7 +473,7 @@ v2/ui/V2Listening.kt	v2-listening-finish	Compose test tag (Modifier.testTag / ta
 v2/ui/V2Listening.kt	v2-listening-gap	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-next	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2Listening.kt	v2-listening-open-${clip.id}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-open-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-option-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-play	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-question	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -482,7 +482,7 @@ v2/ui/V2Listening.kt	v2-listening-stop	Compose test tag (Modifier.testTag / tag 
 v2/ui/V2Listening.kt	fast-listen/	asset folder path; not shown
 v2/ui/V2Listening.kt	fast-listen/clips.tsv	asset path; not shown
 v2/ui/V2Listening.kt	fast_listening	preference file name; not shown
-v2/ui/V2Listening.kt	listening-${clip.id}	audio owner key; not shown
+v2/ui/V2Listening.kt	listening-${}	audio owner key; not shown
 v2/ui/V2Speaking.kt	v2-brief-goal	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-brief-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-add-brief	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -491,7 +491,7 @@ v2/ui/V2Speaking.kt	v2-speaking-finish	Compose test tag (Modifier.testTag / tag 
 v2/ui/V2Speaking.kt	v2-speaking-heading	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-model	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-next	Compose test tag (Modifier.testTag / tag parameter); not shown
-v2/ui/V2Speaking.kt	v2-speaking-open-${s.id}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-open-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-record	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-replay	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-stop	Compose test tag (Modifier.testTag / tag parameter); not shown
