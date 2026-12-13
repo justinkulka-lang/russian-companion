@@ -27,6 +27,16 @@ class AssessmentsTest {
         val pack = V2PackLoader.parse(File(root, "app/src/main/assets/content/v2-curriculum.json").readText())
         val candidates = choiceItemsByUnit(pack).values.flatten()
         assertFalse(candidates.any { it.id.startsWith("u5-i-prep-field-") || it.id.startsWith("u30-i-capstone-") })
+        val objectOrder = candidates.single { it.id == "u6-g-object-0" }
+        assertEquals("Which sentence moves the object before the verb?", objectOrder.prompt)
+        assertEquals("Я люблю тебя", objectOrder.promptLetter)
+        assertEquals("Я тебя люблю", objectOrder.answer)
+        assertFalse(candidates.any { it.id in setOf("u4-i-pronoun-вы", "u4-i-pronoun-ты", "u14-i-future-aspect-1",
+            "u17-g-clock-reading-0", "u28-i-readings-1", "u28-i-readings-2") })
+        for ((_, choices) in choiceItemsByUnit(pack)) {
+            assertEquals(choices.size, choices.distinctBy { it.prompt to it.promptLetter }.size)
+            assertTrue(choices.all { item -> item.options.count { it == item.answer } == 1 })
+        }
         PLACEMENT_BANDS.forEach { band ->
             val questions = placementBand(pack, band, Random(band.first))
             assertEquals(4, questions.size)
@@ -47,5 +57,53 @@ class AssessmentsTest {
         assertTrue(score.passedPart(QuizPart.WORDS))
         assertFalse(score.passedPart(QuizPart.LISTENING))
         assertFalse(score.passedPart(QuizPart.GRAMMAR))
+    }
+}
+
+/** Binder rev 17: the A2 practice test adds dialogue lines from the lesson stories and FAST 1-10. */
+class A2PracticeTestTest {
+    private val root = listOf(File("."), File("..")).first { File(it, "app/src/main").isDirectory }
+
+    private fun allDialogueLines(): List<DialogueLine> =
+        (1..MOCK_LAST_UNIT).flatMap { unit ->
+            dialogueLines(unit, parseLessonNotes(File(root, "app/src/main/assets/" + lessonNotesPath(unit)).readText()))
+        } + FastLessons.titles.keys.flatMap { fast ->
+            dialogueLines(FastLessons.firstUnit(fast)!!, parseLessonNotes(File(root, "app/src/main/assets/" + fastLessonPath(fast)).readText()), fromFast = true)
+        }
+
+    @Test fun everyUnitAndFastLessonGivesDialogueLines() {
+        val lines = allDialogueLines()
+        assertEquals((1..MOCK_LAST_UNIT).toSet(), lines.map { it.unit }.toSet())
+        assertTrue(lines.size > 200)
+        assertFalse(lines.any { it.russian.startsWith("—") })
+    }
+
+    @Test fun alternatePhrasingsFromOneLessonAreNeverCompetingAnswers() {
+        val lines = allDialogueLines()
+        val byUnit = lines.groupBy { it.unit }.mapValues { (_, rows) -> rows.map { it.english }.toSet() }
+        // These seeds gave competing send-offs, embassy directions, occupations and room questions.
+        for (seed in listOf(657, 1699, 1849, 2583)) {
+            val questions = buildDialogueQuestions(lines, MockLevel.A2.dialogueCount, Random(seed))
+            assertEquals(15, questions.size)
+            for (question in questions) {
+                assertEquals(listOf(question.answer), question.options.filter { it in byUnit.getValue(question.unit) })
+            }
+        }
+        assertTrue(buildDialogueQuestions(lines.filter { it.unit == 16 }, 15, Random(657)).isEmpty())
+    }
+
+    @Test fun dialogueQuestionsHaveFourDistinctOptionsAndOneRightAnswer() {
+        val lines = allDialogueLines()
+        repeat(20) { seed ->
+            val questions = buildDialogueQuestions(lines, MockLevel.A2.dialogueCount, Random(seed))
+            assertEquals(MockLevel.A2.dialogueCount, questions.size)
+            questions.forEach { q ->
+                assertEquals(QuizPart.DIALOGUE, q.part)
+                assertEquals(4, q.options.distinct().size)
+                assertTrue(q.answer in q.options)
+                assertTrue(q.unit in 1..MOCK_LAST_UNIT)
+            }
+        }
+        assertTrue(buildDialogueQuestions(lines, MockLevel.A1.dialogueCount, Random(1)).isEmpty())
     }
 }

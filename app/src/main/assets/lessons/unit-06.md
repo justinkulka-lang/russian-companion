@@ -2,9 +2,25 @@
 
 This lesson covers saying "my", "your", "his"; the accusative case for the thing a verb acts on; the difference between going somewhere and being somewhere; and the object pronouns "me", "him", "her".
 
+## Story: Kolya comes to visit
+
+Nina Petrovna's grandson Kolya drops by. Watch the objects of verbs: feminine nouns change -а to -у.
+
+> — Ба́бушка, приве́т! Э́то твой гость? || Hi, Grandma! Is this your guest?
+> — Да, э́то Макс. Макс, э́то мой внук Ко́ля. || Yes, this is Max. Max, this is my grandson Kolya.
+> — О́чень прия́тно! Ко́ля, что ты чита́ешь? || Nice to meet you! Kolya, what are you reading?
+> — Я чита́ю кни́гу о Москве́. А вы зна́ете Москву́? || I'm reading a book about Moscow. Do you know Moscow?
+> — Немно́го. Я люблю́ Кра́сную пло́щадь. || A little. I love Red Square.
+> — Ко́ля, ты идёшь домо́й? || Kolya, are you going home?
+> — Нет, я иду́ в университе́т. Пока́! || No, I'm going to university. Bye!
+
+## What to notice
+
+The thing a verb acts on goes into the accusative: чита́ю кни́гу, зна́ете Москву́, люблю́ Кра́сную пло́щадь (here the feminine adjective changes from -ая to -ую). After a motion verb, в or на plus the accusative means "to": иду́ в шко́лу. Домо́й means "(to) home"; до́ма means "at home".
+
 ## 1. Possessives: my, your, our
 
-Possessive words in Russian behave like adjectives. They **agree** with the noun they describe: masculine, feminine, neuter, or plural. They do not agree with the owner.
+Мой, твой, наш and ваш behave like adjectives. They **agree** with the noun they describe: masculine, feminine, neuter, or plural. They do not agree with the owner.
 
 | | Masculine | Feminine | Neuter | Plural |
 | --- | --- | --- | --- | --- |
@@ -27,7 +43,7 @@ These three never change:
 | её | her, hers |
 | их | their, theirs |
 
-его́ дом, его́ кни́га, его́ окно́ — always его́. Note that его́ is pronounced with a **в** sound: [yevó].
+его́ дом, его́ кни́га, его́ окно́ — always его́. Note that его́ is pronounced with a **в** sound: [yivó].
 
 ### Whose? — чей
 
@@ -75,11 +91,11 @@ Masculine names and nouns that end in **-а** or **-я** (па́па, дя́дя
 
 Possessives follow the same logic as the noun:
 
-| | Inanimate | Animate / feminine |
+| | Inanimate | Animate |
 | --- | --- | --- |
 | masculine | мой дом | моего́ бра́та |
 | feminine | мою́ кни́гу | мою́ ма́му |
-| neuter | моё окно́ | моё окно́ |
+| neuter | моё окно́ | моё живо́тное |
 
 ## 3. Object pronouns: me, you, him, her
 
@@ -139,12 +155,36 @@ For a trip by road or rail, choose е́хать: Я е́ду в Москву́. 
 
 ## 5. Personal names
 
-Russian names have three parts: first name, patronymic (from the father's first name), and surname.
+A traditional Russian full name has three parts: first name, patronymic (from the father's first name), and surname.
 
 - Ива́н Петро́вич Ивано́в — Ivan, son of Pyotr, Ivanov
 - А́нна Петро́вна Ивано́ва — Anna, daughter of Pyotr, Ivanova
 
-The patronymic ends in **-ович / -евич** for men and **-овна / -евна** for women. Surnames often have a feminine form ending in **-а**. Polite address uses first name plus patronymic with вы.
+Many patronymics end in **-ович / -евич** for men and **-овна / -евна** for women. Surnames often have a feminine form ending in **-а**. Polite address uses first name plus patronymic with вы.
+
+## Say it aloud
+
+!! Я зна́ю Москву́. Я люблю́ му́зыку. || I know Moscow. I love music.
+!! Я иду́ в шко́лу. Мы е́дем на рабо́ту. || I'm going to school. We're driving to work.
+!! Э́то мой брат. Э́то моя́ сестра́. Э́то на́ше окно́. || This is my brother. This is my sister. This is our window.
+!! Чей э́то дом? Чья э́то кни́га? || Whose house is this? Whose book is this?
+
+## Build it
+
+?? I'm reading the newspaper. || Я чита́ю газе́ту.
+?? Do you know Anna? || Вы зна́ете А́нну?
+?? I'm going home. || Я иду́ домо́й.
+?? I'm at home. || Я до́ма.
+?? She is going to the post office. || Она́ идёт на по́чту.
+?? I see him. || Я ви́жу его́.
+?? This is our flat. || Э́то на́ша кварти́ра.
+?? Whose is this pen? || Чья э́то ру́чка?
+
+## Remember from earlier
+
+?? Where is the bank? || Где банк?
+?? I'm in Yaroslavl. || Я в Яросла́вле.
+?? Where are you going? (вы) || Куда́ вы идёте?
 
 ## Quick self-test
 

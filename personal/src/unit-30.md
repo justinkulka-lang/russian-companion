@@ -28,11 +28,11 @@ You need these to spell your name aloud or read abbreviations.
 
 ## 2. Abbreviations
 
-### Read by letter names
+### Read letter by letter
 
 | Abbreviation | Said | Meaning |
 | --- | --- | --- |
-| США | сэ-шэ-а' | USA |
+| США | сэ-шэ-а' (traditional reading, with special names for С and Ш) | USA |
 | МГУ | эм-гэ-у' | Moscow State University |
 | РФ | эр-эф | Russian Federation |
 
@@ -79,7 +79,7 @@ Particles are short words that add tone. They're essential for natural speech.
 
 ## 4. Using a dictionary
 
-A Russian dictionary entry gives you:
+In a learner’s dictionary, look for the following information.
 
 - the stressed form: кни'га
 - for nouns: gender and genitive (кни'га, -и, f)

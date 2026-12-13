@@ -43,4 +43,29 @@ class V2PackLoaderPinTest {
         val pack = V2PackLoader.loadBytes(assetBytes())
         assertEquals(30, pack.units.size)
     }
+
+    /** Unit screens read provenance records, so the pinned load must keep them: it equals the full parse. */
+    @Test
+    fun pinnedLoadEqualsTheFullParse() {
+        val bytes = assetBytes()
+        val full = V2PackLoader.parse(String(bytes, Charsets.UTF_8))
+        val runtime = V2PackLoader.loadBytes(bytes)
+        assertTrue(runtime.provenanceRecords.isNotEmpty())
+        assertEquals(full, runtime)
+    }
+
+    /** The Attributions screen reads the provenance records on demand; they must match the full parse. */
+    @Test
+    fun onDemandProvenanceEqualsTheFullParse() {
+        val bytes = assetBytes()
+        val full = V2PackLoader.parse(String(bytes, Charsets.UTF_8))
+        assertEquals(full.provenanceRecords, V2PackLoader.provenanceRecords(bytes))
+    }
+
+    @Test
+    fun topLevelScanHandlesStringsAndNesting() {
+        val text = """{ "a" : "x}\\\"]", "provenanceRecords": [ {"b": [1, {"c": "]}"}]} ], "n": -1.5e3, "t": true }"""
+        assertEquals("""{"a":"x}\\\"]","n":-1.5e3,"t":true}""",
+            V2PackLoader.topLevelMembers(text.toByteArray()) { it != "provenanceRecords" })
+    }
 }

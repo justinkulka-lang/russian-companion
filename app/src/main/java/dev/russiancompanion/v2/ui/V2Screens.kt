@@ -9,9 +9,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FilterChip
@@ -268,11 +268,11 @@ internal fun V2TodayScreen(
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
     val context = androidx.compose.ui.platform.LocalContext.current
-    val plan = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
+    val inputs = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
         val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
         val words = wordsInScope(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber, learner.currentUnitNumber)
         val counts = wordCounts(words, WordProgressStore(context).all(), java.time.LocalDate.now().toEpochDay())
-        studyPlan(StudyInputs(
+        StudyInputs(
             unitNumber = learner.currentUnitNumber,
             lessonRead = learner.currentUnitNumber in LessonReadStore(context).read(),
             hasLesson = learner.currentUnitNumber in 1..30,
@@ -282,8 +282,9 @@ internal fun V2TodayScreen(
             unitWorkTitle = target.title.takeUnless { target.unavailable },
             unitWorkReason = target.reason,
             openMistakeTopics = mistakeLog(pack, learner).count { !it.fixedSince },
-        ))
+        )
     }
+    val plan = remember(inputs) { inputs?.let(::studyPlan) }
     val checklist = rememberGoverned(pack, learner, label = "today-checklist", refreshKey = minute) {
         unit?.let { current ->
             val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
@@ -350,6 +351,7 @@ internal fun V2TodayScreen(
             Text("Today’s session is complete for this unit.")
         }
         V2Status("$recorded of ${unit?.sessions?.size ?: 0} sessions recorded")
+        V2UnitProgressBar(recorded, unit?.sessions?.size ?: 0)
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
         if (unit != null) {
             V2SecondaryButton(
@@ -362,6 +364,18 @@ internal fun V2TodayScreen(
                     V2Status("${session.title} — ${if (done) "Recorded" else "Not finished"} · ${session.estimatedMinutes} min")
                 }
             }
+        }
+        // The count tiles sit below the plan so the plan and today's session stay at the top of a phone screen.
+        if (inputs != null) {
+            Spacer(Modifier.height(12.dp))
+            V2StatRow(
+                listOf(
+                    V2Stat("Words due", inputs.wordsDue),
+                    V2Stat("New words", inputs.wordsNew),
+                    V2Stat("Reviews due", inputs.dueReviews),
+                    V2Stat("Mistakes to fix", inputs.openMistakeTopics),
+                ),
+            )
         }
         if (unit != null) {
             Spacer(Modifier.height(12.dp))
@@ -443,6 +457,7 @@ internal fun V2UnitScreen(
     onBinderSelfCheck: () -> Unit = {},
     onSetCurrentUnit: (Int) -> Unit = {},
     onOpenLessonNotes: () -> Unit = {},
+    onOpenFast: (Int) -> Unit = {},
     onOpenWords: () -> Unit = {},
     onOpenStep: (String, Int) -> Unit = { sessionId, _ -> onOpenSession(sessionId) },
 ) {
@@ -480,6 +495,9 @@ internal fun V2UnitScreen(
             Spacer(Modifier.height(12.dp))
         }
         V2PrimaryButton("Read the lesson", onOpenLessonNotes, tag = "v2-open-lesson-notes")
+        FastLessons.forUnit(unit.number).forEach { fast ->
+            V2SecondaryButton(FastLessons.label(fast), { onOpenFast(fast) }, tag = "v2-open-fast-$fast")
+        }
         V2SecondaryButton("Learn this unit's words", onOpenWords, tag = "v2-open-unit-words")
         if (unit.number != learner.currentUnitNumber) {
             V2SecondaryButton("Make this my current unit", { onSetCurrentUnit(unit.number) }, tag = "v2-set-current-unit")
@@ -666,6 +684,7 @@ internal fun V2SessionScreen(
     ) {
         V2LearnerText(step.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-step-title" })
         V2Status(stepStatus(index, session.steps.size, step.kind))
+        V2ProgressLine(index + 1, session.steps.size, Modifier.padding(bottom = 8.dp))
             V2LearnerText(step.body)
             if (requiredItemIds.any { selectedAnswer(step.id, it) == null }) {
                 V2Status(if (requiredItemIds.size == step.itemIds.size) {
@@ -762,8 +781,16 @@ internal fun V2SessionScreen(
             }
         }
         Spacer(Modifier.height(12.dp))
-        V2SecondaryButton("Bookmark this step", { onBookmark(step.id, "STEP") })
         val note = noteDrafts[step.id].orEmpty()
+        // Owner feedback 12/12/2026 ("too much crammed into every page"): bookmark, note and tutor tools sit behind one
+        // button, open by default only while a note draft exists.
+        var toolsOpen by rememberSaveable(step.id) { mutableStateOf(note.isNotBlank()) }
+        TextButton(
+            onClick = { toolsOpen = !toolsOpen },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { testTag = "v2-step-tools" },
+        ) { Text(if (toolsOpen) "Hide notes and bookmarks" else "Notes, bookmark and tutor") }
+        if (toolsOpen) androidx.compose.foundation.layout.Column(Modifier.semantics { testTag = "v2-step-tools-panel" }) {
+        V2SecondaryButton("Bookmark this step", { onBookmark(step.id, "STEP") })
         OutlinedTextField(
             value = note,
             onValueChange = { onNoteDraft(step.id, it) },
@@ -784,6 +811,7 @@ internal fun V2SessionScreen(
             enabled = "tutor:${step.id}" !in pendingKeys,
             tag = "v2-tutor",
         )
+        }
         learner.notes.filter { it.targetId == step.id }.forEach { saved ->
             Text(
                 "Saved note: ${saved.text}",
@@ -832,7 +860,7 @@ internal fun V2PracticeScreen(
         }, tag = "v2-practice-recommended")
         V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
             null, onWords, tag = "v2-open-words")
-        V2Card("A1 practice test", "Words, listening, grammar and reading from Units 1 to 20, scored by part.",
+        V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
         if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
@@ -1178,13 +1206,11 @@ private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetC
     val unit = pack.unit(pick)
     Text("Current unit", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-current-unit-heading" })
     Text("Now: Unit $currentUnit. Pick the unit that matches the Penguin lesson you are on.")
-    androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-        V2SecondaryButton("Earlier", { pick = (pick - 1).coerceAtLeast(numbers.first()) }, enabled = pick > numbers.first(),
-            tag = "v2-current-unit-earlier")
-        Spacer(Modifier.width(8.dp))
-        V2SecondaryButton("Later", { pick = (pick + 1).coerceAtMost(numbers.last()) }, enabled = pick < numbers.last(),
-            tag = "v2-current-unit-later")
-    }
+    // Both buttons use the full width. Stack them so Later has room even at large font sizes.
+    V2SecondaryButton("Earlier", { pick = (pick - 1).coerceAtLeast(numbers.first()) }, enabled = pick > numbers.first(),
+        tag = "v2-current-unit-earlier")
+    V2SecondaryButton("Later", { pick = (pick + 1).coerceAtMost(numbers.last()) }, enabled = pick < numbers.last(),
+        tag = "v2-current-unit-later")
     Text("Unit $pick: ${unit?.topicLabel().orEmpty()} · Penguin Lesson ${unit?.penguinLesson ?: "?"}",
         modifier = Modifier.semantics { testTag = "v2-current-unit-pick" })
     if (pick != currentUnit) {

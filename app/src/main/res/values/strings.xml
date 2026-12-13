@@ -287,4 +287,7 @@
     <string name="assessment_save_edited_answers">Save your edited answers before submitting.</string>
     <string name="answer_correct">Correct</string>
     <string name="answer_incorrect">Incorrect</string>
+    <string name="fast_audio_help">Play the tracks in order. Repeat each line aloud in the pause. Stop a track to change speed.</string>
+    <string name="fast_audio_play">Play %1$s</string>
+    <string name="fast_audio_stop">Stop %1$s</string>
 </resources>

@@ -146,6 +146,27 @@ private val LATIN_LOOKALIKES: Map<Char, Char> = mapOf<Char, Int>(
 
 private fun hasCyrillic(text: String): Boolean = text.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC }
 
+/**
+ * In isolation a final voiced obstruent sounds like its voiceless partner, including before
+ * a final soft sign. This comparison is only for listening distractors, never typed grading.
+ * Input has already gone through lenientTypedForm. As above, map Unicode letter values.
+ */
+internal fun devoiceFinalConsonant(word: String): String {
+    val index = word.lastIndex - if (word.lastOrNull()?.code == 0x044C) 1 else 0
+    val letter = word.getOrNull(index) ?: return word
+    if (Character.UnicodeBlock.of(letter) != Character.UnicodeBlock.CYRILLIC) return word
+    val voiceless = when (letter.code) {
+        0x0431 -> 0x043F // b to p
+        0x0432 -> 0x0444 // v to f
+        0x0433 -> 0x043A // g to k
+        0x0434 -> 0x0442 // d to t
+        0x0436 -> 0x0448 // zh to sh
+        0x0437 -> 0x0441 // z to s
+        else -> return word
+    }
+    return word.replaceRange(index, index + 1, voiceless.toChar().toString())
+}
+
 /** True when the response contains Latin letters while the key is Cyrillic; shown as a keyboard hint, never as a grade. */
 internal fun responseHasLatinLetters(item: V2CheckItem, response: String): Boolean =
     item.typedAnswerKey?.acceptedAnswers?.any(::hasCyrillic) == true && response.any { it in 'a'..'z' || it in 'A'..'Z' }

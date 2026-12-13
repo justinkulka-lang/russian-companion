@@ -26,8 +26,8 @@ obj-u5-prepositional	After в and на for location or о for a topic, -е is a 
 obj-u5-indeclinable	Foreign nouns like метро́, кино́, такси́, ко́фе never change their ending. Ordinary nouns like окно́ and кни́га do.
 obj-u6-possessive	мой / моя́ / моё / мои́ agree with the thing owned, not with the owner: моя́ кни́га, мой дом.
 obj-u6-third	его́ (his), её (her), их (their) never change, whatever the noun.
-obj-u6-object	The subject is nominative; the direct object is accusative. Ask: who does it, and who or what is it done to?
-obj-u6-feminine	Accusative of -а and -я nouns: -а → -у, -я → -ю. Я чита́ю кни́гу.
+obj-u6-object	In the basic pattern, the subject is nominative and the direct object is accusative. Ask: who does it, and who or what is it done to?
+obj-u6-feminine	Accusative of regular singular nouns in -а and -я: -а → -у, -я → -ю. Я чита́ю кни́гу.
 obj-u6-animacy	In the singular, most consonant-ending masculine animate nouns take their genitive form as a direct object. Inanimate nouns of this group keep their nominative form.
 obj-u6-pronoun	Object pronouns: меня́, тебя́, его́, её, нас, вас, их.
 obj-u6-direction	в / на + prepositional = location (где?); в / на + accusative = direction (куда́?). в шко́ле vs в шко́лу.
@@ -43,7 +43,7 @@ obj-u7-adverb-invariance	Adverbs never change for gender, number or case.
 obj-u7-adverb-pairs	Many manner adverbs end in -о. Adverbs for languages often use по- and -ски. Some other -ский adjectives have an adverb in -ски alone.
 obj-u7-adverb-paradigm	Many manner adverbs use -о or -е, and adjectives in -ский may yield -ски: тво́рческий → тво́рчески. Learn the form and stress together.
 obj-u8-plural	Nominative plural: hard -ы / -а, soft -и / -я. стол → столы́, окно́ → о́кна, неде́ля → неде́ли.
-obj-u8-spelling	After г к х ж ш ч щ the plural is -и, not -ы: кни́ги, ножи́.
+obj-u8-spelling	When the regular plural would have -ы after г к х ж ш ч щ, write -и instead. Compare кни́ги, ножи́.
 obj-u8-irregular	Learn these as wholes: челове́к → лю́ди, ребёнок → де́ти, брат → бра́тья, друг → друзья́.
 obj-u8-agreement	Plural adjectives have one ending for all genders: -ые or -ие.
 obj-u8-availability	есть = there is / there are. To deny it, use нет + genitive (Unit 10).
@@ -53,7 +53,7 @@ obj-u9-tens	20 and 30 add -дцать; 50–80 add -десят; 40 is со́ро
 obj-u9-hundreds	сто, две́сти, три́ста, четы́реста, then пятьсо́т to девятьсо́т.
 obj-u9-thousands	ты́сяча is a feminine noun: одна́ ты́сяча, две ты́сячи, пять ты́сяч. Compound numbers are said in order with no "and".
 obj-u9-odindva	One and two agree in gender: оди́н / одна́ / одно́; два (m, n) / две (f).
-obj-u9-quantity	For basic counting in the nominative or inanimate accusative, 11–14 take genitive plural. Otherwise check the final digit: 1 takes nominative singular, 2–4 genitive singular, and 0 or 5–9 genitive plural.
+obj-u9-quantity	For basic counting in the nominative or inanimate accusative, 11–14 take genitive plural. Otherwise check the final digit: a final 1 agrees with its singular noun in case (одна́ кни́га, вижу одну́ кни́гу), 2–4 take genitive singular and 0 or 5–9 take genitive plural.
 obj-u9-pattern	Check the final two digits for 11–14 first. Otherwise the last digit gives the counting pattern: 21 рубль, 22 рубля́, 25 рубле́й.
 obj-u10-have	"I have" is у + genitive owner + есть + nominative thing: У меня́ есть брат.
 obj-u10-absence	"There is no" / "I don't have" is нет + genitive: У меня́ нет бра́та. Past: не́ было; future: не бу́дет.
@@ -63,12 +63,12 @@ obj-u10-adjective	Genitive adjectives: masculine and neuter -ого / -его, f
 obj-u10-animate	Animate plural objects use the genitive plural form: Я ви́жу студе́нтов.
 obj-u11-past-read	For regular -ть verbs, remove -ть and add -л (masculine), -ла, -ло, or -ли. Learn irregular stems separately.
 obj-u11-past-be	Past of "to be": был, была́, бы́ло, бы́ли. In the present, descriptions and locations usually omit the verb.
-obj-u11-past-aspect	The past tense agrees with the subject's gender: a woman says я чита́ла, a man я чита́л. With вы always use -ли.
+obj-u11-past-aspect	In the singular the past tense indicates gender. A woman says я чита́ла, a man я чита́л. With вы use a plural form, such as чита́ли or учи́лись.
 obj-u11-reflexive	Regular reflexive past forms use -лся, -лась, -лось, -лись. Check the irregular past stem and stress with the verb.
 obj-u12-future-imp	Imperfective future: бу́ду, бу́дешь, бу́дет, бу́дем, бу́дете, бу́дут + imperfective infinitive.
 obj-u12-future-perf	A perfective verb with present endings means the future: я прочита́ю = I will read (it through). Never бу́ду + perfective.
 obj-u12-aspect	Imperfective often shows process, repetition or the activity itself. Perfective presents an action as a whole and often highlights its result.
-obj-u12-dative	Dative = "to" someone. Masculine and neuter -у / -ю; feminine -е (-и after -ь and -ия). Pronouns: мне, тебе́, ему́, ей, нам, вам, им.
+obj-u12-dative	The dative can mark a recipient. Common singular endings include -у and -ю for masculine and neuter nouns, -е for feminine nouns and -и for feminine nouns ending in -ь or -ия. Pronouns: мне, тебе́, ему́, ей, нам, вам, им.
 obj-u12-spelling	These endings use unstressed е after ж ш ч щ ц and stressed о: му́жем, ножо́м.
 obj-u12-prep-plural	Prepositional plural is -ах / -ях for every gender: в города́х, в моря́х.
 obj-u13-past-aspect	Imperfective past for a process, a repeated action, or "did you ever"; perfective past for one completed result.
@@ -81,7 +81,7 @@ obj-u14-impersonal	An impersonal clause has no grammatical subject. Past verbs u
 obj-u15-imperative	Common imperative endings are -й after a vowel, or -и or -ь after a consonant. Learn irregular forms with the verb. Add -те for plural or polite requests.
 obj-u15-say-request	For a courteous request, add пожа́луйста or use a question such as Вы не мо́жете…? Use imperfective for most negative commands and perfective for warnings such as Не забу́дь!
 obj-u15-aspect-consolidate	Learn verbs in pairs: imperfective / perfective, e.g. говори́ть / сказа́ть, брать / взять, покупа́ть / купи́ть.
-obj-u16-inst-sg	Instrumental singular: masculine and neuter -ом / -ем, feminine -ой / -ей, feminine -ь → -ью.
+obj-u16-inst-sg	Common instrumental singular endings include -ом, -ем and -ём for masculine and neuter nouns, -ой and -ей for nouns in -а or -я, and -ью for feminine nouns in -ь.
 obj-u16-inst-pl	Regular instrumental plurals take -ами or -ями. A few forms need separate practice: людьми́, детьми́, друзья́ми.
 obj-u16-inst-adj	Instrumental adjectives: -ым / -им (m, n), -ой / -ей (f), -ыми / -ими (pl).
 obj-u16-inst-means	Instrument alone = by means of (писа́ть ру́чкой); с + instrumental = together with (чай с молоко́м).
@@ -113,7 +113,7 @@ obj-u21-purpose	что́бы marks purpose, е́сли condition, потому́
 obj-u22-noun-forms	With two through four in the nominative or inanimate accusative, use a genitive singular noun. In oblique cases, the numeral and the plural noun normally take the same case.
 obj-u22-compounds	Check the final two digits first. In the basic counting pattern, 11–14 take genitive plural even though they end in 1–4.
 obj-u22-declension	Cardinals from two upward decline. Match the case to the phrase and use the plural noun in that case: к двум студе́нтам, с пятью́ друзья́ми.
-obj-u22-both-forms	о́ба (m, n) / о́бе (f), like два; other cases обо́их / обе́их.
+obj-u22-both-forms	О́ба (m, n) and о́бе (f) take a genitive singular noun in the nominative. Use обо́их / обе́их for the genitive, prepositional and animate accusative, обо́им / обе́им for the dative and обо́ими / обе́ими for the instrumental.
 obj-u22-half-forms	полтора́ (m, n) and полторы́ (f) take genitive singular in basic counting. In oblique cases, use полу́тора and a plural noun in the required case.
 obj-u22-collective	In the nominative or inanimate accusative, collectives such as дво́е and тро́е take genitive plural. Use them, for example, with male persons or with де́ти.
 obj-u23-ranges	Decades can use в with accusative or prepositional plural: в девяно́стые го́ды, в девяно́стых года́х. Use a century when the decade is ambiguous.
@@ -140,15 +140,15 @@ obj-u26-word-order	The new information often comes last in neutral speech. A spe
 obj-u26-vy-capital	A letter to one person may capitalize Вы as a courtesy. Use lowercase for plural address.
 obj-u26-address-notation	г. = city, ул. = street, д. = building, кв. = apartment.
 obj-u26-indefinite	-то points to a particular unknown or unnamed person or thing. -нибудь leaves the choice open. With ко́е-, the speaker usually knows the identity and leaves it unnamed.
-obj-u26-letter-writing	Formal: Уважа́емый … ! and С уваже́нием. Informal: Дорого́й / Дорога́я … !
+obj-u26-letter-writing	Formal: Уважа́емый Ива́н Петро́вич! and С уваже́нием. Informal: Дорого́й Ива́н! / Дорога́я А́нна!
 obj-u26-correspondence	Opening, body and closing each have set phrases. Match the fragment to its place in the letter.
 obj-u26-postal-address	In this three-line address, look for the locality and postcode, the street and building fields, and the recipient. Real postal formats vary.
 obj-u27-passive	Common long past passive suffixes are -нн-, -енн-, -ённ- and -т-. A short form makes a passive predicate, with быть in the past or future.
-obj-u27-present-passive	Many transitive imperfectives form present passive participles recognizable from the мы form: чита́ем → чита́емый, люби́м → люби́мый. Other patterns also exist.
+obj-u27-present-passive	Many transitive imperfectives form present passive participles recognizable from the мы form: чита́ем → чита́емый, лю́бим → люби́мый. Other patterns also exist.
 obj-u27-comprehension	Find the main verb first, then work out who did what.
 obj-u27-stress-reference	Participle stress often moves back from the infinitive: прочита́ть → прочи́танный.
 obj-u27-stress	Learn each participle's stress. Compare написа́ть → напи́санный and реши́ть → решённый.
-obj-u28-imperfective-adverb	Imperfective verbal adverb (-я / -а): the two actions happen at the same time.
+obj-u28-imperfective-adverb	An imperfective verbal adverb often ends in -я or -а and usually shows an action overlapping the main one.
 obj-u28-perfective-adverb	A perfective verbal adverb often gives the earlier action: прочита́в, верну́вшись. Some forms use -я, as in придя́.
 obj-u28-readings	The subject of the main verb also does the verbal-adverb action.
 obj-u29-active	Present active participle: -ущий / -ющий / -ащий / -ящий. Past active: -вший / -ший.

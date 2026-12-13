@@ -64,9 +64,26 @@ internal class LessonReadStore(context: Context) {
     fun markRead(unitNumber: Int) {
         prefs.edit().putStringSet(KEY, (read() + unitNumber).map { it.toString() }.toSet()).apply()
     }
+    /** The lesson page last open for a unit (one section per page). */
+    fun page(unitNumber: Int): Int = prefs.getInt(PAGE_KEY_PREFIX + unitNumber, 0)
+    fun setPage(unitNumber: Int, page: Int) {
+        prefs.edit().putInt(PAGE_KEY_PREFIX + unitNumber, page).apply()
+    }
+    /** FAST companion lessons: last page open and which have been read through. */
+    fun fastPage(fastNumber: Int): Int = prefs.getInt(FAST_PAGE_KEY_PREFIX + fastNumber, 0)
+    fun setFastPage(fastNumber: Int, page: Int) {
+        prefs.edit().putInt(FAST_PAGE_KEY_PREFIX + fastNumber, page).apply()
+    }
+    fun fastRead(): Set<Int> = prefs.getStringSet(FAST_READ_KEY, emptySet()).orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
+    fun markFastRead(fastNumber: Int) {
+        prefs.edit().putStringSet(FAST_READ_KEY, (fastRead() + fastNumber).map { it.toString() }.toSet()).apply()
+    }
     private companion object {
+        const val FAST_PAGE_KEY_PREFIX = "fast_page_"
+        const val FAST_READ_KEY = "fast_read"
         const val PREFS_NAME = "study_plan"
         const val KEY = "lessons_read"
+        const val PAGE_KEY_PREFIX = "lesson_page_"
     }
 }
 

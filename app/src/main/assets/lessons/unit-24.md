@@ -1,6 +1,21 @@
 # Negation
 
-This lesson covers where не goes, the genitive after negation, negative words like никто́ and ничего́, the нé- words like не́кого, and how word order changes what is negated.
+This lesson covers where не goes, the genitive after negation, negative words like никто́ and ничего́, the не́- words like не́кого, and how word order changes what is negated.
+
+## Story: Nobody came
+
+Max goes to a meeting at the office, but no one is there. Listen to negation: нет + genitive, никто́, ничего́, and double negation.
+
+> — Алло́, Ко́ля? Я в о́фисе, но здесь никого́ нет. || Hello, Kolya? I'm at the office, but there's no one here.
+> — Как никого́? Ты ничего́ не перепу́тал? || What do you mean, no one? Didn't you mix something up?
+> — Нет. Я никогда́ не опа́здываю, ты зна́ешь. || No. I'm never late, you know.
+> — Сего́дня пра́здник! Никто́ не рабо́тает. || Today is a holiday! Nobody is working.
+> — Пра́вда? Мне никто́ ничего́ не сказа́л! || Really? Nobody told me anything!
+> — Не́кому бы́ло сказа́ть. Иди́ домо́й, отдыха́й. || There was no one to tell you. Go home and rest.
+
+## What to notice
+
+Russian stacks negatives: никто́ ничего́ не сказа́л (literally "nobody nothing not said"). With an ordinary verb, these negative words go with не. With нет, the negative meaning is already there. Absence uses нет + genitive: никого́ нет. Не́кому (there is no one to) is a не́- word with the stress on не́.
 
 ## 1. не goes right before what it negates
 
@@ -56,7 +71,7 @@ With a preposition, it splits the word: **ни с кем** (with no one), **ни
 
 ## 5. не́- words: "there is no one to…"
 
-**не́кого, не́чего, не́где, не́когда, не́куда** say there is no one / nothing / nowhere **to do something**. The stress is always on **не́**. The person goes in the **dative**, and the verb is an **infinitive**.
+**не́кого, не́чего, не́где, не́когда, не́куда** can express a lack of anyone or anything to act on, a place to act, a time to act or a destination. The stress is always on **не́**. The person goes in the dative. You can omit the infinitive when the activity is understood.
 
 | Sentence | Meaning |
 | --- | --- |
@@ -70,6 +85,29 @@ Past and future: Мне не́чего бы́ло де́лать. Мне не́�
 | ни- (with не) | не́- (with infinitive) |
 | --- | --- |
 | Я ничего́ не де́лаю. I'm not doing anything. | Мне не́чего де́лать. I have nothing to do. |
+
+## Say it aloud
+
+!! Я ничего́ не зна́ю. || I don't know anything.
+!! Он никогда́ не был в Москве́. || He has never been to Moscow.
+!! Здесь никого́ нет. || There's no one here.
+!! Мне не́когда. || I have no time (to do it).
+
+## Build it
+
+?? Nobody knows. || Никто́ не зна́ет.
+?? I see nothing. || Я ничего́ не ви́жу.
+?? We never go there. || Мы никогда́ туда́ не хо́дим.
+?? She isn't going anywhere. || Она́ никуда́ не идёт.
+?? There is no time. || Нет вре́мени.
+?? I didn't buy any bread. || Я не купи́л хле́ба.
+
+## Remember from earlier
+
+?? three months ago || три ме́сяца наза́д
+?? in a week (from now) || че́рез неде́лю
+?? during the holidays || во вре́мя кани́кул
+?? with two friends || с двумя́ друзья́ми
 
 ## Quick self-test
 

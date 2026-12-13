@@ -1,0 +1,20 @@
+# PR 84 audit regressions and FAST and A2 dialogue checks including the current-unit picker.
+dev.russiancompanion.v2.FastLessonsTest
+dev.russiancompanion.v2.FastAudioTracksTest
+*UiStringLintTest
+dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
+dev.russiancompanion.acceptance.AcceptanceBoundaryTest
+dev.russiancompanion.v2.ui.CompanionAuditTest
+dev.russiancompanion.v2.ui.CompanionPersistenceTest
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.ui.A2PracticeTestTest
+dev.russiancompanion.v2.UxBAccessibilityTest
+*V2PackLoaderPinTest
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.Unit6FactProvenanceTest
+dev.russiancompanion.v2.Unit6FeedbackCorrectionTest
+
+# Exercise playback, timeout handling and navigation after asynchronous writes.
+dev.russiancompanion.v2.audio.V2ClipPlaybackTest
+dev.russiancompanion.v2.audio.V2ListenPanelTest
+dev.russiancompanion.v2.FullAuditCorrectionTest.f10_repeatedTapsDuringADelayedWriteLockTheItem

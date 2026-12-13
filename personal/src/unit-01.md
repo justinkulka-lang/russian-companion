@@ -50,7 +50,7 @@ These are the letters that trip up English readers. Drill them until you stop se
 | Я я | ya in "yard" | я (I) |
 | Ё ё | "yo" at the start of ёж (hedgehog); usually stressed | ёж (hedgehog) |
 
-## 4. Hard and soft vowels
+## 4. Vowel letters after hard and soft consonants
 
 Я, е, ё and ю normally begin with a "y" sound at the start of a word, after another vowel, or after ъ or ь. Directly after a consonant they usually signal a soft consonant and a vowel without a separate "y". И also usually signals softness after a consonant and normally begins with a vowel sound.
 
@@ -111,5 +111,5 @@ Read these aloud, then check the meaning.
 | looks like English P but says r? | Р |
 | looks like English B but says v? | В |
 | looks like English C but says s? | С |
-| makes the consonant before it soft? | ь |
+| has no sound of its own and can mark softness at the end of a word? | ь |
 | is the soft partner of у? | ю |

@@ -2,6 +2,21 @@
 
 This lesson covers the numbers, the forms of "one" and "two", the genitive case (singular and plural), and the rule that decides the noun's form after a number.
 
+## Story: How much is it?
+
+At the cheese stall Max has to deal with numbers. After a number, the noun changes form.
+
+> — Ско́лько сто́ит э́тот сыр? || How much is this cheese?
+> — Пятьсо́т рубле́й килогра́мм. || Five hundred roubles a kilo.
+> — Да́йте, пожа́луйста, полкило́. И три я́блока. || Half a kilo, please. And three apples.
+> — Вот, пожа́луйста. Две́сти се́мьдесят рубле́й. || Here you are. Two hundred and seventy roubles.
+> — У меня́ то́лько ты́сяча. || I only have a thousand.
+> — Ничего́. Вот сда́ча: семьсо́т три́дцать. || That's fine. Here's your change: seven hundred and thirty.
+
+## What to notice
+
+When quoting prices, use the last two digits first. Numbers ending in 11–14 take the genitive plural. Otherwise a final 1 takes the nominative singular (оди́н рубль), 2–4 take the genitive singular (два рубля́, три я́блока), and 0 or 5–9 take the genitive plural (пятьсо́т рубле́й). Ско́лько and quantity words also take the genitive: мно́го сы́ра.
+
 ## 1. Numbers 0–20
 
 | | | | |
@@ -85,7 +100,7 @@ Irregular ones you need now: челове́к → **люде́й** (but 5 чел
 
 ## 5. The noun after a number
 
-Use these forms when the counted phrase is a subject or an inanimate direct object. Unit 22 covers counting in other cases.
+Use these forms when the counted phrase is a subject. With an inanimate direct object the forms shown here usually stay the same, but a final одна́ takes the accusative with its noun, as in Я купи́л одну́ кни́гу. Unit 22 covers counting in other cases.
 
 | The number ends in | Noun form | Example |
 | --- | --- | --- |
@@ -97,7 +112,7 @@ Check the last two digits first for 11–14. Otherwise use the last digit: 21 р
 
 ### Money
 
-| | 1 | 2–4 | 5+ |
+| | 1 | 2–4 | 5–9 |
 | --- | --- | --- | --- |
 | рубль (rouble) | рубль | рубля́ | рубле́й |
 | копе́йка (kopeck) | копе́йка | копе́йки | копе́ек |
@@ -110,6 +125,30 @@ Check the last two digits first for 11–14. Otherwise use the last digit: 21 р
 - мно́го книг — many books; ма́ло вре́мени — little time
 - ско́лько студе́нтов? — how many students?
 - мно́го рабо́ты — a lot of work (work isn't counted: genitive singular)
+
+## Say it aloud
+
+!! оди́н рубль, два рубля́, пять рубле́й || one rouble, two roubles, five roubles
+!! одна́ кни́га, две кни́ги, пять книг || one book, two books, five books
+!! Ско́лько сто́ит? Ско́лько у вас дете́й? || How much does it cost? How many children do you have?
+!! стака́н ча́я, ча́шка ко́фе, буты́лка воды́ || a glass of tea, a cup of coffee, a bottle of water
+
+## Build it
+
+?? three tables || три стола́
+?? five tables || пять столо́в
+?? two books || две кни́ги
+?? ten roubles || де́сять рубле́й
+?? a cup of tea || ча́шка ча́я
+?? How much does it cost? || Ско́лько сто́ит?
+?? twenty-one roubles || два́дцать оди́н рубль
+?? many cities || мно́го городо́в
+
+## Remember from earlier
+
+?? Is there cheese here? || Здесь есть сыр?
+?? beautiful apples || краси́вые я́блоки
+?? friends || друзья́
 
 ## Quick self-test
 

@@ -11,6 +11,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
@@ -102,6 +104,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
                 return@V2Scaffold
             }
             Text("${open.answers.size} of ${open.itemIds.size} answered", modifier = Modifier.semantics { testTag = "v2-unit-test-count" })
+            V2ProgressLine(open.answers.size, open.itemIds.size, Modifier.padding(vertical = 4.dp))
             val item = open.itemIds.getOrNull(index)?.let(pack::item) ?: return@V2Scaffold
             val saved = answers[index]
             V2LearnerText("${index + 1}. ${item.prompt}")

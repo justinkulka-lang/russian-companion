@@ -4,7 +4,7 @@ This lesson covers saying "my", "your", "his"; the accusative case for the thing
 
 ## 1. Possessives: my, your, our
 
-Possessive words in Russian behave like adjectives. They **agree** with the noun they describe: masculine, feminine, neuter, or plural. They do not agree with the owner.
+Мой, твой, наш and ваш behave like adjectives. They **agree** with the noun they describe: masculine, feminine, neuter, or plural. They do not agree with the owner.
 
 | | Masculine | Feminine | Neuter | Plural |
 | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ These three never change:
 | её | her, hers |
 | их | their, theirs |
 
-его' дом, его' кни'га, его' окно' — always его'. Note that его' is pronounced with a **в** sound: [yevó].
+его' дом, его' кни'га, его' окно' — always его'. Note that его' is pronounced with a **в** sound: [yivó].
 
 ### Whose? — чей
 
@@ -75,11 +75,11 @@ Masculine names and nouns that end in **-а** or **-я** (па'па, дя'дя, 
 
 Possessives follow the same logic as the noun:
 
-| | Inanimate | Animate / feminine |
+| | Inanimate | Animate |
 | --- | --- | --- |
 | masculine | мой дом | моего' бра'та |
 | feminine | мою' кни'гу | мою' ма'му |
-| neuter | моё окно' | моё окно' |
+| neuter | моё окно' | моё живо'тное |
 
 ## 3. Object pronouns: me, you, him, her
 
@@ -139,12 +139,12 @@ For a trip by road or rail, choose е'хать: Я е'ду в Москву'. Use
 
 ## 5. Personal names
 
-Russian names have three parts: first name, patronymic (from the father's first name), and surname.
+A traditional Russian full name has three parts: first name, patronymic (from the father's first name), and surname.
 
 - Ива'н Петро'вич Ивано'в — Ivan, son of Pyotr, Ivanov
 - А'нна Петро'вна Ивано'ва — Anna, daughter of Pyotr, Ivanova
 
-The patronymic ends in **-ович / -евич** for men and **-овна / -евна** for women. Surnames often have a feminine form ending in **-а**. Polite address uses first name plus patronymic with вы.
+Many patronymics end in **-ович / -евич** for men and **-овна / -евна** for women. Surnames often have a feminine form ending in **-а**. Polite address uses first name plus patronymic with вы.
 
 ## Quick self-test
 

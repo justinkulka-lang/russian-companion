@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -25,6 +26,8 @@ import dev.russiancompanion.v2.curriculum.V2CurriculumPack
 import dev.russiancompanion.v2.curriculum.isTypedResponse
 import java.time.LocalDate
 import kotlin.random.Random
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Personal edition, Phase 6 (owner decision 12/11/2026): a placement test and an A1 practice test. Both use the course's own
@@ -34,6 +37,51 @@ internal enum class QuizPart(val label: String) {
     WORDS("Words"),
     LISTENING("Listening"),
     GRAMMAR("Grammar and reading"),
+    DIALOGUE("Dialogues"),
+}
+
+/**
+ * Binder rev 17 (12/12/2026) sets the Year One target at A2 (ACTFL Intermediate Low, ILR 1) with A1 as the checkpoint.
+ * The A2 test adds a dialogue part: lines from the lesson stories and FAST 1-10 dialogues, read for meaning.
+ */
+internal enum class MockLevel(val title: String, val storeKey: String, val dialogueCount: Int) {
+    A1("A1 checkpoint", "a1_scores", 0),
+    A2("A2 target", "a2_scores", 15),
+}
+
+internal const val MOCK_BASE_QUESTIONS = 45
+
+internal data class DialogueLine(val unit: Int, val russian: String, val english: String, val fromFast: Boolean = false)
+
+/** The reader also uses Story for signs, lists and adverts. Only use dialogue turns from FAST. */
+internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>, fromFast: Boolean = false): List<DialogueLine> =
+    blocks.filterIsInstance<NoteBlock.Story>().flatMap { it.lines }.mapNotNull { (ru, en) ->
+        val speaker = ru.length >= 3 && ru[0].isLetter() && ru[1] == ':' && ru[2].isWhitespace()
+        if (fromFast && !speaker && !ru.startsWith('—')) return@mapNotNull null
+        val text = (if (speaker) ru.drop(2) else ru.removePrefix("—")).trim()
+        if (text.length < 8 || en.isBlank() || text.none { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC }) null
+        else DialogueLine(unit, text, en.trim(), fromFast)
+    }
+
+internal fun buildDialogueQuestions(lines: List<DialogueLine>, count: Int, random: Random): List<QuizQuestion> {
+    if (count == 0) return emptyList()
+    val sentenceEnds = setOf('.', '!', '?')
+    val pool = lines.filter { it.unit in 1..MOCK_LAST_UNIT && it.russian.lastOrNull() in sentenceEnds && '/' !in it.russian }
+        .groupBy { it.russian }
+        .values.mapNotNull { matches -> matches.first().takeIf { line -> matches.all { it.english == line.english } } }
+    val englishCounts = pool.groupingBy { it.english.lowercase().trimEnd('.', '?', '!') }.eachCount()
+    val usable = pool.filter { englishCounts[it.english.lowercase().trimEnd('.', '?', '!')] == 1 }
+    if (usable.size < 4) return emptyList()
+    val shuffled = usable.shuffled(random)
+    // Include both sources when available, even on a draw that would otherwise contain just one.
+    val selected = (shuffled.distinctBy { it.fromFast } + shuffled).distinct().take(count).shuffled(random)
+    return selected.map { line ->
+        // A lesson often teaches several ways to say the same thing. In particular the hotel
+        // dialogues ask for a room number in two ways and have two equivalent farewells.
+        val wrong = usable.filter { it.unit != line.unit }.shuffled(random).take(3).map { it.english }
+        if (wrong.size < 3) return emptyList()
+        QuizQuestion(QuizPart.DIALOGUE, line.unit, (wrong + line.english).shuffled(random), line.english, russian = line.russian)
+    }
 }
 
 internal data class QuizQuestion(
@@ -46,9 +94,18 @@ internal data class QuizQuestion(
     val audioPath: String? = null,
 )
 
-// These cues are fragments of a larger example, story or comparison in the course.
+// Standalone questions cannot depend on unseen readings, a source-specific translation,
+// the concert being in the evening, or a nonstandard stress mark in a quoted example.
 private val contextualQuizItems = setOf(
     "u1-g-guided-iotated",
+    "u14-i-future-aspect-1",
+    "u17-g-clock-reading-0",
+    "u17-i-clock-reading-2",
+    "u27-i-comp-3",
+    "u28-g-readings-0",
+    "u28-i-readings-1",
+    "u28-i-readings-2",
+    "u30-i-abbrev-examples-2",
     "u24-g-concord-0",
     "u29-g-register-1", "u29-i-register-1", "u29-i-register-2", "u29-i-register-3", "u29-i-register-4", "u29-i-register-5",
     "u29-g-reading-1", "u29-i-reading-1", "u29-i-reading-2", "u29-i-reading-3",
@@ -60,7 +117,10 @@ internal fun choiceItemsByUnit(pack: V2CurriculumPack): Map<Int, List<V2CheckIte
     return pack.items.asSequence()
         .filter { item -> !item.isTypedResponse() && item.options.distinct().size >= 2 && item.answer in item.options &&
             item.prompt.isNotBlank() && !item.id.startsWith("u5-i-prep-field-") && item.id !in contextualQuizItems }
+        // A generic "you" competes with "you (plural)" in the pronoun pair.
+        .filterNot { item -> item.options.count { it.substringBefore('(').trim() == item.answer.substringBefore('(').trim() } > 1 }
         .mapNotNull { item -> unitsByObjective[item.objectiveId]?.let { it to item } }
+        .distinctBy { (unit, item) -> Triple(unit, item.prompt, item.promptLetter) }
         .groupBy({ it.first }, { it.second })
 }
 
@@ -92,7 +152,13 @@ internal fun placementResult(rightPerBand: List<Int>): Int {
 
 internal const val MOCK_LAST_UNIT = 20
 
-internal fun buildMockTest(pack: V2CurriculumPack, words: List<VocabWord>, random: Random): List<QuizQuestion> {
+internal fun buildMockTest(
+    pack: V2CurriculumPack,
+    words: List<VocabWord>,
+    random: Random,
+    level: MockLevel = MockLevel.A1,
+    dialogues: List<DialogueLine> = emptyList(),
+): List<QuizQuestion> {
     val inRange = words.filter { it.unit in 1..MOCK_LAST_UNIT }
     // Reserve the audio questions before drawing meanings so a meaning cannot remove a needed clip.
     val listeningWords = inRange.filter { it.audioPath != null }.distinctBy { plainWord(it.russian) }.shuffled(random).take(10)
@@ -106,7 +172,7 @@ internal fun buildMockTest(pack: V2CurriculumPack, words: List<VocabWord>, rando
     val byUnit = choiceItemsByUnit(pack)
     val grammar = (1..MOCK_LAST_UNIT).flatMap { unit -> byUnit[unit].orEmpty().map { unit to it } }
         .shuffled(random).take(20).sortedBy { it.first }.map { (unit, item) -> itemQuestion(item, unit, random) }
-    return meaning + listening + grammar
+    return meaning + listening + grammar + buildDialogueQuestions(dialogues, level.dialogueCount, random)
 }
 
 internal data class MockScore(val day: Long, val right: Map<QuizPart, Int>, val total: Map<QuizPart, Int>)
@@ -122,12 +188,12 @@ internal fun MockScore.passedPart(part: QuizPart): Boolean {
     return count > 0 && (right[part] ?: 0) * 3 >= count * 2
 }
 
-internal class MockHistoryStore(context: Context) {
+internal class MockHistoryStore(context: Context, private val key: String = MockLevel.A1.storeKey) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    fun all(): List<MockScore> = prefs.getString(KEY, null).orEmpty().split(';').filter { it.isNotBlank() }.mapNotNull(::decode)
+    fun all(): List<MockScore> = prefs.getString(key, null).orEmpty().split(';').filter { it.isNotBlank() }.mapNotNull(::decode)
     fun add(score: MockScore) {
         val kept = (all() + score).takeLast(20)
-        prefs.edit().putString(KEY, kept.joinToString(";") { encode(it) }).apply()
+        prefs.edit().putString(key, kept.joinToString(";") { encode(it) }).apply()
     }
     private fun encode(score: MockScore) = buildString {
         append(score.day)
@@ -136,8 +202,9 @@ internal class MockHistoryStore(context: Context) {
     private fun decode(text: String): MockScore? {
         val cells = text.split(',')
         val day = cells.firstOrNull()?.toLongOrNull()?.takeIf { it in LocalDate.MIN.toEpochDay()..LocalDate.MAX.toEpochDay() } ?: return null
-        if (cells.size != QuizPart.entries.size + 1) return null
-        val pairs = cells.drop(1).map { cell ->
+        // Scores saved before the dialogue part existed have one pair fewer; that part counts as 0 of 0.
+        if (cells.size != QuizPart.entries.size + 1 && cells.size != QuizPart.entries.size) return null
+        val pairs = (cells.drop(1) + List(QuizPart.entries.size + 1 - cells.size) { "0/0" }).map { cell ->
             val values = cell.split('/')
             if (values.size != 2) return null
             val right = values[0].toIntOrNull() ?: return null
@@ -149,7 +216,6 @@ internal class MockHistoryStore(context: Context) {
     }
     private companion object {
         const val PREFS_NAME = "practice_tests"
-        const val KEY = "a1_scores"
     }
 }
 
@@ -179,6 +245,11 @@ private fun V2QuizQuestionView(question: QuizQuestion, number: Int, count: Int, 
             Text("Which word do you hear?", style = MaterialTheme.typography.titleMedium)
             V2SecondaryButton("Play again", { play() }, tag = "v2-quiz-play")
             if (audioFailed && !heard) Text("The recording could not play. Try playing it again.")
+        }
+        question.part == QuizPart.DIALOGUE -> {
+            Text("What does this line mean?", style = MaterialTheme.typography.titleMedium)
+            V2LearnerText(question.russian.orEmpty(), style = MaterialTheme.typography.titleLarge, russianExample = true,
+                modifier = Modifier.semantics { testTag = "v2-quiz-prompt" })
         }
         else -> {
             Text("What does this mean?", style = MaterialTheme.typography.titleMedium)
@@ -269,30 +340,54 @@ internal fun V2PlacementScreen(pack: V2CurriculumPack, currentUnit: Int, onBack:
 @Composable
 internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     val context = LocalContext.current
-    val store = remember { MockHistoryStore(context) }
-    var history by remember { mutableStateOf(store.all()) }
+    var levelName by rememberSaveable { mutableStateOf(MockLevel.A2.name) }
+    val level = MockLevel.valueOf(levelName)
+    val store = remember(level) { MockHistoryStore(context, level.storeKey) }
+    var history by remember(store) { mutableStateOf(store.all()) }
     val words = rememberWordBank()
+    val dialogues by produceState<List<DialogueLine>?>(null, context) {
+        value = withContext(Dispatchers.IO) {
+            (1..MOCK_LAST_UNIT).flatMap { unit -> readLessonNotes(context, unit)?.let { dialogueLines(unit, it) }.orEmpty() } +
+                FastLessons.titles.keys.flatMap { fast ->
+                    val unit = FastLessons.firstUnit(fast) ?: return@flatMap emptyList<DialogueLine>()
+                    readFastLesson(context, fast)?.let { dialogueLines(unit, it, fromFast = true) }.orEmpty()
+                }
+        }
+    }
     var seed by rememberSaveable { mutableStateOf<Long?>(null) }
     var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var finishedDay by rememberSaveable { mutableStateOf<Long?>(null) }
-    val running = remember(pack, words, seed) {
-        seed?.let { value -> words?.let { buildMockTest(pack, it, Random(value)) } }
+    val running = remember(pack, words, dialogues, seed, level) {
+        seed?.let { value -> words?.let { w -> dialogues?.let { d -> buildMockTest(pack, w, Random(value), level, d) } } }
     }
     val score = remember(running, answers, finishedDay) {
         finishedDay?.let { day -> running?.let { scoreQuiz(it, answers, day) } }
     }
-    V2Scaffold(title = "A1 practice test", tab = null, onTab = {}, onBack = onBack) {
+    V2Scaffold(title = "${level.title} test", tab = null, onTab = {}, onBack = onBack) {
         val finished = score
         if (running == null) {
-            Text("Practise Units 1 to $MOCK_LAST_UNIT with 15 word meanings, 10 words by ear, and 20 grammar and reading questions. Allow about 20 minutes. This app sets a practice target of 2 in 3 correct in each part.",
+            // A restored attempt owns its level and answers while the assets reload.
+            if (seed != null) {
+                Text("Loading words, recordings and dialogues")
+                return@V2Scaffold
+            }
+            MockLevel.entries.forEach { option ->
+                val mark = if (option == level) "●  " else ""
+                V2SecondaryButton(mark + option.title, { levelName = option.name }, tag = "v2-mock-level-${option.name}")
+            }
+            Spacer(Modifier.height(8.dp))
+            val dialoguePart = if (level.dialogueCount > 0) ", and ${level.dialogueCount} lines from the lesson stories and FAST dialogues to read for meaning" else ""
+            Text("Practise Units 1 to $MOCK_LAST_UNIT with 15 word meanings, 10 words by ear, 20 grammar and reading questions$dialoguePart. " +
+                "Allow about ${if (level.dialogueCount > 0) 30 else 20} minutes. This app sets a practice target of 2 in 3 correct in each part. " +
+                "Your binder aims for A2 by the test date, with A1 as the checkpoint.",
                 modifier = Modifier.semantics { testTag = "v2-mock-intro" })
+            val ready = words != null && dialogues != null && words.count { it.unit in 1..MOCK_LAST_UNIT && it.audioPath != null } >= 10
             V2PrimaryButton("Start the practice test", {
                 seed = Random.nextLong()
                 answers = emptyList()
                 finishedDay = null
-            }, enabled = words != null && words.count { it.unit in 1..MOCK_LAST_UNIT && it.audioPath != null } >= 10,
-                tag = "v2-mock-start")
-            if (words == null) Text("Loading words and recordings")
+            }, enabled = ready, tag = "v2-mock-start")
+            if (words == null || dialogues == null) Text("Loading words, recordings and dialogues")
             else if (words.count { it.unit in 1..MOCK_LAST_UNIT && it.audioPath != null } < 10) {
                 Text("This test needs ten playable recordings.")
             }
@@ -302,13 +397,13 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             }
             return@V2Scaffold
         }
-        if (running.size != 45) {
+        if (running.size != MOCK_BASE_QUESTIONS + level.dialogueCount) {
             Text("There are too few questions to score this test.")
             return@V2Scaffold
         }
         if (finished != null) {
             Text("Your result", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-mock-result" })
-            QuizPart.entries.forEach { part ->
+            QuizPart.entries.filter { (finished.total[it] ?: 0) > 0 }.forEach { part ->
                 val right = finished.right[part] ?: 0
                 val total = finished.total[part] ?: 0
                 V2Status("${part.label}: $right of $total${if (finished.passedPart(part)) ", on target" else ", below 2 in 3"}")
@@ -332,6 +427,6 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
 }
 
 private fun scoreLine(score: MockScore): String =
-    LocalDate.ofEpochDay(score.day).toString() + ": " + QuizPart.entries.joinToString(", ") { part ->
+    LocalDate.ofEpochDay(score.day).toString() + ": " + QuizPart.entries.filter { (score.total[it] ?: 0) > 0 }.joinToString(", ") { part ->
         "${part.label} ${score.right[part] ?: 0}/${score.total[part] ?: 0}"
     }

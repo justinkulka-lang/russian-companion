@@ -254,6 +254,7 @@ class RuntimeCorrectionTest {
         completeRemediationPractice(pack, iotated.id)
         compose.onNodeWithTag("v2-return-to-check").performClick()
         compose.onNodeWithTag("v2-item-feedback-${item.id}").performScrollTo().assertIsDisplayed()
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("letter draft")
         compose.onNodeWithTag("v2-back").performClick()
         awaitTag("v2-continue")
@@ -294,6 +295,7 @@ class RuntimeCorrectionTest {
         awaitEntered(entered)
         awaitText("Saving")
         assertDoesNotExist("v2-item-feedback-${item.id}")
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("still typing")
         compose.onNodeWithText("still typing").assertIsDisplayed()
         assertDoesNotExist("v2-item-feedback-${step.itemIds[1]}")
@@ -492,10 +494,14 @@ class RuntimeCorrectionTest {
         awaitQuiet(gate)
         assertEquals(0, ticks.get())
         gate.gateTutor = true
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().performClick()
         awaitEntered(gate.entered)
+        compose.openStepTools()
         runCatching { compose.onNodeWithTag("v2-tutor").performScrollTo().performClick() }
+        compose.openStepTools()
         runCatching { compose.onNodeWithTag("v2-tutor").performClick() }
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().assertIsNotEnabled()
         assertEquals(1, gate.tutorCalls.get())
         assertEquals(1, ticks.get())
@@ -517,11 +523,14 @@ class RuntimeCorrectionTest {
         val step = pack.step("u1-st-orient")!!.second
         showStep(store, pack, step.id, persistence = gate)
         awaitQuiet(gate)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("kept note")
         gate.gateRefresh = true
+        compose.openStepTools()
         compose.onNodeWithTag("v2-save-note").performScrollTo().performClick()
         awaitEntered(gate.entered)
         gate.failTutor = true
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().performClick()
         awaitText("Not saved. The previous record is unchanged.")
         gate.release.countDown()
@@ -545,17 +554,21 @@ class RuntimeCorrectionTest {
         val step = pack.step("u1-st-orient")!!.second
         showStep(store, pack, step.id, persistence = gate)
         awaitQuiet(gate)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("kept note")
         gate.gateRefresh = true
+        compose.openStepTools()
         compose.onNodeWithTag("v2-save-note").performScrollTo().performClick()
         awaitEntered(gate.entered)
         gate.gateTutor = true
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().performClick()
         awaitEntered(tutorEntered)
         gate.release.countDown()
         awaitQuiet(gate)
         compose.onNodeWithText("Saving").assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithText("Saved").fetchSemanticsNodes().size)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().assertIsNotEnabled()
         assertEquals(1, store.v2Notes().size)
         assertEquals(0, store.v2TutorQueue().size)
@@ -594,6 +607,7 @@ class RuntimeCorrectionTest {
         awaitTag("v2-continue")
         compose.onNodeWithTag("v2-continue").performClick()
         awaitText(step.title)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("letter draft")
         choose(item, wrong = true)
         awaitText("Saved")
@@ -634,6 +648,7 @@ class RuntimeCorrectionTest {
         compose.onNodeWithTag("v2-continue").performClick()
         awaitText(first.title)
         awaitQuiet(gate)
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("pending draft")
         gate.gateRefresh = true
         compose.onNodeWithTag("v2-session-continue").performClick()

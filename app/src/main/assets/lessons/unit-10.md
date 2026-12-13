@@ -2,6 +2,21 @@
 
 This lesson covers how Russian says "I have", how it says "there isn't" or "I don't have", the genitive of pronouns and adjectives, the prepositions that take the genitive, and animate plural objects.
 
+## Story: Max has a problem
+
+On Monday Max's laptop breaks. He has no computer, no printer, and no time. Watch у + genitive (to have) and нет + genitive (to have none).
+
+> — Ни́на Петро́вна, у вас есть компью́тер? || Nina Petrovna, do you have a computer?
+> — Нет, у меня́ нет компью́тера. Но у Ко́ли есть. || No, I don't have a computer. But Kolya does.
+> — А у него́ есть при́нтер? || And does he have a printer?
+> — При́нтера у него́ нет. При́нтер есть у сосе́дки, у А́нны. || He doesn't have a printer. The neighbour, Anna, has one.
+> — Спаси́бо! Я иду́ к А́нне. || Thank you! I'm going to Anna's.
+> — Подожди́те, Макс. Без ша́пки нельзя́! На у́лице хо́лодно. || Wait, Max. You can't go without a hat! It's cold outside.
+
+## What to notice
+
+Russian says "by me there is": у меня́ есть компью́тер. The owner is genitive after у: у Ко́ли, у сосе́дки, у него́. To say you don't have something, use нет and put the thing in the genitive: нет компью́тера, нет при́нтера. Без (without) also takes the genitive: без ша́пки.
+
 ## 1. "I have": у + genitive + есть
 
 For ordinary possession, Russian usually uses **у + genitive + есть**. The verb име́ть also means "have" and is common in expressions such as име́ть пра́во.
@@ -107,6 +122,31 @@ The same is true of adjectives: Я ви́жу но́вых студе́нтов.
 - after мно́го, ма́ло, ско́лько, не́сколько
 - after у, из, с, от, до, без, для, по́сле, о́коло, напро́тив
 - animate direct objects often use the same **form** as the genitive (all genders in the plural, and consonant-ending masculine nouns in the singular)
+
+## Say it aloud
+
+!! У меня́ есть брат. У меня́ нет сестры́. || I have a brother. I don't have a sister.
+!! У вас есть вре́мя? — Нет, у меня́ нет вре́мени. || Do you have time? No, I don't have time.
+!! Э́то кни́га А́нны. Э́то дом бра́та. || This is Anna's book. This is my brother's house.
+!! Я из Аме́рики. Он из Москвы́. || I'm from America. He's from Moscow.
+
+## Build it
+
+?? I have a car. || У меня́ есть маши́на.
+?? She has a son. || У неё есть сын.
+?? I don't have a car. || У меня́ нет маши́ны.
+?? There's no milk. || Нет молока́.
+?? without sugar || без са́хара
+?? Do you have children? || У вас есть де́ти?
+?? Max's room || ко́мната Ма́кса
+?? We are from Yaroslavl. || Мы из Яросла́вля.
+
+## Remember from earlier
+
+?? five roubles || пять рубле́й
+?? two apples || два я́блока
+?? How much does it cost? || Ско́лько сто́ит?
+?? I'm going to school. || Я иду́ в шко́лу.
 
 ## Quick self-test
 

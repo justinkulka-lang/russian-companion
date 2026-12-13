@@ -182,6 +182,7 @@ internal fun V2LabScreen(
             "Question ${index + 1} of ${items.size}",
             modifier = Modifier.semantics { heading(); testTag = "v2-lab-progress" },
         )
+        V2ProgressLine(index + 1, items.size, Modifier.padding(top = 4.dp))
         Spacer(Modifier.height(8.dp))
         V2QuestionCue(item, "v2-lab-cue")
         V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-lab-prompt" })

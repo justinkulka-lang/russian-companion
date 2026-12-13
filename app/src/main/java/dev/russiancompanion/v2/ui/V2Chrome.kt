@@ -1,9 +1,14 @@
 package dev.russiancompanion.v2.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -31,6 +36,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -47,7 +54,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -163,7 +169,7 @@ private fun V2ExpandedNavigation(tab: V2Tab, onTab: (V2Tab) -> Unit) {
             NavigationRailItem(
                 selected = destination == tab,
                 onClick = { onTab(destination) },
-                icon = { Text(destination.label.take(1), style = MaterialTheme.typography.labelLarge) },
+                icon = { Icon(destination.icon, contentDescription = null) },
                 label = { Text(destination.label) },
                 modifier = Modifier.heightIn(min = 48.dp).semantics { role = Role.Tab },
             )
@@ -206,9 +212,11 @@ private fun V2TopBar(title: String, onBack: (() -> Unit)?) {
 internal fun V2BottomBar(tab: V2Tab, onTab: (V2Tab) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val itemColors = NavigationBarItemDefaults.colors(
-        selectedIconColor = scheme.onSurface,
-        selectedTextColor = scheme.onSurface,
-        indicatorColor = scheme.outline.copy(alpha = 0.85f).compositeOver(scheme.surface),
+        selectedIconColor = scheme.onPrimaryContainer,
+        selectedTextColor = scheme.primary,
+        indicatorColor = scheme.primaryContainer,
+        unselectedIconColor = scheme.onSurfaceVariant,
+        unselectedTextColor = scheme.onSurfaceVariant,
     )
     NavigationBar(
         modifier = Modifier.semantics { testTag = "v2-bottom-nav" },
@@ -220,7 +228,7 @@ internal fun V2BottomBar(tab: V2Tab, onTab: (V2Tab) -> Unit) {
                 colors = itemColors,
                 selected = destination == tab,
                 onClick = { onTab(destination) },
-                icon = { Text(destination.label.take(1), style = MaterialTheme.typography.labelLarge) },
+                icon = { Icon(destination.icon, contentDescription = null) },
                 label = { Text(destination.label) },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -277,7 +285,13 @@ internal fun V2Card(
     Card(
         onClick = onClick ?: {},
         enabled = onClick != null,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            disabledContainerColor = MaterialTheme.colorScheme.surface,
+            disabledContentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp)
@@ -309,8 +323,9 @@ internal fun V2UnitRow(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
@@ -319,16 +334,24 @@ internal fun V2UnitRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .heightIn(min = 64.dp)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(
-                text = number.toString(),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = number.toString(),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
             Column(Modifier.weight(1f)) {
                 V2LearnerText("Unit $number · $topic", style = MaterialTheme.typography.titleSmall)
                 Text(
@@ -454,4 +477,60 @@ internal fun V2Status(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(vertical = 4.dp).semantics { stateDescription = text },
     )
+}
+
+/** Design refresh (12/12/2026): one count on the Today dashboard. */
+internal data class V2Stat(val label: String, val value: Int)
+
+/** A row of count tiles (two per line on a phone, four on a wide screen). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun V2StatRow(stats: List<V2Stat>) {
+    BoxWithConstraints(Modifier.fillMaxWidth().semantics { testTag = "v2-today-stats" }) {
+        val perLine = if (maxWidth >= 560.dp) stats.size.coerceAtLeast(1) else 2
+        val gap = 8.dp
+        val tileWidth = (maxWidth - gap * (perLine - 1)) / perLine
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            stats.forEach { stat ->
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = if (stat.value > 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (stat.value > 0) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(tileWidth).semantics(mergeDescendants = true) {},
+                ) {
+                    Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+                        Text(stat.value.toString(), style = MaterialTheme.typography.headlineSmall)
+                        Text(stat.label, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A thin bar for "x of y" progress, with the count spelled out for TalkBack. */
+@Composable
+internal fun V2ProgressLine(done: Int, total: Int, modifier: Modifier = Modifier) {
+    if (total <= 0) return
+    LinearProgressIndicator(
+        progress = { (done.toFloat() / total).coerceIn(0f, 1f) },
+        modifier = modifier
+            .fillMaxWidth()
+            .height(6.dp)
+            .semantics { stateDescription = "$done of $total" },
+        color = MaterialTheme.colorScheme.primary,
+        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+        strokeCap = androidx.compose.ui.graphics.StrokeCap.Round,
+    )
+}
+
+/** Unit progress on Today: sessions recorded out of the unit's sessions. */
+@Composable
+internal fun V2UnitProgressBar(recorded: Int, sessions: Int) {
+    if (sessions <= 0) return
+    V2ProgressLine(recorded, sessions, Modifier.padding(vertical = 4.dp))
 }

@@ -57,7 +57,6 @@ class UiStringLintTest {
         "v2/curriculum/V2CumulativeReview.kt" to "assignment arithmetic; the review copy comes from the pack",
         "v2/curriculum/V2Models.kt" to "data classes; status identifiers only",
         "v2/curriculum/V2OptionPresentation.kt" to "option ordering; no text",
-        "v2/curriculum/V2PackLoader.kt" to "pack parsing; its require() messages are diagnostics",
         "v2/curriculum/V2SpacedReview.kt" to "scheduling; its rejection reasons are diagnostics, not shown",
         "v2/data/V2Entities.kt" to "database entities; column names only",
         "release/ReleaseSourceDigest.kt" to "release source digest; shares only the GIT_COMMIT name with Settings; its literals are paths and identifiers, never shown",

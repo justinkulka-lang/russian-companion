@@ -21,11 +21,11 @@ Practise by copying the cursive chart in your book one letter at a time, then jo
 
 ## 2. Vowel reduction: unstressed о and е
 
-Only the stressed vowel is said fully. Unstressed vowels weaken.
+Stress makes vowels stand out. In standard Moscow pronunciation, unstressed а and о usually sound alike after hard consonants. The examples below give approximate sounds.
 
 | Spelling | Unstressed sound | Example | Said |
 | --- | --- | --- | --- |
-| о | like "a" | окно' (window) | [akno] |
+| о | like "a" | окно' (window) | [aknó] |
 | о | like a weak "uh" farther from stress | хорошо' (well; okay) | [khərashó] |
 | а | like a weak "uh" far from stress | каранда'ш (pencil) | [kərandásh] |
 | е, я | often "i"-like after a soft consonant or "y" | сестра' (sister), язы'к (language) | [sistrá], [yizýk] |
@@ -50,7 +50,7 @@ Voiced obstruents such as б, в and д typically become voiceless before a paus
 In a cluster of obstruents, the last usually determines voicing. Sonorants and в normally do not make a preceding voiceless consonant voiced.
 
 - в before a voiceless consonant becomes ф: всё [fsyo], вчера' [fchirá]
-- a voiceless consonant before a voiced one becomes voiced: сде'лать [zdyélat'], вокза'л [vagzál]
+- a voiceless obstruent usually becomes voiced before a voiced obstruent other than в: сде'лать [zdyélat'], вокза'л [vagzál]
 
 ## 5. Soft and hard consonants
 
@@ -62,7 +62,7 @@ Most consonants have hard and soft versions. The letters **я, е, ё, ю, и, �
 | брат | брать |
 | нос | нёс |
 
-Three consonants are **always hard**: **ж, ш, ц**. So жи and ши are said [zhy], [shy], whatever the spelling.
+In the words here, three consonants are consistently hard: **ж, ш, ц**. So жи and ши are said [zhy], [shy], whatever the spelling.
 
 Three are **always soft**: **ч, щ, й**.
 

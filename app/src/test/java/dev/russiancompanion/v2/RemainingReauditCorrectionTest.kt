@@ -470,12 +470,16 @@ class RemainingReauditCorrectionTest {
         compose.setContent { V2App(store = fresh, pack = pack, onRetryOpen = {}) }
         awaitTag("v2-continue")
         compose.onNodeWithTag("v2-continue").performClick()
-        awaitTag("v2-note-draft")
+        awaitTag("v2-step-tools")
+        compose.openStepTools()
         compose.onNodeWithTag("v2-note-draft").performScrollTo().performTextInput("AT-030 note alpha")
+        compose.openStepTools()
         compose.onNodeWithTag("v2-save-note").performScrollTo().performClick()
         idleUntil("note stored") { fresh.v2Notes().any { it.text == "AT-030 note alpha" } }
+        compose.openStepTools()
         compose.onNodeWithText("Bookmark this step").performScrollTo().performClick()
         idleUntil("bookmark stored") { fresh.v2Bookmarks().isNotEmpty() }
+        compose.openStepTools()
         compose.onNodeWithTag("v2-tutor").performScrollTo().performClick()
         idleUntil("tutor stored") { fresh.v2TutorQueue().any { it.note == "AT-030 note alpha" } }
         compose.onNodeWithTag("v2-back").performClick()
