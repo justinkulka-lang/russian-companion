@@ -51,25 +51,35 @@ internal enum class MockLevel(val title: String, val storeKey: String, val dialo
 
 internal const val MOCK_BASE_QUESTIONS = 45
 
-internal data class DialogueLine(val unit: Int, val russian: String, val english: String)
+internal data class DialogueLine(val unit: Int, val russian: String, val english: String, val fromFast: Boolean = false)
 
-/** Story and say-aloud lines from one lesson or FAST file; a dash that opens a dialogue line is dropped. */
-internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>): List<DialogueLine> = blocks.flatMap { block ->
-    when (block) {
-        is NoteBlock.Story -> block.lines
-        is NoteBlock.Say -> block.lines
-        else -> emptyList()
+/** The reader also uses Story for signs, lists and adverts. Only use dialogue turns from FAST. */
+internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>, fromFast: Boolean = false): List<DialogueLine> =
+    blocks.filterIsInstance<NoteBlock.Story>().flatMap { it.lines }.mapNotNull { (ru, en) ->
+        val speaker = ru.length >= 3 && ru[0].isLetter() && ru[1] == ':' && ru[2].isWhitespace()
+        if (fromFast && !speaker && !ru.startsWith('—')) return@mapNotNull null
+        val text = (if (speaker) ru.drop(2) else ru.removePrefix("—")).trim()
+        if (text.length < 8 || en.isBlank() || text.none { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC }) null
+        else DialogueLine(unit, text, en.trim(), fromFast)
     }
-}.map { (ru, en) -> DialogueLine(unit, ru.removePrefix("—").trim(), en.trim()) }
-    .filter { it.russian.length >= 8 && it.english.isNotBlank() && it.russian.any { c -> Character.UnicodeBlock.of(c) == Character.UnicodeBlock.CYRILLIC } }
 
 internal fun buildDialogueQuestions(lines: List<DialogueLine>, count: Int, random: Random): List<QuizQuestion> {
-    val pool = lines.filter { it.unit in 1..MOCK_LAST_UNIT }.distinctBy { it.russian }
-    val englishCounts = pool.groupingBy { it.english }.eachCount()
-    // A line whose English is shared with another line would have two right answers among the options.
-    val usable = pool.filter { englishCounts[it.english] == 1 }
-    return usable.shuffled(random).take(count).map { line ->
-        val wrong = usable.asSequence().map { it.english }.filter { it != line.english }.distinct().toList().shuffled(random).take(3)
+    if (count == 0) return emptyList()
+    val sentenceEnds = setOf('.', '!', '?')
+    val pool = lines.filter { it.unit in 1..MOCK_LAST_UNIT && it.russian.lastOrNull() in sentenceEnds && '/' !in it.russian }
+        .groupBy { it.russian }
+        .values.mapNotNull { matches -> matches.first().takeIf { line -> matches.all { it.english == line.english } } }
+    val englishCounts = pool.groupingBy { it.english.lowercase().trimEnd('.', '?', '!') }.eachCount()
+    val usable = pool.filter { englishCounts[it.english.lowercase().trimEnd('.', '?', '!')] == 1 }
+    if (usable.size < 4) return emptyList()
+    val shuffled = usable.shuffled(random)
+    // Include both sources when available, even on a draw that would otherwise contain just one.
+    val selected = (shuffled.distinctBy { it.fromFast } + shuffled).distinct().take(count).shuffled(random)
+    return selected.map { line ->
+        // A lesson often teaches several ways to say the same thing. In particular the hotel
+        // dialogues ask for a room number in two ways and have two equivalent farewells.
+        val wrong = usable.filter { it.unit != line.unit }.shuffled(random).take(3).map { it.english }
+        if (wrong.size < 3) return emptyList()
         QuizQuestion(QuizPart.DIALOGUE, line.unit, (wrong + line.english).shuffled(random), line.english, russian = line.russian)
     }
 }
@@ -84,9 +94,18 @@ internal data class QuizQuestion(
     val audioPath: String? = null,
 )
 
-// These cues are fragments of a larger example, story or comparison in the course.
+// Standalone questions cannot depend on unseen readings, a source-specific translation,
+// the concert being in the evening, or a nonstandard stress mark in a quoted example.
 private val contextualQuizItems = setOf(
     "u1-g-guided-iotated",
+    "u14-i-future-aspect-1",
+    "u17-g-clock-reading-0",
+    "u17-i-clock-reading-2",
+    "u27-i-comp-3",
+    "u28-g-readings-0",
+    "u28-i-readings-1",
+    "u28-i-readings-2",
+    "u30-i-abbrev-examples-2",
     "u24-g-concord-0",
     "u29-g-register-1", "u29-i-register-1", "u29-i-register-2", "u29-i-register-3", "u29-i-register-4", "u29-i-register-5",
     "u29-g-reading-1", "u29-i-reading-1", "u29-i-reading-2", "u29-i-reading-3",
@@ -98,7 +117,10 @@ internal fun choiceItemsByUnit(pack: V2CurriculumPack): Map<Int, List<V2CheckIte
     return pack.items.asSequence()
         .filter { item -> !item.isTypedResponse() && item.options.distinct().size >= 2 && item.answer in item.options &&
             item.prompt.isNotBlank() && !item.id.startsWith("u5-i-prep-field-") && item.id !in contextualQuizItems }
+        // A generic "you" competes with "you (plural)" in the pronoun pair.
+        .filterNot { item -> item.options.count { it.substringBefore('(').trim() == item.answer.substringBefore('(').trim() } > 1 }
         .mapNotNull { item -> unitsByObjective[item.objectiveId]?.let { it to item } }
+        .distinctBy { (unit, item) -> Triple(unit, item.prompt, item.promptLetter) }
         .groupBy({ it.first }, { it.second })
 }
 
@@ -328,7 +350,7 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             (1..MOCK_LAST_UNIT).flatMap { unit -> readLessonNotes(context, unit)?.let { dialogueLines(unit, it) }.orEmpty() } +
                 FastLessons.titles.keys.flatMap { fast ->
                     val unit = FastLessons.firstUnit(fast) ?: return@flatMap emptyList<DialogueLine>()
-                    readFastLesson(context, fast)?.let { dialogueLines(unit, it) }.orEmpty()
+                    readFastLesson(context, fast)?.let { dialogueLines(unit, it, fromFast = true) }.orEmpty()
                 }
         }
     }
@@ -344,6 +366,11 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     V2Scaffold(title = "${level.title} test", tab = null, onTab = {}, onBack = onBack) {
         val finished = score
         if (running == null) {
+            // A restored attempt owns its level and answers while the assets reload.
+            if (seed != null) {
+                Text("Loading words, recordings and dialogues")
+                return@V2Scaffold
+            }
             MockLevel.entries.forEach { option ->
                 val mark = if (option == level) "●  " else ""
                 V2SecondaryButton(mark + option.title, { levelName = option.name }, tag = "v2-mock-level-${option.name}")

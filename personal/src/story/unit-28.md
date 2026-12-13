@@ -10,7 +10,7 @@ Kolya reads Max a short newspaper story about a man's morning, written in litera
 
 ## What to notice
 
-Imperfective verbal adverbs end in -я or -а and mean "while doing": слу'шая, идя'. Perfective ones end in -в or -вшись and mean "having done": вы'пив, просну'вшись. The doer is always the same person as the subject of the main verb. You will meet these mostly in reading; in speech, people usually say когда' or и instead.
+Most imperfective verbal adverbs end in -я or -а and mean "while doing": слу'шая, идя'. Many perfective ones end in -в or -вшись and mean "having done": вы'пив, просну'вшись. The doer is always the same person as the subject of the main verb. You will meet these mostly in reading; in speech, people usually say когда' or и instead.
 
 @@BOTTOM@@
 ## Say it aloud

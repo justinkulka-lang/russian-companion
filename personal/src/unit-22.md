@@ -45,7 +45,7 @@ For basic counting phrases, check the last two digits for 11–14 before using t
 | dative | обо'им | обе'им |
 | instrumental | обо'ими | обе'ими |
 
-In the nominative, о'ба/о'бе takes the genitive singular like два.
+In the nominative, о'ба and о'бе take the genitive singular like два and две. For an animate direct object, use the genitive plural forms, as in Я ви'жу обо'их бра'тьев.
 
 ## 3. "One and a half": полторы' / полтора'
 

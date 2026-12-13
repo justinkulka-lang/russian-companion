@@ -14,11 +14,14 @@ class WordTrainerTest {
     private val words by lazy { parseVocab(File(assets, VOCAB_PATH).readText()) }
 
     @Test fun everyUnitHasWordsAndEveryRecordingExists() {
-        assertTrue(words.size > 1000)
+        assertEquals(1229, words.size)
+        assertEquals(1227, words.map { plainWord(it.russian) }.toSet().size)
+        assertFalse(words.any { word -> word.english.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC } })
         assertEquals((1..30).toSet(), words.map { it.unit }.toSet())
         (1..30).forEach { unit -> assertTrue("unit $unit", words.count { it.unit == unit } >= 15) }
         assertEquals(words.size, words.map { it.id }.toSet().size)
-        assertTrue(words.count { it.audioPath != null } > 900)
+        assertEquals(1000, words.count { it.audioPath != null })
+        assertEquals(1000, words.mapNotNull { it.audioPath }.distinct().size)
         words.mapNotNull { it.audioPath }.forEach { path -> assertTrue(path, File(assets, path).isFile) }
         words.forEach { assertTrue(it.id, it.russian.isNotBlank() && it.english.isNotBlank()) }
     }
@@ -30,6 +33,24 @@ class WordTrainerTest {
         assertEquals(null, houses.audioPath)
         assertFalse(home.russian == houses.russian)
         assertTrue(words.any { it.clip == "rus-8dd7cbaf" })
+    }
+
+    @Test fun listeningChoicesDistinguishSoundsAsWellAsSpellings() {
+        for ((left, right) in listOf("кот" to "код", "лук" to "луг", "плот" to "плод", "пруд" to "прут", "медь" to "меть")) {
+            assertEquals(listeningKey(left), listeningKey(right))
+            assertFalse(plainWord(left) == plainWord(right))
+        }
+        val pool = words.filter { it.unit <= MOCK_LAST_UNIT }
+        val cat = pool.single { it.russian == "кот" }
+        assertTrue(pool.any { it.russian == "код" })
+        val choices = russianOptions(cat, pool, Random(23))
+        assertFalse("код" in choices)
+        assertTrue("кот" in choices)
+        words.filter { it.audioPath != null }.forEachIndexed { i, word ->
+            val options = russianOptions(word, words, Random(i))
+            assertEquals(word.id, 4, options.map(::listeningKey).toSet().size)
+            assertEquals(word.id, 1, options.count { it == word.russian })
+        }
     }
 
     @Test fun rightAnswersSpaceOutAndMissesAreDueToday() {

@@ -4,7 +4,7 @@ This lesson covers Russian cursive and the pronunciation rules that make spoken 
 
 ## Story: Max writes a note
 
-Max needs to leave a note for his landlady, Nina Petrovna. He writes it by hand. Read it aloud and listen for the rules in this lesson: unstressed о sounds like а, and a final voiced consonant goes voiceless.
+Before meeting his landlady, Nina Petrovna, Max practises writing a note to her by hand. Read it aloud and listen for the rules in this lesson: unstressed о often sounds closer to а, and voiced sounds like б and д usually lose their voice before a pause at the end of a word.
 
 > Ни́на Петро́вна! || Nina Petrovna!
 > Я до́ма ве́чером. || I'm home in the evening.
@@ -13,7 +13,7 @@ Max needs to leave a note for his landlady, Nina Petrovna. He writes it by hand.
 
 ## What to notice
 
-In молоко́ only the last о is stressed, so the word sounds like "malakó". Хлеб ends in б, but you say "khlep". До́ма has a stressed о and a clear "dóma".
+In молоко́ only the last о is stressed, so the word sounds like "malakó". Хлеб ends in б, but you say roughly "khlyep". До́ма has a stressed о and a clear "dóma".
 
 ## 1. Handwriting: what changes from print
 
@@ -34,11 +34,11 @@ Practise by copying the cursive chart in your book one letter at a time, then jo
 
 ## 2. Vowel reduction: unstressed о and е
 
-Only the stressed vowel is said fully. Unstressed vowels weaken.
+Stress makes vowels stand out. In standard Moscow pronunciation, unstressed а and о usually sound alike after hard consonants. The examples below give approximate sounds.
 
 | Spelling | Unstressed sound | Example | Said |
 | --- | --- | --- | --- |
-| о | like "a" | окно́ (window) | [akno] |
+| о | like "a" | окно́ (window) | [aknó] |
 | о | like a weak "uh" farther from stress | хорошо́ (well; okay) | [khərashó] |
 | а | like a weak "uh" far from stress | каранда́ш (pencil) | [kərandásh] |
 | е, я | often "i"-like after a soft consonant or "y" | сестра́ (sister), язы́к (language) | [sistrá], [yizýk] |
@@ -63,7 +63,7 @@ Voiced obstruents such as б, в and д typically become voiceless before a paus
 In a cluster of obstruents, the last usually determines voicing. Sonorants and в normally do not make a preceding voiceless consonant voiced.
 
 - в before a voiceless consonant becomes ф: всё [fsyo], вчера́ [fchirá]
-- a voiceless consonant before a voiced one becomes voiced: сде́лать [zdyélat'], вокза́л [vagzál]
+- a voiceless obstruent usually becomes voiced before a voiced obstruent other than в: сде́лать [zdyélat'], вокза́л [vagzál]
 
 ## 5. Soft and hard consonants
 
@@ -75,7 +75,7 @@ Most consonants have hard and soft versions. The letters **я, е, ё, ю, и, �
 | брат | брать |
 | нос | нёс |
 
-Three consonants are **always hard**: **ж, ш, ц**. So жи and ши are said [zhy], [shy], whatever the spelling.
+In the words here, three consonants are consistently hard: **ж, ш, ц**. So жи and ши are said [zhy], [shy], whatever the spelling.
 
 Three are **always soft**: **ч, щ, й**.
 

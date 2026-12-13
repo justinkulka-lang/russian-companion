@@ -15,11 +15,11 @@ Max is back from a trip to Moscow. Kolya wants to know which city is better. Lis
 
 ## What to notice
 
-Most comparatives end in -ее: интере́снее, споко́йнее. Some are irregular: лу́чше (better), ху́же (worse), бо́льше (bigger), доро́же (more expensive). "Than" is чем, or the genitive with no word at all: Москва́ бо́льше Яросла́вля. The superlative uses са́мый: са́мое краси́вое ме́сто. Кото́рый (which, that) agrees with the noun in gender: ме́сто, кото́рое.
+Most comparatives end in -ее: интере́снее, споко́йнее. Some are irregular: лу́чше (better), ху́же (worse), бо́льше (bigger), доро́же (more expensive). "Than" is чем, or the genitive with no word at all: Москва́ бо́льше Яросла́вля. The superlative uses са́мый: са́мое краси́вое ме́сто. Кото́рый (which, that) agrees with its noun in gender and number. Its case depends on its job in the relative clause. Here the neuter form is accusative (what you saw) — ме́сто, кото́рое.
 
 ## 1. The simple comparative: -ее
 
-Most adjectives form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
+Many adjectives that express a degree form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
 
 | Adjective | Comparative | Meaning |
 | --- | --- | --- |

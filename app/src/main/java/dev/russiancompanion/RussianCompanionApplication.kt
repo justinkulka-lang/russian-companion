@@ -16,9 +16,14 @@ import dev.russiancompanion.v2.audio.V2AudioVerificationRegistry
 import dev.russiancompanion.v2.audio.VerifiedWordAudio
 import dev.russiancompanion.v2.audio.readCatalogAudioMetadata
 import dev.russiancompanion.v2.curriculum.V2CurriculumPack
+import dev.russiancompanion.v2.curriculum.V2PackLoader
 import kotlinx.serialization.json.Json
 
 class RussianCompanionApplication : Application() {
+    // The packaged curriculum is immutable for this process. A rotation during the blocking parse
+    // must wait for the same load. Synchronized lazy retries if the initializer threw.
+    internal val curriculum: V2CurriculumPack by lazy { V2PackLoader.load(this) }
+
     internal val practiceAudio: PracticeAudio by lazy { AndroidPracticeAudio(this) }
 
     internal val appearanceStore: AppearanceStore by lazy { AppearanceStore.onDisk(this) }

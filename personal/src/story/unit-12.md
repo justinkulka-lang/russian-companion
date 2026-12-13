@@ -1,6 +1,6 @@
 ## Story: Plans for the weekend
 
-Kolya wants Max to help him with his English homework. Listen for two kinds of future: бу'ду + infinitive (I will be doing) and one-word perfective forms (I will get it done). Listen also for the dative: who something is given or said to.
+Max and Kolya now use ты with each other. Kolya wants Max to help him with his English homework. Listen for two kinds of future: бу'ду + infinitive (I will be doing) and one-word perfective forms (I will get it done). Listen also for the dative: who something is given or said to.
 
 > — Макс, что ты бу'дешь де'лать в суббо'ту? || Max, what will you be doing on Saturday?
 > — Бу'ду рабо'тать у'тром. А что? || I'll be working in the morning. Why?

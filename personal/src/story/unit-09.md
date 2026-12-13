@@ -11,7 +11,7 @@ At the cheese stall Max has to deal with numbers. After a number, the noun chang
 
 ## What to notice
 
-After 2, 3, 4 the noun is genitive singular: три я'блока, два рубля'. After 5 and above it is genitive plural: пятьсо'т рубле'й. After 1 it stays nominative: оди'н рубль. Ско'лько and quantity words also take the genitive: мно'го сы'ра.
+When quoting prices, use the last two digits first. Numbers ending in 11–14 take the genitive plural. Otherwise a final 1 takes the nominative singular (оди'н рубль), 2–4 take the genitive singular (два рубля', три я'блока), and 0 or 5–9 take the genitive plural (пятьсо'т рубле'й). Ско'лько and quantity words also take the genitive: мно'го сы'ра.
 
 @@BOTTOM@@
 ## Say it aloud

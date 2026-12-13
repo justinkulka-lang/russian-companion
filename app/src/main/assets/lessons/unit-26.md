@@ -6,7 +6,7 @@ This lesson covers how Russian word order carries emphasis, the difference betwe
 
 Max writes to his parents in America, then asks Anna to check it. Listen to word order, to -то and -нибудь words, and to how a letter is written.
 
-> — А́нна, ты мо́жешь прове́рить моё письмо́? Мо́жет быть, там есть каки́е-нибудь оши́бки. || Anna, can you check my letter? Maybe there are some mistakes in it.
+> — А́нна, ты мо́жешь прове́рить моё письмо́? Мо́жет быть, там есть каки́е-нибудь оши́бки? || Anna, can you check my letter? Could there be any mistakes in it?
 > — Дава́й. «Дороги́е ма́ма и па́па!» Хорошо́. || Go ahead. "Dear Mom and Dad!" Good.
 > — Тут кто́-то звони́л тебе́, пока́ тебя́ не́ было. || By the way, someone called you while you were out.
 > — Кто? || Who?
@@ -55,7 +55,7 @@ Rules of thumb: **-нибудь** in questions, commands, the future, and repeat
 
 ## 4. Writing an address
 
-Address formats vary. The course uses three-line examples with the locality, street or building, and recipient. For mail, use the postal operator's current format and include the postcode.
+Address formats vary. This four-line practice example gives a locality, a street address, a postcode and a recipient. The address is fictional. For mail, use the postal operator's current format and include the postcode.
 
 | Line | Example |
 | --- | --- |
@@ -115,5 +115,5 @@ An exclamation mark after the greeting is common. Begin the next sentence with a
 | "Buy something." | Купи́ что́-нибудь. |
 | Who bought the car? (Ivan, as new information) | Маши́ну купи́л Ива́н. |
 | Abbreviation for "street" | ул. |
-| Formal greeting | Уважа́емый … ! |
+| Formal greeting | Уважа́емый Ива́н Петро́вич! |
 | Formal closing | С уваже́нием |

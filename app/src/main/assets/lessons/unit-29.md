@@ -6,9 +6,9 @@ This lesson covers the active participles, short-form adjectives, how written Ru
 
 Nina Petrovna reads a news report aloud. Listen to active participles, short adjectives and bookish style.
 
-> — «Учёные, рабо́тающие в Яросла́вском университе́те, откры́ли но́вый ме́тод.» || "Scientists working at Yaroslavl University have discovered a new method."
+> — «Учёные, рабо́тающие в Яросла́вском университе́те, откры́ли но́вый ме́тод». || "Scientists working at Yaroslavl University have discovered a new method."
 > — Что за ме́тод? || What kind of method?
-> — Не зна́ю, тут не напи́сано. «Студе́нты, принима́вшие уча́стие в рабо́те, получи́ли пре́мию.» || I don't know, it doesn't say. "The students who took part in the work received a prize."
+> — Не зна́ю, тут не напи́сано. «Студе́нты, принима́вшие уча́стие в рабо́те, получи́ли пре́мию». || I don't know, it doesn't say. "The students who took part in the work received a prize."
 > — Ко́ля то́же там у́чится! || Kolya studies there too!
 > — Он, наве́рное, не был в э́той гру́ппе. Ко́ля, ты гото́в? У́жин гото́в! || He probably wasn't in that group. Kolya, are you ready? Dinner is ready!
 
@@ -20,7 +20,7 @@ Active participles describe the doer: рабо́тающие (who are working) f
 
 ### Present active: "who is doing"
 
-A useful pattern is to replace the final **-т** of the они́ form with **-щий**. In reflexive verbs, work from the stem before -ся and put the suffix back.
+Start with an imperfective verb. A useful pattern is to replace the final **-т** of the они́ form with **-щий**. In reflexive verbs, work from the stem before -ся and put the suffix back.
 
 | они́ | Participle |
 | --- | --- |
@@ -33,7 +33,7 @@ A useful pattern is to replace the final **-т** of the они́ form with **-щ
 
 ### Past active: "who did / was doing"
 
-From the past stem: replace **-л** with **-вший** (or add **-ший** after a consonant).
+A common pattern is to replace past -л after a vowel with -вший. After a consonant, many verbs add -ший. Learn irregular forms separately.
 
 | Past | Participle |
 | --- | --- |
@@ -71,7 +71,7 @@ Many adjectives have a **short form** used as a predicate. It can appear on eith
 
 | Short form | Long form |
 | --- | --- |
-| a temporary state: Он бо́лен. He's ill (now). | a permanent quality: Он больно́й челове́к. He's a sick man. |
+| a state here: Он бо́лен. He's ill (now). | a description of the person: Он больно́й челове́к. He's a sick man. |
 | "too" for this purpose: Э́ти ту́фли мне малы́. These shoes are too small for me. | a description: ма́ленькие ту́фли |
 
 **рад** and **до́лжен** usually appear as short forms in these meanings. **гото́в** has a long partner, **гото́вый**.

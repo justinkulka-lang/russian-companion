@@ -1,17 +1,17 @@
 # FAST 1 · Алфави́т (The alphabet)
-Source: FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet".
+Selected and adapted from FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet".
 
 ## The Cyrillic alphabet
 The alphabet is named for St. Cyril, a Greek missionary who brought writing to the Slavs in the 9th century. It has 33 letters: 10 vowels, 20 consonants, 1 semivowel (й) and 2 signs with no sound of their own (ъ, ь).
 
 ## Letters that look and sound like English
-А, К, М, О, Т, Е sound roughly as you'd expect.
+А, К, М, О and Т have familiar sounds in these examples. Listen for the extra y sound in Е at the start of a word. After most consonants Е marks softness instead.
 !! ма́ма, коме́та, кот || mom, comet, cat
 !! а́том, кака́о, мо́кко || atom, cocoa, mocha
 !! те́ма, том, Ме́кка || theme, volume, Mecca
 
 ## Look-alikes with different sounds
-Р is a flapped r (like the tt in "letter"); У is oo; С is s; В is v; Н is n.
+Р is a tapped or trilled r. У sounds like oo, С like s, В like v and Н like n in these examples.
 !! ка́сса, метро́, тра́ктор || cash register, metro, tractor
 !! ка́ктус, Москва́ || cactus, Moscow
 !! метр, курс, ма́сса, кво́та || meter, course, mass, quota
@@ -36,7 +36,7 @@ The alphabet is named for St. Cyril, a Greek missionary who brought writing to t
 З z as in zoo · И ee as in meet · Й y as in boy · К k as in kite || (sound guide)
 Л l as in loan · М m as in mop · Н n as in no · О o as in know · П p as in rope || (sound guide)
 Р trilled r · С s as in sew · Т t as in top · У oo as in food · Ф f as in foot || (sound guide)
-Х like Spanish j in junta · Ц ts as in lets · Ч ch as in chair · Ш sh as in show · Щ long soft shch || (sound guide)
+Х like Spanish j in junta · Ц ts as in lets · Ч ch as in chair · Ш sh as in show · Щ long soft sh || (sound guide)
 Ъ hard sign · Ы like the i in milk, further back · Ь soft sign || (sound guide)
 Э e as in let · Ю yu as in you · Я ya as in yard || (sound guide)
 

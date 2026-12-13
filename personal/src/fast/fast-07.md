@@ -1,8 +1,8 @@
 # FAST 7 · Поку'пки (Shopping)
-Source: FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
+Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
 
 ## Prices
-Russians write large numbers with a period and decimals with a comma: 12.000 руб. = 12,000 rubles; 7,5 руб. = 7 rubles 50 kopecks.
+A comma separates decimals. Thousands are usually grouped with a space (12 000 руб.). The older course uses a period for grouping. Here 12.000 руб. means 12,000 rubles and 7,5 руб. means 7 rubles 50 kopecks.
 
 ## Dialogue 1: At the "Gifts" store
 > — Де'вушка! || Miss!
@@ -21,7 +21,7 @@ Russians write large numbers with a period and decimals with a comma: 12.000 р�
 > — Како'й плато'к вам показа'ть? Вот э'тот? || Which shawl shall I show you? This one?
 > — Да, пожа'луйста, э'тот. Ско'лько он сто'ит? || Yes, please, this one. How much is it?
 > — Се'мьдесят ты'сяч рубле'й. Плати'те в ка'ссу. || Seventy thousand rubles. Pay at the register.
-Note: in a Russian store you often choose at the counter, pay at the ка'сса, then collect the item with the receipt.
+Note: in the store described in this lesson you choose at the counter, pay at the ка'сса, then collect the item with the receipt.
 
 ## Drill: choose the answer (Упражне'ние 1)
 ?? Что вы хоти'те? || Покажи'те, пожа'луйста, вот э'ту матрёшку.

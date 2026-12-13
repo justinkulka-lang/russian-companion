@@ -6,7 +6,7 @@ This lesson covers the active participles, short-form adjectives, how written Ru
 
 ### Present active: "who is doing"
 
-A useful pattern is to replace the final **-т** of the они' form with **-щий**. In reflexive verbs, work from the stem before -ся and put the suffix back.
+Start with an imperfective verb. A useful pattern is to replace the final **-т** of the они' form with **-щий**. In reflexive verbs, work from the stem before -ся and put the suffix back.
 
 | они' | Participle |
 | --- | --- |
@@ -19,7 +19,7 @@ A useful pattern is to replace the final **-т** of the они' form with **-щ�
 
 ### Past active: "who did / was doing"
 
-From the past stem: replace **-л** with **-вший** (or add **-ший** after a consonant).
+A common pattern is to replace past -л after a vowel with -вший. After a consonant, many verbs add -ший. Learn irregular forms separately.
 
 | Past | Participle |
 | --- | --- |
@@ -57,7 +57,7 @@ Many adjectives have a **short form** used as a predicate. It can appear on eith
 
 | Short form | Long form |
 | --- | --- |
-| a temporary state: Он бо'лен. He's ill (now). | a permanent quality: Он больно'й челове'к. He's a sick man. |
+| a state here: Он бо'лен. He's ill (now). | a description of the person: Он больно'й челове'к. He's a sick man. |
 | "too" for this purpose: Э'ти ту'фли мне малы'. These shoes are too small for me. | a description: ма'ленькие ту'фли |
 
 **рад** and **до'лжен** usually appear as short forms in these meanings. **гото'в** has a long partner, **гото'вый**.

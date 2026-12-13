@@ -1,5 +1,5 @@
 # FAST 10 · В гости'нице (At the hotel)
-Source: FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 At the hotel".
+Selected and adapted from FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 In a hotel".
 
 ## Hotel services
 по'чта || post office
@@ -103,9 +103,10 @@ Model: Во вто'рник я е'ду в Санкт-Петербу'рг.
 ## Dialogue 2: Checking in
 > — До'брый ве'чер. Для меня' заброни'рован но'мер. Меня' зову'т Джон Смит. || Good evening. I have a reservation. My name is John Smith.
 > — Как вы сказа'ли? Смит? Сейча'с посмотрю'. Да, да. Есть. Но'мер на двои'х, на пя'том этаже'. || Smith, you said? Let me look. Yes, here it is. A double, on the fifth floor.
-> — Нет, э'то не пра'вильно. Для меня' заброни'рован но'мер на одного'. || No, that's not right. I reserved a single.
+> — Нет, э'то непра'вильно. Для меня' заброни'рован но'мер на одного'. || No, that's not right. I reserved a single.
 > — Ах, да. Прости'те, я оши'блась. Соверше'нно пра'вильно. Но'мер на одного', на пя'том этаже'. Ско'лько вы у нас пробу'дете? || Oh yes. Sorry, my mistake. Quite right. A single on the fifth floor. How long will you stay?
-> — Тро'е су'ток. || Three nights.
+> — Тро'е су'ток. || Three full days (three nights at the hotel).
+
 > — Прошу' вас запо'лнить э'ту анке'ту. И, пожа'луйста, оста'вьте ваш па'спорт для регистра'ции. За'втра у'тром вы мо'жете его' получи'ть обра'тно. || Please fill out this form. And leave your passport for registration. You can pick it up tomorrow morning.
 > — Где? Тут? || Where? Here?
 > — Нет, в па'спортном столе' на тре'тьем этаже'. Прости'те, вы забы'ли расписа'ться. || No, at the passport desk on the third floor. Excuse me, you forgot to sign.
@@ -128,7 +129,7 @@ Model: Во вто'рник я е'ду в Санкт-Петербу'рг.
 
 ## Drill: say it in Russian (Упражне'ние 10)
 ?? You have a reservation for me. My name is... || Для меня' заброни'рован но'мер. Моя' фами'лия...
-?? No, that's not right. || Нет, э'то не пра'вильно.
+?? No, that's not right. || Нет, э'то непра'вильно.
 ?? I reserved a single. || Для меня' заброни'рован но'мер на одного'.
 ?? Here's my passport. / our passports. || Вот мой па'спорт. / на'ши паспорта'.
 ?? Is the passport desk on the third floor? || Па'спортный стол на тре'тьем этаже'?
@@ -141,7 +142,7 @@ Model: — Мой но'мер на девя'том этаже'? — Да, на �
 ?? on the tenth floor || Мой но'мер на деся'том этаже'?
 ?? on the second floor || Мой но'мер на второ'м этаже'?
 ?? on the eighth floor || Мой но'мер на восьмо'м этаже'?
-?? Wrong: 4th floor, should be 6th. || Э'то не пра'вильно. Для меня' заброни'рован но'мер на шесто'м.
+?? Wrong: 4th floor, should be 6th. || Э'то непра'вильно. Для меня' заброни'рован но'мер на шесто'м.
 ?? Where's the restaurant? On the fourth floor? || Где рестора'н? На четвёртом этаже'?
 ?? Where's the barber shop? On the third floor? || Где парикма'херская? На тре'тьем этаже'?
 
@@ -175,7 +176,7 @@ Model: — Мой но'мер на девя'том этаже'? — Да, на �
 > — Де'вушка, но'мер пятьсо'т три в каку'ю сто'рону? || Miss, which way is room 503?
 > — Пятьсо'т три? Напра'во. || 503? To the right.
 > — Напра'во? Спаси'бо. || To the right? Thank you.
-> — Пожа'луйста. Е'сли вам что-нибу'дь бу'дет ну'жно, обраща'йтесь ко мне. || You're welcome. If you need anything, just ask me.
+> — Пожа'луйста. Е'сли вам что'-нибудь бу'дет ну'жно, обраща'йтесь ко мне. || You're welcome. If you need anything, just ask me.
 ?? Which way is room 611? || Но'мер шестьсо'т оди'ннадцать в каку'ю сто'рону?
 ?? Which way is room 425? || Но'мер четы'реста два'дцать пять в каку'ю сто'рону?
 
@@ -366,7 +367,7 @@ Pick a hotel, call the agent, read back the address, ask about sights nearby, se
 Сейча'с час. || It's one o'clock.
 Сейча'с два часа'. || It's two o'clock.
 Сейча'с де'сять часо'в. || It's ten o'clock.
-Когда'? (general): у'тром, днём, ве'чером, но'чью || When? In the morning (5 a.m. to noon), daytime (noon to 6 p.m.), evening (6 p.m. to midnight), at night (midnight to 5 a.m.)
+Когда'? (general): у'тром, днём, ве'чером, но'чью || When? In the morning, during the day, in the evening, at night. The exact hours vary.
 В кото'ром часу'? (exact): в час, в два часа', в пять часо'в || At what time? At one, at two, at five
 ?? What time is it? || Кото'рый час?
 ?? It's three o'clock. || Сейча'с три часа'.
@@ -384,7 +385,7 @@ Minutes, the easy way (24-hour clock):
 You'll also hear the traditional way:
 В полови'не пя'того утра'. || At 4:30 a.m. ("half of the fifth")
 Без пятна'дцати де'сять утра'. || At 9:45 a.m. ("ten less fifteen")
-В де'сять мину'т второ'го. || At 1:10 p.m. ("ten minutes of the second hour")
+В де'сять мину'т второ'го дня. || At 1:10 p.m. ("ten minutes of the second hour")
 В полови'не шесто'го ве'чера. || At 5:30 p.m.
 ?? At 8 a.m. || В во'семь часо'в утра'.
 ?? At 3 p.m. || В три часа' дня.
@@ -402,7 +403,7 @@ You'll also hear the traditional way:
 ?? У них не бу'дет свобо'дного вре'мени. || They won't have any free time.
 
 ## Collective numbers: дво'е, тро'е, че'тверо
-Used with су'тки, де'ти and plural-only nouns, always followed by the genitive plural.
+These forms are used with де'ти and plural-only nouns such as су'тки. In the nominative, the counted noun takes the genitive plural.
 одни' су'тки, дво'е су'ток, тро'е су'ток, че'тверо су'ток, пя'теро су'ток || 1, 2, 3, 4, 5 days (24-hour periods)
 дво'е дете'й, тро'е дете'й, че'тверо дете'й || 2, 3, 4 children (but оди'н ребёнок, оди'н сын, одна' дочь)
 Мне ну'жен но'мер на дво'е су'ток. || I need a room for two nights.

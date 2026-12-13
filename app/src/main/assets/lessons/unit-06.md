@@ -12,15 +12,15 @@ Nina Petrovna's grandson Kolya drops by. Watch the objects of verbs: feminine no
 > — Я чита́ю кни́гу о Москве́. А вы зна́ете Москву́? || I'm reading a book about Moscow. Do you know Moscow?
 > — Немно́го. Я люблю́ Кра́сную пло́щадь. || A little. I love Red Square.
 > — Ко́ля, ты идёшь домо́й? || Kolya, are you going home?
-> — Нет, я иду́ в шко́лу. Пока́! || No, I'm going to school. Bye!
+> — Нет, я иду́ в университе́т. Пока́! || No, I'm going to university. Bye!
 
 ## What to notice
 
-The thing a verb acts on goes into the accusative: чита́ю кни́гу, зна́ете Москву́, люблю́ Кра́сную пло́щадь (an adjective with a feminine noun takes -ую). After a motion verb, в or на plus the accusative means "to": иду́ в шко́лу. Домо́й means "(to) home"; до́ма means "at home".
+The thing a verb acts on goes into the accusative: чита́ю кни́гу, зна́ете Москву́, люблю́ Кра́сную пло́щадь (here the feminine adjective changes from -ая to -ую). After a motion verb, в or на plus the accusative means "to": иду́ в шко́лу. Домо́й means "(to) home"; до́ма means "at home".
 
 ## 1. Possessives: my, your, our
 
-Possessive words in Russian behave like adjectives. They **agree** with the noun they describe: masculine, feminine, neuter, or plural. They do not agree with the owner.
+Мой, твой, наш and ваш behave like adjectives. They **agree** with the noun they describe: masculine, feminine, neuter, or plural. They do not agree with the owner.
 
 | | Masculine | Feminine | Neuter | Plural |
 | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ These three never change:
 | её | her, hers |
 | их | their, theirs |
 
-его́ дом, его́ кни́га, его́ окно́ — always его́. Note that его́ is pronounced with a **в** sound: [yevó].
+его́ дом, его́ кни́га, его́ окно́ — always его́. Note that его́ is pronounced with a **в** sound: [yivó].
 
 ### Whose? — чей
 
@@ -91,11 +91,11 @@ Masculine names and nouns that end in **-а** or **-я** (па́па, дя́дя
 
 Possessives follow the same logic as the noun:
 
-| | Inanimate | Animate / feminine |
+| | Inanimate | Animate |
 | --- | --- | --- |
 | masculine | мой дом | моего́ бра́та |
 | feminine | мою́ кни́гу | мою́ ма́му |
-| neuter | моё окно́ | моё окно́ |
+| neuter | моё окно́ | моё живо́тное |
 
 ## 3. Object pronouns: me, you, him, her
 
@@ -155,12 +155,12 @@ For a trip by road or rail, choose е́хать: Я е́ду в Москву́. 
 
 ## 5. Personal names
 
-Russian names have three parts: first name, patronymic (from the father's first name), and surname.
+A traditional Russian full name has three parts: first name, patronymic (from the father's first name), and surname.
 
 - Ива́н Петро́вич Ивано́в — Ivan, son of Pyotr, Ivanov
 - А́нна Петро́вна Ивано́ва — Anna, daughter of Pyotr, Ivanova
 
-The patronymic ends in **-ович / -евич** for men and **-овна / -евна** for women. Surnames often have a feminine form ending in **-а**. Polite address uses first name plus patronymic with вы.
+Many patronymics end in **-ович / -евич** for men and **-овна / -евна** for women. Surnames often have a feminine form ending in **-а**. Polite address uses first name plus patronymic with вы.
 
 ## Say it aloud
 

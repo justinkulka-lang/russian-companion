@@ -12,7 +12,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 
-private val russianSpeechStyle = SpanStyle(
+internal val russianSpeechStyle = SpanStyle(
     localeList = LocaleList(Locale("ru")),
     fontFamily = RussianReadingFont,
 )

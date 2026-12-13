@@ -13,7 +13,7 @@ Max has just arrived in Russia. Before you learn the letters, read what he sees.
 
 ## What to notice
 
-Some letters look English and sound English: К, М, А, О, Т. Some look English but are not: Р is r, С is s, Н is n, В is v, Х is a breathy h. Some are new: Ы, Д, Ф. You will meet them all on the next pages.
+Some letters look English and sound English: К, М, А, О, Т. Some look English but are not: Р is r, С is s, Н is n, В is v, Х sounds like the ch in Scottish “loch”. Some are new: Ы, Д, Ф. You will meet them all on the next pages.
 
 @@BOTTOM@@
 ## Say it aloud

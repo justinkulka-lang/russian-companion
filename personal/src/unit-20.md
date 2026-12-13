@@ -4,7 +4,7 @@ This lesson covers the Russian system for "go", "carry" and "lead": one-directio
 
 ## 1. Two kinds of "go"
 
-Russian splits each motion verb into a pair:
+Several common Russian motion verbs come in pairs.
 
 | Unidirectional | Multidirectional |
 | --- | --- |
@@ -33,7 +33,7 @@ Both members are **imperfective**.
 
 Use е'хать / е'здить for travel by vehicle. Choose another motion verb when the means changes.
 
-### The multidirectional past = a round trip
+### The multidirectional past for a visit or round trip
 
 - Вчера' я ходи'л в кино'. Yesterday I went to the cinema (and came back).
 - Ле'том мы е'здили в Москву'. In summer we went to Moscow (a trip there and back).

@@ -4,7 +4,7 @@ This lesson covers how to say "bigger", "more interesting", "the biggest", and h
 
 ## 1. The simple comparative: -ее
 
-Most adjectives form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
+Many adjectives that express a degree form a one-word comparative by adding **-ее** to the stem. It never changes for gender or number.
 
 | Adjective | Comparative | Meaning |
 | --- | --- | --- |

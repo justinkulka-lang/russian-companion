@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
+import dev.russiancompanion.v2.curriculum.devoiceFinalConsonant
 import dev.russiancompanion.v2.curriculum.lenientTypedForm
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -181,10 +182,12 @@ internal fun englishOptions(word: VocabWord, pool: List<VocabWord>, random: Rand
     return (others + word.english).shuffled(random)
 }
 
+internal fun listeningKey(russian: String): String = devoiceFinalConsonant(plainWord(russian))
+
 internal fun russianOptions(word: VocabWord, pool: List<VocabWord>, random: Random): List<String> {
-    val target = plainWord(word.russian)
-    val others = nearbyWords(word, pool, random).map { it.russian }.asSequence()
-        .filter { plainWord(it) != target }.distinctBy(::plainWord).take(3).toList()
+    val used = mutableSetOf(listeningKey(word.russian))
+    val others = nearbyWords(word, pool, random).asSequence().map { it.russian }
+        .filter { used.add(listeningKey(it)) }.take(3).toList()
     return (others + word.russian).shuffled(random)
 }
 

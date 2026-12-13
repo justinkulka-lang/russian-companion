@@ -1,5 +1,5 @@
 # FAST 2 · Геогра́фия (Geography)
-Source: FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; album "FAST 02 Geography".
+Selected and adapted from FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; album "FAST 02 Geography".
 
 ## Russia's neighbours (Упражне́ние 1)
 Норве́гия || Norway
@@ -51,7 +51,7 @@ Source: FSI FAST Russian, Lesson 2 (U.S. Government work). Binder pp. 65-92; alb
 Новосиби́рск в Сиби́ри. || Novosibirsk is in Siberia.
 Владивосто́к на Да́льнем Восто́ке. || Vladivostok is in the Far East.
 
-## Renamed cities (after 1991)
+## Cities whose earlier names were restored in 1990–91
 Санкт-Петербу́рг (was Ленингра́д) || St Petersburg (was Leningrad)
 Ни́жний Но́вгород (was Го́рький) || Nizhny Novgorod (was Gorky)
 Екатеринбу́рг (was Свердло́вск) || Yekaterinburg (was Sverdlovsk)
@@ -122,21 +122,21 @@ Pattern: replace the noun with он, она́, оно́.
 Ми́нск — столи́ца Белору́ссии. В Белору́ссии живу́т белору́сы. || Minsk is the capital of Belarus. Belarusians live there.
 Тбили́си — столи́ца Гру́зии. В Гру́зии живу́т грузи́ны. || Tbilisi is the capital of Georgia. Georgians live there.
 Ерева́н — столи́ца Арме́нии. В Арме́нии живу́т армя́не. || Yerevan is the capital of Armenia. Armenians live there.
-Баку́ — столи́ца Азербайджа́на. В Азербайджа́не живу́т азербайджа́нцы. || Baku is the capital of Azerbaijan.
-Ташке́нт — столи́ца Узбекиста́на. В Узбекиста́не живу́т узбе́ки. || Tashkent is the capital of Uzbekistan.
+Баку́ — столи́ца Азербайджа́на. В Азербайджа́не живу́т азербайджа́нцы. || Baku is the capital of Azerbaijan. Azerbaijanis live in Azerbaijan.
+Ташке́нт — столи́ца Узбекиста́на. В Узбекиста́не живу́т узбе́ки. || Tashkent is the capital of Uzbekistan. Uzbeks live in Uzbekistan.
 
-## Drill: do they live there? (Упражне́ние 17)
-Pattern: Таджи́ки живу́т в Таджикиста́не? → Да, они́ живу́т в Таджикиста́не. / Эсто́нцы живу́т в Ла́твии? → Нет, они́ живу́т в Эсто́нии.
+## Drill: match the nationality to the country (Упражне́ние 17)
+Pattern: Таджи́ки живу́т в Таджикиста́не? → Да, они́ живу́т в Таджикиста́не. / Где живу́т эсто́нцы? → В Эсто́нии.
 ?? Ру́сские живу́т в Росси́и? || Да, они́ живу́т в Росси́и.
 ?? Грузи́ны живу́т в Гру́зии? || Да, они́ живу́т в Гру́зии.
-?? Узбе́ки живу́т в Ла́твии? || Нет, они́ живу́т в Узбекиста́не.
-?? Азербайджа́нцы живу́т в Литве́? || Нет, они́ живу́т в Азербайджа́не.
+?? Где живу́т узбе́ки? (Узбекиста́н) || В Узбекиста́не.
+?? Где живу́т азербайджа́нцы? (Азербайджа́н) || В Азербайджа́не.
 
 ## True or false? (Упражне́ние 20)
 пра́вильно || true, correct
 непра́вильно || false, wrong
 ?? В Узбекиста́не живу́т узбе́ки. || Пра́вильно.
-?? Ру́сские живу́т в Азербайджа́не. || Непра́вильно: ру́сские живу́т в Росси́и.
+?? Баку́ — столи́ца Росси́и. || Непра́вильно. Баку́ — столи́ца Азербайджа́на.
 ?? Латыши́ живу́т в Ла́твии. || Пра́вильно.
 
 ## Покажи́те... (Упражне́ния 18-19)
@@ -144,7 +144,7 @@ Pattern: Таджи́ки живу́т в Таджикиста́не? → Да, 
 Покажи́те столи́цу Росси́и. || Show the capital of Russia.
 
 ## Grammar notes (In case you were wondering)
-Gender by ending: masculine ends in a consonant or -ь (па́спорт, автомоби́ль, портфе́ль → он); neuter in -о or -е (о́зеро, мо́ре, пальто́ → оно́); feminine in -а, -я or -ь (ви́за, фами́лия, Сиби́рь → она́).
+Gender clues for these examples. Masculine ends in a consonant or -ь (па́спорт, автомоби́ль, портфе́ль → он); neuter in -о or -е (о́зеро, мо́ре, пальто́ → оно́); feminine in -а, -я or -ь (ви́за, фами́лия, Сиби́рь → она́).
 но́вый дом || a new house
 но́вое зда́ние || a new building
 но́вая кварти́ра || a new flat
@@ -158,7 +158,7 @@ Gender by ending: masculine ends in a consonant or -ь (па́спорт, авт
 Они́ живу́т в Аме́рике. || They live in America.
 Кто живёт в Украи́не? || Who lives in Ukraine?
 я живу́, ты живёшь, он живёт, мы живём, вы живёте, они́ живу́т || to live: all present forms
-како́й, како́е, кака́я, каки́е || which, what kind of (he, it, she, they forms)
+како́й, како́е, кака́я, каки́е || which, what kind of (masculine, neuter, feminine, plural)
 Я иду́ в теа́тр. || I am going to the theatre.
 Кни́га на столе́. || The book is on the table.
 Э́то моя́ ру́чка. || This is my pen.

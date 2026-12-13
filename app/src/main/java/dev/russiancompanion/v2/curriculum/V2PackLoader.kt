@@ -74,7 +74,7 @@ internal object V2PackLoader {
      * whole-pack canonical digest needs well over 256 MB) or took minutes on a debug build, which left the app on
      * "Loading curriculum" (device finding, 12/09/2026). Any other bytes are still validated before use.
      */
-    const val VALIDATED_ASSET_SHA256 = "28f29c4c01da5bbdddc2307b4fc8bb7f09d0cb4454cd4c179c5dfd10cfd8f088"
+    const val VALIDATED_ASSET_SHA256 = "9bf81edde74b2b6820945b6caa8b01b84b8802bd4d6e09d209d1b8360fbd2eca"
 
     fun readAssetBytes(context: Context): ByteArray? {
         return try {

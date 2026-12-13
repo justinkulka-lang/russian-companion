@@ -50,7 +50,7 @@ internal fun loadOfflineNotices(context: Context, pack: V2CurriculumPack): Offli
     }
     val catalog = readAsset(context, "content/catalog-notice.txt")
     if (!catalog.isNullOrBlank()) files += PackagedNoticeFile("catalog-notice.txt", catalog)
-    // Startup leaves the provenance records out of the pack (V2PackLoader.parseRuntime); this screen reads them here.
+    // Normal startup supplies the complete pack. Only fall back for callers with no provenance records.
     val withRecords = if (pack.provenanceRecords.isNotEmpty()) pack else {
         pack.copy(provenanceRecords = runCatching { V2PackLoader.provenanceRecords(context) }.getOrDefault(emptyList()))
     }

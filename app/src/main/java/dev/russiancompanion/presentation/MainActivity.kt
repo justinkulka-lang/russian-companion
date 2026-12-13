@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.core.view.WindowCompat
 import dev.russiancompanion.RussianCompanionApplication
-import dev.russiancompanion.v2.curriculum.V2PackLoader
 import dev.russiancompanion.v2.ui.V2App
 import dev.russiancompanion.v2.ui.V2StartupHost
 import dev.russiancompanion.v2.ui.V2StartupResult
@@ -32,7 +31,7 @@ class MainActivity : ComponentActivity() {
             V2StartupHost(
                 load = {
                     val opened = app.awaitLocalStore(force = forceRetry.getAndSet(false))
-                    val loaded = runCatching { V2PackLoader.load(this@MainActivity) }
+                    val loaded = runCatching { app.curriculum }
                     V2StartupResult(
                         store = opened,
                         pack = loaded.getOrNull(),

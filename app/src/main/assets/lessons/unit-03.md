@@ -16,7 +16,7 @@ Max arrives at the flat. Nina Petrovna names things as they walk through. Read t
 
 ## What to notice
 
-Russian has no "is" and no "a" or "the": Э́то ку́хня means "This is the kitchen", though word for word it is "This kitchen". Ку́хня and ко́мната end in -а or -я, so they are feminine. Окно́ ends in -о, so it is neuter. Парк ends in a consonant, so it is masculine.
+Russian has no articles and usually leaves out “is” in the present tense. Э́то ку́хня means "This is the kitchen", with э́то pointing to the thing being named. “This kitchen” as a noun phrase would need э́та ку́хня. Ку́хня and ко́мната end in -а or -я, so they are feminine. Окно́ ends in -о, so it is neuter. Парк ends in a consonant, so it is masculine.
 
 ## 1. Every noun has a gender
 
@@ -93,7 +93,7 @@ A dash often separates two nominative noun phrases in this construction: Мос�
 
 ### ты and вы
 
-**ты** is "you" for one friend, a child, or a family member. **вы** is "you" for anyone you address politely, and for more than one person. With a stranger or a teacher, always use вы.
+**ты** is "you" for one friend, a child, or a family member. **вы** is "you" for anyone you address politely, and for more than one person. Start with вы when addressing an unfamiliar adult or a teacher.
 
 ## Say it aloud
 

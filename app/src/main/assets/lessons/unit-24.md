@@ -1,6 +1,6 @@
 # Negation
 
-This lesson covers where не goes, the genitive after negation, negative words like никто́ and ничего́, the нé- words like не́кого, and how word order changes what is negated.
+This lesson covers where не goes, the genitive after negation, negative words like никто́ and ничего́, the не́- words like не́кого, and how word order changes what is negated.
 
 ## Story: Nobody came
 
@@ -15,7 +15,7 @@ Max goes to a meeting at the office, but no one is there. Listen to negation: н
 
 ## What to notice
 
-Russian stacks negatives: никто́ ничего́ не сказа́л (literally "nobody nothing not said"). Every ни- word still needs не before the verb. Absence uses нет + genitive: никого́ нет. Не́кому (there is no one to) is a не́- word with the stress on не́.
+Russian stacks negatives: никто́ ничего́ не сказа́л (literally "nobody nothing not said"). With an ordinary verb, these negative words go with не. With нет, the negative meaning is already there. Absence uses нет + genitive: никого́ нет. Не́кому (there is no one to) is a не́- word with the stress on не́.
 
 ## 1. не goes right before what it negates
 
@@ -71,7 +71,7 @@ With a preposition, it splits the word: **ни с кем** (with no one), **ни
 
 ## 5. не́- words: "there is no one to…"
 
-**не́кого, не́чего, не́где, не́когда, не́куда** say there is no one / nothing / nowhere **to do something**. The stress is always on **не́**. The person goes in the **dative**, and the verb is an **infinitive**.
+**не́кого, не́чего, не́где, не́когда, не́куда** can express a lack of anyone or anything to act on, a place to act, a time to act or a destination. The stress is always on **не́**. The person goes in the dative. You can omit the infinitive when the activity is understood.
 
 | Sentence | Meaning |
 | --- | --- |

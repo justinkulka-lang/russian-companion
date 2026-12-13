@@ -99,7 +99,7 @@ The accusative follows the same animacy logic as nouns (Unit 6):
 | soft feminine | си́няя ру́чка | си́нюю ру́чку | -яя → -юю |
 | neuter | но́вое окно́ | но́вое окно́ | no change |
 | masc. inanimate | но́вый дом | но́вый дом | no change |
-| masc. animate | но́вый студе́нт | но́вого студе́нта | -ого (pronounced -ovo) |
+| masc. animate | но́вый студе́нт | но́вого студе́нта | -ого (г sounds like в, both vowels here are unstressed) |
 
 Я чита́ю интере́сную кни́гу. I'm reading an interesting book.
 

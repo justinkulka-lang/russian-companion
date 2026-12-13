@@ -11,12 +11,12 @@ At New Year's dinner Anna's sister asks Max about himself. Listen to how Russian
 > — И вы так хорошо́ говори́те! Ско́лько вре́мени вы изуча́ли ру́сский? || And you speak so well! How long did you study Russian?
 > — Я учи́л его́ два го́да в Аме́рике. || I studied it for two years in America.
 > — А когда́ вы пое́дете домо́й? || And when will you go home?
-> — Че́рез пол го́да. В ма́е. || In half a year. In May.
+> — Че́рез пять ме́сяцев. В ма́е. || In five months. In May.
 > — Во вре́мя ле́тних кани́кул приезжа́йте опя́ть! || Come again during the summer holidays!
 
 ## What to notice
 
-How long something lasts goes into the accusative with no preposition: два го́да, всю неде́лю. Наза́д (ago) follows the time: три ме́сяца наза́д. Че́рез means "in" a time from now: че́рез пол го́да. Во вре́мя + genitive means "during": во вре́мя кани́кул. Months use в + prepositional: в ма́е.
+How long something lasts goes into the accusative with no preposition: два го́да, всю неде́лю. Наза́д (ago) follows the time: три ме́сяца наза́д. Че́рез means "in" a time from now: че́рез пять ме́сяцев. Во вре́мя + genitive means "during": во вре́мя кани́кул. Months use в + prepositional: в ма́е.
 
 ## 1. How long: accusative with no preposition
 
@@ -61,9 +61,9 @@ And a planned period afterwards uses **на** + accusative:
 | пока́ (while) | Пока́ я чита́л, он спал. While I read, he slept. |
 | пока́ не (until) | Жди, пока́ я не приду́. Wait until I come. |
 
-## 4. Within periods: в + prepositional or accusative
+## 4. Time expressions with в or на
 
-| Unit of time | Case after в | Example |
+| Unit of time | Form | Example |
 | --- | --- | --- |
 | month, year, century | prepositional | в ма́рте, в э́том году́, в двадца́том ве́ке |
 | day of the week, hour | accusative | в сре́ду, в три часа́ |

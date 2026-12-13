@@ -1,5 +1,5 @@
 # FAST 4 · Семья' (Family)
-Source: FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family".
+Selected and adapted from FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family".
 
 ## Dialogue 1: About the family
 > — Вы жена'ты? || Are you married? (to a man)
@@ -12,7 +12,7 @@ Source: FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family
 > — Да, за'мужем. / Нет, не за'мужем. || Yes, I'm married. / No, I'm not married.
 > — У вас есть де'ти? || Do you have any children?
 > — У меня' оди'н сын. || I have one son.
-Note: a man is жена'т ("has a wife"); a woman is за'мужем ("behind a husband"). Asking a couple: вы жена'ты?
+Note: For “married” use жена'т for a man and за'мужем for a woman. Asking a couple: вы жена'ты?
 
 ## Dialogue 2: A big family or a small one?
 > — Скажи'те, пожа'луйста, у вас семья' больша'я и'ли ма'ленькая? || Tell me, please, is your family large or small?
@@ -45,10 +45,10 @@ Note: a man is жена'т ("has a wife"); a woman is за'мужем ("behind a
 Model: Э'то Петро'вы: оте'ц, мать, дочь, сын. || These are the Petrovs: father, mother, daughter, son.
 ?? The Ivanovs: father, mother, daughter || Э'то Ивано'вы: оте'ц, мать, дочь.
 ?? The Novikovs: mother and son || Э'то Но'виковы: мать и сын.
-Note: a family name in the plural ends in -ы: Петро'в → Петро'вы, Соловьёв → Соловьёвы.
+Note: family names in -ов or -ев form the plural with -ы. Compare Петро'в → Петро'вы, Соловьёв → Соловьёвы.
 
 ## Drill: read the relationship from the names (Упражне'ние 5)
-The patronymic gives it away: the middle name is the father's first name.
+A patronymic is formed from a parent’s given name, usually the father’s. Use it and the surname as clues to suggest a possible relationship. Names alone cannot prove one.
 ?? Влади'мир Петро'вич Ивано'в и Пётр Никола'евич Ивано'в || сын и оте'ц (Vladimir is Pyotr's son)
 ?? Васи'лий Никола'евич Алексе'ев и Валенти'н Никола'евич Алексе'ев || бра'тья (same father)
 ?? Мари'я Влади'мировна Каза'нцева и Михаи'л Влади'мирович Каза'нцев || сестра' и брат (same father)

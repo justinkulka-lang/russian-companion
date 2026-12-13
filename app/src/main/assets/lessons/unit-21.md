@@ -1,6 +1,6 @@
 # свой, себя́, and joining clauses
 
-This lesson covers the reflexive possessive свой ("one's own"), the reflexive pronoun себя́ ("oneself"), and conjunctions of purpose, condition, cause and concession.
+This lesson covers the reflexive possessive свой ("one's own"), the reflexive pronoun себя́ ("oneself"), and ways to express purpose, condition, cause, result and concession.
 
 ## Story: Whose bag is it?
 
@@ -62,16 +62,16 @@ Useful phrases: как ты себя́ чу́вствуешь? (how do you feel?
 
 -ся often means the same, but себя́ is used for emphasis or when the verb has no -ся form: Он мо́ется (he washes) / Он мо́ет себя́, а не соба́ку (he washes himself, not the dog).
 
-## 3. Conjunctions
+## 3. Connecting clauses
 
-| Meaning | Conjunction | Example |
+| Meaning | Connector | Example |
 | --- | --- | --- |
 | purpose | что́бы + infinitive (same subject) | Я пришёл, что́бы помо́чь. I came to help. |
 | purpose | что́бы + past (different subject) | Я пришёл, что́бы ты не скуча́л. I came so that you wouldn't be bored. |
 | condition | е́сли | Е́сли хо́чешь, пойдём. If you want, let's go. |
 | cause | потому́ что | Я до́ма, потому́ что бо́лен. I'm home because I'm ill. |
 | cause | так как (often first) | Так как шёл дождь, мы оста́лись до́ма. Since it was raining, we stayed in. |
-| result | поэ́тому | Шёл дождь, поэ́тому мы оста́лись до́ма. |
+| result | поэ́тому (adverb) | Шёл дождь, поэ́тому мы оста́лись до́ма. |
 | concession | хотя́ | Хотя́ бы́ло хо́лодно, мы гуля́ли. Although it was cold, we went for a walk. |
 
 With a different explicit subject, что́бы usually takes the past-shaped verb form. This form can refer to a future action: Скажи́ ему́, что́бы он позвони́л. Tell him to call.

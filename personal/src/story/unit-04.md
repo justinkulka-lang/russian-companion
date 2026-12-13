@@ -12,7 +12,7 @@ The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: 
 
 ## What to notice
 
-рабо'тать gives я рабо'таю, вы рабо'таете: these are e-endings (first conjugation). говори'ть gives я говорю', вы говори'те: и-endings (second conjugation). Спать is irregular: он спит.
+рабо'тать gives я рабо'таю, вы рабо'таете: these are e-endings (first conjugation). говори'ть gives я говорю', вы говори'те: и-endings (second conjugation). Спать takes second-conjugation endings despite its -ать. Compare он спит and они' спят.
 
 @@BOTTOM@@
 ## Say it aloud
@@ -24,7 +24,7 @@ The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: 
 
 ## Build it
 
-?? I work in Moscow. || Я рабо'таю в Москве'.
+?? I work in Yaroslavl. || Я рабо'таю в Яросла'вле.
 ?? Do you (вы) speak Russian? || Вы говори'те по-ру'сски?
 ?? He understands. || Он понима'ет.
 ?? They speak English. || Они' говоря'т по-англи'йски.

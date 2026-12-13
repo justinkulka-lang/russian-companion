@@ -1,5 +1,5 @@
 # FAST 9 · Тра'нспорт (Getting around)
-Source: FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
+Selected and adapted from FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
 
 ## Road signs
 Предупрежда'ющие зна'ки || warning signs
@@ -43,7 +43,7 @@ Source: FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transp
 пост ГАИ' || traffic police post
 
 ## Dialogue 1: How do I get to...?
-> — Скажи'те, пожа'луйста, как дое'хать до америка'нского посо'льства? || Could you tell me how to get to the American Embassy?
+> — Скажи'те, пожа'луйста, как дое'хать до америка'нского посо'льства? || Could you tell me how to get to the American Embassy by public transport?
 > — Вы хоти'те е'хать на метро'? || Do you want to take the metro?
 > — Да, коне'чно. || Yes, of course.
 > — Вам ну'жно дое'хать до ста'нции «Краснопре'сненская». Э'то тре'тья ста'нция. Отту'да вы мо'жете дойти' пешко'м до посо'льства. || Ride to Krasnopresnenskaya station. It's the third stop. From there you can walk to the embassy.
@@ -174,7 +174,7 @@ Note: on a crowded train, Вы сейча'с выхо'дите? is how you ask p
 Перехо'д в це'нтре за'ла. || In the middle of the hall.
 
 ## Dialogue 5: How do I walk to the embassy?
-> — Прости'те, как дойти' до америка'нского посо'льства? || Excuse me, how do I get to the American Embassy?
+> — Прости'те, как дойти' до америка'нского посо'льства? || Excuse me, how do I walk to the American Embassy?
 > — Э'то о'чень про'сто. Вам на'до вы'йти из метро' на Нови'нский бульва'р и пройти' два кварта'ла. || It's very simple. Go out of the metro onto Novinsky Boulevard and walk two blocks.
 > — В каку'ю сто'рону? || Which way?
 > — Напра'во. Вы уви'дите большо'е жёлтое зда'ние с америка'нским фла'гом. Э'то и есть посо'льство. || To the right. You'll see a big yellow building with an American flag. That's the embassy.
@@ -182,7 +182,7 @@ Note: on a crowded train, Вы сейча'с выхо'дите? is how you ask p
 > — Не' за что. || Don't mention it.
 
 ## Variant: the Canadian embassy
-> — Вы не ска'жете, как дойти' до кана'дского посо'льства? || Could you tell me how to get to the Canadian Embassy?
+> — Вы не ска'жете, как дойти' до кана'дского посо'льства? || Could you tell me how to walk to the Canadian Embassy?
 > — Вам ну'жно пройти' три кварта'ла, пото'м поверну'ть напра'во. Там бу'дет кана'дское посо'льство. || Go three blocks, then turn right. The Canadian Embassy will be there.
 > — Зна'чит, пря'мо, а пото'м нале'во? || So straight, and then left?
 > — Нет, нет! Пря'мо, а пото'м напра'во. || No, no! Straight, then right.
@@ -300,7 +300,7 @@ Note: on a crowded train, Вы сейча'с выхо'дите? is how you ask p
 ?? Where is this bus going? || Куда' идёт э'тот авто'бус?
 
 ## Riding the bus
-On the bus you buy a кни'жечка (booklet of tickets) from the води'тель (driver), who sells them only at stops. Validate a тало'н (ticket) in the компо'стер (punch) or risk a штраф (fine). If you can't reach the punch, pass your ticket along: Переда'йте, пожа'луйста.
+In this older course scenario, you buy a кни'жечка (booklet of tickets) from the води'тель (driver), who sells them only at stops. Validate a тало'н (ticket) in the компо'стер (punch) or risk a штраф (fine). If you can't reach the punch, pass your ticket along: Переда'йте, пожа'луйста.
 
 ## Dialogue 7: Buying tickets
 > — Прости'те, у вас есть кни'жечки? || Excuse me, do you have ticket booklets?
@@ -358,7 +358,7 @@ On the bus you buy a кни'жечка (booklet of tickets) from the води'т
 Note: Го'рький is now Ни'жний Но'вгород; Кали'нин is now Тверь.
 
 ## Verbs of motion: "going" on foot
-Russian has three verbs for simply "going": ходи'ть, идти', пойти'.
+Here are three ways to talk about going on foot. ходи'ть, идти', пойти'.
 ### ходи'ть: round trips, habits, no single direction
 Де'ти хо'дят в шко'лу. || The children go to school (regularly).
 Де'ти хо'дят по па'рку. || The children are walking around the park.

@@ -4,7 +4,7 @@ This lesson covers the two ways to talk about the future, what verb aspect is, t
 
 ## Story: Plans for the weekend
 
-Kolya wants Max to help him with his English homework. Listen for two kinds of future: бу́ду + infinitive (I will be doing) and one-word perfective forms (I will get it done). Listen also for the dative: who something is given or said to.
+Max and Kolya now use ты with each other. Kolya wants Max to help him with his English homework. Listen for two kinds of future: бу́ду + infinitive (I will be doing) and one-word perfective forms (I will get it done). Listen also for the dative: who something is given or said to.
 
 > — Макс, что ты бу́дешь де́лать в суббо́ту? || Max, what will you be doing on Saturday?
 > — Бу́ду рабо́тать у́тром. А что? || I'll be working in the morning. Why?
@@ -30,7 +30,7 @@ Many verbs have an imperfective and a perfective partner for the same basic acti
 | де́лать — be doing | сде́лать — do, get done |
 | звони́ть — be calling | позвони́ть — make a call |
 
-Many perfectives add a prefix (про-, на-, с-, по-). Others change the suffix: реша́ть / реши́ть (decide), покупа́ть / купи́ть (buy), дава́ть / дать (give).
+Many perfectives add a prefix (про-, на-, с-, по-). Some pairs differ in their suffixes, as in реша́ть / реши́ть (decide). Learn less predictable pairs as wholes, including покупа́ть / купи́ть (buy) and дава́ть / дать (give).
 
 ## 2. Two futures
 

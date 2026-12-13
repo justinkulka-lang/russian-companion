@@ -7,7 +7,7 @@ This lesson covers three things: how to ask questions, how to say where somethin
 Max needs a pharmacy, a bank and the post office. He asks Nina Petrovna. Look for where-words and for nouns ending in -е after в and на.
 
 > — Ни́на Петро́вна, где здесь апте́ка? || Nina Petrovna, where's a pharmacy around here?
-> — Апте́ка на у́лице Сове́тской. || The pharmacy is on Sovetskaya Street.
+> — Апте́ка на Сове́тской у́лице. || The pharmacy is on Sovetskaya Street.
 > — А банк? || And a bank?
 > — Банк в це́нтре, в большо́м до́ме. || The bank is in the centre, in a big building.
 > — А куда́ вы идёте сейча́с? || And where are you going now?
@@ -81,12 +81,13 @@ Most nouns simply replace their last vowel with **-е**, or add **-е** after a 
 | мо́ре (sea) | на мо́ре | -е stays -е |
 | музе́й (museum) | в музе́е | -й becomes -е |
 
-Three groups end in **-и** instead:
+Several groups end in -и instead. Here are four common ones.
 
 | Group | Nominative | Prepositional |
 | --- | --- | --- |
 | feminine nouns ending in -ь | пло́щадь (square) | на пло́щади |
 | nouns ending in -ия | Росси́я | в Росси́и |
+| nouns ending in -ий | санато́рий (health resort) | в санато́рии |
 | nouns ending in -ие | зда́ние (building) | в зда́нии |
 
 ### в or на?
@@ -154,7 +155,7 @@ Many borrowed inanimate nouns are **neuter**. **Ко́фе** is conventionally m
 
 ## Quick self-test
 
-Cover the right column and answer.
+Try each question before you reveal the answer.
 
 | Question | Answer |
 | --- | --- |

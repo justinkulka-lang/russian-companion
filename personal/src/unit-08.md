@@ -35,7 +35,7 @@ Learn the plural stress with the word: стол → столы', окно' → �
 
 ## 2. Plurals ending in stressed -а'
 
-Some masculine nouns take **-а'** (always stressed) instead of -ы:
+Some masculine nouns take stressed -а' or -я' instead of -ы or -и:
 
 | Singular | Plural |
 | --- | --- |
@@ -85,7 +85,7 @@ In the plural there is **one ending for all genders**:
 
 Use **есть** when the point is **whether** something exists. Leave it out when you are describing a thing you already know exists: У него' но'вая маши'на. He has a new car (the point is that it is new, not that a car exists).
 
-To say something **does not** exist you need the genitive case, which is Unit 9 and 10: Здесь нет по'чты.
+To say something **does not** exist you need the genitive case, covered in Units 9 and 10: Здесь нет по'чты.
 
 ## 6. Shopping phrases
 

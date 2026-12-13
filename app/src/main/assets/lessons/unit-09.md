@@ -15,7 +15,7 @@ At the cheese stall Max has to deal with numbers. After a number, the noun chang
 
 ## What to notice
 
-After 2, 3, 4 the noun is genitive singular: три я́блока, два рубля́. After 5 and above it is genitive plural: пятьсо́т рубле́й. After 1 it stays nominative: оди́н рубль. Ско́лько and quantity words also take the genitive: мно́го сы́ра.
+When quoting prices, use the last two digits first. Numbers ending in 11–14 take the genitive plural. Otherwise a final 1 takes the nominative singular (оди́н рубль), 2–4 take the genitive singular (два рубля́, три я́блока), and 0 or 5–9 take the genitive plural (пятьсо́т рубле́й). Ско́лько and quantity words also take the genitive: мно́го сы́ра.
 
 ## 1. Numbers 0–20
 
@@ -100,7 +100,7 @@ Irregular ones you need now: челове́к → **люде́й** (but 5 чел
 
 ## 5. The noun after a number
 
-Use these forms when the counted phrase is a subject or an inanimate direct object. Unit 22 covers counting in other cases.
+Use these forms when the counted phrase is a subject. With an inanimate direct object the forms shown here usually stay the same, but a final одна́ takes the accusative with its noun, as in Я купи́л одну́ кни́гу. Unit 22 covers counting in other cases.
 
 | The number ends in | Noun form | Example |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Check the last two digits first for 11–14. Otherwise use the last digit: 21 р
 
 ### Money
 
-| | 1 | 2–4 | 5+ |
+| | 1 | 2–4 | 5–9 |
 | --- | --- | --- | --- |
 | рубль (rouble) | рубль | рубля́ | рубле́й |
 | копе́йка (kopeck) | копе́йка | копе́йки | копе́ек |

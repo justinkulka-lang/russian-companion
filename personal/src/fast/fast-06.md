@@ -1,5 +1,5 @@
 # FAST 6 · Где вы живёте? (Where do you live?)
-Source: FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where do you live".
+Selected and adapted from FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where do you live".
 
 ## Dialogue 1: A new apartment
 > — Ли'нда, я перее'хал на но'вую кварти'ру. || Linda, I moved to a new apartment.
@@ -30,7 +30,7 @@ Source: FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where 
 > — Я жил в Нью-Йо'рке. || I lived in New York.
 > — Вы жи'ли в до'ме и'ли в кварти'ре? || Did you live in a house or an apartment?
 > — Я жил в кварти'ре. || I lived in an apartment.
-Note: the past tense agrees with the speaker: a man says я жил, перее'хал; a woman says я жила', перее'хала.
+Note: when the subject is я, the past tense agrees with the speaker’s gender. A man says я жил, перее'хал; a woman says я жила', перее'хала.
 
 ## Drill: choose the answer (Упражне'ние 1)
 ?? Где ва'ша но'вая кварти'ра? || Недалеко' от ста'нции метро' «Проспе'кт Ми'ра».
@@ -144,7 +144,7 @@ Model: Э'то мой знако'мый Ива'н. Он живёт в Москв
 Я бу'ду рабо'тать. || I will work / will be working / am going to work.
 
 ## Past tense
-Drop -ть from the infinitive and add -л, -ла, -ло, -ли to match the subject's gender or number.
+For many regular verbs, drop -ть from the infinitive and add -л, -ла, -ло, -ли to match the subject's gender or number.
 я, ты, он рабо'тал || I, you, he worked (male speaker)
 я, ты, она' рабо'тала || I, you, she worked (female speaker)
 оно' рабо'тало || it worked

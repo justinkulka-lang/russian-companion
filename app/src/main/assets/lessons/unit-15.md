@@ -4,7 +4,7 @@ This lesson covers how to give commands and make requests, how aspect changes th
 
 ## Story: At the doctor's
 
-Max has caught a cold. Anna takes him to the doctor. Listen to the commands: the doctor tells Max what to do, and Anna asks him politely.
+Max has caught a cold. Anna takes him to the doctor. Listen to the commands: the doctor tells Max what to do, and Anna gives him some friendly advice.
 
 > — Сади́тесь, пожа́луйста. Что у вас боли́т? || Sit down, please. What hurts?
 > — У меня́ боли́т го́рло и голова́. || My throat and head hurt.
@@ -59,7 +59,7 @@ In these reflexive imperatives, use **-ся** after a consonant sound and **-с�
 | Позвони́те мне за́втра. Call me tomorrow. | Звони́те в любо́е вре́мя. Call any time. |
 | Закро́йте окно́. Close the window. | Входи́те! Come in! |
 
-A **negative** command almost always uses the **imperfective**:
+Use the imperfective for a straightforward prohibition.
 
 - Не звони́те мне. Don't call me.
 - Не закрыва́йте окно́. Don't close the window.

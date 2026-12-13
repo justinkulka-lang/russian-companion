@@ -1,10 +1,10 @@
-# Aspect in the past, reported speech, and aspect after infinitives
+# Aspect in the past, reported speech, and the aspect of infinitives
 
 This lesson covers how to choose between imperfective and perfective in the past, how Russian reports what someone said, and which aspect to use after verbs like "begin" and "want".
 
 ## Story: Did you read it?
 
-Max borrowed a book from Anna. Now she asks about it. Listen to the choice between imperfective past (an activity) and perfective past (a finished result).
+Max borrowed a book from Anna. In the first line, кото́рую я тебе́ дала́ means “that I gave you” (Unit 18). Now she asks about it. Listen to the choice between imperfective past (an activity) and perfective past (a finished result).
 
 > — Макс, ты чита́л кни́гу, кото́рую я тебе́ дала́? || Max, have you been reading the book I gave you?
 > — Чита́л, но ещё не прочита́л. Она́ дли́нная! || I've been reading it, but I haven't finished it yet. It's long!
@@ -15,7 +15,7 @@ Max borrowed a book from Anna. Now she asks about it. Listen to the choice betwe
 
 ## What to notice
 
-Чита́л says the activity happened. Прочита́л says it reached the end. Написа́л and отпра́вил are perfective because each action was done once and completed. In reported speech Russian keeps the original tense: Ко́ля сказа́л, что ты хо́чешь (Kolya said you want). After когда́ about the future, Russian uses the future tense: когда́ я зако́нчу.
+Чита́л says the activity happened. Прочита́л says it reached the end. Написа́л and отпра́вил are perfective here because the speaker presents each action as a completed whole. Even a single action can be described with the imperfective when the result is beside the point. In reported speech Russian keeps the original tense: Ко́ля сказа́л, что ты хо́чешь (Kolya said you want). After когда́ about the future, Russian uses the future tense: когда́ я зако́нчу.
 
 ## 1. Choosing aspect in the past
 
@@ -23,17 +23,17 @@ Ask: **am I talking about a single completed result, or about the activity itsel
 
 | Use the imperfective when… | Use the perfective when… |
 | --- | --- |
-| the action was in progress: Я чита́л, когда́ он позвони́л. | the action was completed once: Я прочита́л кни́гу. |
+| the action was in progress: Я чита́л, когда́ он позвони́л. | you present an action as a completed whole: Я прочита́л кни́гу. |
 | the action was repeated or habitual: Ка́ждый день я чита́л газе́ту. | there is a result that matters now: Я написа́л письмо́ (it's ready). |
 | you just name the activity, not the result: Вчера́ я чита́л. | actions follow one another: Он встал, оде́лся и ушёл. |
 | you ask whether it happened at all: Вы чита́ли э́ту кни́гу? | |
-| the duration is stated: Я два часа́ чита́л. | |
+| you focus on time spent on the activity: Я два часа́ чита́л. | |
 
 ### Two actions together
 
 - **Two imperfectives** can describe simultaneous activities: Я чита́л, а он писа́л. I was reading and he was writing.
-- **Both perfective**: one after the other. Я прочита́л письмо́ и написа́л отве́т. I read the letter, then wrote a reply.
-- **Imperfective + perfective**: one action interrupted another. Когда́ я чита́л, он позвони́л.
+- Two perfectives often express a sequence. Я прочита́л письмо́ и написа́л отве́т. I read the letter, then wrote a reply.
+- A perfective can describe an event during an ongoing activity. Когда́ я чита́л, он позвони́л.
 
 ### Signal words
 
@@ -43,7 +43,7 @@ Ask: **am I talking about a single completed result, or about the activity itsel
 
 ## 2. Reported speech
 
-Russian does not require the automatic tense backshift found in English. Keep the speaker's time perspective in simple reports such as these.
+Russian does not require the tense shift often used in English. Keep the speaker's time perspective in simple reports such as these.
 
 | Direct speech | Reported speech |
 | --- | --- |
@@ -66,7 +66,7 @@ A question with a question word just keeps it: Он спроси́л, где я 
 
 «Позвони́ мне!» → Он сказа́л, что́бы я позвони́л ему́. He told me to call him.
 
-## 3. Aspect after infinitive verbs
+## 3. Choosing the aspect of a following infinitive
 
 Some verbs are followed **only by an imperfective** infinitive. They describe the course of an activity:
 
@@ -121,4 +121,4 @@ After когда́ (when) and е́сли (if) about the future, Russian uses the
 | "He said he lived in Moscow." | Он сказа́л, что живёт в Москве́. |
 | "She asked whether I knew Ivan." | Она́ спроси́ла, зна́ю ли я Ива́на. |
 | Which aspect after нача́ть? | imperfective |
-| "When I finish, I'll call." | Когда́ я ко́нчу, я позвоню́. |
+| "When I finish, I'll call." | Когда́ я зако́нчу, я позвоню́. |

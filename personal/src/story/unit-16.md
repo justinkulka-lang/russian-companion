@@ -12,7 +12,7 @@ Over dinner Nina Petrovna asks Kolya what he wants to be. Listen to the instrume
 
 ## What to notice
 
-After быть, рабо'тать and стать a profession goes into the instrumental: быть инжене'ром, быть врачо'м. С (with) takes the instrumental: с хле'бом, с хоро'шими людьми'. Some verbs always take it: интересова'ться те'хникой. Masculine and neuter nouns end in -ом or -ем, feminine nouns in -ой or -ей, plurals in -ами or -ями.
+After быть, рабо'тать and стать a profession goes into the instrumental: быть инжене'ром, быть врачо'м. С (with) takes the instrumental: с хле'бом, с хоро'шими людьми'. Some verbs always take it: интересова'ться те'хникой. Common singular endings include -ом, -ем and -ём for masculine and neuter nouns, -ой or -ей for nouns in -а or -я, and -ью for feminine nouns in -ь. Most plurals end in -ами or -ями. Notice the special form людьми'.
 
 @@BOTTOM@@
 ## Say it aloud
@@ -24,8 +24,8 @@ After быть, рабо'тать and стать a profession goes into the inst
 
 ## Build it
 
-?? with my brother || с бра'том
-?? with my sister || с сестро'й
+?? with a brother || с бра'том
+?? with a sister || с сестро'й
 ?? with friends || с друзья'ми
 ?? He wants to be a doctor. || Он хо'чет быть врачо'м.
 ?? tea with lemon || чай с лимо'ном

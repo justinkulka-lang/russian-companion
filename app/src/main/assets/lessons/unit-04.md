@@ -16,7 +16,7 @@ The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: 
 
 ## What to notice
 
-рабо́тать gives я рабо́таю, вы рабо́таете: these are e-endings (first conjugation). говори́ть gives я говорю́, вы говори́те: и-endings (second conjugation). Спать is irregular: он спит.
+рабо́тать gives я рабо́таю, вы рабо́таете: these are e-endings (first conjugation). говори́ть gives я говорю́, вы говори́те: и-endings (second conjugation). Спать takes second-conjugation endings despite its -ать. Compare он спит and они́ спят.
 
 ## 1. Personal pronouns
 
@@ -130,7 +130,7 @@ It is also the form after "this is": Э́то **кни́га**. In later lessons
 
 ## Build it
 
-?? I work in Moscow. || Я рабо́таю в Москве́.
+?? I work in Yaroslavl. || Я рабо́таю в Яросла́вле.
 ?? Do you (вы) speak Russian? || Вы говори́те по-ру́сски?
 ?? He understands. || Он понима́ет.
 ?? They speak English. || Они́ говоря́т по-англи́йски.
