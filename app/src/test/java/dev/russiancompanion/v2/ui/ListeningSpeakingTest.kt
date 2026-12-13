@@ -13,8 +13,8 @@ class ListeningSpeakingTest {
 
     @Test fun everyListeningClipHasAudioAQuestionAndAGapInItsTranscript() {
         val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
-        assertEquals(18, clips.size)
-        assertEquals(15, clips.count { !it.held })
+        assertEquals(33, clips.size)
+        assertEquals(28, clips.count { !it.held })
         assertEquals(clips.size, clips.map { it.id }.toSet().size)
         clips.forEach { clip ->
             assertTrue(clip.id, File(assets, clip.path).isFile)

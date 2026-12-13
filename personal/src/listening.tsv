@@ -23,3 +23,14 @@ f08-a	8	Dialogue 1: Is this table free?	fast-08-01.ogg	117.20	133.00	What does t
 f08-b	8	Variant	fast-08-01.ogg	171.60	185.60	What does the customer ask for first?	A free table	The bill|Coffee and ice cream|A double room	свобо'дный	0
 f08-c	8	Dialogue 2: Ordering lunch	fast-08-03.ogg	80.20	129.00	Why does the customer have red caviar?	There is no black caviar	It is cheaper|The waiter recommends it|The customer prefers it	борщ	0
 f08-d	8	Dialogue 3: The check, please	fast-08-05.ogg	43.20	65.60	How do they want to pay?	Together	Separately|By card|Tomorrow	чек	0
+f09-a	9	Dialogue 1: How do I get to...?	fast-09-01.ogg	46.00	71.30	Which station should he ride to?	Krasnopresnenskaya, the third stop	Begovaya, the next stop|Kropotkinskaya, the second stop|Novinsky Boulevard, the fifth stop	тре'тья	0
+f09-b	9	Dialogue 2: What's the next station?	fast-09-03.ogg	86.00	110.20	What has happened?	He has passed his station	He is on the wrong bus|The metro is closed|He has lost his ticket	обра'тную	0
+f09-c	9	Dialogue 3: Are you getting off?	fast-09-03.ogg	177.80	193.80	Is the man getting off at this station?	No	Yes|At the next stop|He does not know	выхожу'	0
+f09-g	9	Dialogue 4: Where's the transfer?	fast-09-03.ogg	297.20	313.50	Where is the transfer to the Ring line?	To the right	To the left|Straight ahead|Upstairs	вы'ход	0
+f09-d	9	Dialogue 5: How do I walk to the embassy?	fast-09-04.ogg	94.10	126.40	What will he see at the embassy?	A big yellow building with an American flag	A small white building|A red building by the river|A tall glass tower	жёлтое	0
+f09-e	9	Dialogue 6: At the bus stop	fast-09-05.ogg	253.40	272.95	Which bus goes to the Bolshoi Theatre?	Number 122	Number 102|Number 12|Number 222	теа'тр	0
+f09-f	9	Dialogue 7: Buying tickets	fast-09-06.ogg	83.60	98.30	How much does a ticket booklet cost?	Six thousand	Six hundred|Sixteen thousand|Sixty thousand	одну'	1
+f10-a	10	Dialogue 1: I'm going on a business trip	fast-10-01.ogg	16.60	80.60	How many nights does he book?	Three	One|Two|Five	вто'рник	0
+f10-b	10	Dialogue 3: The floor attendant	fast-10-04.ogg	93.90	112.10	Which way is room 503?	To the right	To the left|Straight ahead|Upstairs	сто'рону	0
+f10-c	10	Dialogue 4: The maid	fast-10-04.ogg	159.60	185.40	What is missing from the room?	Toilet paper	Towels|Soap|The key	бума'ги	0
+f10-d	10	Dialogue 5: Asking the floor attendant for tea	fast-10-07.ogg	80.30	114.40	How does he want his tea?	Without sugar, with biscuits	With sugar and biscuits|With sugar, no biscuits|With lemon	са'хара	1
