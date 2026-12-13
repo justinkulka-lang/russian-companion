@@ -1,0 +1,1524 @@
+words.tsv line	id	display	original gloss	original unit	independent first candidate	first evidence or pack id	token	literal unit	revised unit	classification	context	revised gloss
+2	p-ex-u3-дом	дом	house	1	1	personal/src/unit-01.md:35	дом	1	1	same unit		
+3	p-ex-u3-брат	брат	brother	1	1	personal/src/unit-01.md:33	брат	1	1	same unit		
+4	p-ex-u3-книга	кни́га	book	1	1	personal/src/unit-01.md:82	книга	1	1	same unit		
+5	p-ex-u3-молоко	молоко́	milk	1	1	personal/src/unit-01.md:84	молоко	1	1	same unit		
+6	p-ex-u3-дядя	дя́дя	uncle	1	1	personal/src/unit-01.md:65	дядя	1	1	same unit		
+7	p-ex-u3-phrase-спасибо	спаси́бо	thank you	1	1	personal/src/unit-01.md:103	спасибо	1	1	same unit		
+8	p-ex-u3-phrase-пожалуйста	пожа́луйста	please; you're welcome	1	1	personal/src/unit-01.md:104	пожалуйста	1	1	same unit		
+9	p-ex-u3-phrase-да	да	yes	1	1	personal/src/unit-01.md:65	да	1	1	same unit		
+10	p-ex-u3-phrase-нет	нет	no	1	1	personal/src/unit-01.md:22	нет	1	1	same unit		
+11	p-ex-u3-phrase-это	э́то	this; this is	1	1	personal/src/unit-01.md:48	это	1	1	same unit		
+12	p-ex-u4-я	я	I	1	1	personal/src/unit-01.md:50	я	1	1	same unit		
+13	p-ex-u4-мы	мы	we	1	1	personal/src/unit-01.md:11	мы	1	1	same unit		
+14	p-ex-u4-он	он	he	1	1	personal/src/unit-01.md:12	он	1	1	same unit		
+15	p-ex-u5-indecl-такси	такси́	taxi	1	1	personal/src/story/unit-01.md:7	такси	1	1	same unit		
+16	p-ex-u5-indecl-метро	метро́	metro	1	1	personal/src/story/unit-01.md:5	метро	1	1	same unit		
+17	p-ex-u5-indecl-кафе	кафе́	café	1	1	personal/src/story/unit-01.md:8	кафе	1	1	same unit		
+18	p-ex-or-u6-possessive-4	мо́й	my	1	1	personal/src/unit-01.md:39	мой	1	1	same unit		
+19	p-ex-or-u6-feminine-2	ма́ма	mom	1	1	personal/src/unit-01.md:9	мама	1	1	same unit		
+20	p-ex-or-u10-preposition-10	у	at, by; at someone's place	1	1	personal/src/unit-01.md:26	у	1	1	same unit		
+21	p-ex-u30-letter-names-0	а	and, but (contrast)	1	1	personal/src/unit-01.md:9	а	1	1	same unit		
+22	p-ex-u30-native-name-v	в	in, at, into	1	1	personal/src/unit-01.md:21	в	1	1	same unit		
+23	p-ex-u2-pair-лук	лук	onion	1	1	personal/src/unit-01.md:40	лук	1	1	same unit		
+24	p-ex-u2-pair-кот	кот	cat	1	1	personal/src/unit-01.md:10	кот	1	1	same unit		
+25	x-москва	Москва́	Moscow	1	1	personal/src/story/unit-01.md:25	москва	1	1	same unit		
+26	x-россия	Росси́я	Russia	1	1	personal/src/story/unit-01.md:25	россия	1	1	same unit		
+27	x-почта	по́чта	post office	1	1	personal/src/story/unit-01.md:34	почта	1	1	same unit		
+28	x-музей	музе́й	museum	1	1	personal/src/unit-01.md:78	музей	1	1	same unit		
+29	x-театр	теа́тр	theatre	1	1	personal/src/story/unit-01.md:12	театр	1	1	same unit		
+30	x-касса	ка́сса	ticket office, till	1	1	personal/src/story/unit-01.md:6	касса	1	1	same unit		
+31	x-ресторан	рестора́н	restaurant	1	1	personal/src/story/unit-01.md:9	ресторан	1	1	same unit		
+32	x-аптека	апте́ка	pharmacy	1	1	personal/src/story/unit-01.md:35	аптека	1	1	same unit		
+33	x-вокзал	вокза́л	railway station	1	1	personal/src/story/unit-01.md:37	вокзал	1	1	same unit		
+34	x-сок	сок	juice	1	1	personal/src/unit-01.md:25	сок	1	1	same unit		
+35	x-вход	вход	entrance	1	1	personal/src/story/unit-01.md:11	вход	1	1	same unit		
+36	x-лампа	ла́мпа	lamp	1	1	personal/src/story/unit-01.md:24	лампа	1	1	same unit		
+37	x-подъезд	подъе́зд	entrance (of a building)	1	1	personal/src/unit-01.md:72	подъезд	1	1	same unit		
+38	x-юг	юг	south	1	1	personal/src/unit-01.md:49	юг	1	1	same unit		
+39	x-суп	суп	soup	1	1	personal/src/story/unit-01.md:32	суп	1	1	same unit		
+40	f-rus-055bec5e	и	and	1	1	personal/src/unit-01.md:38	и	1	1	same unit		
+41	f-rus-43455517	с	with, from, since	1	1	personal/src/unit-01.md:25	с	1	1	same unit		
+42	f-rus-ec38496b	о	about, of, on	1	1	personal/src/unit-01.md:12	о	1	1	same unit		
+43	f-rus-eb558d72	к	to, toward	1	1	personal/src/unit-01.md:10	к	1	1	same unit		
+44	f-rus-14fc9397	ещё	still, yet, more	1	4	personal/src/story/unit-04.md:8	ещё	4	4	early		
+45	f-rus-afca355a	тако́й	such, so, that sort of	1					1	no independent hit		
+46	f-rus-503b1741	год	year	1	1	personal/src/unit-01.md:34	год	1	1	same unit		
+47	f-rus-eae3b602	день	day	1	1	personal/src/unit-01.md:71	день	1	1	same unit		
+48	f-rus-14ea60b0	найти́	find	1					1	no independent hit		
+49	f-rus-0363f0ea	там	there	1	1	personal/src/unit-01.md:13	там	1	1	same unit		
+50	f-rus-a8cf1e3f	всё	everything, all	1	2	personal/src/unit-02.md:52	всё	2	2	early		
+51	f-rus-bbfa9a29	вот	here is, there is	1	1	personal/src/unit-01.md:21	вот	1	1	same unit		
+52	f-rus-b5440e57	жизнь	life, existence	1					1	no independent hit		
+53	f-rus-78c98933	смочь	be able, manage (perfective)	1					1	no independent hit		
+54	f-rus-d76a151e	тепе́рь	now, nowadays	1					1	no independent hit		
+55	f-rus-ac63f21d	рука́	hand, arm, handwriting	1	28	u28-g-readings-0	руки		28	early		
+56	f-rus-d37aa8c8	собира́ться	be going to, intend to	1					1	no independent hit		
+57	f-rus-28da19a1	пробле́ма	problem	1					1	no independent hit		
+58	f-rus-ccf3c362	пыта́ться	try to	1					1	no independent hit		
+59	f-rus-be63f73e	уби́ть	kill, murder, assassinate	1	27	ex-u27-passive-2	убитый		27	context override	уби́ть — ex-u27-passive-2 убитый	
+60	f-rus-b59e839d	случи́ться	happen	1					1	no independent hit		
+61	f-rus-296f0b58	умере́ть	die, pass away	1	1	personal/src/unit-01.md:26	ум		1	same unit		die (perfective)
+62	f-rus-64e9a86f	узна́ть	find out; recognize	1					1	no independent hit		
+63	f-rus-81e622c2	наде́яться	to hope, rely	1					1	no independent hit		
+64	f-rus-3bc904c9	ко́мната	room	1	1	personal/src/unit-01.md:102	комната	1	1	same unit		
+65	f-rus-8667b2dd	мать	mother	1	1	personal/src/unit-01.md:71	мать	1	1	same unit		
+66	f-rus-15f4f420	па́па	dad	1	1	personal/src/unit-01.md:93	папа	1	1	same unit		
+67	f-rus-1f309e81	ум	mind, brains, wit	1	1	personal/src/unit-01.md:26	ум	1	1	same unit		
+68	f-rus-2ae5f98d	магази́н	shop, store	1	1	personal/src/story/unit-01.md:38	магазин	1	1	same unit		
+69	f-rus-bbe98b15	чай	tea	1	1	personal/src/unit-01.md:44	чай	1	1	same unit		
+70	f-rus-193d8c19	ка́рта	map, card	1	1	personal/src/story/unit-01.md:24	карта	1	1	same unit		
+71	f-rus-9046563d	ры́ба	fish	1	1	personal/src/unit-01.md:101	рыба	1	1	same unit		
+72	f-rus-fd7ef220	биле́т	ticket, card	1	1	personal/src/story/unit-01.md:39	билет	1	1	same unit		
+73	f-rus-62aad8f6	парк	park	1	1	personal/src/unit-01.md:41	парк	1	1	same unit		
+74	f-rus-c1ed5539	центр	center, centre	1	1	personal/src/unit-01.md:43	центр	1	1	same unit		
+75	f-rus-41de54a8	зуб	tooth	1	1	personal/src/unit-01.md:37	зуб	1	1	same unit		
+76	f-rus-a69ab20d	банк	bank	1	1	personal/src/story/unit-01.md:36	банк	1	1	same unit		
+77	f-rus-a43da73c	факт	fact, case	1	1	personal/src/unit-01.md:42	факт	1	1	same unit		
+78	f-rus-a0a35c42	нос	nose	1	1	personal/src/unit-01.md:23	нос	1	1	same unit		
+79	f-rus-ab47a26a	рот	mouth	1	1	personal/src/unit-01.md:24	рот	1	1	same unit		
+80	f-rus-9e6befcf	вы́ход	exit, way out, emergence	1	1	personal/src/story/unit-01.md:10	выход	1	1	same unit		
+81	p-ex-u3-стол	стол	table	2	2	personal/src/story/unit-02.md:7	столе	3	2	same unit		
+82	p-ex-u3-город	го́род	town	2	2	personal/src/story/unit-02.md:29	город	2	2	same unit		
+83	p-ex-u3-окно	окно́	window	2	2	personal/src/unit-02.md:28	окно	2	2	same unit		
+84	p-ex-u5-q-chto	что	what	2	2	personal/src/unit-02.md:74	что	2	2	same unit		
+85	p-ex-u6-third-0	его	his; him/it (object)	2	2	personal/src/unit-02.md:73	его	2	2	same unit		
+86	p-ex-or-u6-animacy-8	друг	friend	2	2	personal/src/unit-02.md:43	друг	2	2	same unit		
+87	p-ex-u7-adverb-1	хорошо́	well	2	2	personal/src/unit-02.md:29	хорошо	2	2	same unit		
+88	p-ex-or-u8-plural-11	дома́	houses	2	2	personal/src/story/unit-02.md:6	дома	2	3	context override	дома́ — fast-02.md:151 plural, unlike the adverb in the U2 story	
+89	p-ex-or-u11-reflexive-0	улыба́ться	smile	2	2	personal/src/unit-02.md:76	улыбается	11	2	same unit		
+90	p-ex-u12-aspect-3	сде́лать	to do	2	2	personal/src/unit-02.md:53	сделать	2	2	same unit		
+91	p-ex-u20-motion-2	нести́	carry on foot (one direction)	2	2	personal/src/unit-02.md:63	нёс	11	2	same unit		
+92	p-ex-u2-pair-замок-2	за́мок	castle	2	2	ex-u2-pair-замок-2	замок	2	2	same unit		
+93	p-ex-u2-pair-мука-2	му́ка	torment	2	2	ex-u2-pair-мука-2	мука	2	2	same unit		
+94	p-ex-u2-pair-луг	луг	meadow	2	2	ex-u2-pair-луг	луг	2	2	same unit		
+95	p-ex-u2-pair-код	код	code	2	2	ex-u2-pair-код	код	2	2	same unit		
+96	p-ex-u2-pair-плод	плод	fruit	2	2	ex-u2-pair-плод	плод	2	2	same unit		
+97	p-ex-u2-pair-плот	плот	raft	2	2	ex-u2-pair-плот	плот	2	2	same unit		
+98	x-самовар	самова́р	samovar	2	2	personal/src/fast/fast-01.md:21	самовар	2	2	same unit		
+99	x-культура	культу́ра	culture	2	2	personal/src/fast/fast-01.md:45	культура	2	2	same unit		
+100	x-торт	торт	cake	2	2	personal/src/fast/fast-01.md:18	торт	2	2	same unit		
+101	x-ванна	ва́нна	bath, bathtub	2	2	personal/src/fast/fast-01.md:26	ванна	2	2	same unit		
+102	x-политика	поли́тика	politics, policy	2	2	personal/src/fast/fast-01.md:46	политика	2	2	same unit		
+103	x-океан	океа́н	ocean	2	2	personal/src/fast/fast-01.md:24	океан	2	2	same unit		
+104	x-экономика	эконо́мика	economy	2	2	personal/src/fast/fast-01.md:46	экономика	2	2	same unit		
+105	x-спорт	спорт	sport	2	2	personal/src/fast/fast-01.md:45	спорт	2	2	same unit		
+106	x-вечер	ве́чер	evening	2	2	personal/src/story/unit-02.md:6	вечером	4	2	same unit		
+107	x-сестра	сестра́	sister	2	2	personal/src/unit-02.md:31	сестра	2	2	same unit		
+108	x-сегодня	сего́дня	today	2	2	personal/src/unit-02.md:73	сегодня	2	2	same unit		
+109	x-ложка	ло́жка	spoon	2	2	personal/src/story/unit-02.md:21	ложка	2	2	same unit		
+110	x-карандаш	каранда́ш	pencil	2	2	personal/src/unit-02.md:30	карандаш	2	2	same unit		
+111	x-язык	язы́к	language, tongue	2	2	personal/src/unit-02.md:31	язык	2	2	same unit		
+112	f-rus-80cf7d55	на	on, at, to	2	2	personal/src/story/unit-02.md:7	на	2	2	same unit		
+113	f-rus-ee717a02	раз	time (one time), once	2	2	personal/src/unit-02.md:46	раз	2	2	same unit		
+114	f-rus-4588e0ac	тут	here	2	2	personal/src/unit-02.md:20	тут	2	2	same unit		
+115	f-rus-d09b6055	за́втра	tomorrow	2	2	personal/src/story/unit-02.md:21	завтра	2	2	same unit		
+116	f-rus-b449dd61	боя́ться	be afraid, dread, fear	2					1	no independent hit		
+117	f-rus-2f61dcb0	вы́глядеть	look, appear	2					1	no independent hit		
+118	f-rus-e328dea6	па́рень	boy, guy, fellow	2					1	no independent hit		
+119	f-rus-0d30d797	ве́рить	believe, trust	2					2	no independent hit		
+120	f-rus-8349c4b0	иска́ть	look for, search, seek	2					2	no independent hit		
+121	f-rus-a292857e	вчера́	yesterday	2	2	personal/src/unit-02.md:52	вчера	2	2	same unit		
+122	f-rus-72ef6f88	поря́док	order	2					2	no independent hit		
+123	f-rus-72d68f5f	сно́ва	again	2					2	no independent hit		
+124	f-rus-77ed472a	счита́ть	count; consider, think	2					2	no independent hit		
+125	f-rus-b7330111	коне́чно	certainly, of course	2	2	personal/src/unit-02.md:75	конечно	2	2	same unit		
+126	f-rus-69d64243	вид	view, look, appearance	2					2	no independent hit		
+127	f-rus-0f33ae8d	позво́лить	allow, permit	2					2	no independent hit		allow (perfective)
+128	f-rus-aa85a0e2	до́ма	at home	2	2	personal/src/story/unit-02.md:6	дома	2	2	same unit		
+129	f-rus-e89a9161	поду́мать	think about it; think for a while	2					2	no independent hit		
+130	f-rus-1ee1a16c	произойти́	happen, occur, take place	2					2	no independent hit		
+131	f-rus-21df0d3d	пове́рить	to believe	2					2	no independent hit		
+132	f-rus-7e274244	лишь	only, just	2					2	no independent hit		
+133	f-rus-bf6ee629	почти́	almost, nearly	2					2	no independent hit		
+134	f-rus-24b48932	но́мер	number; hotel room	2	2	personal/src/fast/fast-01.md:25	номер	2	2	same unit		
+135	f-rus-c4a4772f	ве́чером	in the evening	2	2	personal/src/story/unit-02.md:6	вечером	2	2	same unit		
+136	f-rus-a86af01a	муж	husband	2	2	personal/src/story/unit-02.md:20	муж	2	2	same unit		
+137	f-rus-a3a891ed	брать	take	2	2	personal/src/unit-02.md:62	брать	2	2	same unit		
+138	f-rus-f6d9818a	моме́нт	moment, instant, feature	2	2	personal/src/fast/fast-01.md:25	момент	2	2	same unit		
+139	f-rus-b55f3ec7	курс	course; exchange rate	2	2	personal/src/fast/fast-01.md:17	курс	2	2	same unit		
+140	f-rus-0105c80c	нож	knife	2	2	personal/src/unit-02.md:45	нож	2	2	same unit		
+141	f-rus-4a180208	сад	garden	2	2	personal/src/story/unit-02.md:20	сад	2	2	same unit		
+142	f-rus-8dd7cbaf	все	everyone; all (plural)	2	30	u30-i-capstone-1	все	30	18	context override	все — unit-18.md:66 всех, distinct from всё in U2	
+143	f-rus-da4c0105	те́ма	subject, theme, topic	2	2	personal/src/fast/fast-01.md:11	тема	2	2	same unit		
+144	f-rus-d80d8af3	хлеб	bread; grain	2	2	personal/src/unit-02.md:41	хлеб	2	2	same unit		
+145	p-ex-u3-вода	вода́	water	3	3	ex-u3-вода	вода	3	3	same unit		
+146	p-ex-u3-школа	шко́ла	school	3	3	ex-u3-школа	школа	3	3	same unit		
+147	p-ex-u3-работа	рабо́та	work	3	3	ex-u3-работа	работа	3	3	same unit		
+148	p-ex-u3-письмо	письмо́	letter	3	3	personal/src/unit-03.md:15	письмо	3	3	same unit		
+149	p-ex-u3-море	мо́ре	sea	3	3	personal/src/unit-03.md:16	море	3	3	same unit		
+150	p-ex-u3-мужчина	мужчи́на	man	3	3	personal/src/unit-03.md:21	мужчина	3	3	same unit		
+151	p-ex-u3-phrase-здравствуйте	здра́вствуйте	hello	3	3	personal/src/unit-03.md:65	здравствуйте	3	3	same unit		
+152	p-ex-u3-phrase-moy-stol	мой стол	my table	3	3	ex-u3-phrase-moy-stol	мой стол	3	3	same unit		
+153	p-ex-u3-phrase-moya-sobaka	моя собака	my dog	3	3	ex-u3-phrase-moya-sobaka	моя собака	3	3	same unit		
+154	p-ex-u4-ты	ты	you	3	3	personal/src/unit-03.md:57	тебя	3	3	same unit		
+155	p-ex-u4-она	она́	she	3	3	personal/src/unit-03.md:31	она	3	3	same unit		
+156	p-ex-u4-оно	оно́	it	3	2	personal/src/unit-02.md:73	его	3	3	review alternative		
+157	p-ex-u4-они	они́	they	3	3	personal/src/fast/fast-02.md:129	они	3	3	same unit		
+158	p-ex-u5-q-kto	кто	who	3	3	personal/src/unit-03.md:55	кто	3	3	same unit		
+159	p-ex-u5-q-kak	как	how	3	1	personal/src/unit-01.md:10	к	3	3	review alternative		
+160	p-ex-u5-q-gde	где	where (at what place)	3	3	personal/src/unit-03.md:32	где	3	3	same unit		
+161	p-ex-u5-q-kakoy	како́й	which; what kind of	3	3	personal/src/fast/fast-02.md:74	какой	3	3	same unit		
+162	p-ex-u5-prep-v-moskve	я в Москве	I'm in Moscow	3	5	personal/src/story/unit-05.md:22	я в москве	5	5	early		
+163	p-ex-u5-indecl-пальто	пальто́	coat	3	3	personal/src/fast/fast-02.md:147	пальто	3	3	same unit		
+164	p-ex-or-u6-animacy-6	учи́тель	teacher	3	3	ex-u3-учитель	учитель	3	3	same unit		
+165	p-ex-u6-pronoun-0	меня	me (object or after a preposition)	3	3	personal/src/unit-03.md:56	меня	3	3	same unit		
+166	p-ex-u6-pronoun-2	тебя	you (singular object)	3	3	personal/src/unit-03.md:57	тебя	3	3	same unit		
+167	p-ex-u6-pronoun-3	вас	you (polite or plural object)	3	3	personal/src/unit-03.md:56	вас	3	3	same unit		
+168	p-ex-u6-direction-3	Оно на столе	It's on the table	3	6	ex-u6-direction-3	оно на столе	6	6	early		
+169	p-ex-or-u7-default-0	но́вый	new	3	3	personal/src/fast/fast-02.md:148	новый	3	3	same unit		
+170	p-ex-or-u7-default-4	хоро́ший	good	3	2	personal/src/unit-02.md:29	хорошо	3	3	review alternative		
+171	p-ex-u10-pronoun-9	вы	you (polite or plural)	3	3	personal/src/unit-03.md:56	вас	3	3	same unit		
+172	p-ex-u18-comparison-0	бо́льший	bigger	3	3	personal/src/fast/fast-02.md:101	большая	18	18	context override	бо́льший — ex-u18-comparison-0, not большая in FAST 2	
+173	p-ex-u20-motion-0	идти́	go on foot (one direction)	3	3	personal/src/fast/fast-02.md:162	иду	4	3	same unit		
+174	p-ex-u24-absence-0	есть	there is; eat	3	3	personal/src/unit-03.md:38	есть	3	3	same unit		
+175	p-ex-u25-name-structure-0	имя	first name	3	3	personal/src/unit-03.md:23	имя	3	3	same unit		
+176	p-ex-u25-name-structure-2	фамилия	family name	3	3	personal/src/fast/fast-02.md:147	фамилия	3	3	same unit		
+177	p-ex-u25-name-question-1	Меня́ зову́т	My name is	3	3	personal/src/unit-03.md:56	меня зовут	3	3	same unit		
+178	p-ex-u29-adjective-context-student	Студент новый	The student is new	3	4	ex-u4-nom-student	студент новый	4	4	early		
+179	p-ex-u29-adjective-context-letter	новое письмо	new letter	3	7	ex-u7-objectadj-0	новое письмо	7	7	early		
+180	p-ex-u29-adjective-context-book	новая книга	new book	3	7	personal/src/unit-07.md:21	новая книга	7	7	early		
+181	p-ex-u3-дверь	дверь	door	3	3	personal/src/unit-03.md:17	дверь	3	3	same unit		
+182	x-упражнение	упражне́ние	exercise	3	3	personal/src/fast/fast-02.md:4	упражнение	3	3	same unit		
+183	x-столица	столи́ца	capital city	3	3	personal/src/unit-03.md:46	столица	3	3	same unit		
+184	x-неделя	неде́ля	week	3	3	personal/src/unit-03.md:14	неделя	3	3	same unit		
+185	x-время	вре́мя	time	3	3	personal/src/unit-03.md:23	время	3	3	same unit		
+186	x-черный	чёрный	black	3	3	personal/src/fast/fast-02.md:23	чёрное	9	3	same unit		
+187	x-русский	ру́сский	Russian	3	3	personal/src/fast/fast-02.md:117	русские	3	3	same unit		
+188	x-америка	Аме́рика	America	3	3	personal/src/fast/fast-02.md:158	америке		3	same unit		
+189	x-белый	бе́лый	white	3	3	personal/src/fast/fast-02.md:166	белый	3	3	same unit		
+190	x-извините	извини́те	excuse me, sorry	3	3	personal/src/unit-03.md:71	извините	3	3	same unit		
+191	x-ручка	ру́чка	pen	3	3	personal/src/fast/fast-02.md:164	ручка	3	3	same unit		
+192	x-студентка	студе́нтка	student (woman)	3	3	personal/src/fast/fast-02.md:153	студентка	3	3	same unit		
+193	x-словарь	слова́рь	dictionary	3	3	personal/src/unit-03.md:17	словарь	3	3	same unit		
+194	x-инженер	инжене́р	engineer	3	3	personal/src/fast/fast-02.md:165	инженер	3	3	same unit		
+195	x-паспорт	па́спорт	passport	3	3	personal/src/fast/fast-02.md:147	паспорт	3	3	same unit		
+196	x-восток	восто́к	east	3	3	personal/src/fast/fast-02.md:36	восток	3	3	same unit		
+197	x-портфель	портфе́ль	briefcase	3	3	personal/src/fast/fast-02.md:147	портфель	3	3	same unit		
+198	x-тихий	ти́хий	quiet	3	3	personal/src/fast/fast-02.md:27	тихий	3	3	same unit		
+199	x-неправильно	непра́вильно	wrongly, incorrectly	3	3	personal/src/fast/fast-02.md:137	неправильно	3	3	same unit		
+200	x-правильно	пра́вильно	correctly, right	3	3	personal/src/fast/fast-02.md:136	правильно	3	3	same unit		
+201	x-приятный	прия́тный	pleasant	3	3	personal/src/unit-03.md:76	приятно		3	same unit		
+202	x-климат	кли́мат	climate	3	3	personal/src/fast/fast-02.md:100	климат	3	3	same unit		
+203	x-привет	приве́т	hi	3	3	personal/src/unit-03.md:66	привет	3	3	same unit		
+204	x-район	райо́н	district, area	3	3	personal/src/fast/fast-02.md:43	район	3	3	same unit		
+205	x-запад	за́пад	west	3	3	personal/src/fast/fast-02.md:35	запад	3	3	same unit		
+206	x-север	се́вер	north	3	3	personal/src/fast/fast-02.md:33	север	3	3	same unit		
+207	x-центральный	центра́льный	central	3	3	personal/src/fast/fast-02.md:43	центральный	3	3	same unit		
+208	f-rus-26117270	э́тот	this	3	1	personal/src/unit-01.md:48	это	7	3	review alternative		
+209	f-rus-67775052	но	but	3	3	personal/src/fast/fast-02.md:167	но	3	3	same unit		
+210	f-rus-e6dd2a0a	о́чень	very, very much, greatly	3	3	personal/src/unit-03.md:76	очень	3	3	same unit		
+211	f-rus-68a66bdd	до	until, up to, before	3	3	personal/src/unit-03.md:67	до	3	3	same unit		
+212	f-rus-3fa2aa71	де́ло	matter, business, affair	3	3	personal/src/unit-03.md:74	дела		3	same unit		
+213	f-rus-1267a652	жить	live	3	3	personal/src/fast/fast-02.md:117	живут	4	3	same unit		
+214	f-rus-ac0f88aa	пока́	bye (informal), while	3	3	personal/src/unit-03.md:68	пока	3	3	same unit		
+215	f-rus-ccc39b0c	большо́й	big, large, great	3	3	personal/src/fast/fast-02.md:101	большая	5	3	same unit		
+216	f-rus-409579b4	показа́ть	show, display, point	3	3	personal/src/fast/fast-02.md:94	покажите	9	3	same unit		
+217	f-rus-70e60f63	мно́гие	many	3					2	no independent hit		
+218	f-rus-4a4dbd7d	потеря́ть	lose, shed	3					2	no independent hit		
+219	f-rus-e742aa37	смерть	death, decease	3					2	no independent hit		
+220	f-rus-887e5b6a	еди́нственный	only, sole	3					3	no independent hit		
+221	f-rus-2724524f	уме́ть	know how to; be able to	3					3	no independent hit		
+222	f-rus-8739f5c4	иде́я	idea, notion, concept	3					3	no independent hit		
+223	f-rus-622eca89	ненави́деть	hate, loathe, detest	3	6	ex-u6-object-3	ненавидят		6	early		
+224	f-rus-36a08577	разгова́ривать	speak, talk, converse	3					3	no independent hit		
+225	f-rus-79006c22	ра́зве	really? (marks surprise or doubt)	3					3	no independent hit		
+226	f-rus-1300b30f	страна́	country, land	3	3	personal/src/fast/fast-02.md:101	страна	3	3	same unit		
+227	f-rus-e4f2050e	любо́вь	love	3					3	no independent hit		
+228	f-rus-fc15dbf5	происходи́ть	happen, occur, take place	3					3	no independent hit		
+229	f-rus-b6227626	бро́сить	throw; quit	3					3	no independent hit		
+230	f-rus-10c1f2e9	про́тив	against, opposite, facing	3					3	no independent hit		
+231	f-rus-1274510b	остава́ться	remain, stay, be left	3					3	no independent hit		
+232	f-rus-e6e128e1	слу́чай	case, occasion, chance	3					3	no independent hit		
+233	f-rus-29bc67cd	земля́	earth, ground, the Earth	3					3	no independent hit		
+234	f-rus-2295a4d4	часть	part	3	3	personal/src/fast/fast-02.md:105	части		3	same unit		
+235	f-rus-cad301d4	дождь	rain	3	3	personal/src/fast/fast-02.md:113	дождь	3	3	same unit		
+236	f-rus-f985d5ae	кварти́ра	flat, apartment	3	3	personal/src/story/unit-03.md:6	квартира	3	3	same unit		
+237	f-rus-ba7a44e2	свида́ние	date; meeting	3	3	personal/src/unit-03.md:67	свидания		3	same unit		
+238	f-rus-cdc81ec1	интере́сный	interesting	3	3	personal/src/fast/fast-02.md:167	интересный	3	3	same unit		
+239	f-rus-32e1972c	добро́	good, goodness	3	3	personal/src/fast/fast-02.md:172	добро	3	3	same unit		
+240	f-rus-106bfb40	зда́ние	building, edifice	3	3	personal/src/unit-03.md:16	здание	3	3	same unit		
+241	f-rus-bc0a658c	ку́хня	kitchen; cuisine	3	3	personal/src/story/unit-03.md:8	кухня	3	3	same unit		
+242	f-rus-096baeca	прия́тно	it is pleasant, it is nice	3	3	personal/src/unit-03.md:76	приятно	3	3	same unit		
+243	f-rus-fad62910	студе́нт	student	3	3	personal/src/unit-03.md:45	студент	3	3	same unit		
+244	f-rus-30befd3d	пого́да	weather	3	3	personal/src/fast/fast-02.md:100	погода	3	3	same unit		
+245	f-rus-c5182071	холо́дный	cold, cool	3	3	personal/src/fast/fast-02.md:107	холодный	3	3	same unit		
+246	f-rus-a978e9e3	Пари́ж	Paris	3	3	personal/src/fast/fast-02.md:63	париж	3	3	same unit		
+247	f-rus-d807848d	кра́йний	extreme, last	3	3	personal/src/fast/fast-02.md:103	крайнем		3	same unit		
+248	f-rus-1f4a91fc	тру́дный	difficult, hard, arduous	3	3	personal/src/fast/fast-02.md:167	трудный	3	3	same unit		
+249	f-rus-a9a5f41e	Фра́нция	France	3	3	personal/src/fast/fast-02.md:63	франции		3	same unit		
+250	p-ex-u4-verb-читать	чита́ть	read	4	4	personal/src/unit-04.md:15	читать	4	4	same unit		
+251	p-ex-u4-verb-делать	де́лать	do, make	4	4	personal/src/unit-04.md:30	делать	4	4	same unit		
+252	p-ex-u4-verb-знать	знать	know	4	4	personal/src/unit-04.md:30	знать	4	4	same unit		
+253	p-ex-u4-verb-работать	рабо́тать	work	4	4	personal/src/unit-04.md:30	работать	4	4	same unit		
+254	p-ex-u4-stress-1f37b6b2	говори́ть	speak, talk	4	4	personal/src/unit-04.md:34	говорить	4	4	same unit		
+255	p-ex-u4-stress-2114b12f	писа́ть	write	4	4	personal/src/unit-04.md:89	писать	4	4	same unit		
+256	p-ex-u4-nom-muzh	Муж говорит	The husband is talking	4	4	ex-u4-nom-muzh	муж говорит	4	4	same unit		
+257	p-ex-u4-nom-poezd	Поезд старый	The train is old	4	4	ex-u4-nom-poezd	поезд старый	4	4	same unit		
+258	p-ex-u5-q-kogda	когда́	when	4	4	personal/src/fast/fast-03.md:180	когда	4	4	same unit		
+259	p-ex-u6-third-1	её	her (possessive or object)	4	4	personal/src/fast/fast-03.md:126	её	4	4	same unit		
+260	p-ex-u6-third-2	их	their; them	4	4	personal/src/fast/fast-03.md:127	их	4	4	same unit		
+261	p-ex-u6-object-1	Я тебя люблю	I love you	4	6	ex-u6-object-1	я тебя люблю	6	6	early		I love you (verb last)
+262	p-ex-u6-object-2	Я люблю тебя	I love you	4	6	personal/src/unit-06.md:89	я люблю тебя	6	6	early		I love you (verb second)
+263	p-ex-u6-pronoun-1	нас	us (object or after a preposition)	4	4	personal/src/fast/fast-03.md:163	нас	4	4	same unit		
+264	p-ex-u7-endings-1	новая машина	new car	4	7	ex-u7-endings-1	новая машина	7	7	early		
+265	p-ex-u7-adverb-2	прекра́сно	wonderfully	4	4	personal/src/fast/fast-03.md:17	прекрасно	4	4	same unit		
+266	p-ex-or-u8-plural-12	сло́во	word	4	4	personal/src/fast/fast-03.md:154	слово	4	4	same unit		
+267	p-ex-or-u8-irregular-7	сы́н	son	4	4	personal/src/fast/fast-03.md:192	сын	4	4	same unit		
+268	p-ex-u12-aspect-1	сказа́ть	say, tell	4	4	personal/src/fast/fast-03.md:235	скажите	12	4	same unit		
+269	p-ex-u24-verbal-ne-3	Он не студент	He's not a student	4	24	ex-u24-verbal-ne-3	он не студент	24	24	early		
+270	p-ex-u24-absence-2	не	not	4	4	personal/src/story/unit-04.md:23	не	4	4	same unit		
+271	p-ex-u25-name-structure-1	отчество	patronymic name	4	4	personal/src/fast/fast-03.md:32	отчество	4	4	same unit		
+272	x-сейчас	сейча́с	now	4	4	personal/src/story/unit-04.md:10	сейчас	4	4	same unit		
+273	x-посольство	посо́льство	embassy	4	4	personal/src/fast/fast-03.md:203	посольстве	7	4	same unit		
+274	x-ребенок	ребёнок	child	4	4	personal/src/fast/fast-03.md:187	дети	8	4	same unit		
+275	x-любить	люби́ть	love, like	4	4	personal/src/unit-04.md:45	любить	4	4	same unit		
+276	x-лето	ле́то	summer	4	4	personal/src/fast/fast-03.md:193	летом	13	4	same unit		
+277	x-простите	прости́те	excuse me, sorry	4	4	personal/src/fast/fast-03.md:231	простите	4	4	same unit		
+278	x-остановка	остано́вка	stop (bus, tram)	4	4	personal/src/fast/fast-03.md:210	остановка	4	4	same unit		
+279	x-по-русски	по-ру́сски	in Russian	4	4	personal/src/unit-04.md:104	по-русски	4	4	same unit		
+280	x-ночь	ночь	night	4	4	personal/src/fast/fast-03.md:26	ночи	4	4	same unit		
+281	x-жена	жена́	wife	4	4	personal/src/fast/fast-03.md:91	жена	4	4	same unit		
+282	x-университет	университе́т	university	4	4	personal/src/fast/fast-03.md:192	университете	4	4	same unit		
+283	x-спать	спать	sleep	4	4	personal/src/unit-04.md:51	спать	4	4	same unit		
+284	x-английский	англи́йский	English	4	4	personal/src/story/unit-04.md:9	английский	4	4	same unit		
+285	x-летом	ле́том	in summer	4	4	personal/src/fast/fast-03.md:193	летом	4	4	same unit		
+286	x-приехать	прие́хать	arrive, come (by vehicle)	4	4	personal/src/fast/fast-03.md:180	приехали	20	4	same unit		
+287	x-весна	весна́	spring	4	4	personal/src/fast/fast-03.md:214	весна	4	4	same unit		
+288	x-внук	внук	grandson	4	4	personal/src/story/unit-04.md:9	внук	4	4	same unit		
+289	x-гулять	гуля́ть	go for a walk	4	4	personal/src/unit-04.md:30	гулять	4	4	same unit		
+290	x-перейти	перейти́	cross, go across	4	4	personal/src/fast/fast-03.md:40	перейдём	20	4	same unit		
+291	x-по-английски	по-англи́йски	in English	4	4	personal/src/story/unit-04.md:30	по-английски	4	4	same unit		
+292	x-сидеть	сиде́ть	sit, be sitting	4	4	personal/src/unit-04.md:70	сидеть	4	4	same unit		
+293	f-rus-3f9cce57	мочь	can, be able	4	4	personal/src/unit-04.md:90	мочь	4	4	same unit		
+294	f-rus-7a9e8e22	хоте́ть	want	4	4	personal/src/unit-04.md:52	хотеть	4	4	same unit		
+295	f-rus-ea0055df	так	so, thus, like this	4	1	personal/src/unit-01.md:13	т	4	4	review alternative		
+296	f-rus-8a925891	здесь	here	4	4	personal/src/story/unit-04.md:6	здесь	4	4	same unit		
+297	f-rus-946975ae	ви́деть	see	4	4	personal/src/unit-04.md:45	видеть	4	4	same unit		
+298	f-rus-d0719ad5	понима́ть	understand, comprehend	4	4	personal/src/unit-04.md:30	понимать	4	4	same unit		
+299	f-rus-af16f882	мо́жно	one can, it is possible, may I	4	4	personal/src/fast/fast-03.md:41	можно	4	4	same unit		
+300	f-rus-87c17fb7	маши́на	car, machine, machinery	4	4	personal/src/fast/fast-03.md:186	машина	4	4	same unit		
+301	f-rus-99270010	смотре́ть	look, watch	4	4	personal/src/unit-04.md:45	смотреть	4	4	same unit		
+302	f-rus-92361af9	слы́шать	hear	4	4	personal/src/unit-04.md:51	слышать	4	4	same unit		
+303	f-rus-d061414d	то́же	also, as well, too	4	4	personal/src/story/unit-04.md:9	тоже	4	4	same unit		
+304	f-rus-6c34a7bf	дава́ть	give	4	4	personal/src/fast/fast-03.md:40	давайте	12	4	same unit		
+305	f-rus-b86ba1ef	всего́	in all, only	4	4	personal/src/fast/fast-03.md:29	всего	4	4	same unit		
+306	f-rus-29eeb8e1	слу́шать	listen to	4	4	personal/src/unit-04.md:30	слушать	4	4	same unit		
+307	f-rus-eb17a7ec	пое́хать	set off by vehicle	4	4	personal/src/fast/fast-03.md:193	поедем	13	4	same unit		
+308	f-rus-20e2b1dd	по́мнить	remember, keep in mind	4	4	personal/src/unit-04.md:45	помнить	4	4	same unit		
+309	f-rus-77782bb8	рад	glad	4	4	personal/src/fast/fast-03.md:91	рад	4	4	same unit		
+310	f-rus-fc323b03	ста́рый	old, long-standing	4	4	personal/src/fast/fast-03.md:151	старый	4	4	same unit		
+311	f-rus-5e0dd8f1	звони́ть	call (on the phone)	4	4	personal/src/unit-04.md:45	звонить	4	4	same unit		
+312	f-rus-f1bacef9	держа́ть	keep, hold	4	4	personal/src/unit-04.md:51	держать	4	4	same unit		
+313	f-rus-007875b6	игра́	game; play	4					3	no independent hit		
+314	f-rus-3441a20c	нога́	leg, foot	4					3	no independent hit		
+315	f-rus-ff995fd9	попро́бовать	try, taste	4					3	no independent hit		
+316	f-rus-fe646f54	хвати́ть	be enough	4					4	no independent hit		
+317	f-rus-fcc8a302	вообще́	in general, generally	4					4	no independent hit		
+318	f-rus-b49fd182	бог	God, god	4					4	no independent hit		
+319	f-rus-d613eb14	у́тро	morning, morn	4	4	personal/src/fast/fast-03.md:6	утро	4	4	same unit		
+320	f-rus-6bb01028	понра́виться	like (perfective)	4					4	no independent hit		
+321	f-rus-8681f95b	си́льный	strong, powerful, fierce	4					4	no independent hit		
+322	f-rus-827f31e8	па́ра	pair, couple	4					4	no independent hit		
+323	f-rus-87999cc6	свет	light; world	4	4	personal/src/fast/fast-03.md:83	света	28	28	context override	свет — story/unit-28.md:20, Све́та in FAST 3 is a name	
+324	f-rus-27761cf0	доверя́ть	trust	4					4	no independent hit		
+325	f-rus-89385511	спасти́	save, rescue, salvage	4					4	no independent hit		
+326	f-rus-a653c3c5	настоя́щий	real, genuine, true	4	4	personal/src/fast/fast-03.md:214	настоящая		4	same unit		
+327	f-rus-0f77725e	отве́тить	answer, reply, respond	4					4	no independent hit		answer (perfective)
+328	f-rus-0eee5ed9	испо́льзовать	use, utilize	4					4	no independent hit		
+329	f-rus-3ebc14f5	предложе́ние	sentence, offer	4					4	no independent hit		
+330	f-rus-2acc394f	доста́точно	it is enough, sufficiently	4					4	no independent hit		
+331	f-rus-bf1ac37e	до́брый	good, kind	4	3	personal/src/fast/fast-02.md:172	добро	4	4	review alternative		
+332	f-rus-4607b417	провести́	spend, conduct, carry out	4					4	no independent hit		
+333	f-rus-b1718707	давно́	long ago, for a long time	4	4	personal/src/fast/fast-03.md:185	давно	4	4	same unit		
+334	f-rus-6617736c	пло́хо	badly; things are bad	4	4	personal/src/story/unit-04.md:8	плохо	4	4	same unit		
+335	f-rus-23739ba0	учи́ться	study; be a student	4	4	personal/src/fast/fast-03.md:192	учится	11	4	same unit		
+336	f-rus-7f6f2730	петь	sing, chant, intone	4	4	personal/src/fast/fast-03.md:212	поёт		4	same unit		
+337	f-rus-1e69b63a	ничего́	nothing; not bad	4	4	personal/src/story/unit-04.md:9	ничего	4	4	same unit		
+338	f-rus-3c79d25f	по́езд	train	4	4	ex-u4-nom-poezd	поезд	4	4	same unit		
+339	f-rus-3f44639f	познако́миться	meet; get acquainted	4	4	personal/src/fast/fast-03.md:87	познакомьтесь	4	4	same unit		
+340	f-rus-6d3f1638	отвеча́ть	answer, reply, respond	4	4	personal/src/unit-04.md:30	отвечать	4	4	same unit		answer (imperfective)
+341	f-rus-b97a67c8	учи́ть	learn, teach	4	4	personal/src/unit-04.md:45	учить	4	4	same unit		
+342	f-rus-250451c7	го́лос	voice; vote	4	4	personal/src/fast/fast-03.md:198	голос	4	4	same unit		
+343	f-rus-a6e68992	гото́вить	cook, prepare	4	4	personal/src/unit-04.md:69	готовить	4	4	same unit		
+344	f-rus-7f04ac35	норма́льно	normally	4	4	personal/src/fast/fast-03.md:18	нормально	4	4	same unit		
+345	f-rus-38aa8a94	танцева́ть	dance	4	4	personal/src/fast/fast-03.md:214	танцует		4	same unit		
+346	f-rus-8be1ce0f	наде́жда	hope	4	4	personal/src/fast/fast-03.md:80	надежда	4	4	same unit		
+347	f-rus-031c2b8c	споко́йный	quiet, calm, tranquil	4	4	personal/src/fast/fast-03.md:26	спокойной		4	same unit		
+348	f-rus-7b022c1b	карти́на	picture, painting	4	4	personal/src/fast/fast-03.md:207	картина	4	4	same unit		
+349	f-rus-1c9b6d02	дво́е	two (people)	4	4	personal/src/fast/fast-03.md:205	двое	4	4	same unit		
+350	f-rus-85c428b0	костю́м	suit, costume	4	4	personal/src/fast/fast-03.md:156	костюмы	9	4	same unit		
+351	f-rus-7d32fbd6	америка́нский	American	4	4	personal/src/fast/fast-03.md:203	американском	7	4	same unit		
+352	f-rus-a654e47d	замеча́тельный	remarkable, splendid	4	4	personal/src/fast/fast-03.md:214	замечательный	4	4	same unit		
+353	p-ex-u5-q-pochemu	почему́	why	5	5	personal/src/unit-05.md:29	почему	5	5	same unit		
+354	p-ex-u5-q-kuda	куда́	where to	5	5	personal/src/unit-05.md:26	куда	5	5	same unit		
+355	p-ex-u5-q-otkuda	отку́да	where from	5	5	personal/src/unit-05.md:27	откуда	5	5	same unit		
+356	p-ex-u5-q-skolko	сколько	how much, how many	5	5	personal/src/unit-05.md:31	сколько	5	5	same unit		
+357	p-ex-u5-prep-o-knige	О книге	About the book	5	5	personal/src/unit-05.md:48	о книге	5	5	same unit		
+358	p-ex-u5-prep-o-pisme	О письме	About the letter	5	5	personal/src/unit-05.md:63	о письме	5	5	same unit		
+359	p-ex-u5-prep-o-sade	О саде	About the garden	5	5	personal/src/unit-05.md:93	о саде	5	5	same unit		
+360	p-ex-u5-prep-na-kryshe	Он на крыше	He's on the roof	5	5	ex-u5-prep-na-kryshe	он на крыше	5	5	same unit		
+361	p-ex-u5-prep-v-teatre	Он в театре	He is at the theatre	5	5	ex-u5-prep-v-teatre	он в театре	5	5	same unit		
+362	p-ex-u5-indecl-радио	ра́дио	radio	5	5	personal/src/unit-05.md:102	радио	5	5	same unit		
+363	p-ex-u5-indecl-кино	кино́	cinema	5	5	personal/src/unit-05.md:105	кино	5	5	same unit		
+364	p-ex-u5-indecl-кофе	ко́фе	coffee	5	5	personal/src/unit-05.md:109	кофе	5	5	same unit		
+365	p-ex-u5-indecl-меню	меню́	menu	5	5	personal/src/unit-05.md:108	меню	5	5	same unit		
+366	p-ex-or-u6-feminine-4	же́нщина	woman	5	5	personal/src/fast/fast-04.md:191	женщина	5	5	same unit		
+367	p-ex-or-u8-irregular-5	челове́к	person	5	5	personal/src/fast/fast-04.md:186	человек	5	5	same unit		
+368	p-ex-u9-cardinal-1	оди́н	1	5	5	personal/src/fast/fast-04.md:14	один	5	5	same unit		
+369	p-ex-u9-cardinal-2	два	2	5	5	personal/src/fast/fast-04.md:20	два	5	5	same unit		
+370	p-ex-u9-cardinal-3	три	3	5	5	personal/src/fast/fast-04.md:90	три	5	5	same unit		
+371	p-ex-u9-cardinal-4	четы́ре	4	5	5	personal/src/fast/fast-04.md:90	четыре	5	5	same unit		
+372	p-ex-u9-cardinal-5	пять	5	5	5	personal/src/fast/fast-04.md:90	пять	5	5	same unit		
+373	p-ex-u9-cardinal-6	шесть	6	5	5	personal/src/fast/fast-04.md:91	шесть	5	5	same unit		
+374	p-ex-u9-cardinal-7	семь	7	5	5	personal/src/fast/fast-04.md:91	семь	5	5	same unit		
+375	p-ex-u9-cardinal-8	во́семь	8	5	5	personal/src/fast/fast-04.md:91	восемь	5	5	same unit		
+376	p-ex-u9-cardinal-9	де́вять	9	5	5	personal/src/fast/fast-04.md:91	девять	5	5	same unit		
+377	p-ex-u9-cardinal-10	де́сять	10	5	5	personal/src/fast/fast-04.md:91	десять	5	5	same unit		
+378	p-ex-u9-odindva-0	один мальчик	one boy	5	9	ex-u9-odindva-0	один мальчик	9	9	early		
+379	p-ex-u9-odindva-1	одна девушка	one girl	5	9	ex-u9-odindva-1	одна девушка	9	9	early		
+380	p-ex-or-u10-preposition-8	из	from	5	5	personal/src/story/unit-05.md:12	из	5	5	same unit		
+381	p-ex-u29-adjective-context-books	новые книги	new books	5	7	personal/src/story/unit-07.md:19	новые книги	7	7	early		
+382	x-автобус	авто́бус	bus	5	5	personal/src/fast/fast-04.md:116	автобуса	16	5	same unit		
+383	x-семья	семья́	family	5	5	personal/src/fast/fast-04.md:1	семья	5	5	same unit		
+384	x-отец	оте́ц	father	5	5	personal/src/fast/fast-04.md:25	отец	5	5	same unit		
+385	x-площадь	пло́щадь	square (in a town)	5	5	personal/src/unit-05.md:71	площадь	5	5	same unit		
+386	x-родители	роди́тели	parents	5	5	personal/src/fast/fast-04.md:20	родители	5	5	same unit		
+387	x-стакан	стака́н	glass, tumbler	5	5	personal/src/fast/fast-04.md:115	стакан	5	5	same unit		
+388	x-дедушка	де́душка	grandfather	5	5	personal/src/fast/fast-04.md:20	дедушка	5	5	same unit		
+389	x-кресло	кре́сло	armchair	5	5	personal/src/fast/fast-04.md:142	кресло	5	5	same unit		
+390	x-замужем	за́мужем	married (of a woman)	5	5	personal/src/fast/fast-04.md:11	замужем	5	5	same unit		
+391	x-завод	заво́д	factory	5	5	personal/src/unit-05.md:86	заводе		5	same unit		
+392	x-ваза	ва́за	vase	5	5	ex-u5-prep-na-stole	ваза	5	5	same unit		
+393	f-rus-64f3843c	по	along, on, by	5	5	personal/src/unit-05.md:102	по	5	5	same unit		
+394	f-rus-8691c160	то́лько	only, just, simply	5	5	personal/src/fast/fast-04.md:19	только	5	5	same unit		
+395	f-rus-2896a890	и́ли	or	5	5	personal/src/fast/fast-04.md:18	или	5	5	same unit		
+396	f-rus-b679ae51	сто́ить	cost; be worth	5	5	personal/src/unit-05.md:31	стоит	16	5	same unit		
+397	f-rus-d6f37991	де́вушка	girl; young woman	5	5	personal/src/fast/fast-04.md:190	девушка	5	5	same unit		
+398	f-rus-6e241962	стоя́ть	stand	5	5	personal/src/unit-05.md:31	стоит		10	context override	стоя́ть — ex-u10-preposition-4 стою́, distinct from сто́ит in U5	
+399	f-rus-3e9047a2	ма́ленький	small, little	5	5	personal/src/fast/fast-04.md:18	маленькая	5	5	same unit		
+400	f-rus-0c738030	дочь	daughter	5	5	personal/src/fast/fast-04.md:8	дочь	5	5	same unit		
+401	f-rus-d734c9b5	молодо́й	young, youthful, new	5	5	personal/src/fast/fast-04.md:186	молодой	5	5	same unit		
+402	f-rus-2b6e4d6a	у́лица	street	5	5	personal/src/unit-05.md:85	улице	7	5	same unit		
+403	f-rus-167bc9ac	си́ла	power	5					4	no independent hit		
+404	f-rus-5ec53ecc	быва́ть	happen; be (from time to time)	5					4	no independent hit		
+405	f-rus-c82743b3	ва́жный	important, significant, grand	5					5	no independent hit		
+406	f-rus-968072cc	вы́пить	drink, take a drink	5	28	personal/src/story/unit-28.md:7	выпив		28	context override	вы́пить — story/unit-28.md:7 выпив	
+407	f-rus-b11154e9	жаль	it is a pity	5					5	no independent hit		
+408	f-rus-304aca1c	живо́й	alive	5					5	no independent hit		
+409	f-rus-fdf1be28	причи́на	reason	5					5	no independent hit		
+410	f-rus-2746f35d	не́который	some; a certain (one)	5					5	no independent hit		
+411	f-rus-2d6e7de7	равно́	equally; all the same	5					5	no independent hit		
+412	f-rus-a3fa4a71	се́рдце	heart	5					5	no independent hit		
+413	f-rus-83f9ddf8	встре́ча	meeting, reception, match	5	16	ex-u16-inst-means-1	встречу		16	early		
+414	f-rus-b94f710a	иногда́	sometimes, at times	5					5	no independent hit		
+415	f-rus-33686f93	чёрт	devil; damn	5					5	no independent hit		
+416	f-rus-023c99c6	война́	war, warfare	5	23	ex-u23-during-event-0	войны		23	early		
+417	f-rus-1d82fad7	похо́жий	similar, resembling, alike	5					5	no independent hit		
+418	f-rus-1b00fba7	послу́шать	listen	5					5	no independent hit		
+419	f-rus-0574e7d1	пол	floor, sex	5	5	personal/src/unit-05.md:93	полу		5	same unit		
+420	f-rus-3df7d392	уро́к	lesson	5	5	personal/src/unit-05.md:28	урок	5	5	same unit		
+421	f-rus-ebb66fc8	ко́шка	cat	5	5	personal/src/unit-05.md:11	кошка	5	5	same unit		
+422	f-rus-83065a05	ба́бушка	grandmother, grandma	5	5	personal/src/fast/fast-04.md:20	бабушка	5	5	same unit		
+423	f-rus-23b64603	лес	forest, woods	5	5	personal/src/unit-05.md:93	лесу		5	same unit		
+424	f-rus-f4e5ee73	небольшо́й	small, fairly small	5	5	personal/src/fast/fast-04.md:26	небольшая		5	same unit		
+425	f-rus-924ef49d	жена́тый	married (of a man)	5	5	personal/src/fast/fast-04.md:5	женаты		5	same unit		
+426	f-rus-fbaa5615	стари́к	old man	5	5	personal/src/fast/fast-04.md:188	старик	5	5	same unit		
+427	f-rus-4f67f3ca	буты́лка	bottle	5	5	personal/src/fast/fast-04.md:117	бутылка	5	5	same unit		
+428	f-rus-50d4da63	конце́рт	concert, recital	5	5	personal/src/unit-05.md:83	концерте	7	5	same unit		
+429	p-ex-or-u6-possessive-8	тво́й	your	6	6	personal/src/unit-06.md:7	твой	6	6	same unit		
+430	p-ex-u6-object-0	Я люблю собак	I like dogs	6	6	ex-u6-object-0	я люблю собак	6	6	same unit		
+431	p-ex-or-u6-feminine-1	кни́гу	book (direct-object form)	6	6	personal/src/unit-06.md:42	книгу	6	6	same unit		
+432	p-ex-or-u6-feminine-3	ма́му	mom (direct-object form)	6	6	personal/src/unit-06.md:81	маму	6	6	same unit		
+433	p-ex-or-u6-feminine-5	же́нщину	woman (direct-object form)	6	6	ex-or-u6-feminine-5	женщину	6	6	same unit		
+434	p-ex-u10-pronoun-0	Для него́	For him/it	6	6	personal/src/unit-06.md:98	для него	6	6	same unit		
+435	p-ex-or-u10-preposition-6	для	for	6	6	personal/src/unit-06.md:98	для	6	6	same unit		
+436	p-ex-u20-motion-1	е́хать	go by vehicle (one direction)	6	6	personal/src/unit-06.md:120	ехать	6	6	same unit		
+437	x-красный	кра́сный	red	6	6	personal/src/story/unit-06.md:9	красную	9	6	same unit		
+438	x-газета	газе́та	newspaper	6	6	personal/src/unit-06.md:157	газета	6	6	same unit		
+439	x-музыка	му́зыка	music	6	6	personal/src/story/unit-06.md:20	музыку	23	6	same unit		
+440	x-стул	стул	chair	6	6	ex-u6-animacy-transfer-chair	стул	6	6	same unit		
+441	f-rus-574f7dfb	ждать	wait, expect, await	6	6	personal/src/unit-06.md:92	ждут		6	same unit		
+442	f-rus-a006fe71	немно́го	a little, some, somewhat	6	6	personal/src/story/unit-06.md:9	немного	6	6	same unit		
+443	f-rus-c25c69c1	домо́й	home (toward home)	6	6	personal/src/unit-06.md:138	домой	6	6	same unit		
+444	f-rus-d581a32e	еда́	food, meal	6	6	personal/src/unit-06.md:122	еду		5	context override	еда́ — unit-06.md:122 е́ду is a verb of motion	
+445	f-rus-64904498	чего́	of what; what (genitive)	6					5	no independent hit		
+446	f-rus-2935f993	останови́ть	stop, bring to stop	6					5	no independent hit		
+447	f-rus-3ad45fff	кома́нда	team, crew, party	6					5	no independent hit		
+448	f-rus-ca0006a8	услы́шать	hear	6					6	no independent hit		
+449	f-rus-0486d107	объясни́ть	explain, account for	6					6	no independent hit		
+450	f-rus-1fd5e58a	попа́сть	get to, end up; hit	6					6	no independent hit		
+451	f-rus-628290aa	отноше́ние	relation, attitude	6					6	no independent hit		
+452	f-rus-556069f6	внима́ние	attention	6					6	no independent hit		
+453	f-rus-ffe5779f	уж	already; really	6	9	personal/src/fast/fast-07.md:244	уже		6	review alternative		
+454	f-rus-9eb1a101	чу́вство	feeling	6					6	no independent hit		
+455	f-rus-ffdb8a77	шанс	chance	6					6	no independent hit		
+456	f-rus-040416f5	пе́сня	song	6					6	no independent hit		
+457	f-rus-5eebede4	беспоко́иться	worry, be concerned	6					6	no independent hit		
+458	f-rus-7f7f859c	смысл	sense, meaning	6					6	no independent hit		
+459	f-rus-d056b3d0	заста́вить	force, make	6					6	no independent hit		
+460	f-rus-1c8d2f03	заплати́ть	pay (complete the payment)	6					6	no independent hit		
+461	f-rus-f9b107d3	живо́тное	animal	6	6	personal/src/unit-06.md:82	животное	6	6	same unit		
+462	f-rus-c54719ba	друг друга	each other	6					13	no independent hit		
+463	f-rus-eeb52569	гость	visitor, guest	6	6	personal/src/story/unit-06.md:5	гость	6	6	same unit		
+464	f-rus-bd2249fe	чей	whose	6	6	personal/src/unit-06.md:32	чей	6	6	same unit		
+465	p-ex-or-u7-default-6	си́ний	dark blue	7	7	personal/src/unit-07.md:12	синий	7	7	same unit		
+466	p-ex-u7-endings-0	новый карандаш	new pencil	7	7	ex-u7-endings-0	новый карандаш	7	7	same unit		
+467	p-ex-u7-endings-2	новое платье	new dress	7	7	ex-u7-endings-2	новое платье	7	7	same unit		
+468	p-ex-u7-endings-3	синий стол	the dark blue table	7	7	ex-u7-endings-3	синий стол	7	7	same unit		
+469	p-ex-u7-endings-4	синяя книга	the dark blue book	7	7	ex-u7-endings-4	синяя книга	7	7	same unit		
+470	p-ex-u7-endings-5	синее письмо	the dark blue letter	7	7	ex-u7-endings-5	синее письмо	7	7	same unit		
+471	p-ex-u7-endings-6	синие книги	the dark blue books	7	7	ex-u7-endings-6	синие книги	7	7	same unit		
+472	p-ex-u7-spelling-0	хорошее письмо	good letter	7	7	ex-u7-spelling-0	хорошее письмо	7	7	same unit		
+473	p-ex-u7-adverb-0	бы́стро	quickly	7	7	personal/src/unit-07.md:99	быстро	7	7	same unit		
+474	p-ex-u9-teens-0	оди́ннадцать	11	7	7	personal/src/fast/fast-05.md:83	одиннадцать	7	7	same unit		
+475	p-ex-u9-teens-1	двена́дцать	12	7	7	personal/src/fast/fast-05.md:83	двенадцать	7	7	same unit		
+476	p-ex-u9-teens-2	трина́дцать	13	7	7	personal/src/fast/fast-05.md:83	тринадцать	7	7	same unit		
+477	p-ex-u9-teens-3	четы́рнадцать	14	7	7	personal/src/fast/fast-05.md:84	четырнадцать	7	7	same unit		
+478	p-ex-u9-teens-4	пятна́дцать	15	7	7	personal/src/fast/fast-05.md:84	пятнадцать	7	7	same unit		
+479	p-ex-u9-teens-5	шестна́дцать	16	7	7	personal/src/fast/fast-05.md:84	шестнадцать	7	7	same unit		
+480	p-ex-u9-teens-6	семна́дцать	17	7	7	personal/src/fast/fast-05.md:85	семнадцать	7	7	same unit		
+481	p-ex-u9-teens-7	восемна́дцать	18	7	7	personal/src/fast/fast-05.md:85	восемнадцать	7	7	same unit		
+482	p-ex-u9-teens-8	девятна́дцать	19	7	7	personal/src/fast/fast-05.md:85	девятнадцать	7	7	same unit		
+483	p-ex-u9-teens-9	два́дцать	20	7	7	personal/src/fast/fast-05.md:86	двадцать	7	7	same unit		
+484	p-ex-or-u10-animate-2	же́нщин	women (genitive or accusative plural)	7	7	ex-u7-objectadj-3	женщин	7	7	same unit		
+485	p-ex-u7-adverb-pairs-0	быстрый	fast, quick, rapid	7	7	personal/src/unit-07.md:99	быстрый	7	7	same unit		
+486	p-ex-u7-adverb-pairs-1	творческий	creative	7	7	ex-u7-adverb-pairs-1	творческий	7	7	same unit		
+487	p-ex-u16-inst-prep-1	под	under	7	7	ex-u7-spelling-5	под	7	7	same unit		
+488	p-ex-u17-ordinals-1	второ́й	second (ordinal number)	7	7	personal/src/fast/fast-05.md:170	второй	7	7	same unit		
+489	p-ex-u17-weekdays-0	понедельник	Monday	7	7	personal/src/fast/fast-05.md:163	понедельник	7	7	same unit		
+490	p-ex-u17-weekdays-1	вторник	Tuesday	7	7	personal/src/fast/fast-05.md:164	вторник	7	7	same unit		
+491	p-ex-u17-weekdays-2	среда	Wednesday	7	7	personal/src/fast/fast-05.md:165	среда	7	7	same unit		
+492	p-ex-u17-weekdays-3	четверг	Thursday	7	7	personal/src/fast/fast-05.md:166	четверг	7	7	same unit		
+493	p-ex-u17-months-0	январь	January	7	7	personal/src/fast/fast-05.md:187	январь	7	7	same unit		
+494	p-ex-u17-months-1	февраль	February	7	7	personal/src/fast/fast-05.md:188	февраль	7	7	same unit		
+495	p-ex-u17-months-2	март	March	7	7	personal/src/fast/fast-05.md:189	март	7	7	same unit		
+496	p-ex-u17-months-3	апрель	April	7	7	personal/src/fast/fast-05.md:190	апрель	7	7	same unit		
+497	p-ex-u30-abbrev-examples-1	США	USA	7	7	personal/src/fast/fast-05.md:74	сша	7	7	same unit		
+498	x-отдел	отде́л	department	7	7	personal/src/fast/fast-05.md:15	отделе	7	7	same unit		
+499	x-гостиница	гости́ница	hotel	7	7	personal/src/fast/fast-05.md:55	гостинице	16	7	same unit		
+500	x-суббота	суббо́та	Saturday	7	7	personal/src/fast/fast-05.md:168	суббота	7	7	same unit		
+501	x-пятый	пя́тый	fifth	7	7	personal/src/fast/fast-05.md:170	пятый	7	7	same unit		
+502	x-библиотека	библиоте́ка	library	7	7	personal/src/fast/fast-05.md:119	библиотеке	7	7	same unit		
+503	x-май	май	May	7	7	personal/src/fast/fast-05.md:191	май	7	7	same unit		
+504	x-пятница	пя́тница	Friday	7	7	personal/src/fast/fast-05.md:167	пятница	7	7	same unit		
+505	x-специальность	специа́льность	profession, specialty	7	7	personal/src/fast/fast-05.md:7	специальности	7	7	same unit		
+506	x-теплый	тёплый	warm	7	7	personal/src/unit-07.md:102	тёплый	7	7	same unit		
+507	x-четвертый	четвёртый	fourth	7	7	personal/src/fast/fast-05.md:170	четвёртый	7	7	same unit		
+508	x-дипломат	диплома́т	diplomat	7	7	personal/src/fast/fast-05.md:25	дипломат	7	7	same unit		
+509	x-секретарь	секрета́рь	secretary	7	7	personal/src/fast/fast-05.md:15	секретарь	7	7	same unit		
+510	x-тепло	тепло́	warm (it is warm)	7	7	personal/src/unit-07.md:102	тепло	7	7	same unit		
+511	x-бульвар	бульва́р	boulevard	7	7	personal/src/fast/fast-05.md:159	бульваре	8	7	same unit		
+512	x-декабрь	дека́брь	December	7	7	personal/src/fast/fast-05.md:198	декабрь	7	7	same unit		
+513	x-посол	посо́л	ambassador	7	7	personal/src/fast/fast-05.md:43	посла	7	7	same unit		
+514	x-свой	свой	one's own	7	7	personal/src/fast/fast-05.md:8	свою	21	7	same unit		
+515	x-сентябрь	сентя́брь	September	7	7	personal/src/fast/fast-05.md:195	сентябрь	7	7	same unit		
+516	x-август	а́вгуст	August	7	7	personal/src/fast/fast-05.md:186	август	7	7	same unit		
+517	x-министерство	министе́рство	ministry	7	7	personal/src/fast/fast-05.md:13	министерстве	7	7	same unit		
+518	x-парикмахерская	парикма́херская	hairdresser's	7	7	personal/src/fast/fast-05.md:123	парикмахерской	16	7	same unit		
+519	x-построить	постро́ить	build	7	7	personal/src/fast/fast-05.md:201	построили		7	same unit		
+520	x-военный	вое́нный	military	7	7	personal/src/fast/fast-05.md:35	военный	7	7	same unit		
+521	x-медленный	ме́дленный	slow	7	7	personal/src/unit-07.md:100	медленный	7	7	same unit		
+522	x-ноябрь	ноя́брь	November	7	7	personal/src/fast/fast-05.md:197	ноябрь	7	7	same unit		
+523	x-октябрь	октя́брь	October	7	7	personal/src/fast/fast-05.md:196	октябрь	7	7	same unit		
+524	x-июль	ию́ль	July	7	7	personal/src/fast/fast-05.md:193	июль	7	7	same unit		
+525	x-июнь	ию́нь	June	7	7	personal/src/fast/fast-05.md:192	июнь	7	7	same unit		
+526	x-кремль	Кремль	Kremlin	7	7	personal/src/fast/fast-05.md:78	кремль	7	7	same unit		
+527	x-медленно	ме́дленно	slowly	7	7	personal/src/unit-07.md:100	медленно	7	7	same unit		
+528	x-официант	официа́нт	waiter	7	7	personal/src/fast/fast-05.md:122	официант	7	7	same unit		
+529	x-экономист	экономи́ст	economist	7	7	personal/src/fast/fast-05.md:8	экономист	7	7	same unit		
+530	x-администратор	администра́тор	administrator, manager	7	7	personal/src/fast/fast-05.md:55	администратор	7	7	same unit		
+531	x-библиотекарь	библиоте́карь	librarian	7	7	personal/src/fast/fast-05.md:119	библиотекарь	7	7	same unit		
+532	x-иностранный	иностра́нный	foreign	7	7	personal/src/fast/fast-05.md:13	иностранных		7	same unit		
+533	x-механик	меха́ник	mechanic	7	7	personal/src/fast/fast-05.md:9	механик	7	7	same unit		
+534	x-политический	полити́ческий	political	7	7	personal/src/fast/fast-05.md:31	политический	7	7	same unit		
+535	x-учительница	учи́тельница	teacher (woman)	7	7	personal/src/fast/fast-05.md:27	учительница	7	7	same unit		
+536	x-шкаф	шкаф	cupboard, wardrobe	7	7	personal/src/fast/fast-05.md:102	шкаф	7	7	same unit		
+537	f-rus-d187f10a	тот	that (one)	7	2	personal/src/fast/fast-01.md:11	том	7	7	review alternative		
+538	f-rus-c4754bcb	ду́мать	think, consider, reflect	7	7	personal/src/fast/fast-05.md:219	думаете		7	same unit		
+539	f-rus-af39abb2	нра́виться	appeal to; be liked	7	7	personal/src/story/unit-07.md:10	нравится	11	7	same unit		
+540	f-rus-2cf8d089	после́дний	last, latest, latter	7	7	personal/src/unit-07.md:25	последний	7	7	same unit		
+541	f-rus-ee4939d6	мир	world; peace	7	7	personal/src/fast/fast-05.md:41	мира	9	7	same unit		
+542	f-rus-30bc7ddb	глаз	eye	7	7	personal/src/unit-07.md:23	глаза	8	7	same unit		
+543	f-rus-7218bef2	плохо́й	bad	7	4	personal/src/story/unit-04.md:8	плохо	7	7	review alternative		
+544	f-rus-eb54cd99	краси́вый	beautiful, handsome	7	7	personal/src/story/unit-07.md:7	красивый	7	7	same unit		
+545	f-rus-a5750f8f	лицо́	face; person	7	7	personal/src/unit-07.md:22	лицо	7	7	same unit		
+546	f-rus-f0fc959a	то	that (neuter); then (in an if-clause)	7	1	personal/src/unit-01.md:13	т	7	7	review alternative		
+547	f-rus-d2ae6a76	находи́ться	be located	7	7	personal/src/fast/fast-05.md:216	находится		7	same unit		
+548	f-rus-ac0e547f	за́нятый	busy	7	7	personal/src/fast/fast-05.md:174	занят	29	7	same unit		
+549	f-rus-3d668913	фильм	movie, film	7	7	personal/src/story/unit-07.md:31	фильм	7	7	same unit		
+550	f-rus-b4a42db0	врач	physician, doctor	7	7	personal/src/fast/fast-05.md:28	врач	7	7	same unit		
+551	f-rus-e89ab50e	интере́сно	it is interesting	7	7	personal/src/unit-07.md:101	интересно	7	7	same unit		
+552	f-rus-84fbd41e	спра́шивать	ask (a question, imperfective)	7	7	personal/src/fast/fast-05.md:220	спрашивает		7	same unit		
+553	f-rus-021a33a4	кровь	blood	7					6	no independent hit		
+554	f-rus-4e9aa7e7	кро́ме	except, besides	7					6	no independent hit		
+555	f-rus-b2caab8e	принима́ть	take, accept	7	29	personal/src/story/unit-29.md:7	принимавшие		29	context override	принима́ть — story/unit-29.md:7 принимавшие	
+556	f-rus-87c46cd2	тру́дно	with difficulty; it is hard	7					7	no independent hit		
+557	f-rus-eed2176c	больни́ца	hospital	7	7	personal/src/fast/fast-05.md:28	больнице	7	7	same unit		
+558	f-rus-ac66b1fc	мёртвый	dead, lifeless	7					7	no independent hit		
+559	f-rus-d7c184de	прекра́сный	beautiful, fine, excellent	7	4	personal/src/fast/fast-03.md:17	прекрасно		7	review alternative		
+560	f-rus-b60c4d71	бу́дто	as if, as though	7					7	no independent hit		
+561	f-rus-d159f725	заме́тить	notice, note, observe	7					7	no independent hit		
+562	f-rus-cae79c0c	серьёзно	seriously, earnestly	7					7	no independent hit		
+563	f-rus-395a97a6	сон	dream, sleep	7					7	no independent hit		
+564	f-rus-68744753	сто́лько	so much, so many	7					7	no independent hit		
+565	f-rus-6eb0dfde	прекрати́ть	stop, cease, discontinue	7					7	no independent hit		
+566	f-rus-71606e0b	компа́ния	company	7					7	no independent hit		
+567	f-rus-524d0e87	сове́т	advice; council	7					7	no independent hit		
+568	f-rus-61771208	вы́брать	choose, select, pick out	7					7	no independent hit		
+569	f-rus-500e3b51	де́рево	tree, wood	7					7	no independent hit		
+570	f-rus-572dd763	у́мный	smart, intelligent, clever	7	7	personal/src/story/unit-07.md:8	умная		7	same unit		
+571	f-rus-bde4bf04	свобо́дный	free, available, unoccupied	7	7	personal/src/fast/fast-05.md:175	свободен	13	7	same unit		
+572	f-rus-3d82b432	безопа́сность	safety, security	7	7	personal/src/fast/fast-05.md:40	безопасности		7	same unit		
+573	f-rus-9c75baac	президе́нт	president	7	7	personal/src/fast/fast-05.md:78	президент	7	7	same unit		
+574	f-rus-06e2030f	пла́тье	dress, gown, clothes	7	7	ex-u7-endings-2	платье	7	7	same unit		
+575	f-rus-d2d6a191	клуб	club	7	7	personal/src/fast/fast-05.md:201	клуб	7	7	same unit		
+576	f-rus-dccb7b26	докуме́нт	document, deed, instrument	7	7	personal/src/fast/fast-05.md:63	документ	7	7	same unit		
+577	f-rus-7ab80006	воскресе́нье	Sunday	7	7	personal/src/fast/fast-05.md:169	воскресенье	7	7	same unit		
+578	f-rus-c2e057b4	аэропо́рт	airport	7	7	personal/src/fast/fast-05.md:134	аэропорту	7	7	same unit		
+579	p-ex-u8-availability-2	Нет рестора́нов	There are no restaurants	8	8	ex-u8-availability-2	нет ресторанов	8	8	same unit		
+580	p-ex-u9-tens-0	три́дцать	30	8	8	personal/src/fast/fast-06.md:75	тридцать	8	8	same unit		
+581	p-ex-u9-tens-1	со́рок	40	8	8	personal/src/fast/fast-06.md:75	сорок	8	8	same unit		
+582	p-ex-u9-tens-2	пятьдеся́т	50	8	8	personal/src/fast/fast-06.md:76	пятьдесят	8	8	same unit		
+583	p-ex-u9-tens-3	шестьдеся́т	60	8	8	personal/src/fast/fast-06.md:76	шестьдесят	8	8	same unit		
+584	p-ex-u9-tens-4	се́мьдесят	70	8	8	personal/src/fast/fast-06.md:76	семьдесят	8	8	same unit		
+585	p-ex-u9-tens-5	во́семьдесят	80	8	8	personal/src/fast/fast-06.md:77	восемьдесят	8	8	same unit		
+586	p-ex-u9-tens-6	девяно́сто	90	8	8	personal/src/fast/fast-06.md:77	девяносто	8	8	same unit		
+587	p-ex-u9-hundreds-0	сто	100	8	8	personal/src/fast/fast-06.md:77	сто	8	8	same unit		
+588	p-ex-u9-thousands-1	два́дцать оди́н	21	8	8	personal/src/fast/fast-06.md:78	двадцать один	8	8	same unit		
+589	p-ex-u9-thousands-2	сто оди́н	101	8	8	personal/src/fast/fast-06.md:194	сто один	8	8	same unit		
+590	p-ex-or-u9-quantity-16	столо́в	tables (genitive plural)	8	8	ex-u8-irregular-0	столов	8	8	same unit		
+591	p-ex-or-u10-preposition-9	от	from (away)	8	8	personal/src/fast/fast-06.md:7	от	8	8	same unit		
+592	p-ex-u12-future-imp-0	Я бу́ду говори́ть	I will be speaking	8	12	ex-u12-future-imp-0	я буду говорить	12	12	early		
+593	p-ex-u12-future-imp-1	Мы бу́дем говори́ть	We will be speaking	8	12	ex-u12-future-imp-1	мы будем говорить	12	12	early		
+594	p-ex-u12-future-imp-2	Ты бу́дешь говори́ть	You will be speaking	8	12	ex-u12-future-imp-2	ты будешь говорить	12	12	early		
+595	p-ex-u12-future-imp-3	Он бу́дет говори́ть	He will be speaking	8	12	ex-u12-future-imp-3	он будет говорить	12	12	early		
+596	p-ex-u14-future-aspect-2	Я бу́ду рабо́тать	I will work	8	8	personal/src/fast/fast-06.md:144	я буду работать	8	8	same unit		
+597	p-ex-or-u15-say-request-5	дать	give	8	8	personal/src/unit-08.md:96	дайте	11	8	same unit		
+598	p-ex-u12-future-imp-4	Вы бу́дете говори́ть	You will be speaking	8	12	ex-u12-future-imp-4	вы будете говорить	12	12	early		
+599	p-ex-u14-future-person-8	Они бу́дут говори́ть	They will be speaking	8	14	ex-u14-future-person-8	они будут говорить	14	14	early		
+600	p-ex-or-u14-future-aspect-6	порабо́тать	work for a while	8	8	personal/src/fast/fast-06.md:169	поработаю	14	8	same unit		
+601	x-направо	напра́во	to the right	8	8	personal/src/fast/fast-06.md:132	направо	8	8	same unit		
+602	x-проспект	проспе́кт	avenue	8	8	personal/src/fast/fast-06.md:7	проспект	8	8	same unit		
+603	x-сыр	сыр	cheese	8	8	personal/src/story/unit-08.md:9	сыр	8	8	same unit		
+604	x-помидор	помидо́р	tomato	8	8	personal/src/story/unit-08.md:5	помидоры	8	8	same unit		
+605	x-квартал	кварта́л	block (of buildings)	8	8	personal/src/fast/fast-06.md:133	квартала	20	8	same unit		
+606	x-недалеко	недалеко́	not far	8	8	personal/src/fast/fast-06.md:7	недалеко	8	8	same unit		
+607	x-далекий	далёкий	far, distant	8	8	personal/src/fast/fast-06.md:14	далеко		8	same unit		
+608	x-огурец	огуре́ц	cucumber	8	8	personal/src/story/unit-08.md:6	огурцы	8	8	same unit		
+609	x-рынок	ры́нок	market	8	8	personal/src/story/unit-08.md:39	рынок	8	8	same unit		
+610	x-угол	у́гол	corner	8	8	personal/src/fast/fast-06.md:132	углом	20	8	same unit		
+611	x-поздравлять	поздравля́ть	congratulate	8	8	personal/src/fast/fast-06.md:6	поздравляю		8	same unit		
+612	x-кинотеатр	кинотеа́тр	cinema	8	8	personal/src/fast/fast-06.md:131	кинотеатр	8	8	same unit		
+613	x-переулок	переу́лок	side street, lane	8	8	personal/src/fast/fast-06.md:123	переулок	8	8	same unit		
+614	x-рыбный	ры́бный	fish (adjective)	8	8	personal/src/fast/fast-06.md:123	рыбный	8	8	same unit		
+615	f-rus-fa1d892f	быть	be	8	1	personal/src/unit-01.md:22	е	11	3	context override	быть — unit-03.md:38 есть of existence, not eating	
+616	f-rus-8d58f883	за	behind; for	8	8	personal/src/fast/fast-06.md:132	за	8	8	same unit		
+617	f-rus-6a23336b	пойти́	set off on foot	8	8	personal/src/story/unit-08.md:10	пойдём	20	8	same unit		
+618	f-rus-8a9989d5	ли	whether (question particle)	8	8	personal/src/fast/fast-06.md:147	ли	8	8	same unit		
+619	f-rus-7e20258c	всегда́	always	8	8	personal/src/story/unit-08.md:8	всегда	8	8	same unit		
+620	f-rus-c20aacc2	дово́льно	quite, rather, pretty	8					7	no independent hit		
+621	f-rus-dc92e679	отли́чно	great; very well	8					7	no independent hit		
+622	f-rus-631e94bf	захоте́ть	start wanting; feel like	8					8	no independent hit		
+623	f-rus-38bb3a87	те́ло	body	8					8	no independent hit		
+624	f-rus-fc72b4e7	пойма́ть	catch, pick up	8					8	no independent hit		
+625	f-rus-3939e7d8	вы́бор	choice, selection, option	8					8	no independent hit		
+626	f-rus-aeb27e54	привести́	bring (a person)	8					8	no independent hit		
+627	f-rus-ce142495	хвата́ть	be enough; grab	8					8	no independent hit		
+628	f-rus-4a571428	со́бственный	own	8					8	no independent hit		
+629	f-rus-a2fcf1cc	счёт	bill, account, score	8	13	personal/src/fast/fast-08.md:232	счёт	13	13	early		
+630	f-rus-6628d707	по́здно	it is late, late	8					8	no independent hit		
+631	f-rus-d62649aa	ско́рый	quick, imminent	8	14	personal/src/story/unit-14.md:7	скоро		8	review alternative		
+632	f-rus-8f6802ff	снять	take off, rent	8					8	no independent hit		
+633	f-rus-821ceec6	стра́нный	strange, odd	8					8	no independent hit		
+634	f-rus-326862ed	ми́лый	sweet, dear	8					8	no independent hit		
+635	f-rus-327f4584	во́лос	a hair, strand of hair	8					8	no independent hit		
+636	f-rus-55466dd8	знако́мый	familiar, acquainted	8	8	personal/src/fast/fast-06.md:115	знакомый	8	8	same unit		
+637	f-rus-7244de90	далеко́	far, it is far	8	8	personal/src/fast/fast-06.md:14	далеко	8	8	same unit		
+638	f-rus-14878655	вон	over there	8	8	personal/src/story/unit-08.md:10	вон	8	8	same unit		
+639	f-rus-a901879f	а́дрес	address	8	8	personal/src/unit-08.md:46	адрес	8	8	same unit		
+640	f-rus-a931bbac	сосе́д	neighbour	8	8	personal/src/unit-08.md:62	сосед	8	8	same unit		
+641	f-rus-7eb770dd	штат	state; staff	8	8	personal/src/fast/fast-06.md:22	штате	8	8	same unit		
+642	f-rus-992a1c7c	перее́хать	move (to a new home); cross by vehicle	8	8	personal/src/fast/fast-06.md:5	переехал	8	8	same unit		
+643	f-rus-c297544f	ста́нция	station	8	8	personal/src/fast/fast-06.md:7	станции	9	8	same unit		
+644	f-rus-82017bf5	я́блоко	apple	8	8	personal/src/story/unit-08.md:6	яблоки	8	8	same unit		
+645	p-ex-u9-cardinal-0	ноль	0	9	9	personal/src/unit-09.md:9	ноль	9	9	same unit		
+646	p-ex-u9-hundreds-1	две́сти	200	9	9	personal/src/unit-09.md:23	двести	9	9	same unit		
+647	p-ex-u9-hundreds-2	три́ста	300	9	9	personal/src/unit-09.md:24	триста	9	9	same unit		
+648	p-ex-u9-hundreds-3	четы́реста	400	9	9	personal/src/unit-09.md:25	четыреста	9	9	same unit		
+649	p-ex-u9-hundreds-4	пятьсо́т	500	9	9	personal/src/unit-09.md:26	пятьсот	9	9	same unit		
+650	p-ex-u9-hundreds-5	шестьсо́т	600	9	9	personal/src/unit-09.md:27	шестьсот	9	9	same unit		
+651	p-ex-u9-hundreds-6	семьсо́т	700	9	9	personal/src/story/unit-09.md:10	семьсот	9	9	same unit		
+652	p-ex-u9-hundreds-7	восемьсо́т	800	9	9	personal/src/fast/fast-07.md:109	восемьсот	9	9	same unit		
+653	p-ex-u9-hundreds-8	девятьсо́т	900	9	9	personal/src/unit-09.md:28	девятьсот	9	9	same unit		
+654	p-ex-u9-thousands-0	ты́сяча	1,000	9	9	personal/src/unit-09.md:22	тысяча	9	9	same unit		
+655	p-ex-u9-thousands-3	две́сти пятна́дцать	215	9	9	ex-u9-thousands-3	двести пятнадцать	9	9	same unit		
+656	p-ex-u9-thousands-4	три́ста три́дцать три	333	9	9	ex-u9-thousands-4	триста тридцать три	9	9	same unit		
+657	p-ex-u9-thousands-6	две/три/четы́ре ты́сячи	2,000/3,000/4,000	9					9	no independent hit		
+658	p-ex-u9-odindva-2	одно животное	one animal	9	9	ex-u9-odindva-2	одно животное	9	9	same unit		
+659	p-ex-u9-odindva-3	одни джинсы	one [pair of] jeans	9	9	ex-u9-odindva-3	одни джинсы	9	9	same unit		
+660	p-ex-u9-quantity-0	один час	one hour	9	9	ex-u9-quantity-0	один час	9	9	same unit		
+661	p-ex-u9-quantity-1	два часа	two hours	9	9	ex-u9-quantity-1	два часа	9	9	same unit		
+662	p-ex-u9-quantity-2	пять часов	five hours	9	9	ex-u9-quantity-2	пять часов	9	9	same unit		
+663	p-ex-u9-quantity-3	двадцать один час	twenty-one hours	9	9	ex-u9-quantity-3	двадцать один час	9	9	same unit		
+664	p-ex-u9-quantity-4	двадцать два часа	twenty-two hours	9	9	ex-u9-quantity-4	двадцать два часа	9	9	same unit		
+665	p-ex-u9-quantity-5	две девушки	two girls	9	9	ex-u9-quantity-5	две девушки	9	9	same unit		
+666	p-ex-u9-quantity-6	пять девушек	five girls	9	9	ex-u9-quantity-6	пять девушек	9	9	same unit		
+667	p-ex-u9-quantity-7	шестнадцать рублей	sixteen rubles	9	9	ex-u9-quantity-7	шестнадцать рублей	9	9	same unit		
+668	p-ex-u9-quantity-8	десять копеек	ten kopecks	9	9	ex-u9-quantity-8	десять копеек	9	9	same unit		
+669	p-ex-u9-quantity-9	сорок один год	forty-one years	9	9	ex-u9-quantity-9	сорок один год	9	9	same unit		
+670	p-ex-u9-quantity-10	пять лет	five years	9	9	ex-u9-quantity-10	пять лет	9	9	same unit		
+671	p-ex-u9-quantity-11	двести три собаки	two hundred and three dogs	9	9	ex-u9-quantity-11	двести три собаки	9	9	same unit		
+672	p-ex-u9-quantity-12	двести тринадцать собак	two hundred and thirteen dogs	9	9	ex-u9-quantity-12	двести тринадцать собак	9	9	same unit		
+673	p-ex-u9-quantity-13	Два́дцать две копе́йки	22 kopecks	9	9	ex-u9-quantity-13	двадцать две копейки	9	9	same unit		
+674	p-ex-u9-quantity-14	Два́дцать пять копе́ек	25 kopecks	9	9	ex-u9-quantity-14	двадцать пять копеек	9	9	same unit		
+675	p-ex-or-u9-quantity-15	стола́	table (genitive singular)	9	9	personal/src/unit-09.md:37	стола	9	9	same unit		
+676	p-ex-u9-pattern-1	три кошки	three cats	9	9	ex-u9-pattern-1	три кошки	9	9	same unit		
+677	p-ex-u9-pattern-5	Есть оди́н кот	There is one cat	9	9	ex-u9-pattern-5	есть один кот	9	9	same unit		
+678	p-ex-u9-pattern-6	Пять рубле́й	Five roubles	9	9	personal/src/unit-09.md:94	пять рублей	9	9	same unit		
+679	p-ex-or-u10-animate-6	друзе́й	friends (genitive or accusative plural)	9	9	ex-u9-pattern-4	друзей	9	9	same unit		
+680	p-ex-u14-impersonal-0	Ему было холодно	He was cold	9	14	ex-u14-impersonal-0	ему было холодно	14	14	early		
+681	p-ex-u14-impersonal-1	Им было скучно	They were bored	9	14	ex-u14-impersonal-1	им было скучно	14	14	early		
+682	p-ex-u14-impersonal-2	ей было холодно	she was cold	9	14	ex-u14-impersonal-2	ей было холодно	14	14	early		
+683	p-ex-u17-years-0	один год	one year	9	9	personal/src/fast/fast-07.md:395	один год	9	9	same unit		
+684	p-ex-u17-years-1	два года	two years	9	9	personal/src/fast/fast-07.md:402	два года	9	9	same unit		
+685	p-ex-u17-age-0	мне двадцать лет	I am 20 (years old)	9	17	ex-u17-age-0	мне двадцать лет	17	17	early		
+686	p-ex-u17-age-1	двадцать лет	20 years	9	17	ex-u17-age-0	двадцать лет	17	17	early		
+687	p-ex-u17-clock-1	час	hour	9	9	personal/src/fast/fast-07.md:52	часы	9	9	same unit		
+688	p-ex-u19-prefix-caution-2	написа́ть	to write	9	9	personal/src/fast/fast-07.md:468	написал	12	9	same unit		
+689	p-ex-u26-vy-capital-2	вам	to you (polite or plural)	9	9	personal/src/fast/fast-07.md:11	вам	9	9	same unit		
+690	x-рубль	рубль	rouble	9	9	personal/src/unit-09.md:92	рубль	9	9	same unit		
+691	x-сахар	са́хар	sugar	9	9	personal/src/fast/fast-07.md:189	сахар	9	9	same unit		
+692	x-чашка	ча́шка	cup	9	9	personal/src/story/unit-09.md:22	чашка	9	9	same unit		
+693	x-зеркало	зе́ркало	mirror	9	9	personal/src/fast/fast-07.md:66	зеркало	9	9	same unit		
+694	x-матрешка	матрёшка	nesting doll	9	9	personal/src/fast/fast-07.md:10	матрёшку	9	9	same unit		
+695	x-сладкий	сла́дкий	sweet	9	9	personal/src/fast/fast-07.md:463	сладкий	9	9	same unit		
+696	x-икра	икра́	caviar	9	9	personal/src/fast/fast-07.md:351	икра	9	9	same unit		
+697	x-игрушка	игру́шка	toy	9	9	personal/src/fast/fast-07.md:64	игрушка	9	9	same unit		
+698	x-килограмм	килогра́мм	kilogram	9	9	personal/src/story/unit-09.md:6	килограмм	9	9	same unit		
+699	x-мороженое	моро́женое	ice cream	9	9	personal/src/fast/fast-07.md:362	мороженое	9	9	same unit		
+700	x-творог	творо́г	cottage cheese	9	9	personal/src/fast/fast-07.md:245	творог	9	9	same unit		
+701	x-котлета	котле́та	cutlet, meat patty	9	9	personal/src/fast/fast-07.md:351	котлеты		9	same unit		
+702	x-платок	плато́к	headscarf, shawl	9	9	personal/src/fast/fast-07.md:20	платок	9	9	same unit		
+703	x-апельсин	апельси́н	orange	9	9	personal/src/fast/fast-07.md:142	апельсины	9	9	same unit		
+704	x-колбаса	колбаса́	sausage	9	9	personal/src/fast/fast-07.md:180	колбаса	9	9	same unit		
+705	x-лимон	лимо́н	lemon	9	9	personal/src/fast/fast-07.md:133	лимон	9	9	same unit		
+706	x-молочный	моло́чный	dairy, milk (adjective)	9	9	personal/src/fast/fast-07.md:256	молочный	9	9	same unit		
+707	x-фрукт	фрукт	fruit	9	9	personal/src/fast/fast-07.md:340	фрукты		9	same unit		
+708	x-шапка	ша́пка	hat, winter hat	9	9	personal/src/fast/fast-07.md:63	шапка	9	9	same unit		
+709	x-деньги	де́ньги	money	9	9	personal/src/fast/fast-07.md:501	деньги	9	9	same unit		
+710	x-кукла	ку́кла	doll	9	9	personal/src/fast/fast-07.md:75	кукла	9	9	same unit		
+711	x-штука	шту́ка	piece, item	9	9	personal/src/fast/fast-07.md:183	штуку	9	9	same unit		
+712	x-браслет	брасле́т	bracelet	9	9	personal/src/fast/fast-07.md:62	браслет	9	9	same unit		
+713	x-бусы	бу́сы	beads	9	9	personal/src/fast/fast-07.md:67	бусы	9	9	same unit		
+714	x-икона	ико́на	icon	9	9	personal/src/fast/fast-07.md:430	икону	9	9	same unit		
+715	x-конфета	конфе́та	sweet, candy	9	9	personal/src/fast/fast-07.md:191	конфеты		9	same unit		
+716	x-лимонад	лимона́д	lemonade	9	9	personal/src/fast/fast-07.md:356	лимонад	9	9	same unit		
+717	x-мыло	мы́ло	soap	9	9	personal/src/fast/fast-07.md:93	мыло	9	9	same unit		
+718	x-печенье	пече́нье	biscuits, cookies	9	9	personal/src/fast/fast-07.md:354	печенье	9	9	same unit		
+719	x-пирожное	пиро́жное	pastry, cake	9	9	personal/src/fast/fast-07.md:354	пирожное	9	9	same unit		
+720	x-продукты	проду́кты	groceries, food	9	9	personal/src/fast/fast-07.md:341	продукты	9	9	same unit		
+721	x-сдача	сда́ча	change (money)	9	9	personal/src/story/unit-09.md:10	сдача	9	9	same unit		
+722	x-сметана	смета́на	sour cream	9	9	personal/src/fast/fast-07.md:313	сметану	9	9	same unit		
+723	x-чек	чек	receipt	9	9	personal/src/fast/fast-07.md:261	чек	9	9	same unit		
+724	x-доллар	до́ллар	dollar	9	9	personal/src/unit-09.md:104	доллар	9	9	same unit		
+725	x-желтый	жёлтый	yellow	9	9	personal/src/fast/fast-07.md:123	жёлтый	9	9	same unit		
+726	x-золотой	золото́й	gold, golden	9	9	personal/src/fast/fast-07.md:55	золотые		9	same unit		
+727	x-капуста	капу́ста	cabbage	9	9	personal/src/fast/fast-07.md:176	капуста	9	9	same unit		
+728	x-копейка	копе́йка	kopeck	9	9	personal/src/unit-09.md:103	копейка	9	9	same unit		
+729	x-масло	ма́сло	butter, oil	9	9	personal/src/fast/fast-07.md:349	масло	9	9	same unit		
+730	x-мясной	мясно́й	meat (adjective)	9	9	personal/src/fast/fast-07.md:293	мясной	9	9	same unit		
+731	x-полкило	полкило́	half a kilo	9	9	personal/src/story/unit-09.md:7	полкило	9	9	same unit		
+732	x-скучный	ску́чный	boring	9	9	personal/src/fast/fast-07.md:476	скучно		9	same unit		
+733	x-янтарь	янта́рь	amber	9	9	personal/src/fast/fast-07.md:71	янтарь	9	9	same unit		
+734	x-батон	бато́н	long loaf	9	9	personal/src/fast/fast-07.md:287	батон	9	9	same unit		
+735	x-блузка	блу́зка	blouse	9	9	personal/src/fast/fast-07.md:45	блузку	9	9	same unit		
+736	x-виноград	виногра́д	grapes	9	9	personal/src/fast/fast-07.md:224	виноград	9	9	same unit		
+737	x-голубой	голубо́й	light blue	9	9	personal/src/fast/fast-07.md:127	голубой	9	9	same unit		
+738	x-горчица	горчи́ца	mustard	9	9	personal/src/fast/fast-07.md:346	горчица	9	9	same unit		
+739	x-груша	гру́ша	pear	9	9	personal/src/fast/fast-07.md:223	груша	9	9	same unit		
+740	x-десерт	десе́рт	dessert	9	9	personal/src/fast/fast-07.md:463	десерт	9	9	same unit		
+741	x-детский	де́тский	children's	9	9	personal/src/fast/fast-07.md:79	детские	9	9	same unit		
+742	x-картофель	карто́фель	potatoes	9	9	personal/src/fast/fast-07.md:177	картофель	9	9	same unit		
+743	x-коньяк	конья́к	brandy	9	9	personal/src/fast/fast-07.md:357	коньяк	9	9	same unit		
+744	x-макароны	макаро́ны	pasta	9	9	personal/src/fast/fast-07.md:347	макароны	9	9	same unit		
+745	x-минеральный	минера́льный	mineral	9	9	personal/src/fast/fast-07.md:356	минеральная		9	same unit		
+746	x-морковь	морко́вь	carrots	9	9	personal/src/fast/fast-07.md:218	морковь	9	9	same unit		
+747	x-овощной	овощно́й	vegetable (adjective)	9	9	personal/src/fast/fast-07.md:298	овощной	9	9	same unit		
+748	x-перец	пе́рец	pepper	9	9	personal/src/fast/fast-07.md:134	перец	9	9	same unit		
+749	x-свежий	све́жий	fresh	9	9	personal/src/fast/fast-07.md:448	свежие		9	same unit		
+750	x-свинина	свини́на	pork	9	9	personal/src/fast/fast-07.md:312	свинину	9	9	same unit		
+751	x-сливки	сли́вки	cream	9	9	personal/src/fast/fast-07.md:361	сливки	9	9	same unit		
+752	x-соль	соль	salt	9	9	personal/src/fast/fast-07.md:319	соль	9	9	same unit		
+753	x-сосиска	соси́ска	frankfurter	9	9	personal/src/fast/fast-07.md:351	сосиски		9	same unit		
+754	x-флаг	флаг	flag	9	9	personal/src/fast/fast-07.md:132	флаг	9	9	same unit		
+755	x-шампунь	шампу́нь	shampoo	9	9	personal/src/fast/fast-07.md:92	шампунь	9	9	same unit		
+756	x-шоколад	шокола́д	chocolate	9	9	personal/src/fast/fast-07.md:359	шоколад	9	9	same unit		
+757	x-яйцо	яйцо́	egg	9	9	personal/src/fast/fast-07.md:140	яйцо	9	9	same unit		
+758	f-rus-43521d4c	уже́	already, by this time, by now	9	9	personal/src/fast/fast-07.md:244	уже	9	9	same unit		
+759	f-rus-a41084d4	мно́го	a lot of, many	9	9	personal/src/unit-09.md:49	много	9	9	same unit		
+760	f-rus-7ff4c087	ка́ждый	each, every, everyone	9	9	personal/src/fast/fast-07.md:464	каждое	13	9	same unit		
+761	f-rus-d0d1ca57	посмотре́ть	look, watch	9	9	personal/src/fast/fast-07.md:408	посмотрите		9	same unit		
+762	f-rus-979b3191	купи́ть	buy, purchase	9	9	personal/src/unit-09.md:88	купил	9	9	same unit		
+763	f-rus-595ed41a	не́сколько	some, a few	9	9	personal/src/unit-09.md:49	несколько	9	9	same unit		
+764	f-rus-87ffe381	пить	drink	9	9	personal/src/fast/fast-07.md:464	пьют	13	9	same unit		
+765	f-rus-1b4012f1	у́тром	in the morning	9	9	personal/src/fast/fast-07.md:244	утром	9	9	same unit		
+766	f-rus-e38c8dae	пода́рок	present, gift	9	9	personal/src/fast/fast-07.md:517	подарок	9	9	same unit		
+767	f-rus-85592c56	фотогра́фия	photography, photograph, photo	9					8	no independent hit		
+768	f-rus-c806eca3	хоть	at least; even; though	9					8	no independent hit		
+769	f-rus-c299ca0f	тюрьма́	prison, jail	9					9	no independent hit		
+770	f-rus-b66d09d7	ситуа́ция	situation	9					9	no independent hit		
+771	f-rus-b58ac4bd	станови́ться	become	9					9	no independent hit		
+772	f-rus-a4494036	согласи́ться	to agree (to), to consent	9					9	no independent hit		
+773	f-rus-04df5844	легко́	easy, easily, lightly	9					9	no independent hit		
+774	f-rus-b18a4797	укра́сть	steal	9					9	no independent hit		
+775	f-rus-bfb3d603	ожида́ть	expect, anticipate, await	9					9	no independent hit		
+776	f-rus-68cb51e1	съесть	eat, eat up	9					9	no independent hit		
+777	f-rus-cb86d406	боль	pain, pang, stab	9					9	no independent hit		
+778	f-rus-6cd3abf6	сообще́ние	message	9					9	no independent hit		
+779	f-rus-c1a87f0f	опозда́ть	be late, be overdue	9					9	no independent hit		
+780	f-rus-6a23e7c5	измени́ть	change, alter, vary	9	18	ex-u18-relative-3	изменил		18	early		
+781	f-rus-a06f2748	вино́	wine	9	5	personal/src/fast/fast-04.md:117	вина	9	5	context override	вино́ — fast/fast-04.md:117 вина	
+782	f-rus-c21cea16	я́сно	clearly, evidently, clear	9					9	no independent hit		
+783	f-rus-1a450737	пре́жде	before, first, formerly	9					9	no independent hit		
+784	f-rus-c4ad6b66	ма́ло	little, few, not enough	9	9	personal/src/unit-09.md:49	мало	9	9	same unit		
+785	f-rus-25003bae	плати́ть	pay	9	9	personal/src/fast/fast-07.md:15	платите	9	9	same unit		
+786	f-rus-37bed698	оде́жда	clothes, clothing	9	9	personal/src/fast/fast-07.md:88	одежда	9	9	same unit		
+787	f-rus-4a7147eb	со́лнце	sun	9	9	personal/src/fast/fast-07.md:138	солнце	9	9	same unit		
+788	f-rus-6faf539d	телеви́зор	television set, TV set	9	9	personal/src/fast/fast-07.md:87	телевизор	9	9	same unit		
+789	f-rus-2fc14f21	цена́	price, worth, value	9	9	personal/src/fast/fast-07.md:452	цены		9	same unit		
+790	f-rus-cae401b5	пи́во	beer	9	9	personal/src/fast/fast-07.md:356	пиво	9	9	same unit		
+791	f-rus-af240549	миллио́н	million	9	9	personal/src/unit-09.md:25	миллион	9	9	same unit		
+792	f-rus-7c8b6811	часы́	clock, watch	9	9	personal/src/fast/fast-07.md:52	часы	9	9	same unit		
+793	f-rus-8b04a0fa	покупа́ть	buy	9	9	personal/src/fast/fast-07.md:462	покупаем	12	9	same unit		
+794	f-rus-32f35316	су́мка	bag, pouch	9	9	personal/src/fast/fast-07.md:528	сумка	9	9	same unit		
+795	f-rus-e39bc7ab	вкус	taste, manner, style	9	9	personal/src/fast/fast-07.md:451	вкус	9	9	same unit		
+796	f-rus-efd7210b	це́рковь	church	9	9	personal/src/fast/fast-07.md:460	церкви	27	9	same unit		
+797	f-rus-bdc090b7	мя́со	meat	9	9	personal/src/fast/fast-07.md:190	мясо	9	9	same unit		
+798	f-rus-2384a74a	де́тство	childhood	9	9	personal/src/fast/fast-07.md:451	детства		9	same unit		
+799	f-rus-56f5e4fe	хо́лодно	it is cold, coldly	9	9	personal/src/fast/fast-07.md:475	холодно	9	9	same unit		
+800	f-rus-1a505cc7	кольцо́	ring, hoop	9	9	personal/src/fast/fast-07.md:46	кольцо	9	9	same unit		
+801	p-ex-u10-pronoun-1	Без неё	Without her	10	10	ex-u10-pronoun-1	без неё	10	10	same unit		
+802	p-ex-u10-preposition-1	Ко́фе без молока́	coffee without milk	10	10	ex-u10-preposition-1	кофе без молока	10	10	same unit		
+803	p-ex-u10-preposition-2	Я из А́нглии	I'm from England	10	10	ex-u10-preposition-2	я из англии	10	10	same unit		
+804	p-ex-u10-preposition-3	Отойти от травы	move away from the grass	10	10	ex-u10-preposition-3	отойти от травы	10	10	same unit		
+805	p-ex-or-u10-preposition-7	без	without	10	10	personal/src/unit-10.md:30	без	10	10	same unit		
+806	p-ex-u10-animate-1	Эти женщины	these women	10	10	ex-u10-animate-1	эти женщины	10	10	same unit		
+807	p-ex-or-u10-animate-3	же́нщины	women (nominative plural)	10	10	ex-u10-animate-1	женщины	10	10	same unit		
+808	p-ex-or-u10-animate-5	бра́тьев	brothers (genitive or accusative plural)	10	10	ex-or-u10-animate-5	братьев	10	10	same unit		
+809	x-напротив	напро́тив	opposite	10	10	personal/src/unit-10.md:61	напротив	10	10	same unit		
+810	f-rus-6482677e	име́ть	have	10	10	personal/src/unit-10.md:7	иметь	10	10	same unit		
+811	f-rus-dd99d64e	по́сле	after, afterwards, later	10	10	personal/src/unit-10.md:59	после	10	10	same unit		
+812	f-rus-c503c9b4	подожда́ть	wait	10	10	personal/src/story/unit-10.md:10	подождите	16	10	same unit		
+813	f-rus-64ee0e20	нельзя́	can't	10	10	personal/src/story/unit-10.md:10	нельзя	10	10	same unit		
+814	f-rus-2671a84b	пра́во	right; law	10	10	personal/src/unit-10.md:7	право	10	10	same unit		
+815	f-rus-41fe8549	жени́ться	marry (of a man)	10					9	no independent hit		
+816	f-rus-e5cbe0fd	кора́бль	ship, vessel, liner	10					9	no independent hit		
+817	f-rus-f152fcb9	проводи́ть	spend (time); conduct	10					10	no independent hit		
+818	f-rus-5fd4c5b6	отли́чный	excellent	10					10	no independent hit		
+819	f-rus-8e439d20	предста́вить	imagine, present	10					10	no independent hit		
+820	f-rus-9d94ca51	самолёт	aircraft, aeroplane, airplane	10	30	personal/src/story/unit-30.md:6	самолёт	30	30	early		
+821	f-rus-94fbd9a9	мысль	thought, idea	10					10	no independent hit		
+822	f-rus-afd0e181	пона́добиться	to be needed	10					10	no independent hit		
+823	f-rus-e13bdf67	вы́звать	to call, to send for	10					10	no independent hit		
+824	f-rus-9a25ad28	врать	lie, tell lies	10					10	no independent hit		
+825	f-rus-1d387e55	цель	aim, goal, object	10					10	no independent hit		
+826	f-rus-3f17e80f	цвето́к	flower, blossom	10					10	no independent hit		
+827	f-rus-5729980b	ужа́сный	terrible, horrible	10					10	no independent hit		
+828	f-rus-eeaf703e	уби́йство	murder, assassination	10					10	no independent hit		
+829	f-rus-28bbeae3	победи́ть	win, triumph, prevail	10					10	no independent hit		
+830	f-rus-85050925	попыта́ться	try (perfective)	10					10	no independent hit		
+831	f-rus-4152c364	о́коло	by, near, around	10	10	personal/src/unit-10.md:60	около	10	10	same unit		
+832	f-rus-bed7127d	компью́тер	computer	10	10	personal/src/story/unit-10.md:5	компьютер	10	10	same unit		
+833	p-ex-or-u11-past-read-1	чита́ла	she read; she was reading	11	11	personal/src/unit-11.md:12	читала	11	11	same unit		
+834	p-ex-u11-past-read-4	Он чита́л	He was reading	11	11	ex-u11-past-read-4	он читал	11	11	same unit		
+835	p-ex-u11-past-read-5	Она чита́ла	She was reading	11	11	personal/src/story/unit-11.md:20	она читала	11	11	same unit		
+836	p-ex-u11-past-be-5	Она была́ краси́вая	She was beautiful	11	11	ex-u11-past-be-5	она была красивая	11	11	same unit		
+837	p-ex-u11-past-aspect-0	я читал	I was reading	11	11	personal/src/unit-11.md:22	я читал	11	11	same unit		
+838	p-ex-u11-past-aspect-1	я прочитал	I read	11	11	ex-u11-past-aspect-1	я прочитал	11	11	same unit		
+839	p-ex-u11-reflexive-4	Он улыба́лся	He was smiling	11	11	ex-u11-reflexive-4	он улыбался	11	11	same unit		
+840	p-ex-u11-reflexive-5	Она улыба́лась	She was smiling	11	11	ex-u11-reflexive-5	она улыбалась	11	11	same unit		
+841	x-начаться	нача́ться	begin	11	11	personal/src/unit-11.md:85	начался		11	same unit		
+842	x-весить	ве́сить	weigh	11	11	personal/src/story/unit-11.md:11	весь		11	same unit		
+843	x-долгий	до́лгий	long (in time)	11	11	personal/src/story/unit-11.md:10	долго		11	same unit		
+844	x-ужин	у́жин	supper	11	11	personal/src/story/unit-11.md:8	ужин	11	11	same unit		
+845	f-rus-1cfef8a9	весь	all, the whole of, everything	11	2	personal/src/unit-02.md:52	всё	11	11	context override	весь — story/unit-11.md, весь день, separate card for всё	
+846	f-rus-acf5bd58	игра́ть	play	11	11	personal/src/story/unit-11.md:10	играли		11	same unit		
+847	f-rus-a3031145	занима́ться	study; do (a sport)	11	11	personal/src/unit-11.md:66	заниматься	11	11	same unit		
+848	f-rus-e6c0b321	до́лго	a long time	11	11	personal/src/story/unit-11.md:10	долго	11	11	same unit		
+849	f-rus-fb4daab4	вы́играть	win, gain	11	11	personal/src/story/unit-11.md:10	выиграл		11	same unit		
+850	f-rus-3dee7fee	возвраща́ться	return, go back, revert	11	11	personal/src/unit-11.md:75	возвращаться	11	11	same unit		
+851	f-rus-28e828ff	подру́га	friend (female), girlfriend	11					10	no independent hit		
+852	f-rus-68f67396	отпусти́ть	let go, let off, set free	11					11	no independent hit		
+853	f-rus-147c73be	стара́ться	try hard, strive	11					11	no independent hit		
+854	f-rus-3516ed79	спо́соб	method	11					11	no independent hit		
+855	f-rus-20f4979b	смея́ться	to laugh, to laugh at, to mock	11					11	no independent hit		
+856	f-rus-04deae13	бога́тый	rich; wealthy	11					11	no independent hit		
+857	f-rus-9dff5a0a	отказа́ться	refuse, decline, repudiate	11					11	no independent hit		
+858	f-rus-e9fb2924	упа́сть	to fall, drop, to sink	11					11	no independent hit		
+859	f-rus-eb2530fe	речь	speech; language	11					11	no independent hit		
+860	f-rus-6ad96a91	наско́лько	how much; to what extent	11					11	no independent hit		
+861	f-rus-faefe5fd	гора́	mountain, hill	11					11	no independent hit		
+862	f-rus-cdd1e5f8	мне́ние	opinion	11					11	no independent hit		
+863	f-rus-1da858d1	да́льше	farther, further, then	11					11	no independent hit		
+864	f-rus-ccdec275	добра́ться	reach	11					11	no independent hit		
+865	f-rus-cd745218	чуть	nearly, a little	11					11	no independent hit		
+866	f-rus-9ed32f4f	состоя́ние	condition, state, fortune	11					11	no independent hit		
+867	f-rus-1a5898a7	начина́ться	begin, start, set in	11	11	personal/src/unit-11.md:75	начинаться	11	11	same unit		
+868	f-rus-c9d2000d	опа́здывать	be late, be overdue	11	11	personal/src/story/unit-11.md:23	опаздываем		11	same unit		
+869	p-ex-u12-future-perf-0	Я скажу́	I will say	12	12	ex-u12-future-perf-0	я скажу	12	12	same unit		
+870	p-ex-u12-future-perf-1	Мы ска́жем	We will say	12	12	ex-u12-future-perf-1	мы скажем	12	12	same unit		
+871	p-ex-or-u13-past-aspect-7	прочита́ть	read through; finish reading	12	11	ex-u11-past-aspect-1	прочитал	12	11	late		
+872	p-ex-u14-future-person-11	Ты ска́жешь	you'll say (singular)	12	14	personal/src/unit-14.md:23	ты скажешь	14	14	early		
+873	x-помочь	помо́чь	help	12	12	personal/src/story/unit-12.md:7	помоги	12	12	same unit		
+874	f-rus-bd7328cd	ну́жно	it is necessary, must	12	12	personal/src/unit-12.md:94	нужно	12	12	same unit		
+875	f-rus-6ce39bb7	позвони́ть	call (on the phone)	12	12	personal/src/unit-12.md:15	позвонить	12	12	same unit		
+876	f-rus-d57c2742	реши́ть	decide, determine, resolve	12	12	personal/src/unit-12.md:17	решить	12	12	same unit		decide (perfective)
+877	f-rus-94ad4c76	помога́ть	help, assist, aid	12	12	personal/src/story/unit-12.md:15	помогать	12	12	same unit		
+878	f-rus-c11401cb	спи́сок	list, record	12					12	no independent hit		
+879	f-rus-859047e4	спра́виться	cope, do, get along	12					12	no independent hit		
+880	f-rus-5b46afc1	по-мо́ему	in my opinion	12					12	no independent hit		
+881	f-rus-9cdb2c56	стена́	wall	12	5	ex-u5-prep-na-stene	стене		5	late		
+882	f-rus-88d91acc	боле́ть	be ill; hurt	12	15	personal/src/story/unit-15.md:5	болит		15	context override	боле́ть — story/unit-15.md:5 болит	
+883	f-rus-5aa91b45	встава́ть	get up, rise, be up	12					12	no independent hit		
+884	f-rus-6bf25c56	сходи́ть	go (there and back)	12	14	personal/src/story/unit-14.md:6	схожу		14	context override	сходи́ть — story/unit-14.md:6 схожу	
+885	f-rus-018b9ac4	ого́нь	fire, light	12					12	no independent hit		
+886	f-rus-28d25054	научи́ться	learn	12	28	ex-u28-perfective-adverb-1	научившись		28	context override	научи́ться — ex-u28-perfective-adverb-1 научившись	
+887	f-rus-423ea248	цвет	color, colour	12					12	no independent hit		
+888	f-rus-a7ad6a74	не́бо	sky, heaven	12					12	no independent hit		
+889	f-rus-05d49d50	существова́ть	exist, be	12					12	no independent hit		
+890	f-rus-d5c8b165	ору́жие	weapon, gun, firearm	12					12	no independent hit		
+891	f-rus-1e3cd59f	адвока́т	lawyer; defense attorney	12					12	no independent hit		
+892	f-rus-7b77a405	ме́ра	measure, step	12					12	no independent hit		
+893	f-rus-5566dc21	доста́ть	get, reach, fetch	12					12	no independent hit		
+894	f-rus-e50c6c83	реша́ть	decide, determine, resolve	12	12	personal/src/unit-12.md:17	решать	12	12	same unit		decide (imperfective)
+895	p-ex-or-u15-say-request-0	скажи́	say! (to one person)	13	13	personal/src/fast/fast-08.md:311	скажи	13	13	same unit		
+896	p-ex-u17-ordinals-0	пе́рвый	first (ordinal number)	13	13	personal/src/fast/fast-08.md:61	первое	13	13	same unit		
+897	p-ex-u17-ordinals-2	тре́тий	third (ordinal number)	13	13	personal/src/fast/fast-08.md:322	третий	13	13	same unit		
+898	p-ex-u21-purpose-0	что́бы	so that	13	13	personal/src/unit-13.md:50	чтобы	13	13	same unit		
+899	p-ex-u21-purpose-1	е́сли	if	13	13	personal/src/unit-13.md:71	если	13	13	same unit		
+900	p-ex-u14-future-person-13	Он ска́жет	he'll say	13	14	personal/src/unit-14.md:24	он скажет	14	14	early		
+901	p-ex-u14-future-person-14	Они ска́жут	they'll say	13	14	personal/src/unit-14.md:27	они скажут	14	14	early		
+902	x-первое	пе́рвое	first course	13	13	personal/src/fast/fast-08.md:61	первое	13	13	same unit		
+903	x-второе	второ́е	main course	13	13	personal/src/fast/fast-08.md:76	второе	13	13	same unit		
+904	x-столик	сто́лик	table (in a café)	13	13	personal/src/fast/fast-08.md:6	столик	13	13	same unit		
+905	x-закуска	заку́ска	starter, snack	13	13	personal/src/fast/fast-08.md:42	закуски		13	same unit		
+906	x-сладкое	сла́дкое	dessert	13	13	personal/src/fast/fast-08.md:112	сладкое	13	13	same unit		
+907	x-вилка	ви́лка	fork	13	13	personal/src/fast/fast-08.md:253	вилка	13	13	same unit		
+908	x-салат	сала́т	salad	13	13	personal/src/fast/fast-08.md:54	салат	13	13	same unit		
+909	x-заказывать	зака́зывать	order	13	13	personal/src/fast/fast-08.md:20	заказывать	13	13	same unit		
+910	x-блюдце	блю́дце	saucer	13	13	personal/src/fast/fast-08.md:253	блюдце	13	13	same unit		
+911	x-борщ	борщ	borscht	13	13	personal/src/fast/fast-08.md:63	борщ	13	13	same unit		
+912	x-девятый	девя́тый	ninth	13	13	personal/src/fast/fast-08.md:327	девятый	13	13	same unit		
+913	x-тарелка	таре́лка	plate	13	13	personal/src/fast/fast-08.md:252	тарелка	13	13	same unit		
+914	x-блюдо	блю́до	dish, course	13	13	personal/src/fast/fast-08.md:40	блюда	13	13	same unit		
+915	x-восьмой	восьмо́й	eighth	13	13	personal/src/fast/fast-08.md:327	восьмой	13	13	same unit		
+916	x-десятый	деся́тый	tenth	13	13	personal/src/fast/fast-08.md:322	десятый	13	13	same unit		
+917	x-салфетка	салфе́тка	napkin	13	13	personal/src/fast/fast-08.md:253	салфетка	13	13	same unit		
+918	x-отдельно	отде́льно	separately	13	13	personal/src/fast/fast-08.md:230	отдельно	13	13	same unit		
+919	x-седьмой	седьмо́й	seventh	13	13	personal/src/fast/fast-08.md:327	седьмой	13	13	same unit		
+920	x-шестой	шесто́й	sixth	13	13	personal/src/fast/fast-08.md:327	шестой	13	13	same unit		
+921	x-гриб	гриб	mushroom	13	13	personal/src/fast/fast-08.md:50	грибы		13	same unit		
+922	x-заказ	зака́з	order	13	13	personal/src/fast/fast-08.md:154	заказ	13	13	same unit		
+923	x-кончить	ко́нчить	finish	13	13	personal/src/unit-13.md:61	кончить	13	13	same unit		
+924	x-рекомендовать	рекомендова́ть	recommend	13	13	personal/src/fast/fast-08.md:41	рекомендует		13	same unit		
+925	x-гарнир	гарни́р	side dish	13	13	personal/src/fast/fast-08.md:162	гарниром	13	13	same unit		
+926	x-зима	зима́	winter	13	13	personal/src/fast/fast-08.md:351	зима	13	13	same unit		
+927	x-осень	о́сень	autumn	13	13	personal/src/fast/fast-08.md:350	осень	13	13	same unit		
+928	x-пирожок	пирожо́к	small pie	13	13	personal/src/fast/fast-08.md:62	пирожки		13	same unit		
+929	f-rus-1f608622	кото́рый	which, that, who	13	13	personal/src/story/unit-13.md:3	которую	16	13	same unit		
+930	f-rus-a43d2f01	бо́льше	bigger, larger, greater	13	13	personal/src/fast/fast-08.md:294	больше	13	13	same unit		
+931	f-rus-698627ef	на́до	it is necessary, need	13	13	personal/src/unit-13.md:67	надо	13	13	same unit		
+932	f-rus-1f2973dc	прийти́	come, arrive	13	7	ex-u7-endings-12	пришёл	19	7	late		
+933	f-rus-f2bc5608	друго́й	other, another, different	13	13	personal/src/fast/fast-08.md:263	другой	13	13	same unit		
+934	f-rus-e2c7de83	ме́сто	place, spot, site	13	13	personal/src/fast/fast-08.md:295	месте	18	13	same unit		
+935	f-rus-2159c07d	уйти́	leave, depart	13	13	personal/src/unit-13.md:13	ушёл	20	13	same unit		
+936	f-rus-21881351	нача́ть	begin, start, commence	13	13	personal/src/unit-13.md:60	начать	13	13	same unit		
+937	f-rus-2ddcdf50	получи́ть	receive, get, obtain	13	13	personal/src/fast/fast-08.md:233	получите	16	13	same unit		receive (perfective)
+938	f-rus-bc74d756	спроси́ть	ask (a question)	13	13	personal/src/unit-13.md:45	спросил		13	same unit		
+939	f-rus-86ae1104	тогда́	then	13	13	personal/src/fast/fast-08.md:199	тогда	13	13	same unit		
+940	f-rus-b6115bbc	вме́сте	together	13	13	personal/src/fast/fast-08.md:230	вместе	13	13	same unit		
+941	f-rus-80cec83e	мину́та	minute, moment	13	13	personal/src/fast/fast-08.md:26	минуту	17	13	same unit		
+942	f-rus-f13aca6f	то́чно	exactly, precisely	13	13	personal/src/fast/fast-08.md:248	точно	13	13	same unit		
+943	f-rus-44ea7b97	приня́ть	take, accept	13	13	personal/src/fast/fast-08.md:154	примите		13	same unit		
+944	f-rus-710bb185	принести́	bring	13	13	personal/src/fast/fast-08.md:25	принесите		13	same unit		
+945	f-rus-d382f8a2	зако́нчить	finish, end	13	13	personal/src/unit-13.md:85	закончу		13	same unit		
+946	f-rus-f359c415	ча́сто	often, frequently	13	13	personal/src/unit-13.md:27	часто	13	13	same unit		
+947	f-rus-ef6ea502	отве́т	answer, reply, response	13	13	personal/src/unit-13.md:20	ответ	13	13	same unit		
+948	f-rus-f6ab195d	обы́чно	usually, generally, commonly	13	13	personal/src/unit-13.md:27	обычно	13	13	same unit		
+949	f-rus-4481af2c	уста́ть	get tired, be tired	13	13	personal/src/unit-13.md:35	устал		13	same unit		
+950	f-rus-89b80d26	продолжа́ть	continue, go on, proceed	13	13	personal/src/unit-13.md:62	продолжать	13	13	same unit		continue (imperfective)
+951	f-rus-68f8678e	сра́зу	immediately	13	13	personal/src/unit-13.md:27	сразу	13	13	same unit		
+952	f-rus-750673b7	начина́ть	begin, start, commence	13	13	personal/src/unit-13.md:60	начинать	13	13	same unit		
+953	f-rus-43550ff4	отпра́вить	send, forward, dispatch	13	13	personal/src/story/unit-13.md:8	отправил		13	same unit		
+954	f-rus-36c0779f	встать	get up, stand up, rise	13	13	personal/src/unit-13.md:13	встал	16	13	same unit		
+955	f-rus-841997eb	обе́д	lunch, dinner, lunch-time	13	13	personal/src/fast/fast-08.md:380	обед	13	13	same unit		
+956	f-rus-1362bd0b	горди́ться	be proud, take pride	13					12	no independent hit		
+957	f-rus-013ea3cc	па́лец	finger, toe	13					12	no independent hit		
+958	f-rus-23c31fe0	зако́н	law, act, statute	13					12	no independent hit		
+959	f-rus-0d0ed612	разгово́р	conversation	13					13	no independent hit		
+960	f-rus-bb6ee561	вокру́г	around	13					13	no independent hit		
+961	f-rus-072a0b57	о́бщий	general, common, mutual	13					13	no independent hit		
+962	f-rus-8ce13c46	поги́бнуть	die, be killed	13					13	no independent hit		
+963	f-rus-10c0637f	умира́ть	die, pass away	13					13	no independent hit		die (imperfective)
+964	f-rus-8c0be844	враг	enemy, foe, opponent	13					13	no independent hit		
+965	f-rus-a86f28c9	та́кже	also, as well, too	13					13	no independent hit		
+966	f-rus-984ed1dc	постоя́нно	constantly, continually	13					13	no independent hit		
+967	f-rus-5cfc0914	предложи́ть	offer, propose, suggest	13					13	no independent hit		
+968	f-rus-ca043da8	ребя́та	guys, kids	13					13	no independent hit		
+969	f-rus-007b2860	результа́т	result, outcome	13					13	no independent hit		
+970	f-rus-49bfca2c	появи́ться	appear, show up, emerge	13					13	no independent hit		
+971	f-rus-335cdc93	поня́тие	idea, notion, conception	13					13	no independent hit		
+972	f-rus-051ae4b4	кури́ть	smoke	13	13	personal/src/unit-13.md:63	курить	13	13	same unit		
+973	f-rus-e197be99	наконе́ц	finally	13	13	personal/src/unit-13.md:27	наконец	13	13	same unit		
+974	f-rus-852dc4c3	голо́дный	hungry	13	13	personal/src/fast/fast-08.md:190	голоден		13	same unit		
+975	f-rus-6342caea	нача́ло	beginning, commencement	13	13	personal/src/unit-13.md:60	начал		13	same unit		
+976	f-rus-67b1898b	здоро́вье	health	13	13	personal/src/fast/fast-08.md:221	здоровье	13	13	same unit		
+977	f-rus-de523785	сади́ться	sit down	13	13	personal/src/fast/fast-08.md:18	садитесь		13	same unit		
+978	f-rus-fdf8f58d	пти́ца	bird	13	13	personal/src/fast/fast-08.md:84	птица	13	13	same unit		
+979	f-rus-6309b2ad	дли́нный	long, lengthy	13	13	personal/src/story/unit-13.md:6	длинная		13	same unit		
+980	f-rus-ce61319f	вдруг	suddenly, all of a sudden	13	13	personal/src/unit-13.md:27	вдруг	13	13	same unit		
+981	f-rus-4da7477d	но́чью	at night	13	13	personal/src/fast/fast-08.md:347	ночью	13	13	same unit		
+982	f-rus-f4da9059	прое́кт	project, design, scheme	13	13	personal/src/story/unit-13.md:10	проект	13	13	same unit		
+983	f-rus-612b95a0	за́втрак	breakfast	13	13	personal/src/fast/fast-08.md:373	завтрак	13	13	same unit		
+984	f-rus-580cea88	горя́чий	hot, heated, hot-tempered	13	13	personal/src/fast/fast-08.md:42	горячие	16	13	same unit		
+985	f-rus-8f76ada9	гря́зный	dirty, muddy	13	13	personal/src/fast/fast-08.md:263	грязный	13	13	same unit		
+986	f-rus-53b03308	число́	number, quantity, date	13	13	personal/src/fast/fast-08.md:324	число	13	13	same unit		
+987	f-rus-75fab983	заказа́ть	order, book, reserve	13	13	personal/src/fast/fast-08.md:6	заказать	13	13	same unit		
+988	p-ex-u14-future-person-12	Вы ска́жете	you'll say (polite or plural)	14	14	personal/src/unit-14.md:26	вы скажете	14	14	same unit		
+989	p-ex-or-u14-future-aspect-4	поговори́ть	have a talk	14	14	ex-u14-future-aspect-1	поговорю	14	14	same unit		
+990	x-выходить	выходи́ть	go out, get off	14	14	personal/src/story/unit-14.md:5	выходить	14	14	same unit		
+991	x-скоро	ско́ро	soon	14	14	personal/src/story/unit-14.md:7	скоро	14	14	same unit		
+992	f-rus-d366ca98	взять	take; pick up	14	14	personal/src/unit-14.md:20	взять	14	14	same unit		
+993	f-rus-9b6cd43c	войти́	enter, go in, come in	14	14	personal/src/story/unit-14.md:21	войти	14	14	same unit		
+994	f-rus-75548267	полага́ть	suppose, assume, think	14					13	no independent hit		
+995	f-rus-a3b62559	душа́	soul	14	16	personal/src/fast/fast-10.md:226	душ		14	review alternative		
+996	f-rus-b28658ca	уда́ться	succeed, manage	14					14	no independent hit		
+997	f-rus-c34ffcbf	вся́кий	every type of, every sort of	14					14	no independent hit		
+998	f-rus-effc5e58	наро́д	people, nation	14					14	no independent hit		
+999	f-rus-311037c1	стра́нно	it is strange	14					14	no independent hit		
+1000	f-rus-6c0da310	сообщи́ть	report, let know, communicate	14					14	no independent hit		
+1001	f-rus-4b1d300f	шу́тка	joke, prank	14					14	no independent hit		
+1002	f-rus-23e45c82	звать	call, call upon	14	3	personal/src/unit-03.md:56	зовут		3	context override	звать — unit-03.md:56 зовут	call, call by name
+1003	f-rus-e5289f94	представля́ть	represent, imagine	14					14	no independent hit		
+1004	f-rus-031f3a76	ужа́сно	terribly, horribly, awfully	14					14	no independent hit		
+1005	f-rus-156d8774	пое́сть	eat, take some food	14					14	no independent hit		
+1006	f-rus-eb571ee2	жела́ть	wish, want	14					14	no independent hit		
+1007	f-rus-29e0e4d5	коро́ль	king	14					14	no independent hit		
+1008	f-rus-88cea236	успе́х	success, luck, progress	14					14	no independent hit		
+1009	f-rus-9d0e18e1	огро́мный	enormous, huge, vast	14					14	no independent hit		
+1010	f-rus-566251c9	ти́хо	quietly, it is calm	14	14	personal/src/unit-14.md:41	тихо	14	14	same unit		
+1011	p-ex-or-u15-aspect-consolidate-4	де́лай	do it! (singular informal)	15	15	ex-or-u15-aspect-consolidate-4	делай	15	15	same unit		
+1012	f-rus-21c55c54	бы	would (conditional)	15	15	personal/src/unit-15.md:58	бы	15	15	same unit		
+1013	f-rus-99b27772	поня́ть	understand, comprehend	15	15	personal/src/unit-15.md:81	понять	15	15	same unit		
+1014	f-rus-d9938111	забы́ть	forget	15	15	personal/src/unit-15.md:25	забыть	15	15	same unit		
+1015	f-rus-1f785199	откры́ть	open	15	11	personal/src/unit-11.md:27	открыто	15	15	review alternative		
+1016	f-rus-81bcc76d	любо́й	any, every, anyone	15	15	personal/src/unit-15.md:44	любое		15	same unit		
+1017	f-rus-bbaac597	волнова́ться	worry, be nervous	15	15	personal/src/story/unit-15.md:29	волнуйтесь	19	15	same unit		
+1018	f-rus-734ee5c3	закры́ть	shut, close, shut off	15	15	personal/src/unit-15.md:45	закройте	15	15	same unit		
+1019	f-rus-ebb34da5	заня́ть	borrow, occupy, take (time)	15	7	personal/src/fast/fast-05.md:174	занят		14	review alternative		
+1020	f-rus-a163008a	поцелова́ть	kiss, give a kiss	15					15	no independent hit		
+1021	f-rus-350b53ed	во́зраст	age	15					15	no independent hit		
+1022	f-rus-36f5a254	вспо́мнить	remember, recollect, recall	15					15	no independent hit		
+1023	f-rus-d07990da	одна́жды	one day	15					15	no independent hit		
+1024	f-rus-fb515447	вро́де	sort of	15					15	no independent hit		
+1025	f-rus-c7cddba5	глу́пый	foolish, stupid, silly	15					15	no independent hit		
+1026	f-rus-28029a9d	убива́ть	kill, murder, assassinate	15					15	no independent hit		
+1027	f-rus-4271ad9a	секу́нда	second	15					15	no independent hit		
+1028	f-rus-4a45bb3c	прода́ть	sell, sell out	15					15	no independent hit		
+1029	f-rus-0edc29bd	сва́дьба	wedding	15					15	no independent hit		
+1030	f-rus-5257c461	систе́ма	system	15					15	no independent hit		
+1031	f-rus-d69eb5a8	вели́кий	great	15					15	no independent hit		
+1032	f-rus-429c12d2	поступи́ть	enter, enrol; act	15					15	no independent hit		
+1033	f-rus-bc492370	наде́ть	put on	15	21	ex-u21-svoy-4	надел		21	early		
+1034	f-rus-d0f5c824	постара́ться	try, seek	15					15	no independent hit		
+1035	f-rus-2dacc217	открыва́ть	open (imperfective)	15	15	personal/src/unit-15.md:77	открывать	15	15	same unit		
+1036	f-rus-4c4e3cc1	входи́ть	enter, go in, come in	15	15	personal/src/unit-15.md:45	входите	20	15	same unit		
+1037	f-rus-b4ed64ad	стра́шный	terrible, frightful, fearful	15	15	personal/src/story/unit-15.md:9	страшного		15	same unit		
+1038	p-ex-u16-inst-prep-0	над	over	16	13	personal/src/unit-13.md:67	надо	16	16	review alternative		
+1039	p-ex-u16-inst-prep-2	пе́ред	before	16	16	personal/src/unit-16.md:76	перед	16	16	same unit		
+1040	p-ex-u16-inst-prep-3	ме́жду	between	16	16	personal/src/unit-16.md:78	между	16	16	same unit		
+1041	p-ex-u16-complements-0	стать	to become	16	16	personal/src/unit-16.md:58	стать	16	16	same unit		
+1042	p-ex-u16-complements-1	оста́ться	remain	16	16	ex-u16-complements-1	остаться	16	16	same unit		
+1043	p-ex-u16-complements-2	каза́ться	appear to be	16	16	ex-u16-complements-2	казаться	16	16	same unit		
+1044	p-ex-u16-complements-3	оказа́ться	turn out to be	16	16	ex-u16-complements-3	оказаться	16	16	same unit		
+1045	p-ex-u17-minutes-0	одна минута	one minute	16	17	personal/src/unit-17.md:33	одна минута	17	17	early		
+1046	p-ex-u17-minutes-2	пять минут	five minutes	16	17	personal/src/unit-17.md:33	пять минут	17	17	early		
+1047	x-сутки	су́тки	day and night, 24 hours	16	16	personal/src/fast/fast-10.md:25	суток	16	16	same unit		
+1048	x-этаж	эта́ж	floor, storey	16	16	personal/src/fast/fast-10.md:99	этажу	16	16	same unit		
+1049	x-должен	до́лжен	must, have to	16	19	personal/src/unit-19.md:43	должен	19	16	review alternative		
+1050	x-самый	са́мый	the most	16	16	personal/src/fast/fast-10.md:21	самом	18	16	same unit		
+1051	x-анкета	анке́та	form, questionnaire	16	16	personal/src/fast/fast-10.md:110	анкету	16	16	same unit		
+1052	x-заполнить	запо́лнить	fill in	16	16	personal/src/fast/fast-10.md:110	заполнить	16	16	same unit		
+1053	x-одеяло	одея́ло	blanket	16	16	personal/src/fast/fast-10.md:195	одеяла	16	16	same unit		
+1054	x-разбудить	разбуди́ть	wake (someone) up	16	16	personal/src/fast/fast-10.md:278	разбудите		16	same unit		
+1055	x-интересоваться	интересова́ться	be interested in	16	16	personal/src/unit-16.md:66	интересоваться	16	16	same unit		
+1056	x-полотенце	полоте́нце	towel	16	16	personal/src/fast/fast-10.md:194	полотенец	16	16	same unit		
+1057	x-чемодан	чемода́н	suitcase	16	16	personal/src/fast/fast-10.md:117	чемоданы	16	16	same unit		
+1058	x-забронировать	заброни́ровать	book, reserve	16	16	personal/src/fast/fast-10.md:20	забронировать	16	16	same unit		
+1059	x-обмен	обме́н	exchange	16	16	personal/src/fast/fast-10.md:11	обмена	16	16	same unit		
+1060	x-подушка	поду́шка	pillow	16	16	personal/src/fast/fast-10.md:195	подушки	16	16	same unit		
+1061	x-расписаться	расписа́ться	sign (one's name)	16	16	personal/src/fast/fast-10.md:112	расписаться	16	16	same unit		
+1062	x-валюта	валю́та	foreign currency	16	16	personal/src/fast/fast-10.md:11	валюты		16	same unit		
+1063	x-ванная	ва́нная	bathroom	16	16	personal/src/fast/fast-10.md:225	ванной	16	16	same unit		
+1064	x-дежурный	дежу́рный	person on duty	16	16	personal/src/fast/fast-10.md:99	дежурная		16	same unit		
+1065	x-командировка	командиро́вка	business trip	16	16	personal/src/fast/fast-10.md:20	командировку	16	16	same unit		
+1066	x-лифт	лифт	lift, elevator	16	16	personal/src/fast/fast-10.md:116	лифте	16	16	same unit		
+1067	x-вешалка	ве́шалка	coat hanger, peg	16	16	personal/src/fast/fast-10.md:196	вешалок	16	16	same unit		
+1068	x-горничная	го́рничная	chambermaid	16	16	personal/src/fast/fast-10.md:191	горничная	16	16	same unit		
+1069	x-месяц	ме́сяц	month	16	16	personal/src/fast/fast-10.md:83	месяц	16	16	same unit		
+1070	x-перерыв	переры́в	break	16	16	personal/src/fast/fast-10.md:158	перерыв	16	16	same unit		
+1071	x-туалет	туале́т	toilet	16	16	personal/src/fast/fast-10.md:8	туалет	16	16	same unit		
+1072	f-rus-a3a1205c	ну́жный	necessary, needed	16	12	personal/src/unit-12.md:94	нужно		16	review alternative		
+1073	f-rus-26042d02	ну	well	16	16	personal/src/story/unit-16.md:11	ну	16	16	same unit		
+1074	f-rus-2f2cf960	оста́вить	leave	16	16	personal/src/fast/fast-10.md:110	оставьте	16	16	same unit		
+1075	f-rus-4cc47a96	проси́ть	ask (for)	16	16	personal/src/fast/fast-10.md:110	прошу		16	same unit		
+1076	f-rus-7c45eed6	че́рез	across, over, through	16	16	personal/src/fast/fast-10.md:260	через	16	16	same unit		
+1077	f-rus-8848b489	гото́вый	ready, prepared, willing	16	16	personal/src/fast/fast-10.md:208	готовы	29	16	same unit		
+1078	f-rus-aefd57a5	что́-нибудь	anything, something	16	16	personal/src/fast/fast-10.md:179	что-нибудь	16	16	same unit		
+1079	f-rus-648dd1b4	по́мощь	help, assistance, aid	16	16	personal/src/fast/fast-10.md:437	помощь	16	16	same unit		
+1080	f-rus-c58e0d27	зна́чить	mean, signify	16	16	personal/src/fast/fast-10.md:113	значит		16	same unit		
+1081	f-rus-7e2a39d0	попроси́ть	request, ask for	16	16	personal/src/fast/fast-10.md:213	попросить	16	16	same unit		
+1082	f-rus-d48fc5f8	счастли́вый	happy, fortunate, lucky	16	16	personal/src/fast/fast-10.md:29	счастливого		16	same unit		
+1083	f-rus-12eda911	вещь	thing, item	16	16	personal/src/fast/fast-10.md:207	вещи	16	16	same unit		
+1084	f-rus-97290012	совсе́м	completely, at all	16	16	personal/src/fast/fast-10.md:37	совсем	16	16	same unit		
+1085	f-rus-e52ed6d1	пото́м	afterwards, then, later on	16	16	personal/src/fast/fast-10.md:207	потом	16	16	same unit		
+1086	f-rus-173b58a8	исто́рия	history, story, event	16	16	personal/src/unit-16.md:66	историей		16	same unit		
+1087	f-rus-fb92b5d8	телефо́н	telephone, phone	16	16	personal/src/fast/fast-10.md:98	телефон	16	16	same unit		
+1088	f-rus-0baee91d	уходи́ть	leave, depart	16	16	personal/src/fast/fast-10.md:212	уходите	20	16	same unit		leave on foot
+1089	f-rus-fcf0b5a4	сторона́	side	16	16	personal/src/fast/fast-10.md:176	сторону		16	same unit		
+1090	f-rus-9a52b9b3	путь	way, track, path	16	16	personal/src/fast/fast-10.md:29	пути		16	same unit		
+1091	f-rus-0caf961a	ключ	key, clue, clef	16	16	personal/src/fast/fast-10.md:116	ключ	16	16	same unit		
+1092	f-rus-dfde3d93	положи́ть	lay, put, place	16	16	personal/src/unit-16.md:81	положил		16	same unit		
+1093	f-rus-dce78217	ря́дом	near, next to, side by side	16	16	personal/src/unit-16.md:79	рядом	16	16	same unit		
+1094	f-rus-024e496b	отда́ть	to give back, to return	16	16	personal/src/fast/fast-10.md:206	отдать	16	16	same unit		
+1095	f-rus-6349d86c	ра́но	it is early, it is too early	16	16	personal/src/fast/fast-10.md:278	рано	16	16	same unit		
+1096	f-rus-d47b3800	соверше́нно	totally	16	16	personal/src/fast/fast-10.md:107	совершенно	16	16	same unit		
+1097	f-rus-0762225f	це́лый	whole, entire	16	16	personal/src/fast/fast-10.md:68	целую	23	16	same unit		
+1098	f-rus-6517a858	явля́ться	be; appear	16	16	personal/src/fast/fast-10.md:342	является	19	16	same unit		
+1099	f-rus-ecb6212c	забра́ть	pick up, collect	16	16	personal/src/fast/fast-10.md:207	заберу		16	same unit		
+1100	f-rus-8a6e918e	полови́на	half	16	16	personal/src/fast/fast-10.md:386	половине	17	16	same unit		
+1101	f-rus-4e16732d	обра́тно	back; in the opposite direction	16	16	personal/src/fast/fast-10.md:110	обратно	16	16	same unit		
+1102	f-rus-41143225	лежа́ть	lie, be lying down	16	16	personal/src/unit-16.md:81	лежит		16	same unit		
+1103	f-rus-12ed15e9	убра́ть	clean, tidy, clean up	16	16	personal/src/fast/fast-10.md:212	убрать	16	16	same unit		
+1104	f-rus-8ccd71d4	бе́дный	poor	16					15	no independent hit		
+1105	f-rus-db9b6376	вперёд	forward, ahead	16					16	no independent hit		
+1106	f-rus-de45a05a	подходи́ть	approach; fit, suit	16					16	no independent hit		
+1107	f-rus-42f331c5	по́льзоваться	use, make use of	16					16	no independent hit		
+1108	f-rus-71fdc12a	здо́рово	great!, splendid	16					16	no independent hit		
+1109	f-rus-4ac09818	ина́че	otherwise, differently	16					16	no independent hit		
+1110	f-rus-ae188afa	ста́рший	elder, oldest, eldest	16	18	personal/src/unit-18.md:28	старше		18	context override	ста́рший — unit-18.md:28 старше	
+1111	f-rus-f98fcae9	перево́д	translation; transfer	16					16	no independent hit		
+1112	f-rus-9606f484	зада́ть	give, set; ask (a question)	16					16	no independent hit		
+1113	f-rus-02952696	по́лностью	completely, utterly, in full	16					16	no independent hit		
+1114	f-rus-bb2ae037	уго́дно	-ever; any at all	16					16	no independent hit		
+1115	f-rus-0289b827	звезда́	star, famous person	16					16	no independent hit		
+1116	f-rus-0a45a686	изве́стный	well-known, famous	16					16	no independent hit		
+1117	f-rus-6fed8c2e	ло́шадь	horse	16					16	no independent hit		
+1118	f-rus-a1e053af	сча́стье	happiness, luck, good fortune	16					16	no independent hit		
+1119	f-rus-bbd2b4e3	вы́яснить	find out, find, determine	16					16	no independent hit		
+1120	f-rus-1e43428d	бума́га	paper, document	16	16	personal/src/fast/fast-10.md:186	бумаги	16	16	same unit		
+1121	f-rus-34ba3d15	крова́ть	bed	16	16	personal/src/fast/fast-10.md:207	кровати	16	16	same unit		
+1122	f-rus-fcbc7dcb	обраща́ться	appeal to, address, turn to	16	16	personal/src/fast/fast-10.md:179	обращайтесь		16	same unit		
+1123	f-rus-bbea51fa	руба́шка	shirt	16	16	personal/src/fast/fast-10.md:206	рубашки		16	same unit		
+1124	f-rus-40609731	душ	shower	16	16	personal/src/fast/fast-10.md:226	душ	16	16	same unit		
+1125	f-rus-69411547	присла́ть	send	16	16	personal/src/fast/fast-10.md:250	пришлю		16	same unit		
+1126	f-rus-026a4b35	подня́ться	to climb, come up	16	16	personal/src/fast/fast-10.md:116	подняться	16	16	same unit		
+1127	f-rus-0b3fc5b7	тро́е	three (people)	16	16	personal/src/fast/fast-10.md:26	трое	16	16	same unit		
+1128	p-ex-u17-ordinals-3	восемнадцатую девушку	the eighteenth girl (object)	17	17	ex-u17-ordinals-3	восемнадцатую девушку	17	17	same unit		
+1129	p-ex-u17-minutes-1	две минуты	two minutes	17	17	personal/src/unit-17.md:33	две минуты	17	17	same unit		
+1130	p-ex-u17-clock-answers-0	четверть восьмого	7:15	17	17	ex-u17-clock-answers-0	четверть восьмого	17	17	same unit		
+1131	p-ex-u17-clock-answers-2	без четверти восемь	7:45	17	17	ex-u17-clock-answers-2	без четверти восемь	17	17	same unit		
+1132	p-ex-u17-calendar-date-0	Двадцать восьмое августа	the twenty-eighth of August	17	17	ex-u17-calendar-date-0	двадцать восьмое августа	17	17	same unit		
+1133	f-rus-cb433194	приходи́ть	arrive	17	17	personal/src/story/unit-17.md:5	приходи	20	17	same unit		
+1134	f-rus-99752250	рожде́ние	birth	17	17	personal/src/unit-17.md:91	рождения		17	same unit		
+1135	f-rus-9d4fe0dd	роди́ться	be born, come into being	17	17	personal/src/story/unit-17.md:22	родился		17	same unit		
+1136	f-rus-903e654e	отпра́виться	start, leave, depart	17					16	no independent hit		
+1137	f-rus-e3911599	о́браз	image; way, manner	17					17	no independent hit		
+1138	f-rus-c782b188	неме́дленно	immediately, at once	17					17	no independent hit		
+1139	f-rus-b7ab4ff3	лёгкий	light, easy, slight	17	18	personal/src/unit-18.md:34	лёгкий	18	18	early		
+1140	f-rus-d9b9689c	тяжёлый	heavy, hard, difficult	17					17	no independent hit		
+1141	f-rus-a34a626b	преступле́ние	crime, offence, felony	17					17	no independent hit		
+1142	f-rus-a77c98b4	звоно́к	call; bell	17					17	no independent hit		
+1143	f-rus-6130760d	повезти́	carry, take; be lucky	17					17	no independent hit		
+1144	f-rus-8ca8325d	грани́ца	border, boundary	17					17	no independent hit		
+1145	f-rus-e28ebb43	защити́ть	defend, protect	17					17	no independent hit		
+1146	f-rus-8a3f0624	мечта́	dream, aspiration	17					17	no independent hit		
+1147	f-rus-496c3587	просну́ться	wake up, awake	17	28	personal/src/story/unit-28.md:5	проснувшись		28	context override	просну́ться — story/unit-28.md:5 проснувшись	
+1148	f-rus-36c3e7dd	долг	debt, duty	17					17	no independent hit		
+1149	f-rus-648f1428	позва́ть	call, call upon	17					17	no independent hit		
+1150	f-rus-4b132bc5	ошиба́ться	make mistakes, be mistaken	17					17	no independent hit		
+1151	f-rus-63d58ca7	насто́лько	so, thus	17					17	no independent hit		
+1152	f-rus-6dacefaf	удово́льствие	pleasure, amusement	17	17	personal/src/story/unit-17.md:6	удовольствием		17	same unit		
+1153	p-ex-u18-comparison-1	лу́чший	best, better	18	18	ex-u18-comparison-1	лучший	18	18	same unit		
+1154	p-ex-u18-comparison-3	наибо́льший	the biggest	18	18	ex-u18-comparison-3	наибольший	18	18	same unit		
+1155	x-хуже	ху́же	worse	18	18	personal/src/unit-18.md:24	хуже	18	18	same unit		
+1156	f-rus-94ba8a42	лу́чше	better, it is better	18	18	personal/src/unit-18.md:23	лучше	18	18	same unit		
+1157	f-rus-3f085354	бо́лее	more	18	18	personal/src/unit-18.md:49	более	18	18	same unit		
+1158	f-rus-7cb1f3f9	дорого́й	expensive; dear	18	18	personal/src/unit-18.md:29	дорогой	18	18	same unit		
+1159	f-rus-002a8d95	высо́кий	high, tall	18	18	personal/src/unit-18.md:31	высокий	18	18	same unit		
+1160	f-rus-b66c87e7	просто́й	simple, plain	18	18	personal/src/unit-18.md:33	простой	18	18	same unit		
+1161	f-rus-8e2cc9e1	ме́ньше	less; smaller	18	18	personal/src/unit-18.md:26	меньше	18	18	same unit		
+1162	f-rus-954d2097	сло́жный	complicated, complex	18	18	personal/src/unit-18.md:15	сложный	18	18	same unit		
+1163	f-rus-8aed0331	убеди́ть	convince, persuade	18					17	no independent hit		
+1164	f-rus-d67a28c5	фо́рма	form, shape; uniform	18	25	u25-g-nickname-rule-0	формы		25	early		
+1165	f-rus-9e782509	звуча́ть	sound, ring, resound	18					17	no independent hit		
+1166	f-rus-897fe450	успе́ть	to have time, to find time	18					18	no independent hit		
+1167	f-rus-9ca8c4e5	принадлежа́ть	belong to	18					18	no independent hit		
+1168	f-rus-ccd33cb6	называ́ться	be called, assume the name	18					18	no independent hit		
+1169	f-rus-fc81190f	о́чередь	queue, line, turn	18					18	no independent hit		
+1170	f-rus-ccebd768	сомнева́ться	to doubt	18					18	no independent hit		
+1171	f-rus-1dac9491	получа́ть	receive, get, obtain	18					18	no independent hit		receive (imperfective)
+1172	f-rus-cf4902bc	поко́й	peace, rest	18					18	no independent hit		
+1173	f-rus-fb58575f	дура́к	fool, idiot	18					18	no independent hit		
+1174	f-rus-bc848f0c	вы́расти	grow, grow up, increase	18					18	no independent hit		
+1175	f-rus-2892be33	пусто́й	empty, hollow, void	18					18	no independent hit		
+1176	f-rus-378e3849	гора́здо	much, far, by far	18	18	personal/src/unit-18.md:47	гораздо	18	18	same unit		
+1177	f-rus-d525b653	пья́ный	drunk, tipsy, intoxicated	18					18	no independent hit		
+1178	f-rus-b4ac532e	кста́ти	by the way, incidentally	18					18	no independent hit		
+1179	f-rus-93e5ed9a	во́здух	air	18					18	no independent hit		
+1180	p-ex-u19-prefix-caution-0	отговорить	to dissuade	19	19	ex-u19-prefix-caution-0	отговорить	19	19	same unit		
+1181	p-ex-u19-prefix-caution-1	договориться	to agree	19	19	ex-u19-prefix-caution-1	договориться	19	19	same unit		
+1182	p-ex-u19-conditional-0	я спал бы	I would sleep (a male speaker)	19	19	ex-u19-conditional-0	я спал бы	19	19	same unit		
+1183	p-ex-u19-conditional-1	я спала́ бы	I would sleep (a female speaker)	19	19	ex-u19-conditional-1	я спала бы	19	19	same unit		
+1184	p-ex-u19-conditional-2	я бы поспа́л	I would sleep for a while (male)	19	19	ex-u19-conditional-2	я бы поспал	19	19	same unit		
+1185	p-ex-u19-conditional-3	я бы поспала́	I would sleep for a while (female)	19	19	ex-u19-conditional-3	я бы поспала	19	19	same unit		
+1186	p-ex-u19-obligation-0	я должен	I have to	19	19	personal/src/unit-19.md:43	я должен	19	19	same unit		
+1187	f-rus-ad9d5e57	вы́йти	leave, go out, get out	19	19	personal/src/story/unit-19.md:8	выйти	19	19	same unit		
+1188	f-rus-23c007b3	пра́вый	right (side or direction)	19	10	personal/src/unit-10.md:7	право		19	review alternative		
+1189	f-rus-863184ec	сле́довать	follow; ought to (impersonal)	19	19	personal/src/unit-19.md:45	следует		19	same unit		
+1190	f-rus-0a341994	при	near, in the presence of, at	19	19	personal/src/unit-19.md:77	при	19	19	same unit		
+1191	f-rus-1d396b42	уе́хать	leave, depart	19	19	personal/src/unit-19.md:47	уехать	19	19	same unit		
+1192	f-rus-f13ecaa9	опа́сный	dangerous, perilous	19					18	no independent hit		
+1193	f-rus-66a267d7	теря́ть	to lose, to waste, to shed	19					18	no independent hit		
+1194	f-rus-8242bc51	коро́бка	box	19					19	no independent hit		
+1195	f-rus-6cba24cf	днём	during the day	19	13	personal/src/fast/fast-08.md:345	днём	13	13	late		
+1196	f-rus-f6e7be4c	бли́зкий	near, close	19	16	personal/src/fast/fast-10.md:361	близко		19	review alternative		
+1197	f-rus-40b82b97	заня́ться	take up, get busy with	19					19	no independent hit		
+1198	f-rus-76cab723	прибы́ть	arrive	19					19	no independent hit		
+1199	f-rus-21ab6be3	уда́рить	strike, hit	19					19	no independent hit		
+1200	f-rus-4624d7f1	член	member	19					19	no independent hit		
+1201	f-rus-67128b04	уво́лить	fire, terminate, sack	19					19	no independent hit		
+1202	f-rus-f0b322c2	соверши́ть	accomplish, perform, commit	19					19	no independent hit		
+1203	f-rus-c22df6dc	дома́шний	home, domestic	19					19	no independent hit		
+1204	f-rus-2d422df3	заставля́ть	force, compel, make	19					19	no independent hit		
+1205	f-rus-ca0c7156	ли́чный	personal, private	19	29	ex-u29-punctuation-2	личным		29	early		
+1206	f-rus-6a7f69a0	большинство́	most, majority	19					19	no independent hit		
+1207	f-rus-4a11f868	у́хо	ear	19	13	personal/src/fast/fast-08.md:70	уха		19	review alternative		
+1208	f-rus-5dc2f4c9	во́время	on time	19	19	ex-u19-probability-1	вовремя	19	19	same unit		
+1209	f-rus-25a4585a	отдохну́ть	take a rest	19	19	personal/src/unit-19.md:37	отдохнуть	19	19	same unit		
+1210	p-ex-u20-motion-3	вести́	lead on foot (one direction)	20	20	personal/src/unit-20.md:49	вести	20	20	same unit		
+1211	x-доехать	дое́хать	get to, reach (by vehicle)	20	20	personal/src/fast/fast-09.md:46	доехать	20	20	same unit		
+1212	x-дойти	дойти́	get to, reach (on foot)	20	20	personal/src/story/unit-20.md:5	дойти	20	20	same unit		
+1213	x-переход	перехо́д	crossing, underpass	20	20	personal/src/fast/fast-09.md:148	переход	20	20	same unit		
+1214	x-налево	нале́во	to the left	20	20	personal/src/fast/fast-09.md:8	налево	20	20	same unit		
+1215	x-пешком	пешко́м	on foot	20	20	personal/src/story/unit-20.md:6	пешком	20	20	same unit		
+1216	x-трамвай	трамва́й	tram	20	20	personal/src/fast/fast-09.md:93	трамвае	20	20	same unit		
+1217	x-линия	ли́ния	line	20	20	personal/src/fast/fast-09.md:78	линию	20	20	same unit		
+1218	x-талон	тало́н	ticket, coupon	20	20	personal/src/fast/fast-09.md:303	талон	20	20	same unit		
+1219	x-стоянка	стоя́нка	taxi rank, stand	20	20	personal/src/fast/fast-09.md:20	стоянка	20	20	same unit		
+1220	x-вверх	вверх	up, upwards	20	20	personal/src/fast/fast-09.md:165	вверх	20	20	same unit		
+1221	x-пересадка	переса́дка	change (of trains)	20	20	personal/src/fast/fast-09.md:64	пересадку	20	20	same unit		
+1222	x-вниз	вниз	down, downwards	20	20	personal/src/fast/fast-09.md:166	вниз	20	20	same unit		
+1223	x-возить	вози́ть	take, carry (by vehicle)	20	20	personal/src/unit-20.md:48	возить	20	20	same unit		
+1224	x-повернуть	поверну́ть	turn	20	20	personal/src/fast/fast-09.md:186	повернуть	20	20	same unit		
+1225	x-проехать	прое́хать	go past, travel through	20	20	personal/src/fast/fast-09.md:116	проехали	20	20	same unit		
+1226	x-троллейбус	тролле́йбус	trolleybus	20	20	personal/src/story/unit-20.md:6	троллейбусе		20	same unit		
+1227	x-лететь	лете́ть	fly	20	20	personal/src/unit-20.md:51	лететь	20	20	same unit		
+1228	x-оттуда	отту́да	from there	20	20	personal/src/fast/fast-09.md:49	оттуда	20	20	same unit		
+1229	x-подземный	подзе́мный	underground	20	20	personal/src/fast/fast-09.md:264	подземный	20	20	same unit		
+1230	x-понятно	поня́тно	I see, understood	20	20	personal/src/fast/fast-09.md:59	понятно	20	20	same unit		
+1231	x-эскалатор	эскала́тор	escalator	20	20	personal/src/fast/fast-09.md:173	эскалатору		20	same unit		
+1232	f-rus-fcf0663b	же	emphatic particle; and, but	20	20	personal/src/fast/fast-09.md:117	же	20	20	same unit		
+1233	f-rus-cf97c331	про́сто	simply, just	20	20	personal/src/fast/fast-09.md:56	просто	20	20	same unit		
+1234	f-rus-1ad046d6	уви́деть	see	20	20	personal/src/fast/fast-09.md:180	увидите		20	same unit		
+1235	f-rus-f81a1012	сюда́	here (toward this place)	20	20	personal/src/fast/fast-09.md:226	сюда	20	20	same unit		
+1236	f-rus-8517da65	ходи́ть	go on foot (regularly or around)	20	20	personal/src/unit-20.md:12	хожу	20	20	same unit		
+1237	f-rus-3162ce3e	туда́	there (toward that place)	20	20	personal/src/story/unit-20.md:5	туда	20	20	same unit		
+1238	f-rus-ac61fcfc	сле́дующий	next, following	20	20	personal/src/fast/fast-09.md:113	следующая	20	20	same unit		
+1239	f-rus-94d6687e	коне́ц	end, ending	20	20	personal/src/fast/fast-09.md:21	конец	20	20	same unit		
+1240	f-rus-de858b78	про́шлый	past, last	20	20	personal/src/unit-20.md:97	прошлом		20	same unit		
+1241	f-rus-7cf946e6	пройти́	pass, get to, go to	20	20	personal/src/unit-20.md:80	пройти	20	20	same unit		
+1242	f-rus-43f1d3ad	доро́га	road, way, journey	20	18	personal/src/unit-18.md:29	дорогой	20	20	review alternative		
+1243	f-rus-fb6a995a	и́менно	exactly, namely	20	20	personal/src/fast/fast-09.md:272	именно	20	20	same unit		
+1244	f-rus-c4c279b3	пря́мо	straight, frankly, openly	20	20	personal/src/fast/fast-09.md:167	прямо	20	20	same unit		straight ahead, directly
+1245	f-rus-4fdca5c3	отсю́да	from here, hence	20	20	personal/src/fast/fast-09.md:56	отсюда	20	20	same unit		
+1246	f-rus-03b7f2f9	сесть	sit down	20	20	personal/src/fast/fast-09.md:274	сесть	20	20	same unit		
+1247	f-rus-34348178	встре́тить	meet	20	7	ex-u7-endings-11	встретила		7	late		
+1248	f-rus-baeab638	носи́ть	wear, carry	20	20	personal/src/unit-20.md:47	носить	20	20	same unit		
+1249	f-rus-6a1f61de	снача́ла	at first, to begin with	20	20	personal/src/fast/fast-09.md:194	сначала	20	20	same unit		
+1250	f-rus-a3bb6aa1	бежа́ть	run (one direction)	20	20	personal/src/unit-20.md:50	бежать	20	20	same unit		
+1251	f-rus-8d43c632	переда́ть	deliver, pass, hand over	20	20	personal/src/fast/fast-09.md:303	передайте	20	20	same unit		
+1252	f-rus-3bc43ce2	класс	class; classroom	20	20	personal/src/fast/fast-09.md:227	класса		20	same unit		
+1253	f-rus-81c4ea2e	зайти́	go in, call in at, drop in	20	20	personal/src/unit-20.md:79	зайти	20	20	same unit		
+1254	f-rus-9a7b6b4d	е́здить	go by vehicle (regularly or around)	20	20	personal/src/unit-20.md:13	езжу	20	20	same unit		
+1255	f-rus-af1de51c	подойти́	approach	20	20	personal/src/fast/fast-09.md:229	подойдите		20	same unit		
+1256	f-rus-53ea6604	гла́вный	main, chief, principal	20	20	personal/src/fast/fast-09.md:30	главная		20	same unit		
+1257	f-rus-b32d02dd	уезжа́ть	leave, depart	20	17	ex-u17-quarter-hour-2	уезжает	20	17	late		leave by transport
+1258	f-rus-05733a3c	отвезти́	take, drive (someone somewhere)	20	20	personal/src/story/unit-20.md:10	отвезёт		20	same unit		
+1259	f-rus-9c97c0f8	заходи́ть	go in, call in at, drop in	20	20	personal/src/unit-20.md:79	заходить	20	20	same unit		
+1260	f-rus-6ba6ee49	проходи́ть	to pass, to go, to walk	20	20	personal/src/unit-20.md:80	проходить	20	20	same unit		
+1261	f-rus-f8242d2a	чи́стый	clean, neat, tidy	20	7	ex-u7-place-2	чистом		7	late		
+1262	f-rus-eed04585	извини́ться	apologise	20					19	no independent hit		
+1263	f-rus-05086611	рождество́	nativity, Christmas (capitalized)	20					19	no independent hit		
+1264	f-rus-e91231ae	че́стный	honest, honest-minded, upright	20					19	no independent hit		
+1265	f-rus-63ce027e	очки́	glasses, spectacles, goggles	20					20	no independent hit		
+1266	f-rus-7151cef4	крича́ть	shout	20					20	no independent hit		
+1267	f-rus-9e5e0162	жела́ние	wish, desire	20					20	no independent hit		
+1268	f-rus-71b9d5a3	пла́вать	swim, float, drift	20	20	personal/src/unit-20.md:52	плавать	20	20	same unit		
+1269	f-rus-989b4f16	остально́й	the rest of, the rest	20					20	no independent hit		
+1270	f-rus-61552ceb	спина́	back	20					20	no independent hit		
+1271	f-rus-79a67929	уби́йца	killer, murderer	20					20	no independent hit		
+1272	f-rus-83fd8231	подари́ть	give, make a present, grant	20					20	no independent hit		
+1273	f-rus-f19efc72	привы́кнуть	get used to	20					20	no independent hit		
+1274	f-rus-3116bd5c	ка́мень	stone, rock	20					20	no independent hit		
+1275	f-rus-e9495588	посте́ль	bed	20					20	no independent hit		
+1276	f-rus-f5cc9f40	проче́сть	read	20					20	no independent hit		
+1277	f-rus-b716312b	обсуди́ть	discuss, talk over	20					20	no independent hit		
+1278	f-rus-49712b42	пое́здка	journey, trip, excursion	20	20	personal/src/fast/fast-09.md:443	поездку		20	same unit		
+1279	f-rus-1fe3c895	води́ть	lead on foot regularly; drive	20	20	personal/src/unit-20.md:48	вожу	20	20	same unit		
+1280	f-rus-330918fb	означа́ть	mean; stand for	20	20	personal/src/fast/fast-09.md:36	означает		20	same unit		
+1281	f-rus-ceb50775	разреши́ть	allow, permit, authorize	20	20	personal/src/fast/fast-09.md:126	разрешите		20	same unit		
+1282	f-rus-f1834506	бе́гать	run (regularly or around)	20	20	personal/src/unit-20.md:50	бегать	20	20	same unit		
+1283	f-rus-3502d0d5	знак	sign, token, symbol	20	20	personal/src/fast/fast-09.md:5	знаки	20	20	same unit		
+1284	f-rus-e9b53805	мяч	ball	20	20	ex-u20-motion-7	мяч	20	20	same unit		
+1285	p-ex-u21-object-reference-0	Я люблю́ себя́	I love myself	21	21	ex-u21-object-reference-0	я люблю себя	21	21	same unit		
+1286	p-ex-u21-purpose-2	потому́ что	because	21	21	personal/src/unit-21.md:57	потому что	21	21	same unit		
+1287	p-ex-u21-purpose-3	хотя́	although	21	21	personal/src/unit-21.md:60	хотя	21	21	same unit		
+1288	f-rus-33072f52	никогда́	never	21	21	ex-u21-svoy-2	никогда	21	21	same unit		
+1289	f-rus-5ad852aa	потому́	for that reason; because of that	21	21	personal/src/unit-21.md:57	потому	21	21	same unit		
+1290	f-rus-448e4865	чу́вствовать	feel, have a sensation, sense	21	21	personal/src/unit-21.md:44	чувствуешь		21	same unit		
+1291	f-rus-ed5d9c99	поэ́тому	so, therefore, that is why	21	21	personal/src/unit-21.md:59	поэтому	21	21	same unit		
+1292	f-rus-1e2817c8	скуча́ть	be bored; miss someone	21	21	personal/src/unit-21.md:55	скучал		21	same unit		
+1293	f-rus-6e5e7f5f	больно́й	sick, ill; patient	21	21	personal/src/unit-21.md:57	болен	29	21	same unit		
+1294	f-rus-79264b2f	шути́ть	joke, jest, make fun	21	21	personal/src/story/unit-21.md:8	шучу		21	same unit		
+1295	f-rus-47452451	забыва́ть	forget	21	21	personal/src/story/unit-21.md:7	забывает		21	same unit		
+1296	f-rus-757a35f4	обнару́жить	discover, find out, find	21					20	no independent hit		
+1297	f-rus-29307dff	почу́вствовать	feel, have a sensation, sense	21					20	no independent hit		
+1298	f-rus-694fef42	предупреди́ть	warn, forewarn	21					21	no independent hit		
+1299	f-rus-c32c469f	вероя́тно	probably	21					21	no independent hit		
+1300	f-rus-b4101376	дере́вня	village, country, countryside	21					21	no independent hit		
+1301	f-rus-a01de5dc	спосо́бный	capable of	21					21	no independent hit		
+1302	f-rus-7e5b0ce9	расти́	increase, grow, rise	21					21	no independent hit		
+1303	f-rus-5e20d267	опера́ция	operation	21	29	ex-u29-punctuation-0	операцию		29	early		
+1304	f-rus-5f8ed4bf	оставля́ть	leave	21	27	ex-u27-present-passive-1	оставляем		27	early		
+1305	f-rus-6ae8c33c	опа́сность	danger, peril, jeopardy	21					21	no independent hit		
+1306	f-rus-9ce60d0a	внутри́	inside, within	21					21	no independent hit		
+1307	f-rus-21c38234	вме́сто	instead of	21					21	no independent hit		
+1308	f-rus-d4893ea4	суд	law-court, court, justice	21					21	no independent hit		
+1309	f-rus-8c63f023	де́йствовать	act, operate, function	21					21	no independent hit		
+1310	f-rus-ed26bb74	зада́ние	task, job, homework	21					21	no independent hit		
+1311	f-rus-82859393	продава́ть	sell (imperfective)	21					21	no independent hit		
+1312	p-ex-u22-compounds-0	тридцать три рюмки	thirty-three shot glasses	22	22	ex-u22-compounds-0	тридцать три рюмки	22	22	same unit		
+1313	p-ex-u22-compounds-2	шестьдесят девять слов	sixty-nine words	22	22	ex-u22-compounds-2	шестьдесят девять слов	22	22	same unit		
+1314	p-ex-u22-half-forms-0	полтора́ рубля́	1.5 roubles	22	22	ex-u22-half-forms-0	полтора рубля	22	22	same unit		
+1315	p-ex-u22-half-forms-1	полторы́ мину́ты	1.5 minutes	22	22	personal/src/unit-22.md:54	полторы минуты	22	22	same unit		
+1316	p-ex-u22-half-forms-2	из полу́тора рубле́й	from 1.5 roubles	22	22	ex-u22-half-forms-2	из полутора рублей	22	22	same unit		
+1317	p-ex-u22-half-forms-3	к полу́тора рубля́м	to 1.5 roubles	22	22	ex-u22-half-forms-3	к полутора рублям	22	22	same unit		
+1318	f-rus-a49a50d4	о́ба	both	22	22	personal/src/unit-22.md:39	оба	22	22	same unit		
+1319	f-rus-b42d3d90	пригласи́ть	invite, ask, call	22	22	personal/src/story/unit-22.md:9	пригласила		22	same unit		
+1320	f-rus-d96cf5da	шаг	step, stride, pace	22					21	no independent hit		
+1321	f-rus-185b2431	сожале́ние	regret, pity	22					21	no independent hit		
+1322	f-rus-0c3650de	мозг	brain; marrow	22					21	no independent hit		
+1323	f-rus-2493000b	дви́гаться	to move, advance	22					22	no independent hit		
+1324	f-rus-818835c0	по́вод	reason	22					22	no independent hit		
+1325	f-rus-7bc122ad	о́пыт	experience, experiment, test	22					22	no independent hit		
+1326	f-rus-72e09511	поки́нуть	leave, abandon, desert	22					22	no independent hit		
+1327	f-rus-0886201c	взгляд	look, gaze, stare	22					22	no independent hit		
+1328	f-rus-52b8e995	тро́гать	touch, disturb, move	22					22	no independent hit		
+1329	f-rus-1b10d900	о́стров	island, isle	22					22	no independent hit		
+1330	f-rus-7e9d4f93	солда́т	soldier	22					22	no independent hit		
+1331	f-rus-b7be7ab4	устро́ить	arrange, organize, establish	22					22	no independent hit		
+1332	f-rus-9479f0e8	тип	type; guy	22					22	no independent hit		
+1333	f-rus-909e6121	нача́льник	boss, chief, head	22					22	no independent hit		
+1334	f-rus-948776b4	арестова́ть	arrest	22					22	no independent hit		
+1335	f-rus-e03de880	несча́стный	unhappy, unfortunate	22					22	no independent hit		
+1336	p-ex-u23-ranges-0	В шестидесятых годах	in the 1960s	23	23	ex-u23-ranges-0	в шестидесятых годах	23	23	same unit		
+1337	p-ex-u23-ranges-1	В девяностых годах	in the 1990s	23	23	personal/src/unit-23.md:72	в девяностых годах	23	23	same unit		
+1338	p-ex-u23-beginning-0	В конце года	at the end of the year	23	23	ex-u23-beginning-0	в конце года	23	23	same unit		
+1339	p-ex-u23-beginning-1	В начале века	at the beginning of the century	23	23	ex-u23-beginning-1	в начале века	23	23	same unit		
+1340	p-ex-u23-beginning-2	В середине недели	in the middle of the week	23	23	ex-u23-beginning-2	в середине недели	23	23	same unit		
+1341	f-rus-3d3fc461	наза́д	ago, back, backwards	23	23	personal/src/unit-23.md:31	назад	23	23	same unit		
+1342	f-rus-06bd77eb	опя́ть	again	23	23	personal/src/story/unit-23.md:11	опять	23	23	same unit		
+1343	f-rus-c85f5c7e	изуча́ть	study, learn, examine	23	23	personal/src/story/unit-23.md:7	изучали		23	same unit		
+1344	f-rus-b16e10f2	тече́ние	current, flow	23	23	personal/src/unit-23.md:44	течение	23	23	same unit		
+1345	f-rus-833ee1a4	обы́чный	usual, customary, ordinary	23	13	personal/src/unit-13.md:27	обычно		22	review alternative		
+1346	f-rus-378718a4	же́ртва	sacrifice, offering, victim	23					22	no independent hit		
+1347	f-rus-66da3f42	велосипе́д	bicycle, cycle, bike	23					23	no independent hit		
+1348	f-rus-e2d23359	заслу́живать	deserve, merit, be worthy of	23					23	no independent hit		
+1349	f-rus-2c47c75b	ве́тер	wind, breeze	23					23	no independent hit		
+1350	f-rus-f2ddbbde	сдать	hand in; rent out; pass (an exam)	23					23	no independent hit		
+1351	f-rus-31e6e4b7	случа́йно	by chance, by accident	23					23	no independent hit		
+1352	f-rus-82502720	свобо́да	freedom, liberty	23					23	no independent hit		
+1353	f-rus-f707a754	па́мять	memory, recollection	23					23	no independent hit		
+1354	f-rus-ca826c60	осо́бенно	especially, particularly	23					23	no independent hit		
+1355	f-rus-1a085659	пока́зывать	show, display, point	23					23	no independent hit		
+1356	f-rus-ad4e879b	экза́мен	examination, exam, test	23					23	no independent hit		
+1357	f-rus-9851ccda	боле́знь	illness	23					23	no independent hit		
+1358	f-rus-0c82e653	впервы́е	for the first time, first	23					23	no independent hit		
+1359	f-rus-faa1b7c1	беспоко́ить	worry, disquiet, perturb	23					23	no independent hit		
+1360	f-rus-cdba2cae	значе́ние	meaning	23					23	no independent hit		
+1361	p-ex-u24-verbal-ne-0	Да, говорю́	Yes, I'm speaking	24					24	no independent hit		
+1362	p-ex-u24-verbal-ne-1	Нет, не говорю́	No, I'm not speaking	24					24	no independent hit		
+1363	p-ex-u24-verbal-ne-4	Борис не приходит	Boris isn't coming	24	24	ex-u24-verbal-ne-4	борис не приходит	24	24	same unit		
+1364	p-ex-u24-concord-0	никто́	nobody	24	24	personal/src/unit-24.md:3	никто	24	24	same unit		
+1365	p-ex-u24-concord-1	ничто́	nothing	24	4	personal/src/story/unit-04.md:9	ничего	24	24	review alternative		
+1366	f-rus-8e14f567	ни	not a; neither ... nor	24	24	personal/src/unit-24.md:42	ни	24	24	same unit		
+1367	f-rus-ac95bba1	вопро́с	question, issue	24	24	personal/src/unit-24.md:53	вопросов		24	same unit		
+1368	f-rus-1a630b0c	никако́й	no...at all, no...whatsoever	24	24	personal/src/unit-24.md:37	никакой	24	24	same unit		
+1369	f-rus-61f41589	о́фис	office	24	24	personal/src/story/unit-24.md:5	офисе		24	same unit		
+1370	f-rus-7cba3870	ра́зница	difference, disparity	24	24	personal/src/unit-24.md:37	разницы		24	same unit		
+1371	f-rus-ef26516d	не́чего	nothing to (do, say, etc.)	24	24	personal/src/unit-24.md:59	нечего	24	24	same unit		
+1372	f-rus-48a1e827	разобра́ться	figure it out	24					23	no independent hit		
+1373	f-rus-b878f21b	призна́ть	admit, recognize	24					24	no independent hit		
+1374	f-rus-29d559c5	злой	wicked, malicious, vicious	24					24	no independent hit		
+1375	f-rus-25f8ec8b	приме́рно	around, approximately, roughly	24					24	no independent hit		
+1376	f-rus-7875e192	исче́знуть	disappear, vanish, wear off	24					24	no independent hit		
+1377	f-rus-a0b42a95	клие́нт	client, customer	24					24	no independent hit		
+1378	f-rus-e1878e35	ка́чество	quality	24					24	no independent hit		
+1379	f-rus-5f5ef182	мечта́ть	dream	24					24	no independent hit		
+1380	f-rus-b75c0629	абсолю́тно	absolutely, perfectly, utterly	24					24	no independent hit		
+1381	f-rus-68b4d7be	тра́тить	spend, expend, waste	24					24	no independent hit		
+1382	f-rus-e260ddfe	шля́па	hat, bonnet	24					24	no independent hit		
+1383	f-rus-d0f1dd05	побе́да	victory, triumph	24					24	no independent hit		
+1384	f-rus-029ce075	зате́м	then, after that, thereupon	24					24	no independent hit		
+1385	f-rus-6b48d325	здоро́вый	healthy, strong, robust	24					24	no independent hit		
+1386	f-rus-13cdf1ed	то́чка	dot, point, full stop	24					24	no independent hit		
+1387	f-rus-36560857	изба́виться	get rid of	24					24	no independent hit		
+1388	p-ex-u25-name-question-2	Прошу́ проще́ния	I'm sorry / excuse me (formal)	25	25	personal/src/unit-25.md:82	прошу прощения	25	25	same unit		
+1389	f-rus-40d574da	прости́ть	to excuse, to forgive	25	4	personal/src/fast/fast-03.md:231	простите		4	context override	прости́ть — fast/fast-03.md:231 простите	
+1390	f-rus-aaa6b4e6	по́лный	full	25	25	personal/src/story/unit-25.md:6	полное		25	same unit		
+1391	f-rus-c8ff9304	называ́ть	name, call	25	25	personal/src/story/unit-25.md:5	называете	25	25	same unit		
+1392	f-rus-56a58a65	назва́ть	name, call	25	25	personal/src/unit-25.md:54	назовите		25	same unit		
+1393	f-rus-f3aa4afd	господи́н	Mr, gentleman	25	25	personal/src/unit-25.md:24	господин	25	25	same unit		
+1394	f-rus-c91a2b94	извини́ть	excuse, pardon	25	3	personal/src/unit-03.md:71	извините		3	context override	извини́ть — unit-03.md:71 извините	
+1395	f-rus-481923d1	коро́ткий	short	25	25	personal/src/story/unit-25.md:6	короткое		25	same unit		
+1396	f-rus-45dd7c9a	проще́ние	forgiveness, pardon	25	25	personal/src/unit-25.md:82	прощения		25	same unit		
+1397	f-rus-720dab23	обожа́ть	adore, worship	25					25	no independent hit		
+1398	f-rus-9e61df4a	доказа́ть	prove, demonstrate	25					25	no independent hit		
+1399	f-rus-3ed1eb8c	дух	spirit, courage, heart	25					25	no independent hit		
+1400	f-rus-7632711c	у́ровень	level, standard	25					25	no independent hit		
+1401	f-rus-dda71612	по́ле	field, ground, margin	25					25	no independent hit		
+1402	f-rus-4cdc9efd	едва́	hardly, only just, scarcely	25					25	no independent hit		
+1403	f-rus-8a21a03a	приду́мать	think up, invent	25					25	no independent hit		
+1404	f-rus-7936ae34	страх	fear, fright, terrors	25					25	no independent hit		
+1405	f-rus-e201139d	пропусти́ть	skip	25					25	no independent hit		
+1406	f-rus-e6c577a4	родно́й	native, home, dear	25					25	no independent hit		
+1407	f-rus-07b39d12	кры́ша	roof, house-top	25	5	ex-u5-prep-na-kryshe	крыше		5	late		
+1408	f-rus-dd5f3fcb	благодари́ть	thank	25	25	personal/src/unit-25.md:74	благодарю		25	same unit		
+1409	f-rus-0318371f	вы́жить	survive	25					25	no independent hit		
+1410	f-rus-2b465ef4	мла́дший	younger, youngest, junior	25					25	no independent hit		
+1411	f-rus-22cff260	ра́дость	gladness, joy	25					25	no independent hit		
+1412	f-rus-ea1f57a3	наблюда́ть	watch, observe	25					25	no independent hit		
+1413	f-rus-8a67b71e	разби́ть	break, crash, smash	25					25	no independent hit		
+1414	p-ex-u26-indefinite-1	куда-нибудь	somewhere, anywhere (destination)	26	26	ex-u26-indefinite-1	куда-нибудь	26	26	same unit		
+1415	p-ex-u26-letter-writing-1	Уважаемый Иван Иванович	Dear Ivan Ivanovich	26	26	ex-u26-letter-writing-1	уважаемый иван иванович	26	26	same unit		
+1416	p-ex-u26-correspondence-1	С уважением	Yours sincerely; respectfully	26	26	personal/src/unit-26.md:66	с уважением	26	26	same unit		
+1417	f-rus-d0079341	что́-то	something	26	26	personal/src/unit-26.md:23	что-то	26	26	same unit		
+1418	f-rus-8c844509	кто́-то	somebody	26	26	personal/src/unit-26.md:3	кто-то	26	26	same unit		
+1419	f-rus-6206a9c3	действи́тельно	really, actually	26	26	ex-u26-indefinite-0	действительно	26	26	same unit		
+1420	f-rus-f951fc3e	кто́-нибудь	somebody, someone, anybody	26	26	personal/src/unit-26.md:3	кто-нибудь	26	26	same unit		
+1421	f-rus-c9101eba	оши́бка	mistake, error, blunder	26	26	personal/src/story/unit-26.md:5	ошибки		26	same unit		
+1422	f-rus-688cfdb4	наве́рное	probably	26	26	personal/src/story/unit-26.md:10	наверное	26	26	same unit		
+1423	f-rus-e381e3bb	прове́рить	verify, check, test	26	26	personal/src/story/unit-26.md:5	проверить	26	26	same unit		
+1424	f-rus-4e8fd0b9	где́-то	somewhere	26	26	personal/src/unit-26.md:24	где-то	26	26	same unit		
+1425	f-rus-df083c68	доба́вить	add	26					26	no independent hit		
+1426	f-rus-29c37ba8	звук	sound	26					26	no independent hit		
+1427	f-rus-df72b2bd	карма́н	pocket	26					26	no independent hit		
+1428	f-rus-3b2924f8	заня́тие	class, activity	26					26	no independent hit		
+1429	f-rus-1c0c0b8d	очеви́дно	obviously, apparently	26					26	no independent hit		
+1430	f-rus-127bc64c	снима́ть	take off, rent	26					26	no independent hit		
+1431	f-rus-3add85c9	вполне́	quite, fully, entirely	26					26	no independent hit		
+1432	f-rus-b9c846e7	продо́лжить	continue, go on, proceed	26					26	no independent hit		continue (perfective)
+1433	f-rus-718f9ad6	зелёный	green	26	9	personal/src/fast/fast-07.md:118	зелёный	9	9	late		
+1434	f-rus-601d499f	слеза́	tear	26					26	no independent hit		
+1435	f-rus-326a59d5	судьба́	fate, fortune, destiny	26					26	no independent hit		
+1436	f-rus-f630531e	перевести́	translate; transfer	26					26	no independent hit		
+1437	f-rus-da20ec6f	бы́вший	former	26					26	no independent hit		
+1438	f-rus-17168557	почини́ть	repair, mend	26					26	no independent hit		
+1439	f-rus-936ee210	веле́ть	to order, to tell	26					26	no independent hit		
+1440	f-rus-af6da149	страда́ть	suffer	26					26	no independent hit		
+1441	p-ex-u27-stress-2	напи́санный	written	27	27	personal/src/unit-27.md:61	написанный	27	27	same unit		
+1442	p-ex-u27-passive-2	уби́тый	killed	27	27	ex-u27-passive-2	убитый	27	27	same unit		
+1443	p-ex-u27-passive-4	письмо написано Иваном	the letter was written by Ivan	27	27	ex-u27-passive-4	письмо написано иваном	27	27	same unit		
+1444	p-ex-u27-present-passive-0	обсужда́емый	being discussed	27	27	ex-u27-present-passive-0	обсуждаемый	27	27	same unit		
+1445	p-ex-u27-stress-ref-3	прочи́танный	having been read	27	27	personal/src/unit-27.md:19	прочитанный	27	27	same unit		
+1446	p-ex-u27-comp-2	книга прочитана	the book has been read	27	27	ex-u27-comp-2	книга прочитана	27	27	same unit		
+1447	f-rus-451a7ce5	люби́мый	favorite	27	21	ex-u21-svoy-0	любимом	27	21	late		
+1448	f-rus-cbfc8504	откры́тый	open, overt, frank	27	11	personal/src/unit-11.md:27	открыто	27	11	context override	откры́тый — unit-11.md:27 открыто	
+1449	f-rus-307cdb9e	по́зже	later	27	27	personal/src/story/unit-27.md:7	позже	27	27	same unit		
+1450	f-rus-723833d6	пригото́вить	prepare, make ready, train	27	27	personal/src/unit-27.md:35	приготовить	27	27	same unit		
+1451	f-rus-eed0339f	собра́ться	gather, assemble, be going to	27					27	no independent hit		
+1452	f-rus-aa14827e	спо́рить	argue, dispute	27					27	no independent hit		
+1453	f-rus-11f863b0	ника́к	in no way	27					27	no independent hit		
+1454	f-rus-42448974	проигра́ть	to lose, be defeated	27					27	no independent hit		
+1455	f-rus-d0f9a478	защища́ть	protect	27					27	no independent hit		
+1456	f-rus-f51cd285	испра́вить	correct, repair, mend	27					27	no independent hit		
+1457	f-rus-cfe215ae	луна́	moon	27					27	no independent hit		
+1458	f-rus-7a16e412	приходи́ться	have to, must, happen to	27					27	no independent hit		
+1459	f-rus-2b675cce	ита́к	thus, so	27					27	no independent hit		
+1460	f-rus-938dd392	стра́шно	it is terrible, scary	27					27	no independent hit		
+1461	f-rus-0bb7d6d0	геро́й	hero, character	27					27	no independent hit		
+1462	f-rus-1c72e911	забо́титься	look after, take care of	27					27	no independent hit		
+1463	f-rus-e987f3b3	споко́йно	quietly, calmly	27					27	no independent hit		
+1464	f-rus-6bca6dee	положе́ние	position, situation	27					27	no independent hit		
+1465	f-rus-0572e55c	суди́ть	judge, referee, umpire	27					27	no independent hit		
+1466	f-rus-4dcc764d	нужда́ться	need, be in need of	27					28	no independent hit		
+1467	f-rus-17c9feb1	план	plan, scheme, map	28	28	personal/src/story/unit-28.md:8	планах		28	same unit		
+1468	f-rus-def9cccb	но́вость	news item; piece of news	28	28	personal/src/story/unit-28.md:6	новости		28	same unit		
+1469	f-rus-672e181b	ложь	lie, falsehood	28					28	no independent hit		
+1470	f-rus-f97316e3	о́тпуск	holiday, vacation	28					28	no independent hit		
+1471	f-rus-57617c6a	тяжело́	hard, heavily	28					28	no independent hit		
+1472	f-rus-8cb79553	слух	hearing; rumour	28					28	no independent hit		
+1473	f-rus-683d5a19	сыгра́ть	play, act, perform	28					28	no independent hit		
+1474	f-rus-b567fda2	неда́вно	recently	28					28	no independent hit		
+1475	f-rus-54cbf013	пра́вильный	correct, true, regular	28	3	personal/src/fast/fast-02.md:136	правильно		28	review alternative		
+1476	f-rus-fabe478d	подписа́ть	sign	28					28	no independent hit		
+1477	f-rus-9651d7de	терпе́ть	tolerate	28					28	no independent hit		
+1478	f-rus-c656a09b	власть	power, authority, rule	28					28	no independent hit		
+1479	f-rus-501205fc	путеше́ствие	journey, voyage, trip	28					28	no independent hit		
+1480	f-rus-fcd2b870	пацие́нт	patient	28					28	no independent hit		
+1481	f-rus-8e9df4ef	пережива́ть	be upset, worry, suffer	28					28	no independent hit		
+1482	f-rus-4f6e7e76	скрыва́ть	hide, conceal, keep to oneself	28					28	no independent hit		
+1483	f-rus-89d47585	слома́ть	break	28					29	no independent hit		
+1484	f-rus-1cba3688	относи́ться	treat, belong to	28					29	no independent hit		
+1485	f-rus-e024209d	включи́ть	turn on	28	16	personal/src/fast/fast-10.md:27	включён		16	context override	включи́ть — fast/fast-10.md:27 включён	turn on, include
+1486	p-ex-u29-short-adjective-2	беж	beige	29	29	ex-u29-short-adjective-2	беж	29	29	same unit		
+1487	f-rus-66697c19	гру́ппа	group, cluster, clump	29	29	personal/src/story/unit-29.md:9	группе		29	same unit		
+1488	f-rus-9fae96df	иску́сство	art, skill, proficiency	29					29	no independent hit		
+1489	f-rus-75b4bd22	задава́ть	to set, assign, to ask	29					29	no independent hit		
+1490	f-rus-adadde26	де́йствие	action, operation, effect	29					29	no independent hit		
+1491	f-rus-3ced9bff	ли́бо	or	29					29	no independent hit		
+1492	f-rus-796a3e36	а́рмия	army	29					29	no independent hit		
+1493	f-rus-ef2b680c	дыша́ть	breathe	29					29	no independent hit		
+1494	f-rus-3bcae714	прави́тельство	government, administration	29					29	no independent hit		
+1495	f-rus-18c7e594	тре́бовать	demand, need, require	29					29	no independent hit		
+1496	f-rus-7cfe8680	предпочита́ть	prefer	29					29	no independent hit		
+1497	f-rus-7f48e103	приме́р	example, instance	29					29	no independent hit		
+1498	f-rus-fe777a97	уважа́ть	respect, esteem, have respect	29					29	no independent hit		
+1499	f-rus-86523de7	броса́ть	throw, hurl, fling	29					29	no independent hit		
+1500	f-rus-91efff2f	осторо́жно	carefully, cautiously	29					29	no independent hit		
+1501	f-rus-1c65e8e7	тётя	aunt	29	5	personal/src/fast/fast-04.md:171	тётя	5	5	late		
+1502	f-rus-93f04977	та́йна	mystery, secret, secrecy	29					30	no independent hit		
+1503	f-rus-d76e19be	позволя́ть	allow, permit	29					30	no independent hit		allow (imperfective)
+1504	p-ex-u30-abbrev-examples-0	СССР	USSR	30	30	ex-u30-abbrev-examples-0	ссср	30	30	same unit		
+1505	f-rus-68486fda	да́же	even	30	30	personal/src/unit-30.md:70	даже	30	30	same unit		
+1506	f-rus-86e2b8b7	ведь	after all; you know	30	30	personal/src/unit-30.md:68	ведь	30	30	same unit		
+1507	f-rus-62d9e0db	обеща́ть	promise	30	30	personal/src/story/unit-30.md:8	обещал		30	same unit		
+1508	f-rus-42569bc4	пла́кать	weep, cry, mourn	30	30	personal/src/story/unit-30.md:11	плачь		30	same unit		
+1509	f-rus-0d9f1271	пусть	let (a command or wish)	30	30	ex-u30-particle-0	пусть	30	30	same unit		
+1510	f-rus-16690611	возмо́жность	possibility, opportunity	30	30	u30-g-particle-0	возможность	30	30	same unit		
+1511	f-rus-43fe839d	посла́ть	send, dispatch	30	30	personal/src/story/unit-30.md:27	пошли		30	same unit		
+1512	f-rus-227efd52	обяза́тельно	necessarily, without fail	30	30	personal/src/story/unit-30.md:8	обязательно	30	30	same unit		
+1513	f-rus-94ad8254	ме́стный	local	30					30	no independent hit		
+1514	f-rus-570d5ce9	сего́дняшний	today's	30					30	no independent hit		
+1515	f-rus-b7eedd18	доказа́тельство	proof, evidence, argument	30					30	no independent hit		
+1516	f-rus-09a5af65	показа́ться	seem, show up	30					30	no independent hit		
+1517	f-rus-92703f94	настрое́ние	mood, humour, sentiments	30					30	no independent hit		
+1518	f-rus-fb98bdee	находи́ть	to find, to come across	30					30	no independent hit		
+1519	f-rus-551cda3e	статья́	article, item, clause	30					30	no independent hit		
+1520	f-rus-a5d0e650	тёмный	dark, obscure, shady	30					30	no independent hit		
+1521	f-rus-1b29a812	каса́ться	touch; concern	30					30	no independent hit		
+1522	f-rus-c43f4a7d	брак	marriage	30					30	no independent hit		
+1523	f-rus-d7de0e4e	сло́вно	as if, like	30					30	no independent hit		
+1524	f-rus-eb3aaa3e	би́знес	business	30					30	no independent hit		
