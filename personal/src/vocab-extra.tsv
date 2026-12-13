@@ -1,0 +1,299 @@
+# Words the stories and FAST lessons use that the frequency recordings and pack examples lack (gap analysis 12/13/2026).
+# Format: unit<TAB>Russian (apostrophe after the stressed vowel)<TAB>English. The unit is where the word is first met;
+# build_vocab.py may move it earlier if an earlier unit uses it. Every word is checked against the OpenRussian lists.
+2	Москва'	Moscow
+2	Росси'я	Russia
+2	самова'р	samovar
+2	по'чта	post office
+2	музе'й	museum
+2	теа'тр	theatre
+2	ка'сса	ticket office, till
+2	рестора'н	restaurant
+2	культу'ра	culture
+2	апте'ка	pharmacy
+2	торт	cake
+2	вокза'л	railway station
+2	сок	juice
+2	ва'нна	bath, bathtub
+2	вход	entrance
+2	поли'тика	politics, policy
+2	ла'мпа	lamp
+2	океа'н	ocean
+2	подъе'зд	entrance (of a building)
+2	эконо'мика	economy
+2	юг	south
+2	спорт	sport
+2	суп	soup
+2	ве'чер	evening
+2	сестра'	sister
+2	сего'дня	today
+2	ло'жка	spoon
+2	каранда'ш	pencil
+2	язы'к	language, tongue
+3	упражне'ние	exercise
+3	столи'ца	capital city
+3	неде'ля	week
+3	вре'мя	time
+3	чёрный	black
+3	ру'сский	Russian
+3	Аме'рика	America
+3	бе'лый	white
+3	извини'те	excuse me, sorry
+3	ру'чка	pen
+3	студе'нтка	student (woman)
+3	слова'рь	dictionary
+3	инжене'р	engineer
+3	па'спорт	passport
+3	восто'к	east
+3	портфе'ль	briefcase
+3	ти'хий	quiet
+3	непра'вильно	wrongly, incorrectly
+3	пра'вильно	correctly, right
+3	прия'тный	pleasant
+3	кли'мат	climate
+3	приве'т	hi
+3	райо'н	district, area
+3	за'пад	west
+3	се'вер	north
+3	центра'льный	central
+4	сейча'с	now
+4	посо'льство	embassy
+4	ребёнок	child
+4	люби'ть	love, like
+4	ле'то	summer
+4	прости'те	excuse me, sorry
+4	остано'вка	stop (bus, tram)
+4	по-ру'сски	in Russian
+4	ночь	night
+4	рад	glad
+4	жена'	wife
+4	университе'т	university
+4	спать	sleep
+4	англи'йский	English
+4	ле'том	in summer
+4	прие'хать	arrive, come (by vehicle)
+4	весна'	spring
+4	внук	grandson
+4	гуля'ть	go for a walk
+4	перейти'	cross, go across
+4	по-англи'йски	in English
+4	сиде'ть	sit, be sitting
+5	авто'бус	bus
+5	семья'	family
+5	оте'ц	father
+5	пло'щадь	square (in a town)
+5	роди'тели	parents
+5	стака'н	glass, tumbler
+5	де'душка	grandfather
+5	кре'сло	armchair
+5	за'мужем	married (of a woman)
+5	заво'д	factory
+6	кра'сный	red
+6	газе'та	newspaper
+6	му'зыка	music
+7	отде'л	department
+7	гости'ница	hotel
+7	суббо'та	Saturday
+7	пя'тый	fifth
+7	библиоте'ка	library
+7	май	May
+7	пя'тница	Friday
+7	специа'льность	profession, specialty
+7	тёплый	warm
+7	четвёртый	fourth
+7	диплома'т	diplomat
+7	секрета'рь	secretary
+7	тепло'	warm (it is warm)
+7	бульва'р	boulevard
+7	дека'брь	December
+7	посо'л	ambassador
+7	свой	one's own
+7	сентя'брь	September
+7	а'вгуст	August
+7	министе'рство	ministry
+7	парикма'херская	hairdresser's
+7	постро'ить	build
+7	вое'нный	military
+7	ме'дленный	slow
+7	ноя'брь	November
+7	октя'брь	October
+7	ию'ль	July
+7	ию'нь	June
+7	Кремль	Kremlin
+7	ме'дленно	slowly
+7	официа'нт	waiter
+7	экономи'ст	economist
+7	администра'тор	administrator, manager
+7	библиоте'карь	librarian
+7	иностра'нный	foreign
+7	меха'ник	mechanic
+7	полити'ческий	political
+7	стул	chair
+7	учи'тельница	teacher (woman)
+7	шкаф	cupboard, wardrobe
+8	напра'во	to the right
+8	проспе'кт	avenue
+8	сыр	cheese
+8	помидо'р	tomato
+8	кварта'л	block (of buildings)
+8	недалеко'	not far
+8	далёкий	far, distant
+8	огуре'ц	cucumber
+8	ры'нок	market
+8	у'гол	corner
+8	поздравля'ть	congratulate
+8	кинотеа'тр	cinema
+8	переу'лок	side street, lane
+8	ры'бный	fish (adjective)
+9	рубль	rouble
+9	са'хар	sugar
+9	ча'шка	cup
+9	зе'ркало	mirror
+9	матрёшка	nesting doll
+9	сла'дкий	sweet
+9	икра'	caviar
+9	игру'шка	toy
+9	килогра'мм	kilogram
+9	моро'женое	ice cream
+9	творо'г	cottage cheese
+9	котле'та	cutlet, meat patty
+9	плато'к	headscarf, shawl
+9	апельси'н	orange
+9	колбаса'	sausage
+9	лимо'н	lemon
+9	моло'чный	dairy, milk (adjective)
+9	фрукт	fruit
+9	ша'пка	hat, winter hat
+9	де'ньги	money
+9	ку'кла	doll
+9	шту'ка	piece, item
+9	брасле'т	bracelet
+9	бу'сы	beads
+9	ико'на	icon
+9	конфе'та	sweet, candy
+9	лимона'д	lemonade
+9	мы'ло	soap
+9	пече'нье	biscuits, cookies
+9	пиро'жное	pastry, cake
+9	проду'кты	groceries, food
+9	сда'ча	change (money)
+9	смета'на	sour cream
+9	чек	receipt
+9	до'ллар	dollar
+9	жёлтый	yellow
+9	золото'й	gold, golden
+9	капу'ста	cabbage
+9	копе'йка	kopeck
+9	ма'сло	butter, oil
+9	мясно'й	meat (adjective)
+9	полкило'	half a kilo
+9	ску'чный	boring
+9	янта'рь	amber
+9	бато'н	long loaf
+9	блу'зка	blouse
+9	ва'за	vase
+9	виногра'д	grapes
+9	голубо'й	light blue
+9	горчи'ца	mustard
+9	гру'ша	pear
+9	десе'рт	dessert
+9	де'тский	children's
+9	карто'фель	potatoes
+9	конья'к	brandy
+9	макаро'ны	pasta
+9	минера'льный	mineral
+9	морко'вь	carrots
+9	овощно'й	vegetable (adjective)
+9	пе'рец	pepper
+9	све'жий	fresh
+9	свини'на	pork
+9	сли'вки	cream
+9	соль	salt
+9	соси'ска	frankfurter
+9	флаг	flag
+9	шампу'нь	shampoo
+9	шокола'д	chocolate
+9	яйцо'	egg
+10	напро'тив	opposite
+11	нача'ться	begin
+11	ве'сить	weigh
+11	до'лгий	long (in time)
+11	у'жин	supper
+12	помо'чь	help
+13	пе'рвое	first course
+13	второ'е	main course
+13	сто'лик	table (in a café)
+13	заку'ска	starter, snack
+13	сла'дкое	dessert
+13	ви'лка	fork
+13	сала'т	salad
+13	зака'зывать	order
+13	блю'дце	saucer
+13	борщ	borscht
+13	девя'тый	ninth
+13	таре'лка	plate
+13	блю'до	dish, course
+13	восьмо'й	eighth
+13	деся'тый	tenth
+13	салфе'тка	napkin
+13	отде'льно	separately
+13	седьмо'й	seventh
+13	шесто'й	sixth
+13	гриб	mushroom
+13	зака'з	order
+13	ко'нчить	finish
+13	рекомендова'ть	recommend
+13	гарни'р	side dish
+13	зима'	winter
+13	о'сень	autumn
+13	пирожо'к	small pie
+14	выходи'ть	go out, get off
+14	ско'ро	soon
+16	су'тки	day and night, 24 hours
+16	эта'ж	floor, storey
+16	до'лжен	must, have to
+16	са'мый	the most
+16	анке'та	form, questionnaire
+16	запо'лнить	fill in
+16	одея'ло	blanket
+16	разбуди'ть	wake (someone) up
+16	интересова'ться	be interested in
+16	полоте'нце	towel
+16	чемода'н	suitcase
+16	заброни'ровать	book, reserve
+16	обме'н	exchange
+16	поду'шка	pillow
+16	расписа'ться	sign (one's name)
+16	валю'та	foreign currency
+16	ва'нная	bathroom
+16	дежу'рный	person on duty
+16	командиро'вка	business trip
+16	лифт	lift, elevator
+16	ве'шалка	coat hanger, peg
+16	го'рничная	chambermaid
+16	ме'сяц	month
+16	переры'в	break
+16	туале'т	toilet
+18	ху'же	worse
+20	дое'хать	get to, reach (by vehicle)
+20	дойти'	get to, reach (on foot)
+20	перехо'д	crossing, underpass
+20	нале'во	to the left
+20	пря'мо	straight on
+20	пешко'м	on foot
+20	трамва'й	tram
+20	ли'ния	line
+20	тало'н	ticket, coupon
+20	стоя'нка	taxi rank, stand
+20	вверх	up, upwards
+20	переса'дка	change (of trains)
+20	вниз	down, downwards
+20	вози'ть	take, carry (by vehicle)
+20	поверну'ть	turn
+20	прое'хать	go past, travel through
+20	тролле'йбус	trolleybus
+20	лете'ть	fly
+20	отту'да	from there
+20	подзе'мный	underground
+20	поня'тно	I see, understood
+20	эскала'тор	escalator

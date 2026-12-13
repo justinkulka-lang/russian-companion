@@ -14,8 +14,8 @@ class WordTrainerTest {
     private val words by lazy { parseVocab(File(assets, VOCAB_PATH).readText()) }
 
     @Test fun everyUnitHasWordsAndEveryRecordingExists() {
-        assertEquals(1229, words.size)
-        assertEquals(1227, words.map { plainWord(it.russian) }.toSet().size)
+        assertEquals(1523, words.size)
+        assertEquals(1521, words.map { plainWord(it.russian) }.toSet().size)
         assertFalse(words.any { word -> word.english.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC } })
         assertEquals((1..30).toSet(), words.map { it.unit }.toSet())
         (1..30).forEach { unit -> assertTrue("unit $unit", words.count { it.unit == unit } >= 15) }
@@ -59,9 +59,52 @@ class WordTrainerTest {
         val second = nextWordState(first, correct = true, today = 101)
         assertEquals(WordState(2, 104), second)
         assertEquals(WordState(1, 104), nextWordState(second, correct = false, today = 104))
+        // Recognition alone stops at the recall gate; only a word written from memory climbs further and counts as known.
         var top: WordState? = null
         repeat(10) { top = nextWordState(top, true, 0) }
+        assertEquals(WORD_RECALL_GATE_BOX, top!!.box)
+        assertFalse(top!!.known)
+        repeat(10) { top = nextWordState(top, true, 0, produced = true) }
         assertEquals(WORD_TOP_BOX, top!!.box)
+        assertTrue(top!!.known)
+        assertFalse(nextWordState(top, false, 0).recalled)
+    }
+
+    @Test fun savedStatesKeepRecallAndOldSpelledWordsCountAsRecalled() {
+        assertEquals(WordState(2, 9), decodeWordState("2:9"))
+        assertEquals(WordState(4, 9, recalled = true), decodeWordState("4:9"))
+        assertEquals(WordState(3, 9, recalled = true), decodeWordState(encodeWordState(WordState(3, 9, recalled = true))))
+        assertEquals(WordState(WORD_ANKI_BOX, 0), decodeWordState("-1:0"))
+        assertEquals(null, decodeWordState("x"))
+        val known = alreadyKnownState(10)
+        assertFalse(known.known)
+        assertEquals(WORD_RECALL_GATE_BOX, known.box)
+    }
+
+    @Test fun theDailyLimitTappedWordsAndAnkiWordsShapeASitting() {
+        assertEquals(3, newWordsLeftToday(8, 5))
+        assertEquals(0, newWordsLeftToday(5, 9))
+        val pool = (1..20).map { VocabWord("w$it", 1, "r$it", "e$it", "") }
+        val later = VocabWord("late", 25, "late", "late", "")
+        val withTapped = poolWithPriority(pool, pool + later, listOf("late"))
+        assertTrue(withTapped.any { it.id == "late" })
+        val cards = buildWordSession(withTapped, mapOf("w1" to WordState(WORD_ANKI_BOX, 0)), today = 10, random = Random(2), newLimit = 3, priority = listOf("late"))
+        val met = cards.filter { it.kind == WordCardKind.MEET }.map { it.word.id }
+        assertEquals(listOf("late", "w2", "w3"), met)
+        assertTrue(cards.none { it.word.id == "w1" })
+        val counts = wordCounts(pool, mapOf("w1" to WordState(WORD_ANKI_BOX, 0)), 10)
+        assertEquals(1, counts.inAnki)
+        assertEquals(19, counts.fresh)
+        assertEquals(0, counts.due)
+    }
+
+    @Test fun aSpellingCardGivesACueOnlyWhenTheEnglishFitsTwoWords() {
+        val a = VocabWord("a", 1, "извини́те", "excuse me, sorry", "")
+        val b = VocabWord("b", 1, "прости́те", "excuse me, sorry", "")
+        val c = VocabWord("c", 1, "суп", "soup", "")
+        assertTrue(needsSpellingHint(a, listOf(a, b, c)))
+        assertFalse(needsSpellingHint(c, listOf(a, b, c)))
+        assertTrue(spellingHint(a).endsWith("8 letters"))
     }
 
     @Test fun aSittingMeetsNewWordsThenAsksDueAndNewOnes() {
@@ -75,6 +118,7 @@ class WordTrainerTest {
         assertEquals(12, asked.size)
         assertTrue("w1" in asked && "w2" in asked && "w3" !in asked)
         assertEquals(WordCardKind.SPELL, cards.last { it.word.id == "w2" }.kind)
+        assertEquals(WordCardKind.MEANING == cards.last { it.word.id == "w1" }.kind || WordCardKind.LISTEN == cards.last { it.word.id == "w1" }.kind, true)
         cards.filter { it.kind == WordCardKind.MEANING || it.kind == WordCardKind.LISTEN }.forEach { card ->
             assertEquals(4, card.options.size)
             assertEquals(4, card.options.toSet().size)

@@ -152,6 +152,23 @@ internal fun placementResult(rightPerBand: List<Int>): Int {
 
 internal const val MOCK_LAST_UNIT = 20
 
+/**
+ * Gap analysis 12/13/2026: draw [count] entries spread evenly over the units, one from each unit in a random order before any
+ * unit gives a second, so a 20-question part covers all 20 units instead of leaving the last ones out about half the time.
+ */
+internal fun <T> spreadAcrossUnits(byUnit: Map<Int, List<T>>, count: Int, random: Random): List<Pair<Int, T>> {
+    val queues = byUnit.filterValues { it.isNotEmpty() }.mapValues { (_, items) -> ArrayDeque(items.shuffled(random)) }
+    val order = queues.keys.shuffled(random)
+    val out = mutableListOf<Pair<Int, T>>()
+    while (out.size < count && queues.values.any { it.isNotEmpty() }) {
+        for (unit in order) {
+            if (out.size == count) break
+            queues.getValue(unit).removeFirstOrNull()?.let { out += unit to it }
+        }
+    }
+    return out
+}
+
 internal fun buildMockTest(
     pack: V2CurriculumPack,
     words: List<VocabWord>,
@@ -161,17 +178,19 @@ internal fun buildMockTest(
 ): List<QuizQuestion> {
     val inRange = words.filter { it.unit in 1..MOCK_LAST_UNIT }
     // Reserve the audio questions before drawing meanings so a meaning cannot remove a needed clip.
-    val listeningWords = inRange.filter { it.audioPath != null }.distinctBy { plainWord(it.russian) }.shuffled(random).take(10)
+    val listeningWords = spreadAcrossUnits(
+        inRange.filter { it.audioPath != null }.distinctBy { plainWord(it.russian) }.groupBy { it.unit }, 10, random,
+    ).map { it.second }
     val listeningIds = listeningWords.map { it.id }.toSet()
-    val meaning = inRange.filter { it.id !in listeningIds }.shuffled(random).take(15).map { word ->
+    val meaning = spreadAcrossUnits(inRange.filter { it.id !in listeningIds }.groupBy { it.unit }, 15, random).map { it.second }.map { word ->
         QuizQuestion(QuizPart.WORDS, word.unit, englishOptions(word, inRange, random), word.english, russian = word.russian)
     }
     val listening = listeningWords.map { word ->
         QuizQuestion(QuizPart.LISTENING, word.unit, russianOptions(word, inRange, random), word.russian, audioPath = word.audioPath)
     }
     val byUnit = choiceItemsByUnit(pack)
-    val grammar = (1..MOCK_LAST_UNIT).flatMap { unit -> byUnit[unit].orEmpty().map { unit to it } }
-        .shuffled(random).take(20).sortedBy { it.first }.map { (unit, item) -> itemQuestion(item, unit, random) }
+    val grammar = spreadAcrossUnits(byUnit.filterKeys { it in 1..MOCK_LAST_UNIT }, 20, random)
+        .sortedBy { it.first }.map { (unit, item) -> itemQuestion(item, unit, random) }
     return meaning + listening + grammar + buildDialogueQuestions(dialogues, level.dialogueCount, random)
 }
 

@@ -85,32 +85,100 @@ internal fun rememberWordBank(): List<VocabWord>? {
     return words
 }
 
-/** Box 0 = never seen. A right answer moves a word up one box; a wrong answer sends it back to box 1, due again today. */
-internal data class WordState(val box: Int, val dueDay: Long)
+/**
+ * Box 0 = never seen. A right answer moves a word up one box; a wrong answer sends it back to box 1, due again today.
+ * Gap analysis 12/13/2026: [recalled] is set once the word has been written from the English with no choices shown, and
+ * cleared by a miss. A word never climbs past [WORD_RECALL_GATE_BOX] until it is recalled, and only a recalled word in box 3
+ * or higher counts as known. Box [WORD_ANKI_BOX] means the learner keeps this word in Anki, so the trainer leaves it out.
+ */
+internal data class WordState(val box: Int, val dueDay: Long, val recalled: Boolean = false) {
+    val inAnki: Boolean get() = box == WORD_ANKI_BOX
+    val known: Boolean get() = box >= 3 && recalled
+}
+
+internal const val WORD_ANKI_BOX = -1
+internal const val WORD_RECALL_GATE_BOX = 3
+internal const val WORD_SPELL_FROM_BOX = 2
+internal val WORD_DAILY_NEW_CHOICES = intArrayOf(5, 8, 12)
+internal const val WORD_DAILY_NEW_DEFAULT = 8
+internal const val WORD_SECONDS_PER_CARD = 8
 
 internal val WORD_INTERVAL_DAYS = intArrayOf(0, 1, 3, 7, 16, 35, 90)
 internal const val WORD_TOP_BOX = 6
 
-internal fun nextWordState(state: WordState?, correct: Boolean, today: Long): WordState =
+internal fun nextWordState(state: WordState?, correct: Boolean, today: Long, produced: Boolean = false): WordState =
     if (!correct) WordState(1, today)
     else {
-        val box = ((state?.box ?: 0) + 1).coerceAtMost(WORD_TOP_BOX)
-        WordState(box, today + WORD_INTERVAL_DAYS[box])
+        val recalled = (state?.recalled == true) || produced
+        val ceiling = if (recalled) WORD_TOP_BOX else WORD_RECALL_GATE_BOX
+        val box = ((state?.box ?: 0).coerceAtLeast(0) + 1).coerceAtMost(ceiling)
+        WordState(box, today + WORD_INTERVAL_DAYS[box], recalled)
     }
+
+/** "I already know this": the word skips the first boxes but must still be written from memory before it counts as known. */
+internal fun alreadyKnownState(today: Long): WordState = WordState(WORD_RECALL_GATE_BOX, today + 1)
+
+internal fun encodeWordState(state: WordState): String = buildString {
+    append(state.box); append(':'); append(state.dueDay)
+    if (state.recalled) append(":r")
+}
+
+internal fun decodeWordState(value: String): WordState? {
+    val parts = value.split(':')
+    val box = parts.getOrNull(0)?.toIntOrNull() ?: return null
+    val day = parts.getOrNull(1)?.toLongOrNull() ?: return null
+    // Words in box 4 and up before 12/13/2026 were already spelled from the English (box 3+ used to ask for spelling).
+    val recalled = parts.getOrNull(2) == "r" || box > WORD_RECALL_GATE_BOX
+    return WordState(box, day, recalled)
+}
 
 internal class WordProgressStore(context: Context) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     fun all(): Map<String, WordState> = prefs.all.mapNotNull { (key, value) ->
-        val parts = (value as? String)?.split(':') ?: return@mapNotNull null
-        val box = parts.getOrNull(0)?.toIntOrNull() ?: return@mapNotNull null
-        val day = parts.getOrNull(1)?.toLongOrNull() ?: return@mapNotNull null
-        key to WordState(box, day)
+        (value as? String)?.let(::decodeWordState)?.let { key to it }
     }.toMap()
     fun save(id: String, state: WordState) {
-        prefs.edit().putString(id, buildString { append(state.box); append(':'); append(state.dueDay) }).apply()
+        prefs.edit().putString(id, encodeWordState(state)).apply()
+    }
+    fun remove(id: String) {
+        prefs.edit().remove(id).apply()
     }
     private companion object { const val PREFS_NAME = "word_trainer" }
 }
+
+/**
+ * Gap analysis 12/13/2026: one daily limit on new words across all sittings, and the words the learner tapped in a lesson,
+ * which come first among new words. Kept apart from the word states so old backups and counts are unchanged.
+ */
+internal class WordPlanStore(context: Context) {
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    var dailyNewLimit: Int
+        get() = prefs.getInt(KEY_LIMIT, WORD_DAILY_NEW_DEFAULT)
+        set(value) { prefs.edit().putInt(KEY_LIMIT, value).apply() }
+    fun newMetToday(today: Long): Int =
+        if (prefs.getLong(KEY_DAY, -1L) == today) prefs.getInt(KEY_COUNT, 0) else 0
+    fun addNewMet(today: Long, count: Int) {
+        prefs.edit().putLong(KEY_DAY, today).putInt(KEY_COUNT, newMetToday(today) + count).apply()
+    }
+    fun priority(): List<String> = prefs.getString(KEY_PRIORITY, null)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
+    fun addPriority(id: String) {
+        val now = priority()
+        if (id !in now) prefs.edit().putString(KEY_PRIORITY, (now + id).joinToString("\n")).apply()
+    }
+    fun dropPriority(ids: Collection<String>) {
+        prefs.edit().putString(KEY_PRIORITY, priority().filterNot { it in ids }.joinToString("\n")).apply()
+    }
+    private companion object {
+        const val PREFS_NAME = "word_plan"
+        const val KEY_LIMIT = "daily_new_limit"
+        const val KEY_DAY = "new_day"
+        const val KEY_COUNT = "new_count"
+        const val KEY_PRIORITY = "priority"
+    }
+}
+
+/** New words still allowed today under the daily limit. */
+internal fun newWordsLeftToday(limit: Int, metToday: Int): Int = (limit - metToday).coerceAtLeast(0)
 
 internal enum class WordCardKind { MEET, MEANING, LISTEN, SPELL }
 
@@ -124,14 +192,29 @@ internal fun wordsInScope(words: List<VocabWord>, scope: WordScope, unitNumber: 
     WordScope.ALL -> words
 }
 
-internal data class WordCounts(val due: Int, val fresh: Int, val learning: Int, val known: Int)
+internal data class WordCounts(val due: Int, val fresh: Int, val learning: Int, val known: Int, val inAnki: Int = 0)
 
 internal fun wordCounts(words: List<VocabWord>, states: Map<String, WordState>, today: Long) = WordCounts(
     due = words.count { w -> states[w.id]?.let { it.box > 0 && it.dueDay <= today } == true },
     fresh = words.count { states[it.id] == null },
-    learning = words.count { w -> states[w.id]?.box in 1..2 },
-    known = words.count { w -> (states[w.id]?.box ?: 0) >= 3 },
+    learning = words.count { w -> states[w.id]?.let { it.box > 0 && !it.known } == true },
+    known = words.count { w -> states[w.id]?.known == true },
+    inAnki = words.count { w -> states[w.id]?.inAnki == true },
 )
+
+/** The scope's words plus any word the learner tapped in a lesson, wherever it sits in the course. */
+internal fun poolWithPriority(scoped: List<VocabWord>, all: List<VocabWord>, priority: List<String>): List<VocabWord> {
+    if (priority.isEmpty()) return scoped
+    val inPool = scoped.mapTo(HashSet()) { it.id }
+    val wanted = priority.toSet()
+    return scoped + all.filter { it.id in wanted && it.id !in inPool }
+}
+
+/** A short cue when the English alone fits more than one word in the set: the first letter and the length. */
+internal fun spellingHint(word: VocabWord): String {
+    val plain = plainWord(word.russian)
+    return "Starts with " + plain.take(1) + ", " + plain.count { it.isLetter() } + " letters"
+}
 
 /**
  * One sitting: every due word (most overdue first), then up to [newLimit] new words in course order. New words are met
@@ -145,16 +228,19 @@ internal fun buildWordSession(
     random: Random,
     newLimit: Int = 10,
     maxCards: Int = 30,
+    priority: List<String> = emptyList(),
 ): List<WordCard> {
     val due = pool.filter { w -> states[w.id]?.let { it.box > 0 && it.dueDay <= today } == true }
         .sortedBy { states.getValue(it.id).dueDay }.take(maxCards)
-    val fresh = pool.filter { states[it.id] == null }.take(newLimit.coerceAtMost((maxCards - due.size).coerceAtLeast(0)))
+    val rank = priority.withIndex().associate { (i, id) -> id to i }
+    val fresh = pool.filter { states[it.id] == null }.sortedBy { rank[it.id] ?: Int.MAX_VALUE }
+        .take(newLimit.coerceAtMost((maxCards - due.size).coerceAtLeast(0)))
     val meet = fresh.map { WordCard(it, WordCardKind.MEET) }
-    val englishSenseCounts = pool.asSequence().flatMap { englishSenses(it.english).asSequence() }.groupingBy { it }.eachCount()
     val asked = (due + fresh).shuffled(random).map { word ->
         val box = states[word.id]?.box ?: 0
         when {
-            box >= 3 && englishSenses(word.english).all { englishSenseCounts[it] == 1 } -> WordCard(word, WordCardKind.SPELL)
+            // From box 2 the word is written from the English with no choices: recall, not recognition.
+            box >= WORD_SPELL_FROM_BOX -> WordCard(word, WordCardKind.SPELL)
             word.audioPath != null && box >= 1 && random.nextBoolean() ->
                 WordCard(word, WordCardKind.LISTEN, russianOptions(word, pool, random))
             else -> WordCard(word, WordCardKind.MEANING, englishOptions(word, pool, random))
@@ -194,6 +280,12 @@ internal fun russianOptions(word: VocabWord, pool: List<VocabWord>, random: Rand
 private fun nearbyWords(word: VocabWord, pool: List<VocabWord>, random: Random): List<VocabWord> =
     pool.filter { kotlin.math.abs(it.unit - word.unit) <= 3 }.shuffled(random) + pool.shuffled(random)
 
+/** True when another word in the set shares an English sense, so the spelling card shows a cue. */
+internal fun needsSpellingHint(word: VocabWord, pool: List<VocabWord>): Boolean {
+    val senses = englishSenses(word.english)
+    return pool.any { it.id != word.id && englishSenses(it.english).any { s -> s in senses } }
+}
+
 /** Stress marks, case, optional dots and spacing do not count when a word is spelled. */
 internal fun plainWord(value: String): String =
     lenientTypedForm(Normalizer.normalize(value, Normalizer.Form.NFC)).trim().replace(Regex("\\s+"), " ")
@@ -206,20 +298,37 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
     val wordBank = rememberWordBank()
     val words = wordBank.orEmpty()
     val store = remember { WordProgressStore(context) }
+    val plan = remember { WordPlanStore(context) }
     var states by remember { mutableStateOf(store.all()) }
     val today = remember { LocalDate.now().toEpochDay() }
     var scope by rememberSaveable { mutableStateOf(if (unitNumber > 0) WordScope.UNIT else WordScope.UP_TO_CURRENT) }
     val focusUnit = if (unitNumber > 0) unitNumber else currentUnit
-    val pool = remember(scope, words, focusUnit, currentUnit) { wordsInScope(words, scope, focusUnit, currentUnit) }
+    var priority by remember { mutableStateOf(plan.priority()) }
+    var dailyLimit by remember { mutableIntStateOf(plan.dailyNewLimit) }
+    var metToday by remember { mutableIntStateOf(plan.newMetToday(today)) }
+    val pool = remember(scope, words, focusUnit, currentUnit, priority) {
+        poolWithPriority(wordsInScope(words, scope, focusUnit, currentUnit), words, priority)
+    }
     var session by remember { mutableStateOf<List<WordCard>?>(null) }
     var showList by rememberSaveable { mutableStateOf(false) }
+    fun setState(id: String, next: WordState) {
+        store.save(id, next)
+        states = states + (id to next)
+    }
 
     val running = session
     if (running != null) {
-        V2WordSession(running, pool, onAnswer = { word, correct ->
-            val next = nextWordState(states[word.id], correct, today)
-            store.save(word.id, next)
-            states = states + (word.id to next)
+        V2WordSession(running, pool, onAnswer = { word, correct, produced ->
+            setState(word.id, nextWordState(states[word.id], correct, today, produced))
+        }, onMet = { word ->
+            plan.addNewMet(today, 1)
+            metToday = plan.newMetToday(today)
+            if (word.id in priority) {
+                plan.dropPriority(listOf(word.id))
+                priority = plan.priority()
+            }
+        }, onMark = { word, inAnki ->
+            setState(word.id, if (inAnki) WordState(WORD_ANKI_BOX, 0) else alreadyKnownState(today))
         }, onDone = { session = null }, onBack = { session = null })
         return
     }
@@ -250,37 +359,74 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             else V2SecondaryButton("$label ($count words)", { scope = option })
         }
         val counts = wordCounts(pool, states, today)
-        V2Status("Due now: ${counts.due}. New: ${counts.fresh}. Learning: ${counts.learning}. Known: ${counts.known}.")
-        val canStart = counts.due > 0 || counts.fresh > 0
+        V2Status(
+            "Due now: ${counts.due}. New: ${counts.fresh}. Learning: ${counts.learning}. Known: ${counts.known}." +
+                if (counts.inAnki > 0) " In Anki: ${counts.inAnki}." else "",
+        )
+        val newLeft = newWordsLeftToday(dailyLimit, metToday)
+        val newThisSitting = minOf(newLeft, 10, counts.fresh)
+        val dueMinutes = (counts.due * WORD_SECONDS_PER_CARD + 59) / 60
+        Text(
+            "New words today: $metToday of $dailyLimit." + if (counts.due > 0) " Due words take about $dueMinutes min." else "",
+            modifier = Modifier.semantics { testTag = "v2-words-daily" },
+        )
+        Row(Modifier.fillMaxWidth()) {
+            WORD_DAILY_NEW_CHOICES.forEach { choice ->
+                TextButton(onClick = {
+                    plan.dailyNewLimit = choice
+                    dailyLimit = choice
+                }, modifier = Modifier.semantics { contentDescription = "$choice new words a day" }) {
+                    Text(if (choice == dailyLimit) "$choice a day ✓" else "$choice a day")
+                }
+            }
+        }
+        val canStart = counts.due > 0 || newThisSitting > 0
         V2PrimaryButton(
-            if (counts.due > 0) "Start: ${counts.due} due, up to 10 new" else "Start: up to 10 new words",
-            { session = buildWordSession(pool, states, today, Random.Default) },
+            when {
+                counts.due > 0 && newThisSitting > 0 -> "Start: ${counts.due} due, up to $newThisSitting new"
+                counts.due > 0 -> "Start: ${counts.due} due"
+                else -> "Start: up to $newThisSitting new words"
+            },
+            { session = buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority) },
             enabled = canStart,
             tag = "v2-words-start",
         )
-        if (!canStart) V2Status("Nothing due in this set today. Pick a bigger set or come back tomorrow.")
+        if (!canStart && counts.fresh > 0 && newLeft == 0) V2Status("You have met today's new words. Come back tomorrow, or raise the daily number.")
+        else if (!canStart) V2Status("Nothing due in this set today. Pick a bigger set or come back tomorrow.")
+        if (priority.isNotEmpty()) Text("Words you tapped in a lesson come first: ${priority.size} waiting.")
         V2SecondaryButton(if (showList) "Hide the word list" else "Show the word list", { showList = !showList }, tag = "v2-words-list")
         if (showList) {
             pool.groupBy { it.unit }.toSortedMap().forEach { (unit, unitWords) ->
                 Text("Unit $unit", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
-                unitWords.forEach { word -> WordRow(word, states[word.id]) { word.audioPath?.let { play(it) {} } } }
+                unitWords.forEach { word ->
+                    WordRow(word, states[word.id], play = { word.audioPath?.let { play(it) {} } }, bringBack = {
+                        store.remove(word.id)
+                        states = states - word.id
+                    })
+                }
             }
         }
     }
 }
 
 @Composable
-private fun WordRow(word: VocabWord, state: WordState?, play: () -> Unit) {
+private fun WordRow(word: VocabWord, state: WordState?, play: () -> Unit, bringBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Column(Modifier.weight(1f)) {
             V2LearnerText(word.russian, style = MaterialTheme.typography.titleMedium, russianExample = true)
             Text(word.english, style = MaterialTheme.typography.bodyMedium)
         }
         Text(
-            when (state?.box ?: 0) { 0 -> "new"; 1, 2 -> "learning"; else -> "known" },
+            when {
+                state == null || state.box == 0 -> "new"
+                state.inAnki -> "in Anki"
+                state.known -> "known"
+                else -> "learning"
+            },
             style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
         )
+        if (state?.inAnki == true) TextButton(onClick = bringBack) { Text("Bring back") }
         if (word.audioPath != null) TextButton(onClick = play, modifier = Modifier.semantics { contentDescription = "Play ${word.russian}" }) { Text("Play") }
     }
 }
@@ -289,7 +435,9 @@ private fun WordRow(word: VocabWord, state: WordState?, play: () -> Unit) {
 private fun V2WordSession(
     cards: List<WordCard>,
     pool: List<VocabWord>,
-    onAnswer: (VocabWord, Boolean) -> Unit,
+    onAnswer: (VocabWord, Boolean, Boolean) -> Unit,
+    onMet: (VocabWord) -> Unit,
+    onMark: (VocabWord, Boolean) -> Unit,
     onDone: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -330,7 +478,7 @@ private fun V2WordSession(
             asked += 1
             if (correct) right += 1
             // The second try at a missed word does not move it: it stays due today.
-            if (card.word.id !in retried) onAnswer(card.word, correct)
+            if (card.word.id !in retried) onAnswer(card.word, correct, card.kind == WordCardKind.SPELL)
             // A missed word is asked once more at the end of the sitting.
             if (!correct && card.word.id !in retried) {
                 retried += card.word.id
@@ -346,7 +494,21 @@ private fun V2WordSession(
                 Text(card.word.english, style = MaterialTheme.typography.titleLarge)
                 if (card.word.audioPath != null) V2SecondaryButton("Play again", { play(card.word) }, tag = "v2-words-play")
                 if (card.word.audioPath != null) Text("Say it out loud with the recording, then go on.")
-                V2PrimaryButton("Next", { advance() }, tag = "v2-words-next")
+                V2PrimaryButton("Next", {
+                    onMet(card.word)
+                    advance()
+                }, tag = "v2-words-next")
+                fun mark(inAnki: Boolean) {
+                    onMet(card.word)
+                    onMark(card.word, inAnki)
+                    val id = card.word.id
+                    queue = queue.filterIndexed { i, c -> i <= index || c.word.id != id }
+                    advance()
+                }
+                V2SecondaryButton("I already know this", { mark(false) }, tag = "v2-words-know")
+                TextButton(onClick = { mark(true) }, modifier = Modifier.semantics { testTag = "v2-words-anki" }) {
+                    Text("I keep this word in Anki")
+                }
             }
             WordCardKind.MEANING, WordCardKind.LISTEN -> {
                 val target = if (card.kind == WordCardKind.MEANING) card.word.english else card.word.russian
@@ -388,6 +550,7 @@ private fun V2WordSession(
             WordCardKind.SPELL -> {
                 Text("Write this in Russian", style = MaterialTheme.typography.labelLarge)
                 Text(card.word.english, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { testTag = "v2-words-english" })
+                if (needsSpellingHint(card.word, pool)) Text(spellingHint(card.word), style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
                     value = typed,
                     onValueChange = { if (picked == null) typed = it },

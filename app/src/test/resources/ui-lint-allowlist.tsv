@@ -461,3 +461,10 @@ v2/ui/V2FastAudio.kt	v2-fast-audio-speed	Compose test tag (Modifier.testTag / ta
 v2/ui/V2FastAudio.kt	v2-fast-audio-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown (fast_audio_stop resource, "Stop %1$s")
 v2/ui/V2FastAudio.kt	v2-fast-audio-play-${}	Compose test tag (Modifier.testTag / tag parameter); not shown (fast_audio_play resource, "Play %1$s")
 v2/ui/V2LessonNotes.kt	v2-open-fast-audio	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	v2-words-daily	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	v2-words-know	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	v2-words-anki	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	word_plan	preference file name; not shown
+v2/ui/V2WordTrainer.kt	daily_new_limit	preference key; not shown
+v2/ui/V2WordTrainer.kt	new_day	preference key; not shown
+v2/ui/V2WordTrainer.kt	new_count	preference key; not shown

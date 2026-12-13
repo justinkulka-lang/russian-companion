@@ -106,4 +106,16 @@ class A2PracticeTestTest {
         }
         assertTrue(buildDialogueQuestions(lines, MockLevel.A1.dialogueCount, Random(1)).isEmpty())
     }
+
+    @Test fun aPracticePartCoversEveryUnitBeforeRepeatingOne() {
+        val byUnit = (1..MOCK_LAST_UNIT).associateWith { unit -> (1..(if (unit == 20) 2 else 30)).map { "u$unit-$it" } }
+        repeat(50) { seed ->
+            val drawn = spreadAcrossUnits(byUnit, 20, Random(seed))
+            assertEquals(20, drawn.size)
+            assertEquals((1..MOCK_LAST_UNIT).toSet(), drawn.map { it.first }.toSet())
+            val fifteen = spreadAcrossUnits(byUnit, 15, Random(seed))
+            assertEquals(15, fifteen.map { it.first }.toSet().size)
+        }
+        assertEquals(3, spreadAcrossUnits(mapOf(1 to listOf("a", "b", "c")), 5, Random(1)).size)
+    }
 }

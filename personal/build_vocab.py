@@ -5,8 +5,10 @@ Sources (no Penguin text is used):
   1. Single words and short phrases already in the curriculum pack (LEXICAL examples with an English note).
   2. The 1,000 bundled Shtooka recordings (frequency list), glossed from OpenRussian data
      (Badestrand/russian-dictionary CSVs, CC BY-SA) and hand fixes in personal/src/vocab-glosses.tsv.
-Each word goes to the earliest unit whose pack content or lesson notes use it; frequency words no unit uses
-are spread across the 30 units by frequency rank, so every unit has a word list.
+  3. personal/src/vocab-extra.tsv: words the stories and FAST lessons need that 1 and 2 lack (gap analysis 12/13/2026).
+Each word goes to the earliest unit whose pack content, lesson notes, story or paired FAST lesson uses it, in any
+inflected form (OpenRussian forms); frequency words no unit uses are spread across the 30 units by frequency rank,
+so every unit has a word list.
 
 Usage: python3 personal/build_vocab.py DICT_DIR
 """
@@ -27,6 +29,9 @@ VOWELS = "аеёиоуыэюя"
 STRESS_HOMOGRAPHS = {"дома"}
 # The corrected gloss also admits this word's earlier pack example. Keep its existing progress key.
 PACK_ID_OVERRIDES = {"ex-u27-passive-1": "ex-u27-stress-2"}
+# FAST companion lesson -> the first unit it is paired with (binder rev 17). FAST 1 (alphabet) is read with Units 1-2.
+FAST_FIRST_UNIT = {1: 2, 2: 3, 3: 4, 4: 5, 5: 7, 6: 8, 7: 9, 8: 13, 9: 20, 10: 16}
+FORM_COLUMNS = ("sg_", "pl_", "presfut_", "past_", "imperative_", "short_", "decl_")
 
 
 def spelling(text):
@@ -65,10 +70,16 @@ def main(dict_dir):
             clip_by_form.setdefault(key, cid)
 
     dic = {}
+    lemmas = collections.defaultdict(set)
     for name in ["nouns", "verbs", "adjectives", "others"]:
         for r in csv.DictReader(open(pathlib.Path(dict_dir) / f"{name}.csv", encoding="utf-8"), delimiter="\t"):
             if r["translations_en"].strip():
-                dic.setdefault(strip(r["bare"]), r["translations_en"])
+                bare = strip(r["bare"])
+                dic.setdefault(bare, r["translations_en"])
+                for col, val in r.items():
+                    if isinstance(val, str) and col.startswith(FORM_COLUMNS):
+                        for form in val.split(","):
+                            if strip(form): lemmas[strip(form)].add(bare)
     fixes = {}
     fix_path = ROOT / "personal/src/vocab-glosses.tsv"
     if fix_path.exists():
@@ -89,9 +100,18 @@ def main(dict_dir):
     for it in pack["items"]:
         u = unit_of(it["id"], it.get("objectiveId"))
         if u: unit_tokens[u].update(strip(t) for t in tok.findall(it["prompt"] + " " + it["answer"] + " " + " ".join(it["options"])))
+    def add_text(u, text):
+        for t in tok.findall(text):
+            form = strip(t).strip("-")
+            unit_tokens[u].add(form)
+            # An inflected form (книгу) also counts as a use of its headword (книга), unless it is a headword itself.
+            if form not in dic: unit_tokens[u].update(lemmas.get(form, ()))
     for u in range(1, 31):
-        p = ROOT / f"personal/src/unit-{u:02d}.md"
-        if p.exists(): unit_tokens[u].update(strip(t) for t in tok.findall(p.read_text(encoding="utf-8")))
+        for p in (ROOT / f"personal/src/unit-{u:02d}.md", ROOT / f"personal/src/story/unit-{u:02d}.md"):
+            if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
+    for lesson, u in FAST_FIRST_UNIT.items():
+        p = ROOT / f"personal/src/fast/fast-{lesson:02d}.md"
+        if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
     def first_unit(form):
         parts = form.split()
         for u in range(1, 31):
@@ -111,6 +131,7 @@ def main(dict_dir):
         key = word_key(disp)
         lookup = strip(disp)
         if not u or key in seen: continue
+        u = min(u, first_unit(lookup) or u)
         if key in fixes:
             note = fixes[key]
         if len(disp.split()) == 1:
@@ -141,6 +162,16 @@ def main(dict_dir):
         row = [f"f-{cid}", u, stressed(text), en, cid]
         if u is None: leftover.append((rank, row))
         rows.append(row)
+    extra_path = ROOT / "personal/src/vocab-extra.tsv"
+    for line in extra_path.read_text(encoding="utf-8").splitlines() if extra_path.exists() else []:
+        if not line.strip() or line.startswith("#"): continue
+        unit, ru, en = line.split("\t")
+        text = stressed(ru)
+        key = word_key(text)
+        if key in seen: continue
+        seen.add(key)
+        u = min(int(unit), first_unit(strip(text)) or int(unit))
+        rows.append([f"x-{strip(text)}", u, text, en.strip(), clip_by_form.get(clip_key(text), "")])
     leftover.sort()
     per = -(-len(leftover) // 30)
     for i, (_, row) in enumerate(leftover):

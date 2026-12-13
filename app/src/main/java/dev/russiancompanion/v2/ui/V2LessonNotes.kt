@@ -352,7 +352,22 @@ private fun LessonReader(
         bank.orEmpty().mapNotNull { word -> word.audioPath?.let { lessonWordKey(word.russian) to it } }.toMap()
     }
     val play = rememberWordPlayback(audioOwner)
-    val playPath: (String) -> Unit = { path -> play(path) {} }
+    val context = LocalContext.current
+    // Gap analysis 12/13/2026: a word tapped in a lesson that the learner has not met yet goes to the front of the new
+    // words in the word trainer.
+    val wordsByClip = remember(bank) { bank.orEmpty().filter { it.audioPath != null }.groupBy { it.audioPath!! } }
+    val playPath: (String) -> Unit = { path ->
+        play(path) {}
+        val fresh = wordsByClip[path].orEmpty().filter { WordProgressStore(context).all()[it.id] == null }
+        if (fresh.isNotEmpty()) {
+            val plan = WordPlanStore(context)
+            val before = plan.priority()
+            fresh.forEach { plan.addPriority(it.id) }
+            if (plan.priority().size > before.size) {
+                android.widget.Toast.makeText(context, "Added to your new words", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
     key(page) {
         V2Scaffold(
             title = screenTitle,
