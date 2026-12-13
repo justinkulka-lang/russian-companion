@@ -21,7 +21,7 @@ dev.russiancompanion.v2.FullAuditCorrectionTest.f10_repeatedTapsDuringADelayedWr
 dev.russiancompanion.v2.ui.ListeningSpeakingTest
 dev.russiancompanion.v2.ui.TestPlanTest
 
-# Year-one plan, Phase B: reading and writing, weak spots on Today, the timed exam, follow-along and range playback.
+# Year-one plan, Phase B: reading and writing, weak spots on Today, the timed exam, follow-along and range playback (33 clips).
 dev.russiancompanion.v2.ui.YearOnePlanTest
 dev.russiancompanion.v2.ui.StudyPlanTest
 dev.russiancompanion.data.audio.AndroidPracticeAudioTest
