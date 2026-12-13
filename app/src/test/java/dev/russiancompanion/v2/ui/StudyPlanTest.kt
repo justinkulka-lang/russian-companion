@@ -11,7 +11,7 @@ class StudyPlanTest {
     @Test fun freshUnitStartsWithTheLesson() {
         assertEquals(listOf(StudyStepKind.LESSON, StudyStepKind.REVIEW, StudyStepKind.WORDS, StudyStepKind.UNIT_WORK, StudyStepKind.MISTAKES),
             studyPlan(base).map { it.kind })
-        assertEquals("Words: 3 due, up to 10 new", studyPlan(base)[2].title)
+        assertEquals("Words: 3 due, up to 12 new", studyPlan(base)[2].title)
     }
 
     @Test fun onceReadTheLessonMovesToTheEndAndEmptyWorkDropsOut() {

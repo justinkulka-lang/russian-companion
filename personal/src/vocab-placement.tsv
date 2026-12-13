@@ -1,0 +1,23 @@
+# Existing word ID	unit (or - for frequency)	evidence for the exception
+f-rus-be63f73e	27	уби́ть — ex-u27-passive-2 убитый
+p-ex-or-u8-plural-11	3	дома́ — fast-02.md:151 plural, unlike the adverb in the U2 story
+f-rus-8dd7cbaf	18	все — unit-18.md:66 всех, distinct from всё in U2
+p-ex-u18-comparison-0	18	бо́льший — ex-u18-comparison-0, not большая in FAST 2
+f-rus-87999cc6	28	свет — story/unit-28.md:20, Све́та in FAST 3 is a name
+f-rus-6e241962	10	стоя́ть — ex-u10-preposition-4 стою́, distinct from сто́ит in U5
+f-rus-968072cc	28	вы́пить — story/unit-28.md:7 выпив
+f-rus-d581a32e	-	еда́ — unit-06.md:122 е́ду is a verb of motion
+f-rus-b2caab8e	29	принима́ть — story/unit-29.md:7 принимавшие
+f-rus-fa1d892f	3	быть — unit-03.md:38 есть of existence, not eating
+f-rus-a06f2748	5	вино́ — fast/fast-04.md:117 вина
+f-rus-1cfef8a9	11	весь — story/unit-11.md, весь день, separate card for всё
+f-rus-88d91acc	15	боле́ть — story/unit-15.md:5 болит
+f-rus-6bf25c56	14	сходи́ть — story/unit-14.md:6 схожу
+f-rus-28d25054	28	научи́ться — ex-u28-perfective-adverb-1 научившись
+f-rus-23e45c82	3	звать — unit-03.md:56 зовут
+f-rus-ae188afa	18	ста́рший — unit-18.md:28 старше
+f-rus-496c3587	28	просну́ться — story/unit-28.md:5 проснувшись
+f-rus-40d574da	4	прости́ть — fast/fast-03.md:231 простите
+f-rus-c91a2b94	3	извини́ть — unit-03.md:71 извините
+f-rus-cbfc8504	11	откры́тый — unit-11.md:27 открыто
+f-rus-e024209d	16	включи́ть — fast/fast-10.md:27 включён

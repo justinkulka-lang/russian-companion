@@ -1,6 +1,8 @@
 package dev.russiancompanion.v2.ui
 
 import android.content.Context
+import androidx.compose.ui.res.stringResource
+import dev.russiancompanion.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -16,7 +18,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
-import java.time.LocalDate
 
 /**
  * Year-one plan, Phase B: one page for the week across everything the owner studies with (project plan: 10-15 hours a
@@ -44,7 +45,7 @@ internal fun readWeekSummary(context: Context, today: Long): WeekSummary {
     val week = (today - 6)..today
     return WeekSummary(
         minutes = TestPlanStore(context).weekMinutes(today),
-        listeningDone = ListeningStore(context).all().values.count { it.day in week },
+        listeningDone = ListeningStore(context).all().values.count { it.completed && it.day in week },
         readingDone = ReadingStore(context).all().values.count { it.day in week },
         speakingDone = readSpeaking(context).count { s -> SpeakingStore(context).lastDay(s.id)?.let { it in week } == true },
         examsDone = ExamHistoryStore(context).all().count { it.day in week },
@@ -77,8 +78,8 @@ internal fun V2WeekScreen(
     onExam: () -> Unit,
 ) {
     val context = LocalContext.current
-    val today = remember { LocalDate.now().toEpochDay() }
-    val summary = remember { readWeekSummary(context, today) }
+    val today = rememberStudyDay()
+    val summary = remember(today) { readWeekSummary(context, today) }
     val plan = remember { TestPlanStore(context) }
     val reader = remember { ReaderStore(context) }
     var chapter by remember { mutableIntStateOf(reader.chapter) }
@@ -104,7 +105,8 @@ internal fun V2WeekScreen(
         if (finished.size >= 2) V2Status("Your pace: %.1f days per lesson.".format(daysPerLesson(finished)))
 
         Text("Reader", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
-        Text(if (chapter == 0) "First Russian Reader: no chapter marked yet." else "First Russian Reader: on chapter $chapter.")
+        Text(if (chapter == 0) "First Russian Reader: no chapter marked yet." else stringResource(R.string.reader_finished, chapter),
+            modifier = Modifier.semantics { testTag = "v2-week-reader-status" })
         V2SecondaryButton("I finished a chapter", {
             chapter += 1
             reader.chapter = chapter

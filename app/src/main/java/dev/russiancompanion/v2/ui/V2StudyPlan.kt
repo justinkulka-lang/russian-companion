@@ -47,10 +47,10 @@ internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
     }
     val skills = inputs.skills.map { StudyStep(it.kind, it.title, it.detail, it.unit) }
     if (inputs.skillFocus) skills.firstOrNull()?.let(::add)
-    if (inputs.wordsDue > 0 || inputs.wordsNew > 0) {
+    if ((inputs.wordsDue > 0 || inputs.wordsNew > 0) && skills.none { it.kind == StudyStepKind.WORDS }) {
         val parts = listOfNotNull(
             inputs.wordsDue.takeIf { it > 0 }?.let { "$it due" },
-            inputs.wordsNew.takeIf { it > 0 }?.let { "up to ${minOf(it, 10)} new" },
+            inputs.wordsNew.takeIf { it > 0 }?.let { "up to ${minOf(it, WORD_DAILY_NEW_CHOICES.last())} new" },
         )
         add(StudyStep(StudyStepKind.WORDS, "Words: ${parts.joinToString(", ")}",
             "Words for Units 1 to ${inputs.unitNumber}, with recordings where available."))
@@ -64,6 +64,12 @@ internal fun studyPlan(inputs: StudyInputs): List<StudyStep> = buildList {
     if (inputs.hasLesson && inputs.lessonRead) {
         add(StudyStep(StudyStepKind.LESSON, "Reread the Unit ${inputs.unitNumber} lesson", "Any time you want the rules again."))
     }
+}
+
+/** Use the scheduler's focus position, including a language focus that routes to Words. */
+internal fun StudyInputs.laterSkillSteps(plan: List<StudyStep>): List<StudyStep> {
+    val laterKinds = skills.drop(if (skillFocus) 1 else 0).map { it.kind }
+    return plan.filter { it.kind in laterKinds }
 }
 
 /** Which unit lessons have been opened. Kept in app preferences, outside the course record. */

@@ -1,6 +1,10 @@
 package dev.russiancompanion.domain.practice
 
+internal const val SPEAKING_DRAFT = "speaking/pending.m4a"
+
 internal interface PracticeAudio {
+    fun startSpeakingCapture(): String? = null
+
     fun modelPlayable(localAudioReference: String): Boolean
 
     fun playableReferences(references: Collection<String>): Set<String> {

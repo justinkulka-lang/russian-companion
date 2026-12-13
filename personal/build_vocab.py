@@ -94,18 +94,25 @@ def main(dict_dir):
     def unit_of(ident, objective=""):
         m = re.match(r"(?:ex-|)u(\d+)-", ident) or re.match(r"obj-u(\d+)-", objective or "")
         return int(m.group(1)) if m else None
+    # Phrases must be contiguous within one example, option, or line. Matching
+    # unrelated words anywhere in a unit surfaced future paradigms four units early.
+    phrases = collections.defaultdict(set)
+    def add_text(u, text):
+        for line in text.splitlines():
+            tokens = [strip(t).strip("-") for t in tok.findall(line)]
+            for i, form in enumerate(tokens):
+                if not form: continue
+                unit_tokens[u].add(form)
+                if form not in dic: unit_tokens[u].update(lemmas.get(form, ()))
+                for size in (2, 3):
+                    phrases[u].add(" ".join(tokens[i:i + size]))
     for e in pack["examples"]:
         u = unit_of(e["id"], e.get("objectiveId"))
-        if u: unit_tokens[u].update(strip(t) for t in tok.findall(e["display"]))
+        if u: add_text(u, e["display"])
     for it in pack["items"]:
         u = unit_of(it["id"], it.get("objectiveId"))
-        if u: unit_tokens[u].update(strip(t) for t in tok.findall(it["prompt"] + " " + it["answer"] + " " + " ".join(it["options"])))
-    def add_text(u, text):
-        for t in tok.findall(text):
-            form = strip(t).strip("-")
-            unit_tokens[u].add(form)
-            # An inflected form (книгу) also counts as a use of its headword (книга), unless it is a headword itself.
-            if form not in dic: unit_tokens[u].update(lemmas.get(form, ()))
+        if u:
+            for text in (it["prompt"], it["answer"], *it["options"]): add_text(u, text)
     for u in range(1, 31):
         for p in (ROOT / f"personal/src/unit-{u:02d}.md", ROOT / f"personal/src/story/unit-{u:02d}.md"):
             if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
@@ -113,9 +120,10 @@ def main(dict_dir):
         p = ROOT / f"personal/src/fast/fast-{lesson:02d}.md"
         if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
     def first_unit(form):
-        parts = form.split()
+        form = strip(form)
+        uses = phrases if " " in form else unit_tokens
         for u in range(1, 31):
-            if all(p in unit_tokens[u] for p in parts): return u
+            if form in uses[u]: return u
         return None
 
     rows, seen = [], set()
@@ -149,8 +157,7 @@ def main(dict_dir):
             disp = recorded[:1].upper() + recorded[1:] if disp[:1].isupper() else recorded
         rows.append([f"p-{row_id}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip])
 
-    leftover = []
-    for rank, (cid, text) in enumerate(freq):
+    for cid, text in freq:
         key = word_key(text)
         if key in seen: continue
         lookup = strip(text)
@@ -160,7 +167,6 @@ def main(dict_dir):
         seen.add(key)
         u = first_unit(key)
         row = [f"f-{cid}", u, stressed(text), en, cid]
-        if u is None: leftover.append((rank, row))
         rows.append(row)
     extra_path = ROOT / "personal/src/vocab-extra.tsv"
     for line in extra_path.read_text(encoding="utf-8").splitlines() if extra_path.exists() else []:
@@ -172,10 +178,22 @@ def main(dict_dir):
         seen.add(key)
         u = min(int(unit), first_unit(strip(text)) or int(unit))
         rows.append([f"x-{strip(text)}", u, text, en.strip(), clip_by_form.get(clip_key(text), "")])
+    # Reviewed ambiguous inflections and homographs, keyed by the existing
+    # progress ID. A dash means no attested usage, so retain frequency scheduling.
+    by_id = {row[0]: row for row in rows}
+    ranks = {f"f-{cid}": rank for rank, (cid, _) in enumerate(freq)}
+    overrides = set()
+    for line in (ROOT / "personal/src/vocab-placement.tsv").read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"): continue
+        key, unit, evidence = line.split("\t")
+        if key in overrides or not evidence or (unit != "-" and not 1 <= int(unit) <= 30):
+            raise ValueError(line)
+        overrides.add(key)
+        by_id[key][1] = None if unit == "-" else int(unit)
+    leftover = [(ranks[row[0]], row) for row in rows if row[1] is None]
     leftover.sort()
-    per = -(-len(leftover) // 30)
     for i, (_, row) in enumerate(leftover):
-        row[1] = 1 + i // per
+        row[1] = 1 + (30 * i // len(leftover))
 
     rows.sort(key=lambda r: (r[1], r[0].startswith("f-")))
     out = ASSETS / "vocab/words.tsv"

@@ -103,6 +103,7 @@ For each item: say what you want, ask to see it, ask the price.
 ва́за || vase
 
 ## How much? (Упражне́ние 11)
+!! Ско́лько сто́ит? || How much does it cost?
 After numbers ending in 5-9 and 0 (and 11-19), рубль becomes рубле́й.
 !! девяно́сто рубле́й, се́мьдесят рубле́й, два́дцать рубле́й || 90, 70, 20 rubles
 !! две́сти пятьдеся́т рубле́й, пятьсо́т два́дцать рубле́й || 250, 520 rubles
@@ -298,7 +299,7 @@ Model: Ско́лько сто́ит капу́ста? || How much is the cabbag
 О́ВОЩИ-ФРУ́КТЫ, овощно́й отде́л || vegetables and fruit
 ХЛЕБ, хле́бный отде́л || bread
 РЫ́БА, ры́бный отде́л || fish
-ВИНО́, ви́нный отде́л || wine and beer
+ВИНО́, ви́нный отде́л || wine, wine department
 СО́КИ-ВО́ДЫ || juices and mineral water
 
 ## Drill: which department? (Упражне́ние 25)

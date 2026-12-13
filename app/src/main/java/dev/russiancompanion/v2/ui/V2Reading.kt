@@ -1,6 +1,8 @@
 package dev.russiancompanion.v2.ui
 
 import android.content.Context
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -106,6 +108,7 @@ internal fun V2ReadingScreen(onBack: () -> Unit, startUnit: Int? = null) {
     var openId by rememberSaveable { mutableStateOf(startUnit?.let { u -> tasks.firstOrNull { it.unit == u }?.id }) }
     val open = tasks.firstOrNull { it.id == openId }
     if (open != null) {
+        BackHandler { openId = null }
         V2ReadingTask(open, store, onDone = { result ->
             store.save(open.id, result)
             results = store.all()
@@ -194,7 +197,7 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
                 picked?.let { choice ->
                     Text(if (choice == q.answer) "Right." else "The answer is: ${q.answer}", style = MaterialTheme.typography.titleMedium)
                     if (question < task.questions.lastIndex) {
-                        V2PrimaryButton("Next question", { question += 1 }, tag = "v2-reading-next")
+                        V2PrimaryButton("Next question", { if (task.questions.getOrNull(question) === q) question += 1 }, tag = "v2-reading-next")
                     } else {
                         V2PrimaryButton("Next: write", { stage = ReadingStage.WRITE }, tag = "v2-reading-next")
                     }
@@ -226,6 +229,7 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
                         val on = i.toString() in ticked.split(',')
                         Row(
                             Modifier.fillMaxWidth()
+                                .heightIn(min = 48.dp)
                                 .toggleable(value = on, role = Role.Checkbox, onValueChange = { now ->
                                     val set = ticked.split(',').filter { it.isNotEmpty() }.toMutableSet()
                                     if (now) set += i.toString() else set -= i.toString()
