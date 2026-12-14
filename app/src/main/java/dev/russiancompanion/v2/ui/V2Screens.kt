@@ -350,10 +350,11 @@ internal fun V2TodayScreen(
             Text(target.reason)
             Spacer(Modifier.height(12.dp))
         }
-        if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan, onStudy)
-        Spacer(Modifier.height(12.dp))
-        val testPlan = remember(minute) { testPlanSummary(TestPlanStore(context), java.time.LocalDate.now().toEpochDay()) }
-        V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
+        // Skill practice that is not the current focus sits below today's session, so the session stays on the first screen.
+        val skillKinds = setOf(StudyStepKind.LISTENING, StudyStepKind.READING, StudyStepKind.SPEAKING)
+        val focusStep = plan?.firstOrNull { it.kind in skillKinds }?.takeIf { inputs?.skillFocus == true }
+        val laterSkills = plan.orEmpty().filter { it.kind in skillKinds && it !== focusStep }
+        if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan.filterNot { it in laterSkills }, onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
@@ -376,8 +377,11 @@ internal fun V2TodayScreen(
                 }
             }
         }
-        // The week view and the listening shortcut sit below today's session so the session stays at the top of a phone screen.
+        // Skill practice, the test plan, the week view and the listening shortcut sit below today's session.
         Spacer(Modifier.height(12.dp))
+        V2SkillStepList(laterSkills, onStudy)
+        val testPlan = remember(minute) { testPlanSummary(TestPlanStore(context), java.time.LocalDate.now().toEpochDay()) }
+        V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
         V2Card("This week", "Your hours, the binder lesson, the reader, your tutor and app practice in one place.", null, onWeek,
             tag = "v2-open-week")
         V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-today-listening")
@@ -878,6 +882,7 @@ internal fun V2PracticeScreen(
         V2PrimaryButton(recommended?.title ?: "Alphabet Lab", {
             if (recommended == null) onAlphabet() else onLab(recommended.id)
         }, tag = "v2-practice-recommended")
+        if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
         V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
             null, onWords, tag = "v2-open-words")
         V2Card("Listening: FAST conversations", "Hear a short conversation once at normal speed, answer, fill a gap, then read along.",
@@ -887,7 +892,6 @@ internal fun V2PracticeScreen(
         V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
-        if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
         V2Card("Reading and writing", "A short text for each of Units 1 to 20, three questions, then a few sentences of your own.",
             null, onReading, tag = "v2-open-reading")
         V2Card("Practice exam: timed", "Five timed parts like a rating test: listening, reading, grammar and words, writing, speaking.",

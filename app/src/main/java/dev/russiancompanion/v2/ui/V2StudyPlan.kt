@@ -1,6 +1,8 @@
 package dev.russiancompanion.v2.ui
 
 import android.content.Context
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -8,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.dp
 
 /**
  * Personal edition, Phase 5 (owner decision 12/11/2026): one Study button. Today lists what to do next in a fixed teaching
@@ -105,4 +108,16 @@ internal fun V2StudyPlanList(steps: List<StudyStep>, onStep: (StudyStep) -> Unit
     steps.forEachIndexed { index, step ->
         V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step) }, tag = "v2-study-step-$index")
     }
+}
+
+/** Listening, reading and speaking steps that are not today's focus, shown below today's session. */
+@Composable
+internal fun V2SkillStepList(steps: List<StudyStep>, onStep: (StudyStep) -> Unit) {
+    if (steps.isEmpty()) return
+    Text("Skill practice", style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading(); testTag = "v2-skill-practice" })
+    steps.forEachIndexed { index, step ->
+        V2Card(step.title, step.detail, null, { onStep(step) }, tag = "v2-skill-step-$index")
+    }
+    Spacer(Modifier.height(12.dp))
 }

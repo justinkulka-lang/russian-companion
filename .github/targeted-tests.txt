@@ -29,6 +29,6 @@ dev.russiancompanion.v2.ScreenStateRestorationTest
 dev.russiancompanion.v2.RemainingReauditCorrectionTest
 dev.russiancompanion.v2.ui.CompanionAuditTest
 
-# Full-suite failures on 4c91dda9: screen layout on Today and Practice, and the dataflow scan of composable parameters.
+# Full-suite failures on 4c91dda9 and 27f19c76: screen layout on Today and Practice, and the dataflow scan of composable parameters.
 dev.russiancompanion.v2.V2RebuildTest
 dev.russiancompanion.v2.V2LearnerFieldsTest
