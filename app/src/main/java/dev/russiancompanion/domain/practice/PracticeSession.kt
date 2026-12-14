@@ -27,6 +27,15 @@ internal interface PracticeAudio {
         playModel(localAudioReference, speed, onFinished)
     }
 
+    /**
+     * Plays a bundled recording and reports when sound actually starts, so a caller can tell a clip that never started
+     * from one that was cut off. Engines that cannot tell report the start at once.
+     */
+    fun playModelTracked(localAudioReference: String, onStarted: () -> Unit, onFinished: (Boolean) -> Unit) {
+        onStarted()
+        playModel(localAudioReference, onFinished)
+    }
+
     /** The position of the recording now playing, in milliseconds, or -1 when unknown. */
     fun playbackPositionMs(): Int = -1
 

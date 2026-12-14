@@ -390,6 +390,7 @@ private fun LessonReader(
             }
         }
     }
+    var addedFromPage by remember { mutableIntStateOf(0) }
     key(page) {
         V2Scaffold(
             title = screenTitle,
@@ -438,6 +439,16 @@ private fun LessonReader(
                     NoteBlockView(block, first = index == 0, clips = clips, play = playPath)
                 }
             }
+            // Audit M9: words on this page that are not met yet, recorded or not, can join the new words in one tap.
+            val pageWords = remember(current, bank, addedFromPage) { pageNewWords(current, bank.orEmpty(), WordProgressStore(context).all().keys, WordPlanStore(context).priority()) }
+            if (pageWords.isNotEmpty()) {
+                V2SecondaryButton("Add ${pageWords.size} new " + (if (pageWords.size == 1) "word" else "words") + " from this page to my words", {
+                    val plan = WordPlanStore(context)
+                    pageWords.forEach { plan.addPriority(it.id) }
+                    addedFromPage += 1
+                    android.widget.Toast.makeText(context, "Added to your new words", android.widget.Toast.LENGTH_SHORT).show()
+                }, tag = "v2-notes-add-words")
+            }
             everyPageAction?.let {
                 Spacer(Modifier.height(12.dp))
                 it()
@@ -445,6 +456,23 @@ private fun LessonReader(
             Spacer(Modifier.height(16.dp))
         }
     }
+}
+
+internal fun noteBlockText(block: NoteBlock): String = when (block) {
+    is NoteBlock.Heading -> block.text
+    is NoteBlock.Paragraph -> block.text
+    is NoteBlock.Bullets -> block.items.joinToString(" ")
+    is NoteBlock.Table -> block.rows.flatten().joinToString(" ")
+    is NoteBlock.Story -> block.lines.joinToString(" ") { it.first }
+    is NoteBlock.Say -> block.lines.joinToString(" ") { it.first }
+    is NoteBlock.Recall -> block.prompt + " " + block.answer
+    is NoteBlock.Phrases -> block.lines.joinToString(" ") { it.first }
+}
+
+/** One-word cards whose word appears on the page and that the learner has not met or already queued. */
+internal fun pageNewWords(page: NotePage, bank: List<VocabWord>, met: Set<String>, queued: List<String>): List<VocabWord> {
+    val onPage = page.blocks.flatMap { b -> wordPattern.findAll(noteBlockText(b)).map { plainWord(it.value) }.toList() }.toSet()
+    return bank.filter { w -> w.id !in met && w.id !in queued && !w.russian.trim().contains(' ') && plainWord(w.russian) in onPage }
 }
 
 /** Lookup key for tap-to-hear: NFC, lower case, stress marks kept. */

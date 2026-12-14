@@ -209,6 +209,27 @@ internal fun newWordsThisSitting(counts: WordCounts, remaining: Int): Int =
 
 internal enum class WordCardKind { MEET, MEANING, LISTEN, SPELL }
 
+private const val CARD_FIELD = '\u001F'
+private const val CARD_OPTION = '\u001E'
+
+/** One card per string: word ID, kind and choices, so a sitting can be saved and rebuilt (audit M9). */
+internal fun encodeWordCards(cards: List<WordCard>): ArrayList<String> =
+    cards.mapTo(ArrayList()) { c -> c.word.id + CARD_FIELD + c.kind.name + CARD_FIELD + c.options.joinToString(CARD_OPTION.toString()) }
+
+/** Rebuilds saved cards; a card whose word is no longer in the bank is dropped. */
+internal fun decodeWordCards(codes: List<String>, byId: Map<String, VocabWord>): List<WordCard> = codes.mapNotNull { code ->
+    val parts = code.split(CARD_FIELD)
+    if (parts.size != 3) return@mapNotNull null
+    val word = byId[parts[0]] ?: return@mapNotNull null
+    val kind = WordCardKind.entries.firstOrNull { it.name == parts[1] } ?: return@mapNotNull null
+    WordCard(word, kind, if (parts[2].isEmpty()) emptyList() else parts[2].split(CARD_OPTION))
+}
+
+internal fun wordQueueSaver(byId: Map<String, VocabWord>) = androidx.compose.runtime.saveable.Saver<androidx.compose.runtime.MutableState<List<WordCard>>, ArrayList<String>>(
+    save = { encodeWordCards(it.value) },
+    restore = { mutableStateOf(decodeWordCards(it, byId)) },
+)
+
 internal data class WordCard(val word: VocabWord, val kind: WordCardKind, val options: List<String> = emptyList())
 
 internal enum class WordScope { UNIT, UP_TO_CURRENT, ALL }
@@ -346,7 +367,20 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
     val pool = remember(scope, words, focusUnit, currentUnit, priority, states) {
         trainerPool(words, scope, focusUnit, currentUnit, priority, states)
     }
+    // Audit M9: the sitting is kept by word IDs, so turning the phone or a process restart does not lose it.
+    var sessionCodes by rememberSaveable(today) { mutableStateOf<ArrayList<String>?>(null) }
     var session by remember(today) { mutableStateOf<List<WordCard>?>(null) }
+    LaunchedEffect(words, sessionCodes) {
+        val codes = sessionCodes
+        if (session == null && codes != null && words.isNotEmpty()) {
+            session = decodeWordCards(codes, words.associateBy { it.id }).takeIf { it.isNotEmpty() }
+            if (session == null) sessionCodes = null
+        }
+    }
+    fun startSession(cards: List<WordCard>?) {
+        session = cards
+        sessionCodes = cards?.let { encodeWordCards(it) }
+    }
     var showList by rememberSaveable { mutableStateOf(false) }
     fun setState(id: String, next: WordState) {
         store.save(id, next)
@@ -355,7 +389,7 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
 
     val running = session
     if (running != null) {
-        BackHandler { session = null }
+        BackHandler { startSession(null) }
         V2WordSession(running, words, onAnswer = { word, correct, produced ->
             setState(word.id, nextWordState(states[word.id], correct, LocalDate.now().toEpochDay(), produced))
         }, onMet = { word ->
@@ -372,7 +406,7 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             }
         }, onMark = { word, inAnki ->
             setState(word.id, if (inAnki) WordState(WORD_ANKI_BOX, 0) else alreadyKnownState(LocalDate.now().toEpochDay()))
-        }, onDone = { session = null }, onBack = { session = null })
+        }, onDone = { startSession(null) }, onBack = { startSession(null) })
         return
     }
 
@@ -441,7 +475,7 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
                 counts.due > 0 -> stringResource(R.string.trainer_due, dueThisSitting)
                 else -> "Start: up to $newThisSitting new words"
             },
-            { session = buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority) },
+            { startSession(buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority)) },
             enabled = canStart,
             tag = "v2-words-start",
         )
@@ -496,13 +530,14 @@ private fun V2WordSession(
     onDone: () -> Unit,
     onBack: () -> Unit,
 ) {
-    var queue by remember(cards) { mutableStateOf(cards) }
-    var index by remember(cards) { mutableIntStateOf(0) }
-    var right by remember(cards) { mutableIntStateOf(0) }
-    var asked by remember(cards) { mutableIntStateOf(0) }
+    val byId = remember(pool) { pool.associateBy { it.id } }
+    var queue by rememberSaveable(cards, saver = wordQueueSaver(byId)) { mutableStateOf(cards) }
+    var index by rememberSaveable(cards) { mutableIntStateOf(0) }
+    var right by rememberSaveable(cards) { mutableIntStateOf(0) }
+    var asked by rememberSaveable(cards) { mutableIntStateOf(0) }
     var picked by remember(cards, index) { mutableStateOf<String?>(null) }
     var typed by remember(cards, index) { mutableStateOf("") }
-    val retried = remember(cards) { mutableSetOf<String>() }
+    var retried by rememberSaveable(cards) { mutableStateOf(setOf<String>()) }
     val card = queue.getOrNull(index)
     val playClip = rememberWordPlayback(index)
     var heard by remember(index) { mutableStateOf(false) }

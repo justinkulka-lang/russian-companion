@@ -123,9 +123,9 @@ internal fun V2WeekScreen(
 
         Text("App practice", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         Column {
-            V2Card("Listening", "${summary.listeningDone} FAST conversations this week.", null, onListening, tag = "v2-week-listening")
-            V2Card("Reading and writing", "${summary.readingDone} tasks this week.", null, onReading, tag = "v2-week-reading")
-            V2Card("Speaking", "${summary.speakingDone} situations this week.", null, onSpeaking, tag = "v2-week-speaking")
+            V2Card("Listening", "${summary.listeningDone} different FAST conversations finished this week.", null, onListening, tag = "v2-week-listening")
+            V2Card("Reading and writing", "${summary.readingDone} different tasks done this week.", null, onReading, tag = "v2-week-reading")
+            V2Card("Speaking", "${summary.speakingDone} different situations practised this week.", null, onSpeaking, tag = "v2-week-speaking")
             V2Card("Practice exam", if (summary.examsDone == 0) "None this week." else "${summary.examsDone} this week.", null, onExam,
                 tag = "v2-week-exam")
         }

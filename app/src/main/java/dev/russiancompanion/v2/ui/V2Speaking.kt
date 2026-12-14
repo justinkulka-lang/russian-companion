@@ -50,7 +50,8 @@ import java.time.LocalDate
 internal data class SpeakingTurn(val task: String, val model: String)
 
 /** A question a tutor may ask next, in Russian with its English. */
-internal data class FollowUp(val russian: String, val english: String)
+/** A tutor question; [stretch] when it uses grammar from a later unit and is learned as a set phrase (audit M7). */
+internal data class FollowUp(val russian: String, val english: String, val stretch: Boolean = false)
 
 internal data class SpeakingSituation(
     val id: String,
@@ -70,9 +71,10 @@ internal fun parseSpeaking(text: String): List<SpeakingSituation> = text.lineSeq
         if (c.size < 9) return@mapNotNull null
         val unit = c[1].toIntOrNull() ?: return@mapNotNull null
         val followUps = c.getOrNull(9).orEmpty().split('|').mapNotNull { q ->
-            val ru = q.substringBefore('=', String()).trim()
+            val raw = q.substringBefore('=', String()).trim()
+            val ru = raw.removePrefix("+").trim()
             val en = q.substringAfter('=', String()).trim()
-            if (ru.isEmpty() || en.isEmpty()) null else FollowUp(ru, en)
+            if (ru.isEmpty() || en.isEmpty()) null else FollowUp(ru, en, stretch = raw.startsWith("+"))
         }
         SpeakingSituation(c[0], unit, c[2], listOf(SpeakingTurn(c[3], c[4]), SpeakingTurn(c[5], c[6]), SpeakingTurn(c[7], c[8])), followUps)
     }.toList()
@@ -179,6 +181,8 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     var startedAt by remember(situation.id, turn) { mutableStateOf(0L) }
     var interrupted by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
     var secondsLeft by remember(situation.id, turn) { mutableIntStateOf(SPEAKING_SECONDS) }
+    // Audit M7: the same timed answer without the microphone.
+    var timing by remember(situation.id, turn) { mutableStateOf(false) }
     var take by remember(situation.id, turn) { mutableStateOf(store.take(situation.id, turn)) }
     var showModel by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
     var brief by remember(situation.id) { mutableStateOf(store.inBrief(situation.id)) }
@@ -219,6 +223,19 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
             delay(minOf(remaining, 250L))
         }
     }
+    LaunchedEffect(timing, turn) {
+        val began = SystemClock.elapsedRealtime()
+        while (timing) {
+            val remaining = SPEAKING_SECONDS * 1000L - (SystemClock.elapsedRealtime() - began)
+            if (remaining <= 0L) {
+                timing = false
+                message = "Time is up. Compare with the model answer."
+                break
+            }
+            secondsLeft = ((remaining + 999) / 1000).toInt()
+            delay(minOf(remaining, 250L))
+        }
+    }
     DisposableEffect(situation.id, turn, owner, engine) {
         fun interrupt() {
             if (recording) {
@@ -245,6 +262,9 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         if (recording) {
             Text("Recording: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
             V2PrimaryButton("Stop", { stop() }, tag = "v2-speaking-stop")
+        } else if (timing) {
+            Text("Answer aloud: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
+            V2PrimaryButton("I have finished", { timing = false }, tag = "v2-speaking-timer-stop")
         } else {
             V2PrimaryButton(if (take == null) "Record my answer" else "Record again", {
                 message = null
@@ -252,11 +272,17 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                 val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
                 if (granted) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
             }, enabled = engine != null, tag = "v2-speaking-record")
+            V2SecondaryButton("Answer aloud with a timer only", {
+                message = null
+                engine?.stopPlayback()
+                secondsLeft = SPEAKING_SECONDS
+                timing = true
+            }, tag = "v2-speaking-timer")
             take?.let { reference ->
                 V2SecondaryButton("Play my answer", { engine?.playRecording(reference) { ok -> if (!ok) message = "This recording stopped or could not play." } }, tag = "v2-speaking-replay")
             }
         }
-        if (!recording) {
+        if (!recording && !timing) {
             if (!showModel) {
                 V2SecondaryButton("Show a model answer", { showModel = true }, tag = "v2-speaking-model")
             } else {
@@ -348,5 +374,9 @@ private fun FollowUpLine(question: FollowUp) {
     Column(Modifier.padding(vertical = 2.dp)) {
         V2LearnerText(question.russian, style = MaterialTheme.typography.bodyLarge, russianExample = true)
         Text(question.english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (question.stretch) {
+            Text("Learn this one as a set phrase; its grammar comes in a later unit.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }

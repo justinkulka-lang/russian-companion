@@ -144,6 +144,7 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
     var stage by rememberSaveable(task.id) { mutableStateOf(ReadingStage.READ) }
     var showEnglish by rememberSaveable(task.id) { mutableStateOf(false) }
     var question by rememberSaveable(task.id) { mutableIntStateOf(0) }
+    val visitSeed = rememberSaveable(task.id) { Random.nextInt() }
     var right by rememberSaveable(task.id) { mutableIntStateOf(0) }
     var picked by rememberSaveable(task.id, question) { mutableStateOf<String?>(null) }
     var written by rememberSaveable(task.id) { mutableStateOf(store.writing(task.id)) }
@@ -179,12 +180,13 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
                 task.text.forEach { line -> V2LearnerText(line, style = MaterialTheme.typography.bodyLarge, russianExample = true) }
                 Text(q.question, style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(top = 8.dp).semantics { testTag = "v2-reading-question" })
-                val options = remember(task.id, question) { (q.wrong + q.answer).shuffled(Random((task.id + question).hashCode())) }
+                // Audit L2: the order changes with each visit, so a repeat cannot be answered by position.
+                val options = remember(task.id, question, visitSeed) { (q.wrong + q.answer).shuffled(Random((task.id + question).hashCode() xor visitSeed)) }
                 options.forEachIndexed { i, option ->
                     val mark = when {
                         picked == null -> ""
-                        option == q.answer -> "  ✓"
-                        option == picked -> "  ✗"
+                        option == q.answer -> "  ✓ right answer"
+                        option == picked -> "  ✗ your answer"
                         else -> ""
                     }
                     V2SecondaryButton(option + mark, {

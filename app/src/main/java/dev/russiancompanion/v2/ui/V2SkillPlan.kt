@@ -27,7 +27,7 @@ internal data class SkillStep(val kind: StudyStepKind, val skill: TestSkill, val
 internal const val SKILL_STEPS_MAX = 2
 
 internal fun skillSteps(inputs: SkillInputs): List<SkillStep> {
-    val focusNote = inputs.focusUntil?.takeIf { inputs.focus != null }?.let { " Your focus until ${planDay(it)}." }.orEmpty()
+    val focusNote = inputs.focusUntil?.takeIf { inputs.focus != null }?.let { " Your focus runs through ${planDay(it - 1)}." }.orEmpty()
     fun listening(): SkillStep? = when {
         inputs.listeningMissed > 0 -> SkillStep(StudyStepKind.LISTENING, TestSkill.LISTENING,
             "Listening: redo ${inputs.listeningMissed} missed " + if (inputs.listeningMissed == 1) "conversation" else "conversations",

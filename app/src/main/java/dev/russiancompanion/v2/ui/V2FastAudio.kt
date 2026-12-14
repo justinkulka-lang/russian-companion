@@ -7,6 +7,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
@@ -118,8 +120,11 @@ internal fun readFollowLines(context: Context): List<FollowLine> = try {
 internal fun currentFollowLine(lines: List<FollowLine>, positionMs: Int): Int {
     if (positionMs < 0) return -1
     val i = lines.indexOfLast { it.startMs <= positionMs }
-    return if (i >= 0 && positionMs <= lines[i].endMs + 1_500) i else -1
+    // Audit M10: a short tail only, so a line does not stay lit far into the pause after it.
+    return if (i >= 0 && positionMs <= lines[i].endMs + FOLLOW_TAIL_MS) i else -1
 }
+
+internal const val FOLLOW_TAIL_MS = 400
 
 internal fun clock(ms: Int): String = (ms.coerceAtLeast(0) / 1000).let { "%d:%02d".format(it / 60, it % 60) }
 
@@ -240,10 +245,14 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
                     Text("Follow along. Tap a line to start there; the timing is approximate.",
                         style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                     val now = if (playback.playing == track.path) currentFollowLine(lines, position) else -1
+                    // Audit M10: keep the line being heard on screen in a long track.
+                    val requesters = remember(lines) { lines.map { BringIntoViewRequester() } }
+                    LaunchedEffect(now) { if (now >= 0) requesters[now].bringIntoView() }
                     lines.forEachIndexed { i, line ->
                         Column(
                             Modifier
                                 .fillMaxWidth()
+                                .bringIntoViewRequester(requesters[i])
                                 .heightIn(min = 48.dp)
                                 .clickable { loop = null; loopLine = -1; play(track, (line.startMs - 300).coerceAtLeast(0)) }
                                 .padding(vertical = 4.dp)

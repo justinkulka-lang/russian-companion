@@ -71,8 +71,10 @@ def main():
         follow = []
         for q in c[9].split("|"):
             ru, sep, en = q.partition("=")
-            if not sep or not ru.strip() or not en.strip(): raise SystemExit("follow-up needs Russian=English: " + q)
-            follow.append(stressed(ru.strip()) + "=" + en.strip())
+            stretch = ru.strip().startswith("+")
+            ru = ru.strip().removeprefix("+").strip()
+            if not sep or not ru or not en.strip(): raise SystemExit("follow-up needs Russian=English: " + q)
+            follow.append(("+" if stretch else "") + stressed(ru) + "=" + en.strip())
         c[9] = "|".join(follow)
         out.append("\t".join(stressed(x) if i in (4, 6, 8) else x for i, x in enumerate(c)))
     (speak / "turns.tsv").write_text("\n".join(out) + "\n", encoding="utf-8")

@@ -295,7 +295,7 @@ internal fun V2NavHost(
         }
         composable<V2ListeningFastRoute> { entry ->
             val fast = entry.toRoute<V2ListeningFastRoute>().fastNumber
-            V2ListeningScreen(onBack = { navController.popBackStack() }, onlyFast = fast.takeIf { it > 0 })
+            V2ListeningScreen(onBack = { navController.popBackStack() }, onlyFast = fast.takeIf { it != 0 })
         }
         composable<V2ReadingRoute> { entry ->
             val unit = entry.toRoute<V2ReadingRoute>().unitNumber

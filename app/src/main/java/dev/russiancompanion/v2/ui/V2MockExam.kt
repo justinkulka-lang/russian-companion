@@ -210,6 +210,10 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     var deadline by rememberSaveable { mutableLongStateOf(0L) }
     var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var played by rememberSaveable { mutableStateOf(String()) }
+    // Audit M6: a clip that never started does not use up its one play; one cut off after it started is noted on the result.
+    var pendingPlay by remember { mutableIntStateOf(-1) }
+    var cutOff by rememberSaveable { mutableStateOf(String()) }
+    var playMessage by remember { mutableStateOf<String?>(null) }
     var written by rememberSaveable { mutableStateOf(String()) }
     var speakingTurn by rememberSaveable { mutableIntStateOf(0) }
     var finishedDay by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -295,6 +299,7 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 seed = Random.nextLong()
                 answers = emptyList()
                 played = String()
+                cutOff = String()
                 written = String()
                 speakingTurn = 0
                 finishedDay = null
@@ -312,7 +317,7 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
         }
         val day = finishedDay
         if (day != null || current == null) {
-            V2ExamResult(p, answers, written, history.lastOrNull(), speakingStore, onFocus = { skill ->
+            V2ExamResult(p, answers, written, history.lastOrNull(), speakingStore, cutOff.split(',').count { it.isNotEmpty() }, onFocus = { skill ->
                 TestPlanStore(context).focus = skill to LocalDate.now().toEpochDay()
             }, onDone = {
                 seed = null
@@ -333,10 +338,20 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                     return@V2Scaffold
                 }
                 V2Status("Question ${indices.indexOf(index) + 1} of ${indices.size}")
-                V2ExamQuestionView(p.questions[index], index, index.toString() in played.split(','), onPlay = { path ->
-                    if (inTime() && answers.size == index && index.toString() !in played.split(',')) {
-                        played = (played.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
-                        engine?.playModel(path) {}
+                playMessage?.let { V2Status(it) }
+                V2ExamQuestionView(p.questions[index], index, index.toString() in played.split(',') || pendingPlay == index, onPlay = { path ->
+                    if (inTime() && answers.size == index && index.toString() !in played.split(',') && pendingPlay != index) {
+                        pendingPlay = index
+                        playMessage = null
+                        var started = false
+                        engine?.playModelTracked(path, onStarted = {
+                            started = true
+                            played = (played.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
+                        }) { ok ->
+                            if (pendingPlay == index) pendingPlay = -1
+                            if (!started) playMessage = "The clip did not start. Tap play again."
+                            else if (!ok) cutOff = (cutOff.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
+                        }
                     }
                 }) { answer ->
                     if (inTime() && answers.size == index) {
@@ -493,12 +508,14 @@ private fun V2ExamResult(
     written: String,
     score: ExamScore?,
     speakingStore: SpeakingStore,
+    clipsCutOff: Int,
     onFocus: (TestSkill) -> Unit,
     onDone: () -> Unit,
 ) {
     val engine = LocalLessonAudio.current?.engine
     var focusSet by rememberSaveable { mutableStateOf(false) }
     Text("Your result", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-exam-result" })
+    if (clipsCutOff > 0) V2Status("The sound stopped early on $clipsCutOff listening " + (if (clipsCutOff == 1) "clip" else "clips") + ". Count the listening score with that in mind.")
     score?.let { s ->
         SCORED_SECTIONS.forEach { section ->
             V2Status("${section.label}: ${s.right[section] ?: 0} of ${s.total[section] ?: 0}" +

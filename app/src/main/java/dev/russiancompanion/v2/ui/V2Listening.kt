@@ -65,9 +65,22 @@ internal fun readListeningClips(context: Context): List<ListeningClip> = try {
 }
 
 /** The FAST lesson whose practice clips a unit's lesson page opens, or 0 for all clips when its FAST lessons have none. */
-internal fun listeningFastFor(context: Context, unitNumber: Int): Int {
-    val withClips = readListeningClips(context).filterNot { it.held }.map { it.fast }.toSet()
-    return FastLessons.forUnit(unitNumber).firstOrNull { it in withClips } ?: 0
+internal fun listeningFastFor(context: Context, unitNumber: Int): Int =
+    listeningFastFor(readListeningClips(context).filterNot { it.held }.map { it.fast }.toSet(), FastLessons.forUnit(unitNumber), unitNumber)
+
+/**
+ * The listening filter for a unit's lesson page: one FAST lesson, or (audit M5) every FAST lesson the unit pairs with,
+ * written as minus the unit number, when more than one has conversations. 0 means all conversations.
+ */
+internal fun listeningFastFor(withClips: Set<Int>, paired: List<Int>, unitNumber: Int): Int {
+    val usable = paired.filter { it in withClips }
+    return when (usable.size) { 0 -> 0; 1 -> usable.single(); else -> -unitNumber }
+}
+
+internal fun listeningFilter(onlyFast: Int?): Set<Int>? = when {
+    onlyFast == null || onlyFast == 0 -> null
+    onlyFast > 0 -> setOf(onlyFast)
+    else -> FastLessons.forUnit(-onlyFast).toSet()
 }
 
 /** Mask every full occurrence so a repeated price or question cannot give away the answer. */
@@ -111,7 +124,8 @@ internal class ListeningStore(context: Context) {
 internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null) {
     val context = LocalContext.current
     val clips = remember(onlyFast) {
-        readListeningClips(context).filterNot { it.held }.filter { onlyFast == null || it.fast == onlyFast }
+        val allowed = listeningFilter(onlyFast)
+        readListeningClips(context).filterNot { it.held }.filter { allowed == null || it.fast in allowed }
     }
     val store = remember { ListeningStore(context) }
     var results by remember { mutableStateOf(store.all()) }
@@ -172,7 +186,9 @@ private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onD
     var picked by rememberSaveable(clip.id) { mutableStateOf<String?>(null) }
     var typed by rememberSaveable(clip.id) { mutableStateOf("") }
     var gapChecked by rememberSaveable(clip.id) { mutableStateOf(false) }
-    val options = remember(clip.id) { (clip.wrong + clip.answer).shuffled(Random(clip.id.hashCode())) }
+    // Audit L2: the order changes with each visit, so a repeat cannot be answered by position.
+    val visitSeed = rememberSaveable(clip.id) { Random.nextInt() }
+    val options = remember(clip.id, visitSeed) { (clip.wrong + clip.answer).shuffled(Random(clip.id.hashCode() xor visitSeed)) }
     fun play(slow: Boolean) {
         val finish = playback.start(clip.path) { heard = true }
         if (engine == null) finish(false) else engine.playModel(clip.path, if (slow) 0.75f else 1.0f, finish)
@@ -204,8 +220,8 @@ private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onD
                 options.forEachIndexed { i, option ->
                     val mark = when {
                         picked == null -> ""
-                        option == clip.answer -> "  ✓"
-                        option == picked -> "  ✗"
+                        option == clip.answer -> "  ✓ right answer"
+                        option == picked -> "  ✗ your answer"
                         else -> ""
                     }
                     V2SecondaryButton(option + mark, {

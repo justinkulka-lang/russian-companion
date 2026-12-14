@@ -150,7 +150,7 @@ internal fun testPlanSummary(store: TestPlanStore, today: Long): String {
     val target = if (today <= BEST_CASE_TEST_DAY.toEpochDay()) BEST_CASE_TEST_DAY else MAIN_TEST_DAY
     return "${weeksBetween(today, target.toEpochDay()).coerceAtLeast(0)} weeks to ${planDay(target.toEpochDay())}. " +
         "This week: ${week / 60} h ${week % 60} min." +
-        (focus?.let { " Focus: ${it.first.label} until ${planDay(it.second + FOCUS_DAYS)}." } ?: "")
+        (focus?.let { " Focus: ${it.first.label} through ${planDay(it.second + FOCUS_DAYS - 1)}." } ?: "")
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -273,7 +273,7 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
             }
         }
         store.focus?.takeIf { version >= 0 && today - it.second in 0 until FOCUS_DAYS }?.let { (s, start) ->
-            V2Status("Focus: ${s.label} until ${planDay(start + FOCUS_DAYS)}. ${focusAdvice(s)}")
+            V2Status("Focus: ${s.label} through ${planDay(start + FOCUS_DAYS - 1)}. ${focusAdvice(s)}")
         }
     }
 }

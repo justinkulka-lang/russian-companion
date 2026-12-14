@@ -104,6 +104,10 @@ internal class AndroidPracticeAudio(
         playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, null) }, {}, onFinished)
     }
 
+    override fun playModelTracked(localAudioReference: String, onStarted: () -> Unit, onFinished: (Boolean) -> Unit) {
+        playFile(1.0f, { cacheModel(localAudioReference, null) }, onStarted, onFinished)
+    }
+
     override fun playModelRange(localAudioReference: String, speed: Float, startMs: Int, endMs: Int, onFinished: (Boolean) -> Unit) {
         playFile(speed.coerceIn(0.75f, 1.0f), { cacheModel(localAudioReference, null) }, {}, onFinished,
             startMs = startMs.coerceAtLeast(0), endMs = endMs, watch = true)
