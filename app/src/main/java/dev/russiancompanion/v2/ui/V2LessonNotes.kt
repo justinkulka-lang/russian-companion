@@ -341,7 +341,7 @@ internal fun V2FastLessonScreen(
         },
         everyPageAction = {
             V2SecondaryButton("Recordings with the text", onOpenAudio, tag = "v2-notes-fast-audio")
-            onListening?.let { V2SecondaryButton("Listen: FAST $fastNumber conversations", it, tag = "v2-notes-listening") }
+            onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
         },
     )
 }

@@ -71,6 +71,32 @@ class A2PracticeTestTest {
             dialogueLines(FastLessons.firstUnit(fast)!!, parseLessonNotes(File(root, "app/src/main/assets/" + fastLessonPath(fast)).readText()), fromFast = true)
         }
 
+    @Test fun realPapersCoverDistinctUnitsWithFreshSeedsAndNoHeldDialogue() {
+        val assets = File(root, "app/src/main/assets")
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        val all = allDialogueLines()
+        val lines = excludeHeldDialogues(all, clips)
+        assertTrue(lines.size < all.size)
+        val heldEnglish = clips.filter { it.held }.flatMap { it.english }.toSet()
+        assertTrue(lines.none { it.english in heldEnglish })
+        val pack = V2PackLoader.parse(File(assets, "content/v2-curriculum.json").readText())
+        val words = parseVocab(File(assets, "vocab/words.tsv").readText())
+        fun paper(seed: Int) = buildMockTest(pack, words, Random(seed), MockLevel.A2, lines)
+        val first = paper(1)
+        assertEquals(first, paper(1))
+        assertFalse(first == paper(2))
+        repeat(10) { seed ->
+            val parts = paper(seed).groupBy { it.part }
+            for ((part, total) in mapOf(QuizPart.LISTENING to 10, QuizPart.WORDS to 15, QuizPart.GRAMMAR to 20)) {
+                val qs = parts.getValue(part)
+                assertEquals(total, qs.size)
+                assertEquals(total, qs.map { it.unit }.distinct().size)
+                assertEquals(total, qs.map { it.audioPath ?: it.item?.id ?: it.russian }.distinct().size)
+            }
+            assertTrue(parts.getValue(QuizPart.DIALOGUE).flatMap { it.options }.none { it in heldEnglish })
+        }
+    }
+
     @Test fun everyUnitAndFastLessonGivesDialogueLines() {
         val lines = allDialogueLines()
         assertEquals((1..MOCK_LAST_UNIT).toSet(), lines.map { it.unit }.toSet())

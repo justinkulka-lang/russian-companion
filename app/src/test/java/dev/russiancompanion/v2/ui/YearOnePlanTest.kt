@@ -72,6 +72,25 @@ class YearOnePlanTest {
             StudyStepKind.LESSON), unfocused)
     }
 
+    @Test fun onlyTheActualFocusStaysAboveTheSession() {
+        val base = StudyInputs(7, lessonRead = true, hasLesson = true, dueReviews = 4, wordsDue = 3, wordsNew = 0,
+            unitWorkTitle = "Session 2", unitWorkReason = "Next step", openMistakeTopics = 0)
+        val pool = noSkills.copy(listeningMissed = 1, readingNewUnits = listOf(3), speakingNew = 1)
+        fun split(focus: TestSkill?): Pair<List<StudyStepKind>, List<StudyStepKind>> {
+            val inputs = base.copy(skills = skillSteps(pool.copy(focus = focus)), skillFocus = focus != null)
+            val plan = studyPlan(inputs)
+            val later = inputs.laterSkillSteps(plan)
+            return plan.filterNot { it in later }.map { it.kind } to later.map { it.kind }
+        }
+        val usual = listOf(StudyStepKind.REVIEW, StudyStepKind.WORDS, StudyStepKind.UNIT_WORK, StudyStepKind.LESSON)
+        val extras = listOf(StudyStepKind.LISTENING, StudyStepKind.READING)
+        assertEquals(usual to extras, split(null))
+        assertEquals(usual to extras, split(TestSkill.LANGUAGE))
+        val writing = split(TestSkill.WRITING)
+        assertEquals(StudyStepKind.READING, writing.first[1])
+        assertEquals(listOf(StudyStepKind.LISTENING, StudyStepKind.SPEAKING), writing.second)
+    }
+
     @Test fun theExamHasEveryPartAndUsesTheHeldClipsFirst() {
         val pack = V2PackLoader.parse(File(assets, "content/v2-curriculum.json").readText())
         val words = parseVocab(File(assets, "vocab/words.tsv").readText())
@@ -85,7 +104,19 @@ class YearOnePlanTest {
             assertEquals(EXAM_READING_TEXTS * 3, bySection[ExamSection.READING]!!.size)
             assertEquals(EXAM_MEANINGS + EXAM_GRAMMAR, bySection[ExamSection.LANGUAGE]!!.size)
             val heldPaths = clips.filter { it.held }.map { it.path }.toSet()
-            assertTrue(paper.questions.mapNotNull { it.audioPath }.toSet().containsAll(heldPaths))
+            assertEquals(heldPaths, paper.questions.take(5).map { it.audioPath }.toSet())
+            assertEquals(12, paper.questions.mapNotNull { it.audioPath }.distinct().size)
+            assertEquals(paper, buildExamPaper(pack, words, clips, tasks, situations, Random(seed)))
+            val reading = bySection.getValue(ExamSection.READING)
+            listOf(3..8, 9..14, 15..20).forEach { band ->
+                assertEquals(3, reading.count { it.unit in band })
+                assertEquals(1, reading.filter { it.unit in band }.map { it.text }.distinct().size)
+            }
+            val skipped = padExamAnswers(paper, ExamSection.READING, listOf(paper.questions.first().answer))
+            assertEquals(21, skipped.size)
+            val score = scoreExam(paper, skipped, 42L, false, 0)
+            assertEquals(1, score.right[ExamSection.LISTENING])
+            assertEquals(0, score.right[ExamSection.READING])
             assertTrue(paper.questions.all { it.answer in it.options })
             assertTrue(paper.questions.all { it.unit in 0..20 })
             assertTrue(paper.writing != null && paper.writing!!.unit in 9..20)
@@ -127,5 +158,12 @@ class YearOnePlanTest {
         assertEquals("10 h 0 min to reach 10 hours.", weekTargetLine(0))
         assertEquals("Inside your 10 to 15 hour weekly range.", weekTargetLine(12 * 60))
         assertEquals("At or above the 15-hour top of your weekly range.", weekTargetLine(15 * 60))
+    }
+
+    @Test fun expiredSectionsGetNoExtraTickOrRebootCredit() {
+        assertEquals(1, examSecondsLeft(1001, 1000, true))
+        assertEquals(0, examSecondsLeft(1001, 1001, true))
+        assertEquals(0, examSecondsLeft(50000, 1000, false))
+        assertNull(decodeExamScore("1,1/2,1/2,1/2,1,4"))
     }
 }

@@ -335,3 +335,23 @@
 старый	old, long-standing
 бежать	run (one direction)
 рождество	nativity, Christmas (capitalized)
+# Disambiguate spelling prompts and include the FAST sense.
+умереть	die (perfective)
+умирать	die (imperfective)
+позволить	allow (perfective)
+позволять	allow (imperfective)
+я тебя люблю	I love you (verb last)
+я люблю тебя	I love you (verb second)
+ответить	answer (perfective)
+отвечать	answer (imperfective)
+решить	decide (perfective)
+решать	decide (imperfective)
+получить	receive (perfective)
+получать	receive (imperfective)
+продолжить	continue (perfective)
+продолжать	continue (imperfective)
+уходить	leave on foot
+уезжать	leave by transport
+включить	turn on, include
+прямо	straight ahead, directly
+звать	call, call by name

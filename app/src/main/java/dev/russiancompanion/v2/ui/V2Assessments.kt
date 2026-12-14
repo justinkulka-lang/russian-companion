@@ -63,6 +63,14 @@ internal fun dialogueLines(unit: Int, blocks: List<NoteBlock>, fromFast: Boolean
         else DialogueLine(unit, text, en.trim(), fromFast)
     }
 
+/** A held exchange must not be rehearsed as an A2 translation or a distractor. */
+internal fun excludeHeldDialogues(lines: List<DialogueLine>, clips: List<ListeningClip>): List<DialogueLine> {
+    val held = clips.filter { it.held }
+    val russian = held.flatMap { it.transcript }.map { plainWord(it.removePrefix("—")) }.toSet()
+    val english = held.flatMap { it.english }.toSet()
+    return lines.filterNot { plainWord(it.russian) in russian || it.english in english }
+}
+
 internal fun buildDialogueQuestions(lines: List<DialogueLine>, count: Int, random: Random): List<QuizQuestion> {
     if (count == 0) return emptyList()
     val sentenceEnds = setOf('.', '!', '?')
@@ -366,11 +374,12 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     val words = rememberWordBank()
     val dialogues by produceState<List<DialogueLine>?>(null, context) {
         value = withContext(Dispatchers.IO) {
-            (1..MOCK_LAST_UNIT).flatMap { unit -> readLessonNotes(context, unit)?.let { dialogueLines(unit, it) }.orEmpty() } +
+            val lines = (1..MOCK_LAST_UNIT).flatMap { unit -> readLessonNotes(context, unit)?.let { dialogueLines(unit, it) }.orEmpty() } +
                 FastLessons.titles.keys.flatMap { fast ->
                     val unit = FastLessons.firstUnit(fast) ?: return@flatMap emptyList<DialogueLine>()
                     readFastLesson(context, fast)?.let { dialogueLines(unit, it, fromFast = true) }.orEmpty()
                 }
+            excludeHeldDialogues(lines, readListeningClips(context))
         }
     }
     var seed by rememberSaveable { mutableStateOf<Long?>(null) }

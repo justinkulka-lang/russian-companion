@@ -273,15 +273,20 @@ internal fun V2TodayScreen(
     val context = androidx.compose.ui.platform.LocalContext.current
     val inputs = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
         val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
-        val words = wordsInScope(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber, learner.currentUnitNumber)
-        val counts = wordCounts(words, WordProgressStore(context).all(), java.time.LocalDate.now().toEpochDay())
+        val day = java.time.LocalDate.now().toEpochDay()
+        val wordPlan = WordPlanStore(context)
+        val states = WordProgressStore(context).all()
+        val words = trainerPool(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber,
+            learner.currentUnitNumber, wordPlan.priority(), states)
+        val counts = wordCounts(words, states, day)
+        val remaining = newWordsLeftToday(wordPlan.dailyNewLimit, wordPlan.newMetToday(day))
         StudyInputs(
             unitNumber = learner.currentUnitNumber,
             lessonRead = learner.currentUnitNumber in LessonReadStore(context).read(),
             hasLesson = learner.currentUnitNumber in 1..30,
             dueReviews = dueSpacedReviews(pack, learner.spacedReviews, reached, minute * 60_000).size,
             wordsDue = counts.due,
-            wordsNew = counts.fresh,
+            wordsNew = newWordsThisSitting(counts, remaining),
             unitWorkTitle = target.title.takeUnless { target.unavailable },
             unitWorkReason = target.reason,
             openMistakeTopics = mistakeLog(pack, learner).count { !it.fixedSince },
@@ -351,9 +356,7 @@ internal fun V2TodayScreen(
             Spacer(Modifier.height(12.dp))
         }
         // Skill practice that is not the current focus sits below today's session, so the session stays on the first screen.
-        val skillKinds = setOf(StudyStepKind.LISTENING, StudyStepKind.READING, StudyStepKind.SPEAKING)
-        val focusStep = plan?.firstOrNull { it.kind in skillKinds }?.takeIf { inputs?.skillFocus == true }
-        val laterSkills = plan.orEmpty().filter { it.kind in skillKinds && it !== focusStep }
+        val laterSkills = inputs?.laterSkillSteps(plan.orEmpty()).orEmpty()
         if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan.filterNot { it in laterSkills }, onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {

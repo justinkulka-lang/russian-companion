@@ -32,14 +32,22 @@ def section(fast, title):
 def main():
     OUT.mkdir(exist_ok=True)
     rows = []
+    ids = set()
+    tracks = {(int(c[0]), c[2]) for line in (ASSETS / "fast-audio/tracks.tsv").read_text(encoding="utf-8").splitlines()
+              if line and not line.startswith("#") for c in [line.split("\t")]}
     for line in (ROOT / "personal/src/listening.tsv").read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"): continue
         cid, fast, title, track, start, end, question, answer, wrong, gap, held = line.split("\t")
         fast = int(fast)
         if fast == 11: raise SystemExit("FAST 11 is held for the mock test")
+        if not 1 <= fast <= 10 or (fast, track) not in tracks or not track.startswith(f"fast-{fast:02d}-"):
+            raise SystemExit(f"{cid}: unexpected FAST track {track}")
+        if not re.fullmatch(f"f{fast:02d}-[a-z]+", cid) or cid in ids or held not in ("0", "1"):
+            raise SystemExit(f"Invalid or repeated clip: {cid}")
+        ids.add(cid)
         lines = section(fast, title)
         gap = stressed(gap)
-        if not any(gap in ru for ru, _ in lines): raise SystemExit(f"{cid}: gap word {gap} is not in the transcript")
+        if not any(gap in re.findall(r"[А-Яа-яЁё́-]+", ru) for ru, _ in lines): raise SystemExit(f"{cid}: gap word {gap} is not in the transcript")
         clip = f"{cid}.ogg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-to", end, "-i", str(ASSETS / "fast-audio" / track),
                         "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
@@ -49,6 +57,8 @@ def main():
     with open(OUT / "clips.tsv", "w", encoding="utf-8", newline="\n") as f:
         f.write("# id\tfast\tclip\tquestion\tanswer\twrong (|)\tgap\ttranscript (|)\tenglish (|)\theld. Built by personal/build_listening.py; edit sources, not this file.\n")
         for r in rows: f.write("\t".join(r) + "\n")
+    extras = {p.name for p in OUT.iterdir()} - {"clips.tsv"} - {cid + ".ogg" for cid in ids}
+    if extras: raise SystemExit(f"Unlisted files in {OUT}: {sorted(extras)}")
     print(len(rows), "clips")
     # Speaking turns: copied with stress marks into assets/speaking/turns.tsv.
     speak = ASSETS / "speaking"
@@ -91,7 +101,7 @@ def main():
     english = {}
     for fast in range(1, 11):
         for line in (ROOT / f"personal/src/fast/fast-{fast:02d}.md").read_text(encoding="utf-8").splitlines():
-            body = line[2:] if line.startswith("> ") else line[3:] if line[:3] in ("!! ", "?? ") else None
+            body = line[2:] if line.startswith("> ") else line[3:] if line[:3] in ("!! ", "?? ") else line
             if body is None or "||" not in body: continue
             left, right = (x.strip() for x in body.split("||", 1))
             english.setdefault((fast, left), right if not cyr.search(right) else "")

@@ -9,7 +9,7 @@ import android.content.Context
  */
 internal data class SkillInputs(
     val unitNumber: Int,
-    /** The interim-test focus skill, while its two weeks last, and the last day of the focus. */
+    /** The interim-test focus skill, while its two weeks last, and the exclusive end date. */
     val focus: TestSkill?,
     val focusUntil: Long?,
     val listeningMissed: Int,
@@ -34,6 +34,8 @@ internal fun skillSteps(inputs: SkillInputs): List<SkillStep> {
             "FAST conversations you missed on the first hearing.")
         inputs.listeningNew > 0 -> SkillStep(StudyStepKind.LISTENING, TestSkill.LISTENING,
             "Listening: one new FAST conversation", "${inputs.listeningNew} still new. Normal speed, text hidden first.")
+        inputs.focus == TestSkill.LISTENING -> SkillStep(StudyStepKind.LISTENING, TestSkill.LISTENING,
+            TestSkill.LISTENING.label, focusAdvice(TestSkill.LISTENING))
         else -> null
     }
     fun reading(): SkillStep? {
@@ -41,7 +43,9 @@ internal fun skillSteps(inputs: SkillInputs): List<SkillStep> {
             return SkillStep(StudyStepKind.READING, TestSkill.READING, "Reading: redo the Unit $u text",
                 "You missed a question on it last time.", u)
         }
-        val next = inputs.readingNewUnits.firstOrNull() ?: return null
+        val next = inputs.readingNewUnits.firstOrNull()
+            ?: if (inputs.focus == TestSkill.READING || inputs.focus == TestSkill.WRITING) inputs.unitNumber.coerceIn(1, 20)
+            else return null
         return SkillStep(StudyStepKind.READING, TestSkill.READING, "Reading and writing: Unit $next",
             "A short text, three questions and a few sentences of your own.", next)
     }
@@ -52,7 +56,9 @@ internal fun skillSteps(inputs: SkillInputs): List<SkillStep> {
             "Speaking: repeat a situation", "Do one again without looking at the model first.")
         else -> null
     }
-    val byKind = mapOf(TestSkill.LISTENING to listening(), TestSkill.READING to reading(), TestSkill.SPEAKING to speaking())
+    val language = if (inputs.focus == TestSkill.LANGUAGE) SkillStep(StudyStepKind.WORDS, TestSkill.LANGUAGE,
+        TestSkill.LANGUAGE.label, focusAdvice(TestSkill.LANGUAGE)) else null
+    val byKind = mapOf(TestSkill.LANGUAGE to language, TestSkill.LISTENING to listening(), TestSkill.READING to reading(), TestSkill.SPEAKING to speaking())
     val out = mutableListOf<SkillStep>()
     // The focus skill first. Writing is practised in the reading-and-writing tasks.
     val focusSkill = if (inputs.focus == TestSkill.WRITING) TestSkill.READING else inputs.focus
@@ -69,13 +75,13 @@ internal fun skillSteps(inputs: SkillInputs): List<SkillStep> {
 
 /** Reads the skill stores for Today. Off the main thread: it reads several preference files and three asset lists. */
 internal fun readSkillInputs(context: Context, unitNumber: Int, today: Long): SkillInputs {
-    val clips = readListeningClips(context).filterNot { it.held }
-    val heard = ListeningStore(context).all()
+    val clips = readListeningClips(context).filter { !it.held && (FastLessons.firstUnit(it.fast) ?: Int.MAX_VALUE) <= unitNumber }
+    val heard = ListeningStore(context).all().filterValues { it.completed }
     val tasks = readReadingTasks(context).filter { it.unit <= unitNumber }.sortedBy { it.unit }
     val read = ReadingStore(context).all()
     val speaking = readSpeaking(context).filter { it.unit <= unitNumber }
     val speakingStore = SpeakingStore(context)
-    val focus = TestPlanStore(context).focus?.takeIf { today - it.second < FOCUS_DAYS }
+    val focus = TestPlanStore(context).focus?.takeIf { today - it.second in 0 until FOCUS_DAYS }
     return SkillInputs(
         unitNumber = unitNumber,
         focus = focus?.first,

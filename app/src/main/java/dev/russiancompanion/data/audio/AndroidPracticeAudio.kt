@@ -15,6 +15,7 @@ import android.os.Looper
 import androidx.core.content.ContextCompat
 import dev.russiancompanion.v2.backup.BackupWorkRegistry
 import dev.russiancompanion.domain.practice.PracticeAudio
+import dev.russiancompanion.domain.practice.SPEAKING_DRAFT
 import dev.russiancompanion.domain.progress.sha256File
 import java.io.File
 import java.io.IOException
@@ -52,7 +53,7 @@ internal class AndroidPracticeAudio(
     private var noisyReceiverRegistered = false
     private val playbackRequest = AtomicLong()
     private val captureLock = Any()
-    private data class Capture(val recorder: MediaRecorder, val file: File, val replayGeneration: Long)
+    private data class Capture(val recorder: MediaRecorder, val file: File, val replayGeneration: Long, val reference: String)
     private var capture: Capture? = null
     private var replayGeneration = 0L
     private var replayTake: File? = null
@@ -161,7 +162,7 @@ internal class AndroidPracticeAudio(
             } else {
                 playback.play(available.absolutePath, speed, canStart = ::current,
                     onStarted = { dispatchResult { if (current()) onStarted() } },
-                    onFinished = { succeeded -> settle { onFinished(succeeded) } },
+                    onFinished = { succeeded -> settle { if (watch && !current()) onInterrupted() else onFinished(succeeded) } },
                     onInterrupted = { settle(onInterrupted) },
                     startMs = startMs,
                 )
@@ -239,16 +240,20 @@ internal class AndroidPracticeAudio(
         releaseReplayTake()
     }
 
-    override fun startCapture(): String? {
+    override fun startCapture(): String? = startRecorder(appContext.filesDir, "$RECORDINGS_DIR/${UUID.randomUUID()}.m4a")
+
+    override fun startSpeakingCapture(): String? = startRecorder(appContext.noBackupFilesDir, SPEAKING_DRAFT)
+
+    private fun startRecorder(root: File, reference: String): String? {
         stopCapture(keep = false)
         releaseReplayTake()
         if (!requestFocus()) return null
-        val directory = File(appContext.filesDir, RECORDINGS_DIR)
+        val file = File(root, reference)
+        val directory = file.parentFile!!
         if (!directory.exists() && !directory.mkdirs()) {
             abandonFocus()
             return null
         }
-        val file = File(directory, "${UUID.randomUUID()}.m4a")
         BackupWorkRegistry.holdRecordings(listOf(file))
         var mediaRecorder: MediaRecorder? = null
         val created = try {
@@ -260,7 +265,7 @@ internal class AndroidPracticeAudio(
             active.setOutputFile(file.absolutePath)
             active.prepare()
             active.start()
-            synchronized(captureLock) { capture = Capture(active, file, replayGeneration) }
+            synchronized(captureLock) { capture = Capture(active, file, replayGeneration, reference) }
             true
         } catch (_: Exception) {
             releaseRecorder(mediaRecorder)
@@ -270,7 +275,7 @@ internal class AndroidPracticeAudio(
             false
         }
         if (!created) return null
-        return "$RECORDINGS_DIR/${file.name}"
+        return reference
     }
 
     override fun stopCapture(keep: Boolean): String? =
@@ -305,14 +310,15 @@ internal class AndroidPracticeAudio(
                 releaseRecorder(capture.recorder)
             }
             if (!keep || !file.isFile || file.length() == 0L) return null
-            val reference = "$RECORDINGS_DIR/${file.name}"
+            val reference = capture.reference
             saved = persist(reference)
             return reference.takeIf { saved }
         } catch (_: Exception) {
             return null
         } finally {
             if (!saved) file.delete()
-            if (!saved || !retainForReplay || !retainReplayTake(capture)) {
+            if (capture.reference == SPEAKING_DRAFT) abandonFocus()
+            if (capture.reference == SPEAKING_DRAFT || !saved || !retainForReplay || !retainReplayTake(capture)) {
                 BackupWorkRegistry.releaseRecordings(listOf(file))
             }
         }
@@ -407,7 +413,8 @@ internal class AndroidPracticeAudio(
     }
 
     private fun recordingFile(localFileReference: String): File {
-        return File(appContext.filesDir, localFileReference)
+        val root = if (localFileReference.startsWith("speaking/")) appContext.noBackupFilesDir else appContext.filesDir
+        return File(root, localFileReference)
     }
 
     private companion object {

@@ -13,6 +13,16 @@ class WordTrainerTest {
     private val assets = File(root, "app/src/main/assets")
     private val words by lazy { parseVocab(File(assets, VOCAB_PATH).readText()) }
 
+    @Test fun theFirstEncounterRespectsInflectionsPhrasesAndHomographs() {
+        val expected = mapOf("p-ex-u18-comparison-0" to 18, "f-rus-87999cc6" to 28, "f-rus-6e241962" to 10,
+            "p-ex-or-u8-plural-11" to 3, "f-rus-23e45c82" to 3, "f-rus-e024209d" to 16, "f-rus-8dd7cbaf" to 18)
+        expected.forEach { (id, unit) -> assertEquals(id, unit, words.single { it.id == id }.unit) }
+        assertEquals(12, words.single { it.russian == "Я бу́ду говори́ть" }.unit)
+        assertEquals(9, words.single { it.russian == "зелёный" }.unit)
+        assertEquals(5, words.single { it.russian == "тётя" }.unit)
+        assertEquals(words.size, words.distinctBy { it.english to spellingHint(it) }.size)
+    }
+
     @Test fun everyUnitHasWordsAndEveryRecordingExists() {
         assertEquals(1523, words.size)
         assertEquals(1521, words.map { plainWord(it.russian) }.toSet().size)
@@ -70,9 +80,16 @@ class WordTrainerTest {
         assertFalse(nextWordState(top, false, 0).recalled)
     }
 
-    @Test fun savedStatesKeepRecallAndOldSpelledWordsCountAsRecalled() {
+    @Test fun savedStatesPreserveSchedulesButOnlyRecordedRecallCounts() {
         assertEquals(WordState(2, 9), decodeWordState("2:9"))
-        assertEquals(WordState(4, 9, recalled = true), decodeWordState("4:9"))
+        for (box in 1..WORD_TOP_BOX) {
+            val old = decodeWordState("$box:9")!!
+            assertEquals(WordState(box, 9), old)
+            assertFalse(old.known)
+            assertTrue(nextWordState(old, true, 10, produced = true).recalled)
+        }
+        assertEquals(null, decodeWordState("100:9:r"))
+        assertEquals(null, decodeWordState("4:9:bad"))
         assertEquals(WordState(3, 9, recalled = true), decodeWordState(encodeWordState(WordState(3, 9, recalled = true))))
         assertEquals(WordState(WORD_ANKI_BOX, 0), decodeWordState("-1:0"))
         assertEquals(null, decodeWordState("x"))
@@ -139,5 +156,19 @@ class WordTrainerTest {
         assertEquals(1, wordsInScope(pool, WordScope.UNIT, 7, 12).size)
         assertEquals(12, wordsInScope(pool, WordScope.UP_TO_CURRENT, 7, 12).size)
         assertEquals(30, wordsInScope(pool, WordScope.ALL, 7, 12).size)
+    }
+
+    @Test fun interruptedIntroductionsAndLaterWordsRemainDueWithoutUsingANewSlot() {
+        val words = (1..3).map { VocabWord("$it", it, "r$it", "e$it", "") }
+        val states = mapOf("2" to WordState(0, 10), "3" to WordState(2, 10))
+        val pool = trainerPool(words, WordScope.UP_TO_CURRENT, 1, 1, emptyList(), states)
+        assertEquals(WordCounts(2, 1, 2, 0), wordCounts(pool, states, 10))
+        val session = buildWordSession(pool, states, 10, Random(0), newLimit = 0)
+        assertEquals(WordCardKind.MEANING, session.single { it.word.id == "2" }.kind)
+        assertEquals(WordCardKind.SPELL, session.single { it.word.id == "3" }.kind)
+        assertEquals(WordState(1, 11), nextWordState(states["2"], true, 10))
+        assertEquals(0, newWordsThisSitting(WordCounts(0, 50, 0, 0), 0))
+        assertEquals(1, newWordsThisSitting(WordCounts(29, 50, 0, 0), 8))
+        assertEquals(0, newWordsThisSitting(WordCounts(35, 50, 0, 0), 8))
     }
 }

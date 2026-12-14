@@ -1,7 +1,18 @@
 package dev.russiancompanion.v2.ui
 
 import android.Manifest
+import android.os.SystemClock
+import androidx.activity.compose.BackHandler
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import dev.russiancompanion.domain.practice.SPEAKING_DRAFT
+import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import android.content.Context
+import androidx.compose.ui.res.stringResource
+import dev.russiancompanion.R
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -72,50 +83,45 @@ internal fun readSpeaking(context: Context): List<SpeakingSituation> = try {
     emptyList()
 }
 
-/**
- * Speaking takes are not course recordings, so they are moved out of filesDir/recordings, where the course store deletes
- * every file its database does not list (LocalStore.sweepOrphanRecordingFiles runs at each start). A new take replaces
- * the old file for the same turn.
- */
+/** Only the dedicated pending recording can become a speaking take. The course
+ * database, orphan sweeper and export never own anything in noBackupFilesDir. */
 internal const val SPEAKING_TAKES_DIR = "speaking"
 
-internal fun keepSpeakingTake(context: Context, store: SpeakingStore, id: String, turn: Int, reference: String): Boolean {
-    val source = java.io.File(context.filesDir, reference)
-    val folder = java.io.File(context.filesDir, SPEAKING_TAKES_DIR)
-    if (!folder.isDirectory && !folder.mkdirs()) return false
-    val kept = java.io.File(folder, source.name)
-    if (!source.renameTo(kept)) return false
-    val previous = store.take(id, turn)
-    val keptReference = SPEAKING_TAKES_DIR + "/" + source.name
-    if (!store.saveTake(id, turn, keptReference)) {
-        kept.delete()
-        return false
-    }
-    if (previous != null && previous != keptReference && previous.startsWith(SPEAKING_TAKES_DIR + "/")) {
-        java.io.File(context.filesDir, previous).delete()
-    }
-    return true
-}
-
 internal class SpeakingStore(context: Context) {
+    private val root = context.noBackupFilesDir
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     fun lastDay(id: String): Long? = prefs.getLong(dayKey(id), -1L).takeIf { it >= 0 }
     fun markDone(id: String, day: Long) { prefs.edit().putLong(dayKey(id), day).apply() }
-    fun take(id: String, turn: Int): String? = prefs.getString(takeKey(id, turn), null)
-    fun saveTake(id: String, turn: Int, reference: String): Boolean = prefs.edit().putString(takeKey(id, turn), reference).commit()
-    /** Forgets a take and deletes its file when it is a speaking take. */
-    fun removeTake(context: Context, id: String, turn: Int) {
-        val reference = take(id, turn) ?: return
-        prefs.edit().remove(takeKey(id, turn)).apply()
-        if (reference.startsWith(SPEAKING_TAKES_DIR + "/")) java.io.File(context.filesDir, reference).delete()
+
+    private fun slot(id: String, turn: Int): File {
+        require(id.isNotEmpty() && id.all { it.isLetterOrDigit() || it == '-' } && turn in 0..2)
+        return File(File(root, SPEAKING_TAKES_DIR), id + turn + ".m4a")
     }
+
+    fun take(id: String, turn: Int): String? = slot(id, turn)
+        .takeIf { it.isFile && it.length() > 0 }?.relativeTo(root)?.path
+
+    fun keepSpeakingTake(id: String, turn: Int, reference: String): Boolean {
+        if (reference != SPEAKING_DRAFT) return false
+        val source = File(root, reference)
+        if (!source.isFile || source.length() == 0L) return false
+        return try {
+            // The previous take remains playable if stopping or moving the new one fails.
+            Files.move(source.toPath(), slot(id, turn).toPath(),
+                StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            true
+        } catch (_: java.io.IOException) {
+            false
+        }
+    }
+
+    fun removeTake(id: String, turn: Int): Boolean = slot(id, turn).let { !it.exists() || it.delete() }
     fun inBrief(id: String): Boolean = prefs.getBoolean(briefKey(id), false)
     fun setBrief(id: String, on: Boolean) { prefs.edit().putBoolean(briefKey(id), on).apply() }
     var goal: String
         get() = prefs.getString(GOAL_KEY, null).orEmpty()
         set(value) { prefs.edit().putString(GOAL_KEY, value).apply() }
     private fun dayKey(id: String) = "day." + id
-    private fun takeKey(id: String, turn: Int) = "take." + id + '.' + turn
     private fun briefKey(id: String) = "brief." + id
     private companion object {
         const val PREFS_NAME = "speaking_turns"
@@ -132,6 +138,7 @@ internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit) {
     var refresh by remember { mutableIntStateOf(0) }
     val open = situations.firstOrNull { it.id == openId }
     if (open != null) {
+        BackHandler { openId = null }
         V2SpeakingTask(open, store, onDone = {
             store.markDone(open.id, LocalDate.now().toEpochDay())
             refresh += 1
@@ -167,7 +174,10 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     val context = LocalContext.current
     val engine = LocalLessonAudio.current?.engine
     var turn by rememberSaveable(situation.id) { mutableIntStateOf(0) }
+    val owner = LocalLifecycleOwner.current
     var recording by remember(situation.id, turn) { mutableStateOf(false) }
+    var startedAt by remember(situation.id, turn) { mutableStateOf(0L) }
+    var interrupted by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
     var secondsLeft by remember(situation.id, turn) { mutableIntStateOf(SPEAKING_SECONDS) }
     var take by remember(situation.id, turn) { mutableStateOf(store.take(situation.id, turn)) }
     var showModel by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
@@ -177,11 +187,16 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     fun stop() {
         if (!recording) return
         recording = false
-        val saved = engine?.saveCapture { reference -> keepSpeakingTake(context, store, situation.id, turn, reference) }
+        interrupted = false
+        val saved = engine?.saveCapture { reference -> store.keepSpeakingTake(situation.id, turn, reference) }
         if (saved != null) take = store.take(situation.id, turn) else message = "The recording could not be saved. Try again."
     }
     fun start() {
-        val started = engine?.startCapture() != null
+        interrupted = false
+        if (!owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || recording) return
+        val started = engine?.startSpeakingCapture() != null
+        startedAt = SystemClock.elapsedRealtime()
+        interrupted = started
         recording = started
         secondsLeft = SPEAKING_SECONDS
         if (!started) message = "Recording could not start. You can still answer aloud and compare."
@@ -189,17 +204,34 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) start() else message = "Microphone permission is needed to record. You can still answer aloud and compare."
     }
-    LaunchedEffect(recording) {
-        while (recording && secondsLeft > 0) {
-            delay(1000)
-            secondsLeft -= 1
+    LaunchedEffect(recording, turn) {
+        while (recording) {
+            if (engine?.isCapturing() != true) {
+                recording = false
+                break
+            }
+            val remaining = SPEAKING_SECONDS * 1000L - (SystemClock.elapsedRealtime() - startedAt)
+            if (remaining <= 0L) {
+                stop()
+                break
+            }
+            secondsLeft = ((remaining + 999) / 1000).toInt()
+            delay(minOf(remaining, 250L))
         }
-        if (recording) stop()
     }
-    DisposableEffect(situation.id, turn) {
-        onDispose {
-            if (recording) engine?.stopCapture(keep = false)
+    DisposableEffect(situation.id, turn, owner, engine) {
+        fun interrupt() {
+            if (recording) {
+                recording = false
+                engine?.stopCapture(keep = false)
+            }
             engine?.stopPlayback()
+        }
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) interrupt() }
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            interrupt()
         }
     }
     V2Scaffold(title = "Speaking", tab = null, onTab = {}, onBack = onBack) {
@@ -209,6 +241,7 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         Text(current.task, style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-speaking-task" })
         message?.let { V2Status(it) }
+        if (interrupted && !recording) V2Status(stringResource(R.string.speaking_interrupted))
         if (recording) {
             Text("Recording: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
             V2PrimaryButton("Stop", { stop() }, tag = "v2-speaking-stop")
@@ -220,7 +253,7 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                 if (granted) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
             }, enabled = engine != null, tag = "v2-speaking-record")
             take?.let { reference ->
-                V2SecondaryButton("Play my answer", { engine?.playRecording(reference) {} }, tag = "v2-speaking-replay")
+                V2SecondaryButton("Play my answer", { engine?.playRecording(reference) { ok -> if (!ok) message = "This recording stopped or could not play." } }, tag = "v2-speaking-replay")
             }
         }
         if (!recording) {
@@ -256,7 +289,7 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
 internal fun V2TutorBriefScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val situations = remember { readSpeaking(context) }
-    val clips = remember { readListeningClips(context) }
+    val clips = remember { readListeningClips(context).filterNot { it.held } }
     val store = remember { SpeakingStore(context) }
     val listening = remember { ListeningStore(context).all() }
     val engine = LocalLessonAudio.current?.engine

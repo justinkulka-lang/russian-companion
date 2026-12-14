@@ -48,4 +48,24 @@ class ListeningSpeakingTest {
             }
         }
     }
+
+    @Test fun noGapIsGivenAwayByAnotherTurnAndNoStalePlayCanRestartALoop() {
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        assertEquals(setOf("f06-d", "f07-d", "f07-h", "f09-f", "f10-d"), clips.filter { it.held }.map { it.id }.toSet())
+        clips.forEach { clip ->
+            val words = Regex("""[\p{L}\p{M}\p{Pd}]+""").findAll(gappedTranscript(clip).joinToString(" "))
+            assertFalse(clip.id, words.any { gapAnswerRight(it.value, clip) })
+            assertTrue(gapAnswerRight(plainWord(clip.gap).uppercase(), clip))
+            assertFalse(gapAnswerRight(clip.gap + "x", clip))
+        }
+        val play = FastPlayback()
+        var loops = 0
+        val old = play.start("clip") { loops++ }
+        val current = play.start("clip") { loops++ }
+        old(true)
+        assertEquals("clip", play.playing)
+        play.stop()
+        current(true)
+        assertEquals(0, loops)
+    }
 }

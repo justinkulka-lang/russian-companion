@@ -253,6 +253,35 @@ class AndroidPracticeAudioTest {
     }
 
     @Test
+    fun aSlowRangeAwaitsSeekAndStoppingInvalidatesThePendingStart() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        writeModelCache(context, MODEL_REF)
+        val factory = RecordingPlayerFactory().apply { deferPreparation = true }
+        val audio = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() },
+            schedulePlaybackTick = {})
+        audio.playModelRange(MODEL_REF, 0.75f, 2_000, 5_000) {}
+        val player = factory.created.single()
+        player.delaySeek = true
+        player.preparedCallback!!.invoke()
+        assertFalse(player.started)
+        assertEquals(1.0f, player.appliedSpeed)
+        val stale = player.pendingSeek!!
+        audio.stopPlayback()
+        stale()
+        assertFalse(player.started)
+        audio.playModelRange(MODEL_REF, 0.75f, 2_000, 5_000) {}
+        factory.created.last().apply {
+            delaySeek = true
+            preparedCallback!!.invoke()
+            assertFalse(started)
+            pendingSeek!!.invoke()
+            assertTrue(started)
+            assertEquals(0.75f, appliedSpeed)
+        }
+        audio.stopPlayback()
+    }
+
+    @Test
     fun aRangeStartsAtItsStartReportsItsPositionAndEndsAtItsEnd() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         writeModelCache(context, MODEL_REF)
@@ -372,9 +401,12 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
     var seekedTo: Int = -1
     var positionMs: Int = 0
 
-    override fun seekTo(positionMs: Int) {
+    var pendingSeek: (() -> Unit)? = null
+    var delaySeek = false
+    override fun seekTo(positionMs: Int, onSeeked: () -> Unit) {
         seekedTo = positionMs
         this.positionMs = positionMs
+        if (delaySeek) pendingSeek = onSeeked else onSeeked()
     }
 
     override fun currentPositionMs(): Int = positionMs

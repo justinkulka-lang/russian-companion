@@ -87,15 +87,15 @@ E. Zero ending (Воло́дь, Тань): calling someone; a very informal way 
 ## Dialogue 1: Познако́мьтесь, пожа́луйста! (Let me introduce you...)
 A Russian (Р) introduces himself and his wife to an American (А) at a reception.
 > Р: Здра́вствуйте. Дава́йте познако́мимся. Меня́ зову́т Влади́мир Никола́евич. || Hello. Let me introduce myself. My name is Vladimir Nikolaevich.
-> А: О́чень прия́тно. Меня́ зову́т Джон Марти́нез. А как ва́ша фами́лия? || Pleased to meet you. My name is John Martinez. And what is your last name?
+> А: О́чень прия́тно. Меня́ зову́т Джоа́н Марти́нес. А как ва́ша фами́лия? || Pleased to meet you. My name is Joan Martinez. And what is your last name?
 > Р: Моя́ фами́лия Петро́в. Рад познако́миться. А э́то моя́ жена́, Екатери́на Васи́льевна. Познако́мьтесь, пожа́луйста. || My last name is Petrov. Pleased to meet you. And this is my wife, Yekaterina Vasilyevna. Let me introduce you.
-> А: О́чень рад познако́миться, Екатери́на Васи́льевна. || Very pleased to meet you, Yekaterina Vasilyevna.
+> А: О́чень ра́да познако́миться, Екатери́на Васи́льевна. || Very pleased to meet you, Yekaterina Vasilyevna.
 
 ## Dialogue 1, variant (a woman speaks)
 > Р: Здра́вствуйте. Дава́йте познако́мимся. Меня́ зову́т А́нна Алекса́ндровна. || Hello. Let me introduce myself. My name is Anna Aleksandrovna.
-> А: О́чень прия́тно. Меня́ зову́т Си́нди Пе́терсон. А как ва́ша фами́лия? || Pleased to meet you. My name is Cindy Peterson. And your last name?
+> А: О́чень прия́тно. Меня́ зову́т Стив Пе́терсон. А как ва́ша фами́лия? || Pleased to meet you. My name is Steve Peterson. And your last name?
 > Р: Моя́ фами́лия Моро́зова. Ра́да познако́миться. А э́то мой муж, Макси́м Дми́триевич. Познако́мьтесь, пожа́луйста. || My last name is Morozova. Pleased to meet you. And this is my husband, Maxim Dmitrievich. Let me introduce you.
-> А: О́чень ра́да познако́миться, Макси́м Дми́триевич. || Very pleased to meet you, Maxim Dmitrievich.
+> А: О́чень рад познако́миться, Макси́м Дми́триевич. || Very pleased to meet you, Maxim Dmitrievich.
 Note: a man says рад, a woman says ра́да.
 
 ## Drill: respond (Упражне́ние 1)

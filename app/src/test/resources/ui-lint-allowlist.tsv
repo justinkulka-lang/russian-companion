@@ -571,3 +571,4 @@ v2/ui/V2FastAudio.kt	v2-fast-audio-mark-a	Compose test tag (Modifier.testTag / t
 v2/ui/V2FastAudio.kt	v2-fast-audio-mark-b	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2FastAudio.kt	v2-fast-audio-open-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2FastAudio.kt	v2-fast-audio-repeat-$i	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-reader-status	Compose test tag for the reader counter, never displayed

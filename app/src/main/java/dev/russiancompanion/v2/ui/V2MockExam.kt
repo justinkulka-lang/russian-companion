@@ -2,8 +2,14 @@ package dev.russiancompanion.v2.ui
 
 import android.Manifest
 import android.content.Context
+import androidx.compose.ui.res.stringResource
+import dev.russiancompanion.R
 import android.content.pm.PackageManager
 import android.os.SystemClock
+import android.provider.Settings
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -148,9 +154,11 @@ internal fun encodeExamScore(score: ExamScore): String = buildString {
 internal fun decodeExamScore(text: String): ExamScore? {
     val cells = text.split(',')
     if (cells.size != SCORED_SECTIONS.size + 3) return null
-    val day = cells[0].toLongOrNull() ?: return null
+    val day = cells[0].toLongOrNull()?.takeIf { it in 0..LocalDate.MAX.toEpochDay() } ?: return null
+    if (cells[cells.size - 2] !in listOf("0", "1")) return null
     val pairs = cells.subList(1, 1 + SCORED_SECTIONS.size).map { cell ->
         val v = cell.split('/')
+        if (v.size != 2) return null
         val r = v.getOrNull(0)?.toIntOrNull() ?: return null
         val t = v.getOrNull(1)?.toIntOrNull() ?: return null
         if (t !in 0..100 || r !in 0..t) return null
@@ -176,6 +184,14 @@ internal class ExamHistoryStore(context: Context) {
 private fun examLine(score: ExamScore): String = planDay(score.day) + ": " +
     SCORED_SECTIONS.joinToString(", ") { "${it.label} ${score.right[it] ?: 0}/${score.total[it] ?: 0}" } +
     ", speaking ${score.spoken}/$EXAM_SPEAKING recorded"
+
+internal fun examSecondsLeft(deadline: Long, now: Long, sameBoot: Boolean): Int =
+    if (!sameBoot || now >= deadline) 0 else ((deadline - now + 999L) / 1000L).toInt()
+
+internal fun padExamAnswers(paper: ExamPaper, section: ExamSection, answers: List<String>): List<String> {
+    val count = paper.questions.indexOfLast { it.section == section } + 1
+    return answers + List((count - answers.size).coerceAtLeast(0)) { String() }
+}
 
 @Composable
 internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
@@ -203,11 +219,16 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     val speakingStore = remember { SpeakingStore(context) }
     var secondsLeft by remember { mutableIntStateOf(0) }
     val current = ExamSection.entries.getOrNull(section)
+    val boot = remember { Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1) }
+    var startedBoot by rememberSaveable { mutableIntStateOf(boot) }
+    var cleanupFailed by remember { mutableStateOf(false) }
+    val activeSection = section
+    fun inTime() = section == activeSection && boot == startedBoot && SystemClock.elapsedRealtime() < deadline
 
-    fun startSection(index: Int) {
+    fun startSection(index: Int, from: Long = SystemClock.elapsedRealtime()) {
         engine?.stopPlayback()
         section = index
-        deadline = SystemClock.elapsedRealtime() + (ExamSection.entries.getOrNull(index)?.minutes ?: 0) * 60_000L
+        deadline = from + (ExamSection.entries.getOrNull(index)?.minutes ?: 0) * 60_000L
     }
     fun finishExam() {
         val p = paper ?: return
@@ -218,23 +239,32 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
         finishedDay = day
         section = ExamSection.entries.size
     }
-    fun endSection() {
+    fun endSection(expired: Boolean = false) {
+        if (activeSection != section || finishedDay != null) return
         val p = paper ?: return
         val s = current ?: return
         // Time is up or the part is done: unanswered questions in this part count as wrong.
-        val last = p.questions.indexOfLast { it.section == s }
-        if (last >= 0 && answers.size <= last) answers = answers + List(last + 1 - answers.size) { String() }
-        if (section + 1 < ExamSection.entries.size) startSection(section + 1) else finishExam()
+        answers = padExamAnswers(p, s, answers)
+        if (section + 1 < ExamSection.entries.size) {
+            // Keep charging elapsed time while backgrounded. A pre-reboot clock cannot grant extra time.
+            startSection(section + 1, if (expired) deadline else SystemClock.elapsedRealtime())
+        } else {
+            val situation = p.speaking.getOrNull(speakingTurn)
+            if (situation != null && engine?.isCapturing() == true) {
+                engine.saveCapture { ref -> speakingStore.keepSpeakingTake(examTakeId(situation), 0, ref) }
+            }
+            finishExam()
+        }
     }
-    LaunchedEffect(seed, section, deadline, finishedDay) {
-        while (seed != null && finishedDay == null && current != null) {
-            val left = ((deadline - SystemClock.elapsedRealtime()) / 1000).toInt()
-            secondsLeft = left.coerceAtLeast(0)
-            if (left <= 0) {
-                endSection()
+    LaunchedEffect(seed, section, deadline, finishedDay, paper) {
+        if (paper == null) return@LaunchedEffect
+        while (seed != null && finishedDay == null && current != null && activeSection == section) {
+            secondsLeft = examSecondsLeft(deadline, SystemClock.elapsedRealtime(), startedBoot == boot)
+            if (secondsLeft == 0) {
+                endSection(expired = true)
                 break
             }
-            delay(500)
+            delay(250)
         }
     }
     DisposableEffect(Unit) { onDispose { engine?.stopPlayback() } }
@@ -256,17 +286,22 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             Text("Listening, reading and grammar are scored against this app's practice target of 2 in 3 per part. " +
                 "That target is the app's, not an official standard. Writing and speaking are not scored: you compare with models.")
             Text("Find a quiet place with headphones and the microphone free before you start.")
-            V2PrimaryButton("Start the exam", {
+            if (cleanupFailed) V2Status(stringResource(R.string.exam_cleanup_failed))
+            V2PrimaryButton("Start the exam", start@{
+                if (seed != null) return@start
+                cleanupFailed = situations.any { !speakingStore.removeTake(examTakeId(it), 0) }
+                if (cleanupFailed) return@start
+                startedBoot = boot
                 seed = Random.nextLong()
                 answers = emptyList()
                 played = String()
                 written = String()
                 speakingTurn = 0
                 finishedDay = null
-                // Takes from an earlier exam must not count as answers in this one.
-                situations.forEach { speakingStore.removeTake(context, examTakeId(it), 0) }
                 startSection(0)
-            }, enabled = words != null && clips.isNotEmpty() && tasks.isNotEmpty(), tag = "v2-exam-start")
+            }, enabled = engine != null && words.orEmpty().count { it.unit <= MOCK_LAST_UNIT && it.audioPath != null } >= EXAM_WORDS_BY_EAR &&
+                clips.count { engine.modelPlayable(it.path) } == clips.size && clips.size >= EXAM_CLIPS &&
+                tasks.size >= MOCK_LAST_UNIT && situations.size >= EXAM_SPEAKING, tag = "v2-exam-start")
             if (words == null) Text("Loading words and recordings")
             if (history.isNotEmpty()) {
                 Text("Earlier results", style = MaterialTheme.typography.titleMedium,
@@ -294,17 +329,21 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 val index = answers.size
                 if (index !in indices) {
                     // Every question in this part is answered.
-                    V2PrimaryButton("Next part", { endSection() }, tag = "v2-exam-next-part")
+                    V2PrimaryButton("Next part", { if (inTime()) endSection() }, tag = "v2-exam-next-part")
                     return@V2Scaffold
                 }
                 V2Status("Question ${indices.indexOf(index) + 1} of ${indices.size}")
                 V2ExamQuestionView(p.questions[index], index, index.toString() in played.split(','), onPlay = { path ->
-                    played = (played.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
-                    engine?.playModel(path) {}
+                    if (inTime() && answers.size == index && index.toString() !in played.split(',')) {
+                        played = (played.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
+                        engine?.playModel(path) {}
+                    }
                 }) { answer ->
-                    engine?.stopPlayback()
-                    answers = answers + answer
-                    if (answers.size > indices.last()) endSection()
+                    if (inTime() && answers.size == index) {
+                        engine?.stopPlayback()
+                        answers = answers + answer
+                        if (answers.size > indices.last()) endSection()
+                    }
                 }
             }
             ExamSection.WRITING -> {
@@ -316,21 +355,22 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                         modifier = Modifier.semantics { heading(); testTag = "v2-exam-writing-task" })
                     OutlinedTextField(
                         value = written,
-                        onValueChange = { written = it },
+                        onValueChange = { if (inTime()) written = it },
                         label = { Text("Your answer") },
                         keyboardOptions = RussianAnswerKeyboardOptions,
                         minLines = 4,
                         modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-exam-writing" },
                     )
                 }
-                V2PrimaryButton("Finish writing", { endSection() }, tag = "v2-exam-next-part")
+                V2PrimaryButton("Finish writing", { if (inTime()) endSection() }, tag = "v2-exam-next-part")
             }
             ExamSection.SPEAKING -> {
                 val situation = p.speaking.getOrNull(speakingTurn)
                 if (situation == null) {
-                    V2PrimaryButton("Finish the exam", { endSection() }, tag = "v2-exam-next-part")
+                    V2PrimaryButton("Finish the exam", { if (inTime()) endSection() }, tag = "v2-exam-next-part")
                 } else {
-                    V2ExamSpeakingTurn(situation, speakingTurn, p.speaking.size, speakingStore) {
+                    V2ExamSpeakingTurn(situation, speakingTurn, p.speaking.size, speakingStore, ::inTime) next@{
+                        if (!inTime() || p.speaking.getOrNull(speakingTurn) != situation) return@next
                         if (speakingTurn + 1 < p.speaking.size) speakingTurn += 1 else endSection()
                     }
                 }
@@ -370,36 +410,62 @@ private fun V2ExamQuestionView(
 }
 
 @Composable
-private fun V2ExamSpeakingTurn(situation: SpeakingSituation, turn: Int, count: Int, store: SpeakingStore, onNext: () -> Unit) {
+private fun V2ExamSpeakingTurn(situation: SpeakingSituation, turn: Int, count: Int, store: SpeakingStore, inTime: () -> Boolean, onNext: () -> Unit) {
     val context = LocalContext.current
     val engine = LocalLessonAudio.current?.engine
     var recording by remember(situation.id) { mutableStateOf(false) }
     var secondsLeft by remember(situation.id) { mutableIntStateOf(SPEAKING_SECONDS) }
     var message by remember(situation.id) { mutableStateOf<String?>(null) }
-    var saved by remember(situation.id) { mutableStateOf(false) }
+    val owner = LocalLifecycleOwner.current
+    var startedAt by remember(situation.id) { mutableLongStateOf(0L) }
+    var saved by remember(situation.id) { mutableStateOf(store.take(examTakeId(situation), 0) != null) }
     fun stop() {
         if (!recording) return
         recording = false
-        val ok = engine?.saveCapture { ref -> keepSpeakingTake(context, store, examTakeId(situation), 0, ref) } != null
+        val ok = engine?.saveCapture { ref -> store.keepSpeakingTake(examTakeId(situation), 0, ref) } != null
         saved = ok
         if (!ok) message = "The recording could not be saved."
     }
     fun start() {
-        recording = engine?.startCapture() != null
+        if (!inTime() || recording || saved || !owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+        recording = engine?.startSpeakingCapture() != null
+        startedAt = SystemClock.elapsedRealtime()
         secondsLeft = SPEAKING_SECONDS
         if (!recording) message = "Recording could not start. Answer aloud anyway."
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) start() else message = "Microphone permission is needed to record. Answer aloud anyway."
     }
-    LaunchedEffect(recording) {
-        while (recording && secondsLeft > 0) {
-            delay(1000)
-            secondsLeft -= 1
+    LaunchedEffect(recording, situation.id) {
+        while (recording) {
+            if (engine?.isCapturing() != true) {
+                recording = false
+                message = "The recording could not be saved."
+                break
+            }
+            secondsLeft = examSecondsLeft(startedAt + SPEAKING_SECONDS * 1000L, SystemClock.elapsedRealtime(), true)
+            if (secondsLeft == 0 || !inTime()) {
+                stop()
+                break
+            }
+            delay(250)
         }
-        if (recording) stop()
     }
-    DisposableEffect(situation.id) { onDispose { if (recording) engine?.stopCapture(keep = false) } }
+    DisposableEffect(situation.id, owner, engine) {
+        fun interrupt() {
+            if (recording) {
+                recording = false
+                engine?.stopCapture(keep = false)
+                message = "The recording could not be saved."
+            }
+        }
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) interrupt() }
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            interrupt()
+        }
+    }
     V2Status("Answer ${turn + 1} of $count")
     Text(situation.situation, style = MaterialTheme.typography.labelLarge)
     Text(situation.turns.first().task, style = MaterialTheme.typography.headlineSmall,

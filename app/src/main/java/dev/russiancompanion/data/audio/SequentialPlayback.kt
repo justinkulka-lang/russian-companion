@@ -14,7 +14,7 @@ internal interface PlaybackPlayer {
     fun setErrorListener(listener: (() -> Unit)?)
     fun prepareAsync(onPrepared: () -> Unit)
     fun setSpeed(speed: Float)
-    fun seekTo(positionMs: Int) = Unit
+    fun seekTo(positionMs: Int, onSeeked: () -> Unit) = onSeeked()
     fun currentPositionMs(): Int = 0
     fun start()
     fun pause()
@@ -25,6 +25,7 @@ internal class MediaPlaybackPlayer(
     private val player: MediaPlayer = MediaPlayer(),
 ) : PlaybackPlayer {
     override fun reset() {
+        player.setOnSeekCompleteListener(null)
         player.reset()
     }
 
@@ -60,7 +61,13 @@ internal class MediaPlaybackPlayer(
         player.playbackParams = player.playbackParams.setSpeed(speed)
     }
 
-    override fun seekTo(positionMs: Int) = player.seekTo(positionMs)
+    override fun seekTo(positionMs: Int, onSeeked: () -> Unit) {
+        player.setOnSeekCompleteListener {
+            player.setOnSeekCompleteListener(null)
+            onSeeked()
+        }
+        player.seekTo(positionMs.toLong(), MediaPlayer.SEEK_CLOSEST)
+    }
     override fun currentPositionMs(): Int = player.currentPosition
     override fun start() = player.start()
     override fun pause() = player.pause()
@@ -107,22 +114,27 @@ internal class SequentialPlayback(
             }
             current.setErrorListener { fail(attempt) }
             attempt.cancelTimeout = scheduleTimeout { fail(attempt) }
+            fun begin() {
+                if (active !== attempt || attempt.started) return
+                if (!canStart()) return stop()
+                try {
+                    attempt.cancelTimeout?.invoke()
+                    attempt.cancelTimeout = null
+                    // Setting non-zero playback parameters can itself start a prepared player.
+                    current.setSpeed(speed)
+                    current.start()
+                    attempt.started = true
+                    onStarted()
+                } catch (_: Exception) {
+                    fail(attempt)
+                }
+            }
             current.prepareAsync {
                 if (active === attempt && !attempt.started) {
-                    if (!canStart()) {
-                        stop()
-                    } else {
-                        try {
-                            attempt.cancelTimeout?.invoke()
-                            attempt.cancelTimeout = null
-                            current.setSpeed(speed)
-                            if (startMs > 0) current.seekTo(startMs)
-                            current.start()
-                            attempt.started = true
-                            onStarted()
-                        } catch (_: Exception) {
-                            fail(attempt)
-                        }
+                    try {
+                        if (startMs > 0 && canStart()) current.seekTo(startMs, ::begin) else begin()
+                    } catch (_: Exception) {
+                        fail(attempt)
                     }
                 }
             }

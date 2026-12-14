@@ -1,6 +1,11 @@
 package dev.russiancompanion.v2.ui
 
 import android.content.Context
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.layout.heightIn
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -69,14 +74,14 @@ internal class FastPlayback {
         private set
     private var generation = 0L
 
-    fun start(path: String): (Boolean) -> Unit {
+    fun start(path: String, onCompleted: () -> Unit = {}): (Boolean) -> Unit {
         val request = ++generation
         playing = path
         failed = null
         return { ok ->
             if (generation == request) {
                 playing = null
-                if (!ok) failed = path
+                if (!ok) failed = path else onCompleted()
             }
         }
     }
@@ -132,7 +137,7 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
     val playback = remember(engine, fastNumber) { FastPlayback() }
     var slow by rememberSaveable { mutableStateOf(false) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
-    var position by remember { mutableIntStateOf(-1) }
+    var position by rememberSaveable { mutableIntStateOf(-1) }
     var markA by rememberSaveable { mutableIntStateOf(-1) }
     var loop by remember { mutableStateOf<LoopRange?>(null) }
     var loopLine by remember { mutableIntStateOf(-1) }
@@ -143,25 +148,41 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
         }
     }
     fun play(track: FastTrack, fromMs: Int, toMs: Int = 0) {
-        val finish = playback.start(track.path)
+        if (open != track.path) markA = -1
+        val finish = playback.start(track.path) {
+            // Only the current generation may restart, even if a completion was already queued.
+            val again = loop
+            if (again != null && open == track.path) play(track, again.startMs, again.endMs)
+            else position = 0
+        }
         open = track.path
         position = fromMs
         if (engine == null) {
             finish(false)
             return
         }
-        engine.playModelRange(track.path, if (slow) 0.75f else 1.0f, fromMs, toMs) { ok ->
-            finish(ok)
-            val again = loop
-            // A loop plays again until Stop or a new choice.
-            if (ok && again != null && open == track.path) play(track, again.startMs, again.endMs)
-        }
+        engine.playModelRange(track.path, if (slow) 0.75f else 1.0f, fromMs, toMs, finish)
     }
     fun stop() {
         loop = null
         loopLine = -1
         playback.stop()
         engine?.stopPlayback()
+    }
+    LaunchedEffect(playback.failed) {
+        if (playback.failed != null) {
+            loop = null
+            loopLine = -1
+        }
+    }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner, playback) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) stop() }
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            stop()
+        }
     }
     V2Scaffold(title = "FAST $fastNumber recordings", tab = null, onTab = {}, onBack = onBack) {
         Text(FastLessons.label(fastNumber), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
@@ -189,7 +210,7 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
                 }
                 if (playback.failed == track.path) Text("This recording stopped or could not play.")
                 if (!isOpen) {
-                    V2SecondaryButton(if (lines.isEmpty()) "Controls" else "Controls and text", { open = track.path; position = 0 },
+                    V2SecondaryButton(if (lines.isEmpty()) "Controls" else "Controls and text", { stop(); markA = -1; open = track.path; position = 0 },
                         tag = "v2-fast-audio-open-${track.track}")
                     return@Column
                 }
@@ -223,6 +244,7 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
                         Column(
                             Modifier
                                 .fillMaxWidth()
+                                .heightIn(min = 48.dp)
                                 .clickable { loop = null; loopLine = -1; play(track, (line.startMs - 300).coerceAtLeast(0)) }
                                 .padding(vertical = 4.dp)
                                 .semantics { testTag = "v2-fast-audio-line-$i" },
