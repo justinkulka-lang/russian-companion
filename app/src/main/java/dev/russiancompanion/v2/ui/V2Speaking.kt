@@ -49,7 +49,6 @@ import java.time.LocalDate
  */
 internal data class SpeakingTurn(val task: String, val model: String)
 
-/** A question a tutor may ask next, in Russian with its English. */
 /** A tutor question; [stretch] when it uses grammar from a later unit and is learned as a set phrase (audit M7). */
 internal data class FollowUp(val russian: String, val english: String, val stretch: Boolean = false)
 
@@ -182,7 +181,9 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     var interrupted by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
     var secondsLeft by remember(situation.id, turn) { mutableIntStateOf(SPEAKING_SECONDS) }
     // Audit M7: the same timed answer without the microphone.
-    var timing by remember(situation.id, turn) { mutableStateOf(false) }
+    var timerEnd by rememberSaveable(situation.id, turn) { mutableStateOf(0L) }
+    var permissionPending by remember(situation.id, turn) { mutableStateOf(false) }
+    val timing = timerEnd != 0L
     var take by remember(situation.id, turn) { mutableStateOf(store.take(situation.id, turn)) }
     var showModel by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
     var brief by remember(situation.id) { mutableStateOf(store.inBrief(situation.id)) }
@@ -196,8 +197,8 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         if (saved != null) take = store.take(situation.id, turn) else message = "The recording could not be saved. Try again."
     }
     fun start() {
+        if (!owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || recording || timerEnd != 0L) return
         interrupted = false
-        if (!owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || recording) return
         val started = engine?.startSpeakingCapture() != null
         startedAt = SystemClock.elapsedRealtime()
         interrupted = started
@@ -206,6 +207,8 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         if (!started) message = "Recording could not start. You can still answer aloud and compare."
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!permissionPending) return@rememberLauncherForActivityResult
+        permissionPending = false
         if (granted) start() else message = "Microphone permission is needed to record. You can still answer aloud and compare."
     }
     LaunchedEffect(recording, turn) {
@@ -223,12 +226,11 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
             delay(minOf(remaining, 250L))
         }
     }
-    LaunchedEffect(timing, turn) {
-        val began = SystemClock.elapsedRealtime()
-        while (timing) {
-            val remaining = SPEAKING_SECONDS * 1000L - (SystemClock.elapsedRealtime() - began)
-            if (remaining <= 0L) {
-                timing = false
+    LaunchedEffect(timerEnd, turn) {
+        while (timerEnd != 0L) {
+            val remaining = timerEnd - SystemClock.elapsedRealtime()
+            if (remaining !in 1L..SPEAKING_SECONDS * 1000L) {
+                timerEnd = 0L
                 message = "Time is up. Compare with the model answer."
                 break
             }
@@ -264,19 +266,24 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
             V2PrimaryButton("Stop", { stop() }, tag = "v2-speaking-stop")
         } else if (timing) {
             Text("Answer aloud: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
-            V2PrimaryButton("I have finished", { timing = false }, tag = "v2-speaking-timer-stop")
+            V2PrimaryButton("I have finished", { timerEnd = 0L }, tag = "v2-speaking-timer-stop")
         } else {
             V2PrimaryButton(if (take == null) "Record my answer" else "Record again", {
                 message = null
                 engine?.stopPlayback()
                 val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-                if (granted) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
+                if (granted) start() else if (!permissionPending && timerEnd == 0L && !recording) {
+                    permissionPending = true
+                    permission.launch(Manifest.permission.RECORD_AUDIO)
+                }
             }, enabled = engine != null, tag = "v2-speaking-record")
-            V2SecondaryButton("Answer aloud with a timer only", {
+            V2SecondaryButton("Answer aloud with a timer only", timer@{
+                if (recording || engine?.isCapturing() == true || timerEnd != 0L) return@timer
+                permissionPending = false
                 message = null
                 engine?.stopPlayback()
                 secondsLeft = SPEAKING_SECONDS
-                timing = true
+                timerEnd = SystemClock.elapsedRealtime() + SPEAKING_SECONDS * 1000L
             }, tag = "v2-speaking-timer")
             take?.let { reference ->
                 V2SecondaryButton("Play my answer", { engine?.playRecording(reference) { ok -> if (!ok) message = "This recording stopped or could not play." } }, tag = "v2-speaking-replay")

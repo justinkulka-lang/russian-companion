@@ -29,7 +29,8 @@ internal interface PracticeAudio {
 
     /**
      * Plays a bundled recording and reports when sound actually starts, so a caller can tell a clip that never started
-     * from one that was cut off. Engines that cannot tell report the start at once.
+     * from one that was cut off. The start callback may run on the playback thread. Only record state there.
+     * Engines that cannot tell report the start at once.
      */
     fun playModelTracked(localAudioReference: String, onStarted: () -> Unit, onFinished: (Boolean) -> Unit) {
         onStarted()

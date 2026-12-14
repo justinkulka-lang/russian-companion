@@ -107,6 +107,7 @@ x-сегодня	2	сего́дня	today
 x-ложка	2	ло́жка	spoon	
 x-карандаш	2	каранда́ш	pencil	
 x-язык	2	язы́к	language, tongue	
+x-ваш	2	ваш	your (formal or plural)	
 x-текст	2	текст	text	
 x-диалог	2	диало́г	dialogue	
 x-автор	2	а́втор	author	
@@ -204,17 +205,16 @@ x-район	3	райо́н	district, area
 x-запад	3	за́пад	west	
 x-север	3	се́вер	north	
 x-центральный	3	центра́льный	central	
-x-ваш	3	ваш	your (formal or plural)	
 x-наш	3	наш	our	
 x-собака	3	соба́ка	dog	
-x-мальчик	3	ма́льчик	boy	
-x-девочка	3	де́вочка	girl	
+x-мальчик	3	ма́льчик	boy (a child)	
+x-девочка	3	де́вочка	girl (a child)	
 x-журнал	3	журна́л	magazine	
 x-буква	3	бу́ква	letter (of the alphabet)	
 x-тетрадь	3	тетра́дь	exercise book	
 x-учебник	3	уче́бник	textbook	
 x-страница	3	страни́ца	page	
-x-фраза	3	фра́за	phrase, sentence	
+x-фраза	3	фра́за	phrase, utterance	
 x-зонт	3	зонт	umbrella	
 x-чайник	3	ча́йник	kettle, teapot	
 x-диван	3	дива́н	sofa	
@@ -229,10 +229,10 @@ x-ударение	3	ударе́ние	stress (on a syllable)
 x-хобби	3	хо́бби	hobby	
 x-видео	3	ви́део	video	
 x-пианино	3	пиани́но	piano	
+x-по-немецки	3	по-неме́цки	in German	
 x-озеро	3	о́зеро	lake	
 x-виза	3	ви́за	visa	
-x-мягкий	3	мя́гкий	soft	
-x-горький	3	го́рький	bitter	
+x-мягкий	3	мя́гкий	soft, mild	
 x-европейский	3	европе́йский	European	
 x-снег	3	снег	snow	
 x-география	3	геогра́фия	geography	
@@ -275,6 +275,7 @@ f-rus-23e45c82	3	звать	call, call by name	rus-23e45c82
 f-rus-c91a2b94	3	извини́ть	excuse, pardon	rus-c91a2b94
 f-rus-bc0a658c	3	ку́хня	kitchen; cuisine	rus-bc0a658c
 f-rus-096baeca	3	прия́тно	it is pleasant, it is nice	rus-096baeca
+f-rus-c85f5c7e	3	изуча́ть	study, learn, examine	rus-c85f5c7e
 f-rus-34ba3d15	3	крова́ть	bed	rus-34ba3d15
 f-rus-fad62910	3	студе́нт	student	rus-fad62910
 f-rus-30befd3d	3	пого́да	weather	rus-30befd3d
@@ -336,8 +337,8 @@ x-художник	4	худо́жник	artist, painter
 x-композитор	4	компози́тор	composer	
 x-преподаватель	4	преподава́тель	college teacher	
 x-преподавательница	4	преподава́тельница	college teacher (woman)	
-x-ученик	4	учени́к	pupil, schoolboy	
-x-ученица	4	учени́ца	pupil, schoolgirl	
+x-ученик	4	учени́к	male pupil, learner	
+x-ученица	4	учени́ца	female pupil, learner	
 x-школьник	4	шко́льник	schoolboy	
 x-школьница	4	шко́льница	schoolgirl	
 x-англичанин	4	англича́нин	Englishman	
@@ -356,7 +357,6 @@ x-москвич	4	москви́ч	Muscovite
 x-москвичка	4	москви́чка	Muscovite (woman)	
 x-по-испански	4	по-испа́нски	in Spanish	
 x-по-китайски	4	по-кита́йски	in Chinese	
-x-по-немецки	4	по-неме́цки	in German	
 x-по-французски	4	по-францу́зски	in French	
 x-завтракать	4	за́втракать	to have breakfast	
 x-обедать	4	обе́дать	to have lunch	
@@ -364,16 +364,17 @@ x-ужинать	4	у́жинать	to have dinner
 x-отдыхать	4	отдыха́ть	to rest, relax	
 x-рисовать	4	рисова́ть	to draw	
 x-повторять	4	повторя́ть	to repeat	
-x-встречать	4	встреча́ть	to meet (someone)	
+x-встречать	4	встреча́ть	to meet someone on arrival	
 x-закрывать	4	закрыва́ть	to close	
 x-рассказывать	4	расска́зывать	to tell, talk about	
-x-преподавать	4	преподава́ть	to teach	
+x-преподавать	4	преподава́ть	to teach a subject	
 x-фотографировать	4	фотографи́ровать	to photograph	
 x-соседка	4	сосе́дка	neighbour (woman)	
 x-хозяин	4	хозя́ин	owner, host	
 x-хозяйка	4	хозя́йка	owner, hostess, landlady	
 x-внучка	4	вну́чка	granddaughter	
 x-турист	4	тури́ст	tourist	
+x-повторить	4	повтори́ть	to repeat (perfective)	
 x-строить	4	стро́ить	to build	
 f-rus-3f9cce57	4	мочь	can, be able	rus-3f9cce57
 f-rus-7a9e8e22	4	хоте́ть	want	rus-7a9e8e22
@@ -427,7 +428,6 @@ f-rus-250451c7	4	го́лос	voice; vote	rus-250451c7
 f-rus-a6e68992	4	гото́вить	cook, prepare	rus-a6e68992
 f-rus-7f04ac35	4	норма́льно	normally	rus-7f04ac35
 f-rus-38aa8a94	4	танцева́ть	dance	rus-38aa8a94
-f-rus-c85f5c7e	4	изуча́ть	study, learn, examine	rus-c85f5c7e
 f-rus-8be1ce0f	4	наде́жда	hope	rus-8be1ce0f
 f-rus-031c2b8c	4	споко́йный	quiet, calm, tranquil	rus-031c2b8c
 f-rus-7b022c1b	4	карти́на	picture, painting	rus-7b022c1b
@@ -474,7 +474,7 @@ x-замужем	5	за́мужем	married (of a woman)
 x-завод	5	заво́д	factory	
 x-ваза	5	ва́за	vase	
 x-институт	5	институ́т	institute, college	
-x-кабинет	5	кабине́т	office, study	
+x-кабинет	5	кабине́т	private office, study room	
 x-аудитория	5	аудито́рия	lecture room	
 x-бассейн	5	бассе́йн	swimming pool	
 x-стадион	5	стадио́н	stadium	
@@ -499,12 +499,12 @@ x-булочная	5	бу́лочная	bakery
 x-лестница	5	ле́стница	stairs	
 x-полка	5	по́лка	shelf	
 x-река	5	река́	river	
-x-берег	5	бе́рег	shore, bank	
+x-берег	5	бе́рег	shore, riverbank	
 x-родина	5	ро́дина	homeland	
 x-природа	5	приро́да	nature	
 x-лекция	5	ле́кция	lecture	
 x-чтение	5	чте́ние	reading	
-x-висеть	5	висе́ть	to hang	
+x-висеть	5	висе́ть	to be hanging	
 f-rus-64f3843c	5	по	along, on, by	rus-64f3843c
 f-rus-8691c160	5	то́лько	only, just, simply	rus-8691c160
 f-rus-33072f52	5	никогда́	never	rus-33072f52
@@ -590,7 +590,7 @@ x-передача	6	переда́ча	programme (TV or radio)
 x-рассказ	6	расска́з	short story	
 x-роман	6	рома́н	novel	
 x-сказка	6	ска́зка	fairy tale	
-x-стихи	6	стихи́	poems, poetry	
+x-стихи	6	стихи́	poems, verses	
 x-обувь	6	о́бувь	footwear, shoes	
 x-сапог	6	сапо́г	boot	
 x-лыжа	6	лы́жа	ski	
@@ -710,11 +710,11 @@ x-дешево	7	дёшево	cheaply, it is cheap
 x-дешевый	7	дешёвый	cheap	
 x-коричневый	7	кори́чневый	brown	
 x-серый	7	се́рый	grey	
-x-светлый	7	све́тлый	light, bright	
+x-светлый	7	све́тлый	light in colour, well lit	
 x-яркий	7	я́ркий	bright	
-x-цветной	7	цветно́й	coloured, colour	
+x-цветной	7	цветно́й	coloured (adjective)	
 x-круглый	7	кру́глый	round	
-x-твердый	7	твёрдый	hard, firm	
+x-твердый	7	твёрдый	hard to the touch, firm	
 x-глубокий	7	глубо́кий	deep	
 x-широкий	7	широ́кий	wide	
 x-узкий	7	у́зкий	narrow	
@@ -734,6 +734,7 @@ x-удобный	7	удо́бный	comfortable, convenient
 x-полезный	7	поле́зный	useful	
 x-смешной	7	смешно́й	funny	
 x-грустный	7	гру́стный	sad	
+x-горький	7	го́рький	bitter (taste)	
 x-редко	7	ре́дко	rarely	
 x-например	7	наприме́р	for example	
 x-испанский	7	испа́нский	Spanish	
@@ -742,7 +743,7 @@ x-немецкий	7	неме́цкий	German
 x-французский	7	францу́зский	French	
 x-московский	7	моско́вский	Moscow (adjective)	
 x-российский	7	росси́йский	Russian (of Russia)	
-x-городской	7	городско́й	city, urban	
+x-городской	7	городско́й	urban, of a city	
 x-женский	7	же́нский	women's, female	
 x-мужской	7	мужско́й	men's, male	
 x-книжный	7	кни́жный	book (adjective), as in book shop	
@@ -752,6 +753,7 @@ x-дружный	7	дру́жный	close, friendly
 x-самостоятельно	7	самостоя́тельно	on your own, independently	
 x-соседний	7	сосе́дний	neighbouring, next-door	
 x-продавец	7	продаве́ц	shop assistant	
+x-раньше	7	ра́ньше	before, earlier	
 x-наука	7	нау́ка	science	
 x-архитектор	7	архите́ктор	architect	
 x-профессор	7	профе́ссор	professor	
@@ -849,7 +851,6 @@ x-размер	8	разме́р	size
 x-транспорт	8	тра́нспорт	transport	
 x-плюс	8	плюс	plus	
 x-минус	8	ми́нус	minus	
-x-раньше	8	ра́ньше	before, earlier	
 f-rus-8d58f883	8	за	behind; for	rus-8d58f883
 f-rus-6a23336b	8	пойти́	set off on foot	rus-6a23336b
 f-rus-8a9989d5	8	ли	whether (question particle)	rus-8a9989d5
@@ -998,7 +999,7 @@ x-цифра	9	ци́фра	figure, digit
 x-век	9	век	century	
 x-полтора	9	полтора́	one and a half	
 x-полчаса	9	по́лчаса	half an hour	
-x-дата	9	да́та	date	
+x-дата	9	да́та	calendar date	
 x-мешать	9	меша́ть	to disturb, get in the way	
 x-кило	9	кило́	kilo	
 f-rus-43521d4c	9	уже́	already, by this time, by now	rus-43521d4c
@@ -1094,13 +1095,13 @@ x-знакомиться	11	знако́миться	to get acquainted
 x-кончаться	11	конча́ться	to end	
 x-открываться	11	открыва́ться	to open (itself)	
 x-продолжаться	11	продолжа́ться	to continue, go on	
-x-появляться	11	появля́ться	to appear	
+x-появляться	11	появля́ться	to appear, come into view (imperfective)	
 x-одеваться	11	одева́ться	to get dressed	
-x-случаться	11	случа́ться	to happen	
+x-случаться	11	случа́ться	to happen (imperfective)	
 x-заканчивать	11	зака́нчивать	to finish	
 x-вспоминать	11	вспомина́ть	to remember, recall	
 x-запоминать	11	запомина́ть	to memorize	
-x-замечать	11	замеча́ть	to notice	
+x-замечать	11	замеча́ть	to notice (imperfective)	
 x-молчать	11	молча́ть	to be silent	
 x-шуметь	11	шуме́ть	to be noisy	
 x-вчерашний	11	вчера́шний	yesterday's	
@@ -1145,10 +1146,10 @@ p-ex-u12-future-imp-4	12	Вы бу́дете говори́ть	You will be spea
 x-помочь	12	помо́чь	help	
 x-дарить	12	дари́ть	to give (as a present)	
 x-советовать	12	сове́товать	to advise	
-x-посылать	12	посыла́ть	to send	
-x-приглашать	12	приглаша́ть	to invite	
-x-объяснять	12	объясня́ть	to explain	
-x-сообщать	12	сообща́ть	to inform, report	
+x-посылать	12	посыла́ть	to send (imperfective)	
+x-приглашать	12	приглаша́ть	to invite (imperfective)	
+x-объяснять	12	объясня́ть	to explain (imperfective)	
+x-сообщать	12	сообща́ть	to inform, report (imperfective)	
 x-передавать	12	передава́ть	to pass on	
 x-поздравить	12	поздра́вить	to congratulate (perfective)	
 x-пожелать	12	пожела́ть	to wish (perfective)	
@@ -1178,6 +1179,7 @@ f-rus-ccdec275	12	добра́ться	reach	rus-ccdec275
 f-rus-cd745218	12	чуть	nearly, a little	rus-cd745218
 f-rus-9ed32f4f	12	состоя́ние	condition, state, fortune	rus-9ed32f4f
 f-rus-c11401cb	12	спи́сок	list, record	rus-c11401cb
+f-rus-5aa91b45	12	встава́ть	get up, rise, be up	rus-5aa91b45
 f-rus-1a085659	12	пока́зывать	show, display, point	rus-1a085659
 f-rus-e50c6c83	12	реша́ть	decide (imperfective)	rus-e50c6c83
 f-rus-dd5f3fcb	12	благодари́ть	thank	rus-dd5f3fcb
@@ -1223,14 +1225,13 @@ x-пообедать	13	пообе́дать	to have lunch (perfective)
 x-поужинать	13	поу́жинать	to have dinner (perfective)	
 x-рассказать	13	рассказа́ть	to tell (perfective)	
 x-нарисовать	13	нарисова́ть	to draw (perfective)	
-x-повторить	13	повтори́ть	to repeat (perfective)	
 x-вернуться	13	верну́ться	to come back (perfective)	
-x-встретиться	13	встре́титься	to meet (perfective)	
+x-встретиться	13	встре́титься	to meet each other (perfective)	
 x-выключить	13	вы́ключить	to switch off (perfective)	
 x-вымыть	13	вы́мыть	to wash (perfective)	
 x-одеться	13	оде́ться	to get dressed (perfective)	
 x-кончиться	13	ко́нчиться	to end (perfective)	
-x-открыться	13	откры́ться	to open (perfective)	
+x-открыться	13	откры́ться	to open by itself (perfective)	
 x-полюбить	13	полюби́ть	to fall in love with (perfective)	
 x-пошутить	13	пошути́ть	to make a joke (perfective)	
 x-улыбнуться	13	улыбну́ться	to smile (perfective)	
@@ -1238,7 +1239,7 @@ x-побывать	13	побыва́ть	to visit, spend time in (perfective)
 x-собрать	13	собра́ть	to collect, gather (perfective)	
 x-осмотреть	13	осмотре́ть	to look round, examine (perfective)	
 x-окончить	13	око́нчить	to finish, graduate from (perfective)	
-x-организовать	13	организова́ть	to organize (perfective)	
+x-организовать	13	организова́ть	to organize (can be perfective or imperfective)	
 x-выступить	13	вы́ступить	to perform, speak in public (perfective)	
 x-спеть	13	спеть	to sing (perfective)	
 x-поставить	13	поста́вить	to put (standing) (perfective)	
@@ -1275,7 +1276,6 @@ f-rus-b42d3d90	13	пригласи́ть	invite, ask, call	rus-b42d3d90
 f-rus-841997eb	13	обе́д	lunch, dinner, lunch-time	rus-841997eb
 f-rus-859047e4	13	спра́виться	cope, do, get along	rus-859047e4
 f-rus-5b46afc1	13	по-мо́ему	in my opinion	rus-5b46afc1
-f-rus-5aa91b45	13	встава́ть	get up, rise, be up	rus-5aa91b45
 f-rus-018b9ac4	13	ого́нь	fire, light	rus-018b9ac4
 f-rus-423ea248	13	цвет	color, colour	rus-423ea248
 f-rus-a7ad6a74	13	не́бо	sky, heaven	rus-a7ad6a74
@@ -1325,7 +1325,7 @@ x-грустно	14	гру́стно	it is sad
 x-жалко	14	жа́лко	it is a pity (everyday)	
 x-возможно	14	возмо́жно	possibly, it is possible	
 x-невозможно	14	невозмо́жно	impossible	
-x-зачем	14	зачем	what for	
+x-зачем	14	заче́м	what for	
 x-никуда	14	никуда́	nowhere (to)	
 x-нигде	14	нигде́	nowhere	
 x-везде	14	везде́	everywhere	
@@ -1365,8 +1365,8 @@ x-класть	15	класть	to put (lying)
 x-ставить	15	ста́вить	to put (standing)	
 x-выключать	15	выключа́ть	to switch off	
 x-включать	15	включа́ть	to switch on	
-x-менять	15	меня́ть	to change	
-x-изменять	15	изменя́ть	to change	
+x-менять	15	меня́ть	to change, swap or replace (imperfective)	
+x-изменять	15	изменя́ть	to alter or modify (imperfective)	
 x-выбирать	15	выбира́ть	to choose	
 x-собирать	15	собира́ть	to collect	
 x-варить	15	вари́ть	to cook, boil	
@@ -1375,6 +1375,8 @@ x-уставать	15	устава́ть	to get tired
 x-осматривать	15	осма́тривать	to look round, examine	
 x-доказывать	15	дока́зывать	to prove	
 x-оканчивать	15	ока́нчивать	to finish (school or university)	
+x-себя	15	себя́	oneself (reflexive pronoun)	
+x-вагон	15	ваго́н	railway carriage	
 x-платформа	15	платфо́рма	platform	
 x-мед	15	мёд	honey	
 f-rus-21c55c54	15	бы	would (conditional)	rus-21c55c54
@@ -1458,7 +1460,7 @@ x-психолог	16	психо́лог	psychologist
 x-философ	16	фило́соф	philosopher	
 x-филолог	16	фило́лог	philologist	
 x-историк	16	исто́рик	historian	
-x-юрист	16	юри́ст	lawyer	
+x-юрист	16	юри́ст	legal professional, lawyer	
 x-специалист	16	специали́ст	specialist	
 x-аспирант	16	аспира́нт	postgraduate student	
 x-ученый	16	учёный	scientist	
@@ -1492,7 +1494,7 @@ x-путешествовать	16	путеше́ствовать	to travel
 x-исторический	16	истори́ческий	historical	
 x-технический	16	техни́ческий	technical	
 x-спортивный	16	спорти́вный	sports (adjective)	
-x-учебный	16	уче́бный	educational, study	
+x-учебный	16	уче́бный	educational, for study (adjective)	
 x-студенческий	16	студе́нческий	student (adjective)	
 x-университетский	16	университе́тский	university (adjective)	
 x-международный	16	междунаро́дный	international	
@@ -1501,7 +1503,7 @@ x-народный	16	наро́дный	folk, people's
 x-государство	16	госуда́рство	state, country	
 x-житель	16	жи́тель	resident, inhabitant	
 x-предмет	16	предме́т	subject (at school)	
-x-задача	16	зада́ча	task, problem	
+x-задача	16	зада́ча	task, problem to solve	
 x-молодежь	16	молодёжь	young people	
 x-молодежный	16	молодёжный	youth (adjective)	
 x-юноша	16	ю́ноша	young man	
@@ -1512,8 +1514,7 @@ x-молодец	16	молоде́ц	well done
 x-фирма	16	фи́рма	company, firm	
 x-читатель	16	чита́тель	reader	
 x-золото	16	зо́лото	gold	
-x-сам	16	сам	-self (myself, himself, by oneself)	
-x-себя	16	себя́	oneself (reflexive pronoun)	
+x-сам	16	сам	oneself, in person (emphatic, masculine)	
 x-бесплатный	16	беспла́тный	free (of charge)	
 x-набережная	16	на́бережная	embankment, riverside walk	
 x-пирог	16	пиро́г	pie	
@@ -1592,7 +1593,7 @@ p-ex-u17-calendar-date-0	17	Двадцать восьмое августа	the t
 x-весенний	17	весе́нний	spring (adjective)	
 x-осенний	17	осе́нний	autumn (adjective)	
 x-приезд	17	прие́зд	arrival	
-x-собрание	17	собра́ние	meeting	
+x-собрание	17	собра́ние	group meeting, assembly	
 x-танец	17	та́нец	a dance	
 x-замуж	17	за́муж	into marriage (of a woman: to get married)	
 f-rus-3d3fc461	17	наза́д	ago, back, backwards	rus-3d3fc461
@@ -1657,10 +1658,10 @@ p-ex-u19-conditional-1	19	я спала́ бы	I would sleep (a female speaker)
 p-ex-u19-conditional-2	19	я бы поспа́л	I would sleep for a while (male)	
 p-ex-u19-conditional-3	19	я бы поспала́	I would sleep for a while (female)	
 p-ex-u19-obligation-0	19	я должен	I have to	
-x-уверен	19	уве́рен	sure, certain	
-x-согласен	19	согла́сен	agree(s)	
+x-уверен	19	уве́рен	sure, confident (masculine short form)	
+x-согласен	19	согла́сен	in agreement (masculine short form)	
 x-сдавать	19	сдава́ть	to take (an exam)	
-x-поступать	19	поступа́ть	to apply, enter (university)	
+x-поступать	19	поступа́ть	to enter, enrol at a university	
 x-падать	19	па́дать	to fall	
 x-приглашение	19	приглаше́ние	invitation	
 x-обменять	19	обменя́ть	to exchange (perfective)	
@@ -1683,6 +1684,8 @@ f-rus-fc81190f	19	о́чередь	queue, line, turn	rus-fc81190f
 f-rus-ccebd768	19	сомнева́ться	to doubt	rus-ccebd768
 f-rus-1dac9491	19	получа́ть	receive (imperfective)	rus-1dac9491
 f-rus-cf4902bc	19	поко́й	peace, rest	rus-cf4902bc
+f-rus-c22df6dc	19	дома́шний	home, domestic	rus-c22df6dc
+f-rus-e91231ae	19	че́стный	honest, honest-minded, upright	rus-e91231ae
 f-rus-f2ddbbde	19	сдать	hand in; rent out; pass (an exam)	rus-f2ddbbde
 f-rus-5dc2f4c9	19	во́время	on time	rus-5dc2f4c9
 f-rus-25a4585a	19	отдохну́ть	take a rest	rus-25a4585a
@@ -1710,13 +1713,12 @@ x-понятно	20	поня́тно	I see, understood
 x-эскалатор	20	эскала́тор	escalator	
 x-летать	20	лета́ть	to fly (around, regularly)	
 x-плыть	20	плыть	to swim, sail (one way)	
-x-везти	20	везти́	to carry, drive (one way)	
-x-приезжать	20	приезжа́ть	to arrive, come	
+x-везти	20	везти́	to transport by vehicle (one direction)	
+x-приезжать	20	приезжа́ть	to arrive by vehicle (imperfective)	
 x-переходить	20	переходи́ть	to cross	
-x-переводить	20	переводи́ть	to translate	
+x-переводить	20	переводи́ть	to translate (imperfective)	
 x-космический	20	косми́ческий	space (adjective)	
-x-вагон	20	ваго́н	railway carriage	
-x-спешить	20	спе́шить	to hurry	
+x-спешить	20	спеши́ть	to hurry	
 f-rus-fcf0663b	20	же	emphatic particle; and, but	rus-fcf0663b
 f-rus-cf97c331	20	про́сто	simply, just	rus-cf97c331
 f-rus-1ad046d6	20	уви́деть	see	rus-1ad046d6
@@ -1759,7 +1761,9 @@ f-rus-76cab723	20	прибы́ть	arrive	rus-76cab723
 f-rus-21ab6be3	20	уда́рить	strike, hit	rus-21ab6be3
 f-rus-4624d7f1	20	член	member	rus-4624d7f1
 f-rus-6ba6ee49	20	проходи́ть	to pass, to go, to walk	rus-6ba6ee49
+f-rus-63ce027e	20	очки́	glasses, spectacles, goggles	rus-63ce027e
 f-rus-71b9d5a3	20	пла́вать	swim, float, drift	rus-71b9d5a3
+f-rus-83fd8231	20	подари́ть	give, make a present, grant	rus-83fd8231
 f-rus-49712b42	20	пое́здка	journey, trip, excursion	rus-49712b42
 f-rus-1fe3c895	20	води́ть	lead on foot regularly; drive	rus-1fe3c895
 f-rus-330918fb	20	означа́ть	mean; stand for	rus-330918fb
@@ -1777,14 +1781,11 @@ f-rus-6e5e7f5f	21	больно́й	sick, ill; patient	rus-6e5e7f5f
 f-rus-bc492370	21	наде́ть	put on	rus-bc492370
 f-rus-67128b04	21	уво́лить	fire, terminate, sack	rus-67128b04
 f-rus-f0b322c2	21	соверши́ть	accomplish, perform, commit	rus-f0b322c2
-f-rus-c22df6dc	21	дома́шний	home, domestic	rus-c22df6dc
 f-rus-2d422df3	21	заставля́ть	force, compel, make	rus-2d422df3
 f-rus-6a7f69a0	21	большинство́	most, majority	rus-6a7f69a0
 f-rus-4a11f868	21	у́хо	ear	rus-4a11f868
 f-rus-eed04585	21	извини́ться	apologise	rus-eed04585
 f-rus-05086611	21	рождество́	nativity, Christmas (capitalized)	rus-05086611
-f-rus-e91231ae	21	че́стный	honest, honest-minded, upright	rus-e91231ae
-f-rus-63ce027e	21	очки́	glasses, spectacles, goggles	rus-63ce027e
 f-rus-7151cef4	21	крича́ть	shout	rus-7151cef4
 f-rus-9e5e0162	21	жела́ние	wish, desire	rus-9e5e0162
 f-rus-989b4f16	21	остально́й	the rest of, the rest	rus-989b4f16
@@ -1797,7 +1798,6 @@ p-ex-u22-half-forms-3	22	к полу́тора рубля́м	to 1.5 roubles
 f-rus-a49a50d4	22	о́ба	both	rus-a49a50d4
 f-rus-61552ceb	22	спина́	back	rus-61552ceb
 f-rus-79a67929	22	уби́йца	killer, murderer	rus-79a67929
-f-rus-83fd8231	22	подари́ть	give, make a present, grant	rus-83fd8231
 f-rus-f19efc72	22	привы́кнуть	get used to	rus-f19efc72
 f-rus-3116bd5c	22	ка́мень	stone, rock	rus-3116bd5c
 f-rus-e9495588	22	посте́ль	bed	rus-e9495588

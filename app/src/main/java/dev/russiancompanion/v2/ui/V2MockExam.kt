@@ -209,11 +209,12 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     // The section deadline on the elapsed-time clock, so rotation and the back button cannot reset it.
     var deadline by rememberSaveable { mutableLongStateOf(0L) }
     var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
-    var played by rememberSaveable { mutableStateOf(String()) }
-    // Audit M6: a clip that never started does not use up its one play; one cut off after it started is noted on the result.
-    var pendingPlay by remember { mutableIntStateOf(-1) }
-    var cutOff by rememberSaveable { mutableStateOf(String()) }
-    var playMessage by remember { mutableStateOf<String?>(null) }
+    // Each paper owns its callbacks. Count a started question as interrupted
+    // until playback completes, including when the activity is saved mid-clip.
+    var played by rememberSaveable(seed) { mutableStateOf(listOf<Int>()) }
+    var completedPlays by rememberSaveable(seed) { mutableStateOf(listOf<Int>()) }
+    var pendingPlay by remember(seed) { mutableIntStateOf(-1) }
+    var playMessage by remember(seed, section, answers.size) { mutableStateOf<String?>(null) }
     var written by rememberSaveable { mutableStateOf(String()) }
     var speakingTurn by rememberSaveable { mutableIntStateOf(0) }
     var finishedDay by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -298,8 +299,6 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 startedBoot = boot
                 seed = Random.nextLong()
                 answers = emptyList()
-                played = String()
-                cutOff = String()
                 written = String()
                 speakingTurn = 0
                 finishedDay = null
@@ -317,7 +316,7 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
         }
         val day = finishedDay
         if (day != null || current == null) {
-            V2ExamResult(p, answers, written, history.lastOrNull(), speakingStore, cutOff.split(',').count { it.isNotEmpty() }, onFocus = { skill ->
+            V2ExamResult(p, answers, written, history.lastOrNull(), speakingStore, played.count { it !in completedPlays }, onFocus = { skill ->
                 TestPlanStore(context).focus = skill to LocalDate.now().toEpochDay()
             }, onDone = {
                 seed = null
@@ -339,22 +338,21 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 }
                 V2Status("Question ${indices.indexOf(index) + 1} of ${indices.size}")
                 playMessage?.let { V2Status(it) }
-                V2ExamQuestionView(p.questions[index], index, index.toString() in played.split(',') || pendingPlay == index, onPlay = { path ->
-                    if (inTime() && answers.size == index && index.toString() !in played.split(',') && pendingPlay != index) {
+                val preparing = pendingPlay == index && index !in played
+                V2ExamQuestionView(p.questions[index], index, index in played, preparing, onPlay = { path ->
+                    if (engine != null && inTime() && answers.size == index && index !in played && pendingPlay != index) {
                         pendingPlay = index
                         playMessage = null
-                        var started = false
-                        engine?.playModelTracked(path, onStarted = {
-                            started = true
-                            played = (played.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
+                        engine.playModelTracked(path, onStarted = {
+                            played = played + index
                         }) { ok ->
                             if (pendingPlay == index) pendingPlay = -1
-                            if (!started) playMessage = "The clip did not start. Tap play again."
-                            else if (!ok) cutOff = (cutOff.split(',').filter { it.isNotEmpty() } + index.toString()).joinToString(",")
+                            if (index !in played) playMessage = "The clip did not start. Tap play again."
+                            else if (ok) completedPlays = completedPlays + index
                         }
                     }
                 }) { answer ->
-                    if (inTime() && answers.size == index) {
+                    if (inTime() && answers.size == index && (p.questions[index].audioPath == null || index in played)) {
                         engine?.stopPlayback()
                         answers = answers + answer
                         if (answers.size > indices.last()) endSection()
@@ -401,6 +399,7 @@ private fun V2ExamQuestionView(
     question: ExamQuestion,
     index: Int,
     alreadyPlayed: Boolean,
+    preparing: Boolean,
     onPlay: (String) -> Unit,
     onAnswer: (String) -> Unit,
 ) {
@@ -414,14 +413,18 @@ private fun V2ExamQuestionView(
     question.russian?.let { V2LearnerText(it, style = MaterialTheme.typography.headlineMedium, russianExample = true) }
     val path = question.audioPath
     if (path != null) {
-        V2SecondaryButton(if (alreadyPlayed) "Played (once only)" else "Play (once only)", { onPlay(path) },
-            enabled = !alreadyPlayed, tag = "v2-exam-play")
+        val label = when {
+            preparing -> stringResource(R.string.exam_preparing_audio)
+            alreadyPlayed -> "Played (once only)"
+            else -> "Play (once only)"
+        }
+        V2SecondaryButton(label, { onPlay(path) }, enabled = !alreadyPlayed && !preparing, tag = "v2-exam-play")
     }
     question.options.forEachIndexed { i, option ->
         val mark = if (chosen == option) "●  " else ""
         V2SecondaryButton(mark + option, { chosen = option }, enabled = path == null || alreadyPlayed, tag = "v2-exam-option-$i")
     }
-    V2PrimaryButton("Next", { chosen?.let(onAnswer) }, enabled = chosen != null, tag = "v2-exam-next")
+    V2PrimaryButton("Next", { chosen?.let(onAnswer) }, enabled = chosen != null && (path == null || alreadyPlayed), tag = "v2-exam-next")
 }
 
 @Composable

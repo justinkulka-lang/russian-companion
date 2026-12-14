@@ -18,6 +18,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -174,9 +175,11 @@ internal class WordPlanStore(context: Context) {
         prefs.edit().putInt(countKey(today), newMetToday(today) + count).apply()
     }
     fun priority(): List<String> = prefs.getString(KEY_PRIORITY, null)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
-    fun addPriority(id: String) {
+    fun addPriority(id: String) = addPriorities(listOf(id))
+    fun addPriorities(ids: Collection<String>) {
         val now = priority()
-        if (id !in now) prefs.edit().putString(KEY_PRIORITY, (now + id).joinToString("\n")).apply()
+        val updated = (now + ids).distinct()
+        if (updated != now) prefs.edit().putString(KEY_PRIORITY, updated.joinToString("\n")).apply()
     }
     fun dropPriority(ids: Collection<String>) {
         prefs.edit().putString(KEY_PRIORITY, priority().filterNot { it in ids }.joinToString("\n")).apply()
@@ -203,6 +206,13 @@ internal fun wordsPerDayNeeded(notYetMet: Int, today: Long): Int {
 
 /** New words still allowed today under the daily limit. */
 internal fun newWordsLeftToday(limit: Int, metToday: Int): Int = (limit - metToday).coerceAtLeast(0)
+
+/** Slots through the goal date, accounting for introductions already spent today. */
+internal fun remainingWordSlots(today: Long, metToday: Int, limit: Int): Long {
+    val laterDays = WORD_PACE_DAY.toEpochDay() - today
+    if (laterDays < 0) return 0
+    return newWordsLeftToday(limit, metToday) + laterDays * limit
+}
 
 internal fun newWordsThisSitting(counts: WordCounts, remaining: Int): Int =
     minOf(remaining, 10, counts.fresh, (WORD_SESSION_LIMIT - counts.due).coerceAtLeast(0))
@@ -368,12 +378,13 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
         trainerPool(words, scope, focusUnit, currentUnit, priority, states)
     }
     // Audit M9: the sitting is kept by word IDs, so turning the phone or a process restart does not lose it.
-    var sessionCodes by rememberSaveable(today) { mutableStateOf<ArrayList<String>?>(null) }
+    // Saveable inputs alone do not validate the date on a cold restore.
+    var sessionCodes by key(today) { rememberSaveable { mutableStateOf<ArrayList<String>?>(null) } }
     var session by remember(today) { mutableStateOf<List<WordCard>?>(null) }
     LaunchedEffect(words, sessionCodes) {
         val codes = sessionCodes
         if (session == null && codes != null && words.isNotEmpty()) {
-            session = decodeWordCards(codes, words.associateBy { it.id }).takeIf { it.isNotEmpty() }
+            session = decodeWordCards(codes, words.associateBy { it.id }).takeIf { it.isNotEmpty() && it.size == codes.size }
             if (session == null) sessionCodes = null
         }
     }
@@ -390,23 +401,25 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
     val running = session
     if (running != null) {
         BackHandler { startSession(null) }
-        V2WordSession(running, words, onAnswer = { word, correct, produced ->
-            setState(word.id, nextWordState(states[word.id], correct, LocalDate.now().toEpochDay(), produced))
-        }, onMet = { word ->
-            val day = LocalDate.now().toEpochDay()
-            if (word.id !in states) {
-                // A rotation or exit between introduction and quiz must not consume another slot.
-                setState(word.id, WordState(0, day))
-                plan.addNewMet(day, 1)
-                metToday = plan.newMetToday(day)
-            }
-            if (word.id in priority) {
-                plan.dropPriority(listOf(word.id))
-                priority = plan.priority()
-            }
-        }, onMark = { word, inAnki ->
-            setState(word.id, if (inAnki) WordState(WORD_ANKI_BOX, 0) else alreadyKnownState(LocalDate.now().toEpochDay()))
-        }, onDone = { startSession(null) }, onBack = { startSession(null) })
+        key(today) {
+            V2WordSession(running, words, onAnswer = { word, correct, produced ->
+                setState(word.id, nextWordState(states[word.id], correct, LocalDate.now().toEpochDay(), produced))
+            }, onMet = { word ->
+                val day = LocalDate.now().toEpochDay()
+                if (word.id !in states) {
+                    // A rotation or exit between introduction and quiz must not consume another slot.
+                    setState(word.id, WordState(0, day))
+                    plan.addNewMet(day, 1)
+                    metToday = plan.newMetToday(day)
+                }
+                if (word.id in priority) {
+                    plan.dropPriority(listOf(word.id))
+                    priority = plan.priority()
+                }
+            }, onMark = { word, inAnki ->
+                setState(word.id, if (inAnki) WordState(WORD_ANKI_BOX, 0) else alreadyKnownState(LocalDate.now().toEpochDay()))
+            }, onDone = { startSession(null) }, onBack = { startSession(null) })
+        }
         return
     }
 
@@ -450,11 +463,19 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
         )
         val notYetMet = remember(words, states) { wordsNotYetMet(words, states) }
         if (notYetMet > 0) {
+            val target = WORD_PACE_DAY.toEpochDay()
             val needed = wordsPerDayNeeded(notYetMet, today)
+            val goal = planDay(target)
+            val advice = when {
+                today > target -> stringResource(R.string.trainer_goal_passed, goal)
+                notYetMet > remainingWordSlots(today, metToday, WORD_DAILY_NEW_CHOICES.last()) ->
+                    stringResource(R.string.trainer_goal_out_of_reach, goal)
+                notYetMet > remainingWordSlots(today, metToday, dailyLimit) ->
+                    stringResource(R.string.trainer_goal_limit, goal, dailyLimit, needed)
+                else -> stringResource(R.string.trainer_goal_rate, goal, needed)
+            }
             Text(
-                "Pace: $notYetMet words through Unit $WORD_PACE_LAST_UNIT still to meet. To meet them all by " +
-                    "${planDay(WORD_PACE_DAY.toEpochDay())}, take about $needed new a day" +
-                    if (needed > dailyLimit) ", more than your $dailyLimit." else ".",
+                stringResource(R.string.trainer_goal_remaining, notYetMet, WORD_PACE_LAST_UNIT, advice),
                 modifier = Modifier.semantics { testTag = "v2-words-pace" },
             )
         }
@@ -535,8 +556,9 @@ private fun V2WordSession(
     var index by rememberSaveable(cards) { mutableIntStateOf(0) }
     var right by rememberSaveable(cards) { mutableIntStateOf(0) }
     var asked by rememberSaveable(cards) { mutableIntStateOf(0) }
-    var picked by remember(cards, index) { mutableStateOf<String?>(null) }
-    var typed by remember(cards, index) { mutableStateOf("") }
+    // The result is written on Check, before Next. Keep that answer locked after recreation.
+    var picked by rememberSaveable(cards, index) { mutableStateOf<String?>(null) }
+    var typed by rememberSaveable(cards, index) { mutableStateOf("") }
     var retried by rememberSaveable(cards) { mutableStateOf(setOf<String>()) }
     val card = queue.getOrNull(index)
     val playClip = rememberWordPlayback(index)
@@ -561,6 +583,7 @@ private fun V2WordSession(
         V2Status("Card ${index + 1} of ${queue.size}")
         V2ProgressLine(index + 1, queue.size, Modifier.padding(bottom = 8.dp))
         LaunchedEffect(card, index) {
+            if (picked != null) return@LaunchedEffect
             if (card.kind == WordCardKind.MEET) onMet(card.word)
             if (card.kind == WordCardKind.MEET || card.kind == WordCardKind.LISTEN) play(card.word)
         }
@@ -627,7 +650,7 @@ private fun V2WordSession(
                         else -> ""
                     }
                     V2SecondaryButton(option + mark, {
-                        if (picked == null) {
+                        if (picked == null && queue.getOrNull(index) === card) {
                             picked = option
                             answer(option == target)
                             if (card.kind == WordCardKind.MEANING) play(card.word)
@@ -652,16 +675,14 @@ private fun V2WordSession(
                     modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-words-typed" },
                 )
                 if (picked == null) {
-                    V2PrimaryButton("Check", {
-                        picked = typed
-                        answer(spelledRight(typed, card.word))
+                    fun submit(value: String) {
+                        if (picked != null || queue.getOrNull(index) !== card) return
+                        picked = value
+                        answer(spelledRight(value, card.word))
                         play(card.word)
-                    }, enabled = typed.isNotBlank(), tag = "v2-words-check")
-                    TextButton(onClick = {
-                        picked = ""
-                        answer(false)
-                        play(card.word)
-                    }) { Text("I don't know") }
+                    }
+                    V2PrimaryButton("Check", { submit(typed) }, enabled = typed.isNotBlank(), tag = "v2-words-check")
+                    TextButton(onClick = { submit("") }) { Text("I don't know") }
                 } else {
                     WordResult(card.word, picked?.let { spelledRight(it, card.word) } == true)
                     V2PrimaryButton("Next", { advance() }, tag = "v2-words-next")

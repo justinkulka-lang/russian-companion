@@ -378,19 +378,20 @@ private fun LessonReader(
     // Gap analysis 12/13/2026: a word tapped in a lesson that the learner has not met yet goes to the front of the new
     // words in the word trainer.
     val wordsByClip = remember(bank) { bank.orEmpty().filter { it.audioPath != null }.groupBy { it.audioPath!! } }
+    var addedFromPage by remember { mutableIntStateOf(0) }
     val playPath: (String) -> Unit = { path ->
         play(path) {}
         val fresh = wordsByClip[path].orEmpty().filter { WordProgressStore(context).all()[it.id] == null }
         if (fresh.isNotEmpty()) {
             val plan = WordPlanStore(context)
             val before = plan.priority()
-            fresh.forEach { plan.addPriority(it.id) }
+            plan.addPriorities(fresh.map { it.id })
             if (plan.priority().size > before.size) {
+                addedFromPage += 1
                 android.widget.Toast.makeText(context, "Added to your new words", android.widget.Toast.LENGTH_SHORT).show()
             }
         }
     }
-    var addedFromPage by remember { mutableIntStateOf(0) }
     key(page) {
         V2Scaffold(
             title = screenTitle,
@@ -444,7 +445,7 @@ private fun LessonReader(
             if (pageWords.isNotEmpty()) {
                 V2SecondaryButton("Add ${pageWords.size} new " + (if (pageWords.size == 1) "word" else "words") + " from this page to my words", {
                     val plan = WordPlanStore(context)
-                    pageWords.forEach { plan.addPriority(it.id) }
+                    plan.addPriorities(pageWords.map { it.id })
                     addedFromPage += 1
                     android.widget.Toast.makeText(context, "Added to your new words", android.widget.Toast.LENGTH_SHORT).show()
                 }, tag = "v2-notes-add-words")
@@ -471,8 +472,17 @@ internal fun noteBlockText(block: NoteBlock): String = when (block) {
 
 /** One-word cards whose word appears on the page and that the learner has not met or already queued. */
 internal fun pageNewWords(page: NotePage, bank: List<VocabWord>, met: Set<String>, queued: List<String>): List<VocabWord> {
-    val onPage = page.blocks.flatMap { b -> wordPattern.findAll(noteBlockText(b)).map { plainWord(it.value) }.toList() }.toSet()
-    return bank.filter { w -> w.id !in met && w.id !in queued && !w.russian.trim().contains(' ') && plainWord(w.russian) in onPage }
+    val tokens = page.blocks.flatMap { b -> wordPattern.findAll(noteBlockText(b)).map { lessonWordKey(it.value) }.toList() }
+    val exact = tokens.toSet()
+    val onPage = tokens.mapTo(hashSetOf(), ::plainWord)
+    val candidates = bank.filter { ' ' !in it.russian && plainWord(it.russian) in onPage }
+    // Compare against all senses before removing queued cards. Otherwise a second tap
+    // could queue the other meaning of a homograph such as houses and at home.
+    val counts = candidates.groupingBy { plainWord(it.russian) }.eachCount()
+    val excluded = met + queued
+    return candidates.filter { w ->
+        w.id !in excluded && (counts[plainWord(w.russian)] == 1 || lessonWordKey(w.russian) in exact)
+    }
 }
 
 /** Lookup key for tap-to-hear: NFC, lower case, stress marks kept. */

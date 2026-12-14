@@ -76,6 +76,105 @@ class YearOneScreensTest {
         assertEquals(1, engine.plays.size)
     }
 
+    @Test fun aCheckedSpellingCannotBeCreditedAgainAfterRestoration() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val word = VocabBank.get(context).first { it.unit == 1 }
+        val today = java.time.LocalDate.now().toEpochDay()
+        val progress = WordProgressStore(context)
+        progress.save(word.id, WordState(2, today))
+        WordPlanStore(context).apply { addNewMet(today, dailyNewLimit) }
+        val restore = StateRestorationTester(compose)
+        restore.setContent { V2WordTrainerScreen(1, 1) {} }
+        fun await(tag: String) = compose.waitUntil(30_000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+        await("v2-words-start")
+        click("v2-words-start")
+        compose.onNodeWithTag("v2-words-typed").performScrollTo().performTextInput(word.russian)
+        restore.emulateSavedInstanceStateRestore()
+        await("v2-words-typed")
+        compose.onNodeWithTag("v2-words-typed").assertTextContains(word.russian)
+        click("v2-words-check")
+        assertEquals(3, progress.all().getValue(word.id).box)
+        restore.emulateSavedInstanceStateRestore()
+        await("v2-words-typed")
+        compose.onNodeWithTag("v2-words-check").assertDoesNotExist()
+        compose.onNodeWithTag("v2-words-typed").assertTextContains(word.russian)
+        click("v2-words-next")
+        compose.onNodeWithTag("v2-words-done").assertTextEquals("Done. 1 of 1 right.")
+        assertEquals(3, progress.all().getValue(word.id).box)
+    }
+
+    @Test fun missedWordHasJustOneRetryEvenAcrossRestoration() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val word = VocabBank.get(context).first { it.unit == 1 }
+        val today = java.time.LocalDate.now().toEpochDay()
+        val progress = WordProgressStore(context)
+        progress.save(word.id, WordState(2, today))
+        WordPlanStore(context).apply { addNewMet(today, dailyNewLimit) }
+        val restore = StateRestorationTester(compose)
+        restore.setContent { V2WordTrainerScreen(1, 1) {} }
+        fun await(tag: String) = compose.waitUntil(30_000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+        await("v2-words-start")
+        click("v2-words-start")
+        compose.onNodeWithTag("v2-words-typed").performScrollTo().performTextInput("incorrect")
+        click("v2-words-check")
+        restore.emulateSavedInstanceStateRestore()
+        await("v2-words-next")
+        click("v2-words-next")
+        restore.emulateSavedInstanceStateRestore()
+        await("v2-words-option-0")
+        compose.onNodeWithText(word.english).performScrollTo().performClick()
+        click("v2-words-next")
+        compose.onNodeWithTag("v2-words-done").assertTextEquals("Done. 1 of 2 right.")
+        assertEquals(WordState(1, today), progress.all().getValue(word.id))
+    }
+
+    @Test fun examPreparationCannotUnlockOptionsAndFailureDoesNotSpendThePlay() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val pack = V2PackLoader.parse(context.assets.open("content/v2-curriculum.json").bufferedReader().use { it.readText() })
+        lateinit var start: () -> Unit
+        lateinit var finish: (Boolean) -> Unit
+        val delayed = object : dev.russiancompanion.domain.practice.PracticeAudio by engine {
+            override fun playModelTracked(localAudioReference: String, onStarted: () -> Unit, onFinished: (Boolean) -> Unit) {
+                start = onStarted
+                finish = onFinished
+            }
+        }
+        val restore = StateRestorationTester(compose)
+        restore.setContent {
+            CompositionLocalProvider(LocalLessonAudio provides audio.copy(engine = delayed)) { V2MockExamScreen(pack) {} }
+        }
+        compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("v2-exam-start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        click("v2-exam-start")
+        click("v2-exam-play")
+        compose.onNodeWithTag("v2-exam-option-0").assertIsNotEnabled()
+        compose.onNodeWithTag("v2-exam-play").assertIsNotEnabled()
+        compose.runOnIdle { finish(false) }
+        compose.onNodeWithTag("v2-exam-play").assertIsEnabled()
+        compose.onNodeWithTag("v2-exam-option-0").assertIsNotEnabled()
+        click("v2-exam-play")
+        compose.runOnIdle { start() }
+        restore.emulateSavedInstanceStateRestore()
+        compose.waitUntil(30_000) { compose.onAllNodesWithTag("v2-exam-play").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("v2-exam-play").assertIsNotEnabled()
+        compose.onNodeWithTag("v2-exam-option-0").assertIsEnabled()
+    }
+
+    @Test fun timerOnlyContinuesOnRotationWithoutRecording() {
+        val restore = StateRestorationTester(compose)
+        restore.setContent { CompositionLocalProvider(LocalLessonAudio provides audio) { V2SpeakingScreen({}, {}) } }
+        click("v2-speaking-open-intro")
+        click("v2-speaking-timer")
+        compose.onNodeWithTag("v2-speaking-record").assertDoesNotExist()
+        restore.emulateSavedInstanceStateRestore()
+        click("v2-speaking-timer-stop")
+        compose.onNodeWithTag("v2-speaking-record").assertIsEnabled()
+        compose.onNodeWithTag("v2-speaking-stop").assertDoesNotExist()
+    }
+
     @Test fun readingDraftSurvivesStateRestorationAtDoubleFontScale() {
         val restore = StateRestorationTester(compose)
         restore.setContent {

@@ -431,7 +431,8 @@ A комиссио'нный магази'н is a second-hand store: a good place
 Я хочу' купи'ть ико'ну. || I want to buy an icon.
 Я хочу' купи'ть часы'. || I want to buy a watch.
 Ско'лько сто'ит ико'на? || How much does the icon cost?
-Ско'лько сто'ят часы'? || How much does the watch cost? (часы' is plural)
+Ско'лько сто'ят часы'? || How much does the watch cost?
+Ско'лько сто'ит самова'р? || How much does the samovar cost?
 Ико'ны мо'жно вывози'ть из страны'? || Can icons be taken out of the country?
 
 ## Drill: can it leave the country? (Упражне'ние 42)

@@ -1,0 +1,809 @@
+Audited words.tsv line	ID	Source or schedule	Merge unit	Audit unit	Final unit	Audited Russian	Final Russian	Audited English	Final English	First possible use (automatic)	File or pack example at audit	Observed form
+40	x-щи	vocab-extra.tsv:420 U6	new	1	1	щи	щи	cabbage soup	cabbage soup	1	unit-01.md:46	щи
+110	x-текст	vocab-extra.tsv:311 U3	new	2	2	текст	текст	text	text	2	fast-01.md:18	текст
+111	x-диалог	vocab-extra.tsv:314 U3	new	2	2	диало́г	диало́г	dialogue	dialogue	2	fast-01.md:44	диалог
+112	x-автор	vocab-extra.tsv:376 U4	new	2	2	а́втор	а́втор	author	author	2	fast-01.md:20	автор
+113	x-водка	vocab-extra.tsv:417 U6	new	2	2	во́дка	во́дка	vodka	vodka	2	story/unit-02.md:21	водка
+114	x-метр	vocab-extra.tsv:512 U9	new	2	2	метр	метр	metre	metre	2	fast-01.md:17	метр
+115	x-юмор	vocab-extra.tsv:668 U16	new	2	2	ю́мор	ю́мор	humour	humour	2	fast-01.md:45	юмор
+116	x-космос	vocab-extra.tsv:733 U20	new	2	2	ко́смос	ко́смос	space, the cosmos	space, the cosmos	2	fast-01.md:20	космос
+122	f-rus-e328dea6	redistributed	1	2	2	па́рень	па́рень	boy, guy, fellow	boy, guy, fellow	—	—	—
+207	x-ваш	vocab-extra.tsv:302 U3	new	3	2	ваш	ваш	your (formal or plural)	your (formal or plural)	2	speaking.tsv:18	ваш
+208	x-наш	vocab-extra.tsv:303 U3	new	3	3	наш	наш	our	our	6	unit-06.md:7	наш
+209	x-собака	vocab-extra.tsv:304 U3	new	3	3	соба́ка	соба́ка	dog	dog	3	pack:ex-u3-phrase-moya-sobaka	собака
+210	x-мальчик	vocab-extra.tsv:305 U3	new	3	3	ма́льчик	ма́льчик	boy	boy (a child)	5	fast-04.md:185	мальчик
+211	x-девочка	vocab-extra.tsv:306 U3	new	3	3	де́вочка	де́вочка	girl	girl (a child)	5	fast-04.md:189	девочка
+212	x-журнал	vocab-extra.tsv:307 U3	new	3	3	журна́л	журна́л	magazine	magazine	—	—	—
+213	x-буква	vocab-extra.tsv:308 U3	new	3	3	бу́ква	бу́ква	letter (of the alphabet)	letter (of the alphabet)	—	—	—
+214	x-тетрадь	vocab-extra.tsv:309 U3	new	3	3	тетра́дь	тетра́дь	exercise book	exercise book	—	—	—
+215	x-учебник	vocab-extra.tsv:310 U3	new	3	3	уче́бник	уче́бник	textbook	textbook	5	fast-04.md:114	учебник
+216	x-страница	vocab-extra.tsv:312 U3	new	3	3	страни́ца	страни́ца	page	page	—	—	—
+217	x-фраза	vocab-extra.tsv:313 U3	new	3	3	фра́за	фра́за	phrase, sentence	phrase, utterance	—	—	—
+218	x-зонт	vocab-extra.tsv:315 U3	new	3	3	зонт	зонт	umbrella	umbrella	21	unit-21.md:42	зонт
+219	x-чайник	vocab-extra.tsv:316 U3	new	3	3	ча́йник	ча́йник	kettle, teapot	kettle, teapot	—	—	—
+220	x-диван	vocab-extra.tsv:317 U3	new	3	3	дива́н	дива́н	sofa	sofa	9	fast-07.md:91	диван
+221	x-шарф	vocab-extra.tsv:318 U3	new	3	3	шарф	шарф	scarf	scarf	—	—	—
+222	x-куртка	vocab-extra.tsv:319 U3	new	3	3	ку́ртка	ку́ртка	jacket	jacket	—	—	—
+223	x-юбка	vocab-extra.tsv:320 U3	new	3	3	ю́бка	ю́бка	skirt	skirt	—	—	—
+224	x-плащ	vocab-extra.tsv:321 U3	new	3	3	плащ	плащ	raincoat	raincoat	—	—	—
+225	x-носки	vocab-extra.tsv:322 U3	new	3	3	носки́	носки́	socks	socks	—	—	—
+226	x-фотоаппарат	vocab-extra.tsv:323 U3	new	3	3	фотоаппара́т	фотоаппара́т	camera	camera	—	—	—
+227	x-алло	vocab-extra.tsv:324 U3	new	3	3	алло́	алло́	hello (on the phone)	hello (on the phone)	4	speaking.tsv:21	алло
+228	x-ударение	vocab-extra.tsv:325 U3	new	3	3	ударе́ние	ударе́ние	stress (on a syllable)	stress (on a syllable)	—	—	—
+229	x-хобби	vocab-extra.tsv:326 U3	new	3	3	хо́бби	хо́бби	hobby	hobby	—	—	—
+230	x-видео	vocab-extra.tsv:327 U3	new	3	3	ви́део	ви́део	video	video	—	—	—
+231	x-пианино	vocab-extra.tsv:328 U3	new	3	3	пиани́но	пиани́но	piano	piano	—	—	—
+232	x-озеро	vocab-extra.tsv:405 U5	new	3	3	о́зеро	о́зеро	lake	lake	3	fast-02.md:92	озеро
+233	x-виза	vocab-extra.tsv:415 U6	new	3	3	ви́за	ви́за	visa	visa	3	fast-02.md:147	виза
+234	x-мягкий	vocab-extra.tsv:466 U7	new	3	3	мя́гкий	мя́гкий	soft	soft, mild	3	fast-02.md:106	мягкий
+235	x-горький	vocab-extra.tsv:487 U7	new	3	7	го́рький	го́рький	bitter	bitter (taste)	3	fast-02.md:56	горький
+236	x-европейский	vocab-extra.tsv:496 U7	new	3	3	европе́йский	европе́йский	European	European	3	fast-02.md:105	европейской
+237	x-снег	vocab-extra.tsv:594 U14	new	3	3	снег	снег	snow	snow	3	fast-02.md:114	снег
+238	x-география	vocab-extra.tsv:618 U16	new	3	3	геогра́фия	геогра́фия	geography	geography	3	fast-02.md:1	география
+239	x-северный	vocab-extra.tsv:714 U18	new	3	3	се́верный	се́верный	northern	northern	3	fast-02.md:18	северная
+240	x-американец	vocab-extra.tsv:737 U3	new	3	3	америка́нец	америка́нец	American (man)	American (man)	3	speaking.tsv:5	американец
+241	x-плита	vocab-extra.tsv:738 U3	new	3	3	плита́	плита́	cooker, stove	cooker, stove	3	reading.tsv:6	плита
+242	x-холодильник	vocab-extra.tsv:739 U3	new	3	3	холоди́льник	холоди́льник	fridge	fridge	3	reading.tsv:6	холодильник
+253	f-rus-4a4dbd7d	redistributed	2	3	3	потеря́ть	потеря́ть	lose, shed	lose, shed	—	—	—
+254	f-rus-e742aa37	redistributed	2	3	3	смерть	смерть	death, decease	death, decease	—	—	—
+278	f-rus-34ba3d15	override	16	3	3	крова́ть	крова́ть	bed	bed	3	reading.tsv:6	кровать
+284	f-rus-13cdf1ed	override	24	3	3	то́чка	то́чка	dot, point, full stop	dot, point, full stop	—	—	—
+285	f-rus-29c37ba8	override	26	3	3	звук	звук	sound	sound	—	—	—
+328	x-артист	vocab-extra.tsv:329 U4	new	4	4	арти́ст	арти́ст	performer, actor	performer, actor	—	—	—
+329	x-артистка	vocab-extra.tsv:330 U4	new	4	4	арти́стка	арти́стка	performer, actress (woman)	performer, actress (woman)	—	—	—
+330	x-бизнесмен	vocab-extra.tsv:331 U4	new	4	4	бизнесме́н	бизнесме́н	businessman	businessman	—	—	—
+331	x-журналист	vocab-extra.tsv:332 U4	new	4	4	журнали́ст	журнали́ст	journalist	journalist	—	—	—
+332	x-писатель	vocab-extra.tsv:333 U4	new	4	4	писа́тель	писа́тель	writer	writer	—	—	—
+333	x-поэт	vocab-extra.tsv:334 U4	new	4	4	поэ́т	поэ́т	poet	poet	—	—	—
+334	x-музыкант	vocab-extra.tsv:335 U4	new	4	4	музыка́нт	музыка́нт	musician	musician	7	fast-05.md:137	музыкант
+335	x-художник	vocab-extra.tsv:336 U4	new	4	4	худо́жник	худо́жник	artist, painter	artist, painter	7	fast-05.md:149	художник
+336	x-композитор	vocab-extra.tsv:337 U4	new	4	4	компози́тор	компози́тор	composer	composer	—	—	—
+337	x-преподаватель	vocab-extra.tsv:338 U4	new	4	4	преподава́тель	преподава́тель	college teacher	college teacher	9	fast-07.md:481	преподаватель
+338	x-преподавательница	vocab-extra.tsv:339 U4	new	4	4	преподава́тельница	преподава́тельница	college teacher (woman)	college teacher (woman)	—	—	—
+339	x-ученик	vocab-extra.tsv:340 U4	new	4	4	учени́к	учени́к	pupil, schoolboy	male pupil, learner	23	pack:ex-u23-duration-0	ученики
+340	x-ученица	vocab-extra.tsv:341 U4	new	4	4	учени́ца	учени́ца	pupil, schoolgirl	female pupil, learner	—	—	—
+341	x-школьник	vocab-extra.tsv:342 U4	new	4	4	шко́льник	шко́льник	schoolboy	schoolboy	—	—	—
+342	x-школьница	vocab-extra.tsv:343 U4	new	4	4	шко́льница	шко́льница	schoolgirl	schoolgirl	—	—	—
+343	x-англичанин	vocab-extra.tsv:344 U4	new	4	4	англича́нин	англича́нин	Englishman	Englishman	13	pack:ex-u13-tense-keep-0	англичанин
+344	x-англичанка	vocab-extra.tsv:345 U4	new	4	4	англича́нка	англича́нка	Englishwoman	Englishwoman	—	—	—
+345	x-испанец	vocab-extra.tsv:346 U4	new	4	4	испа́нец	испа́нец	Spaniard	Spaniard	—	—	—
+346	x-испанка	vocab-extra.tsv:347 U4	new	4	4	испа́нка	испа́нка	Spanish woman	Spanish woman	—	—	—
+347	x-китаец	vocab-extra.tsv:348 U4	new	4	4	кита́ец	кита́ец	Chinese man	Chinese man	—	—	—
+348	x-китаянка	vocab-extra.tsv:349 U4	new	4	4	китая́нка	китая́нка	Chinese woman	Chinese woman	—	—	—
+349	x-немец	vocab-extra.tsv:350 U4	new	4	4	не́мец	не́мец	German (man)	German (man)	—	—	—
+350	x-немка	vocab-extra.tsv:351 U4	new	4	4	не́мка	не́мка	German woman	German woman	—	—	—
+351	x-француз	vocab-extra.tsv:352 U4	new	4	4	францу́з	францу́з	Frenchman	Frenchman	8	pack:ex-u8-availability-0	французы
+352	x-француженка	vocab-extra.tsv:353 U4	new	4	4	францу́женка	францу́женка	Frenchwoman	Frenchwoman	—	—	—
+353	x-иностранец	vocab-extra.tsv:354 U4	new	4	4	иностра́нец	иностра́нец	foreigner	foreigner	—	—	—
+354	x-иностранка	vocab-extra.tsv:355 U4	new	4	4	иностра́нка	иностра́нка	foreigner (woman)	foreigner (woman)	—	—	—
+355	x-москвич	vocab-extra.tsv:356 U4	new	4	4	москви́ч	москви́ч	Muscovite	Muscovite	4	fast-03.md:174	москвичи
+356	x-москвичка	vocab-extra.tsv:357 U4	new	4	4	москви́чка	москви́чка	Muscovite (woman)	Muscovite (woman)	—	—	—
+357	x-по-испански	vocab-extra.tsv:358 U4	new	4	4	по-испа́нски	по-испа́нски	in Spanish	in Spanish	—	—	—
+358	x-по-китайски	vocab-extra.tsv:359 U4	new	4	4	по-кита́йски	по-кита́йски	in Chinese	in Chinese	—	—	—
+359	x-по-немецки	vocab-extra.tsv:360 U4	new	4	3	по-неме́цки	по-неме́цки	in German	in German	3	speaking.tsv:20	по-немецки
+360	x-по-французски	vocab-extra.tsv:361 U4	new	4	4	по-францу́зски	по-францу́зски	in French	in French	—	—	—
+361	x-завтракать	vocab-extra.tsv:362 U4	new	4	4	за́втракать	за́втракать	to have breakfast	to have breakfast	13	fast-08.md:360	завтракаем
+362	x-обедать	vocab-extra.tsv:363 U4	new	4	4	обе́дать	обе́дать	to have lunch	to have lunch	12	speaking.tsv:24	обедаете
+363	x-ужинать	vocab-extra.tsv:364 U4	new	4	4	у́жинать	у́жинать	to have dinner	to have dinner	—	—	—
+364	x-отдыхать	vocab-extra.tsv:365 U4	new	4	4	отдыха́ть	отдыха́ть	to rest, relax	to rest, relax	12	unit-12.md:31	отдыхать
+365	x-рисовать	vocab-extra.tsv:366 U4	new	4	4	рисова́ть	рисова́ть	to draw	to draw	—	—	—
+366	x-повторять	vocab-extra.tsv:367 U4	new	4	4	повторя́ть	повторя́ть	to repeat	to repeat	—	—	—
+367	x-встречать	vocab-extra.tsv:368 U4	new	4	4	встреча́ть	встреча́ть	to meet (someone)	to meet someone on arrival	—	—	—
+368	x-закрывать	vocab-extra.tsv:369 U4	new	4	4	закрыва́ть	закрыва́ть	to close	to close	15	unit-15.md:50	закрывайте
+369	x-рассказывать	vocab-extra.tsv:370 U4	new	4	4	расска́зывать	расска́зывать	to tell, talk about	to tell, talk about	16	reading.tsv:19	рассказывала
+370	x-преподавать	vocab-extra.tsv:371 U4	new	4	4	преподава́ть	преподава́ть	to teach	to teach a subject	—	—	—
+371	x-фотографировать	vocab-extra.tsv:372 U4	new	4	4	фотографи́ровать	фотографи́ровать	to photograph	to photograph	—	—	—
+372	x-соседка	vocab-extra.tsv:373 U4	new	4	4	сосе́дка	сосе́дка	neighbour (woman)	neighbour (woman)	10	story/unit-10.md:8	соседки
+373	x-хозяин	vocab-extra.tsv:374 U4	new	4	4	хозя́ин	хозя́ин	owner, host	owner, host	13	fast-08.md:222	хозяина
+374	x-хозяйка	vocab-extra.tsv:375 U4	new	4	4	хозя́йка	хозя́йка	owner, hostess, landlady	owner, hostess, landlady	13	fast-08.md:223	хозяйки
+375	x-внучка	vocab-extra.tsv:377 U4	new	4	4	вну́чка	вну́чка	granddaughter	granddaughter	5	fast-04.md:152	внучка
+376	x-турист	vocab-extra.tsv:378 U4	new	4	4	тури́ст	тури́ст	tourist	tourist	27	story/unit-27.md:9	туристов
+377	x-строить	vocab-extra.tsv:675 U16	new	4	4	стро́ить	стро́ить	to build	to build	4	unit-04.md:45	строить
+400	f-rus-29bc67cd	redistributed	3	4	4	земля́	земля́	earth, ground, the Earth	earth, ground, the Earth	—	—	—
+401	f-rus-007875b6	redistributed	3	4	4	игра́	игра́	game; play	game; play	—	—	—
+402	f-rus-3441a20c	redistributed	3	4	4	нога́	нога́	leg, foot	leg, foot	—	—	—
+403	f-rus-ff995fd9	redistributed	3	4	4	попро́бовать	попро́бовать	try, taste	try, taste	—	—	—
+430	f-rus-c85f5c7e	override	23	4	3	изуча́ть	изуча́ть	study, learn, examine	study, learn, examine	3	speaking.tsv:20	изучаю
+476	x-институт	vocab-extra.tsv:379 U5	new	5	5	институ́т	институ́т	institute, college	institute, college	7	fast-05.md:202	институт
+477	x-кабинет	vocab-extra.tsv:380 U5	new	5	5	кабине́т	кабине́т	office, study	private office, study room	—	—	—
+478	x-аудитория	vocab-extra.tsv:381 U5	new	5	5	аудито́рия	аудито́рия	lecture room	lecture room	—	—	—
+479	x-бассейн	vocab-extra.tsv:382 U5	new	5	5	бассе́йн	бассе́йн	swimming pool	swimming pool	7	fast-05.md:176	бассейн
+480	x-стадион	vocab-extra.tsv:383 U5	new	5	5	стадио́н	стадио́н	stadium	stadium	—	—	—
+481	x-зоопарк	vocab-extra.tsv:384 U5	new	5	5	зоопа́рк	зоопа́рк	zoo	zoo	20	fast-09.md:201	зоопарк
+482	x-цирк	vocab-extra.tsv:385 U5	new	5	5	цирк	цирк	circus	circus	7	fast-05.md:129	цирке
+483	x-киоск	vocab-extra.tsv:386 U5	new	5	5	кио́ск	кио́ск	kiosk	kiosk	—	—	—
+484	x-поликлиника	vocab-extra.tsv:387 U5	new	5	5	поликли́ника	поликли́ника	clinic, health centre	clinic, health centre	—	—	—
+485	x-столовая	vocab-extra.tsv:388 U5	new	5	5	столо́вая	столо́вая	canteen, dining room	canteen, dining room	—	—	—
+486	x-общежитие	vocab-extra.tsv:389 U5	new	5	5	общежи́тие	общежи́тие	student hostel, dormitory	student hostel, dormitory	—	—	—
+487	x-факультет	vocab-extra.tsv:390 U5	new	5	5	факульте́т	факульте́т	faculty, department	faculty, department	—	—	—
+488	x-зал	vocab-extra.tsv:391 U5	new	5	5	зал	зал	hall	hall	16	fast-10.md:338	зал
+489	x-коридор	vocab-extra.tsv:392 U5	new	5	5	коридо́р	коридо́р	corridor	corridor	20	fast-09.md:228	коридору
+490	x-галерея	vocab-extra.tsv:393 U5	new	5	5	галере́я	галере́я	gallery	gallery	20	fast-09.md:234	галерея
+491	x-выставка	vocab-extra.tsv:394 U5	new	5	5	вы́ставка	вы́ставка	exhibition	exhibition	—	—	—
+492	x-дворец	vocab-extra.tsv:395 U5	new	5	5	дворе́ц	дворе́ц	palace	palace	—	—	—
+493	x-собор	vocab-extra.tsv:396 U5	new	5	5	собо́р	собо́р	cathedral	cathedral	—	—	—
+494	x-памятник	vocab-extra.tsv:397 U5	new	5	5	па́мятник	па́мятник	monument	monument	—	—	—
+495	x-фонтан	vocab-extra.tsv:398 U5	new	5	5	фонта́н	фонта́н	fountain	fountain	—	—	—
+496	x-фабрика	vocab-extra.tsv:399 U5	new	5	5	фа́брика	фа́брика	factory (light industry, such as clothes)	factory (light industry, such as clothes)	—	—	—
+497	x-универмаг	vocab-extra.tsv:400 U5	new	5	5	универма́г	универма́г	department store	department store	7	fast-05.md:54	универмаге
+498	x-булочная	vocab-extra.tsv:401 U5	new	5	5	бу́лочная	бу́лочная	bakery	bakery	—	—	—
+499	x-лестница	vocab-extra.tsv:402 U5	new	5	5	ле́стница	ле́стница	stairs	stairs	20	fast-09.md:225	лестнице
+500	x-полка	vocab-extra.tsv:403 U5	new	5	5	по́лка	по́лка	shelf	shelf	—	—	—
+501	x-река	vocab-extra.tsv:404 U5	new	5	5	река́	река́	river	river	9	fast-07.md:137	река
+502	x-берег	vocab-extra.tsv:406 U5	new	5	5	бе́рег	бе́рег	shore, bank	shore, riverbank	—	—	—
+503	x-родина	vocab-extra.tsv:407 U5	new	5	5	ро́дина	ро́дина	homeland	homeland	—	—	—
+504	x-природа	vocab-extra.tsv:408 U5	new	5	5	приро́да	приро́да	nature	nature	—	—	—
+505	x-лекция	vocab-extra.tsv:409 U5	new	5	5	ле́кция	ле́кция	lecture	lecture	11	unit-11.md:85	лекция
+506	x-чтение	vocab-extra.tsv:410 U5	new	5	5	чте́ние	чте́ние	reading	reading	—	—	—
+507	x-висеть	vocab-extra.tsv:726 U19	new	5	5	висе́ть	висе́ть	to hang	to be hanging	5	pack:ex-u5-prep-na-stene	висит
+510	f-rus-33072f52	override	21	5	5	никогда́	никогда́	never	never	21	pack:ex-u21-svoy-2	никогда
+512	f-rus-ac95bba1	override	24	5	5	вопро́с	вопро́с	question, issue	question, issue	24	unit-24.md:53	вопросов
+518	f-rus-3ebc14f5	redistributed	4	5	5	предложе́ние	предложе́ние	sentence, offer	sentence, offer	—	—	—
+519	f-rus-2acc394f	redistributed	4	5	5	доста́точно	доста́точно	it is enough, sufficiently	it is enough, sufficiently	—	—	—
+521	f-rus-4607b417	redistributed	4	5	5	провести́	провести́	spend, conduct, carry out	spend, conduct, carry out	—	—	—
+522	f-rus-167bc9ac	redistributed	4	5	5	си́ла	си́ла	power	power	—	—	—
+523	f-rus-5ec53ecc	redistributed	4	5	5	быва́ть	быва́ть	happen; be (from time to time)	happen; be (from time to time)	—	—	—
+542	f-rus-b4101376	override	21	5	5	дере́вня	дере́вня	village, country, countryside	village, country, countryside	—	—	—
+544	f-rus-1b10d900	override	22	5	5	о́стров	о́стров	island, isle	island, isle	—	—	—
+564	x-сувенир	vocab-extra.tsv:411 U6	new	6	6	сувени́р	сувени́р	souvenir	souvenir	9	fast-07.md:53	сувенир
+565	x-открытка	vocab-extra.tsv:412 U6	new	6	6	откры́тка	откры́тка	postcard	postcard	—	—	—
+566	x-конверт	vocab-extra.tsv:413 U6	new	6	6	конве́рт	конве́рт	envelope	envelope	—	—	—
+567	x-марка	vocab-extra.tsv:414 U6	new	6	6	ма́рка	ма́рка	stamp	stamp	—	—	—
+568	x-сигарета	vocab-extra.tsv:416 U6	new	6	6	сигаре́та	сигаре́та	cigarette	cigarette	9	fast-07.md:86	сигареты
+569	x-рис	vocab-extra.tsv:418 U6	new	6	6	рис	рис	rice	rice	13	fast-08.md:283	рис
+570	x-каша	vocab-extra.tsv:419 U6	new	6	6	ка́ша	ка́ша	porridge, kasha	porridge, kasha	13	fast-08.md:62	каша
+571	x-бутерброд	vocab-extra.tsv:421 U6	new	6	6	бутербро́д	бутербро́д	open sandwich	open sandwich	—	—	—
+572	x-овощи	vocab-extra.tsv:422 U6	new	6	6	о́вощи	о́вощи	vegetables	vegetables	13	fast-08.md:283	овощи
+573	x-курица	vocab-extra.tsv:423 U6	new	6	6	ку́рица	ку́рица	chicken, hen	chicken, hen	13	fast-08.md:85	курица
+574	x-ягода	vocab-extra.tsv:424 U6	new	6	6	я́года	я́года	berry	berry	—	—	—
+575	x-футбол	vocab-extra.tsv:425 U6	new	6	6	футбо́л	футбо́л	football, soccer	football, soccer	6	reading.tsv:9	футбол
+576	x-баскетбол	vocab-extra.tsv:426 U6	new	6	6	баскетбо́л	баскетбо́л	basketball	basketball	—	—	—
+577	x-волейбол	vocab-extra.tsv:427 U6	new	6	6	волейбо́л	волейбо́л	volleyball	volleyball	—	—	—
+578	x-теннис	vocab-extra.tsv:428 U6	new	6	6	те́ннис	те́ннис	tennis	tennis	14	speaking.tsv:27	теннис
+579	x-хоккей	vocab-extra.tsv:429 U6	new	6	6	хокке́й	хокке́й	hockey	hockey	—	—	—
+580	x-шахматы	vocab-extra.tsv:430 U6	new	6	6	ша́хматы	ша́хматы	chess	chess	11	story/unit-11.md:10	шахматы
+581	x-бейсбол	vocab-extra.tsv:431 U6	new	6	6	бейсбо́л	бейсбо́л	baseball	baseball	—	—	—
+582	x-гитара	vocab-extra.tsv:432 U6	new	6	6	гита́ра	гита́ра	guitar	guitar	—	—	—
+583	x-скрипка	vocab-extra.tsv:433 U6	new	6	6	скри́пка	скри́пка	violin	violin	—	—	—
+584	x-экскурсия	vocab-extra.tsv:434 U6	new	6	6	экску́рсия	экску́рсия	tour, excursion	tour, excursion	—	—	—
+585	x-балет	vocab-extra.tsv:435 U6	new	6	6	бале́т	бале́т	ballet	ballet	—	—	—
+586	x-опера	vocab-extra.tsv:436 U6	new	6	6	о́пера	о́пера	opera	opera	—	—	—
+587	x-комедия	vocab-extra.tsv:437 U6	new	6	6	коме́дия	коме́дия	comedy	comedy	—	—	—
+588	x-программа	vocab-extra.tsv:438 U6	new	6	6	програ́мма	програ́мма	programme	programme	29	pack:ex-u29-punctuation-0	программа
+589	x-передача	vocab-extra.tsv:439 U6	new	6	6	переда́ча	переда́ча	programme (TV or radio)	programme (TV or radio)	17	pack:ex-u17-quarter-hour-3	передача
+590	x-рассказ	vocab-extra.tsv:440 U6	new	6	6	расска́з	расска́з	short story	short story	—	—	—
+591	x-роман	vocab-extra.tsv:441 U6	new	6	6	рома́н	рома́н	novel	novel	—	—	—
+592	x-сказка	vocab-extra.tsv:442 U6	new	6	6	ска́зка	ска́зка	fairy tale	fairy tale	—	—	—
+593	x-стихи	vocab-extra.tsv:443 U6	new	6	6	стихи́	стихи́	poems, poetry	poems, verses	—	—	—
+594	x-обувь	vocab-extra.tsv:444 U6	new	6	6	о́бувь	о́бувь	footwear, shoes	footwear, shoes	9	fast-07.md:82	обувь
+595	x-сапог	vocab-extra.tsv:445 U6	new	6	6	сапо́г	сапо́г	boot	boot	—	—	—
+596	x-лыжа	vocab-extra.tsv:446 U6	new	6	6	лы́жа	лы́жа	ski	ski	—	—	—
+597	x-елка	vocab-extra.tsv:447 U6	new	6	6	ёлка	ёлка	New Year tree	New Year tree	—	—	—
+598	x-праздник	vocab-extra.tsv:448 U6	new	6	6	пра́здник	пра́здник	holiday, celebration	holiday, celebration	17	reading.tsv:20	праздник
+599	x-аппетит	vocab-extra.tsv:449 U6	new	6	6	аппети́т	аппети́т	appetite (as in Enjoy your meal!)	appetite (as in Enjoy your meal!)	—	—	—
+603	f-rus-17c9feb1	override	28	6	6	план	план	plan, scheme, map	plan, scheme, map	28	story/unit-28.md:8	планах
+605	f-rus-c9101eba	override	26	6	6	оши́бка	оши́бка	mistake, error, blunder	mistake, error, blunder	26	story/unit-26.md:5	ошибки
+606	f-rus-33686f93	redistributed	5	6	6	чёрт	чёрт	devil; damn	devil; damn	—	—	—
+607	f-rus-1d82fad7	redistributed	5	6	6	похо́жий	похо́жий	similar, resembling, alike	similar, resembling, alike	—	—	—
+608	f-rus-1b00fba7	redistributed	5	6	6	послу́шать	послу́шать	listen	listen	—	—	—
+609	f-rus-64904498	redistributed	5	6	6	чего́	чего́	of what; what (genitive)	of what; what (genitive)	—	—	—
+610	f-rus-2935f993	redistributed	5	6	6	останови́ть	останови́ть	stop, bring to stop	stop, bring to stop	20	speaking.tsv:34	остановите
+611	f-rus-3ad45fff	redistributed	5	6	6	кома́нда	кома́нда	team, crew, party	team, crew, party	—	—	—
+622	f-rus-ed26bb74	override	21	6	6	зада́ние	зада́ние	task, job, homework	task, job, homework	—	—	—
+623	f-rus-ad4e879b	override	23	6	6	экза́мен	экза́мен	examination, exam, test	examination, exam, test	—	—	—
+624	f-rus-551cda3e	override	30	6	6	статья́	статья́	article, item, clause	article, item, clause	—	—	—
+701	x-активный	vocab-extra.tsv:450 U7	new	7	7	акти́вный	акти́вный	active	active	—	—	—
+702	x-веселый	vocab-extra.tsv:451 U7	new	7	7	весёлый	весёлый	cheerful	cheerful	14	unit-14.md:49	весело
+703	x-весело	vocab-extra.tsv:452 U7	new	7	7	ве́село	ве́село	cheerfully, it is fun	cheerfully, it is fun	14	unit-14.md:49	весело
+704	x-вкусно	vocab-extra.tsv:453 U7	new	7	7	вку́сно	вку́сно	tastily, it tastes good	tastily, it tastes good	—	—	—
+705	x-вкусный	vocab-extra.tsv:454 U7	new	7	7	вку́сный	вку́сный	tasty	tasty	—	—	—
+706	x-внимательно	vocab-extra.tsv:455 U7	new	7	7	внима́тельно	внима́тельно	attentively, carefully	attentively, carefully	—	—	—
+707	x-внимательный	vocab-extra.tsv:456 U7	new	7	7	внима́тельный	внима́тельный	attentive	attentive	—	—	—
+708	x-громко	vocab-extra.tsv:457 U7	new	7	7	гро́мко	гро́мко	loudly	loudly	—	—	—
+709	x-дешево	vocab-extra.tsv:458 U7	new	7	7	дёшево	дёшево	cheaply, it is cheap	cheaply, it is cheap	—	—	—
+710	x-дешевый	vocab-extra.tsv:459 U7	new	7	7	дешёвый	дешёвый	cheap	cheap	18	unit-18.md:30	дешевый
+711	x-коричневый	vocab-extra.tsv:460 U7	new	7	7	кори́чневый	кори́чневый	brown	brown	9	fast-07.md:120	коричневый
+712	x-серый	vocab-extra.tsv:461 U7	new	7	7	се́рый	се́рый	grey	grey	9	fast-07.md:122	серый
+713	x-светлый	vocab-extra.tsv:462 U7	new	7	7	све́тлый	све́тлый	light, bright	light in colour, well lit	7	story/unit-07.md:5	светлая
+714	x-яркий	vocab-extra.tsv:463 U7	new	7	7	я́ркий	я́ркий	bright	bright	—	—	—
+715	x-цветной	vocab-extra.tsv:464 U7	new	7	7	цветно́й	цветно́й	coloured, colour	coloured (adjective)	9	fast-07.md:217	цветная
+716	x-круглый	vocab-extra.tsv:465 U7	new	7	7	кру́глый	кру́глый	round	round	—	—	—
+717	x-твердый	vocab-extra.tsv:467 U7	new	7	7	твёрдый	твёрдый	hard, firm	hard to the touch, firm	30	unit-30.md:22	твердый
+718	x-глубокий	vocab-extra.tsv:468 U7	new	7	7	глубо́кий	глубо́кий	deep	deep	—	—	—
+719	x-широкий	vocab-extra.tsv:469 U7	new	7	7	широ́кий	широ́кий	wide	wide	—	—	—
+720	x-узкий	vocab-extra.tsv:470 U7	new	7	7	у́зкий	у́зкий	narrow	narrow	9	fast-07.md:245	уже
+721	x-левый	vocab-extra.tsv:471 U7	new	7	7	ле́вый	ле́вый	left	left	—	—	—
+722	x-слева	vocab-extra.tsv:472 U7	new	7	7	сле́ва	сле́ва	on the left	on the left	—	—	—
+723	x-справа	vocab-extra.tsv:473 U7	new	7	7	спра́ва	спра́ва	on the right	on the right	—	—	—
+724	x-смелый	vocab-extra.tsv:474 U7	new	7	7	сме́лый	сме́лый	brave	brave	—	—	—
+725	x-талантливый	vocab-extra.tsv:475 U7	new	7	7	тала́нтливый	тала́нтливый	talented	talented	—	—	—
+726	x-симпатичный	vocab-extra.tsv:476 U7	new	7	7	симпати́чный	симпати́чный	nice, likeable	nice, likeable	—	—	—
+727	x-модный	vocab-extra.tsv:477 U7	new	7	7	мо́дный	мо́дный	fashionable	fashionable	—	—	—
+728	x-популярный	vocab-extra.tsv:478 U7	new	7	7	популя́рный	популя́рный	popular	popular	—	—	—
+729	x-современный	vocab-extra.tsv:479 U7	new	7	7	совреме́нный	совреме́нный	modern	modern	—	—	—
+730	x-разный	vocab-extra.tsv:480 U7	new	7	7	ра́зный	ра́зный	different, various	different, various	9	fast-07.md:409	разные
+731	x-одинаковый	vocab-extra.tsv:481 U7	new	7	7	одина́ковый	одина́ковый	the same, identical	the same, identical	—	—	—
+732	x-обыкновенный	vocab-extra.tsv:482 U7	new	7	7	обыкнове́нный	обыкнове́нный	ordinary	ordinary	—	—	—
+733	x-удобный	vocab-extra.tsv:483 U7	new	7	7	удо́бный	удо́бный	comfortable, convenient	comfortable, convenient	16	fast-10.md:21	удобные
+734	x-полезный	vocab-extra.tsv:484 U7	new	7	7	поле́зный	поле́зный	useful	useful	—	—	—
+735	x-смешной	vocab-extra.tsv:485 U7	new	7	7	смешно́й	смешно́й	funny	funny	—	—	—
+736	x-грустный	vocab-extra.tsv:486 U7	new	7	7	гру́стный	гру́стный	sad	sad	—	—	—
+737	x-редко	vocab-extra.tsv:488 U7	new	7	7	ре́дко	ре́дко	rarely	rarely	—	—	—
+738	x-например	vocab-extra.tsv:489 U7	new	7	7	наприме́р	наприме́р	for example	for example	30	unit-30.md:57	напр
+739	x-испанский	vocab-extra.tsv:490 U7	new	7	7	испа́нский	испа́нский	Spanish	Spanish	—	—	—
+740	x-китайский	vocab-extra.tsv:491 U7	new	7	7	кита́йский	кита́йский	Chinese	Chinese	—	—	—
+741	x-немецкий	vocab-extra.tsv:492 U7	new	7	7	неме́цкий	неме́цкий	German	German	—	—	—
+742	x-французский	vocab-extra.tsv:493 U7	new	7	7	францу́зский	францу́зский	French	French	—	—	—
+743	x-московский	vocab-extra.tsv:494 U7	new	7	7	моско́вский	моско́вский	Moscow (adjective)	Moscow (adjective)	20	fast-09.md:446	московского
+744	x-российский	vocab-extra.tsv:495 U7	new	7	7	росси́йский	росси́йский	Russian (of Russia)	Russian (of Russia)	7	fast-05.md:79	российский
+745	x-городской	vocab-extra.tsv:497 U7	new	7	7	городско́й	городско́й	city, urban	urban, of a city	—	—	—
+746	x-женский	vocab-extra.tsv:498 U7	new	7	7	же́нский	же́нский	women's, female	women's, female	16	fast-10.md:8	женский
+747	x-мужской	vocab-extra.tsv:499 U7	new	7	7	мужско́й	мужско́й	men's, male	men's, male	16	fast-10.md:8	мужской
+748	x-книжный	vocab-extra.tsv:500 U7	new	7	7	кни́жный	кни́жный	book (adjective), as in book shop	book (adjective), as in book shop	—	—	—
+749	x-энергичный	vocab-extra.tsv:501 U7	new	7	7	энерги́чный	энерги́чный	energetic	energetic	—	—	—
+750	x-опытный	vocab-extra.tsv:502 U7	new	7	7	о́пытный	о́пытный	experienced	experienced	—	—	—
+751	x-дружный	vocab-extra.tsv:503 U7	new	7	7	дру́жный	дру́жный	close, friendly	close, friendly	—	—	—
+752	x-самостоятельно	vocab-extra.tsv:504 U7	new	7	7	самостоя́тельно	самостоя́тельно	on your own, independently	on your own, independently	—	—	—
+753	x-соседний	vocab-extra.tsv:505 U7	new	7	7	сосе́дний	сосе́дний	neighbouring, next-door	neighbouring, next-door	—	—	—
+754	x-продавец	vocab-extra.tsv:506 U8	new	7	7	продаве́ц	продаве́ц	shop assistant	shop assistant	7	fast-05.md:141	продавец
+755	x-наука	vocab-extra.tsv:625 U16	new	7	7	нау́ка	нау́ка	science	science	7	fast-05.md:63	наука
+756	x-архитектор	vocab-extra.tsv:640 U16	new	7	7	архите́ктор	архите́ктор	architect	architect	7	fast-05.md:148	архитектор
+757	x-профессор	vocab-extra.tsv:643 U16	new	7	7	профе́ссор	профе́ссор	professor	professor	7	fast-05.md:150	профессор
+758	x-научный	vocab-extra.tsv:676 U16	new	7	7	нау́чный	нау́чный	scientific	scientific	7	fast-05.md:36	научный
+759	x-экономический	vocab-extra.tsv:678 U16	new	7	7	экономи́ческий	экономи́ческий	economic	economic	7	fast-05.md:34	экономический
+760	x-государственный	vocab-extra.tsv:684 U16	new	7	7	госуда́рственный	госуда́рственный	state (adjective)	state (adjective)	7	fast-05.md:76	государственный
+761	x-профессия	vocab-extra.tsv:690 U16	new	7	7	профе́ссия	профе́ссия	profession	profession	7	fast-05.md:158	профессию
+762	x-летний	vocab-extra.tsv:706 U17	new	7	7	ле́тний	ле́тний	summer (adjective)	summer (adjective)	7	unit-07.md:25	летний
+763	x-зимний	vocab-extra.tsv:708 U17	new	7	7	зи́мний	зи́мний	winter (adjective)	winter (adjective)	7	unit-07.md:25	зимний
+764	x-уютный	vocab-extra.tsv:740 U7	new	7	7	ую́тный	ую́тный	cosy	cosy	7	reading.tsv:10	уютная
+774	f-rus-ed5d9c99	override	21	7	7	поэ́тому	поэ́тому	so, therefore, that is why	so, therefore, that is why	20	reading.tsv:23	поэтому
+780	f-rus-002a8d95	override	18	7	7	высо́кий	высо́кий	high, tall	high, tall	16	speaking.tsv:29	высокий
+783	f-rus-ffdb8a77	redistributed	6	7	7	шанс	шанс	chance	chance	—	—	—
+784	f-rus-040416f5	redistributed	6	7	7	пе́сня	пе́сня	song	song	—	—	—
+786	f-rus-5eebede4	redistributed	6	7	7	беспоко́иться	беспоко́иться	worry, be concerned	worry, be concerned	—	—	—
+787	f-rus-7f7f859c	redistributed	6	7	7	смысл	смысл	sense, meaning	sense, meaning	—	—	—
+788	f-rus-d056b3d0	redistributed	6	7	7	заста́вить	заста́вить	force, make	force, make	—	—	—
+789	f-rus-1c8d2f03	redistributed	6	7	7	заплати́ть	заплати́ть	pay (complete the payment)	pay (complete the payment)	9	speaking.tsv:9	заплатить
+790	f-rus-021a33a4	redistributed	6	7	7	кровь	кровь	blood	blood	—	—	—
+792	f-rus-4e9aa7e7	redistributed	6	7	7	кро́ме	кро́ме	except, besides	except, besides	—	—	—
+800	f-rus-06bd77eb	override	23	7	7	опя́ть	опя́ть	again	again	23	story/unit-23.md:11	опять
+807	f-rus-e03de880	override	22	7	7	несча́стный	несча́стный	unhappy, unfortunate	unhappy, unfortunate	—	—	—
+810	f-rus-ca826c60	override	23	7	7	осо́бенно	осо́бенно	especially, particularly	especially, particularly	—	—	—
+811	f-rus-29d559c5	override	24	7	7	злой	злой	wicked, malicious, vicious	wicked, malicious, vicious	—	—	—
+813	f-rus-e6c577a4	override	25	7	7	родно́й	родно́й	native, home, dear	native, home, dear	—	—	—
+814	f-rus-7f48e103	override	29	7	7	приме́р	приме́р	example, instance	example, instance	—	—	—
+816	f-rus-a5d0e650	override	30	7	7	тёмный	тёмный	dark, obscure, shady	dark, obscure, shady	16	speaking.tsv:29	темные
+847	x-этаж	override	16	8	8	эта́ж	эта́ж	floor, storey	floor, storey	8	speaking.tsv:8	этаже
+848	x-размер	vocab-extra.tsv:507 U8	new	8	8	разме́р	разме́р	size	size	—	—	—
+849	x-транспорт	vocab-extra.tsv:508 U8	new	8	8	тра́нспорт	тра́нспорт	transport	transport	20	fast-09.md:1	транспорт
+850	x-плюс	vocab-extra.tsv:509 U8	new	8	8	плюс	плюс	plus	plus	—	—	—
+851	x-минус	vocab-extra.tsv:510 U8	new	8	8	ми́нус	ми́нус	minus	minus	14	reading.tsv:17	минус
+852	x-раньше	vocab-extra.tsv:536 U11	new	8	7	ра́ньше	ра́ньше	before, earlier	before, earlier	7	speaking.tsv:7	раньше
+857	f-rus-def9cccb	override	28	8	8	но́вость	но́вость	news item; piece of news	news item; piece of news	28	story/unit-28.md:6	новости
+858	f-rus-395a97a6	redistributed	7	8	8	сон	сон	dream, sleep	dream, sleep	—	—	—
+859	f-rus-68744753	redistributed	7	8	8	сто́лько	сто́лько	so much, so many	so much, so many	—	—	—
+860	f-rus-6eb0dfde	redistributed	7	8	8	прекрати́ть	прекрати́ть	stop, cease, discontinue	stop, cease, discontinue	—	—	—
+861	f-rus-71606e0b	redistributed	7	8	8	компа́ния	компа́ния	company	company	—	—	—
+862	f-rus-524d0e87	redistributed	7	8	8	сове́т	сове́т	advice; council	advice; council	—	—	—
+863	f-rus-61771208	redistributed	7	8	8	вы́брать	вы́брать	choose, select, pick out	choose, select, pick out	—	—	—
+864	f-rus-500e3b51	redistributed	7	8	8	де́рево	де́рево	tree, wood	tree, wood	—	—	—
+865	f-rus-c20aacc2	redistributed	7	8	8	дово́льно	дово́льно	quite, rather, pretty	quite, rather, pretty	—	—	—
+866	f-rus-dc92e679	redistributed	7	8	8	отли́чно	отли́чно	great; very well	great; very well	—	—	—
+873	f-rus-3f17e80f	override	10	8	8	цвето́к	цвето́к	flower, blossom	flower, blossom	8	reading.tsv:11	цветы
+879	f-rus-82859393	override	21	8	8	продава́ть	продава́ть	sell (imperfective)	sell (imperfective)	—	—	—
+993	x-километр	vocab-extra.tsv:511 U9	new	9	9	киломе́тр	киломе́тр	kilometre	kilometre	20	fast-09.md:357	километров
+994	x-сантиметр	vocab-extra.tsv:513 U9	new	9	9	сантиме́тр	сантиме́тр	centimetre	centimetre	—	—	—
+995	x-грамм	vocab-extra.tsv:514 U9	new	9	9	грамм	грамм	gram	gram	9	fast-07.md:280	грамм
+996	x-процент	vocab-extra.tsv:515 U9	new	9	9	проце́нт	проце́нт	percent	percent	—	—	—
+997	x-цифра	vocab-extra.tsv:516 U9	new	9	9	ци́фра	ци́фра	figure, digit	figure, digit	—	—	—
+998	x-век	vocab-extra.tsv:517 U9	new	9	9	век	век	century	century	23	unit-23.md:52	веке
+999	x-полтора	vocab-extra.tsv:518 U9	new	9	9	полтора́	полтора́	one and a half	one and a half	22	unit-22.md:50	полторы
+1000	x-полчаса	vocab-extra.tsv:519 U9	new	9	9	по́лчаса	по́лчаса	half an hour	half an hour	—	—	—
+1001	x-дата	vocab-extra.tsv:520 U9	new	9	9	да́та	да́та	date	calendar date	—	—	—
+1002	x-мешать	vocab-extra.tsv:541 U12	new	9	9	меша́ть	меша́ть	to disturb, get in the way	to disturb, get in the way	9	fast-07.md:486	мешаете
+1003	x-кило	vocab-extra.tsv:741 U9	new	9	9	кило́	кило́	kilo	kilo	9	fast-07.md:157	кило
+1013	f-rus-ce142495	redistributed	8	9	9	хвата́ть	хвата́ть	be enough; grab	be enough; grab	—	—	—
+1014	f-rus-4a571428	redistributed	8	9	9	со́бственный	со́бственный	own	own	—	—	—
+1015	f-rus-6628d707	redistributed	8	9	9	по́здно	по́здно	it is late, late	it is late, late	—	—	—
+1016	f-rus-d62649aa	redistributed	8	9	9	ско́рый	ско́рый	quick, imminent	quick, imminent	14	story/unit-14.md:7	скоро
+1017	f-rus-8f6802ff	redistributed	8	9	9	снять	снять	take off, rent	take off, rent	—	—	—
+1018	f-rus-821ceec6	redistributed	8	9	9	стра́нный	стра́нный	strange, odd	strange, odd	—	—	—
+1019	f-rus-326862ed	redistributed	8	9	9	ми́лый	ми́лый	sweet, dear	sweet, dear	—	—	—
+1020	f-rus-327f4584	redistributed	8	9	9	во́лос	во́лос	a hair, strand of hair	a hair, strand of hair	16	speaking.tsv:29	волосы
+1021	f-rus-85592c56	redistributed	8	9	9	фотогра́фия	фотогра́фия	photography, photograph, photo	photography, photograph, photo	—	—	—
+1022	f-rus-c806eca3	redistributed	8	9	9	хоть	хоть	at least; even; though	at least; even; though	—	—	—
+1041	f-rus-68b4d7be	override	24	9	9	тра́тить	тра́тить	spend, expend, waste	spend, expend, waste	—	—	—
+1053	p-ex-u24-concord-0	override	24	10	10	никто́	никто́	nobody	nobody	24	unit-24.md:3	никто
+1055	x-ноутбук	vocab-extra.tsv:742 U10	new	10	10	ноутбу́к	ноутбу́к	laptop	laptop	10	reading.tsv:13	ноутбук
+1056	x-принтер	vocab-extra.tsv:743 U10	new	10	10	при́нтер	при́нтер	printer	printer	10	story/unit-10.md:7	принтер
+1063	f-rus-a4494036	redistributed	9	10	10	согласи́ться	согласи́ться	to agree (to), to consent	to agree (to), to consent	—	—	—
+1064	f-rus-04df5844	redistributed	9	10	10	легко́	легко́	easy, easily, lightly	easy, easily, lightly	19	speaking.tsv:32	легко
+1065	f-rus-b18a4797	redistributed	9	10	10	укра́сть	укра́сть	steal	steal	—	—	—
+1066	f-rus-bfb3d603	redistributed	9	10	10	ожида́ть	ожида́ть	expect, anticipate, await	expect, anticipate, await	—	—	—
+1067	f-rus-68cb51e1	redistributed	9	10	10	съесть	съесть	eat, eat up	eat, eat up	—	—	—
+1068	f-rus-cb86d406	redistributed	9	10	10	боль	боль	pain, pang, stab	pain, pang, stab	—	—	—
+1069	f-rus-6cd3abf6	redistributed	9	10	10	сообще́ние	сообще́ние	message	message	—	—	—
+1070	f-rus-c1a87f0f	redistributed	9	10	10	опозда́ть	опозда́ть	be late, be overdue	be late, be overdue	—	—	—
+1071	f-rus-c21cea16	redistributed	9	10	10	я́сно	я́сно	clearly, evidently, clear	clearly, evidently, clear	—	—	—
+1072	f-rus-1a450737	redistributed	9	10	10	пре́жде	пре́жде	before, first, formerly	before, first, formerly	—	—	—
+1073	f-rus-41fe8549	redistributed	9	10	10	жени́ться	жени́ться	marry (of a man)	marry (of a man)	—	—	—
+1074	f-rus-e5cbe0fd	redistributed	9	10	10	кора́бль	кора́бль	ship, vessel, liner	ship, vessel, liner	—	—	—
+1092	x-встречаться	vocab-extra.tsv:521 U11	new	11	11	встреча́ться	встреча́ться	to meet (each other)	to meet (each other)	—	—	—
+1093	x-знакомиться	vocab-extra.tsv:522 U11	new	11	11	знако́миться	знако́миться	to get acquainted	to get acquainted	—	—	—
+1094	x-кончаться	vocab-extra.tsv:523 U11	new	11	11	конча́ться	конча́ться	to end	to end	—	—	—
+1095	x-открываться	vocab-extra.tsv:524 U11	new	11	11	открыва́ться	открыва́ться	to open (itself)	to open (itself)	12	speaking.tsv:24	открывается
+1096	x-продолжаться	vocab-extra.tsv:525 U11	new	11	11	продолжа́ться	продолжа́ться	to continue, go on	to continue, go on	—	—	—
+1097	x-появляться	vocab-extra.tsv:526 U11	new	11	11	появля́ться	появля́ться	to appear	to appear, come into view (imperfective)	—	—	—
+1098	x-одеваться	vocab-extra.tsv:527 U11	new	11	11	одева́ться	одева́ться	to get dressed	to get dressed	11	unit-11.md:75	одеваться
+1099	x-случаться	vocab-extra.tsv:528 U11	new	11	11	случа́ться	случа́ться	to happen	to happen (imperfective)	—	—	—
+1100	x-заканчивать	vocab-extra.tsv:529 U11	new	11	11	зака́нчивать	зака́нчивать	to finish	to finish	14	speaking.tsv:26	заканчиваете
+1101	x-вспоминать	vocab-extra.tsv:530 U11	new	11	11	вспомина́ть	вспомина́ть	to remember, recall	to remember, recall	—	—	—
+1102	x-запоминать	vocab-extra.tsv:531 U11	new	11	11	запомина́ть	запомина́ть	to memorize	to memorize	—	—	—
+1103	x-замечать	vocab-extra.tsv:532 U11	new	11	11	замеча́ть	замеча́ть	to notice	to notice (imperfective)	—	—	—
+1104	x-молчать	vocab-extra.tsv:533 U11	new	11	11	молча́ть	молча́ть	to be silent	to be silent	—	—	—
+1105	x-шуметь	vocab-extra.tsv:534 U11	new	11	11	шуме́ть	шуме́ть	to be noisy	to be noisy	—	—	—
+1106	x-вчерашний	vocab-extra.tsv:535 U11	new	11	11	вчера́шний	вчера́шний	yesterday's	yesterday's	—	—	—
+1107	x-отдых	vocab-extra.tsv:537 U11	new	11	11	о́тдых	о́тдых	rest, holiday	rest, holiday	20	fast-09.md:42	отдыха
+1108	x-каникулы	vocab-extra.tsv:538 U11	new	11	11	кани́кулы	кани́кулы	school or university holidays	school or university holidays	23	story/unit-23.md:11	каникул
+1111	f-rus-448e4865	override	21	11	11	чу́вствовать	чу́вствовать	feel, have a sensation, sense	feel, have a sensation, sense	15	speaking.tsv:31	чувствуете
+1116	f-rus-8e439d20	redistributed	10	11	11	предста́вить	предста́вить	imagine, present	imagine, present	—	—	—
+1117	f-rus-94fbd9a9	redistributed	10	11	11	мысль	мысль	thought, idea	thought, idea	—	—	—
+1118	f-rus-afd0e181	redistributed	10	11	11	пона́добиться	пона́добиться	to be needed	to be needed	—	—	—
+1119	f-rus-e13bdf67	redistributed	10	11	11	вы́звать	вы́звать	to call, to send for	to call, to send for	—	—	—
+1120	f-rus-9a25ad28	redistributed	10	11	11	врать	врать	lie, tell lies	lie, tell lies	—	—	—
+1121	f-rus-1d387e55	redistributed	10	11	11	цель	цель	aim, goal, object	aim, goal, object	—	—	—
+1122	f-rus-5729980b	redistributed	10	11	11	ужа́сный	ужа́сный	terrible, horrible	terrible, horrible	—	—	—
+1123	f-rus-eeaf703e	redistributed	10	11	11	уби́йство	уби́йство	murder, assassination	murder, assassination	—	—	—
+1124	f-rus-28bbeae3	redistributed	10	11	11	победи́ть	победи́ть	win, triumph, prevail	win, triumph, prevail	—	—	—
+1125	f-rus-85050925	redistributed	10	11	11	попыта́ться	попыта́ться	try (perfective)	try (perfective)	—	—	—
+1126	f-rus-28e828ff	redistributed	10	11	11	подру́га	подру́га	friend (female), girlfriend	friend (female), girlfriend	—	—	—
+1131	f-rus-79264b2f	override	21	11	11	шути́ть	шути́ть	joke, jest, make fun	joke, jest, make fun	21	story/unit-21.md:8	шучу
+1132	f-rus-47452451	override	21	11	11	забыва́ть	забыва́ть	forget	forget	21	story/unit-21.md:7	забывает
+1133	f-rus-7e5b0ce9	override	21	11	11	расти́	расти́	increase, grow, rise	increase, grow, rise	—	—	—
+1136	f-rus-b567fda2	override	28	11	11	неда́вно	неда́вно	recently	recently	—	—	—
+1137	f-rus-fb98bdee	override	30	11	11	находи́ть	находи́ть	to find, to come across	to find, to come across	—	—	—
+1146	x-дарить	vocab-extra.tsv:539 U12	new	12	12	дари́ть	дари́ть	to give (as a present)	to give (as a present)	—	—	—
+1147	x-советовать	vocab-extra.tsv:540 U12	new	12	12	сове́товать	сове́товать	to advise	to advise	—	—	—
+1148	x-посылать	vocab-extra.tsv:542 U12	new	12	12	посыла́ть	посыла́ть	to send	to send (imperfective)	—	—	—
+1149	x-приглашать	vocab-extra.tsv:543 U12	new	12	12	приглаша́ть	приглаша́ть	to invite	to invite (imperfective)	—	—	—
+1150	x-объяснять	vocab-extra.tsv:544 U12	new	12	12	объясня́ть	объясня́ть	to explain	to explain (imperfective)	—	—	—
+1151	x-сообщать	vocab-extra.tsv:545 U12	new	12	12	сообща́ть	сообща́ть	to inform, report	to inform, report (imperfective)	—	—	—
+1152	x-передавать	vocab-extra.tsv:546 U12	new	12	12	передава́ть	передава́ть	to pass on	to pass on	—	—	—
+1153	x-поздравить	vocab-extra.tsv:547 U12	new	12	12	поздра́вить	поздра́вить	to congratulate (perfective)	to congratulate (perfective)	13	fast-08.md:304	поздравят
+1154	x-пожелать	vocab-extra.tsv:548 U12	new	12	12	пожела́ть	пожела́ть	to wish (perfective)	to wish (perfective)	—	—	—
+1155	x-поблагодарить	vocab-extra.tsv:549 U12	new	12	12	поблагодари́ть	поблагодари́ть	to thank (perfective)	to thank (perfective)	—	—	—
+1156	x-посоветовать	vocab-extra.tsv:550 U12	new	12	12	посове́товать	посове́товать	to advise (perfective)	to advise (perfective)	18	reading.tsv:21	посоветовала
+1157	x-пообещать	vocab-extra.tsv:551 U12	new	12	12	пообеща́ть	пообеща́ть	to promise (perfective)	to promise (perfective)	—	—	—
+1158	x-помешать	vocab-extra.tsv:552 U12	new	12	12	помеша́ть	помеша́ть	to disturb (perfective)	to disturb (perfective)	—	—	—
+1159	x-будущий	vocab-extra.tsv:553 U12	new	12	12	бу́дущий	бу́дущий	future, next	future, next	13	fast-08.md:225	будущее
+1160	x-уважаемый	vocab-extra.tsv:554 U12	new	12	12	уважа́емый	уважа́емый	dear, respected (in letters)	dear, respected (in letters)	26	unit-26.md:64	уважаемый
+1161	x-объявление	vocab-extra.tsv:555 U12	new	12	12	объявле́ние	объявле́ние	announcement, advert	announcement, advert	—	—	—
+1162	x-сочинение	vocab-extra.tsv:744 U12	new	12	12	сочине́ние	сочине́ние	essay, composition	essay, composition	12	story/unit-12.md:7	сочинение
+1167	f-rus-62d9e0db	override	30	12	12	обеща́ть	обеща́ть	promise	promise	30	story/unit-30.md:8	обещал
+1168	f-rus-20f4979b	redistributed	11	12	12	смея́ться	смея́ться	to laugh, to laugh at, to mock	to laugh, to laugh at, to mock	—	—	—
+1169	f-rus-04deae13	redistributed	11	12	12	бога́тый	бога́тый	rich; wealthy	rich; wealthy	—	—	—
+1170	f-rus-9dff5a0a	redistributed	11	12	12	отказа́ться	отказа́ться	refuse, decline, repudiate	refuse, decline, repudiate	—	—	—
+1171	f-rus-e9fb2924	redistributed	11	12	12	упа́сть	упа́сть	to fall, drop, to sink	to fall, drop, to sink	—	—	—
+1172	f-rus-eb2530fe	redistributed	11	12	12	речь	речь	speech; language	speech; language	—	—	—
+1173	f-rus-6ad96a91	redistributed	11	12	12	наско́лько	наско́лько	how much; to what extent	how much; to what extent	—	—	—
+1174	f-rus-faefe5fd	redistributed	11	12	12	гора́	гора́	mountain, hill	mountain, hill	—	—	—
+1175	f-rus-cdd1e5f8	redistributed	11	12	12	мне́ние	мне́ние	opinion	opinion	—	—	—
+1176	f-rus-1da858d1	redistributed	11	12	12	да́льше	да́льше	farther, further, then	farther, further, then	—	—	—
+1177	f-rus-ccdec275	redistributed	11	12	12	добра́ться	добра́ться	reach	reach	—	—	—
+1178	f-rus-cd745218	redistributed	11	12	12	чуть	чуть	nearly, a little	nearly, a little	—	—	—
+1179	f-rus-9ed32f4f	redistributed	11	12	12	состоя́ние	состоя́ние	condition, state, fortune	condition, state, fortune	—	—	—
+1181	f-rus-1a085659	override	23	12	12	пока́зывать	пока́зывать	show, display, point	show, display, point	—	—	—
+1183	f-rus-dd5f3fcb	override	25	12	12	благодари́ть	благодари́ть	thank	thank	25	unit-25.md:74	благодарю
+1184	f-rus-75b4bd22	override	29	12	12	задава́ть	задава́ть	to set, assign, to ask	to set, assign, to ask	—	—	—
+1185	f-rus-fe777a97	override	29	12	12	уважа́ть	уважа́ть	respect, esteem, have respect	respect, esteem, have respect	—	—	—
+1218	x-выучить	vocab-extra.tsv:556 U13	new	13	13	вы́учить	вы́учить	to learn (by heart) (perfective)	to learn (by heart) (perfective)	—	—	—
+1219	x-запомнить	vocab-extra.tsv:557 U13	new	13	13	запо́мнить	запо́мнить	to memorize (perfective)	to memorize (perfective)	—	—	—
+1220	x-изучить	vocab-extra.tsv:558 U13	new	13	13	изучи́ть	изучи́ть	to study (fully) (perfective)	to study (fully) (perfective)	—	—	—
+1221	x-позавтракать	vocab-extra.tsv:559 U13	new	13	13	поза́втракать	поза́втракать	to have breakfast (perfective)	to have breakfast (perfective)	—	—	—
+1222	x-пообедать	vocab-extra.tsv:560 U13	new	13	13	пообе́дать	пообе́дать	to have lunch (perfective)	to have lunch (perfective)	29	pack:ex-u29-bookish-note-0	пообедав
+1223	x-поужинать	vocab-extra.tsv:561 U13	new	13	13	поу́жинать	поу́жинать	to have dinner (perfective)	to have dinner (perfective)	—	—	—
+1224	x-рассказать	vocab-extra.tsv:562 U13	new	13	13	рассказа́ть	рассказа́ть	to tell (perfective)	to tell (perfective)	21	pack:ex-u21-svoy-0	рассказал
+1225	x-нарисовать	vocab-extra.tsv:563 U13	new	13	13	нарисова́ть	нарисова́ть	to draw (perfective)	to draw (perfective)	—	—	—
+1226	x-повторить	vocab-extra.tsv:564 U13	new	13	4	повтори́ть	повтори́ть	to repeat (perfective)	to repeat (perfective)	4	speaking.tsv:15	повторите
+1227	x-вернуться	vocab-extra.tsv:565 U13	new	13	13	верну́ться	верну́ться	to come back (perfective)	to come back (perfective)	14	story/unit-14.md:6	вернусь
+1228	x-встретиться	vocab-extra.tsv:566 U13	new	13	13	встре́титься	встре́титься	to meet (perfective)	to meet each other (perfective)	17	speaking.tsv:14	встретимся
+1229	x-выключить	vocab-extra.tsv:567 U13	new	13	13	вы́ключить	вы́ключить	to switch off (perfective)	to switch off (perfective)	—	—	—
+1230	x-вымыть	vocab-extra.tsv:568 U13	new	13	13	вы́мыть	вы́мыть	to wash (perfective)	to wash (perfective)	—	—	—
+1231	x-одеться	vocab-extra.tsv:569 U13	new	13	13	оде́ться	оде́ться	to get dressed (perfective)	to get dressed (perfective)	13	unit-13.md:13	оделся
+1232	x-кончиться	vocab-extra.tsv:570 U13	new	13	13	ко́нчиться	ко́нчиться	to end (perfective)	to end (perfective)	—	—	—
+1233	x-открыться	vocab-extra.tsv:571 U13	new	13	13	откры́ться	откры́ться	to open (perfective)	to open by itself (perfective)	—	—	—
+1234	x-полюбить	vocab-extra.tsv:572 U13	new	13	13	полюби́ть	полюби́ть	to fall in love with (perfective)	to fall in love with (perfective)	—	—	—
+1235	x-пошутить	vocab-extra.tsv:573 U13	new	13	13	пошути́ть	пошути́ть	to make a joke (perfective)	to make a joke (perfective)	—	—	—
+1236	x-улыбнуться	vocab-extra.tsv:574 U13	new	13	13	улыбну́ться	улыбну́ться	to smile (perfective)	to smile (perfective)	—	—	—
+1237	x-побывать	vocab-extra.tsv:575 U13	new	13	13	побыва́ть	побыва́ть	to visit, spend time in (perfective)	to visit, spend time in (perfective)	—	—	—
+1238	x-собрать	vocab-extra.tsv:576 U13	new	13	13	собра́ть	собра́ть	to collect, gather (perfective)	to collect, gather (perfective)	—	—	—
+1239	x-осмотреть	vocab-extra.tsv:577 U13	new	13	13	осмотре́ть	осмотре́ть	to look round, examine (perfective)	to look round, examine (perfective)	—	—	—
+1240	x-окончить	vocab-extra.tsv:578 U13	new	13	13	око́нчить	око́нчить	to finish, graduate from (perfective)	to finish, graduate from (perfective)	—	—	—
+1241	x-организовать	vocab-extra.tsv:579 U13	new	13	13	организова́ть	организова́ть	to organize (perfective)	to organize (can be perfective or imperfective)	—	—	—
+1242	x-выступить	vocab-extra.tsv:580 U13	new	13	13	вы́ступить	вы́ступить	to perform, speak in public (perfective)	to perform, speak in public (perfective)	—	—	—
+1243	x-спеть	vocab-extra.tsv:581 U13	new	13	13	спеть	спеть	to sing (perfective)	to sing (perfective)	—	—	—
+1244	x-поставить	vocab-extra.tsv:582 U13	new	13	13	поста́вить	поста́вить	to put (standing) (perfective)	to put (standing) (perfective)	—	—	—
+1245	x-температура	vocab-extra.tsv:595 U14	new	13	13	температу́ра	температу́ра	temperature	temperature	13	fast-08.md:129	температуры
+1246	x-дружба	vocab-extra.tsv:669 U16	new	13	13	дру́жба	дру́жба	friendship	friendship	13	fast-08.md:226	дружбу
+1254	f-rus-8c844509	override	26	13	13	кто́-то	кто́-то	somebody	somebody	26	unit-26.md:3	кто-то
+1274	f-rus-b42d3d90	override	22	13	13	пригласи́ть	пригласи́ть	invite, ask, call	invite, ask, call	22	story/unit-22.md:9	пригласила
+1276	f-rus-859047e4	redistributed	12	13	13	спра́виться	спра́виться	cope, do, get along	cope, do, get along	—	—	—
+1277	f-rus-5b46afc1	redistributed	12	13	13	по-мо́ему	по-мо́ему	in my opinion	in my opinion	—	—	—
+1278	f-rus-5aa91b45	redistributed	12	13	12	встава́ть	встава́ть	get up, rise, be up	get up, rise, be up	12	speaking.tsv:24	встаете
+1279	f-rus-018b9ac4	redistributed	12	13	13	ого́нь	ого́нь	fire, light	fire, light	—	—	—
+1280	f-rus-423ea248	redistributed	12	13	13	цвет	цвет	color, colour	color, colour	—	—	—
+1281	f-rus-a7ad6a74	redistributed	12	13	13	не́бо	не́бо	sky, heaven	sky, heaven	—	—	—
+1282	f-rus-05d49d50	redistributed	12	13	13	существова́ть	существова́ть	exist, be	exist, be	—	—	—
+1283	f-rus-d5c8b165	redistributed	12	13	13	ору́жие	ору́жие	weapon, gun, firearm	weapon, gun, firearm	—	—	—
+1284	f-rus-1e3cd59f	redistributed	12	13	13	адвока́т	адвока́т	lawyer; defense attorney	lawyer; defense attorney	—	—	—
+1285	f-rus-7b77a405	redistributed	12	13	13	ме́ра	ме́ра	measure, step	measure, step	—	—	—
+1286	f-rus-5566dc21	redistributed	12	13	13	доста́ть	доста́ть	get, reach, fetch	get, reach, fetch	—	—	—
+1287	f-rus-1362bd0b	redistributed	12	13	13	горди́ться	горди́ться	be proud, take pride	be proud, take pride	—	—	—
+1288	f-rus-013ea3cc	redistributed	12	13	13	па́лец	па́лец	finger, toe	finger, toe	—	—	—
+1289	f-rus-23c31fe0	redistributed	12	13	13	зако́н	зако́н	law, act, statute	law, act, statute	—	—	—
+1293	f-rus-43fe839d	override	30	13	13	посла́ть	посла́ть	send, dispatch	send, dispatch	30	story/unit-30.md:27	пошли
+1295	f-rus-723833d6	override	27	13	13	пригото́вить	пригото́вить	prepare, make ready, train	prepare, make ready, train	27	unit-27.md:35	приготовить
+1308	f-rus-b9c846e7	override	26	13	13	продо́лжить	продо́лжить	continue (perfective)	continue (perfective)	—	—	—
+1309	f-rus-f630531e	override	26	13	13	перевести́	перевести́	translate; transfer	translate; transfer	—	—	—
+1311	f-rus-683d5a19	override	28	13	13	сыгра́ть	сыгра́ть	play, act, perform	play, act, perform	—	—	—
+1323	x-жарко	vocab-extra.tsv:583 U14	new	14	14	жа́рко	жа́рко	it is hot	it is hot	14	story/unit-14.md:19	жарко
+1324	x-грустно	vocab-extra.tsv:584 U14	new	14	14	гру́стно	гру́стно	it is sad	it is sad	—	—	—
+1325	x-жалко	vocab-extra.tsv:585 U14	new	14	14	жа́лко	жа́лко	it is a pity (everyday)	it is a pity (everyday)	—	—	—
+1326	x-возможно	vocab-extra.tsv:586 U14	new	14	14	возмо́жно	возмо́жно	possibly, it is possible	possibly, it is possible	—	—	—
+1327	x-невозможно	vocab-extra.tsv:587 U14	new	14	14	невозмо́жно	невозмо́жно	impossible	impossible	—	—	—
+1328	x-зачем	vocab-extra.tsv:588 U14	new	14	14	зачем	заче́м	what for	what for	—	—	—
+1329	x-никуда	vocab-extra.tsv:589 U14	new	14	14	никуда́	никуда́	nowhere (to)	nowhere (to)	24	unit-24.md:52	никуда
+1330	x-нигде	vocab-extra.tsv:590 U14	new	14	14	нигде́	нигде́	nowhere	nowhere	24	unit-24.md:51	нигде
+1331	x-везде	vocab-extra.tsv:591 U14	new	14	14	везде́	везде́	everywhere	everywhere	—	—	—
+1332	x-правда	vocab-extra.tsv:592 U14	new	14	14	пра́вда	пра́вда	truth	truth	24	story/unit-24.md:9	правда
+1333	x-несчастье	vocab-extra.tsv:593 U14	new	14	14	несча́стье	несча́стье	misfortune	misfortune	—	—	—
+1334	x-градус	vocab-extra.tsv:596 U14	new	14	14	гра́дус	гра́дус	degree	degree	—	—	—
+1335	x-грипп	vocab-extra.tsv:597 U14	new	14	14	грипп	грипп	flu	flu	—	—	—
+1336	x-лекарство	vocab-extra.tsv:598 U14	new	14	14	лека́рство	лека́рство	medicine (a drug)	medicine (a drug)	15	speaking.tsv:31	лекарство
+1337	x-голова	vocab-extra.tsv:599 U14	new	14	14	голова́	голова́	head	head	15	story/unit-15.md:6	голова
+1338	x-лоб	vocab-extra.tsv:600 U14	new	14	14	лоб	лоб	forehead	forehead	—	—	—
+1339	x-выходной	vocab-extra.tsv:745 U14	new	14	14	выходно́й	выходно́й	day off	day off	14	speaking.tsv:27	выходные
+1340	x-выходные	vocab-extra.tsv:753 U14	new	14	14	выходны́е	выходны́е	the weekend	the weekend	14	speaking.tsv:27	выходные
+1341	f-rus-68486fda	override	30	14	14	да́же	да́же	even	even	30	unit-30.md:70	даже
+1343	f-rus-ac63f21d	override	28	14	14	рука́	рука́	hand, arm, handwriting	hand, arm, handwriting	28	pack:u28-g-readings-0	руки
+1344	f-rus-688cfdb4	override	26	14	14	наве́рное	наве́рное	probably	probably	26	story/unit-26.md:10	наверное
+1347	f-rus-0d0ed612	redistributed	13	14	14	разгово́р	разгово́р	conversation	conversation	—	—	—
+1348	f-rus-bb6ee561	redistributed	13	14	14	вокру́г	вокру́г	around	around	—	—	—
+1349	f-rus-072a0b57	redistributed	13	14	14	о́бщий	о́бщий	general, common, mutual	general, common, mutual	—	—	—
+1350	f-rus-c54719ba	redistributed	13	14	14	друг друга	друг друга	each other	each other	—	—	—
+1351	f-rus-8ce13c46	redistributed	13	14	14	поги́бнуть	поги́бнуть	die, be killed	die, be killed	—	—	—
+1352	f-rus-10c0637f	redistributed	13	14	14	умира́ть	умира́ть	die (imperfective)	die (imperfective)	—	—	—
+1353	f-rus-8c0be844	redistributed	13	14	14	враг	враг	enemy, foe, opponent	enemy, foe, opponent	—	—	—
+1354	f-rus-a86f28c9	redistributed	13	14	14	та́кже	та́кже	also, as well, too	also, as well, too	—	—	—
+1355	f-rus-984ed1dc	redistributed	13	14	14	постоя́нно	постоя́нно	constantly, continually	constantly, continually	—	—	—
+1356	f-rus-5cfc0914	redistributed	13	14	14	предложи́ть	предложи́ть	offer, propose, suggest	offer, propose, suggest	—	—	—
+1357	f-rus-ca043da8	redistributed	13	14	14	ребя́та	ребя́та	guys, kids	guys, kids	—	—	—
+1358	f-rus-007b2860	redistributed	13	14	14	результа́т	результа́т	result, outcome	result, outcome	—	—	—
+1359	f-rus-49bfca2c	redistributed	13	14	14	появи́ться	появи́ться	appear, show up, emerge	appear, show up, emerge	—	—	—
+1360	f-rus-335cdc93	redistributed	13	14	14	поня́тие	поня́тие	idea, notion, conception	idea, notion, conception	—	—	—
+1362	f-rus-2c47c75b	override	23	14	14	ве́тер	ве́тер	wind, breeze	wind, breeze	—	—	—
+1364	x-класть	vocab-extra.tsv:601 U15	new	15	15	класть	класть	to put (lying)	to put (lying)	—	—	—
+1365	x-ставить	vocab-extra.tsv:602 U15	new	15	15	ста́вить	ста́вить	to put (standing)	to put (standing)	—	—	—
+1366	x-выключать	vocab-extra.tsv:603 U15	new	15	15	выключа́ть	выключа́ть	to switch off	to switch off	28	story/unit-28.md:20	выключайте
+1367	x-включать	vocab-extra.tsv:604 U15	new	15	15	включа́ть	включа́ть	to switch on	to switch on	—	—	—
+1368	x-менять	vocab-extra.tsv:605 U15	new	15	15	меня́ть	меня́ть	to change	to change, swap or replace (imperfective)	—	—	—
+1369	x-изменять	vocab-extra.tsv:606 U15	new	15	15	изменя́ть	изменя́ть	to change	to alter or modify (imperfective)	—	—	—
+1370	x-выбирать	vocab-extra.tsv:607 U15	new	15	15	выбира́ть	выбира́ть	to choose	to choose	—	—	—
+1371	x-собирать	vocab-extra.tsv:608 U15	new	15	15	собира́ть	собира́ть	to collect	to collect	—	—	—
+1372	x-варить	vocab-extra.tsv:609 U15	new	15	15	вари́ть	вари́ть	to cook, boil	to cook, boil	—	—	—
+1373	x-целовать	vocab-extra.tsv:610 U15	new	15	15	целова́ть	целова́ть	to kiss	to kiss	16	fast-10.md:68	целую
+1374	x-уставать	vocab-extra.tsv:611 U15	new	15	15	устава́ть	устава́ть	to get tired	to get tired	—	—	—
+1375	x-осматривать	vocab-extra.tsv:612 U15	new	15	15	осма́тривать	осма́тривать	to look round, examine	to look round, examine	—	—	—
+1376	x-доказывать	vocab-extra.tsv:613 U15	new	15	15	дока́зывать	дока́зывать	to prove	to prove	—	—	—
+1377	x-оканчивать	vocab-extra.tsv:614 U15	new	15	15	ока́нчивать	ока́нчивать	to finish (school or university)	to finish (school or university)	—	—	—
+1378	x-платформа	vocab-extra.tsv:746 U15	new	15	15	платфо́рма	платфо́рма	platform	platform	15	speaking.tsv:28	платформы
+1379	x-мед	vocab-extra.tsv:747 U15	new	15	15	мёд	мёд	honey	honey	15	story/unit-15.md:9	медом
+1388	f-rus-4e16732d	override	16	15	15	обра́тно	обра́тно	back; in the opposite direction	back; in the opposite direction	15	speaking.tsv:28	обратно
+1389	f-rus-75548267	redistributed	13	15	15	полага́ть	полага́ть	suppose, assume, think	suppose, assume, think	—	—	—
+1390	f-rus-a3b62559	redistributed	14	15	15	душа́	душа́	soul	soul	16	fast-10.md:226	душ
+1391	f-rus-b28658ca	redistributed	14	15	15	уда́ться	уда́ться	succeed, manage	succeed, manage	—	—	—
+1392	f-rus-c34ffcbf	redistributed	14	15	15	вся́кий	вся́кий	every type of, every sort of	every type of, every sort of	—	—	—
+1393	f-rus-effc5e58	redistributed	14	15	15	наро́д	наро́д	people, nation	people, nation	—	—	—
+1394	f-rus-311037c1	redistributed	14	15	15	стра́нно	стра́нно	it is strange	it is strange	—	—	—
+1395	f-rus-6c0da310	redistributed	14	15	15	сообщи́ть	сообщи́ть	report, let know, communicate	report, let know, communicate	—	—	—
+1396	f-rus-4b1d300f	redistributed	14	15	15	шу́тка	шу́тка	joke, prank	joke, prank	—	—	—
+1397	f-rus-e5289f94	redistributed	14	15	15	представля́ть	представля́ть	represent, imagine	represent, imagine	—	—	—
+1398	f-rus-031f3a76	redistributed	14	15	15	ужа́сно	ужа́сно	terribly, horribly, awfully	terribly, horribly, awfully	—	—	—
+1399	f-rus-156d8774	redistributed	14	15	15	пое́сть	пое́сть	eat, take some food	eat, take some food	—	—	—
+1400	f-rus-eb571ee2	redistributed	14	15	15	жела́ть	жела́ть	wish, want	wish, want	—	—	—
+1401	f-rus-29e0e4d5	redistributed	14	15	15	коро́ль	коро́ль	king	king	—	—	—
+1402	f-rus-227efd52	override	30	15	15	обяза́тельно	обяза́тельно	necessarily, without fail	necessarily, without fail	30	story/unit-30.md:8	обязательно
+1405	f-rus-91efff2f	override	29	15	15	осторо́жно	осторо́жно	carefully, cautiously	carefully, cautiously	—	—	—
+1438	x-физика	vocab-extra.tsv:615 U16	new	16	16	фи́зика	фи́зика	physics	physics	—	—	—
+1439	x-химия	vocab-extra.tsv:616 U16	new	16	16	хи́мия	хи́мия	chemistry	chemistry	—	—	—
+1440	x-математика	vocab-extra.tsv:617 U16	new	16	16	матема́тика	матема́тика	mathematics	mathematics	—	—	—
+1441	x-психология	vocab-extra.tsv:619 U16	new	16	16	психоло́гия	психоло́гия	psychology	psychology	—	—	—
+1442	x-философия	vocab-extra.tsv:620 U16	new	16	16	филосо́фия	филосо́фия	philosophy	philosophy	—	—	—
+1443	x-филология	vocab-extra.tsv:621 U16	new	16	16	филоло́гия	филоло́гия	philology, language and literature	philology, language and literature	—	—	—
+1444	x-медицина	vocab-extra.tsv:622 U16	new	16	16	медици́на	медици́на	medicine (the science)	medicine (the science)	—	—	—
+1445	x-литература	vocab-extra.tsv:623 U16	new	16	16	литерату́ра	литерату́ра	literature	literature	—	—	—
+1446	x-архитектура	vocab-extra.tsv:624 U16	new	16	16	архитекту́ра	архитекту́ра	architecture	architecture	—	—	—
+1447	x-техника	vocab-extra.tsv:626 U16	new	16	16	те́хника	те́хника	technology, machinery	technology, machinery	16	story/unit-16.md:8	техникой
+1448	x-живопись	vocab-extra.tsv:627 U16	new	16	16	жи́вопись	жи́вопись	painting	painting	—	—	—
+1449	x-поэзия	vocab-extra.tsv:628 U16	new	16	16	поэ́зия	поэ́зия	poetry	poetry	—	—	—
+1450	x-религия	vocab-extra.tsv:629 U16	new	16	16	рели́гия	рели́гия	religion	religion	—	—	—
+1451	x-биография	vocab-extra.tsv:630 U16	new	16	16	биогра́фия	биогра́фия	biography	biography	—	—	—
+1452	x-физик	vocab-extra.tsv:631 U16	new	16	16	фи́зик	фи́зик	physicist	physicist	—	—	—
+1453	x-химик	vocab-extra.tsv:632 U16	new	16	16	хи́мик	хи́мик	chemist	chemist	—	—	—
+1454	x-математик	vocab-extra.tsv:633 U16	new	16	16	матема́тик	матема́тик	mathematician	mathematician	—	—	—
+1455	x-биолог	vocab-extra.tsv:634 U16	new	16	16	био́лог	био́лог	biologist	biologist	—	—	—
+1456	x-географ	vocab-extra.tsv:635 U16	new	16	16	гео́граф	гео́граф	geographer	geographer	—	—	—
+1457	x-психолог	vocab-extra.tsv:636 U16	new	16	16	психо́лог	психо́лог	psychologist	psychologist	—	—	—
+1458	x-философ	vocab-extra.tsv:637 U16	new	16	16	фило́соф	фило́соф	philosopher	philosopher	—	—	—
+1459	x-филолог	vocab-extra.tsv:638 U16	new	16	16	фило́лог	фило́лог	philologist	philologist	—	—	—
+1460	x-историк	vocab-extra.tsv:639 U16	new	16	16	исто́рик	исто́рик	historian	historian	—	—	—
+1461	x-юрист	vocab-extra.tsv:641 U16	new	16	16	юри́ст	юри́ст	lawyer	legal professional, lawyer	—	—	—
+1462	x-специалист	vocab-extra.tsv:642 U16	new	16	16	специали́ст	специали́ст	specialist	specialist	—	—	—
+1463	x-аспирант	vocab-extra.tsv:644 U16	new	16	16	аспира́нт	аспира́нт	postgraduate student	postgraduate student	—	—	—
+1464	x-ученый	vocab-extra.tsv:645 U16	new	16	16	учёный	учёный	scientist	scientist	29	story/unit-29.md:5	ученые
+1465	x-переводчик	vocab-extra.tsv:646 U16	new	16	16	перево́дчик	перево́дчик	translator, interpreter	translator, interpreter	—	—	—
+1466	x-экскурсовод	vocab-extra.tsv:647 U16	new	16	16	экскурсово́д	экскурсово́д	tour guide	tour guide	—	—	—
+1467	x-режиссер	vocab-extra.tsv:648 U16	new	16	16	режиссёр	режиссёр	film or stage director	film or stage director	—	—	—
+1468	x-певец	vocab-extra.tsv:649 U16	new	16	16	певе́ц	певе́ц	singer	singer	—	—	—
+1469	x-певица	vocab-extra.tsv:650 U16	new	16	16	певи́ца	певи́ца	singer (woman)	singer (woman)	—	—	—
+1470	x-спортсмен	vocab-extra.tsv:651 U16	new	16	16	спортсме́н	спортсме́н	athlete	athlete	—	—	—
+1471	x-футболист	vocab-extra.tsv:652 U16	new	16	16	футболи́ст	футболи́ст	footballer	footballer	—	—	—
+1472	x-хоккеист	vocab-extra.tsv:653 U16	new	16	16	хоккеи́ст	хоккеи́ст	hockey player	hockey player	—	—	—
+1473	x-шахматист	vocab-extra.tsv:654 U16	new	16	16	шахмати́ст	шахмати́ст	chess player	chess player	—	—	—
+1474	x-чемпион	vocab-extra.tsv:655 U16	new	16	16	чемпио́н	чемпио́н	champion	champion	—	—	—
+1475	x-космонавт	vocab-extra.tsv:656 U16	new	16	16	космона́вт	космона́вт	cosmonaut	cosmonaut	—	—	—
+1476	x-фермер	vocab-extra.tsv:657 U16	new	16	16	фе́рмер	фе́рмер	farmer	farmer	—	—	—
+1477	x-строитель	vocab-extra.tsv:658 U16	new	16	16	строи́тель	строи́тель	builder	builder	—	—	—
+1478	x-рабочий	vocab-extra.tsv:659 U16	new	16	16	рабо́чий	рабо́чий	worker	worker	—	—	—
+1479	x-директор	vocab-extra.tsv:660 U16	new	16	16	дире́ктор	дире́ктор	director, head	director, head	—	—	—
+1480	x-медсестра	vocab-extra.tsv:661 U16	new	16	16	медсестра́	медсестра́	nurse	nurse	—	—	—
+1481	x-пенсионер	vocab-extra.tsv:662 U16	new	16	16	пенсионе́р	пенсионе́р	pensioner	pensioner	—	—	—
+1482	x-пенсионерка	vocab-extra.tsv:663 U16	new	16	16	пенсионе́рка	пенсионе́рка	pensioner (woman)	pensioner (woman)	—	—	—
+1483	x-домохозяйка	vocab-extra.tsv:664 U16	new	16	16	домохозя́йка	домохозя́йка	housewife	housewife	—	—	—
+1484	x-талант	vocab-extra.tsv:665 U16	new	16	16	тала́нт	тала́нт	talent	talent	—	—	—
+1485	x-роль	vocab-extra.tsv:666 U16	new	16	16	роль	роль	role, part	role, part	—	—	—
+1486	x-характер	vocab-extra.tsv:667 U16	new	16	16	хара́ктер	хара́ктер	character, personality	character, personality	—	—	—
+1487	x-образование	vocab-extra.tsv:670 U16	new	16	16	образова́ние	образова́ние	education	education	—	—	—
+1488	x-общество	vocab-extra.tsv:671 U16	new	16	16	о́бщество	о́бщество	society	society	—	—	—
+1489	x-энергия	vocab-extra.tsv:672 U16	new	16	16	эне́ргия	эне́ргия	energy	energy	—	—	—
+1490	x-участвовать	vocab-extra.tsv:673 U16	new	16	16	уча́ствовать	уча́ствовать	to take part	to take part	—	—	—
+1491	x-путешествовать	vocab-extra.tsv:674 U16	new	16	16	путеше́ствовать	путеше́ствовать	to travel	to travel	—	—	—
+1492	x-исторический	vocab-extra.tsv:677 U16	new	16	16	истори́ческий	истори́ческий	historical	historical	—	—	—
+1493	x-технический	vocab-extra.tsv:679 U16	new	16	16	техни́ческий	техни́ческий	technical	technical	20	fast-09.md:351	технического
+1494	x-спортивный	vocab-extra.tsv:680 U16	new	16	16	спорти́вный	спорти́вный	sports (adjective)	sports (adjective)	16	fast-10.md:338	спортивный
+1495	x-учебный	vocab-extra.tsv:681 U16	new	16	16	уче́бный	уче́бный	educational, study	educational, for study (adjective)	—	—	—
+1496	x-студенческий	vocab-extra.tsv:682 U16	new	16	16	студе́нческий	студе́нческий	student (adjective)	student (adjective)	—	—	—
+1497	x-университетский	vocab-extra.tsv:683 U16	new	16	16	университе́тский	университе́тский	university (adjective)	university (adjective)	—	—	—
+1498	x-международный	vocab-extra.tsv:685 U16	new	16	16	междунаро́дный	междунаро́дный	international	international	—	—	—
+1499	x-национальный	vocab-extra.tsv:686 U16	new	16	16	национа́льный	национа́льный	national	national	—	—	—
+1500	x-народный	vocab-extra.tsv:687 U16	new	16	16	наро́дный	наро́дный	folk, people's	folk, people's	—	—	—
+1501	x-государство	vocab-extra.tsv:688 U16	new	16	16	госуда́рство	госуда́рство	state, country	state, country	—	—	—
+1502	x-житель	vocab-extra.tsv:689 U16	new	16	16	жи́тель	жи́тель	resident, inhabitant	resident, inhabitant	—	—	—
+1503	x-предмет	vocab-extra.tsv:691 U16	new	16	16	предме́т	предме́т	subject (at school)	subject (at school)	—	—	—
+1504	x-задача	vocab-extra.tsv:692 U16	new	16	16	зада́ча	зада́ча	task, problem	task, problem to solve	—	—	—
+1505	x-молодежь	vocab-extra.tsv:693 U16	new	16	16	молодёжь	молодёжь	young people	young people	—	—	—
+1506	x-молодежный	vocab-extra.tsv:694 U16	new	16	16	молодёжный	молодёжный	youth (adjective)	youth (adjective)	—	—	—
+1507	x-юноша	vocab-extra.tsv:695 U16	new	16	16	ю́ноша	ю́ноша	young man	young man	—	—	—
+1508	x-юность	vocab-extra.tsv:696 U16	new	16	16	ю́ность	ю́ность	youth (time of life)	youth (time of life)	—	—	—
+1509	x-старость	vocab-extra.tsv:697 U16	new	16	16	ста́рость	ста́рость	old age	old age	—	—	—
+1510	x-пенсия	vocab-extra.tsv:698 U16	new	16	16	пе́нсия	пе́нсия	pension	pension	—	—	—
+1511	x-молодец	vocab-extra.tsv:699 U16	new	16	16	молоде́ц	молоде́ц	well done	well done	—	—	—
+1512	x-фирма	vocab-extra.tsv:700 U16	new	16	16	фи́рма	фи́рма	company, firm	company, firm	—	—	—
+1513	x-читатель	vocab-extra.tsv:701 U16	new	16	16	чита́тель	чита́тель	reader	reader	—	—	—
+1514	x-золото	vocab-extra.tsv:702 U16	new	16	16	зо́лото	зо́лото	gold	gold	—	—	—
+1515	x-сам	vocab-extra.tsv:703 U16	new	16	16	сам	сам	-self (myself, himself, by oneself)	oneself, in person (emphatic, masculine)	16	fast-10.md:21	самом
+1516	x-себя	vocab-extra.tsv:704 U16	new	16	15	себя́	себя́	oneself (reflexive pronoun)	oneself (reflexive pronoun)	4	fast-03.md:20	себе
+1517	x-бесплатный	vocab-extra.tsv:720 U18	new	16	16	беспла́тный	беспла́тный	free (of charge)	free (of charge)	16	fast-10.md:339	бесплатный
+1518	x-набережная	vocab-extra.tsv:748 U16	new	16	16	на́бережная	на́бережная	embankment, riverside walk	embankment, riverside walk	16	reading.tsv:19	набережной
+1519	x-пирог	vocab-extra.tsv:749 U16	new	16	16	пиро́г	пиро́г	pie	pie	16	reading.tsv:19	пирогом
+1550	f-rus-66697c19	override	29	16	16	гру́ппа	гру́ппа	group, cluster, clump	group, cluster, clump	29	story/unit-29.md:9	группе
+1552	f-rus-88cea236	redistributed	14	16	16	успе́х	успе́х	success, luck, progress	success, luck, progress	—	—	—
+1553	f-rus-9d0e18e1	redistributed	14	16	16	огро́мный	огро́мный	enormous, huge, vast	enormous, huge, vast	—	—	—
+1554	f-rus-ebb34da5	redistributed	14	16	16	заня́ть	заня́ть	borrow, occupy, take (time)	borrow, occupy, take (time)	7	fast-05.md:174	занят
+1555	f-rus-a163008a	redistributed	15	16	16	поцелова́ть	поцелова́ть	kiss, give a kiss	kiss, give a kiss	—	—	—
+1556	f-rus-350b53ed	redistributed	15	16	16	во́зраст	во́зраст	age	age	—	—	—
+1557	f-rus-36f5a254	redistributed	15	16	16	вспо́мнить	вспо́мнить	remember, recollect, recall	remember, recollect, recall	—	—	—
+1558	f-rus-d07990da	redistributed	15	16	16	одна́жды	одна́жды	one day	one day	—	—	—
+1559	f-rus-fb515447	redistributed	15	16	16	вро́де	вро́де	sort of	sort of	—	—	—
+1560	f-rus-c7cddba5	redistributed	15	16	16	глу́пый	глу́пый	foolish, stupid, silly	foolish, stupid, silly	—	—	—
+1561	f-rus-28029a9d	redistributed	15	16	16	убива́ть	убива́ть	kill, murder, assassinate	kill, murder, assassinate	—	—	—
+1562	f-rus-4271ad9a	redistributed	15	16	16	секу́нда	секу́нда	second	second	—	—	—
+1564	f-rus-4a45bb3c	redistributed	15	16	16	прода́ть	прода́ть	sell, sell out	sell, sell out	—	—	—
+1565	f-rus-0edc29bd	redistributed	15	16	16	сва́дьба	сва́дьба	wedding	wedding	—	—	—
+1566	f-rus-5257c461	redistributed	15	16	16	систе́ма	систе́ма	system	system	—	—	—
+1568	f-rus-cdba2cae	override	23	16	16	значе́ние	значе́ние	meaning	meaning	—	—	—
+1569	f-rus-5f5ef182	override	24	16	16	мечта́ть	мечта́ть	dream	dream	—	—	—
+1571	f-rus-d0f1dd05	override	24	16	16	побе́да	побе́да	victory, triumph	victory, triumph	—	—	—
+1574	f-rus-22cff260	override	25	16	16	ра́дость	ра́дость	gladness, joy	gladness, joy	—	—	—
+1575	f-rus-3b2924f8	override	26	16	16	заня́тие	заня́тие	class, activity	class, activity	—	—	—
+1576	f-rus-0bb7d6d0	override	27	16	16	геро́й	геро́й	hero, character	hero, character	—	—	—
+1578	f-rus-9fae96df	override	29	16	16	иску́сство	иску́сство	art, skill, proficiency	art, skill, proficiency	—	—	—
+1582	f-rus-eb3aaa3e	override	30	16	16	би́знес	би́знес	business	business	—	—	—
+1592	x-весенний	vocab-extra.tsv:705 U17	new	17	17	весе́нний	весе́нний	spring (adjective)	spring (adjective)	—	—	—
+1593	x-осенний	vocab-extra.tsv:707 U17	new	17	17	осе́нний	осе́нний	autumn (adjective)	autumn (adjective)	—	—	—
+1594	x-приезд	vocab-extra.tsv:709 U17	new	17	17	прие́зд	прие́зд	arrival	arrival	—	—	—
+1595	x-собрание	vocab-extra.tsv:710 U17	new	17	17	собра́ние	собра́ние	meeting	group meeting, assembly	—	—	—
+1596	x-танец	vocab-extra.tsv:711 U17	new	17	17	та́нец	та́нец	a dance	a dance	—	—	—
+1597	x-замуж	vocab-extra.tsv:712 U17	new	17	17	за́муж	за́муж	into marriage (of a woman: to get married)	into marriage (of a woman: to get married)	—	—	—
+1598	f-rus-3d3fc461	override	23	17	17	наза́д	наза́д	ago, back, backwards	ago, back, backwards	23	unit-23.md:31	назад
+1603	f-rus-d69eb5a8	redistributed	15	17	17	вели́кий	вели́кий	great	great	—	—	—
+1604	f-rus-429c12d2	redistributed	15	17	17	поступи́ть	поступи́ть	enter, enrol; act	enter, enrol; act	—	—	—
+1605	f-rus-d0f5c824	redistributed	15	17	17	постара́ться	постара́ться	try, seek	try, seek	—	—	—
+1606	f-rus-8ccd71d4	redistributed	15	17	17	бе́дный	бе́дный	poor	poor	—	—	—
+1607	f-rus-db9b6376	redistributed	16	17	17	вперёд	вперёд	forward, ahead	forward, ahead	—	—	—
+1608	f-rus-de45a05a	redistributed	16	17	17	подходи́ть	подходи́ть	approach; fit, suit	approach; fit, suit	—	—	—
+1609	f-rus-42f331c5	redistributed	16	17	17	по́льзоваться	по́льзоваться	use, make use of	use, make use of	—	—	—
+1610	f-rus-71fdc12a	redistributed	16	17	17	здо́рово	здо́рово	great!, splendid	great!, splendid	—	—	—
+1611	f-rus-4ac09818	redistributed	16	17	17	ина́че	ина́че	otherwise, differently	otherwise, differently	—	—	—
+1612	f-rus-f98fcae9	redistributed	16	17	17	перево́д	перево́д	translation; transfer	translation; transfer	—	—	—
+1613	f-rus-9606f484	redistributed	16	17	17	зада́ть	зада́ть	give, set; ask (a question)	give, set; ask (a question)	—	—	—
+1614	f-rus-02952696	redistributed	16	17	17	по́лностью	по́лностью	completely, utterly, in full	completely, utterly, in full	—	—	—
+1615	f-rus-bb2ae037	redistributed	16	17	17	уго́дно	уго́дно	-ever; any at all	-ever; any at all	—	—	—
+1616	f-rus-0289b827	redistributed	16	17	17	звезда́	звезда́	star, famous person	star, famous person	—	—	—
+1622	x-средний	vocab-extra.tsv:713 U18	new	18	18	сре́дний	сре́дний	middle, average	middle, average	—	—	—
+1623	x-южный	vocab-extra.tsv:715 U18	new	18	18	ю́жный	ю́жный	southern	southern	—	—	—
+1624	x-восточный	vocab-extra.tsv:716 U18	new	18	18	восто́чный	восто́чный	eastern	eastern	—	—	—
+1625	x-западный	vocab-extra.tsv:717 U18	new	18	18	за́падный	за́падный	western	western	—	—	—
+1626	x-мирный	vocab-extra.tsv:718 U18	new	18	18	ми́рный	ми́рный	peaceful	peaceful	—	—	—
+1627	x-удивительный	vocab-extra.tsv:719 U18	new	18	18	удиви́тельный	удиви́тельный	amazing	amazing	—	—	—
+1635	f-rus-0a45a686	redistributed	16	18	18	изве́стный	изве́стный	well-known, famous	well-known, famous	—	—	—
+1636	f-rus-6fed8c2e	redistributed	16	18	18	ло́шадь	ло́шадь	horse	horse	—	—	—
+1637	f-rus-a1e053af	redistributed	16	18	18	сча́стье	сча́стье	happiness, luck, good fortune	happiness, luck, good fortune	—	—	—
+1638	f-rus-bbd2b4e3	redistributed	16	18	18	вы́яснить	вы́яснить	find out, find, determine	find out, find, determine	—	—	—
+1639	f-rus-903e654e	redistributed	16	18	18	отпра́виться	отпра́виться	start, leave, depart	start, leave, depart	—	—	—
+1640	f-rus-e3911599	redistributed	17	18	18	о́браз	о́браз	image; way, manner	image; way, manner	—	—	—
+1641	f-rus-c782b188	redistributed	17	18	18	неме́дленно	неме́дленно	immediately, at once	immediately, at once	—	—	—
+1643	f-rus-d9b9689c	redistributed	17	18	18	тяжёлый	тяжёлый	heavy, hard, difficult	heavy, hard, difficult	—	—	—
+1644	f-rus-a34a626b	redistributed	17	18	18	преступле́ние	преступле́ние	crime, offence, felony	crime, offence, felony	—	—	—
+1646	f-rus-a77c98b4	redistributed	17	18	18	звоно́к	звоно́к	call; bell	call; bell	—	—	—
+1647	f-rus-6130760d	redistributed	17	18	18	повезти́	повезти́	carry, take; be lucky	carry, take; be lucky	—	—	—
+1648	f-rus-8ca8325d	redistributed	17	18	18	грани́ца	грани́ца	border, boundary	border, boundary	—	—	—
+1649	f-rus-e28ebb43	redistributed	17	18	18	защити́ть	защити́ть	defend, protect	defend, protect	—	—	—
+1652	f-rus-2b465ef4	override	25	18	18	мла́дший	мла́дший	younger, youngest, junior	younger, youngest, junior	—	—	—
+1660	x-уверен	vocab-extra.tsv:721 U19	new	19	19	уве́рен	уве́рен	sure, certain	sure, confident (masculine short form)	—	—	—
+1661	x-согласен	vocab-extra.tsv:722 U19	new	19	19	согла́сен	согла́сен	agree(s)	in agreement (masculine short form)	21	story/unit-21.md:22	согласен
+1662	x-сдавать	vocab-extra.tsv:723 U19	new	19	19	сдава́ть	сдава́ть	to take (an exam)	to take (an exam)	—	—	—
+1663	x-поступать	vocab-extra.tsv:724 U19	new	19	19	поступа́ть	поступа́ть	to apply, enter (university)	to enter, enrol at a university	—	—	—
+1664	x-падать	vocab-extra.tsv:725 U19	new	19	19	па́дать	па́дать	to fall	to fall	—	—	—
+1665	x-приглашение	vocab-extra.tsv:750 U19	new	19	19	приглаше́ние	приглаше́ние	invitation	invitation	19	speaking.tsv:32	приглашение
+1666	x-обменять	vocab-extra.tsv:751 U19	new	19	19	обменя́ть	обменя́ть	to exchange (perfective)	to exchange (perfective)	19	speaking.tsv:33	обменять
+1672	f-rus-8a3f0624	redistributed	17	19	19	мечта́	мечта́	dream, aspiration	dream, aspiration	—	—	—
+1673	f-rus-36c3e7dd	redistributed	17	19	19	долг	долг	debt, duty	debt, duty	—	—	—
+1674	f-rus-648f1428	redistributed	17	19	19	позва́ть	позва́ть	call, call upon	call, call upon	—	—	—
+1675	f-rus-4b132bc5	redistributed	17	19	19	ошиба́ться	ошиба́ться	make mistakes, be mistaken	make mistakes, be mistaken	—	—	—
+1676	f-rus-63d58ca7	redistributed	17	19	19	насто́лько	насто́лько	so, thus	so, thus	—	—	—
+1677	f-rus-8aed0331	redistributed	17	19	19	убеди́ть	убеди́ть	convince, persuade	convince, persuade	—	—	—
+1678	f-rus-9e782509	redistributed	17	19	19	звуча́ть	звуча́ть	sound, ring, resound	sound, ring, resound	—	—	—
+1679	f-rus-897fe450	redistributed	18	19	19	успе́ть	успе́ть	to have time, to find time	to have time, to find time	—	—	—
+1680	f-rus-9ca8c4e5	redistributed	18	19	19	принадлежа́ть	принадлежа́ть	belong to	belong to	—	—	—
+1681	f-rus-ccd33cb6	redistributed	18	19	19	называ́ться	называ́ться	be called, assume the name	be called, assume the name	—	—	—
+1682	f-rus-fc81190f	redistributed	18	19	19	о́чередь	о́чередь	queue, line, turn	queue, line, turn	—	—	—
+1683	f-rus-ccebd768	redistributed	18	19	19	сомнева́ться	сомнева́ться	to doubt	to doubt	—	—	—
+1684	f-rus-1dac9491	redistributed	18	19	19	получа́ть	получа́ть	receive (imperfective)	receive (imperfective)	—	—	—
+1685	f-rus-cf4902bc	redistributed	18	19	19	поко́й	поко́й	peace, rest	peace, rest	—	—	—
+1686	f-rus-f2ddbbde	override	23	19	19	сдать	сдать	hand in; rent out; pass (an exam)	hand in; rent out; pass (an exam)	—	—	—
+1711	x-летать	vocab-extra.tsv:727 U20	new	20	20	лета́ть	лета́ть	to fly (around, regularly)	to fly (around, regularly)	20	unit-20.md:51	летать
+1712	x-плыть	vocab-extra.tsv:728 U20	new	20	20	плыть	плыть	to swim, sail (one way)	to swim, sail (one way)	20	unit-20.md:52	плыть
+1713	x-везти	vocab-extra.tsv:729 U20	new	20	20	везти́	везти́	to carry, drive (one way)	to transport by vehicle (one direction)	20	unit-20.md:48	везти
+1714	x-приезжать	vocab-extra.tsv:730 U20	new	20	20	приезжа́ть	приезжа́ть	to arrive, come	to arrive by vehicle (imperfective)	20	unit-20.md:82	приезжать
+1715	x-переходить	vocab-extra.tsv:731 U20	new	20	20	переходи́ть	переходи́ть	to cross	to cross	20	unit-20.md:78	переходить
+1716	x-переводить	vocab-extra.tsv:732 U20	new	20	20	переводи́ть	переводи́ть	to translate	to translate (imperfective)	—	—	—
+1717	x-космический	vocab-extra.tsv:734 U20	new	20	20	косми́ческий	косми́ческий	space (adjective)	space (adjective)	—	—	—
+1718	x-вагон	vocab-extra.tsv:735 U20	new	20	15	ваго́н	ваго́н	railway carriage	railway carriage	15	speaking.tsv:28	вагон
+1719	x-спешить	vocab-extra.tsv:752 U20	new	20	20	спе́шить	спеши́ть	to hurry	to hurry	20	speaking.tsv:34	спешите
+1741	f-rus-9d94ca51	override	30	20	20	самолёт	самолёт	aircraft, aeroplane, airplane	aircraft, aeroplane, airplane	30	story/unit-30.md:6	самолет
+1746	f-rus-fb58575f	redistributed	18	20	20	дура́к	дура́к	fool, idiot	fool, idiot	—	—	—
+1747	f-rus-bc848f0c	redistributed	18	20	20	вы́расти	вы́расти	grow, grow up, increase	grow, grow up, increase	—	—	—
+1749	f-rus-2892be33	redistributed	18	20	20	пусто́й	пусто́й	empty, hollow, void	empty, hollow, void	—	—	—
+1750	f-rus-d525b653	redistributed	18	20	20	пья́ный	пья́ный	drunk, tipsy, intoxicated	drunk, tipsy, intoxicated	—	—	—
+1751	f-rus-b4ac532e	redistributed	18	20	20	кста́ти	кста́ти	by the way, incidentally	by the way, incidentally	—	—	—
+1752	f-rus-93e5ed9a	redistributed	18	20	20	во́здух	во́здух	air	air	—	—	—
+1753	f-rus-f13ecaa9	redistributed	18	20	20	опа́сный	опа́сный	dangerous, perilous	dangerous, perilous	—	—	—
+1754	f-rus-66a267d7	redistributed	18	20	20	теря́ть	теря́ть	to lose, to waste, to shed	to lose, to waste, to shed	—	—	—
+1755	f-rus-8242bc51	redistributed	19	20	20	коро́бка	коро́бка	box	box	—	—	—
+1756	f-rus-f6e7be4c	redistributed	19	20	20	бли́зкий	бли́зкий	near, close	near, close	2	speaking.tsv:19	близко
+1757	f-rus-40b82b97	redistributed	19	20	20	заня́ться	заня́ться	take up, get busy with	take up, get busy with	—	—	—
+1758	f-rus-76cab723	redistributed	19	20	20	прибы́ть	прибы́ть	arrive	arrive	—	—	—
+1759	f-rus-21ab6be3	redistributed	19	20	20	уда́рить	уда́рить	strike, hit	strike, hit	—	—	—
+1760	f-rus-4624d7f1	redistributed	19	20	20	член	член	member	member	—	—	—
+1778	f-rus-67128b04	redistributed	19	21	21	уво́лить	уво́лить	fire, terminate, sack	fire, terminate, sack	—	—	—
+1779	f-rus-f0b322c2	redistributed	19	21	21	соверши́ть	соверши́ть	accomplish, perform, commit	accomplish, perform, commit	—	—	—
+1780	f-rus-c22df6dc	redistributed	19	21	19	дома́шний	дома́шний	home, domestic	home, domestic	—	—	—
+1781	f-rus-2d422df3	redistributed	19	21	21	заставля́ть	заставля́ть	force, compel, make	force, compel, make	—	—	—
+1782	f-rus-6a7f69a0	redistributed	19	21	21	большинство́	большинство́	most, majority	most, majority	—	—	—
+1783	f-rus-4a11f868	redistributed	19	21	21	у́хо	у́хо	ear	ear	13	fast-08.md:70	уха
+1784	f-rus-eed04585	redistributed	19	21	21	извини́ться	извини́ться	apologise	apologise	—	—	—
+1785	f-rus-05086611	redistributed	19	21	21	рождество́	рождество́	nativity, Christmas (capitalized)	nativity, Christmas (capitalized)	—	—	—
+1786	f-rus-e91231ae	redistributed	19	21	19	че́стный	че́стный	honest, honest-minded, upright	honest, honest-minded, upright	—	—	—
+1787	f-rus-63ce027e	redistributed	20	21	20	очки́	очки́	glasses, spectacles, goggles	glasses, spectacles, goggles	—	—	—
+1788	f-rus-7151cef4	redistributed	20	21	21	крича́ть	крича́ть	shout	shout	—	—	—
+1789	f-rus-9e5e0162	redistributed	20	21	21	жела́ние	жела́ние	wish, desire	wish, desire	—	—	—
+1790	f-rus-989b4f16	redistributed	20	21	21	остально́й	остально́й	the rest of, the rest	the rest of, the rest	—	—	—
+1798	f-rus-61552ceb	redistributed	20	22	22	спина́	спина́	back	back	—	—	—
+1799	f-rus-79a67929	redistributed	20	22	22	уби́йца	уби́йца	killer, murderer	killer, murderer	—	—	—
+1800	f-rus-83fd8231	redistributed	20	22	20	подари́ть	подари́ть	give, make a present, grant	give, make a present, grant	—	—	—
+1801	f-rus-f19efc72	redistributed	20	22	22	привы́кнуть	привы́кнуть	get used to	get used to	—	—	—
+1802	f-rus-3116bd5c	redistributed	20	22	22	ка́мень	ка́мень	stone, rock	stone, rock	—	—	—
+1803	f-rus-e9495588	redistributed	20	22	22	посте́ль	посте́ль	bed	bed	—	—	—
+1804	f-rus-f5cc9f40	redistributed	20	22	22	проче́сть	проче́сть	read	read	—	—	—
+1805	f-rus-b716312b	redistributed	20	22	22	обсуди́ть	обсуди́ть	discuss, talk over	discuss, talk over	—	—	—
+1806	f-rus-757a35f4	redistributed	20	22	22	обнару́жить	обнару́жить	discover, find out, find	discover, find out, find	—	—	—
+1807	f-rus-29307dff	redistributed	20	22	22	почу́вствовать	почу́вствовать	feel, have a sensation, sense	feel, have a sensation, sense	—	—	—
+1808	f-rus-694fef42	redistributed	21	22	22	предупреди́ть	предупреди́ть	warn, forewarn	warn, forewarn	—	—	—
+1809	f-rus-c32c469f	redistributed	21	22	22	вероя́тно	вероя́тно	probably	probably	—	—	—
+1810	f-rus-a01de5dc	redistributed	21	22	22	спосо́бный	спосо́бный	capable of	capable of	—	—	—
+1811	f-rus-6ae8c33c	redistributed	21	22	22	опа́сность	опа́сность	danger, peril, jeopardy	danger, peril, jeopardy	—	—	—
+1818	f-rus-9ce60d0a	redistributed	21	23	23	внутри́	внутри́	inside, within	inside, within	—	—	—
+1819	f-rus-21c38234	redistributed	21	23	23	вме́сто	вме́сто	instead of	instead of	—	—	—
+1820	f-rus-d4893ea4	redistributed	21	23	23	суд	суд	law-court, court, justice	law-court, court, justice	—	—	—
+1821	f-rus-8c63f023	redistributed	21	23	23	де́йствовать	де́йствовать	act, operate, function	act, operate, function	—	—	—
+1822	f-rus-d96cf5da	redistributed	21	23	23	шаг	шаг	step, stride, pace	step, stride, pace	—	—	—
+1823	f-rus-185b2431	redistributed	21	23	23	сожале́ние	сожале́ние	regret, pity	regret, pity	—	—	—
+1824	f-rus-0c3650de	redistributed	21	23	23	мозг	мозг	brain; marrow	brain; marrow	—	—	—
+1825	f-rus-2493000b	redistributed	22	23	23	дви́гаться	дви́гаться	to move, advance	to move, advance	—	—	—
+1826	f-rus-818835c0	redistributed	22	23	23	по́вод	по́вод	reason	reason	—	—	—
+1827	f-rus-7bc122ad	redistributed	22	23	23	о́пыт	о́пыт	experience, experiment, test	experience, experiment, test	—	—	—
+1828	f-rus-72e09511	redistributed	22	23	23	поки́нуть	поки́нуть	leave, abandon, desert	leave, abandon, desert	—	—	—
+1829	f-rus-0886201c	redistributed	22	23	23	взгляд	взгляд	look, gaze, stare	look, gaze, stare	—	—	—
+1830	f-rus-52b8e995	redistributed	22	23	23	тро́гать	тро́гать	touch, disturb, move	touch, disturb, move	—	—	—
+1831	f-rus-7e9d4f93	redistributed	22	23	23	солда́т	солда́т	soldier	soldier	—	—	—
+1843	f-rus-b7be7ab4	redistributed	22	24	24	устро́ить	устро́ить	arrange, organize, establish	arrange, organize, establish	—	—	—
+1844	f-rus-9479f0e8	redistributed	22	24	24	тип	тип	type; guy	type; guy	—	—	—
+1845	f-rus-909e6121	redistributed	22	24	24	нача́льник	нача́льник	boss, chief, head	boss, chief, head	—	—	—
+1846	f-rus-948776b4	redistributed	22	24	24	арестова́ть	арестова́ть	arrest	arrest	—	—	—
+1847	f-rus-833ee1a4	redistributed	22	24	24	обы́чный	обы́чный	usual, customary, ordinary	usual, customary, ordinary	—	—	—
+1848	f-rus-378718a4	redistributed	22	24	24	же́ртва	же́ртва	sacrifice, offering, victim	sacrifice, offering, victim	—	—	—
+1849	f-rus-66da3f42	redistributed	23	24	24	велосипе́д	велосипе́д	bicycle, cycle, bike	bicycle, cycle, bike	—	—	—
+1850	f-rus-e2d23359	redistributed	23	24	24	заслу́живать	заслу́живать	deserve, merit, be worthy of	deserve, merit, be worthy of	—	—	—
+1851	f-rus-31e6e4b7	redistributed	23	24	24	случа́йно	случа́йно	by chance, by accident	by chance, by accident	—	—	—
+1852	f-rus-82502720	redistributed	23	24	24	свобо́да	свобо́да	freedom, liberty	freedom, liberty	5	reading.tsv:8	свободы
+1853	f-rus-f707a754	redistributed	23	24	24	па́мять	па́мять	memory, recollection	memory, recollection	—	—	—
+1854	f-rus-9851ccda	redistributed	23	24	24	боле́знь	боле́знь	illness	illness	—	—	—
+1855	f-rus-0c82e653	redistributed	23	24	24	впервы́е	впервы́е	for the first time, first	for the first time, first	—	—	—
+1864	f-rus-faa1b7c1	redistributed	23	25	25	беспоко́ить	беспоко́ить	worry, disquiet, perturb	worry, disquiet, perturb	—	—	—
+1865	f-rus-48a1e827	redistributed	23	25	25	разобра́ться	разобра́ться	figure it out	figure it out	—	—	—
+1866	f-rus-b878f21b	redistributed	24	25	25	призна́ть	призна́ть	admit, recognize	admit, recognize	—	—	—
+1867	f-rus-25f8ec8b	redistributed	24	25	25	приме́рно	приме́рно	around, approximately, roughly	around, approximately, roughly	—	—	—
+1868	f-rus-7875e192	redistributed	24	25	25	исче́знуть	исче́знуть	disappear, vanish, wear off	disappear, vanish, wear off	—	—	—
+1869	f-rus-a0b42a95	redistributed	24	25	25	клие́нт	клие́нт	client, customer	client, customer	—	—	—
+1870	f-rus-e1878e35	redistributed	24	25	25	ка́чество	ка́чество	quality	quality	—	—	—
+1871	f-rus-b75c0629	redistributed	24	25	25	абсолю́тно	абсолю́тно	absolutely, perfectly, utterly	absolutely, perfectly, utterly	—	—	—
+1872	f-rus-e260ddfe	redistributed	24	25	25	шля́па	шля́па	hat, bonnet	hat, bonnet	—	—	—
+1873	f-rus-029ce075	redistributed	24	25	25	зате́м	зате́м	then, after that, thereupon	then, after that, thereupon	—	—	—
+1874	f-rus-6b48d325	redistributed	24	25	25	здоро́вый	здоро́вый	healthy, strong, robust	healthy, strong, robust	—	—	—
+1875	f-rus-36560857	redistributed	24	25	25	изба́виться	изба́виться	get rid of	get rid of	—	—	—
+1886	f-rus-3ed1eb8c	redistributed	25	26	26	дух	дух	spirit, courage, heart	spirit, courage, heart	—	—	—
+1887	f-rus-7632711c	redistributed	25	26	26	у́ровень	у́ровень	level, standard	level, standard	—	—	—
+1888	f-rus-dda71612	redistributed	25	26	26	по́ле	по́ле	field, ground, margin	field, ground, margin	—	—	—
+1889	f-rus-4cdc9efd	redistributed	25	26	26	едва́	едва́	hardly, only just, scarcely	hardly, only just, scarcely	—	—	—
+1890	f-rus-8a21a03a	redistributed	25	26	26	приду́мать	приду́мать	think up, invent	think up, invent	—	—	—
+1891	f-rus-7936ae34	redistributed	25	26	26	страх	страх	fear, fright, terrors	fear, fright, terrors	—	—	—
+1892	f-rus-e201139d	redistributed	25	26	26	пропусти́ть	пропусти́ть	skip	skip	—	—	—
+1893	f-rus-0318371f	redistributed	25	26	26	вы́жить	вы́жить	survive	survive	—	—	—
+1894	f-rus-ea1f57a3	redistributed	25	26	26	наблюда́ть	наблюда́ть	watch, observe	watch, observe	—	—	—
+1895	f-rus-8a67b71e	redistributed	25	26	26	разби́ть	разби́ть	break, crash, smash	break, crash, smash	—	—	—
+1909	f-rus-3add85c9	redistributed	26	27	27	вполне́	вполне́	quite, fully, entirely	quite, fully, entirely	—	—	—
+1910	f-rus-601d499f	redistributed	26	27	27	слеза́	слеза́	tear	tear	—	—	—
+1911	f-rus-326a59d5	redistributed	26	27	27	судьба́	судьба́	fate, fortune, destiny	fate, fortune, destiny	—	—	—
+1912	f-rus-da20ec6f	redistributed	26	27	27	бы́вший	бы́вший	former	former	—	—	—
+1913	f-rus-17168557	redistributed	26	27	27	почини́ть	почини́ть	repair, mend	repair, mend	—	—	—
+1914	f-rus-936ee210	redistributed	26	27	27	веле́ть	веле́ть	to order, to tell	to order, to tell	—	—	—
+1915	f-rus-af6da149	redistributed	26	27	27	страда́ть	страда́ть	suffer	suffer	—	—	—
+1926	f-rus-cfe215ae	redistributed	27	28	28	луна́	луна́	moon	moon	—	—	—
+1927	f-rus-7a16e412	redistributed	27	28	28	приходи́ться	приходи́ться	have to, must, happen to	have to, must, happen to	—	—	—
+1928	f-rus-2b675cce	redistributed	27	28	28	ита́к	ита́к	thus, so	thus, so	—	—	—
+1929	f-rus-938dd392	redistributed	27	28	28	стра́шно	стра́шно	it is terrible, scary	it is terrible, scary	—	—	—
+1930	f-rus-1c72e911	redistributed	27	28	28	забо́титься	забо́титься	look after, take care of	look after, take care of	—	—	—
+1931	f-rus-e987f3b3	redistributed	27	28	28	споко́йно	споко́йно	quietly, calmly	quietly, calmly	—	—	—
+1932	f-rus-6bca6dee	redistributed	27	28	28	положе́ние	положе́ние	position, situation	position, situation	—	—	—
+1933	f-rus-0572e55c	redistributed	27	28	28	суди́ть	суди́ть	judge, referee, umpire	judge, referee, umpire	—	—	—
+1944	f-rus-fabe478d	redistributed	28	29	29	подписа́ть	подписа́ть	sign	sign	—	—	—
+1945	f-rus-9651d7de	redistributed	28	29	29	терпе́ть	терпе́ть	tolerate	tolerate	—	—	—
+1946	f-rus-c656a09b	redistributed	28	29	29	власть	власть	power, authority, rule	power, authority, rule	—	—	—
+1947	f-rus-501205fc	redistributed	28	29	29	путеше́ствие	путеше́ствие	journey, voyage, trip	journey, voyage, trip	—	—	—
+1948	f-rus-fcd2b870	redistributed	28	29	29	пацие́нт	пацие́нт	patient	patient	—	—	—
+1949	f-rus-8e9df4ef	redistributed	28	29	29	пережива́ть	пережива́ть	be upset, worry, suffer	be upset, worry, suffer	—	—	—
+1950	f-rus-4f6e7e76	redistributed	28	29	29	скрыва́ть	скрыва́ть	hide, conceal, keep to oneself	hide, conceal, keep to oneself	—	—	—
+1963	f-rus-18c7e594	redistributed	29	30	30	тре́бовать	тре́бовать	demand, need, require	demand, need, require	—	—	—
+1964	f-rus-7cfe8680	redistributed	29	30	30	предпочита́ть	предпочита́ть	prefer	prefer	—	—	—
+1965	f-rus-86523de7	redistributed	29	30	30	броса́ть	броса́ть	throw, hurl, fling	throw, hurl, fling	—	—	—
