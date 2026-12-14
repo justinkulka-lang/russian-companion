@@ -358,7 +358,6 @@ private fun LessonReader(
     audioOwner: Int,
     onBack: () -> Unit,
     firstPageAction: (@Composable () -> Unit)? = null,
-    /** Shown under every page: ways out to listening and reading practice. */
     everyPageAction: (@Composable () -> Unit)? = null,
 ) {
     val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
