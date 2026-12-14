@@ -18,5 +18,5 @@ for i,(t,s,e,txt) in enumerate(rows):
     a=np.frombuffer(subprocess.run(["ffmpeg","-v","quiet","-ss",str(s0),"-t",str(d),"-i",A+t,"-f","f32le","-ac","1","-ar","16000","-"],capture_output=True).stdout,np.float32)
     segs,_=m.transcribe(a,language="ru",beam_size=5,vad_filter=False,condition_on_previous_text=False)
     out[i]=" ".join(x.text.strip() for x in segs)
-    json.dump(out,open('sys.argv[2]','w'),ensure_ascii=False)
+    json.dump(out,open(sys.argv[2],'w'),ensure_ascii=False)
 print('done')
