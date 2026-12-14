@@ -35,9 +35,10 @@ dev.russiancompanion.v2.V2LearnerFieldsTest
 dev.russiancompanion.v2.ui.PhaseBRegressionTest
 dev.russiancompanion.v2.ui.YearOneScreensTest
 
-# Round 2 (12/14/2026): vocabulary round and the remaining Medium and Low audit items.
+# Round 2 (12/14/2026): vocabulary round, the remaining Medium and Low audit items and restored captions.
 dev.russiancompanion.v2.ui.Round2Test
 dev.russiancompanion.v2.ui.WordTrainerTest
 dev.russiancompanion.v2.ui.YearOneScreensTest
 dev.russiancompanion.v2.ui.PhaseBRegressionTest
 dev.russiancompanion.v2.UiStringLintTest
+dev.russiancompanion.v2.ui.YearOnePlanTest
