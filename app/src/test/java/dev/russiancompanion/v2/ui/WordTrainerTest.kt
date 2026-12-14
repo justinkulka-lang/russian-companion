@@ -24,8 +24,8 @@ class WordTrainerTest {
     }
 
     @Test fun everyUnitHasWordsAndEveryRecordingExists() {
-        assertEquals(1523, words.size)
-        assertEquals(1521, words.map { plainWord(it.russian) }.toSet().size)
+        assertEquals(1974, words.size)
+        assertEquals(1972, words.map { plainWord(it.russian) }.toSet().size)
         assertFalse(words.any { word -> word.english.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC } })
         assertEquals((1..30).toSet(), words.map { it.unit }.toSet())
         (1..30).forEach { unit -> assertTrue("unit $unit", words.count { it.unit == unit } >= 15) }

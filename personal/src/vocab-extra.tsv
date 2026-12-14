@@ -297,3 +297,457 @@
 20	подзе'мный	underground
 20	поня'тно	I see, understood
 20	эскала'тор	escalator
+# Round 2 (12/14/2026): everyday words from the A1/A2 comparison in audit/pr86/coverage-gaps.tsv that no card taught through Unit 20.
+# Inflections of taught words, outdated items (cassette, telegram, fax) and the dictionary compounds were left out.
+3	ваш	your (formal or plural)
+3	наш	our
+3	соба'ка	dog
+3	ма'льчик	boy
+3	де'вочка	girl
+3	журна'л	magazine
+3	бу'ква	letter (of the alphabet)
+3	тетра'дь	exercise book
+3	уче'бник	textbook
+3	текст	text
+3	страни'ца	page
+3	фра'за	phrase, sentence
+3	диало'г	dialogue
+3	зонт	umbrella
+3	ча'йник	kettle, teapot
+3	дива'н	sofa
+3	шарф	scarf
+3	ку'ртка	jacket
+3	ю'бка	skirt
+3	плащ	raincoat
+3	носки'	socks
+3	фотоаппара'т	camera
+3	алло'	hello (on the phone)
+3	ударе'ние	stress (on a syllable)
+3	хо'бби	hobby
+3	ви'део	video
+3	пиани'но	piano
+4	арти'ст	performer, actor
+4	арти'стка	performer, actress (woman)
+4	бизнесме'н	businessman
+4	журнали'ст	journalist
+4	писа'тель	writer
+4	поэ'т	poet
+4	музыка'нт	musician
+4	худо'жник	artist, painter
+4	компози'тор	composer
+4	преподава'тель	college teacher
+4	преподава'тельница	college teacher (woman)
+4	учени'к	pupil, schoolboy
+4	учени'ца	pupil, schoolgirl
+4	шко'льник	schoolboy
+4	шко'льница	schoolgirl
+4	англича'нин	Englishman
+4	англича'нка	Englishwoman
+4	испа'нец	Spaniard
+4	испа'нка	Spanish woman
+4	кита'ец	Chinese man
+4	китая'нка	Chinese woman
+4	не'мец	German (man)
+4	не'мка	German woman
+4	францу'з	Frenchman
+4	францу'женка	Frenchwoman
+4	иностра'нец	foreigner
+4	иностра'нка	foreigner (woman)
+4	москви'ч	Muscovite
+4	москви'чка	Muscovite (woman)
+4	по-испа'нски	in Spanish
+4	по-кита'йски	in Chinese
+4	по-неме'цки	in German
+4	по-францу'зски	in French
+4	за'втракать	to have breakfast
+4	обе'дать	to have lunch
+4	у'жинать	to have dinner
+4	отдыха'ть	to rest, relax
+4	рисова'ть	to draw
+4	повторя'ть	to repeat
+4	встреча'ть	to meet (someone)
+4	закрыва'ть	to close
+4	расска'зывать	to tell, talk about
+4	преподава'ть	to teach
+4	фотографи'ровать	to photograph
+4	сосе'дка	neighbour (woman)
+4	хозя'ин	owner, host
+4	хозя'йка	owner, hostess, landlady
+4	а'втор	author
+4	вну'чка	granddaughter
+4	тури'ст	tourist
+5	институ'т	institute, college
+5	кабине'т	office, study
+5	аудито'рия	lecture room
+5	бассе'йн	swimming pool
+5	стадио'н	stadium
+5	зоопа'рк	zoo
+5	цирк	circus
+5	кио'ск	kiosk
+5	поликли'ника	clinic, health centre
+5	столо'вая	canteen, dining room
+5	общежи'тие	student hostel, dormitory
+5	факульте'т	faculty, department
+5	зал	hall
+5	коридо'р	corridor
+5	галере'я	gallery
+5	вы'ставка	exhibition
+5	дворе'ц	palace
+5	собо'р	cathedral
+5	па'мятник	monument
+5	фонта'н	fountain
+5	фа'брика	factory (light industry, such as clothes)
+5	универма'г	department store
+5	бу'лочная	bakery
+5	ле'стница	stairs
+5	по'лка	shelf
+5	река'	river
+5	о'зеро	lake
+5	бе'рег	shore, bank
+5	ро'дина	homeland
+5	приро'да	nature
+5	ле'кция	lecture
+5	чте'ние	reading
+6	сувени'р	souvenir
+6	откры'тка	postcard
+6	конве'рт	envelope
+6	ма'рка	stamp
+6	ви'за	visa
+6	сигаре'та	cigarette
+6	во'дка	vodka
+6	рис	rice
+6	ка'ша	porridge, kasha
+6	щи	cabbage soup
+6	бутербро'д	open sandwich
+6	о'вощи	vegetables
+6	ку'рица	chicken, hen
+6	я'года	berry
+6	футбо'л	football, soccer
+6	баскетбо'л	basketball
+6	волейбо'л	volleyball
+6	те'ннис	tennis
+6	хокке'й	hockey
+6	ша'хматы	chess
+6	бейсбо'л	baseball
+6	гита'ра	guitar
+6	скри'пка	violin
+6	экску'рсия	tour, excursion
+6	бале'т	ballet
+6	о'пера	opera
+6	коме'дия	comedy
+6	програ'мма	programme
+6	переда'ча	programme (TV or radio)
+6	расска'з	short story
+6	рома'н	novel
+6	ска'зка	fairy tale
+6	стихи'	poems, poetry
+6	о'бувь	footwear, shoes
+6	сапо'г	boot
+6	лы'жа	ski
+6	ёлка	New Year tree
+6	пра'здник	holiday, celebration
+6	аппети'т	appetite, as in Приятного аппетита!
+7	акти'вный	active
+7	весёлый	cheerful
+7	ве'село	cheerfully, it is fun
+7	вку'сно	tastily, it tastes good
+7	вку'сный	tasty
+7	внима'тельно	attentively, carefully
+7	внима'тельный	attentive
+7	гро'мко	loudly
+7	дёшево	cheaply, it is cheap
+7	дешёвый	cheap
+7	кори'чневый	brown
+7	се'рый	grey
+7	све'тлый	light, bright
+7	я'ркий	bright
+7	цветно'й	coloured, colour
+7	кру'глый	round
+7	мя'гкий	soft
+7	твёрдый	hard, firm
+7	глубо'кий	deep
+7	широ'кий	wide
+7	у'зкий	narrow
+7	ле'вый	left
+7	сле'ва	on the left
+7	спра'ва	on the right
+7	сме'лый	brave
+7	тала'нтливый	talented
+7	симпати'чный	nice, likeable
+7	мо'дный	fashionable
+7	популя'рный	popular
+7	совреме'нный	modern
+7	ра'зный	different, various
+7	одина'ковый	the same, identical
+7	обыкнове'нный	ordinary
+7	удо'бный	comfortable, convenient
+7	поле'зный	useful
+7	смешно'й	funny
+7	гру'стный	sad
+7	го'рький	bitter
+7	ре'дко	rarely
+7	наприме'р	for example
+7	испа'нский	Spanish
+7	кита'йский	Chinese
+7	неме'цкий	German
+7	францу'зский	French
+7	моско'вский	Moscow (adjective)
+7	росси'йский	Russian (of Russia)
+7	европе'йский	European
+7	городско'й	city, urban
+7	же'нский	women's, female
+7	мужско'й	men's, male
+7	кни'жный	book (adjective), as in book shop
+7	энерги'чный	energetic
+7	о'пытный	experienced
+7	дру'жный	close, friendly
+7	самостоя'тельно	on your own, independently
+7	сосе'дний	neighbouring, next-door
+8	продаве'ц	shop assistant
+8	разме'р	size
+8	тра'нспорт	transport
+8	плюс	plus
+8	ми'нус	minus
+9	киломе'тр	kilometre
+9	метр	metre
+9	сантиме'тр	centimetre
+9	грамм	gram
+9	проце'нт	percent
+9	ци'фра	figure, digit
+9	век	century
+9	полтора'	one and a half
+9	по'лчаса	half an hour
+9	да'та	date
+11	встреча'ться	to meet (each other)
+11	знако'миться	to get acquainted
+11	конча'ться	to end
+11	открыва'ться	to open (itself)
+11	продолжа'ться	to continue, go on
+11	появля'ться	to appear
+11	одева'ться	to get dressed
+11	случа'ться	to happen
+11	зака'нчивать	to finish
+11	вспомина'ть	to remember, recall
+11	запомина'ть	to memorize
+11	замеча'ть	to notice
+11	молча'ть	to be silent
+11	шуме'ть	to be noisy
+11	вчера'шний	yesterday's
+11	ра'ньше	before, earlier
+11	о'тдых	rest, holiday
+11	кани'кулы	school or university holidays
+12	дари'ть	to give (as a present)
+12	сове'товать	to advise
+12	меша'ть	to disturb, get in the way
+12	посыла'ть	to send
+12	приглаша'ть	to invite
+12	объясня'ть	to explain
+12	сообща'ть	to inform, report
+12	передава'ть	to pass on
+12	поздра'вить	to congratulate (perfective)
+12	пожела'ть	to wish (perfective)
+12	поблагодари'ть	to thank (perfective)
+12	посове'товать	to advise (perfective)
+12	пообеща'ть	to promise (perfective)
+12	помеша'ть	to disturb (perfective)
+12	бу'дущий	future, next
+12	уважа'емый	dear, respected (in letters)
+12	объявле'ние	announcement, advert
+13	вы'учить	to learn (by heart) (perfective)
+13	запо'мнить	to memorize (perfective)
+13	изучи'ть	to study (fully) (perfective)
+13	поза'втракать	to have breakfast (perfective)
+13	пообе'дать	to have lunch (perfective)
+13	поу'жинать	to have dinner (perfective)
+13	рассказа'ть	to tell (perfective)
+13	нарисова'ть	to draw (perfective)
+13	повтори'ть	to repeat (perfective)
+13	верну'ться	to come back (perfective)
+13	встре'титься	to meet (perfective)
+13	вы'ключить	to switch off (perfective)
+13	вы'мыть	to wash (perfective)
+13	оде'ться	to get dressed (perfective)
+13	ко'нчиться	to end (perfective)
+13	откры'ться	to open (perfective)
+13	полюби'ть	to fall in love with (perfective)
+13	пошути'ть	to make a joke (perfective)
+13	улыбну'ться	to smile (perfective)
+13	побыва'ть	to visit, spend time in (perfective)
+13	собра'ть	to collect, gather (perfective)
+13	осмотре'ть	to look round, examine (perfective)
+13	око'нчить	to finish, graduate from (perfective)
+13	организова'ть	to organize (perfective)
+13	вы'ступить	to perform, speak in public (perfective)
+13	спеть	to sing (perfective)
+13	поста'вить	to put (standing) (perfective)
+14	жа'рко	it is hot
+14	гру'стно	it is sad
+14	жа'лко	it is a pity (everyday)
+14	возмо'жно	possibly, it is possible
+14	невозмо'жно	impossible
+14	зачем	what for
+14	никуда'	nowhere (to)
+14	нигде'	nowhere
+14	везде'	everywhere
+14	пра'вда	truth
+14	несча'стье	misfortune
+14	снег	snow
+14	температу'ра	temperature
+14	гра'дус	degree
+14	грипп	flu
+14	лека'рство	medicine (a drug)
+14	голова'	head
+14	лоб	forehead
+15	класть	to put (lying)
+15	ста'вить	to put (standing)
+15	выключа'ть	to switch off
+15	включа'ть	to switch on
+15	меня'ть	to change
+15	изменя'ть	to change
+15	выбира'ть	to choose
+15	собира'ть	to collect
+15	вари'ть	to cook, boil
+15	целова'ть	to kiss
+15	устава'ть	to get tired
+15	осма'тривать	to look round, examine
+15	дока'зывать	to prove
+15	ока'нчивать	to finish (school or university)
+16	фи'зика	physics
+16	хи'мия	chemistry
+16	матема'тика	mathematics
+16	геогра'фия	geography
+16	психоло'гия	psychology
+16	филосо'фия	philosophy
+16	филоло'гия	philology, language and literature
+16	медици'на	medicine (the science)
+16	литерату'ра	literature
+16	архитекту'ра	architecture
+16	нау'ка	science
+16	те'хника	technology, machinery
+16	жи'вопись	painting
+16	поэ'зия	poetry
+16	рели'гия	religion
+16	биогра'фия	biography
+16	фи'зик	physicist
+16	хи'мик	chemist
+16	матема'тик	mathematician
+16	био'лог	biologist
+16	гео'граф	geographer
+16	психо'лог	psychologist
+16	фило'соф	philosopher
+16	фило'лог	philologist
+16	исто'рик	historian
+16	архите'ктор	architect
+16	юри'ст	lawyer
+16	специали'ст	specialist
+16	профе'ссор	professor
+16	аспира'нт	postgraduate student
+16	учёный	scientist
+16	перево'дчик	translator, interpreter
+16	экскурсово'д	tour guide
+16	режиссёр	film or stage director
+16	певе'ц	singer
+16	певи'ца	singer (woman)
+16	спортсме'н	athlete
+16	футболи'ст	footballer
+16	хоккеи'ст	hockey player
+16	шахмати'ст	chess player
+16	чемпио'н	champion
+16	космона'вт	cosmonaut
+16	фе'рмер	farmer
+16	строи'тель	builder
+16	рабо'чий	worker
+16	дире'ктор	director, head
+16	медсестра'	nurse
+16	пенсионе'р	pensioner
+16	пенсионе'рка	pensioner (woman)
+16	домохозя'йка	housewife
+16	тала'нт	talent
+16	роль	role, part
+16	хара'ктер	character, personality
+16	ю'мор	humour
+16	дру'жба	friendship
+16	образова'ние	education
+16	о'бщество	society
+16	эне'ргия	energy
+16	уча'ствовать	to take part
+16	путеше'ствовать	to travel
+16	стро'ить	to build
+16	нау'чный	scientific
+16	истори'ческий	historical
+16	экономи'ческий	economic
+16	техни'ческий	technical
+16	спорти'вный	sports (adjective)
+16	уче'бный	educational, study
+16	студе'нческий	student (adjective)
+16	университе'тский	university (adjective)
+16	госуда'рственный	state (adjective)
+16	междунаро'дный	international
+16	национа'льный	national
+16	наро'дный	folk, people's
+16	госуда'рство	state, country
+16	жи'тель	resident, inhabitant
+16	профе'ссия	profession
+16	предме'т	subject (at school)
+16	зада'ча	task, problem
+16	молодёжь	young people
+16	молодёжный	youth (adjective)
+16	ю'ноша	young man
+16	ю'ность	youth (time of life)
+16	ста'рость	old age
+16	пе'нсия	pension
+16	молоде'ц	well done
+16	фи'рма	company, firm
+16	чита'тель	reader
+16	зо'лото	gold
+16	сам	-self (myself, himself, by oneself)
+16	себя'	oneself (reflexive pronoun)
+17	весе'нний	spring (adjective)
+17	ле'тний	summer (adjective)
+17	осе'нний	autumn (adjective)
+17	зи'мний	winter (adjective)
+17	прие'зд	arrival
+17	собра'ние	meeting
+17	та'нец	a dance
+17	за'муж	married (of a woman), as in выйти замуж
+18	сре'дний	middle, average
+18	се'верный	northern
+18	ю'жный	southern
+18	восто'чный	eastern
+18	за'падный	western
+18	ми'рный	peaceful
+18	удиви'тельный	amazing
+18	беспла'тный	free (of charge)
+19	уве'рен	sure, certain
+19	согла'сен	agree(s)
+19	сдава'ть	to take (an exam)
+19	поступа'ть	to apply, enter (university)
+19	па'дать	to fall
+19	висе'ть	to hang
+20	лета'ть	to fly (around, regularly)
+20	плыть	to swim, sail (one way)
+20	везти'	to carry, drive (one way)
+20	приезжа'ть	to arrive, come
+20	переходи'ть	to cross
+20	переводи'ть	to translate
+20	ко'смос	space, the cosmos
+20	косми'ческий	space (adjective)
+20	ваго'н	railway carriage
+# Round 2: words the reading and speaking tasks use that no card taught (audit M8).
+3	америка'нец	American (man)
+3	плита'	cooker, stove
+3	холоди'льник	fridge
+7	ую'тный	cosy
+9	кило'	kilo
+10	ноутбу'к	laptop
+10	при'нтер	printer
+12	сочине'ние	essay, composition
+14	выходно'й	day off
+15	платфо'рма	platform
+15	мёд	honey
+16	на'бережная	embankment, riverside walk
+16	пиро'г	pie
+19	приглаше'ние	invitation
+19	обменя'ть	to exchange (perfective)
+20	спе'шить	to hurry
+14	выходны'е	the weekend

@@ -103,8 +103,12 @@ internal data class WordState(val box: Int, val dueDay: Long, val recalled: Bool
 internal const val WORD_ANKI_BOX = -1
 internal const val WORD_RECALL_GATE_BOX = 3
 internal const val WORD_SPELL_FROM_BOX = 2
-internal val WORD_DAILY_NEW_CHOICES = intArrayOf(5, 8, 12)
-internal const val WORD_DAILY_NEW_DEFAULT = 8
+internal val WORD_DAILY_NEW_CHOICES = intArrayOf(5, 8, 10, 12)
+/** Round 2 (12/14/2026): about 1,750 words through Unit 20 need about 10 new a day to be met by WORD_PACE_DAY. */
+internal const val WORD_DAILY_NEW_DEFAULT = 10
+/** Meet every word through Unit 20 by this day: Lesson 20 on time for the August test, with review time before it. */
+internal val WORD_PACE_DAY: LocalDate = LocalDate.of(2027, 6, 20)
+internal const val WORD_PACE_LAST_UNIT = 20
 internal const val WORD_SECONDS_PER_CARD = 8
 internal const val WORD_SESSION_LIMIT = 30
 
@@ -184,6 +188,17 @@ internal class WordPlanStore(context: Context) {
         const val KEY_COUNT = "new_count"
         const val KEY_PRIORITY = "priority"
     }
+}
+
+/** Words through Unit 20 not yet met (a word sent to Anki counts as met). */
+internal fun wordsNotYetMet(words: List<VocabWord>, states: Map<String, WordState>): Int =
+    words.count { it.unit <= WORD_PACE_LAST_UNIT && it.id !in states }
+
+/** New words a day needed to meet the rest by WORD_PACE_DAY; after that day, all of them today. */
+internal fun wordsPerDayNeeded(notYetMet: Int, today: Long): Int {
+    if (notYetMet <= 0) return 0
+    val days = (WORD_PACE_DAY.toEpochDay() - today + 1).coerceAtLeast(1L)
+    return ((notYetMet + days - 1) / days).toInt()
 }
 
 /** New words still allowed today under the daily limit. */
@@ -399,6 +414,16 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             "New words today: $metToday of $dailyLimit." + if (counts.due > 0) " Due words take about $dueMinutes min." else "",
             modifier = Modifier.semantics { testTag = "v2-words-daily" },
         )
+        val notYetMet = remember(words, states) { wordsNotYetMet(words, states) }
+        if (notYetMet > 0) {
+            val needed = wordsPerDayNeeded(notYetMet, today)
+            Text(
+                "Pace: $notYetMet words through Unit $WORD_PACE_LAST_UNIT still to meet. To meet them all by " +
+                    "${planDay(WORD_PACE_DAY.toEpochDay())}, take about $needed new a day" +
+                    if (needed > dailyLimit) ", more than your $dailyLimit." else ".",
+                modifier = Modifier.semantics { testTag = "v2-words-pace" },
+            )
+        }
         FlowRow(Modifier.fillMaxWidth()) {
             WORD_DAILY_NEW_CHOICES.forEach { choice ->
                 TextButton(onClick = {

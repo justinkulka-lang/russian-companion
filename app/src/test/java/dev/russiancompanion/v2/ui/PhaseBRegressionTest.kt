@@ -48,8 +48,8 @@ class PhaseBRegressionTest {
             addPriority("x")
         }
         WordPlanStore(context).apply {
-            assertEquals(0, newWordsLeftToday(dailyNewLimit, newMetToday(100)))
-            assertEquals(6, newWordsLeftToday(dailyNewLimit, newMetToday(101)))
+            assertEquals(WORD_DAILY_NEW_DEFAULT - 8, newWordsLeftToday(dailyNewLimit, newMetToday(100)))
+            assertEquals(WORD_DAILY_NEW_DEFAULT - 2, newWordsLeftToday(dailyNewLimit, newMetToday(101)))
             assertEquals(listOf("x"), priority())
         }
         val result = ReadingResult(100, 2, 3, true)
