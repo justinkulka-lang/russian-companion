@@ -253,6 +253,22 @@ class AndroidPracticeAudioTest {
     }
 
     @Test
+    fun anInterruptionCannotEraseAnActualTrackedStartWhileMainThreadIsBusy() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        writeModelCache(context, MODEL_REF)
+        val factory = RecordingPlayerFactory()
+        val main = ArrayDeque<() -> Unit>()
+        val audio = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() },
+            dispatchResult = { main.addLast(it) })
+        val events = mutableListOf<String>()
+        audio.playModelTracked(MODEL_REF, { events += "started" }) { events += "finished $it" }
+        assertTrue(factory.created.single().started)
+        audio.stopPlayback()
+        while (main.isNotEmpty()) main.removeFirst()()
+        assertEquals(listOf("started", "finished false"), events)
+    }
+
+    @Test
     fun aSlowRangeAwaitsSeekAndStoppingInvalidatesThePendingStart() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         writeModelCache(context, MODEL_REF)

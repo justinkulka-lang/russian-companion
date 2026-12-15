@@ -183,17 +183,29 @@ def main(dict_dir):
     by_id = {row[0]: row for row in rows}
     ranks = {f"f-{cid}": rank for rank, (cid, _) in enumerate(freq)}
     overrides = set()
+    latest = {}
     for line in (ROOT / "personal/src/vocab-placement.tsv").read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"): continue
         key, unit, evidence = line.split("\t")
-        if key in overrides or not evidence or (unit != "-" and not 1 <= int(unit) <= 30):
+        limit = unit.startswith("<=")
+        if limit:
+            unit = unit[2:]
+        if key in overrides or not evidence or ((limit or unit != "-") and not 1 <= int(unit) <= 30):
             raise ValueError(line)
         overrides.add(key)
-        by_id[key][1] = None if unit == "-" else int(unit)
+        if limit:
+            latest[key] = int(unit)
+        else:
+            by_id[key][1] = None if unit == "-" else int(unit)
     leftover = [(ranks[row[0]], row) for row in rows if row[1] is None]
     leftover.sort()
     for i, (_, row) in enumerate(leftover):
         row[1] = 1 + (30 * i // len(leftover))
+
+    # Moving a filler forward for a task or a deadline should leave every
+    # other frequency slot intact, including the last one in Unit 20.
+    for key, unit in latest.items():
+        by_id[key][1] = min(by_id[key][1], unit)
 
     rows.sort(key=lambda r: (r[1], r[0].startswith("f-")))
     out = ASSETS / "vocab/words.tsv"

@@ -299,18 +299,18 @@
 20	эскала'тор	escalator
 # Round 2 (12/14/2026): everyday words from the A1/A2 comparison in audit/pr86/coverage-gaps.tsv that no card taught through Unit 20.
 # Inflections of taught words, outdated items (cassette, telegram, fax) and the dictionary compounds were left out.
-3	ваш	your (formal or plural)
+2	ваш	your (formal or plural)
 3	наш	our
 3	соба'ка	dog
-3	ма'льчик	boy
-3	де'вочка	girl
+3	ма'льчик	boy (a child)
+3	де'вочка	girl (a child)
 3	журна'л	magazine
 3	бу'ква	letter (of the alphabet)
 3	тетра'дь	exercise book
 3	уче'бник	textbook
 3	текст	text
 3	страни'ца	page
-3	фра'за	phrase, sentence
+3	фра'за	phrase, utterance
 3	диало'г	dialogue
 3	зонт	umbrella
 3	ча'йник	kettle, teapot
@@ -337,8 +337,8 @@
 4	компози'тор	composer
 4	преподава'тель	college teacher
 4	преподава'тельница	college teacher (woman)
-4	учени'к	pupil, schoolboy
-4	учени'ца	pupil, schoolgirl
+4	учени'к	male pupil, learner
+4	учени'ца	female pupil, learner
 4	шко'льник	schoolboy
 4	шко'льница	schoolgirl
 4	англича'нин	Englishman
@@ -357,7 +357,7 @@
 4	москви'чка	Muscovite (woman)
 4	по-испа'нски	in Spanish
 4	по-кита'йски	in Chinese
-4	по-неме'цки	in German
+3	по-неме'цки	in German
 4	по-францу'зски	in French
 4	за'втракать	to have breakfast
 4	обе'дать	to have lunch
@@ -365,10 +365,10 @@
 4	отдыха'ть	to rest, relax
 4	рисова'ть	to draw
 4	повторя'ть	to repeat
-4	встреча'ть	to meet (someone)
+4	встреча'ть	to meet someone on arrival
 4	закрыва'ть	to close
 4	расска'зывать	to tell, talk about
-4	преподава'ть	to teach
+4	преподава'ть	to teach a subject
 4	фотографи'ровать	to photograph
 4	сосе'дка	neighbour (woman)
 4	хозя'ин	owner, host
@@ -377,7 +377,7 @@
 4	вну'чка	granddaughter
 4	тури'ст	tourist
 5	институ'т	institute, college
-5	кабине'т	office, study
+5	кабине'т	private office, study room
 5	аудито'рия	lecture room
 5	бассе'йн	swimming pool
 5	стадио'н	stadium
@@ -403,7 +403,7 @@
 5	по'лка	shelf
 5	река'	river
 5	о'зеро	lake
-5	бе'рег	shore, bank
+5	бе'рег	shore, riverbank
 5	ро'дина	homeland
 5	приро'да	nature
 5	ле'кция	lecture
@@ -440,7 +440,7 @@
 6	расска'з	short story
 6	рома'н	novel
 6	ска'зка	fairy tale
-6	стихи'	poems, poetry
+6	стихи'	poems, verses
 6	о'бувь	footwear, shoes
 6	сапо'г	boot
 6	лы'жа	ski
@@ -459,12 +459,12 @@
 7	дешёвый	cheap
 7	кори'чневый	brown
 7	се'рый	grey
-7	све'тлый	light, bright
+7	све'тлый	light in colour, well lit
 7	я'ркий	bright
-7	цветно'й	coloured, colour
+7	цветно'й	coloured (adjective)
 7	кру'глый	round
-7	мя'гкий	soft
-7	твёрдый	hard, firm
+7	мя'гкий	soft, mild
+7	твёрдый	hard to the touch, firm
 7	глубо'кий	deep
 7	широ'кий	wide
 7	у'зкий	narrow
@@ -484,7 +484,7 @@
 7	поле'зный	useful
 7	смешно'й	funny
 7	гру'стный	sad
-7	го'рький	bitter
+7	го'рький	bitter (taste)
 7	ре'дко	rarely
 7	наприме'р	for example
 7	испа'нский	Spanish
@@ -494,7 +494,7 @@
 7	моско'вский	Moscow (adjective)
 7	росси'йский	Russian (of Russia)
 7	европе'йский	European
-7	городско'й	city, urban
+7	городско'й	urban, of a city
 7	же'нский	women's, female
 7	мужско'й	men's, male
 7	кни'жный	book (adjective), as in book shop
@@ -517,32 +517,32 @@
 9	век	century
 9	полтора'	one and a half
 9	по'лчаса	half an hour
-9	да'та	date
+9	да'та	calendar date
 11	встреча'ться	to meet (each other)
 11	знако'миться	to get acquainted
 11	конча'ться	to end
 11	открыва'ться	to open (itself)
 11	продолжа'ться	to continue, go on
-11	появля'ться	to appear
+11	появля'ться	to appear, come into view (imperfective)
 11	одева'ться	to get dressed
-11	случа'ться	to happen
+11	случа'ться	to happen (imperfective)
 11	зака'нчивать	to finish
 11	вспомина'ть	to remember, recall
 11	запомина'ть	to memorize
-11	замеча'ть	to notice
+11	замеча'ть	to notice (imperfective)
 11	молча'ть	to be silent
 11	шуме'ть	to be noisy
 11	вчера'шний	yesterday's
-11	ра'ньше	before, earlier
+7	ра'ньше	before, earlier
 11	о'тдых	rest, holiday
 11	кани'кулы	school or university holidays
 12	дари'ть	to give (as a present)
 12	сове'товать	to advise
 12	меша'ть	to disturb, get in the way
-12	посыла'ть	to send
-12	приглаша'ть	to invite
-12	объясня'ть	to explain
-12	сообща'ть	to inform, report
+12	посыла'ть	to send (imperfective)
+12	приглаша'ть	to invite (imperfective)
+12	объясня'ть	to explain (imperfective)
+12	сообща'ть	to inform, report (imperfective)
 12	передава'ть	to pass on
 12	поздра'вить	to congratulate (perfective)
 12	пожела'ть	to wish (perfective)
@@ -561,14 +561,14 @@
 13	поу'жинать	to have dinner (perfective)
 13	рассказа'ть	to tell (perfective)
 13	нарисова'ть	to draw (perfective)
-13	повтори'ть	to repeat (perfective)
+4	повтори'ть	to repeat (perfective)
 13	верну'ться	to come back (perfective)
-13	встре'титься	to meet (perfective)
+13	встре'титься	to meet each other (perfective)
 13	вы'ключить	to switch off (perfective)
 13	вы'мыть	to wash (perfective)
 13	оде'ться	to get dressed (perfective)
 13	ко'нчиться	to end (perfective)
-13	откры'ться	to open (perfective)
+13	откры'ться	to open by itself (perfective)
 13	полюби'ть	to fall in love with (perfective)
 13	пошути'ть	to make a joke (perfective)
 13	улыбну'ться	to smile (perfective)
@@ -576,7 +576,7 @@
 13	собра'ть	to collect, gather (perfective)
 13	осмотре'ть	to look round, examine (perfective)
 13	око'нчить	to finish, graduate from (perfective)
-13	организова'ть	to organize (perfective)
+13	организова'ть	to organize (can be perfective or imperfective)
 13	вы'ступить	to perform, speak in public (perfective)
 13	спеть	to sing (perfective)
 13	поста'вить	to put (standing) (perfective)
@@ -585,7 +585,7 @@
 14	жа'лко	it is a pity (everyday)
 14	возмо'жно	possibly, it is possible
 14	невозмо'жно	impossible
-14	зачем	what for
+14	заче'м	what for
 14	никуда'	nowhere (to)
 14	нигде'	nowhere
 14	везде'	everywhere
@@ -602,8 +602,8 @@
 15	ста'вить	to put (standing)
 15	выключа'ть	to switch off
 15	включа'ть	to switch on
-15	меня'ть	to change
-15	изменя'ть	to change
+15	меня'ть	to change, swap or replace (imperfective)
+15	изменя'ть	to alter or modify (imperfective)
 15	выбира'ть	to choose
 15	собира'ть	to collect
 15	вари'ть	to cook, boil
@@ -638,7 +638,7 @@
 16	фило'лог	philologist
 16	исто'рик	historian
 16	архите'ктор	architect
-16	юри'ст	lawyer
+16	юри'ст	legal professional, lawyer
 16	специали'ст	specialist
 16	профе'ссор	professor
 16	аспира'нт	postgraduate student
@@ -678,7 +678,7 @@
 16	экономи'ческий	economic
 16	техни'ческий	technical
 16	спорти'вный	sports (adjective)
-16	уче'бный	educational, study
+16	уче'бный	educational, for study (adjective)
 16	студе'нческий	student (adjective)
 16	университе'тский	university (adjective)
 16	госуда'рственный	state (adjective)
@@ -689,7 +689,7 @@
 16	жи'тель	resident, inhabitant
 16	профе'ссия	profession
 16	предме'т	subject (at school)
-16	зада'ча	task, problem
+16	зада'ча	task, problem to solve
 16	молодёжь	young people
 16	молодёжный	youth (adjective)
 16	ю'ноша	young man
@@ -700,14 +700,14 @@
 16	фи'рма	company, firm
 16	чита'тель	reader
 16	зо'лото	gold
-16	сам	-self (myself, himself, by oneself)
-16	себя'	oneself (reflexive pronoun)
+16	сам	oneself, in person (emphatic, masculine)
+15	себя'	oneself (reflexive pronoun)
 17	весе'нний	spring (adjective)
 17	ле'тний	summer (adjective)
 17	осе'нний	autumn (adjective)
 17	зи'мний	winter (adjective)
 17	прие'зд	arrival
-17	собра'ние	meeting
+17	собра'ние	group meeting, assembly
 17	та'нец	a dance
 17	за'муж	into marriage (of a woman: to get married)
 18	сре'дний	middle, average
@@ -718,21 +718,21 @@
 18	ми'рный	peaceful
 18	удиви'тельный	amazing
 18	беспла'тный	free (of charge)
-19	уве'рен	sure, certain
-19	согла'сен	agree(s)
+19	уве'рен	sure, confident (masculine short form)
+19	согла'сен	in agreement (masculine short form)
 19	сдава'ть	to take (an exam)
-19	поступа'ть	to apply, enter (university)
+19	поступа'ть	to enter, enrol at a university
 19	па'дать	to fall
-19	висе'ть	to hang
+19	висе'ть	to be hanging
 20	лета'ть	to fly (around, regularly)
 20	плыть	to swim, sail (one way)
-20	везти'	to carry, drive (one way)
-20	приезжа'ть	to arrive, come
+20	везти'	to transport by vehicle (one direction)
+20	приезжа'ть	to arrive by vehicle (imperfective)
 20	переходи'ть	to cross
-20	переводи'ть	to translate
+20	переводи'ть	to translate (imperfective)
 20	ко'смос	space, the cosmos
 20	косми'ческий	space (adjective)
-20	ваго'н	railway carriage
+15	ваго'н	railway carriage
 # Round 2: words the reading and speaking tasks use that no card taught (audit M8).
 3	америка'нец	American (man)
 3	плита'	cooker, stove
@@ -749,5 +749,5 @@
 16	пиро'г	pie
 19	приглаше'ние	invitation
 19	обменя'ть	to exchange (perfective)
-20	спе'шить	to hurry
+20	спеши'ть	to hurry
 14	выходны'е	the weekend

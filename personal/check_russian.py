@@ -54,12 +54,23 @@ _kw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_words.txt"
 for _line in open(_kw, encoding="utf-8"):
     if not _line.startswith("#"):
         KNOWN.update(w.lower() for w in _line.split())
+# Validate hyphenated по- adverbs against the full dictionary entry and stress.
+# Unlisted combinations still get the usual component checks.
+word = "[А-Яа-яЁё" + ACUTE + "]+"
+def tokens(line):
+    for compound in re.finditer(word + "(?:-" + word + ")*", line):
+        if norm(compound[0]).startswith("по-") and norm(compound[0]) in forms:
+            yield compound
+        else:
+            yield from component.finditer(line, compound.start(), compound.end())
+
+component = re.compile(word)
 bad = 0
 for path in sys.argv[2:]:
     text = open(path, encoding="utf-8").read()
     for lineno, line in enumerate(text.splitlines(), 1):
         line = unicodedata.normalize("NFC", line)
-        for m in re.finditer("[А-Яа-яЁё" + ACUTE + "]+", line):
+        for m in tokens(line):
             tok = m.group(0)
             k = norm(tok)
             if len(k) == 1:  # single letters (letter names, one-letter words)

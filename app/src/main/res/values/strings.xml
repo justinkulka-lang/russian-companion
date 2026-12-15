@@ -295,4 +295,10 @@
     <string name="reader_finished">First Russian Reader chapters finished so far — %1$d</string>
     <string name="trainer_due_and_new">Start with %1$d due and up to %2$d new</string>
     <string name="trainer_due">Start with %1$d due</string>
+    <string name="trainer_goal_remaining">You have %1$d left to meet through Unit %2$d. %3$s</string>
+    <string name="trainer_goal_rate">To finish by %1$s, average %2$d new per day, including today. Clear reviews in extra sittings if needed.</string>
+    <string name="trainer_goal_limit">You need an average of %3$d new per day through %1$s. Raise your limit above %2$d to have enough slots left.</string>
+    <string name="trainer_goal_out_of_reach">Even the highest daily limit leaves too few slots through %1$s. Continue at a manageable pace.</string>
+    <string name="trainer_goal_passed">The %1$s goal date has passed. Keep introducing words and reviewing them.</string>
+    <string name="exam_preparing_audio">Starting audio…</string>
 </resources>

@@ -105,7 +105,7 @@ internal class AndroidPracticeAudio(
     }
 
     override fun playModelTracked(localAudioReference: String, onStarted: () -> Unit, onFinished: (Boolean) -> Unit) {
-        playFile(1.0f, { cacheModel(localAudioReference, null) }, onStarted, onFinished)
+        playFile(1.0f, { cacheModel(localAudioReference, null) }, onStarted, onFinished, trackStart = true)
     }
 
     override fun playModelRange(localAudioReference: String, speed: Float, startMs: Int, endMs: Int, onFinished: (Boolean) -> Unit) {
@@ -133,6 +133,7 @@ internal class AndroidPracticeAudio(
         startMs: Int = 0,
         endMs: Int = 0,
         watch: Boolean = false,
+        trackStart: Boolean = false,
     ) {
         positionMs.set(-1)
         if (!requestFocus()) {
@@ -165,7 +166,11 @@ internal class AndroidPracticeAudio(
                 settle { onFinished(false) }
             } else {
                 playback.play(available.absolutePath, speed, canStart = ::current,
-                    onStarted = { dispatchResult { if (current()) onStarted() } },
+                    // For a one-play item the start is a fact even if Stop arrives
+                    // before the main looper handles its next callback.
+                    onStarted = {
+                        if (trackStart) onStarted() else dispatchResult { if (current()) onStarted() }
+                    },
                     onFinished = { succeeded -> settle { if (watch && !current()) onInterrupted() else onFinished(succeeded) } },
                     onInterrupted = { settle(onInterrupted) },
                     startMs = startMs,

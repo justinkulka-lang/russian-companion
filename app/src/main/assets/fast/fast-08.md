@@ -54,7 +54,7 @@ For many Russians a night out in a restaurant is an event, and there's no reason
 Сала́т means salad. Ask what is in it, as ingredients vary.
 зелёный сала́т || green salad
 сала́т из огурцо́в || cucumber salad
-сала́т из лу́ка || spring onion salad
+сала́т из лу́ка || onion salad
 сала́т из помидо́ров || tomato salad
 сала́т из реди́ски || radish salad
 

@@ -17,7 +17,7 @@ class Round2Test {
     @Test fun everydayWordsFromTheComparisonComeBeforeUnitTwenty() {
         val byWord = words.associateBy { plainWord(it.russian) }
         for (w in listOf("ваш", "наш", "собака", "мальчик", "виза", "снег", "футбол", "поликлиника", "холодильник",
-            "никогда", "вопрос", "экзамен", "ошибка", "поэтому", "кровать")) {
+            "домашний", "честный", "очки", "подарить", "прибыть", "никогда", "вопрос", "экзамен", "ошибка", "поэтому", "кровать")) {
             val word = byWord[plainWord(w)]
             assertTrue(w, word != null && word.unit <= WORD_PACE_LAST_UNIT)
         }
@@ -64,9 +64,9 @@ class Round2Test {
     @Test fun stretchFollowUpsAreMarked() {
         val situations = parseSpeaking(File(assets, SPEAKING_PATH).readText())
         val family = situations.single { it.id == "family" }
-        assertEquals(listOf(false, true, false), family.followUps.map { it.stretch })
+        assertEquals(listOf(true, true, false), family.followUps.map { it.stretch })
         assertTrue(situations.flatMap { it.followUps }.none { it.russian.startsWith("+") })
-        assertTrue(situations.flatMap { it.followUps }.count { it.stretch } >= 5)
+        assertEquals(16, situations.flatMap { it.followUps }.count { it.stretch })
     }
 
     @Test fun aLineStopsShowingSoonAfterItEnds() {
@@ -82,5 +82,41 @@ class Round2Test {
         assertEquals(listOf(dog.id), pageNewWords(page, words, emptySet(), emptyList()).filter { it.id == dog.id }.map { it.id })
         assertFalse(pageNewWords(page, words, setOf(dog.id), emptyList()).any { it.id == dog.id })
         assertFalse(pageNewWords(page, words, emptySet(), listOf(dog.id)).any { it.id == dog.id })
+    }
+
+    @Test fun spellingCuesDistinguishNewAspectAndMotionPairs() {
+        val byId = words.associateBy { it.id }
+        assertEquals("спеши́ть", byId.getValue("x-спешить").russian)
+        assertEquals("заче́м", byId.getValue("x-зачем").russian)
+        assertEquals(7, byId.getValue("x-горький").unit)
+        assertEquals(15, byId.getValue("x-вагон").unit)
+        assertEquals(12, byId.getValue("f-rus-5aa91b45").unit)
+        assertTrue("imperfective" in byId.getValue("x-объяснять").english)
+        assertTrue("vehicle" in byId.getValue("x-приезжать").english)
+        assertFalse(byId.getValue("x-менять").english == byId.getValue("x-изменять").english)
+    }
+
+    @Test fun pageImportsDoNotConfuseStressOrDots() {
+        val page = NotePage("p", listOf(NoteBlock.Paragraph("Дома́. Всё.")))
+        val expected = setOf("дома́", "всё")
+        val cards = pageNewWords(page, words, emptySet(), emptyList())
+        assertEquals(expected, cards.map { it.russian.lowercase() }.toSet())
+        assertTrue(pageNewWords(page, words, emptySet(), cards.map { it.id }).isEmpty())
+    }
+
+    @Test fun onlyTheUnseenCardsThroughTwentyAffectPace() {
+        val bank = listOf(1, 7, 9, 20, 20, 21).mapIndexed { i, unit -> VocabWord(i.toString(), unit, "", "", "") }
+        val states = listOf(WORD_ANKI_BOX, 0, 2, 6).mapIndexed { i, box -> i.toString() to WordState(box, 0) }.toMap()
+        assertEquals(1, wordsNotYetMet(bank, states))
+        assertEquals(10, WORD_DAILY_NEW_DEFAULT)
+        assertEquals(listOf(5, 8, 10, 12), WORD_DAILY_NEW_CHOICES.toList())
+        val target = WORD_PACE_DAY.toEpochDay()
+        assertEquals(0L, remainingWordSlots(target + 1, 0, 12))
+        assertEquals(0L, remainingWordSlots(target, 10, 10))
+        assertEquals(2L, remainingWordSlots(target, 10, 12))
+        assertEquals(10L, remainingWordSlots(target - 1, 12, 10))
+        assertEquals(16L, remainingWordSlots(target - 1, 8, 12))
+        assertEquals(9, wordsPerDayNeeded(9, WORD_PACE_DAY.toEpochDay()))
+        assertEquals(5, wordsPerDayNeeded(9, WORD_PACE_DAY.toEpochDay() - 1))
     }
 }

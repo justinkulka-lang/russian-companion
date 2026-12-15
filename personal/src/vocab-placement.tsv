@@ -1,4 +1,4 @@
-# Existing word ID	unit (or - for frequency)	evidence for the exception
+# Existing word ID	unit (- for frequency, <=N for a latest unit after scheduling)	evidence for the exception
 f-rus-be63f73e	27	уби́ть — ex-u27-passive-2 убитый
 p-ex-or-u8-plural-11	3	дома́ — fast-02.md:151 plural, unlike the adverb in the U2 story
 f-rus-8dd7cbaf	18	все — unit-18.md:66 всех, distinct from всё in U2
@@ -36,7 +36,7 @@ f-rus-1b10d900	5	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before 
 f-rus-e03de880	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
 f-rus-3d3fc461	17	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
 f-rus-06bd77eb	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
-f-rus-c85f5c7e	4	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-c85f5c7e	3	speaking languages (U3) uses изучаю
 f-rus-2c47c75b	14	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
 f-rus-f2ddbbde	19	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
 f-rus-ca826c60	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
@@ -88,3 +88,9 @@ x-этаж	8	speaking "home" (U8) uses этаж
 f-rus-3f17e80f	8	reading r08 (U8) uses цветы
 f-rus-4e16732d	15	speaking "ticket" (U15) uses обратно
 f-rus-002a8d95	7	adjectives are taught in U7; speaking "describe" (U16) uses высокий
+x-горький	7	FAST 2:56 names Gorky, not a bitter taste. Introduce with adjectives.
+f-rus-5aa91b45	<=12	speaking time (U12) asks when you get up, встаёте
+f-rus-c22df6dc	<=19	домашний, retained from U19 in the pre-test vocabulary
+f-rus-e91231ae	<=19	честный, retained from U19 in the pre-test vocabulary
+f-rus-63ce027e	<=20	очки, retained from U20 in the pre-test vocabulary
+f-rus-83fd8231	<=20	подарить, retained from U20 in the pre-test vocabulary
