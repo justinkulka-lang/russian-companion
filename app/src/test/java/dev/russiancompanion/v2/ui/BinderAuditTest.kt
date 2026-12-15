@@ -1,0 +1,117 @@
+package dev.russiancompanion.v2.ui
+
+import java.io.File
+import java.time.LocalDate
+import kotlin.random.Random
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Binder self-audit (12/15/2026): the app against Study Guide rev 17 and the FAST binder pages (rev 16.3). */
+class BinderAuditTest {
+    private val root = listOf(File("."), File("..")).first { File(it, "app/src/main").isDirectory }
+    private val assets = File(root, "app/src/main/assets")
+    private val words by lazy { parseVocab(File(assets, "vocab/words.tsv").readText()) }
+
+    @Test fun wordPaceFollowsTheBinderBlockFourDeadlineAndReadsAhead() {
+        assertEquals(LocalDate.of(2027, 8, 7), WORD_PACE_DAY)
+        assertEquals(BINDER_BLOCK4_DAY, WORD_PACE_DAY)
+        val small = (1..3).flatMap { u -> (1..10).map { VocabWord("u$u-$it", u, "r$u$it", "e$u$it", "") } }
+        assertEquals(3, lookaheadUnit(small, 1, emptyMap()))
+        val many = (1..3).flatMap { u -> (1..30).map { VocabWord("u$u-$it", u, "r$u$it", "e$u$it", "") } }
+        assertEquals(1, lookaheadUnit(many, 1, emptyMap()))
+        val met = many.filter { it.unit == 1 }.take(20).associate { it.id to WordState(1, 0) }
+        assertEquals(2, lookaheadUnit(many, 1, met))
+        val pool = trainerPool(many, WordScope.UP_TO_CURRENT, 1, 1, emptyList(), met)
+        assertTrue(pool.any { it.unit == 2 })
+        assertTrue(trainerPool(many, WordScope.UNIT, 1, 1, emptyList(), met).all { it.unit == 1 })
+    }
+
+    @Test fun fastTracksAndClipsCarryTheirBinderLesson() {
+        assertEquals(1, FastLessons.binderLesson(1, "06"))
+        assertEquals(2, FastLessons.binderLesson(1, "07"))
+        assertEquals(2, FastLessons.binderLesson(1, "S01"))
+        assertEquals(6, FastLessons.binderLesson(4, "03"))
+        assertEquals(12, FastLessons.binderLesson(6, "03"))
+        assertEquals(10, FastLessons.binderLesson(7, "08"))
+        assertEquals(14, FastLessons.binderLesson(8, "05"))
+        assertEquals(18, FastLessons.binderLesson(10, "04"))
+        assertNull(FastLessons.binderLesson(2, "S01"))
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        val byId = clips.associateBy { it.id }
+        assertEquals(14, byId.getValue("f08-d").lesson)
+        assertEquals(18, byId.getValue("f10-b").lesson)
+        assertEquals(16, byId.getValue("f10-a").lesson)
+        assertTrue(clips.all { it.lesson in 1..20 })
+        assertTrue(clips.all { FastLessons.forUnit(it.lesson).contains(it.fast) })
+        assertFalse(clipForUnit(byId.getValue("f08-d"), 13))
+        assertTrue(clipForUnit(byId.getValue("f08-d"), 14))
+        assertTrue(clipForUnit(byId.getValue("f08-d"), null))
+    }
+
+    @Test fun splitFastLessonsMarkWhereEachBinderLessonStarts() {
+        val starts = mapOf(1 to listOf(2), 4 to listOf(6), 6 to listOf(12), 7 to listOf(10, 11, 12), 8 to listOf(14, 17), 10 to listOf(18, 19))
+        for ((fast, units) in starts) {
+            val pages = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(fast)).readText())).map { it.title }
+            for (unit in units) assertTrue("FAST $fast, Unit $unit", "Unit $unit starts here" in pages)
+            assertTrue(units.all { fast in FastLessons.forUnit(it) })
+        }
+        val fast4 = File(assets, fastLessonPath(4)).readText()
+        assertTrue(fast4.contains("Recognition only until Unit 9"))
+        val fast1 = File(assets, fastLessonPath(1)).readText()
+        for (title in listOf("Hard and soft consonants", "Rule 1: the vowels о and а", "Rule 2: the vowels е and я")) {
+            assertTrue(title, fast1.contains("## $title"))
+        }
+    }
+
+    @Test fun alphabetCheckUsesTheBinderCodeAndGate() {
+        val code = parseAlphabetCode(File(assets, ALPHABET_CODE_PATH).readText())
+        assertEquals(33, code.size)
+        assertEquals("zhyena", alphabetCodeOf("жена́", code))
+        assertEquals("dom", alphabetCodeOf("Дом", code))
+        assertEquals("shchi", alphabetCodeOf("щи", code))
+        assertEquals("pod\"yezd", alphabetCodeOf("подъезд", code))
+        assertNull(alphabetCodeOf("кафе!", code))
+        assertTrue(alphabetAnswerRight(" Zhyena ", "zhyena"))
+        assertTrue(alphabetAnswerRight("’", "'"))
+        val form = buildAlphabetCheck(code, words, Random(1))
+        assertEquals(33, form.count { it.isLetter })
+        assertEquals(ALPHABET_CHECK_WORDS, form.count { !it.isLetter })
+        assertTrue(alphabetGatePassed(33, 33, 18))
+        assertFalse(alphabetGatePassed(32, 33, 20))
+        assertFalse(alphabetGatePassed(33, 33, 17))
+        val unit1 = File(assets, "lessons/unit-01.md").readText()
+        assertTrue(unit1.contains("## The binder's decoding code"))
+    }
+
+    @Test fun weeklyRateCountsBinderWorkOnlyAndReaderFollowsTheSheets() {
+        val week = mapOf(StudyKind.BOOK to 600, StudyKind.READER to 90, StudyKind.TUTOR to 120, StudyKind.ANKI to 60, StudyKind.APP to 30)
+        assertEquals(690, binderWeekMinutes(week))
+        assertTrue(binderRateLine(690).contains("at or above"))
+        assertTrue(binderRateLine(600).contains("11.3 a week"))
+        assertEquals("Chapter 1", binderReaderChapters(3))
+        assertEquals("Chapters 28–29", binderReaderChapters(20))
+        assertEquals("Chapters 1–3, audio only", binderReaderChapters(21))
+        assertNull(binderReaderChapters(1))
+    }
+
+    @Test fun mistakesGetBinderErrorCodes() {
+        assertEquals('C', binderErrorCode("Recognize instrumental singular nouns"))
+        assertEquals('A', binderErrorCode("Two aspect pairs"))
+        assertEquals('G', binderErrorCode("Adjective endings that agree with the noun"))
+        assertEquals('V', binderErrorCode("Past-tense endings"))
+        assertEquals('S', binderErrorCode("Identify staged printed letters"))
+        assertEquals('W', binderErrorCode("Numbers 11 through 20"))
+        val entries = listOf(MistakeLogEntry("a", 4, "Recognize present-tense forms", 2, false, 1),
+            MistakeLogEntry("b", 4, "Type present forms", 1, false, 2), MistakeLogEntry("c", 4, "Recognize personal pronouns", 1, true, 3))
+        assertEquals('V', topBinderCode(entries, 4))
+        assertNull(topBinderCode(entries, 5))
+    }
+
+    @Test fun theHeldTelephoneLessonIsNotPractisedBeforeTheMock() {
+        val turns = File(assets, "speaking/turns.tsv").readText()
+        for (phrase in listOf("Кто говори́т", "переда́ть", "но́мер телефо́на", "Алло́")) assertFalse(phrase, turns.contains(phrase))
+    }
+}

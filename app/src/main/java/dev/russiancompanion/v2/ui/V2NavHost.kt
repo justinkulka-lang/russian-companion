@@ -361,7 +361,11 @@ internal fun V2NavHost(
                 learner = learner,
                 onBack = { navController.popBackStack() },
                 onRecognition = { navController.navigate(V2LabRoute("alphabet")) },
+                onAlphabetCheck = { navController.navigate(V2AlphabetCheckRoute) },
             )
+        }
+        composable<V2AlphabetCheckRoute> {
+            V2AlphabetCheckScreen(onBack = { navController.popBackStack() })
         }
         composable<V2ReferenceRoute> {
             val pack = state.pack

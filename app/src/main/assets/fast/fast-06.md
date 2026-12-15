@@ -1,5 +1,5 @@
 # FAST 6 · Где вы живёте? (Where do you live?)
-Selected and adapted from FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where do you live".
+Selected and adapted from FSI FAST Russian, Lesson 6 (U.S. Government work). Album "FAST 06 Where do you live". In your binder this FAST lesson is split: Unit 8 up to the verb notes (tracks 01–02), then Unit 12 for "The Russian verb" (track 03).
 
 ## Dialogue 1: A new apartment
 > — Ли́нда, я перее́хал на но́вую кварти́ру. || Linda, I moved to a new apartment.
@@ -16,6 +16,7 @@ Selected and adapted from FSI FAST Russian, Lesson 6 (U.S. Government work). Alb
 > — Роси́нка 720. || 720 Rosinka.
 
 ## Dialogue 2: Where did you live before?
+**Recognition only until Unit 11** (the past tense). Read it for meaning now; Penguin teaches it in Lesson 11.
 > — Ли́нда, скажи́те, пожа́луйста, где вы сейча́с живёте? || Linda, tell me please, where do you live now?
 > — Сейча́с я живу́ в Роси́нке, недалеко́ от Москвы́. || Now I live in Rosinka, not far from Moscow.
 > — А где вы жи́ли в Аме́рике? || And where did you live in America?
@@ -51,6 +52,7 @@ Model: — Где вы сейча́с живёте? — Сейча́с я жив
 ?? Тбили́си || Сейча́с я живу́ в Тбили́си. (no ending change)
 
 ## Drill: where did you live in America? (Упражне́ние 2b)
+**Recognition only until Unit 11** (the past tense). Your binder holds drills that need untaught endings until test prep: listen and read now, and do this drill aloud once Penguin has taught it.
 Model: — А где вы жи́ли в Аме́рике? — В Аме́рике я жил (жила́) в Нью-Йо́рке.
 ?? Теха́с || В Аме́рике я жил в Теха́се.
 ?? Мичига́н || В Аме́рике я жил в Мичига́не.
@@ -98,6 +100,7 @@ A Russian address runs street, building (дом), then block (ко́рпус), e
 бульва́р || boulevard
 
 ## Drill: where have they been? (Упражне́ние 12)
+**Recognition only until Unit 11** (the past tense). Your binder holds drills that need untaught endings until test prep: listen and read now, and do this drill aloud once Penguin has taught it.
 Model: Они́ бы́ли в Росто́ве. Они́ бы́ли в Оде́ссе. || They have been to Rostov. They have been to Odessa.
 ?? Новосиби́рск || Они́ бы́ли в Новосиби́рске.
 ?? Су́здаль || Они́ бы́ли в Су́здале.
@@ -135,10 +138,14 @@ Model: Э́то мой знако́мый Ива́н. Он живёт в Мос�
 Э́то недалеко́, два кварта́ла. || It's not far, two blocks.
 
 ## Now and before (Упражне́ние 17)
+**Recognition only until Unit 11** (the past tense). Your binder holds drills that need untaught endings until test prep: listen and read now, and do this drill aloud once Penguin has taught it.
 !! Скажи́те, пожа́луйста, где вы сейча́с живёте? || Tell me please, where do you live now?
 !! А где вы ра́ньше жи́ли? || And where did you live before?
 ?? Ask a child (ты) where he lives. || Где ты живёшь?
 ?? Ask a child his name. || Как тебя́ зову́т?
+
+## Unit 12 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 12 sheet (FAST 6 PDF pp. 18–22; album track 03). If you are on an earlier unit, stop here and come back with Unit 12.
 
 ## The Russian verb: only three tenses
 Я рабо́тал. || I worked / was working / had worked.

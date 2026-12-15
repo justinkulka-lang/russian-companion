@@ -1,5 +1,5 @@
 # FAST 1 · Алфави'т (The alphabet)
-Selected and adapted from FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet".
+Selected and adapted from FSI FAST Russian, Lesson 1 (U.S. Government work). Album "FAST 01 Alphabet". In your binder FAST 1 is split: Unit 1 for the alphabet pages (tracks 01–06), then Unit 2 for phonetics, spelling and pronunciation (tracks 07–11 and the Supplement).
 
 ## The Cyrillic alphabet
 The alphabet is named for St. Cyril, a Greek missionary who brought writing to the Slavs in the 9th century. It has 33 letters: 10 vowels, 20 consonants, 1 semivowel (й) and 2 signs with no sound of their own (ъ, ь).
@@ -47,3 +47,69 @@ The alphabet is named for St. Cyril, a Greek missionary who brought writing to t
 ?? ДИАЛО'Г || dialogue
 ?? ЭКОНО'МИКА || economics
 ?? КУЛЬТУ'РА || culture
+
+## Unit 2 starts here
+Your binder files the rest of FAST 1 from here behind the Lesson 2 sheet (FAST 1 PDF pp. 41–72; album tracks 07–11, then Supplement tracks S01–S02). If you are on Unit 1, stop here and come back with Unit 2.
+
+## Hard and soft consonants
+Russian has 20 consonant letters but nearly twice as many consonant sounds, because most consonants can be "soft" (palatalized): the tongue arches toward the hard palate, and the sound comes out softer and a little higher. FAST's tip: smile while you say it.
+A consonant is soft when ь follows it, or when one of the "indicator" vowels я, е, ё, ю or и follows it. Before а, э, о, у or ы, or with no ь, it is hard.
+Keep in mind: ч and щ are always soft. ж, ш and ц are always hard, even before ь or an indicator vowel.
+
+## Practice in Russian phonetics (track 07)
+Listen to each pair: the hard consonant first, then the soft one. Then say them after the speaker.
+!! ба – бя, бо – бё, бу – бю, бы – би || b: hard – soft
+!! па – пя, по – пё, пу – пю, пы – пи || p: hard – soft
+!! ва – вя, во – вё, ву – вю, вы – ви || v: hard – soft
+!! да – дя, до – дё, ду – дю, ды – ди || d: hard – soft
+!! та – тя, то – тё, ту – тю, ты – ти || t: hard – soft
+!! за – зя, са – ся, ла – ля, ма – мя, на – ня || z, s, l, m, n: hard – soft
+
+## Hard and soft in words (track 08)
+!! ма'сса – мя'со, мы'ло – Ми'ла || mass – meat, soap – Mila
+!! па'па – пять, был – бил || dad – five, was – beat
+!! сын – си'ний, лук – люк || son – dark blue, onion – hatch
+!! брат – брать, нос – нёс || brother – to take, nose – carried
+!! на'ша – ня'ня, ма'ма – мя'та || our – nanny, mom – mint
+!! да'та – дя'дя, стол – сто'лько || date – uncle, table – so many
+!! Дон – день, ты – тигр || the Don – day, you – tiger
+?? Is the first consonant of мя'со hard or soft? || Soft: я follows it.
+?? Is ш in шесть hard or soft? || Hard: ш is always hard.
+
+## Spelling and pronunciation
+Russian is not always pronounced the way it is written. Remember four things: a vowel carries the stress and the stress can fall on any syllable; a word has only one stress; stress is not written in ordinary Russian (teaching materials mark it); and how a vowel sounds depends on whether it is stressed.
+
+## Rule 1: the vowels о and а (track 09)
+Stressed, о and а sound as written.
+!! торт, сорт, зо'на || cake, sort, zone
+!! вино', но'рма, метро' || wine, norm, metro
+!! лимо'н, кио'ск, ко'фе || lemon, kiosk, coffee
+Directly before the stress, or at the start of a word, both sound like a short "a" (as in about).
+!! Москва', поэ'т, рома'н || Moscow, poet, novel
+!! конце'рт, коме'та, газе'та || concert, comet, newspaper
+!! кана'л, аэропо'рт, океа'н || canal, airport, ocean
+In every other unstressed syllable both sound like the short, indistinct "a" in tuna.
+!! па'спорт, тра'ктор, до'ктор || passport, tractor, doctor
+!! самова'р, стадио'н, молоко' || samovar, stadium, milk
+?? How do you say the о's in молоко'? || The last is a full "o"; the first two are short, indistinct "a" sounds.
+
+## Rule 2: the vowels е and я (track 10)
+Stressed, е and я get their full sound.
+!! коме'та, ди'ректор, буфе'т || comet, director, buffet
+!! пять, я'блоко, семья' || five, apple, family
+Unstressed, both sound like a short "i".
+!! телефо'н, рестора'н, но'мер || telephone, restaurant, number
+!! теа'тр, дека'брь, янва'рь || theatre, December, January
+!! язы'к, яйцо' || language, egg
+?? How does the я in язы'к sound? || Like a short "yi": it is unstressed.
+
+## Reading practice (track 11)
+FAST closes the lesson with reading drills: words to read and sort, words to find as the speaker reads them, and dictations. Read these aloud, then check yourself with the track.
+!! музе'й, гита'ра, журна'л || museum, guitar, magazine
+!! гастроно'м, газе'та, кафе' || grocery store, newspaper, café
+!! арти'ст, конце'рт, систе'ма || performer, concert, system
+!! студе'нт, музыка'нт, диплома'т || student, musician, diplomat
+?? Which word means "café": гита'ра, кафе' or журна'л? || кафе'
+
+## Handwriting
+The last FAST 1 pages teach Russian script: copy each letter in print and in cursive. Your Unit 2 lesson shows how each letter is joined; do the FAST copying pages in your notebook.

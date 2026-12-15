@@ -117,6 +117,34 @@ internal data class MistakeLogEntry(
     val lastOrder: Long,
 )
 
+/**
+ * Binder self-audit 12/15/2026: the binder's error codes (Study Guide rev 17, p. 8), first in the mistake log's Rule
+ * column: C case, A aspect, G agreement, V verb form, S spelling, W word choice, O word order, P pronunciation or stress,
+ * L listening. The app suggests one from the topic's title; the learner can overrule it in the paper log.
+ */
+internal fun binderErrorCode(title: String): Char {
+    val t = title.lowercase()
+    fun has(vararg words: String) = words.any { it in t }
+    return when {
+        has("aspect", "perfective", "aspect pair", "genuine aspect") -> 'A'
+        has("agree", "agreement") -> 'G'
+        has("genitive", "dative", "accusative", "instrumental", "prepositional", "nominative", "case", "object",
+            "possession", "absence", "his, her") -> 'C'
+        has("tense", "present form", "past", "future", "conjugat", "verb", "request", "infinitive", "motion", "conditional",
+            "obligation", "imperative") -> 'V'
+        has("word order") -> 'O'
+        has("stress", "pronunciation", "intonation", "sound") -> 'P'
+        has("listen", "heard") -> 'L'
+        has("letter", "print", "alphabet", "spelling", "cyrillic", "е ё ю я", "plural spelling") -> 'S'
+        else -> 'W'
+    }
+}
+
+/** The most frequent binder code among the still-open topics of one unit; null when there are none. */
+internal fun topBinderCode(entries: List<MistakeLogEntry>, unitNumber: Int): Char? =
+    entries.filter { it.unitNumber == unitNumber && !it.fixedSince }
+        .groupingBy { binderErrorCode(it.title) }.eachCount().maxByOrNull { it.value }?.key
+
 /** Wrong answers grouped by objective, most recent first. "Fixed" means the last answer to each missed question was right. */
 internal fun mistakeLog(pack: dev.russiancompanion.v2.curriculum.V2CurriculumPack,
     learner: dev.russiancompanion.v2.curriculum.V2LearnerView): List<MistakeLogEntry> {
@@ -163,10 +191,17 @@ internal fun V2MistakeLogScreen(
             Text("No wrong answers yet. Mistakes you make in lessons and the practice labs are collected here by topic.")
             return@V2Scaffold
         }
-        Text("Topics you have missed, newest first. Topics where your latest answers are all right move to the bottom.")
+        Text("Topics you have missed, newest first. Topics where your latest answers are all right move to the bottom. " +
+            "Each topic shows your binder's error code (C case, A aspect, G agreement, V verb form, S spelling, W word choice, " +
+            "O word order, P pronunciation or stress, L listening) for your paper mistake log.")
+        entries.map { it.unitNumber }.distinct().sorted().forEach { unit ->
+            topBinderCode(entries, unit)?.let { code ->
+                V2Status("Unit $unit: your top open error code is $code. Your binder picks the Basic Russian weak-spot sitting from it.")
+            }
+        }
         entries.forEach { entry ->
             Column(Modifier.padding(vertical = 8.dp).semantics { testTag = "v2-mistake-log-${entry.objectiveId}" }) {
-                V2LearnerText("Unit ${entry.unitNumber} · ${entry.title}", style = MaterialTheme.typography.titleSmall)
+                V2LearnerText("Unit ${entry.unitNumber} · ${binderErrorCode(entry.title)} · ${entry.title}", style = MaterialTheme.typography.titleSmall)
                 V2Status(if (entry.fixedSince) "Missed ${entry.misses} times, now answered right" else "Missed ${entry.misses} times, still to fix")
                 rules[entry.objectiveId]?.let { V2LearnerText(it) }
                 V2SecondaryButton("Read the Unit ${entry.unitNumber} lesson", { onOpenLesson(entry.unitNumber) })

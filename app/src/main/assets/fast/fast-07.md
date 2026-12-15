@@ -1,5 +1,5 @@
 # FAST 7 · Поку́пки (Shopping)
-Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
+Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping". In your binder this FAST lesson is split over four units: Unit 9 (tracks 01–07), Unit 10 from "At the market", Unit 11 from "Drill: prices" and Unit 12 for the dative case. Each part starts with its own page.
 
 ## Prices
 A comma separates decimals. Thousands are usually grouped with a space (12 000 руб.). The older course uses a period for grouping. Here 12.000 руб. means 12,000 rubles and 7,5 руб. means 7 rubles 50 kopecks.
@@ -209,6 +209,9 @@ Model: — У вас есть помидо́ры? — Коне́чно, есть
 ?? 990 р. || девятьсо́т девяно́сто рубле́й
 ?? 200 р. || две́сти рубле́й
 
+## Unit 10 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 10 sheet (FAST 7 PDF pp. 45–65; album tracks 06–11). If you are on an earlier unit, stop here and come back with Unit 10.
+
 ## At the market (Упражне́ние 18)
 Model: Ско́лько сто́ит капу́ста? || How much is the cabbage?
 карто́фель || potatoes
@@ -385,6 +388,9 @@ Model: — В како́м отде́ле мо́жно купи́ть мя́со
 ?? 888 || восемьсо́т во́семьдесят во́семь
 ?? 419 || четы́реста девятна́дцать
 
+## Unit 11 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 11 sheet (FAST 7 PDF pp. 66–80; album tracks 10–11, then track 12 up to "page sixty-two"). If you are on an earlier unit, stop here and come back with Unit 11.
+
 ## Drill: prices (Упражне́ние 36)
 ?? 910 р. || девятьсо́т де́сять рубле́й
 ?? 150 р. || сто пятьдеся́т рубле́й
@@ -464,6 +470,9 @@ Model: Ико́ны мо́жно вывози́ть из страны́?
 ?? где мы покупа́ем проду́кты || гастроно́м
 ?? сла́дкий десе́рт || торт
 ?? америка́нцы его́ пьют ка́ждое у́тро || ко́фе
+
+## Unit 12 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 12 sheet (FAST 7 PDF pp. 81–87; album track 12 from "page sixty-two"). If you are on an earlier unit, stop here and come back with Unit 12.
 
 ## Dative case: "to" or "for" someone
 The dative marks the indirect object; Russian needs no preposition.

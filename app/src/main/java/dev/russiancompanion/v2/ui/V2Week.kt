@@ -35,6 +35,34 @@ internal data class WeekSummary(
     val examsDone: Int,
 )
 
+/**
+ * Binder self-audit 12/15/2026: the binder's weekly rate is the plan minutes of the sittings finished in a week / 60, with
+ * a target of 11.3 (Study Guide rev 17, p. 3). Tutor time and Anki sit outside it. The app counts the binder work the
+ * learner logs (Penguin book and the Reader) against that target and lists the rest separately.
+ */
+internal const val BINDER_WEEK_TARGET_MINUTES = 678
+internal val BINDER_WEEK_KINDS = setOf(StudyKind.BOOK, StudyKind.READER)
+
+internal fun binderWeekMinutes(minutes: Map<StudyKind, Int>): Int = BINDER_WEEK_KINDS.sumOf { minutes[it] ?: 0 }
+
+internal fun binderRateLine(binder: Int): String {
+    val rate = "%.1f".format(java.util.Locale.ROOT, binder / 60.0)
+    return if (binder >= BINDER_WEEK_TARGET_MINUTES) "Binder work: $rate plan-hours this week, at or above the binder's 11.3."
+    else "Binder work: $rate plan-hours this week; the binder needs 11.3 a week to keep 09/15/2027."
+}
+
+/** The Reader chapters each binder lesson sheet lists (Study Guide rev 17); Lessons 21-30 are the audio-only second pass. */
+internal fun binderReaderChapters(lesson: Int): String? = when (lesson) {
+    2 -> "the front pages (pp. 7–10)"
+    3 -> "Chapter 1"; 4 -> "Chapter 2"; 5 -> "Chapters 3–4"; 6 -> "Chapters 5–6"; 7 -> "Chapter 7"; 8 -> "Chapters 8–9"
+    9 -> "Chapter 10"; 10 -> "Chapters 11–12"; 11 -> "Chapters 13–14"; 12 -> "Chapter 15"; 13 -> "Chapter 16"
+    14 -> "Chapters 17–18"; 15 -> "Chapters 19–20"; 16 -> "Chapters 21–22"; 17 -> "Chapters 23–24"; 18 -> "Chapters 25–26"
+    19 -> "Chapter 27"; 20 -> "Chapters 28–29"
+    in 21..29 -> "Chapters ${(lesson - 21) * 3 + 1}–${(lesson - 21) * 3 + 3}, audio only"
+    30 -> "Chapters 28–29, audio only"
+    else -> null
+}
+
 internal fun weekTargetLine(total: Int): String = when {
     total >= WEEK_TARGET_HIGH_MINUTES -> "At or above the 15-hour top of your weekly range."
     total >= WEEK_TARGET_LOW_MINUTES -> "Inside your 10 to 15 hour weekly range."
@@ -93,6 +121,8 @@ internal fun V2WeekScreen(
             val m = summary.minutes[kind] ?: 0
             V2Status("${kind.label}: ${m / 60} h ${m % 60} min")
         }
+        Text(binderRateLine(binderWeekMinutes(summary.minutes)) + " Tutor and Anki time don't count toward it.",
+            modifier = Modifier.semantics { testTag = "v2-week-binder-rate" })
         V2SecondaryButton("Log minutes", onTestPlan, tag = "v2-week-log")
 
         Text("Binder", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
@@ -107,6 +137,7 @@ internal fun V2WeekScreen(
         Text("Reader", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         Text(if (chapter == 0) "First Russian Reader: no chapter marked yet." else stringResource(R.string.reader_finished, chapter),
             modifier = Modifier.semantics { testTag = "v2-week-reader-status" })
+        binderReaderChapters(unitNumber)?.let { V2Status("Your binder's Lesson $unitNumber sheet lists $it.") }
         V2SecondaryButton("I finished a chapter", {
             chapter += 1
             reader.chapter = chapter

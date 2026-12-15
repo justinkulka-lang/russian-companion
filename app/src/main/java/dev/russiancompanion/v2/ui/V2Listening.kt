@@ -42,6 +42,8 @@ internal data class ListeningClip(
     val transcript: List<String>,
     val english: List<String>,
     val held: Boolean,
+    /** The binder lesson whose FAST tracks the clip comes from; 0 when not given. */
+    val lesson: Int = 0,
 )
 
 internal const val LISTENING_PATH = "fast-listen/clips.tsv"
@@ -55,7 +57,8 @@ internal fun parseListeningClips(text: String): List<ListeningClip> = text.lineS
         val fast = c[1].toIntOrNull() ?: return@mapNotNull null
         if (fast !in FastLessons.titles) return@mapNotNull null
         ListeningClip(c[0], fast, "fast-listen/" + c[2], c[3], c[4], c[5].split('|').map { it.trim() }, c[6],
-            c[7].split('|').map { it.trim() }, c[8].split('|').map { it.trim() }, c[9].trim().firstOrNull() == '1')
+            c[7].split('|').map { it.trim() }, c[8].split('|').map { it.trim() }, c[9].trim().firstOrNull() == '1',
+            c.getOrNull(10)?.trim()?.toIntOrNull() ?: 0)
     }.toList()
 
 internal fun readListeningClips(context: Context): List<ListeningClip> = try {
@@ -74,8 +77,12 @@ internal fun listeningFastFor(context: Context, unitNumber: Int): Int =
  */
 internal fun listeningFastFor(withClips: Set<Int>, paired: List<Int>, unitNumber: Int): Int {
     val usable = paired.filter { it in withClips }
-    return when (usable.size) { 0 -> 0; 1 -> usable.single(); else -> -unitNumber }
+    // Binder self-audit: always keep the unit, so clips from a later binder lesson's tracks wait for that unit.
+    return if (usable.isEmpty()) 0 else -unitNumber
 }
+
+/** A clip on a unit's page: only clips whose binder lesson has been reached. */
+internal fun clipForUnit(clip: ListeningClip, unitNumber: Int?): Boolean = unitNumber == null || clip.lesson <= unitNumber
 
 internal fun listeningFilter(onlyFast: Int?): Set<Int>? = when {
     onlyFast == null || onlyFast == 0 -> null
@@ -125,7 +132,8 @@ internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null) {
     val context = LocalContext.current
     val clips = remember(onlyFast) {
         val allowed = listeningFilter(onlyFast)
-        readListeningClips(context).filterNot { it.held }.filter { allowed == null || it.fast in allowed }
+        val unit = onlyFast?.takeIf { it < 0 }?.let { -it }
+        readListeningClips(context).filterNot { it.held }.filter { (allowed == null || it.fast in allowed) && clipForUnit(it, unit) }
     }
     val store = remember { ListeningStore(context) }
     var results by remember { mutableStateOf(store.all()) }

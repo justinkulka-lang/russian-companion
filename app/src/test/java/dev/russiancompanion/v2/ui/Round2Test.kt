@@ -53,7 +53,7 @@ class Round2Test {
     @Test fun aUnitWithTwoFastAlbumsOpensBoth() {
         assertEquals(listOf(6, 7), FastLessons.forUnit(12))
         assertEquals(-12, listeningFastFor(setOf(6, 7), listOf(6, 7), 12))
-        assertEquals(7, listeningFastFor(setOf(7), listOf(6, 7), 12))
+        assertEquals(-12, listeningFastFor(setOf(7), listOf(6, 7), 12))
         assertEquals(0, listeningFastFor(emptySet(), listOf(1), 1))
         assertEquals(setOf(6, 7), listeningFilter(-12))
         assertEquals(setOf(4), listeningFilter(4))

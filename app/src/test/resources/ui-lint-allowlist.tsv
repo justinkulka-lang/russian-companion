@@ -576,3 +576,13 @@ v2/ui/V2WordTrainer.kt	v2-words-pace	Compose test tag
 v2/ui/V2LessonNotes.kt	v2-notes-add-words	Compose test tag
 v2/ui/V2Speaking.kt	v2-speaking-timer	Compose test tag
 v2/ui/V2Speaking.kt	v2-speaking-timer-stop	Compose test tag
+v2/ui/V2AlphabetCheck.kt	alphabet_check	SharedPreferences file name; not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-done	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-input	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-intro	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-next	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-result	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-start	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-alphabet-check	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Week.kt	v2-week-binder-rate	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-binder-dates	Compose test tag (Modifier.testTag / tag parameter); not shown

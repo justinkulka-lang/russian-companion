@@ -42,3 +42,9 @@ dev.russiancompanion.v2.ui.YearOneScreensTest
 dev.russiancompanion.v2.ui.PhaseBRegressionTest
 dev.russiancompanion.v2.UiStringLintTest
 dev.russiancompanion.v2.ui.YearOnePlanTest
+
+# Binder self-audit (12/15/2026): the app against Study Guide rev 17.
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.V2LearnerFieldsTest

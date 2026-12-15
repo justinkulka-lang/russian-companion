@@ -146,6 +146,7 @@ Add -ович (-евич) to the father's name for a son, -овна (-евна) 
 ?? Здра́вствуйте! (you are Бори́с Семёнович) || Здра́вствуйте! Меня́ зову́т Бори́с Семёнович.
 
 ## Accusative case: who or what the action is done to
+**Recognition only until Unit 6** (the accusative case). Read it for meaning now; Penguin teaches it in Lesson 6.
 The accusative marks the direct object, and the destination after в or на with a verb of motion. Nouns in -а/-я usually take -у/-ю in the singular. Most other masculine singular nouns and all plurals use genitive forms for animate objects (including animals) and nominative forms for inanimate ones. Neuter singular nouns normally keep their nominative form.
 но́вый студе́нт → но́вого студе́нта || new student (m.)
 ста́рый дом → ста́рый дом || old house (no change)
@@ -156,6 +157,7 @@ The accusative marks the direct object, and the destination after в or на wit
 ста́рые костю́мы → ста́рые костю́мы || old suits (no change)
 
 ## Pronouns in the accusative
+**Recognition only until Unit 6** (the accusative case). Read it for meaning now; Penguin teaches it in Lesson 6.
 я → меня́ || me
 ты → тебя́ || you (familiar)
 он → его́ || him

@@ -34,6 +34,8 @@ import java.time.format.DateTimeFormatter
  */
 internal val BEST_CASE_TEST_DAY: LocalDate = LocalDate.of(2027, 8, 15)
 internal val MAIN_TEST_DAY: LocalDate = LocalDate.of(2027, 9, 15)
+/** Study Guide rev 17: the Block 4 test must be passed by Saturday 08/07/2027 (end of week 36) for the main date. */
+internal val BINDER_BLOCK4_DAY: LocalDate = LocalDate.of(2027, 8, 7)
 internal const val PLAN_LAST_LESSON = 20
 internal const val PLAN_BUFFER_WEEKS = 8L
 internal const val STATED_DAYS_PER_LESSON = 8.4
@@ -174,10 +176,17 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
                 "${planDay(BEST_CASE_TEST_DAY.toEpochDay())}; main date ${planDay(MAIN_TEST_DAY.toEpochDay())}.",
             modifier = Modifier.semantics { testTag = "v2-plan-heading" },
         )
+        Text(
+            "Your binder's dates: the Block 4 test passed by ${planDay(BINDER_BLOCK4_DAY.toEpochDay())}. At binder sitting 180, " +
+                "check your pace (11.3 plan-hours a week or more keeps ${planDay(MAIN_TEST_DAY.toEpochDay())}), then book the " +
+                "OPIc as the A1 checkpoint and enter its rating here.",
+            modifier = Modifier.semantics { testTag = "v2-plan-binder-dates" },
+        )
 
         Text("Minutes this week", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         val total = week.values.sum()
         V2Status("${total / 60} h ${total % 60} min in the last 7 days. Your target is 10 to 15 hours.")
+        V2Status(binderRateLine(binderWeekMinutes(week)) + " Tutor and Anki time don't count toward it.")
         StudyKind.entries.filter { (week[it] ?: 0) > 0 }.forEach { k -> Text("${k.label}: ${week[k]} min") }
         FlowRow(Modifier.fillMaxWidth()) {
             StudyKind.entries.forEach { k ->

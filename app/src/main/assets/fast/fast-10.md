@@ -1,5 +1,5 @@
 # FAST 10 · В гости́нице (At the hotel)
-Selected and adapted from FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 In a hotel".
+Selected and adapted from FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 In a hotel". In your binder this FAST lesson is split: Unit 16 (tracks 01–03), Unit 18 from "Variant: a couple checks in" and Unit 19 from "Variant 3: Something's broken".
 
 ## Hotel services
 по́чта || post office
@@ -116,6 +116,9 @@ Model: Во вто́рник я е́ду в Санкт-Петербу́рг.
 > — Вот ваш ключ. Ваш но́мер на пя́том этаже́, вы мо́жете подня́ться на ли́фте. || Here's your key. Your room is on the fifth floor; you can take the elevator.
 > — А чемода́ны? || And my suitcases?
 > — Оста́вьте их здесь. Чемода́ны доста́вят вам в но́мер. || Leave them here. They'll be brought to your room.
+
+## Unit 18 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 18 sheet (FAST 10 PDF pp. 83–96; album tracks 03–06). If you are on an earlier unit, stop here and come back with Unit 18.
 
 ## Variant: a couple checks in
 > — Здра́вствуйте. Для нас заброни́рован но́мер на и́мя Дэ́йвис. || Hello. We have a reservation under Davis.
@@ -242,6 +245,9 @@ Model: — Мой но́мер на девя́том этаже́? — Да, н�
 ?? There's no pillow in my room. || Де́вушка, у меня́ в но́мере нет поду́шки.
 ?? Please bring a blanket. || Принеси́те, пожа́луйста, одея́ло.
 ?? Please bring towels. || Принеси́те, пожа́луйста, полоте́нца.
+
+## Unit 19 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 19 sheet (FAST 10 PDF pp. 97–121; album tracks 07–09). If you are on an earlier unit, stop here and come back with Unit 19.
 
 ## Variant 3: Something's broken
 > — Де́вушка, холоди́льник в но́мере не рабо́тает. || Miss, the refrigerator in my room doesn't work.

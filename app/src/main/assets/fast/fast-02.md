@@ -114,6 +114,7 @@ Pattern: replace the noun with он, она́, оно́.
 снег || snow
 
 ## Russia and its neighbours: who lives where
+**Recognition only until Unit 5** (the prepositional case). Read it for meaning now; Penguin teaches it in Lesson 5.
 Москва́ — столи́ца Росси́и. В Росси́и живу́т ру́сские. || Moscow is the capital of Russia. Russians live in Russia.
 Ки́ев — столи́ца Украи́ны. В Украи́не живу́т украи́нцы. || Kyiv is the capital of Ukraine. Ukrainians live in Ukraine.
 Ри́га — столи́ца Ла́твии. В Ла́твии живу́т латыши́. || Riga is the capital of Latvia. Latvians live in Latvia.
@@ -126,6 +127,7 @@ Pattern: replace the noun with он, она́, оно́.
 Ташке́нт — столи́ца Узбекиста́на. В Узбекиста́не живу́т узбе́ки. || Tashkent is the capital of Uzbekistan. Uzbeks live in Uzbekistan.
 
 ## Drill: match the nationality to the country (Упражне́ние 17)
+**Recognition only until Unit 5** (the prepositional case). Your binder holds drills that need untaught endings until test prep: listen and read now, and do this drill aloud once Penguin has taught it.
 Pattern: Таджи́ки живу́т в Таджикиста́не? → Да, они́ живу́т в Таджикиста́не. / Где живу́т эсто́нцы? → В Эсто́нии.
 ?? Ру́сские живу́т в Росси́и? || Да, они́ живу́т в Росси́и.
 ?? Грузи́ны живу́т в Гру́зии? || Да, они́ живу́т в Гру́зии.

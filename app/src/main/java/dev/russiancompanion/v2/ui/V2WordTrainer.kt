@@ -107,8 +107,17 @@ internal const val WORD_SPELL_FROM_BOX = 2
 internal val WORD_DAILY_NEW_CHOICES = intArrayOf(5, 8, 10, 12)
 /** Round 2 (12/14/2026): about 1,750 words through Unit 20 need about 10 new a day to be met by WORD_PACE_DAY. */
 internal const val WORD_DAILY_NEW_DEFAULT = 10
-/** Meet every word through Unit 20 by this day: Lesson 20 on time for the August test, with review time before it. */
-internal val WORD_PACE_DAY: LocalDate = LocalDate.of(2027, 6, 20)
+/**
+ * Binder self-audit 12/15/2026: meet every word through Unit 20 by the binder's Block 4 test deadline (Study Guide
+ * rev 17: the Block 4 test passed by Saturday 08/07/2027, end of week 36, for the 09/15/2027 test).
+ */
+internal val WORD_PACE_DAY: LocalDate = LocalDate.of(2027, 8, 7)
+/**
+ * Binder self-audit: some units hold far more words than their binder lesson has days for (Units 3, 4, 7, 9 and 16),
+ * others far fewer. When the current unit's new words run low, the trainer reads ahead into the next units so the
+ * daily limit is never wasted.
+ */
+internal const val WORD_LOOKAHEAD_FRESH = 24
 internal const val WORD_PACE_LAST_UNIT = 20
 internal const val WORD_SECONDS_PER_CARD = 8
 internal const val WORD_SESSION_LIMIT = 30
@@ -273,7 +282,16 @@ internal fun trainerPool(
     words: List<VocabWord>, scope: WordScope, unit: Int, current: Int, priority: List<String>, states: Map<String, WordState>,
 ): List<VocabWord> {
     val include = if (scope == WordScope.UP_TO_CURRENT) priority + states.keys else priority
-    return poolWithPriority(wordsInScope(words, scope, unit, current), words, include)
+    val reach = if (scope == WordScope.UP_TO_CURRENT) lookaheadUnit(words, current, states) else current
+    return poolWithPriority(wordsInScope(words, scope, unit, reach), words, include)
+}
+
+/** The last unit the default pool reads to: the current unit, or later ones until enough new words are ready. */
+internal fun lookaheadUnit(words: List<VocabWord>, current: Int, states: Map<String, WordState>): Int {
+    val lastUnit = words.maxOfOrNull { it.unit } ?: current
+    var reach = current
+    while (reach < lastUnit && words.count { it.unit <= reach && it.id !in states } < WORD_LOOKAHEAD_FRESH) reach++
+    return reach
 }
 
 /** A short cue when the English alone fits more than one word in the set: the first letter and the length. */

@@ -29,6 +29,16 @@ def section(fast, title):
     if not lines: raise SystemExit(f"FAST {fast}: no dialogue lines under '{title}'")
     return lines
 
+# Binder self-audit 12/15/2026: the binder lesson (= unit) that first uses each album track ("FAST pages for the binder"
+# rev 16.3, kept by Study Guide rev 17). A clip is offered on a unit's page from that lesson on. Mirrors FastLessons.binderLesson.
+TRACK_LESSONS = {1: [(1, 6, 1), (7, 11, 2)], 2: [(1, 3, 3)], 3: [(1, 5, 4)], 4: [(1, 2, 5), (3, 4, 6)], 5: [(1, 5, 7)],
+                 6: [(1, 2, 8), (3, 3, 12)], 7: [(1, 7, 9), (8, 11, 10), (12, 12, 11)], 8: [(1, 3, 13), (4, 5, 14), (6, 7, 17)],
+                 9: [(1, 7, 20)], 10: [(1, 3, 16), (4, 6, 18), (7, 9, 19)]}
+
+def binder_lesson(fast, track):
+    n = int(track.rsplit("-", 1)[1].split(".")[0])
+    return next(lesson for lo, hi, lesson in TRACK_LESSONS[fast] if lo <= n <= hi)
+
 def main():
     OUT.mkdir(exist_ok=True)
     rows = []
@@ -53,9 +63,9 @@ def main():
                         "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
         transcript = " | ".join(ru for ru, _ in lines)
         english = " | ".join(en for _, en in lines)
-        rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held])
+        rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held, str(binder_lesson(fast, track))])
     with open(OUT / "clips.tsv", "w", encoding="utf-8", newline="\n") as f:
-        f.write("# id\tfast\tclip\tquestion\tanswer\twrong (|)\tgap\ttranscript (|)\tenglish (|)\theld. Built by personal/build_listening.py; edit sources, not this file.\n")
+        f.write("# id\tfast\tclip\tquestion\tanswer\twrong (|)\tgap\ttranscript (|)\tenglish (|)\theld\tbinder lesson. Built by personal/build_listening.py; edit sources, not this file.\n")
         for r in rows: f.write("\t".join(r) + "\n")
     extras = {p.name for p in OUT.iterdir()} - {"clips.tsv"} - {cid + ".ogg" for cid in ids}
     if extras: raise SystemExit(f"Unlisted files in {OUT}: {sorted(extras)}")

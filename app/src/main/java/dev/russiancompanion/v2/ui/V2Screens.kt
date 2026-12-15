@@ -921,6 +921,7 @@ internal fun V2AlphabetLabScreen(
     learner: V2LearnerView,
     onBack: () -> Unit,
     onRecognition: () -> Unit = {},
+    onAlphabetCheck: () -> Unit = {},
 ) {
     var selectedId by rememberSaveable(pack.packId, pack.packVersion) { mutableStateOf<String?>(null) }
     val selected = pack.letters.firstOrNull { it.id == selectedId }
@@ -949,6 +950,7 @@ internal fun V2AlphabetLabScreen(
         V2PrintPairGrid(pack.letters)
         Spacer(Modifier.height(12.dp))
         V2SecondaryButton("Letter recognition checks", onRecognition, tag = "v2-alphabet-recognition")
+        V2SecondaryButton("Alphabet check (binder Forms A and B)", onAlphabetCheck, tag = "v2-alphabet-check")
         V2Status("Letter recordings are unavailable.")
     }
 }

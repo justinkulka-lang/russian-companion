@@ -1,5 +1,5 @@
 # FAST 8 · В рестора'не (At the restaurant)
-Selected and adapted from FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant".
+Selected and adapted from FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant". In your binder this FAST lesson is split: Unit 13 (tracks 01–03), Unit 14 from "Dialogue 2: Ordering lunch" and Unit 17 from Упражне'ние 23.
 
 ## Going out to eat
 For many Russians a night out in a restaurant is an event, and there's no reason to rush. If you are in a hurry, tell the официа'нт (waiter) or официа'нтка (waitress) ahead of time. Reservations are a good idea.
@@ -150,6 +150,9 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 котле'ты из кра'бов || crab cakes
 десе'рты || desserts
 
+## Unit 14 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 14 sheet (FAST 8 PDF pp. 107–124; album tracks 04–05). If you are on an earlier unit, stop here and come back with Unit 14.
+
 ## Dialogue 2: Ordering lunch
 > — Де'вушка, прими'те, пожа'луйста, зака'з. || Excuse me, miss, could you take my order?
 > — Я вас слу'шаю. || I'm listening.
@@ -285,6 +288,9 @@ Model: У меня' нет стака'на. Принеси'те стака'н.
 !! На заку'ску принеси'те зелёный сала'т. || A green salad for a starter.
 !! Ско'лько с меня'? || How much do I owe?
 !! Скажи'те, пожа'луйста, где здесь рестора'н «Пра'га»? || Excuse me, where is the Praga restaurant?
+
+## Unit 17 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 17 sheet (FAST 8 PDF pp. 125–139; album tracks 05–07). If you are on an earlier unit, stop here and come back with Unit 17.
 
 ## Drill: the best response (Упражне'ние 23)
 ?? Э'тот сто'лик за'нят? || Нет, сади'тесь, пожа'луйста.

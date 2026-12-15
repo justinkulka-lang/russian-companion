@@ -83,6 +83,24 @@ Most words have one main stress. Short function words often join a neighboring w
 
 Unstressed **о** sounds different from stressed **о**. In молоко' (milk) the first vowel is weaker and the second is closer to "a": roughly [məlakó].
 
+## The binder's decoding code
+Your binder gives every letter one Latin code. Every alphabet drill and the Alphabet check use it. It is a code, not a spelling or a sound: жена is written zhyena. Watch е (ye), э (e), и (i), й (j) and ы (y).
+
+| Letters | Code |
+| --- | --- |
+| а б в г д | a b v g d |
+| е ё ж з и | ye yo zh z i |
+| й к л м н | j k l m n |
+| о п р с т | o p r s t |
+| у ф х ц ч | u f kh ts ch |
+| ш щ ъ ы ь | sh shch " y ' |
+| э ю я | e yu ya |
+
+?? дом || dom
+?? жена || zhyena
+?? чай || chaj
+?? мы || my
+
 ## 8. Reading practice
 
 Read these aloud, then check the meaning.

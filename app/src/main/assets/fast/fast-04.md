@@ -1,5 +1,5 @@
 # FAST 4 · Семья́ (Family)
-Selected and adapted from FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family".
+Selected and adapted from FSI FAST Russian, Lesson 4 (U.S. Government work). Album "FAST 04 Family". In your binder this FAST lesson is split: Unit 5 up to "Numbers 1 to 10" (tracks 01–02), then Unit 6 (tracks 03–04).
 
 ## Dialogue 1: About the family
 > — Вы жена́ты? || Are you married? (to a man)
@@ -66,6 +66,7 @@ A patronymic is formed from a parent’s given name, usually the father’s. Use
 !! Познако́мьтесь, э́то моя́ ба́бушка. / мой де́душка. || Meet my grandmother. / my grandfather.
 
 ## У меня есть: "I have" (Упражне́ние 8)
+**Recognition only until Unit 10** ("to have": у меня есть). Read it for meaning now; Penguin teaches it in Lesson 10.
 Russian says "by me there is": у меня́ есть. Change the pronoun to change the owner.
 У вас есть мать? оте́ц? || Do you have a mother? a father?
 У вас есть де́ти? сын? дочь? || Do you have children? a son? a daughter?
@@ -85,6 +86,9 @@ Model: де́душка → ба́бушка
 ?? ба́бушка || де́душка
 ?? роди́тели || де́ти
 ?? муж || жена́
+
+## Unit 6 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 6 sheet (FAST 4 PDF pp. 150–160; album tracks 03–04). If you are on an earlier unit, stop here and come back with Unit 6.
 
 ## Numbers 1 to 10
 оди́н, два, три, четы́ре, пять || 1, 2, 3, 4, 5
@@ -106,6 +110,7 @@ Model: де́душка → ба́бушка
 ?? Де́душка и... || ба́бушка
 
 ## Genitive case: "of"
+**Recognition only until Unit 9** (the genitive case). Read it for meaning now; Penguin teaches it in Lesson 9.
 The genitive shows possession, links two nouns, follows numbers, and marks what is missing after нет.
 Э́то маши́на Ива́на. || This is Ivan's car.
 Э́то кни́га Мари́ны. || This is Marina's book.
@@ -119,6 +124,7 @@ The genitive shows possession, links two nouns, follows numbers, and marks what 
 5-20: книг, домо́в, о́кон || genitive plural after 5-20
 
 ## Есть and нет
+**Recognition only until Unit 10** (нет with the genitive). Read it for meaning now; Penguin teaches it in Lesson 10.
 Есть кни́ги. → Нет книг. || There are books. → There are no books.
 Есть вре́мя. → Нет вре́мени. || There is time. → There's no time.
 У него́ есть сын. → У него́ нет сы́на. || He has a son. → He doesn't have a son.
@@ -127,6 +133,7 @@ The genitive shows possession, links two nouns, follows numbers, and marks what 
 ?? У меня́ есть вре́мя. (negative) || У меня́ нет вре́мени.
 
 ## У + genitive + есть: who owns it
+**Recognition only until Unit 10** (у + genitive + есть). Read it for meaning now; Penguin teaches it in Lesson 10.
 The owner goes into the genitive after у; the thing owned stays in the nominative.
 У меня́ есть кни́га. || I have a book.
 У них есть де́ти. || They have children.
@@ -134,6 +141,7 @@ The owner goes into the genitive after у; the thing owned stays in the nominati
 У Ири́ны есть соба́ка. || Irina has a dog.
 
 ## Genitive endings
+**Recognition only until Unit 9** (the genitive case). Read it for meaning now; Penguin teaches it in Lesson 9.
 но́вый студе́нт → но́вого студе́нта || new student (m.)
 ста́рый дом → ста́рого до́ма || old house
 но́вая студе́нтка → но́вой студе́нтки || new student (f.)

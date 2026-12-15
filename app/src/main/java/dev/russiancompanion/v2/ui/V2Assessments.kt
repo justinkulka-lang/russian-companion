@@ -407,6 +407,7 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             val dialoguePart = if (level.dialogueCount > 0) ", and ${level.dialogueCount} lines from the lesson stories and FAST dialogues to read for meaning" else ""
             Text("Practise Units 1 to $MOCK_LAST_UNIT with 15 word meanings, 10 words by ear, 20 grammar and reading questions$dialoguePart. " +
                 "Allow about ${if (level.dialogueCount > 0) 30 else 20} minutes. This app sets a practice target of 2 in 3 correct in each part. " +
+                    "It is a quick app check, not one of your binder's block tests, which need 80% (75% for the midterm and final). " +
                 "Your binder aims for A2 by the test date, with A1 as the checkpoint.",
                 modifier = Modifier.semantics { testTag = "v2-mock-intro" })
             val ready = words != null && dialogues != null && words.count { it.unit in 1..MOCK_LAST_UNIT && it.audioPath != null } >= 10

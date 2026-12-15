@@ -85,6 +85,9 @@ internal data object V2PracticeRoute
 internal data object V2AlphabetLabRoute
 
 @Serializable
+internal data object V2AlphabetCheckRoute
+
+@Serializable
 internal data class V2LabRoute(val labId: String)
 
 @Serializable
