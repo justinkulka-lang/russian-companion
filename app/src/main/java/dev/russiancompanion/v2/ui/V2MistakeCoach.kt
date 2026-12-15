@@ -48,7 +48,7 @@ private object ObjectiveRules {
 }
 
 private fun plain(text: String): String =
-    Normalizer.normalize(text, Normalizer.Form.NFD).filterNot { it == '́' }
+    Normalizer.normalize(text, Normalizer.Form.NFD).filterNot { it == '\u0301' }
         .let { Normalizer.normalize(it, Normalizer.Form.NFC) }
         .trim().lowercase().replace(Regex("\\s+"), " ").trimEnd('.', '!', '?')
 
@@ -135,7 +135,7 @@ internal fun binderErrorCode(title: String): Char {
         has("word order") -> 'O'
         has("stress", "pronunciation", "intonation", "sound") -> 'P'
         has("listen", "heard") -> 'L'
-        has("letter", "print", "alphabet", "spelling", "cyrillic", "е ё ю я", "plural spelling") -> 'S'
+        has("letter", "print", "alphabet", "spelling", "cyrillic", "plural spelling") -> 'S'
         else -> 'W'
     }
 }
