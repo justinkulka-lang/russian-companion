@@ -70,3 +70,8 @@ dev.russiancompanion.v2.ui.YearOneScreensTest
 # Lesson 1 (12/16/2026): no conversation buttons on FAST 1 or Units 1-2.
 dev.russiancompanion.v2.ui.BinderAuditTest
 dev.russiancompanion.v2.UiStringLintTest
+
+# Audit completion (12/16/2026): H2 back-plan, recognize-first cards and later rounds.
+dev.russiancompanion.v2.ui.AuditCompletionTest
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.UiStringLintTest

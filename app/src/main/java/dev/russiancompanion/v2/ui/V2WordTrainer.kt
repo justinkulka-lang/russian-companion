@@ -71,6 +71,79 @@ internal object VocabBank {
 }
 
 /**
+ * Codex curriculum audit H2: cards met before the grammar they use are recognized first, as whole phrases. The trainer asks
+ * for them in writing only from [RecognizeFirst.writeFrom]. Built by personal/build_vocab.py from personal/src/vocab-recognize.tsv.
+ */
+internal data class RecognizeFirst(val writeFrom: Int, val note: String)
+
+internal const val RECOGNIZE_PATH = "vocab/recognize.tsv"
+
+internal fun parseRecognizeFirst(text: String): Map<String, RecognizeFirst> = text.lineSequence()
+    .filter { it.isNotBlank() && !it.startsWith('#') }
+    .mapNotNull { line ->
+        val cells = line.split('\t')
+        if (cells.size < 3) null else cells[1].toIntOrNull()?.let { cells[0] to RecognizeFirst(it, cells[2].trim()) }
+    }.toMap()
+
+internal object RecognizeBank {
+    @Volatile private var cached: Map<String, RecognizeFirst>? = null
+    fun get(context: Context): Map<String, RecognizeFirst> = cached ?: try {
+        context.assets.open(RECOGNIZE_PATH).bufferedReader(Charsets.UTF_8).use { parseRecognizeFirst(it.readText()) }
+    } catch (_: java.io.IOException) {
+        emptyMap()
+    }.also { cached = it }
+}
+
+/** Audit H2: preview words (a later unit) and recognize-first cards are not written from the English yet. */
+internal fun writtenNow(word: VocabWord, currentUnit: Int, rules: Map<String, RecognizeFirst>): Boolean =
+    word.unit <= currentUnit && (rules[word.id]?.writeFrom ?: 0) <= currentUnit
+
+/** The line on a new card that says why it is recognized now, or null when it is an ordinary word for this unit. */
+internal fun recognizeNote(word: VocabWord, currentUnit: Int, rules: Map<String, RecognizeFirst>): String? {
+    val rule = rules[word.id]
+    return when {
+        rule != null && rule.writeFrom > currentUnit -> rule.note + " Recognize it now; you write it from Unit ${rule.writeFrom}."
+        rule != null -> rule.note
+        word.unit > currentUnit -> "Preview from Unit ${word.unit}. Recognize it now; you write it from Unit ${word.unit}."
+        else -> null
+    }
+}
+
+/**
+ * Binder rev 17 plan minutes for Lessons 1-20 (Codex audit Intake sheet). Each unit's paper gate date is placed by its share of
+ * the plan between binder week 1 and the Block 4 date.
+ */
+internal val BINDER_UNIT_PLAN_MINUTES = intArrayOf(755, 717, 987, 964, 1071, 954, 1125, 1203, 1244, 1367,
+    1219, 1247, 1395, 1192, 1332, 1157, 1337, 1197, 1146, 1767)
+
+internal fun binderUnitDay(unit: Int): Long {
+    val start = BINDER_WEEK1_DAY.toEpochDay()
+    val span = BINDER_BLOCK4_DAY.toEpochDay() - start
+    val through = BINDER_UNIT_PLAN_MINUTES.take(unit.coerceIn(0, WORD_PACE_LAST_UNIT)).sum().toLong()
+    return start + span * through / BINDER_UNIT_PLAN_MINUTES.sum()
+}
+
+/**
+ * Audit H2: back-planned word targets for the next two paper gates (this unit and the next). Review comes first in every
+ * sitting; these numbers are new words only. Returns one line per gate.
+ */
+internal fun gatePlanLines(words: List<VocabWord>, states: Map<String, WordState>, currentUnit: Int, today: Long): List<String> =
+    listOf(currentUnit, currentUnit + 1).filter { it in 1..WORD_PACE_LAST_UNIT }.distinct().map { gate ->
+        val left = words.count { it.unit <= gate && it.id !in states }
+        val day = binderUnitDay(gate)
+        val days = day - today + 1
+        when {
+            left == 0 -> "Unit $gate gate (${planDay(day)}): every word through Unit $gate is met."
+            days <= 0 -> "Unit $gate gate (${planDay(day)}) has passed on the binder plan: $left words through Unit $gate are still new. Clear due words first, then take new ones at your daily number."
+            else -> {
+                val rate = ((left + days - 1) / days).toInt()
+                "Unit $gate gate (${planDay(day)}): $left words through Unit $gate still new, about $rate a day after review." +
+                    if (rate > WORD_DAILY_NEW_CHOICES.last()) " That is more than ${WORD_DAILY_NEW_CHOICES.last()}: start the Unit $gate words now as previews, recognize first." else ""
+            }
+        }
+    }
+
+/**
  * Owner decision 12/11/2026 ("All recordings, skip homographs"): every bundled recording that ships with the app is used,
  * not only the owner-verified ones. personal/build_vocab.py attaches a clip only when its stressed text matches the word,
  * so stress homographs (houses / at home) never share a recording. A clip missing on this device is dropped.
@@ -315,6 +388,7 @@ internal fun buildWordSession(
     newLimit: Int = 10,
     maxCards: Int = WORD_SESSION_LIMIT,
     priority: List<String> = emptyList(),
+    canWrite: (VocabWord) -> Boolean = { true },
 ): List<WordCard> {
     val due = pool.filter { w -> states[w.id]?.let { !it.inAnki && it.dueDay <= today } == true }
         .sortedBy { states.getValue(it.id).dueDay }.take(maxCards)
@@ -326,7 +400,8 @@ internal fun buildWordSession(
         val box = states[word.id]?.box ?: 0
         when {
             // From box 2 the word is written from the English with no choices: recall, not recognition.
-            box >= WORD_SPELL_FROM_BOX -> WordCard(word, WordCardKind.SPELL)
+            // Audit H2: preview and recognize-first words stay recognition only until their unit.
+            box >= WORD_SPELL_FROM_BOX && canWrite(word) -> WordCard(word, WordCardKind.SPELL)
             word.audioPath != null && box >= 1 && random.nextBoolean() ->
                 WordCard(word, WordCardKind.LISTEN, russianOptions(word, pool, random))
             else -> WordCard(word, WordCardKind.MEANING, englishOptions(word, pool, random))
@@ -388,6 +463,7 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
     val store = remember { WordProgressStore(context) }
     val plan = remember { WordPlanStore(context) }
     var states by remember { mutableStateOf(store.all()) }
+    val recognize = remember(context) { RecognizeBank.get(context) }
     val today = rememberStudyDay()
     var scope by rememberSaveable { mutableStateOf(if (unitNumber > 0) WordScope.UNIT else WordScope.UP_TO_CURRENT) }
     val focusUnit = if (unitNumber > 0) unitNumber else currentUnit
@@ -422,7 +498,7 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
     if (running != null) {
         BackHandler { startSession(null) }
         key(today) {
-            V2WordSession(running, words, onAnswer = { word, correct, produced ->
+            V2WordSession(running, words, note = { recognizeNote(it, currentUnit, recognize) }, onAnswer = { word, correct, produced ->
                 setState(word.id, nextWordState(states[word.id], correct, LocalDate.now().toEpochDay(), produced))
             }, onMet = { word ->
                 val day = LocalDate.now().toEpochDay()
@@ -486,12 +562,9 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             Text("One sitting brings at most $WORD_NEW_PER_SITTING new words, so a limit of $dailyLimit needs a second, short " +
                 "sitting later in the day. Clear due words first each time.")
         }
-        val nextGate = (currentUnit + 1).coerceAtMost(WORD_PACE_LAST_UNIT)
-        val gateLeft = remember(words, states, nextGate) { words.count { it.unit <= nextGate && it.id !in states } }
-        if (currentUnit < WORD_PACE_LAST_UNIT && gateLeft > 0) {
-            V2Status("Before your Unit $nextGate gate: $gateLeft words through Unit $nextGate are still new.",
-                )
-        }
+        // Audit H2: targets back-planned from the next two paper gates on the binder plan.
+        val gateLines = remember(words, states, currentUnit, today) { gatePlanLines(words, states, currentUnit, today) }
+        gateLines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { testTag = "v2-words-gate" }) }
         val notYetMet = remember(words, states) { wordsNotYetMet(words, states) }
         if (notYetMet > 0) {
             val target = WORD_PACE_DAY.toEpochDay()
@@ -527,7 +600,8 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
                 counts.due > 0 -> stringResource(R.string.trainer_due, dueThisSitting)
                 else -> "Start: up to $newThisSitting new words"
             },
-            { startSession(buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority)) },
+            { startSession(buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority,
+                canWrite = { writtenNow(it, currentUnit, recognize) })) },
             enabled = canStart,
             tag = "v2-words-start",
         )
@@ -576,6 +650,7 @@ private fun WordRow(word: VocabWord, state: WordState?, play: () -> Unit, bringB
 private fun V2WordSession(
     cards: List<WordCard>,
     pool: List<VocabWord>,
+    note: (VocabWord) -> String?,
     onAnswer: (VocabWord, Boolean, Boolean) -> Unit,
     onMet: (VocabWord) -> Unit,
     onMark: (VocabWord, Boolean) -> Unit,
@@ -637,6 +712,7 @@ private fun V2WordSession(
                 V2LearnerText(card.word.russian, style = MaterialTheme.typography.displaySmall, russianExample = true,
                     modifier = Modifier.semantics { testTag = "v2-words-russian" })
                 Text(card.word.english, style = MaterialTheme.typography.titleLarge)
+                note(card.word)?.let { V2LearnerText(it, modifier = Modifier.semantics { testTag = "v2-words-recognize" }) }
                 if (card.word.audioPath != null) V2SecondaryButton("Play again", { play(card.word) }, tag = "v2-words-play")
                 if (card.word.audioPath != null) Text("Say it out loud with the recording, then go on.")
                 V2PrimaryButton("Next", {

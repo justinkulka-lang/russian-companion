@@ -220,6 +220,15 @@ def main(dict_dir):
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write("# id\tunit\trussian\tenglish\tclip. Built by personal/build_vocab.py; edit sources, not this file.\n")
         for r in rows: f.write("\t".join(str(c) for c in r) + "\n")
+    # Recognize-first cards (audit H2): written from a later unit only; each id must exist and sit before that unit.
+    units = {r[0]: r[1] for r in rows}
+    rec = ["# id\twrite from unit\tnote. Built by personal/build_vocab.py from personal/src/vocab-recognize.tsv."]
+    for line in (ROOT / "personal/src/vocab-recognize.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        key, unit, note = line.split("\t")
+        if key not in units or not units[key] <= int(unit) <= 30 or not note.strip(): raise ValueError("vocab-recognize: " + line)
+        rec.append("\t".join([key, unit, note.strip()]))
+    (ASSETS / "vocab/recognize.tsv").write_text("\n".join(rec) + "\n", encoding="utf-8", newline="\n")
     c = collections.Counter(r[1] for r in rows)
     print(len(rows), "words;", sum(1 for r in rows if r[4]), "with recordings;", "per unit:", [c[u] for u in range(1, 31)])
 

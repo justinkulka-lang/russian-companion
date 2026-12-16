@@ -611,3 +611,5 @@ v2/ui/V2TestPlan.kt	$key,$minutes	Stored undo record (preference key and minutes
 v2/ui/V2Speaking.kt	v2-speaking-self-again	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-self-prompted	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-self-unaided	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	v2-words-gate	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2WordTrainer.kt	v2-words-recognize	Compose test tag (Modifier.testTag / tag parameter); not shown
