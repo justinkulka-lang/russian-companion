@@ -75,7 +75,7 @@ internal fun skillSteps(inputs: SkillInputs): List<SkillStep> {
 
 /** Reads the skill stores for Today. Off the main thread: it reads several preference files and three asset lists. */
 internal fun readSkillInputs(context: Context, unitNumber: Int, today: Long): SkillInputs {
-    val clips = readListeningClips(context).filter { !it.held && (FastLessons.firstUnit(it.fast) ?: Int.MAX_VALUE) <= unitNumber }
+    val clips = listeningClipsInScope(readListeningClips(context), null, unitNumber)
     val heard = ListeningStore(context).all().filterValues { it.completed }
     val tasks = readReadingTasks(context).filter { it.unit <= unitNumber }.sortedBy { it.unit }
     val read = ReadingStore(context).all()

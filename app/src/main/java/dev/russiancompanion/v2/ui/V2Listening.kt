@@ -84,6 +84,16 @@ internal fun listeningFastFor(withClips: Set<Int>, paired: List<Int>, unitNumber
 /** A clip on a unit's page: only clips whose binder lesson has been reached. */
 internal fun clipForUnit(clip: ListeningClip, unitNumber: Int?): Boolean = unitNumber == null || clip.lesson <= unitNumber
 
+/**
+ * Audit H3: one scope for every route into Listening. A clip shows when its album is allowed (one FAST lesson, the
+ * unit's paired lessons, or any) and its binder lesson has been reached by the calling unit.
+ */
+internal fun listeningClipsInScope(clips: List<ListeningClip>, onlyFast: Int?, unitNumber: Int?): List<ListeningClip> {
+    val allowed = listeningFilter(onlyFast)
+    val unit = unitNumber?.takeIf { it > 0 } ?: onlyFast?.takeIf { it < 0 }?.let { -it }
+    return clips.filter { !it.held && (allowed == null || it.fast in allowed) && clipForUnit(it, unit) }
+}
+
 internal fun listeningFilter(onlyFast: Int?): Set<Int>? = when {
     onlyFast == null || onlyFast == 0 -> null
     onlyFast > 0 -> setOf(onlyFast)
@@ -128,12 +138,13 @@ internal class ListeningStore(context: Context) {
 }
 
 @Composable
-internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null) {
+internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null, unitNumber: Int? = null) {
     val context = LocalContext.current
-    val clips = remember(onlyFast) {
-        val allowed = listeningFilter(onlyFast)
-        val unit = onlyFast?.takeIf { it < 0 }?.let { -it }
-        readListeningClips(context).filterNot { it.held }.filter { (allowed == null || it.fast in allowed) && clipForUnit(it, unit) }
+    val all = remember { readListeningClips(context) }
+    var browseAll by rememberSaveable { mutableStateOf(false) }
+    val scoped = onlyFast != null || (unitNumber ?: 0) > 0
+    val clips = remember(onlyFast, unitNumber, browseAll) {
+        if (browseAll) listeningClipsInScope(all, null, null) else listeningClipsInScope(all, onlyFast, unitNumber)
     }
     val store = remember { ListeningStore(context) }
     var results by remember { mutableStateOf(store.all()) }
@@ -158,10 +169,26 @@ internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null) {
             "Short FAST conversations at normal speed. Listen once with the text hidden and answer, then fill a gap, then read along.",
             modifier = Modifier.semantics { testTag = "v2-listening-heading" },
         )
-        if (clips.isEmpty()) {
+        val scopeUnit = unitNumber?.takeIf { it > 0 } ?: onlyFast?.takeIf { it < 0 }?.let { -it }
+        if (scoped && !browseAll) {
+            V2Status(when {
+                onlyFast != null && onlyFast > 0 && scopeUnit != null -> "${FastLessons.label(onlyFast)}: conversations up to Unit $scopeUnit."
+                onlyFast != null && onlyFast > 0 -> "${FastLessons.label(onlyFast)} conversations."
+                else -> "Conversations up to Unit $scopeUnit."
+            })
+        }
+        if (all.isEmpty()) {
             Text("The listening clips could not be opened on this device.")
             return@V2Scaffold
         }
+        if (clips.isEmpty()) {
+            Text(if (scopeUnit != null && scopeUnit <= 2) "Units 1 and 2 have no conversations yet: FAST 1 is the alphabet. " +
+                "Play FAST 1's tracks from its lesson page instead."
+                else "No conversation is assigned up to this unit yet. Use this unit's FAST album, or come back after the next unit.",
+                modifier = Modifier.semantics { testTag = "v2-listening-none" })
+        }
+        if (scoped && !browseAll) V2SecondaryButton("Browse all conversations", { browseAll = true }, tag = "v2-listening-browse-all")
+        if (clips.isEmpty()) return@V2Scaffold
         val firstTry = clips.count { results[it.id]?.let { r -> r.completed && r.firstEverRight } == true }
         val tried = clips.count { results[it.id]?.completed == true }
         V2Status("$tried of ${clips.size} clips done. Right on the first listen: $firstTry.")

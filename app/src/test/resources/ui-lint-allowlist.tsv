@@ -600,3 +600,5 @@ v2/ui/V2Speaking.kt	v2-speaking-earlier-play	Compose test tag (Modifier.testTag 
 v2/ui/V2Screens.kt	obj-u29-reading	Pack objective ID used as a lookup key for a learner label; not shown
 v2/ui/V2MistakeCoach.kt	CAGVSWOPL	The nine binder error code letters, used to validate a code; not shown
 v2/ui/V2MistakeCoach.kt	feedback/error-codes.tsv	Asset path for per-objective binder error codes; not shown
+v2/ui/V2Listening.kt	v2-listening-browse-all	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-none	Compose test tag (Modifier.testTag / tag parameter); not shown

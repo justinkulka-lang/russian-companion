@@ -202,7 +202,7 @@ internal fun V2FastAudioScreen(fastNumber: Int, onBack: () -> Unit) {
             val lines = follow[track.path.substringAfterLast('/')].orEmpty()
             val isOpen = open == track.path
             Column(Modifier.padding(vertical = 6.dp)) {
-                Text("${track.label} · ${track.length}" + (FastLessons.binderLesson(track.fast, track.track)?.let { " · Unit $it" } ?: ""),
+                Text("${track.label} · ${track.length}" + (FastLessons.binderLabel(track.fast, track.track)?.let { " · $it" } ?: ""),
                     style = MaterialTheme.typography.titleMedium)
                 if (track.note.isNotBlank() || track != tracks.first()) V2Status(fastTrackNote(track))
                 if (playback.playing == track.path) {

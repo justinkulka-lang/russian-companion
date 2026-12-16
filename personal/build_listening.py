@@ -35,6 +35,10 @@ TRACK_LESSONS = {1: [(1, 6, 1), (7, 11, 2)], 2: [(1, 3, 3)], 3: [(1, 5, 4)], 4: 
                  6: [(1, 2, 8), (3, 3, 12)], 7: [(1, 7, 9), (8, 11, 10), (12, 12, 11)], 8: [(1, 3, 13), (4, 5, 14), (6, 7, 17)],
                  9: [(1, 7, 20)], 10: [(1, 3, 16), (4, 6, 18), (7, 9, 19)]}
 
+# Codex audit H3/H4 (12/16/2026): where an album track spans two binder lessons, the clip goes with the lesson whose
+# printed pages hold its dialogue. 21 stands for test prep (after Lesson 20).
+CLIP_LESSONS = {"f07-e": 10, "f07-f": 10, "f07-g": 10, "f07-h": 11, "f08-c": 14, "f09-e": 21, "f09-f": 21}
+
 def binder_lesson(fast, track):
     n = int(track.rsplit("-", 1)[1].split(".")[0])
     return next(lesson for lo, hi, lesson in TRACK_LESSONS[fast] if lo <= n <= hi)
@@ -63,7 +67,7 @@ def main():
                         "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
         transcript = " | ".join(ru for ru, _ in lines)
         english = " | ".join(en for _, en in lines)
-        rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held, str(binder_lesson(fast, track))])
+        rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held, str(CLIP_LESSONS.get(cid) or binder_lesson(fast, track))])
     with open(OUT / "clips.tsv", "w", encoding="utf-8", newline="\n") as f:
         f.write("# id\tfast\tclip\tquestion\tanswer\twrong (|)\tgap\ttranscript (|)\tenglish (|)\theld\tbinder lesson. Built by personal/build_listening.py; edit sources, not this file.\n")
         for r in rows: f.write("\t".join(r) + "\n")

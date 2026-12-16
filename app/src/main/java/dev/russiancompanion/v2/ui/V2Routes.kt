@@ -60,7 +60,7 @@ internal data class V2ReadingRoute(val unitNumber: Int = 0)
 
 /** Listening clips for one FAST lesson, opened from a lesson page. */
 @Serializable
-internal data class V2ListeningFastRoute(val fastNumber: Int)
+internal data class V2ListeningFastRoute(val fastNumber: Int, val unitNumber: Int = 0)
 
 @Serializable
 internal data object V2MockExamRoute

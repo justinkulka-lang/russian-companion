@@ -55,3 +55,6 @@ dev.russiancompanion.acceptance.AcceptanceBoundaryTest
 # Codex curriculum audit fixes (12/16/2026).
 dev.russiancompanion.v2.ui.WordTrainerTest
 dev.russiancompanion.v2.V2RebuildTest
+
+# Codex audit routing (12/16/2026).
+dev.russiancompanion.v2.ui.YearOneScreensTest
