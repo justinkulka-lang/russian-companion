@@ -153,6 +153,9 @@ private fun placementBand(byUnit: Map<Int, List<V2CheckItem>>, band: IntRange, r
 }
 
 /** The first unpassed or untried band, or the last unit if the learner passed all bands. */
+private fun bandCount(includePostTest: Boolean): Int =
+    if (includePostTest) PLACEMENT_BANDS.size else PLACEMENT_BANDS.count { it.last <= MOCK_LAST_UNIT + 1 }
+
 internal fun placementResult(rightPerBand: List<Int>): Int {
     val passed = rightPerBand.take(PLACEMENT_BANDS.size).takeWhile { it in PLACEMENT_PASS..PLACEMENT_PER_BAND }.size
     return PLACEMENT_BANDS.getOrNull(passed)?.first ?: PLACEMENT_BANDS.last().last
@@ -319,27 +322,35 @@ private fun V2QuizReview(questions: List<QuizQuestion>, answers: List<String?>) 
 internal fun V2PlacementScreen(pack: V2CurriculumPack, currentUnit: Int, onBack: () -> Unit, onSetCurrentUnit: (Int) -> Unit) {
     var seed by rememberSaveable { mutableStateOf<Long?>(null) }
     var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
-    val bands = remember(pack, seed) {
+    // Screens sheet: the learner chooses whether to sample post-test units (21 to 30).
+    var includePostTest by rememberSaveable { mutableStateOf(false) }
+    val bandCount = bandCount(includePostTest)
+    val bands = remember(pack, seed, bandCount) {
         seed?.let { value ->
             val byUnit = choiceItemsByUnit(pack)
             val random = Random(value)
-            PLACEMENT_BANDS.map { placementBand(byUnit, it, random) }
+            PLACEMENT_BANDS.take(bandCount).map { placementBand(byUnit, it, random) }
         }
     }
     val rightPerBand = bands.orEmpty().take(answers.size / PLACEMENT_PER_BAND)
         .mapIndexed { index, questions ->
             questions.indices.count { question -> questions[question].answer == answers[index * PLACEMENT_PER_BAND + question] }
         }
-    val done = rightPerBand.any { it < PLACEMENT_PASS } || rightPerBand.size == PLACEMENT_BANDS.size
+    val done = rightPerBand.any { it < PLACEMENT_PASS } || rightPerBand.size == bandCount
     V2Scaffold(title = "Placement test", tab = null, onTab = {}, onBack = onBack) {
         if (bands == null) {
             Text("Find a unit to work on. The test starts at Unit 1 and ends at the first set you find hard. It takes about 5 to 15 minutes.",
                 modifier = Modifier.semantics { testTag = "v2-placement-intro" })
+            Text("Include Units ${PLACEMENT_BANDS[bandCount(false) - 1].last + 1} to 30? They come after the rating test.", style = MaterialTheme.typography.titleSmall)
+            V2SecondaryButton((if (!includePostTest) "●  " else "") + "No: Units 1 to ${PLACEMENT_BANDS[bandCount(false) - 1].last} only",
+                { includePostTest = false }, tag = "v2-placement-target-only")
+            V2SecondaryButton((if (includePostTest) "●  " else "") + "Yes: sample all 30 units",
+                { includePostTest = true }, tag = "v2-placement-all")
             V2PrimaryButton("Start", { seed = Random.nextLong() }, tag = "v2-placement-start")
             return@V2Scaffold
         }
         if (done) {
-            val result = placementResult(rightPerBand)
+            val result = placementResult(rightPerBand).coerceAtMost(PLACEMENT_BANDS[bandCount - 1].last)
             Text("Start at Unit $result", style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading(); testTag = "v2-placement-result" })
             Text(rightPerBand.mapIndexed { i, right ->
@@ -349,6 +360,9 @@ internal fun V2PlacementScreen(pack: V2CurriculumPack, currentUnit: Int, onBack:
             if (result != currentUnit) V2PrimaryButton("Make Unit $result my current unit", { onSetCurrentUnit(result); onBack() }, tag = "v2-placement-apply")
             else V2Status("That is already your current unit.")
             Text("All units stay open. Read the lessons for anything below Unit $result that felt shaky.")
+            if (!includePostTest && rightPerBand.size == bandCount && rightPerBand.all { it >= PLACEMENT_PASS }) {
+                V2Status("You passed every set up to Unit ${PLACEMENT_BANDS[bandCount - 1].last}. Units after that were not sampled.")
+            }
             V2QuizReview(bands.flatten().take(answers.size), answers)
             return@V2Scaffold
         }
@@ -391,7 +405,7 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     val score = remember(running, answers, finishedDay) {
         finishedDay?.let { day -> running?.let { scoreQuiz(it, answers, day) } }
     }
-    V2Scaffold(title = "${level.title} test", tab = null, onTab = {}, onBack = onBack) {
+    V2Scaffold(title = "Short skills check: ${level.title}", tab = null, onTab = {}, onBack = onBack) {
         val finished = score
         if (running == null) {
             // A restored attempt owns its level and answers while the assets reload.
@@ -421,8 +435,10 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 Text("This test needs ten playable recordings.")
             }
             if (history.isNotEmpty()) {
-                Text("Earlier results", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
-                history.asReversed().forEach { past -> V2Status(scoreLine(past)) }
+                var showHistory by rememberSaveable { mutableStateOf(false) }
+                V2SecondaryButton(if (showHistory) "Hide earlier results" else "Earlier results (${history.size})",
+                    { showHistory = !showHistory }, tag = "v2-mock-history")
+                if (showHistory) history.asReversed().forEach { past -> V2Status(scoreLine(past)) }
             }
             return@V2Scaffold
         }
@@ -437,6 +453,12 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 val total = finished.total[part] ?: 0
                 V2Status("${part.label}: $right of $total${if (finished.passedPart(part)) ", app target met (app practice only)" else ", below the app's 2 in 3"}")
             }
+            // Screens sheet: repeat the short-check disclaimer and name the weakest part.
+            QuizPart.entries.filter { (finished.total[it] ?: 0) > 0 }
+                .minByOrNull { (finished.right[it] ?: 0).toDouble() / (finished.total[it] ?: 1) }
+                ?.let { weak -> Text("Weakest part: ${weak.label}.", style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { testTag = "v2-mock-weakest" }) }
+            V2Status("A short app check against the app's 2-in-3 target, not a binder block test (80%) or an official rating.")
             V2QuizReview(running, answers)
             V2PrimaryButton("Done", { seed = null; finishedDay = null; answers = emptyList() }, tag = "v2-mock-done")
             return@V2Scaffold

@@ -125,4 +125,68 @@ class AuditCompletionTest {
         assertFalse(reading.contains("Кафе́ на у́лице Свобо́ды"))
         assertFalse(reading.contains("Моя́ жена́ не рабо́тает"))
     }
+
+    // Codex audit M10: whole-list checks against expectations written out independently of the app's own tables.
+
+    @Test fun everyCheckedObjectiveHasABinderErrorCode() {
+        val pack = dev.russiancompanion.v2.curriculum.V2PackLoader.parse(File(assets, "content/v2-curriculum.json").readText())
+        val codes = File(assets, ERROR_CODES_PATH).readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+            .associate { it.substringBefore('\t') to it.substringAfter('\t').trim() }
+        val checked = pack.units.flatMap { it.objectives }.filter { it.checkItemIds.isNotEmpty() }.map { it.id }
+        assertEquals(159, checked.size)
+        assertEquals(emptyList<String>(), checked.filter { codes[it]?.firstOrNull()?.let { c -> c in "CAGVSWOPL" } != true })
+    }
+
+    @Test fun speakingSituationsAndStretchPositionsAreExactlyTheListed() {
+        val situations = parseSpeaking(File(assets, SPEAKING_PATH).readText())
+        assertEquals(listOf("intro", "family", "work", "home", "gift", "market", "cafe", "hotel", "plans", "meet", "repair", "route",
+            "greet", "whatis", "where", "languages", "daily", "age", "weather", "time", "study", "day", "hobby", "ticket", "describe",
+            "weekend", "doctor", "visit", "bank", "taxi"), situations.map { it.id })
+        val stretch = situations.associate { s -> s.id to s.followUps.indices.filter { s.followUps[it].stretch } }.filterValues { it.isNotEmpty() }
+        assertEquals(mapOf("intro" to listOf(1, 2), "family" to listOf(0, 1), "work" to listOf(0, 2), "home" to listOf(1, 2),
+            "repair" to listOf(0, 1), "languages" to listOf(0, 1, 2), "age" to listOf(0, 1), "hobby" to listOf(1)), stretch)
+        // Unit 4: the offer to repeat uses an infinitive (Lesson 4 has none yet), so it is a set phrase.
+        val repair = situations.single { it.id == "repair" }
+        assertTrue(repair.followUps.single { it.english == "Shall I say it again?" }.stretch)
+    }
+
+    @Test fun eachUnitRoutesToTheBinderFastAlbumsAndNoLaterListening() {
+        // Study Guide rev 17: FAST 1 -> L1-2, 2 -> 3, 3 -> 4, 4 -> 5-6, 5 -> 7, 6 -> 8 and 12, 7 -> 9-12, 8 -> 13, 14, 17,
+        // 9 -> 20, 10 -> 16, 18, 19. FAST 11 is never routed.
+        val expected = mapOf(1 to listOf(1), 2 to listOf(1), 3 to listOf(2), 4 to listOf(3), 5 to listOf(4), 6 to listOf(4),
+            7 to listOf(5), 8 to listOf(6), 9 to listOf(7), 10 to listOf(7), 11 to listOf(7), 12 to listOf(6, 7), 13 to listOf(8),
+            14 to listOf(8), 15 to emptyList(), 16 to listOf(10), 17 to listOf(8), 18 to listOf(10), 19 to listOf(10), 20 to listOf(9))
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        val tracks = parseFastTracks(File(assets, FAST_TRACKS_PATH).readText())
+        val slices = parseFastSlices(File(assets, FAST_SLICES_PATH).readText())
+        assertTrue(tracks.none { it.fast > 10 })
+        (1..20).forEach { unit ->
+            assertEquals("Unit $unit albums", expected.getValue(unit), FastLessons.forUnit(unit))
+            val scoped = listeningClipsInScope(clips, null, unit)
+            assertTrue("Unit $unit listening", scoped.all { it.lesson in 1..unit })
+            if (unit <= ALPHABET_LAST_UNIT) assertTrue(scoped.isEmpty())
+            expected.getValue(unit).forEach { fast ->
+                assertTrue("Unit $unit has a part of FAST $fast", slicesForUnit(fast, unit, tracks, slices).isNotEmpty())
+            }
+        }
+        // FAST 7 track 12: Unit 11 hears 0:00 to 0:54, Unit 12 from 0:54 ("Page 62").
+        assertEquals(listOf(0 to 54_000), slicesForUnit(7, 11, tracks, slices).filter { it.track == "12" }.map { it.startMs to it.endMs })
+        assertEquals(listOf(54_000 to 0), slicesForUnit(7, 12, tracks, slices).filter { it.track == "12" }.map { it.startMs to it.endMs })
+    }
+
+    @Test fun unseenClipsComeFirstInTheRehearsalAndRepeatsAreLabelled() {
+        val pack = dev.russiancompanion.v2.curriculum.V2PackLoader.parse(File(assets, "content/v2-curriculum.json").readText())
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        val tasks = parseReadingTasks(File(assets, READING_PATH).readText())
+        val situations = parseSpeaking(File(assets, SPEAKING_PATH).readText())
+        val held = clips.filter { it.held }.map { it.id }.toSet()
+        val paper = buildExamPaper(pack, words, clips, tasks, situations, Random(3), heardBefore = held)
+        val listening = paper.questions.filter { it.audioPath != null && it.section == ExamSection.LISTENING }.take(EXAM_CLIPS)
+        val byPath = clips.associateBy { it.path }
+        assertTrue(listening.none { byPath.getValue(it.audioPath!!).id in held })
+        assertTrue(listening.none { it.repeat })
+        val all = clips.filter { it.fast in FastLessons.titles }.map { it.id }.toSet()
+        val again = buildExamPaper(pack, words, clips, tasks, situations, Random(3), heardBefore = all)
+        assertTrue(again.questions.filter { it.section == ExamSection.LISTENING && it.audioPath != null }.take(EXAM_CLIPS).all { it.repeat })
+    }
 }

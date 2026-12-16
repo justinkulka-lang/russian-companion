@@ -66,7 +66,7 @@ class Round2Test {
         val family = situations.single { it.id == "family" }
         assertEquals(listOf(true, true, false), family.followUps.map { it.stretch })
         assertTrue(situations.flatMap { it.followUps }.none { it.russian.startsWith("+") })
-        assertEquals(15, situations.flatMap { it.followUps }.count { it.stretch })
+        assertEquals(16, situations.flatMap { it.followUps }.count { it.stretch })
     }
 
     @Test fun aLineStopsShowingSoonAfterItEnds() {

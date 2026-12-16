@@ -107,3 +107,12 @@ dev.russiancompanion.v2.ui.TestPlanTest
 dev.russiancompanion.v2.ui.AssessmentsTest
 dev.russiancompanion.v2.ui.WordTrainerTest
 dev.russiancompanion.v2.ui.AuditCompletionTest
+
+# Screens sheet, part 3 and M10 coverage (12/16/2026): placement, skills check, alphabet check, saved work, reference, progress, settings.
+dev.russiancompanion.v2.ui.AuditCompletionTest
+dev.russiancompanion.v2.ui.Round2Test
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.ui.A2PracticeTestTest
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.BackupLicenseTest
+dev.russiancompanion.v2.UiStringLintTest

@@ -144,7 +144,20 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             else -> buildAlphabetCheck(code, VocabBank.get(context), Random(seed ?: 0L))
         }
     }
-    V2Scaffold(title = "Alphabet check", tab = null, onTab = {}, onBack = onBack) {
+    // Screens sheet: leaving mid-check asks once, so a stray back tap does not end the attempt.
+    val midCheck = seed != null && items.isNotEmpty() && answers.size < items.size
+    var leaveAsked by remember(seed) { mutableStateOf(false) }
+    val back: () -> Unit = {
+        if (midCheck && !leaveAsked) {
+            leaveAsked = true
+        } else {
+            onBack()
+        }
+    }
+    androidx.activity.compose.BackHandler(enabled = midCheck) { back() }
+    V2Scaffold(title = "Alphabet check", tab = null, onTab = {}, onBack = back) {
+        if (leaveAsked && midCheck) Text("Leave now and this attempt is not saved. Tap back again to leave.",
+            style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { testTag = "v2-abc-leave-warning" })
         if (seed == null || items.isEmpty()) {
             Text("The check from your binder: the 33 letters in mixed order, then 20 words. Type each one in the binder's " +
                 "decoding code (Unit 1 shows it). Work without the chart and note your time.")
@@ -159,10 +172,13 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
                 "you have not done yet closed, and use mixed practice for extra runs.")
             listOf(
                 Triple("A", "Form A (practice, end of Unit 1)", "v2-abc-form-a"),
+                Triple("", "Practice against the Form B standard (mixed words)", "v2-abc-start"),
                 Triple("B", "Form B (Unit 2 gate)", "v2-abc-form-b"),
                 Triple("C", "Form C (retake)", "v2-abc-form-c"),
-                Triple("", "Practice against the Form B standard (mixed words)", "v2-abc-start"),
             ).forEach { (name, label, tag) ->
+                if (name == "A") Text("Practice", style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                if (name == "B") Text("Gate: the last sitting of Lesson 2 on your binder sheet", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.semantics { heading() })
                 V2PrimaryButton(label, {
                     form = name
                     seed = Random.nextLong()
@@ -184,6 +200,7 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             V2Status("Letters $lettersRight of ${letterItems.size} · words $wordsRight of ${wordItems.size} · " +
                 "${minutes.coerceAtLeast(0)} min elapsed, breaks included")
             val passed = alphabetGatePassed(lettersRight, letterItems.size, wordsRight)
+            V2Status(if (form == "B" || form == "C") "Gate attempt (Form $form)" else if (form == "A") "Practice (Form A)" else "Practice (mixed words)")
             Text(when {
                     passed && form == "B" -> "This meets the Form B pass mark. The paper Form B is the actual gate: record that " +
                         "result on your Lesson 2 sheet."
@@ -192,12 +209,21 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
                         "chart covered, then retake."
                 }, modifier = Modifier.semantics { testTag = "v2-abc-result" })
             val missed = letterItems.indices.filterNot { alphabetAnswerRight(answers[it], letterItems[it].code) }
+            val missedWords = wordItems.indices.filterNot { alphabetAnswerRight(answers[letterItems.size + it], wordItems[it].code) }
+            var showLetters by rememberSaveable(seed) { mutableStateOf(false) }
+            var showWords by rememberSaveable(seed) { mutableStateOf(false) }
             if (missed.isNotEmpty()) {
-                Text("Letters to log in your mistake log:", style = MaterialTheme.typography.titleSmall)
-                missed.forEach { i -> Text("${letterItems[i].shown} = ${letterItems[i].code} (you typed \"${answers[i]}\")") }
+                V2SecondaryButton(if (showLetters) "Hide missed letters" else "Missed letters (${missed.size})", { showLetters = !showLetters },
+                    tag = "v2-abc-show-letters")
+                if (showLetters) {
+                    Text("Letters to log in your mistake log:", style = MaterialTheme.typography.titleSmall)
+                    missed.forEach { i -> Text("${letterItems[i].shown} = ${letterItems[i].code} (you typed \"${answers[i]}\")") }
+                }
             }
-            wordItems.indices.filterNot { alphabetAnswerRight(answers[letterItems.size + it], wordItems[it].code) }.forEach { i ->
-                Text("${wordItems[i].shown} = ${wordItems[i].code}")
+            if (missedWords.isNotEmpty()) {
+                V2SecondaryButton(if (showWords) "Hide missed words" else "Missed words (${missedWords.size})", { showWords = !showWords },
+                    tag = "v2-abc-show-words")
+                if (showWords) missedWords.forEach { i -> Text("${wordItems[i].shown} = ${wordItems[i].code}") }
             }
             V2PrimaryButton("Done", { seed = null }, tag = "v2-abc-done")
             return@V2Scaffold

@@ -1049,8 +1049,15 @@ internal fun V2ReferenceScreen(
                 modifier = Modifier.semantics { testTag = "v2-reference-heading" },
             )
         }
-        items(entries, key = { it.id }) { entry ->
-            V2Card(entry.title, entry.summary, "Unit ${entry.introducedInUnit}", onClick = { onOpen(entry.id) })
+        // Screens sheet: reference entries grouped by the unit that first teaches them.
+        entries.sortedBy { it.introducedInUnit }.groupBy { it.introducedInUnit }.forEach { (unitNumber, group) ->
+            item(key = "reference-unit-$unitNumber") {
+                Text("First taught in Unit $unitNumber", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+            }
+            items(group, key = { it.id }) { entry ->
+                V2Card(entry.title, entry.summary, "Unit ${entry.introducedInUnit}", onClick = { onOpen(entry.id) })
+            }
         }
         items(curriculum.orEmpty(), key = { it.id }) { result ->
             V2Card(result.title, result.description, onClick = { onOpenCurriculum(result) },
@@ -1104,6 +1111,25 @@ internal fun V2ProgressScreen(
             modifier = Modifier.semantics { testTag = "v2-progress-heading" },
         )
         V2PrimaryButton("My mistakes", onMistakes, tag = "v2-open-mistakes")
+        // Screens sheet: binder and exam readiness sit apart from the app's course record.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val readiness = remember(context) {
+            val plan = TestPlanStore(context)
+            val lastLesson = plan.finishedLessons().keys.maxOrNull()
+            val exam = ExamHistoryStore(context).all().lastOrNull()
+            listOfNotNull(
+                plan.binderSitting?.let { "Binder: last sitting finished ${it.first}, on ${planDay(it.second)}." }
+                    ?: "Binder: no sitting entered yet (Test plan, Log).",
+                lastLesson?.let { "Penguin lessons marked finished: up to Lesson $it." },
+                exam?.let { "Last timed rehearsal: ${planDay(it.day)}." } ?: "No timed rehearsal yet.",
+                "Your paper sheets and block tests are the gates; this app only records practice.",
+            )
+        }
+        Text("Binder and exam readiness", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 8.dp).semantics { heading(); testTag = "v2-progress-readiness" })
+        readiness.forEach { V2Status(it) }
+        Text("Course progress in this app", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 8.dp).semantics { heading(); testTag = "v2-progress-course" })
         V2Status("Current unit: ${unit?.title ?: "Unavailable"}")
         val currentCompletions = dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers(pack, learner)
         V2Status("Completed units: ${currentCompletions.sorted().joinToString().ifBlank { "none" }}")
@@ -1180,12 +1206,18 @@ internal fun V2SettingsScreen(
         if (appearanceSaveFailed) V2Status("Appearance was not saved.")
         Text("Transliteration", style = MaterialTheme.typography.titleMedium)
         CompanionToggle("Show transliteration support notes", transliterationEnabled, onTransliteration)
-        if (pack != null) V2CurrentUnitPicker(pack, currentUnit, onSetCurrentUnit)
         Text("Limits", style = MaterialTheme.typography.titleMedium)
         V2Status("Unrelated catalog audio is not assigned to Units 1–2.")
         V2Status("The app does not score handwriting or pronunciation.")
         V2Status("Handwriting study uses your book until verified images exist.")
         V2Status("Unit 2 reviews Unit 1 letters and does not teach Lesson 3 grammar.")
+        // Screens sheet: actions that change your course record sit apart from routine display settings.
+        if (pack != null) {
+            Text("Your course position", style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-settings-data" })
+            V2Status("Changing the unit moves Today and practice to it. Back up or restore from Progress.")
+            V2CurrentUnitPicker(pack, currentUnit, onSetCurrentUnit)
+        }
         Text("Secondary tools", style = MaterialTheme.typography.titleMedium)
         V2SecondaryButton("Attributions and licenses", onAttributions)
         V2Status("Version ${dev.russiancompanion.BuildConfig.VERSION_NAME}")

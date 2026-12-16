@@ -101,6 +101,7 @@ v2/ui/V2PracticeFlows.kt	REMEDIATE	enum or status identifier (stored, compared o
 v2/ui/V2ReviewStatusLabels.kt	APPROVED	status enum key of the D31b label map; the label, not the key, is shown
 v2/ui/V2ReviewStatusLabels.kt	REJECTED	status enum key of the D31b label map; the label, not the key, is shown
 v2/ui/V2ReviewStatusLabels.kt	NOT_REQUIRED	status enum key of the D31b label map; the label, not the key, is shown
+v2/ui/V2Screens.kt	reference-unit-$unitNumber	storage, identity or route key; not shown
 v2/ui/V2Screens.kt	$label:scheduled	storage, identity or route key; not shown
 v2/ui/V2Screens.kt	v2-retry	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Screens.kt	v2-start-unit-1	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -666,3 +667,15 @@ v2/ui/V2Week.kt	v2-week-next-sitting	Compose test tag (Modifier.testTag / tag pa
 v2/ui/V2Week.kt	v2-week-time-toggle	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-due-new	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-settings	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	v2-placement-target-only	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	v2-placement-all	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	v2-mock-weakest	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Assessments.kt	v2-mock-history	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-leave-warning	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-show-letters	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2AlphabetCheck.kt	v2-abc-show-words	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2PracticeFlows.kt	v2-saved-filter-$u	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2PracticeFlows.kt	v2-saved-resume	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-progress-readiness	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-progress-course	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-settings-data	Compose test tag (Modifier.testTag / tag parameter); not shown

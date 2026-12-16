@@ -229,7 +229,7 @@ internal fun V2MistakeLogScreen(
         shown.map { it.unitNumber }.distinct().sorted().forEach { unit ->
             topBinderCode(entries, unit, codes)?.let { code ->
                 val open = entries.count { it.unitNumber == unit && !it.fixedSince }
-                V2Status("Unit $unit: code $code is the most common open app topic ($open topics still open). Use your paper " +
+                V2Status("Unit $unit: most app wrong answers carry code $code ($open topics still open). Use your paper " +
                     "log to pick the exercise.")
             }
         }
