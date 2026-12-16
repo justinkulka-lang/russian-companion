@@ -110,9 +110,12 @@ internal fun V2StudyPlanList(steps: List<StudyStep>, onStep: (StudyStep) -> Unit
         V2Status("Everything for today is done. Pick a unit or practise words if you want more.")
         return
     }
+    // Codex audit M5: one next action with its reason; the rest of the plan follows it, without repeating it.
     V2PrimaryButton("Study now: ${steps.first().title}", { onStep(steps.first()) }, tag = "v2-study-now")
+    V2Status(steps.first().detail)
+    if (steps.size > 1) Text("Then", style = MaterialTheme.typography.titleSmall)
     steps.forEachIndexed { index, step ->
-        V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step) }, tag = "v2-study-step-$index")
+        if (index > 0) V2Card("${index + 1}. ${step.title}", step.detail, null, { onStep(step) }, tag = "v2-study-step-$index")
     }
 }
 

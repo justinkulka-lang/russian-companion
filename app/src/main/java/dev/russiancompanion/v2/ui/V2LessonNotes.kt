@@ -163,6 +163,23 @@ private val BOLD_MARK = String(charArrayOf('*', '*'))
 /** One screen of a lesson: the heading it starts with (if any) and its blocks. */
 internal data class NotePage(val title: String, val blocks: List<NoteBlock>)
 
+private val RECOGNITION_MARK = Regex("""Recognition only until Unit (\d+)""")
+
+/** For each page, the unit its section's "Recognition only until Unit N" note names; continued pages share it. */
+internal fun recognitionUnits(pages: List<NotePage>): List<Int?> {
+    var title: String? = null
+    var unit: Int? = null
+    return pages.map { page ->
+        if (page.title != title) {
+            title = page.title
+            unit = null
+        }
+        page.blocks.firstNotNullOfOrNull { b -> (b as? NoteBlock.Paragraph)?.let { RECOGNITION_MARK.find(it.text) } }
+            ?.let { unit = it.groupValues[1].toInt() }
+        unit
+    }
+}
+
 internal fun NoteBlock.textLength(): Int = when (this) {
     is NoteBlock.Heading -> text.length
     is NoteBlock.Paragraph -> text.length
@@ -179,7 +196,8 @@ internal fun NoteBlock.textLength(): Int = when (this) {
  * screen. A new page starts at every level-2 heading; a long section is split again at its level-3 headings. The
  * level-1 title and its introduction are the first page.
  */
-internal fun paginateLessonNotes(blocks: List<NoteBlock>, maxChars: Int = 1400): List<NotePage> {
+/* Codex audit M6: 1,200 characters, so a dense rule page and its drill no longer share one screen. */
+internal fun paginateLessonNotes(blocks: List<NoteBlock>, maxChars: Int = 1200): List<NotePage> {
     val sections = mutableListOf<MutableList<NoteBlock>>()
     for (block in blocks) {
         if (sections.isEmpty() || (block is NoteBlock.Heading && block.level <= 2)) sections += mutableListOf<NoteBlock>()
@@ -322,6 +340,7 @@ internal fun V2FastLessonScreen(
     onBack: () -> Unit,
     onOpenAudio: () -> Unit = {},
     onListening: (() -> Unit)? = null,
+    currentUnit: Int? = null,
 ) {
     val context = LocalContext.current
     val blocks = remember(fastNumber) { readFastLesson(context, fastNumber) }
@@ -336,11 +355,13 @@ internal fun V2FastLessonScreen(
         onLastPage = { store.markFastRead(fastNumber) },
         audioOwner = 100 + fastNumber,
         onBack = onBack,
+        currentUnit = currentUnit,
         firstPageAction = {
             V2SecondaryButton("Listen to the FAST $fastNumber recordings", onOpenAudio, tag = "v2-open-fast-audio")
         },
         everyPageAction = {
-            V2SecondaryButton("Recordings with the text", onOpenAudio, tag = "v2-notes-fast-audio")
+            // Codex audit M1: FAST 1 has no timed text lines, so its button names the album.
+            V2SecondaryButton(if (fastNumber == 1) "Play the FAST 1 album" else "Recordings with the text", onOpenAudio, tag = "v2-notes-fast-audio")
             onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
         },
     )
@@ -359,8 +380,10 @@ private fun LessonReader(
     onBack: () -> Unit,
     firstPageAction: (@Composable () -> Unit)? = null,
     everyPageAction: (@Composable () -> Unit)? = null,
+    currentUnit: Int? = null,
 ) {
     val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
+    val recognition = remember(pages) { recognitionUnits(pages) }
     var page by rememberSaveable(readerKey) {
         mutableIntStateOf(savedPage().coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
     }
@@ -404,8 +427,9 @@ private fun LessonReader(
                         Modifier.fillMaxWidth().padding(vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        // Codex audit M9: a short label that fits at 200% text, with the full name for TalkBack.
                         Box(Modifier.weight(1f)) {
-                            V2SecondaryButton("Previous", { page -= 1 }, enabled = page > 0, tag = "v2-notes-previous")
+                            V2SecondaryButton("Prev", { page -= 1 }, enabled = page > 0, tag = "v2-notes-previous", description = "Previous page")
                         }
                         Box(Modifier.weight(1f)) {
                             if (page < pages.lastIndex) V2PrimaryButton("Next", { page += 1 }, tag = "v2-notes-next")
@@ -430,12 +454,18 @@ private fun LessonReader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             V2ProgressLine(page + 1, pages.size, Modifier.padding(top = 4.dp, bottom = 8.dp))
             val selfTest = current.title.contains("self-test", ignoreCase = true)
+            // Codex audit H5: before the unit that teaches it, a recognition-only drill shows its answers to read and hear.
+            val holdUntil = recognition.getOrNull(page)?.takeIf { currentUnit == null || currentUnit < it }
+            if (holdUntil != null) V2Status("Recognize this now. Unit $holdUntil teaches it; practise it aloud in test prep or once " +
+                "you reach Unit $holdUntil.")
             current.blocks.forEachIndexed { index, block ->
                 if (selfTest && block is NoteBlock.Table) {
                     block.rows.drop(1).forEach { row ->
                         NoteBlockView(NoteBlock.Recall(row.getOrElse(0) { String() }, row.getOrElse(1) { String() }),
                             first = false, clips = clips, play = playPath)
                     }
+                } else if (holdUntil != null && block is NoteBlock.Recall) {
+                    NoteBlockView(NoteBlock.Say(listOf(block.answer to block.prompt)), first = index == 0, clips = clips, play = playPath)
                 } else {
                     NoteBlockView(block, first = index == 0, clips = clips, play = playPath)
                 }
@@ -617,7 +647,8 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
         is NoteBlock.Say -> StoryCard(block.lines, clips, play, say = true)
         is NoteBlock.Recall -> RecallCard(block.prompt, block.answer)
         is NoteBlock.Phrases -> PhraseList(block.lines, clips, play)
-        is NoteBlock.Paragraph -> Text(noteInline(block.text), style = MaterialTheme.typography.bodyLarge,
+        is NoteBlock.Paragraph -> Text(noteInline(block.text),
+            style = MaterialTheme.typography.bodyLarge.copy(hyphens = androidx.compose.ui.text.style.Hyphens.Auto),
             modifier = Modifier.padding(vertical = 4.dp))
         is NoteBlock.Bullets -> Column(Modifier.padding(start = if (block.nested) 18.dp else 0.dp).padding(vertical = 4.dp)) {
             block.items.forEach { item ->
@@ -630,7 +661,8 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
         }
         is NoteBlock.Table -> {
             val columns = block.rows.maxOf { it.size }
-            val cellWidth = if (columns <= 3) 172.dp else 126.dp
+            // Codex audit M6: two columns fit the 312 dp reading width of a 360 dp phone without sideways scrolling.
+            val cellWidth = when { columns <= 2 -> 150.dp; columns == 3 -> 120.dp; else -> 126.dp }
             Column(
                 Modifier
                     .padding(vertical = 8.dp)

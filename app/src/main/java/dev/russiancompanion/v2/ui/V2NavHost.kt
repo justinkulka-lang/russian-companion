@@ -286,7 +286,7 @@ internal fun V2NavHost(
         composable<V2FastLessonRoute> { entry ->
             val fast = entry.toRoute<V2FastLessonRoute>().fastNumber
             val hasClips = androidx.compose.runtime.remember(fast) { readListeningClips(context).any { !it.held && it.fast == fast } }
-            V2FastLessonScreen(fast, onBack = { navController.popBackStack() },
+            V2FastLessonScreen(fast, currentUnit = state.learner?.currentUnitNumber, onBack = { navController.popBackStack() },
                 onOpenAudio = { navController.navigate(V2FastAudioRoute(fast)) },
                 onListening = {
                     navController.navigate(V2ListeningFastRoute(if (hasClips) fast else 0, state.learner?.currentUnitNumber ?: 0))

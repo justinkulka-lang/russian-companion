@@ -74,6 +74,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 харчо́ || thick, spicy Georgian lamb soup
 
 ## The main course (второ́е)
+**Recognition only until Unit 16** (с + the instrumental case). Learn dishes with с as whole menu phrases; Unit 16 teaches the ending.
 ### Fish (ры́ба)
 осетри́на, форе́ль, ка́мбала, щу́ка, карп || sturgeon, trout, flounder, pike, carp
 па́лтус, сом, треска́, о́кунь || halibut, catfish, cod, perch
@@ -110,6 +111,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 творо́г, смета́на || farmer's cheese, sour cream
 
 ## Dessert (сла́дкое)
+**Recognition only until Unit 16** (с + the instrumental case). Learn dishes with с as whole menu phrases; Unit 16 teaches the ending.
 пиро́жное, торт || pastry, layer cake
 моро́женое сли́вочное, шокола́дное || cream-based ice cream, chocolate ice cream
 бли́нчики с варе́ньем || crepes with jam
@@ -130,6 +132,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 шампа́нское, пи́во, конья́к, во́дка || champagne, beer, brandy, vodka
 
 ## Condiments
+**Recognition only until Unit 16** (с + the instrumental case). Learn dishes with с as whole menu phrases; Unit 16 teaches the ending.
 соль, пе́рец, у́ксус, горчи́ца, са́хар || salt, pepper, vinegar, mustard, sugar
 ?? tea with lemon || чай с лимо́ном
 ?? coffee with cream || ко́фе со сли́вками

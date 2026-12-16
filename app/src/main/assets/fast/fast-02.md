@@ -59,6 +59,7 @@ Selected and adapted from FSI FAST Russian, Lesson 2 (U.S. Government work). Bin
 Се́ргиев Поса́д (was Заго́рск) || Sergiev Posad (was Zagorsk)
 
 ## Drill: is it the capital? (Упражне́ния 6-7)
+**Recognition only until Unit 9** (the genitive case). The country form after столи́ца is given in each question: repeat it as you hear it. Unit 9 explains the ending.
 Pattern: Москва́ — столи́ца Росси́и? → Да, Москва́ — столи́ца Росси́и.
 ?? Пари́ж — столи́ца Фра́нции? || Да, Пари́ж — столи́ца Фра́нции.
 ?? Варша́ва — столи́ца По́льши? || Да, Варша́ва — столи́ца По́льши.

@@ -40,14 +40,6 @@ The alphabet is named for St. Cyril, a Greek missionary who brought writing to t
 Ъ hard sign · Ы like the i in milk, further back · Ь soft sign || (sound guide)
 Э e as in let · Ю yu as in you · Я ya as in yard || (sound guide)
 
-## Reading headlines
-!! Росси́я, Москва́, старт, диало́г || Russia, Moscow, start, dialogue
-!! пресс-конфере́нция, ю́мор, культу́ра, спорт || press conference, humor, culture, sport
-!! поли́тика, эконо́мика, факт || politics, economics, fact
-?? ДИАЛО́Г || dialogue
-?? ЭКОНО́МИКА || economics
-?? КУЛЬТУ́РА || culture
-
 ## Unit 2 starts here
 Your binder files the rest of FAST 1 from here behind the Lesson 2 sheet (FAST 1 PDF pp. 41–72; album tracks 07–11, then Supplement tracks S01–S02). If you are on Unit 1, stop here and come back with Unit 2.
 
@@ -111,5 +103,28 @@ FAST closes the lesson with reading drills: words to read and sort, words to fin
 !! студе́нт, музыка́нт, диплома́т || student, musician, diplomat
 ?? Which word means "café": гита́ра, кафе́ or журна́л? || кафе́
 
+## Reading headlines
+!! Росси́я, Москва́, старт, диало́г || Russia, Moscow, start, dialogue
+!! пресс-конфере́нция, ю́мор, культу́ра, спорт || press conference, humor, culture, sport
+!! поли́тика, эконо́мика, факт || politics, economics, fact
+?? ДИАЛО́Г || dialogue
+?? ЭКОНО́МИКА || economics
+?? КУЛЬТУ́РА || culture
+
+## Cities and states (FAST 1 PDF pp. 63–65)
+Read each name aloud, then say whether it is a city (го́род) or a state (штат). Check the map on FAST 1 PDF pp. 63–65.
+?? Чика́го || го́род (city)
+?? Теха́с || штат (state)
+?? Бо́стон || го́род (city)
+?? Флори́да || штат (state)
+?? Калифо́рния || штат (state)
+?? Да́ллас || го́род (city)
+
+## Hear it, find it (track 11)
+Play track 11 with the page covered. As the speaker reads, point to the word you hear in each row, then uncover and check.
+!! газе́та · гита́ра · кафе́ || newspaper · guitar · café
+!! студе́нт · систе́ма · спорт || student · system · sport
+!! музе́й · журна́л · ю́мор || museum · magazine · humor
+
 ## Handwriting
-The last FAST 1 pages teach Russian script: copy each letter in print and in cursive. Your Unit 2 lesson shows how each letter is joined; do the FAST copying pages in your notebook.
+The last FAST 1 pages teach Russian script. Keep cursive on paper: copy each letter in print and in cursive on the FAST copying pages in your notebook. Penguin's Lesson 2 shows how the letters join.

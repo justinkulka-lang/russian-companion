@@ -1,14 +1,12 @@
 package dev.russiancompanion.v2.ui
 
 import android.content.Context
-import android.os.SystemClock
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -95,14 +93,30 @@ internal fun buildAlphabetForm(code: Map<Char, String>, rows: List<Pair<Boolean,
 internal fun alphabetGatePassed(lettersRight: Int, letters: Int, wordsRight: Int): Boolean =
     letters > 0 && lettersRight == letters && wordsRight >= ALPHABET_GATE_WORDS
 
-/** Attempts, newest last: day, letters right, words right, minutes. */
+/** One finished check. Form: "" mixed practice, or the binder form A, B or C. Minutes are elapsed, breaks included. */
+internal data class AlphabetAttempt(val id: Long, val day: Long, val letters: Int, val words: Int, val minutes: Long, val form: String)
+
+internal fun parseAlphabetAttempt(line: String): AlphabetAttempt? {
+    val c = line.split(',')
+    return when (c.size) {
+        // Before 12/16/2026: day, letters, words, minutes.
+        4 -> c.map { it.toLongOrNull() ?: return null }.let { AlphabetAttempt(0L, it[0], it[1].toInt(), it[2].toInt(), it[3], "") }
+        6 -> AlphabetAttempt(c[0].toLongOrNull() ?: return null, c[1].toLongOrNull() ?: return null, c[2].toIntOrNull() ?: return null,
+            c[3].toIntOrNull() ?: return null, c[4].toLongOrNull() ?: return null, c[5].takeIf { it in setOf("", "A", "B", "C") } ?: return null)
+        else -> null
+    }
+}
+
+/** Codex audit M8: one keyed record per attempt, written when the last answer is entered; saving again replaces it. */
 internal class AlphabetCheckStore(context: Context) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    fun attempts(): List<List<Long>> = prefs.getString(KEY, null).orEmpty().split('\n').filter { it.isNotBlank() }
-        .mapNotNull { line -> line.split(',').mapNotNull { it.toLongOrNull() }.takeIf { it.size == 4 } }
-    fun add(day: Long, letters: Int, words: Int, minutes: Long) {
-        val all = attempts() + listOf(listOf(day, letters.toLong(), words.toLong(), minutes))
-        prefs.edit().putString(KEY, all.takeLast(20).joinToString("\n") { it.joinToString(",") }).apply()
+    fun attempts(): List<AlphabetAttempt> = prefs.getString(KEY, null).orEmpty().split('\n').filter { it.isNotBlank() }
+        .mapNotNull(::parseAlphabetAttempt)
+    fun save(attempt: AlphabetAttempt) {
+        val all = attempts().filterNot { it.id != 0L && it.id == attempt.id } + attempt
+        prefs.edit().putString(KEY, all.takeLast(20).joinToString("\n") {
+            listOf(it.id, it.day, it.letters, it.words, it.minutes, it.form).joinToString(",")
+        }).apply()
     }
     private companion object {
         const val PREFS_NAME = "alphabet_check"
@@ -122,7 +136,6 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
     var typed by rememberSaveable { mutableStateOf("") }
     var startedAt by rememberSaveable { mutableLongStateOf(0L) }
     var minutes by rememberSaveable { mutableLongStateOf(-1L) }
-    var saved by rememberSaveable { mutableIntStateOf(0) }
     val items = remember(seed, form) {
         val rows = forms[form]
         when {
@@ -138,7 +151,9 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             Text("Form A at the end of Unit 1 is practice. Form B at the end of Unit 2 is part of the gate: 33 of 33 letters " +
                 "and at least 18 of 20 words.", modifier = Modifier.semantics { testTag = "v2-abc-intro" })
             store.attempts().lastOrNull()?.let { last ->
-                V2Status("Last check: letters ${last[1]} of 33, words ${last[2]} of $ALPHABET_CHECK_WORDS, ${last[3]} min.")
+                val what = if (last.form.isEmpty()) "mixed practice" else "Form ${last.form}"
+                V2Status("Last check ($what, ${planDay(last.day)}): letters ${last.letters} of 33, words ${last.words} of " +
+                    "$ALPHABET_CHECK_WORDS, ${last.minutes} min elapsed.")
             }
             Text("Forms A, B and C are the same letters and words as your binder's printed forms. Keep the binder form " +
                 "you have not done yet closed, and use mixed practice for extra runs.")
@@ -146,7 +161,7 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
                 Triple("A", "Form A (practice, end of Unit 1)", "v2-abc-form-a"),
                 Triple("B", "Form B (Unit 2 gate)", "v2-abc-form-b"),
                 Triple("C", "Form C (retake)", "v2-abc-form-c"),
-                Triple("", "Mixed practice", "v2-abc-start"),
+                Triple("", "Practice against the Form B standard (mixed words)", "v2-abc-start"),
             ).forEach { (name, label, tag) ->
                 V2PrimaryButton(label, {
                     form = name
@@ -154,7 +169,7 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
                     answers = emptyList()
                     typed = ""
                     minutes = -1
-                    startedAt = SystemClock.elapsedRealtime()
+                    startedAt = System.currentTimeMillis()
                 }, enabled = code.size == 33 && (name.isEmpty() || forms[name]?.size == 53),
                     tag = tag)
             }
@@ -165,16 +180,17 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             val lettersRight = letterItems.indices.count { alphabetAnswerRight(answers[it], letterItems[it].code) }
             val wordItems = items.filterNot { it.isLetter }
             val wordsRight = wordItems.indices.count { alphabetAnswerRight(answers[letterItems.size + it], wordItems[it].code) }
-            if (minutes < 0) minutes = ((SystemClock.elapsedRealtime() - startedAt) / 60_000L).coerceAtLeast(0L)
-            if (saved == 0) {
-                store.add(LocalDate.now().toEpochDay(), lettersRight, wordsRight, minutes)
-                saved = 1
-            }
             Text("Your result", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            V2Status("Letters $lettersRight of ${letterItems.size} · words $wordsRight of ${wordItems.size} · $minutes min")
-            Text(if (alphabetGatePassed(lettersRight, letterItems.size, wordsRight)) "This meets the binder's pass mark: 33 of 33 letters and at least 18 of 20 words."
-                else "Below the binder's pass mark. Replay FAST 1's tracks for each missed letter, write it with the chart covered, then retake.",
-                modifier = Modifier.semantics { testTag = "v2-abc-result" })
+            V2Status("Letters $lettersRight of ${letterItems.size} · words $wordsRight of ${wordItems.size} · " +
+                "${minutes.coerceAtLeast(0)} min elapsed, breaks included")
+            val passed = alphabetGatePassed(lettersRight, letterItems.size, wordsRight)
+            Text(when {
+                    passed && form == "B" -> "This meets the Form B pass mark. The paper Form B is the actual gate: record that " +
+                        "result on your Lesson 2 sheet."
+                    passed -> "Practice threshold reached. Record the actual gate on your Lesson 2 sheet."
+                    else -> "Below the binder's pass mark. Replay FAST 1's tracks for each missed letter, write it with the " +
+                        "chart covered, then retake."
+                }, modifier = Modifier.semantics { testTag = "v2-abc-result" })
             val missed = letterItems.indices.filterNot { alphabetAnswerRight(answers[it], letterItems[it].code) }
             if (missed.isNotEmpty()) {
                 Text("Letters to log in your mistake log:", style = MaterialTheme.typography.titleSmall)
@@ -183,7 +199,7 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             wordItems.indices.filterNot { alphabetAnswerRight(answers[letterItems.size + it], wordItems[it].code) }.forEach { i ->
                 Text("${wordItems[i].shown} = ${wordItems[i].code}")
             }
-            V2PrimaryButton("Done", { seed = null; saved = 0 }, tag = "v2-abc-done")
+            V2PrimaryButton("Done", { seed = null }, tag = "v2-abc-done")
             return@V2Scaffold
         }
         val item = items[answers.size]
@@ -201,6 +217,16 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
         V2PrimaryButton("Next", {
             answers = answers + typed
             typed = ""
+            if (answers.size >= items.size) {
+                // The result is saved once, here, keyed by this attempt; a restored screen never writes it again.
+                minutes = ((System.currentTimeMillis() - startedAt) / 60_000L).coerceIn(0L, 600L)
+                val letterItems = items.filter { it.isLetter }
+                val wordItems = items.filterNot { it.isLetter }
+                store.save(AlphabetAttempt(seed ?: 0L, LocalDate.now().toEpochDay(),
+                    letterItems.indices.count { alphabetAnswerRight(answers[it], letterItems[it].code) },
+                    wordItems.indices.count { alphabetAnswerRight(answers[letterItems.size + it], wordItems[it].code) },
+                    minutes, form))
+            }
         }, enabled = typed.isNotBlank(), tag = "v2-abc-next")
     }
 }

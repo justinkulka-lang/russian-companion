@@ -290,6 +290,9 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             ExamSection.entries.forEach { V2Status("${it.label}: ${it.minutes} min") }
             Text("Listening, reading and grammar are scored against this app's practice target of 2 in 3 per part. " +
                 "That target is the app's, not an official standard. Writing and speaking are not scored: you compare with models.")
+            // Codex audit M3: the five held conversations recur, so only the first exam is a first hearing.
+            if (history.isNotEmpty()) Text("You have taken this rehearsal before. Its listening part reuses the same held " +
+                "conversations, so this time it checks how well you remember them, not how you understand new speech.")
             Text("Find a quiet place with headphones and the microphone free before you start.")
             if (cleanupFailed) V2Status(stringResource(R.string.exam_cleanup_failed))
             V2PrimaryButton("Start the exam", start@{
@@ -392,7 +395,7 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     }
 }
 
-private fun examTakeId(situation: SpeakingSituation) = "exam-" + situation.id
+internal fun examTakeId(situation: SpeakingSituation) = "exam-" + situation.id
 
 @Composable
 private fun V2ExamQuestionView(

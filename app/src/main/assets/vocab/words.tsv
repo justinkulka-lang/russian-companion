@@ -110,11 +110,9 @@ x-карандаш	2	каранда́ш	pencil
 x-язык	2	язы́к	language, tongue	
 x-ваш	2	ваш	your (formal or plural)	
 x-текст	2	текст	text	
-x-диалог	2	диало́г	dialogue	
 x-автор	2	а́втор	author	
 x-водка	2	во́дка	vodka	
 x-метр	2	метр	metre	
-x-юмор	2	ю́мор	humour	
 x-космос	2	ко́смос	space, the cosmos	
 f-rus-80cf7d55	2	на	on, at, to	rus-80cf7d55
 f-rus-ee717a02	2	раз	time (one time), once	rus-ee717a02
@@ -216,6 +214,7 @@ x-тетрадь	3	тетра́дь	exercise book
 x-учебник	3	уче́бник	textbook	
 x-страница	3	страни́ца	page	
 x-фраза	3	фра́за	phrase, utterance	
+x-диалог	3	диало́г	dialogue	
 x-зонт	3	зонт	umbrella	
 x-чайник	3	ча́йник	kettle, teapot	
 x-диван	3	дива́н	sofa	
@@ -1479,6 +1478,7 @@ x-домохозяйка	16	домохозя́йка	housewife
 x-талант	16	тала́нт	talent	
 x-роль	16	роль	role, part	
 x-характер	16	хара́ктер	character, personality	
+x-юмор	16	ю́мор	humour	
 x-образование	16	образова́ние	education	
 x-общество	16	о́бщество	society	
 x-энергия	16	эне́ргия	energy	

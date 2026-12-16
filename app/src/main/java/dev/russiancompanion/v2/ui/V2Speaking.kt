@@ -95,6 +95,13 @@ internal fun earlierTakeId(name: String): String? {
     return stem.dropLast(1).takeIf { id -> id.all { it.isLetterOrDigit() || it == '-' } }
 }
 
+/** The learner's own verdict on a finished situation; speech is never scored by the app. */
+internal enum class SpeakingSelf(val label: String, val status: String, val tag: String) {
+    UNAIDED("Yes, without help", "Done without help", "v2-speaking-self-unaided"),
+    PROMPTED("With a look or a prompt", "Done with a prompt", "v2-speaking-self-prompted"),
+    AGAIN("Not yet: try again", "Try again", "v2-speaking-self-again"),
+}
+
 internal class SpeakingStore(context: Context) {
     private val root = context.noBackupFilesDir
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -137,6 +144,9 @@ internal class SpeakingStore(context: Context) {
     }
 
     fun removeTake(id: String, turn: Int): Boolean = slot(id, turn).let { !it.exists() || it.delete() }
+    fun selfCheck(id: String): SpeakingSelf? = SpeakingSelf.entries.getOrNull(prefs.getInt(selfKey(id), -1))
+    fun setSelfCheck(id: String, value: SpeakingSelf) { prefs.edit().putInt(selfKey(id), value.ordinal).apply() }
+    private fun selfKey(id: String) = "self." + id
     fun inBrief(id: String): Boolean = prefs.getBoolean(briefKey(id), false)
     fun setBrief(id: String, on: Boolean) { prefs.edit().putBoolean(briefKey(id), on).apply() }
     var goal: String
@@ -182,13 +192,14 @@ internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit) {
             val status = when {
                 refresh < 0 -> ""
                 store.inBrief(s.id) -> "In the tutor brief"
-                store.lastDay(s.id) != null -> "Done"
+                store.lastDay(s.id) != null -> store.selfCheck(s.id)?.status ?: "Viewed"
                 else -> "New"
             }
             V2Card(s.situation, "From Unit ${s.unit}. " + s.turns.first().task, status, { openId = s.id }, tag = "v2-speaking-open-${s.id}")
         }
         val engine = LocalLessonAudio.current?.engine
-        val earlier = remember(refresh) { store.earlierTakes(situations.map { it.id }.toSet()) }
+        // Current situations own both their practice takes and their mock-exam takes ("exam-" + id).
+        val earlier = remember(refresh) { store.earlierTakes(situations.flatMap { listOf(it.id, examTakeId(it)) }.toSet()) }
         if (earlier.isNotEmpty()) {
             Text("Earlier recordings", style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-speaking-earlier" })
@@ -349,6 +360,16 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                     brief = !brief
                     store.setBrief(situation.id, brief)
                 }, tag = "v2-speaking-add-brief")
+                // Codex audit M3: finishing records how it went, so a viewed task is not counted as spoken.
+                Text("Did you answer each turn aloud, change one detail and ask back, without looking at the model?",
+                    modifier = Modifier.padding(top = 12.dp))
+                var self by rememberSaveable(situation.id) { mutableStateOf(store.selfCheck(situation.id)) }
+                SpeakingSelf.entries.forEach { option ->
+                    V2SecondaryButton(if (self == option) option.label + " ✓" else option.label, {
+                        self = option
+                        store.setSelfCheck(situation.id, option)
+                    }, tag = option.tag)
+                }
                 V2PrimaryButton("Finish", onDone, tag = "v2-speaking-finish")
             }
         }

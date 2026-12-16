@@ -55,6 +55,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -263,14 +264,15 @@ internal fun V2PrimaryButton(text: String, onClick: () -> Unit, enabled: Boolean
 }
 
 @Composable
-internal fun V2SecondaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true, tag: String? = null) {
+internal fun V2SecondaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true, tag: String? = null, description: String? = null) {
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .then(if (tag != null) Modifier.semantics { testTag = tag } else Modifier),
+            .then(if (tag != null) Modifier.semantics { testTag = tag } else Modifier)
+            .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier),
     ) { V2LearnerText(text) }
 }
 

@@ -435,7 +435,7 @@ internal fun V2MockTestScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             QuizPart.entries.filter { (finished.total[it] ?: 0) > 0 }.forEach { part ->
                 val right = finished.right[part] ?: 0
                 val total = finished.total[part] ?: 0
-                V2Status("${part.label}: $right of $total${if (finished.passedPart(part)) ", on target" else ", below 2 in 3"}")
+                V2Status("${part.label}: $right of $total${if (finished.passedPart(part)) ", app target met (app practice only)" else ", below the app's 2 in 3"}")
             }
             V2QuizReview(running, answers)
             V2PrimaryButton("Done", { seed = null; finishedDay = null; answers = emptyList() }, tag = "v2-mock-done")

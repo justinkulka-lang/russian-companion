@@ -335,8 +335,8 @@ internal fun V2TodayScreen(
         onTab = onTab,
         footer = {
             androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
-                V2PrimaryButton(
-                    text = if (target.unavailable) "Unavailable" else "Continue unit work",
+                V2SecondaryButton(
+                    text = if (target.unavailable) "Unavailable" else "Browse unit work",
                     onClick = { onContinue(target) },
                     enabled = !target.unavailable,
                     tag = "v2-continue",
@@ -550,7 +550,7 @@ internal fun V2UnitScreen(
         } else {
             V2Status(
                 if (decision.allowed) {
-                    "Everything for this unit is done."
+                    "App unit complete. Your paper sheet's gate (80% first try, clean copy, mistakes logged) is separate."
                 } else {
                     "Remaining: ${decision.remaining.joinToString("; ")}"
                 },
@@ -893,12 +893,12 @@ internal fun V2PracticeScreen(
             null, onListening, tag = "v2-open-listening")
         V2Card("Speaking turns", "Answer aloud in $SPEAKING_SECONDS seconds, change a detail, ask a question back. Build a tutor brief.",
             null, onSpeaking, tag = "v2-open-speaking")
-        V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
+        V2Card("Short skills check: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
         V2Card("Reading and writing", "A short text for each of Units 1 to 20, three questions, then a few sentences of your own.",
             null, onReading, tag = "v2-open-reading")
-        V2Card("Practice exam: timed", "Five timed parts like a rating test: listening, reading, grammar and words, writing, speaking.",
+        V2Card("55-minute rehearsal: timed", "Five timed parts like a rating test: listening, reading, grammar and words, writing, speaking.",
             null, onExam, tag = "v2-open-exam")
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
         val offers = choices?.first

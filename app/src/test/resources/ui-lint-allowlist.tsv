@@ -608,3 +608,6 @@ v2/ui/V2TestPlan.kt	v2-plan-sitting	Compose test tag (Modifier.testTag / tag par
 v2/ui/V2TestPlan.kt	v2-plan-sitting-save	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TestPlan.kt	v2-plan-undo-minutes	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2TestPlan.kt	$key,$minutes	Stored undo record (preference key and minutes); not shown
+v2/ui/V2Speaking.kt	v2-speaking-self-again	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-self-prompted	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-self-unaided	Compose test tag (Modifier.testTag / tag parameter); not shown

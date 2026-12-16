@@ -31,6 +31,7 @@ Note: For “married” use жена'т for a man and за'мужем for a woma
 ?? Вы за'мужем? || Нет, не за'мужем.
 
 ## Drill: say it in Russian (Упражне'ние 2)
+**Recognition only until Unit 10** (у меня' есть). Say у меня' and у вас есть as fixed phrases now; Unit 10 teaches how they work.
 ?? I am a married woman. || Я за'мужем.
 ?? I am a married man. || Я жена'т.
 ?? My family is small: just my wife and I. || Моя' семья' ма'ленькая: то'лько жена' и я.

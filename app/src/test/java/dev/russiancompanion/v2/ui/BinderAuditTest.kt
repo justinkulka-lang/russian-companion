@@ -164,4 +164,21 @@ class BinderAuditTest {
             assertFalse(unit.toString(), text.contains("Someone called") || text.contains("Did anyone call"))
         }
     }
+
+    @Test fun alphabetAttemptsKeepTheirFormAndOlderRecordsStillRead() {
+        assertEquals(AlphabetAttempt(0L, 20000L, 33, 18, 12L, ""), parseAlphabetAttempt("20000,33,18,12"))
+        assertEquals(AlphabetAttempt(7L, 20001L, 32, 20, 9L, "B"), parseAlphabetAttempt("7,20001,32,20,9,B"))
+        assertNull(parseAlphabetAttempt("7,20001,32,20,9,Z"))
+    }
+
+    @Test fun recognitionOnlySectionsAreFoundOnTheirPages() {
+        val pages = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(6)).readText()))
+        val units = recognitionUnits(pages)
+        assertTrue(units.contains(11))
+        val drill = pages.indexOfFirst { it.title.startsWith("Drill: where have they been?") }
+        assertEquals(11, units[drill])
+        assertNull(units[0])
+        val fast8 = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(8)).readText()))
+        assertTrue(recognitionUnits(fast8).contains(16))
+    }
 }
