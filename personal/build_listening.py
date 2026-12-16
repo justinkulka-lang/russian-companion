@@ -92,11 +92,19 @@ def main():
     # Speaking turns: copied with stress marks into assets/speaking/turns.tsv.
     speak = ASSETS / "speaking"
     speak.mkdir(exist_ok=True)
-    out = ["# id\tunit\tsituation\ttask 1\tmodel 1\ttask 2\tmodel 2\ttask 3\tmodel 3\ttutor follow-ups (Russian=English, |). Built by personal/build_listening.py from personal/src/speaking.tsv."]
+    out = ["# id\tunit\tsituation\ttask 1\tmodel 1\ttask 2\tmodel 2\ttask 3\tmodel 3\ttutor follow-ups (Russian=English, |)\tset phrases (Russian=English, |)\tsimpler turn-1 answer. Built by personal/build_listening.py from personal/src/speaking.tsv."]
     for line in (ROOT / "personal/src/speaking.tsv").read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"): continue
         c = line.split("\t")
-        if len(c) != 10: raise SystemExit("speaking.tsv row needs 10 cells: " + line)
+        if len(c) != 12: raise SystemExit("speaking.tsv row needs 12 cells: " + line)
+        sets = []
+        for q in filter(None, c[10].split("|")):
+            ru, sep, en = q.partition("=")
+            if not sep or not ru.strip() or not en.strip(): raise SystemExit("set phrase needs Russian=English: " + q)
+            sets.append(stressed(ru.strip()) + "=" + en.strip())
+        c[10] = "|".join(sets)
+        c[11] = stressed(c[11].strip()) if c[11].strip() else ""
+        if bool(c[10]) != bool(c[11]): raise SystemExit("set phrases and a simpler answer go together: " + line)
         follow = []
         for q in c[9].split("|"):
             ru, sep, en = q.partition("=")

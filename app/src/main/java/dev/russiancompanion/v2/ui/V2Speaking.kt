@@ -58,6 +58,21 @@ internal data class SpeakingSituation(
     val situation: String,
     val turns: List<SpeakingTurn>,
     val followUps: List<FollowUp> = emptyList(),
+    val setPhrases: List<Pair<String, String>> = emptyList(),
+    val simpler: String = String(),
+    val seconds: Int = SPEAKING_SECONDS,
+)
+
+/**
+ * Codex audit M3: the weekly two-minute retell, recorded like a turn but with no model answer. The surprise question comes
+ * from the tutor, not the app.
+ */
+internal val WEEKLY_RETELL = SpeakingSituation(
+    id = "retell",
+    unit = 0,
+    situation = "Weekly two-minute retell",
+    turns = listOf(SpeakingTurn("Retell this week's FAST dialogue from memory: who is there, where, what they want and what was said.", String())),
+    seconds = 120,
 )
 
 internal const val SPEAKING_PATH = "speaking/turns.tsv"
@@ -75,7 +90,14 @@ internal fun parseSpeaking(text: String): List<SpeakingSituation> = text.lineSeq
             val en = q.substringAfter('=', String()).trim()
             if (ru.isEmpty() || en.isEmpty()) null else FollowUp(ru, en, stretch = raw.startsWith("+"))
         }
-        SpeakingSituation(c[0], unit, c[2], listOf(SpeakingTurn(c[3], c[4]), SpeakingTurn(c[5], c[6]), SpeakingTurn(c[7], c[8])), followUps)
+        // Columns 11-12 (Codex audit, Sequence sheet): set phrases learned whole, and a simpler first answer.
+        val sets = c.getOrNull(10).orEmpty().split('|').mapNotNull { q ->
+            val ru = q.substringBefore('=', String()).trim()
+            val en = q.substringAfter('=', String()).trim()
+            if (ru.isEmpty() || en.isEmpty()) null else ru to en
+        }
+        SpeakingSituation(c[0], unit, c[2], listOf(SpeakingTurn(c[3], c[4]), SpeakingTurn(c[5], c[6]), SpeakingTurn(c[7], c[8])), followUps,
+            sets, c.getOrNull(11).orEmpty().trim())
     }.toList()
 
 internal fun readSpeaking(context: Context): List<SpeakingSituation> = try {
@@ -161,13 +183,13 @@ internal class SpeakingStore(context: Context) {
 }
 
 @Composable
-internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit) {
+internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit, currentUnit: Int = 0) {
     val context = LocalContext.current
     val situations = remember { readSpeaking(context) }
     val store = remember { SpeakingStore(context) }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
-    val open = situations.firstOrNull { it.id == openId }
+    val open = (situations + WEEKLY_RETELL).firstOrNull { it.id == openId }
     if (open != null) {
         BackHandler { openId = null }
         V2SpeakingTask(open, store, onDone = {
@@ -188,18 +210,31 @@ internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit) {
             Text("The speaking turns could not be opened on this device.")
             return@V2Scaffold
         }
-        situations.sortedBy { it.unit }.forEach { s ->
-            val status = when {
-                refresh < 0 -> ""
-                store.inBrief(s.id) -> "In the tutor brief"
-                store.lastDay(s.id) != null -> store.selfCheck(s.id)?.status ?: "Viewed"
-                else -> "New"
+        fun status(s: SpeakingSituation) = when {
+            refresh < 0 -> ""
+            store.inBrief(s.id) -> "In the tutor brief"
+            store.lastDay(s.id) != null -> store.selfCheck(s.id)?.status ?: "Viewed"
+            else -> "New"
+        }
+        // Screens sheet: open with the suggested turn, then the weekly retell, then the rest grouped by unit.
+        val suggested = suggestedSituation(situations, currentUnit) { store.lastDay(it.id) != null }
+        if (suggested != null) {
+            Text("Suggested now", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+            V2Card(suggested.situation, "From Unit ${suggested.unit}. " + suggested.turns.first().task, status(suggested),
+                { openId = suggested.id }, tag = "v2-speaking-suggested")
+        }
+        val retellDay = remember(refresh) { store.lastDay(WEEKLY_RETELL.id) }
+        V2Card(WEEKLY_RETELL.situation, "Once a week, two minutes aloud. Then ask your tutor one question you did not prepare.",
+            retellDay?.let { "Last done ${planDay(it)}" } ?: "New", { openId = WEEKLY_RETELL.id }, tag = "v2-speaking-open-retell")
+        situations.sortedBy { it.unit }.groupBy { it.unit }.forEach { (unit, group) ->
+            Text("Unit $unit", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+            group.forEach { s ->
+                V2Card(s.situation, s.turns.first().task, status(s), { openId = s.id }, tag = "v2-speaking-open-${s.id}")
             }
-            V2Card(s.situation, "From Unit ${s.unit}. " + s.turns.first().task, status, { openId = s.id }, tag = "v2-speaking-open-${s.id}")
         }
         val engine = LocalLessonAudio.current?.engine
         // Current situations own both their practice takes and their mock-exam takes ("exam-" + id).
-        val earlier = remember(refresh) { store.earlierTakes(situations.flatMap { listOf(it.id, examTakeId(it)) }.toSet()) }
+        val earlier = remember(refresh) { store.earlierTakes(situations.flatMap { listOf(it.id, examTakeId(it)) }.toSet() + WEEKLY_RETELL.id) }
         if (earlier.isNotEmpty()) {
             Text("Earlier recordings", style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-speaking-earlier" })
@@ -218,6 +253,17 @@ internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit) {
     }
 }
 
+/** The first situation up to the current unit that has not been done, else the newest one up to it. */
+internal fun suggestedSituation(situations: List<SpeakingSituation>, currentUnit: Int, done: (SpeakingSituation) -> Boolean): SpeakingSituation? {
+    if (currentUnit <= 0) return null
+    val reached = situations.filter { it.unit <= currentUnit }.sortedBy { it.unit }
+    return reached.firstOrNull { !done(it) } ?: reached.lastOrNull()
+}
+
+/** One tutor question picked by the day, so it changes from day to day but not when the screen turns. */
+internal fun surpriseFollowUp(situation: SpeakingSituation, day: Long): Int =
+    if (situation.followUps.isEmpty()) 0 else Math.floorMod(day + situation.id.hashCode(), situation.followUps.size.toLong()).toInt()
+
 @Composable
 private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, onDone: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -227,13 +273,17 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     var recording by remember(situation.id, turn) { mutableStateOf(false) }
     var startedAt by remember(situation.id, turn) { mutableStateOf(0L) }
     var interrupted by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
-    var secondsLeft by remember(situation.id, turn) { mutableIntStateOf(SPEAKING_SECONDS) }
+    var secondsLeft by remember(situation.id, turn) { mutableIntStateOf(situation.seconds) }
     // Audit M7: the same timed answer without the microphone.
     var timerEnd by rememberSaveable(situation.id, turn) { mutableStateOf(0L) }
     var permissionPending by remember(situation.id, turn) { mutableStateOf(false) }
     val timing = timerEnd != 0L
     var take by remember(situation.id, turn) { mutableStateOf(store.take(situation.id, turn)) }
     var showModel by rememberSaveable(situation.id, turn) { mutableStateOf(false) }
+    // Screens sheet and audit M3: speak first; the model opens after an attempt, or by a separate skip.
+    var attempted by rememberSaveable(situation.id, turn) { mutableStateOf(store.take(situation.id, turn) != null) }
+    var showSimpler by rememberSaveable(situation.id) { mutableStateOf(false) }
+    var showAllFollowUps by rememberSaveable(situation.id) { mutableStateOf(false) }
     var brief by remember(situation.id) { mutableStateOf(store.inBrief(situation.id)) }
     var message by remember(situation.id, turn) { mutableStateOf<String?>(null) }
     val current = situation.turns[turn]
@@ -242,7 +292,10 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         recording = false
         interrupted = false
         val saved = engine?.saveCapture { reference -> store.keepSpeakingTake(situation.id, turn, reference) }
-        if (saved != null) take = store.take(situation.id, turn) else message = "The recording could not be saved. Try again."
+        if (saved != null) {
+            take = store.take(situation.id, turn)
+            attempted = true
+        } else message = "The recording could not be saved. Try again."
     }
     fun start() {
         if (!owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || recording || timerEnd != 0L) return
@@ -251,7 +304,7 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         startedAt = SystemClock.elapsedRealtime()
         interrupted = started
         recording = started
-        secondsLeft = SPEAKING_SECONDS
+        secondsLeft = situation.seconds
         if (!started) message = "Recording could not start. You can still answer aloud and compare."
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -265,7 +318,7 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                 recording = false
                 break
             }
-            val remaining = SPEAKING_SECONDS * 1000L - (SystemClock.elapsedRealtime() - startedAt)
+            val remaining = situation.seconds * 1000L - (SystemClock.elapsedRealtime() - startedAt)
             if (remaining <= 0L) {
                 stop()
                 break
@@ -277,9 +330,10 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
     LaunchedEffect(timerEnd, turn) {
         while (timerEnd != 0L) {
             val remaining = timerEnd - SystemClock.elapsedRealtime()
-            if (remaining !in 1L..SPEAKING_SECONDS * 1000L) {
+            if (remaining !in 1L..situation.seconds * 1000L) {
                 timerEnd = 0L
-                message = "Time is up. Compare with the model answer."
+                attempted = true
+                message = if (situation.turns[turn].model.isBlank()) "Time is up." else "Time is up. Compare with the model answer."
                 break
             }
             secondsLeft = ((remaining + 999) / 1000).toInt()
@@ -308,13 +362,25 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
         Text(current.task, style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-speaking-task" })
         message?.let { V2Status(it) }
+        if (turn == 0 && situation.setPhrases.isNotEmpty() && !recording && !timing) {
+            Text("Set phrases here. Learn them whole; a later unit explains their grammar:", style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(top = 4.dp).semantics { testTag = "v2-speaking-set-phrases" })
+            situation.setPhrases.forEach { (ru, en) ->
+                V2LearnerText(ru, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+                Text(en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (situation.simpler.isNotBlank()) {
+                if (!showSimpler) V2SecondaryButton("Too hard? A simpler first answer", { showSimpler = true }, tag = "v2-speaking-simpler")
+                else V2LearnerText("Simpler: " + situation.simpler, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+            }
+        }
         if (interrupted && !recording) V2Status(stringResource(R.string.speaking_interrupted))
         if (recording) {
             Text("Recording: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
             V2PrimaryButton("Stop", { stop() }, tag = "v2-speaking-stop")
         } else if (timing) {
             Text("Answer aloud: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
-            V2PrimaryButton("I have finished", { timerEnd = 0L }, tag = "v2-speaking-timer-stop")
+            V2PrimaryButton("I have finished", { timerEnd = 0L; attempted = true }, tag = "v2-speaking-timer-stop")
         } else {
             V2PrimaryButton(if (take == null) "Record my answer" else "Record again", {
                 message = null
@@ -330,16 +396,19 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                 permissionPending = false
                 message = null
                 engine?.stopPlayback()
-                secondsLeft = SPEAKING_SECONDS
-                timerEnd = SystemClock.elapsedRealtime() + SPEAKING_SECONDS * 1000L
+                secondsLeft = situation.seconds
+                timerEnd = SystemClock.elapsedRealtime() + situation.seconds * 1000L
             }, tag = "v2-speaking-timer")
             take?.let { reference ->
                 V2SecondaryButton("Play my answer", { engine?.playRecording(reference) { ok -> if (!ok) message = "This recording stopped or could not play." } }, tag = "v2-speaking-replay")
             }
         }
         if (!recording && !timing) {
-            if (!showModel) {
-                V2SecondaryButton("Show a model answer", { showModel = true }, tag = "v2-speaking-model")
+            if (current.model.isBlank()) {
+                if (attempted) Text("Play it back. Did you say who, where, what they wanted and what was said?")
+            } else if (!showModel) {
+                V2SecondaryButton(if (attempted) "Show a model answer" else "Skip: show the model without answering", { showModel = true },
+                    tag = "v2-speaking-model")
             } else {
                 Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                     Text("One good answer:", style = MaterialTheme.typography.labelLarge)
@@ -351,10 +420,16 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                 V2PrimaryButton("Next turn", { turn += 1 }, tag = "v2-speaking-next")
             } else {
                 if (situation.followUps.isNotEmpty()) {
-                    Text("A tutor may ask you next. Answer each one aloud, in a full sentence:",
+                    // Screens sheet: one surprise question first; the full list opens on request.
+                    Text("A surprise question. Answer it aloud, in a full sentence:",
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-speaking-follow-ups" })
-                    situation.followUps.forEach { q -> FollowUpLine(q) }
+                    val surprise = remember(situation.id) { surpriseFollowUp(situation, LocalDate.now().toEpochDay()) }
+                    FollowUpLine(situation.followUps[surprise])
+                    if (situation.followUps.size > 1) {
+                        if (!showAllFollowUps) V2SecondaryButton("Every question a tutor may ask", { showAllFollowUps = true }, tag = "v2-speaking-all-follow-ups")
+                        else situation.followUps.forEachIndexed { i, q -> if (i != surprise) FollowUpLine(q) }
+                    }
                 }
                 V2SecondaryButton(if (brief) "In the tutor brief ✓" else "Add to the tutor brief", {
                     brief = !brief

@@ -621,3 +621,8 @@ v2/ui/V2FastAudio.kt	v2-fast-audio-part-restart-${}	Compose test tag (Modifier.t
 v2/ui/V2FastAudio.kt	v2-fast-audio-part-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2FastAudio.kt	v2-fast-audio-parts	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2FastAudio.kt	v2-fast-audio-show-all	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-all-follow-ups	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-open-retell	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-set-phrases	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-simpler	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Speaking.kt	v2-speaking-suggested	Compose test tag (Modifier.testTag / tag parameter); not shown

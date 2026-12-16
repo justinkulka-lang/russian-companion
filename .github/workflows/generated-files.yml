@@ -41,7 +41,9 @@ jobs:
           python3 personal/build_lessons.py
           python3 -I personal/build_vocab.py "$RUNNER_TEMP/dict"
           python3 personal/build_listening.py
-          python3 personal/check_russian.py "$RUNNER_TEMP/dict"
+          A=app/src/main/assets
+          python3 -I personal/check_russian.py "$RUNNER_TEMP/dict" $A/lessons/*.md $A/speaking/turns.tsv $A/reading/tasks.tsv $A/vocab/recognize.tsv | tee /tmp/russian.txt
+          tail -1 /tmp/russian.txt | grep -qx "0 problems"
       - name: Compare with the checked-in outputs
         run: |
           if ! git diff --exit-code --stat -- app/src/main/assets; then

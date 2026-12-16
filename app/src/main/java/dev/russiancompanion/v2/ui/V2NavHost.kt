@@ -327,7 +327,8 @@ internal fun V2NavHost(
             )
         }
         composable<V2SpeakingRoute> {
-            V2SpeakingScreen(onBack = { navController.popBackStack() }, onBrief = { navController.navigate(V2TutorBriefRoute) })
+            V2SpeakingScreen(onBack = { navController.popBackStack() }, onBrief = { navController.navigate(V2TutorBriefRoute) },
+                currentUnit = state.learner?.currentUnitNumber ?: 0)
         }
         composable<V2TestPlanRoute> {
             V2TestPlanScreen(onBack = { navController.popBackStack() })

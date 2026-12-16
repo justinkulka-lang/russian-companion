@@ -90,4 +90,19 @@ class AuditCompletionTest {
         val fast9 = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(9)).readText()))
         assertEquals("Test prep starts here", fast9[fastStartPage(fast9, FAST_PREP)].title)
     }
+
+    @Test fun speakingLabelsSetPhrasesOffersASimplerAnswerAndSuggestsATurn() {
+        val situations = parseSpeaking(File(assets, SPEAKING_PATH).readText())
+        val labelled = situations.filter { it.setPhrases.isNotEmpty() }
+        assertEquals(19, labelled.size)
+        assertTrue(labelled.all { it.simpler.isNotBlank() })
+        assertTrue(situations.filter { it.setPhrases.isEmpty() }.all { it.simpler.isBlank() })
+        assertTrue(situations.first { it.id == "work" }.setPhrases.any { it.first.contains("свою") })
+        assertEquals(120, WEEKLY_RETELL.seconds)
+        assertTrue(WEEKLY_RETELL.turns.single().model.isBlank())
+        assertEquals("greet", suggestedSituation(situations, 3) { false }!!.id)
+        assertNull(suggestedSituation(situations, 0) { false })
+        val intro = situations.first { it.id == "intro" }
+        (0L..40L).forEach { assertTrue(surpriseFollowUp(intro, it) in intro.followUps.indices) }
+    }
 }
