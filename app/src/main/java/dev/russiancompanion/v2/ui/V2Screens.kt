@@ -388,7 +388,7 @@ internal fun V2TodayScreen(
         V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
         V2Card("This week", "Your hours, the binder lesson, the reader, your tutor and app practice in one place.", null, onWeek,
             tag = "v2-open-week")
-        V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-today-listening")
+        if (learner.currentUnitNumber > ALPHABET_LAST_UNIT) V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-today-listening")
         // The count tiles sit below the plan so the plan and today's session stay at the top of a phone screen.
         if (inputs != null) {
             Spacer(Modifier.height(12.dp))

@@ -66,3 +66,7 @@ dev.russiancompanion.v2.FastLessonsTest
 dev.russiancompanion.v2.ui.PhaseBRegressionTest
 dev.russiancompanion.v2.V2LearnerFieldsTest
 dev.russiancompanion.v2.ui.YearOneScreensTest
+
+# Lesson 1 (12/16/2026): no conversation buttons on FAST 1 or Units 1-2.
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.UiStringLintTest

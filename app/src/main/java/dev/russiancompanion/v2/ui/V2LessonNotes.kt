@@ -326,12 +326,16 @@ internal fun V2LessonNotesScreen(
         onBack = onBack,
         everyPageAction = if (onListening == null && onReading == null) null else {
             {
-                onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
+                // Units 1 and 2 are FAST 1, the alphabet: no conversation button there.
+                if (unitNumber > ALPHABET_LAST_UNIT) onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
                 if (unitNumber in 1..MOCK_LAST_UNIT) onReading?.let { V2SecondaryButton("Read and write: Unit $unitNumber", it, tag = "v2-notes-reading") }
             }
         },
     )
 }
+
+/** Units 1 and 2 are FAST 1 (the alphabet), which has no conversations. */
+internal const val ALPHABET_LAST_UNIT = 2
 
 /** FAST companion lesson (FSI FAST Russian, U.S. Government work), read in the same one-idea-per-page reader. */
 @Composable
@@ -362,7 +366,7 @@ internal fun V2FastLessonScreen(
         everyPageAction = {
             // Codex audit M1: FAST 1 has no timed text lines, so its button names the album.
             V2SecondaryButton(if (fastNumber == 1) "Play the FAST 1 album" else "Recordings with the text", onOpenAudio, tag = "v2-notes-fast-audio")
-            onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
+            if (fastNumber != 1) onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
         },
     )
 }

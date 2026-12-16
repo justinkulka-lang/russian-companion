@@ -181,4 +181,14 @@ class BinderAuditTest {
         val fast8 = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(8)).readText()))
         assertTrue(recognitionUnits(fast8).contains(16))
     }
+
+    @Test fun lessonOneOffersNoConversationsBecauseFastOneIsTheAlphabet() {
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        assertTrue(clips.none { it.fast == 1 || it.lesson in 1..ALPHABET_LAST_UNIT })
+        val ui = File(root, "app/src/main/java/dev/russiancompanion/v2/ui")
+        val notes = File(ui, "V2LessonNotes.kt").readText()
+        assertTrue("if (unitNumber > ALPHABET_LAST_UNIT) onListening" in notes)
+        assertTrue("if (fastNumber != 1) onListening" in notes)
+        assertTrue("if (learner.currentUnitNumber > ALPHABET_LAST_UNIT) V2SecondaryButton(\"Listen: FAST conversations\"" in File(ui, "V2Screens.kt").readText())
+    }
 }
