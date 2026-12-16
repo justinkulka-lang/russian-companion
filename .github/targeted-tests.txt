@@ -51,3 +51,7 @@ dev.russiancompanion.v2.V2LearnerFieldsTest
 dev.russiancompanion.v2.ui.Round2Test
 dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
 dev.russiancompanion.acceptance.AcceptanceBoundaryTest
+
+# Codex curriculum audit fixes (12/16/2026).
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.V2RebuildTest

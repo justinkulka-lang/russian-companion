@@ -45,7 +45,7 @@ internal fun readAlphabetCode(context: Context): Map<Char, String> = try {
 
 /** The decoding code of a word: lower case, stress marks dropped; null when a character has no code. */
 internal fun alphabetCodeOf(word: String, code: Map<Char, String>): String? {
-    val plain = java.text.Normalizer.normalize(word.lowercase(), java.text.Normalizer.Form.NFD).replace("́", "")
+    val plain = java.text.Normalizer.normalize(word.lowercase(), java.text.Normalizer.Form.NFD).replace("\u0301", "")
     val letters = java.text.Normalizer.normalize(plain, java.text.Normalizer.Form.NFC)
     val out = StringBuilder()
     for (c in letters) out.append(code[c] ?: return null)
@@ -72,6 +72,26 @@ internal fun buildAlphabetCheck(code: Map<Char, String>, words: List<VocabWord>,
     return letters + pool.shuffled(random).take(ALPHABET_CHECK_WORDS)
 }
 
+internal const val ALPHABET_FORMS_PATH = "alphabet/forms.tsv"
+
+/** The binder's printed forms (assets/alphabet/forms.tsv): form name to its 33 letters then 20 words, in binder order. */
+internal fun parseAlphabetForms(text: String): Map<String, List<Pair<Boolean, String>>> = text.lineSequence()
+    .filter { it.isNotBlank() && !it.startsWith("#") }
+    .mapNotNull { line -> line.split('\t').takeIf { it.size == 3 && (it[1] == "L" || it[1] == "W") } }
+    .groupBy({ it[0] }, { (it[1] == "L") to it[2] })
+
+internal fun readAlphabetForms(context: Context): Map<String, List<Pair<Boolean, String>>> = try {
+    context.assets.open(ALPHABET_FORMS_PATH).bufferedReader(Charsets.UTF_8).use { parseAlphabetForms(it.readText()) }
+} catch (_: java.io.IOException) {
+    emptyMap()
+}
+
+/** One binder form as check items; empty when any letter or word has no code. */
+internal fun buildAlphabetForm(code: Map<Char, String>, rows: List<Pair<Boolean, String>>): List<AlphabetCheckItem> {
+    val items = rows.map { (isLetter, text) -> alphabetCodeOf(text, code)?.let { AlphabetCheckItem(text, it, isLetter) } }
+    return if (items.any { it == null }) emptyList() else items.filterNotNull().sortedBy { !it.isLetter }
+}
+
 internal fun alphabetGatePassed(lettersRight: Int, letters: Int, wordsRight: Int): Boolean =
     letters > 0 && lettersRight == letters && wordsRight >= ALPHABET_GATE_WORDS
 
@@ -94,6 +114,8 @@ internal class AlphabetCheckStore(context: Context) {
 internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val code = remember { readAlphabetCode(context) }
+    val forms = remember { readAlphabetForms(context) }
+    var form by rememberSaveable { mutableStateOf("") }
     val store = remember { AlphabetCheckStore(context) }
     var seed by rememberSaveable { mutableStateOf<Long?>(null) }
     var answers by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
@@ -101,7 +123,14 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
     var startedAt by rememberSaveable { mutableLongStateOf(0L) }
     var minutes by rememberSaveable { mutableLongStateOf(-1L) }
     var saved by rememberSaveable { mutableIntStateOf(0) }
-    val items = remember(seed) { seed?.let { buildAlphabetCheck(code, VocabBank.get(context), Random(it)) }.orEmpty() }
+    val items = remember(seed, form) {
+        val rows = forms[form]
+        when {
+            seed == null -> emptyList()
+            rows != null -> buildAlphabetForm(code, rows)
+            else -> buildAlphabetCheck(code, VocabBank.get(context), Random(seed ?: 0L))
+        }
+    }
     V2Scaffold(title = "Alphabet check", tab = null, onTab = {}, onBack = onBack) {
         if (seed == null || items.isEmpty()) {
             Text("The check from your binder: the 33 letters in mixed order, then 20 words. Type each one in the binder's " +
@@ -111,13 +140,24 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             store.attempts().lastOrNull()?.let { last ->
                 V2Status("Last check: letters ${last[1]} of 33, words ${last[2]} of $ALPHABET_CHECK_WORDS, ${last[3]} min.")
             }
-            V2PrimaryButton("Start the check", {
-                seed = Random.nextLong()
-                answers = emptyList()
-                typed = ""
-                minutes = -1
-                startedAt = SystemClock.elapsedRealtime()
-            }, enabled = code.size == 33, tag = "v2-abc-start")
+            Text("Forms A, B and C are the same letters and words as your binder's printed forms. Keep the binder form " +
+                "you have not done yet closed, and use mixed practice for extra runs.")
+            listOf(
+                Triple("A", "Form A (practice, end of Unit 1)", "v2-abc-form-a"),
+                Triple("B", "Form B (Unit 2 gate)", "v2-abc-form-b"),
+                Triple("C", "Form C (retake)", "v2-abc-form-c"),
+                Triple("", "Mixed practice", "v2-abc-start"),
+            ).forEach { (name, label, tag) ->
+                V2PrimaryButton(label, {
+                    form = name
+                    seed = Random.nextLong()
+                    answers = emptyList()
+                    typed = ""
+                    minutes = -1
+                    startedAt = SystemClock.elapsedRealtime()
+                }, enabled = code.size == 33 && (name.isEmpty() || forms[name]?.size == 53),
+                    tag = tag)
+            }
             return@V2Scaffold
         }
         if (answers.size >= items.size) {
@@ -132,8 +172,8 @@ internal fun V2AlphabetCheckScreen(onBack: () -> Unit) {
             }
             Text("Your result", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             V2Status("Letters $lettersRight of ${letterItems.size} · words $wordsRight of ${wordItems.size} · $minutes min")
-            Text(if (alphabetGatePassed(lettersRight, letterItems.size, wordsRight)) "This meets the Form B gate."
-                else "Below the Form B gate. Replay FAST 1's tracks for each missed letter, write it with the chart covered, then retake.",
+            Text(if (alphabetGatePassed(lettersRight, letterItems.size, wordsRight)) "This meets the binder's pass mark: 33 of 33 letters and at least 18 of 20 words."
+                else "Below the binder's pass mark. Replay FAST 1's tracks for each missed letter, write it with the chart covered, then retake.",
                 modifier = Modifier.semantics { testTag = "v2-abc-result" })
             val missed = letterItems.indices.filterNot { alphabetAnswerRight(answers[it], letterItems[it].code) }
             if (missed.isNotEmpty()) {

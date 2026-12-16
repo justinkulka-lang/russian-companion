@@ -1,13 +1,13 @@
 ## Story: Nobody came
 
-Max goes to a meeting at the office, but no one is there. Listen to negation: нет + genitive, никто', ничего', and double negation.
+Max takes Kolya along to a meeting at the office, but no one is there. Listen to negation: нет + genitive, никто', ничего', and double negation.
 
-> — Алло', Ко'ля? Я в о'фисе, но здесь никого' нет. || Hello, Kolya? I'm at the office, but there's no one here.
+> — Ко'ля, смотри': в о'фисе никого' нет. || Kolya, look: there's no one in the office.
 > — Как никого'? Ты ничего' не перепу'тал? || What do you mean, no one? Didn't you mix something up?
 > — Нет. Я никогда' не опа'здываю, ты зна'ешь. || No. I'm never late, you know.
 > — Сего'дня пра'здник! Никто' не рабо'тает. || Today is a holiday! Nobody is working.
 > — Пра'вда? Мне никто' ничего' не сказа'л! || Really? Nobody told me anything!
-> — Не'кому бы'ло сказа'ть. Иди' домо'й, отдыха'й. || There was no one to tell you. Go home and rest.
+> — Не'кому бы'ло сказа'ть. Пойдём домо'й. || There was no one to tell you. Let's go home.
 
 ## What to notice
 

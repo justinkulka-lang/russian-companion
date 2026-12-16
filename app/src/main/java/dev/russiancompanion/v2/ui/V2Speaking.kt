@@ -88,6 +88,13 @@ internal fun readSpeaking(context: Context): List<SpeakingSituation> = try {
  * database, orphan sweeper and export never own anything in noBackupFilesDir. */
 internal const val SPEAKING_TAKES_DIR = "speaking"
 
+/** The situation id of a stored take named id + turn + ".m4a", or null for any other file. */
+internal fun earlierTakeId(name: String): String? {
+    val stem = name.removeSuffix(".m4a").takeIf { it != name } ?: return null
+    if (stem.length < 2 || stem.last() !in '0'..'2') return null
+    return stem.dropLast(1).takeIf { id -> id.all { it.isLetterOrDigit() || it == '-' } }
+}
+
 internal class SpeakingStore(context: Context) {
     private val root = context.noBackupFilesDir
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -114,6 +121,19 @@ internal class SpeakingStore(context: Context) {
         } catch (_: java.io.IOException) {
             false
         }
+    }
+
+    /** Takes whose situation is no longer in the course (Unit 4's phone situation was replaced 12/15/2026). */
+    fun earlierTakes(currentIds: Set<String>): List<String> =
+        (File(root, SPEAKING_TAKES_DIR).listFiles() ?: emptyArray()).asSequence()
+            .filter { it.isFile && it.length() > 0 && it.name.endsWith(".m4a") }
+            .filter { f -> earlierTakeId(f.name)?.let { it !in currentIds } == true }
+            .map { it.relativeTo(root).path }.sorted().toList()
+
+    fun removeEarlierTake(reference: String): Boolean {
+        val file = File(root, reference)
+        if (file.parentFile?.name != SPEAKING_TAKES_DIR || earlierTakeId(file.name) == null) return false
+        return !file.exists() || file.delete()
     }
 
     fun removeTake(id: String, turn: Int): Boolean = slot(id, turn).let { !it.exists() || it.delete() }
@@ -166,6 +186,23 @@ internal fun V2SpeakingScreen(onBack: () -> Unit, onBrief: () -> Unit) {
                 else -> "New"
             }
             V2Card(s.situation, "From Unit ${s.unit}. " + s.turns.first().task, status, { openId = s.id }, tag = "v2-speaking-open-${s.id}")
+        }
+        val engine = LocalLessonAudio.current?.engine
+        val earlier = remember(refresh) { store.earlierTakes(situations.map { it.id }.toSet()) }
+        if (earlier.isNotEmpty()) {
+            Text("Earlier recordings", style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-speaking-earlier" })
+            Text("These answers belong to a speaking situation that is no longer in the course. They stay on this phone " +
+                "until you delete them.")
+            earlier.forEachIndexed { i, reference ->
+                Text("Recording ${i + 1}")
+                V2SecondaryButton("Play", { engine?.playRecording(reference) { } }, enabled = engine != null,
+                    tag = "v2-speaking-earlier-play")
+                V2SecondaryButton("Delete", {
+                    store.removeEarlierTake(reference)
+                    refresh += 1
+                }, tag = "v2-speaking-earlier-delete")
+            }
         }
     }
 }

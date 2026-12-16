@@ -31,7 +31,7 @@ The past passive participle means "done to": постро'ен (built), напи
 
 ## Remember from earlier
 
-?? Someone called. || Кто'-то звони'л.
-?? Did anyone call? || Кто'-нибудь звони'л?
+?? Someone came by. || Кто'-то заходи'л.
+?? Did anyone come by? || Кто'-нибудь заходи'л?
 ?? Dear friends! || Дороги'е друзья'!
 ?? I waited an hour and a half. || Я ждал полтора' часа'.

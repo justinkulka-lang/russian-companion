@@ -82,6 +82,18 @@ class BinderAuditTest {
         assertTrue(alphabetGatePassed(33, 33, 18))
         assertFalse(alphabetGatePassed(32, 33, 20))
         assertFalse(alphabetGatePassed(33, 33, 17))
+        val forms = parseAlphabetForms(File(assets, ALPHABET_FORMS_PATH).readText())
+        assertEquals(setOf("A", "B", "C"), forms.keys)
+        for ((name, rows) in forms) {
+            val items = buildAlphabetForm(code, rows)
+            assertEquals(name, 33, items.count { it.isLetter })
+            assertEquals(name, 33, items.filter { it.isLetter }.map { it.code }.toSet().size)
+            assertEquals(name, 20, items.count { !it.isLetter })
+        }
+        val formB = buildAlphabetForm(code, forms.getValue("B")).filterNot { it.isLetter }
+        assertEquals("okno", formB.first().code)
+        assertEquals("s\"yel", formB.single { it.shown == "съел" }.code)
+        assertEquals("yolka", formB.single { it.shown == "ЁЛКА" }.code)
         val unit1 = File(assets, "lessons/unit-01.md").readText()
         assertTrue(unit1.contains("## The binder's decoding code"))
     }
@@ -89,8 +101,10 @@ class BinderAuditTest {
     @Test fun weeklyRateCountsBinderWorkOnlyAndReaderFollowsTheSheets() {
         val week = mapOf(StudyKind.BOOK to 600, StudyKind.READER to 90, StudyKind.TUTOR to 120, StudyKind.ANKI to 60, StudyKind.APP to 30)
         assertEquals(690, binderWeekMinutes(week))
-        assertTrue(binderRateLine(690).contains("at or above"))
-        assertTrue(binderRateLine(600).contains("11.3 a week"))
+        assertTrue(binderRateLine(690).contains("only if those sittings are finished"))
+        assertFalse(binderRateLine(690).contains("on pace"))
+        assertTrue(binderRateLine(600).contains("under the 11.3"))
+        assertTrue(binderRateLine(677).contains("11.2 hours"))
         assertEquals("Chapter 1", binderReaderChapters(3))
         assertEquals("Chapters 28–29", binderReaderChapters(20))
         assertEquals("Chapters 1–3, audio only", binderReaderChapters(21))
@@ -113,5 +127,21 @@ class BinderAuditTest {
     @Test fun theHeldTelephoneLessonIsNotPractisedBeforeTheMock() {
         val turns = File(assets, "speaking/turns.tsv").readText()
         for (phrase in listOf("Кто говори́т", "переда́ть", "но́мер телефо́на", "Алло́")) assertFalse(phrase, turns.contains(phrase))
+    }
+
+    @Test fun earlierSpeakingTakesAreRecognised() {
+        assertEquals("phone", earlierTakeId("phone0.m4a"))
+        assertEquals("daily", earlierTakeId("daily2.m4a"))
+        assertNull(earlierTakeId("pending.m4a"))
+        assertNull(earlierTakeId("phone3.m4a"))
+        assertNull(earlierTakeId("phone0.ogg"))
+    }
+
+    @Test fun noPhoneCallExchangesBeforeTheMock() {
+        assertTrue(words.none { it.russian.trim().trimEnd('\u0301').startsWith("\u0430\u043b\u043b\u043e") })
+        for (unit in listOf(24, 26, 27, 30)) {
+            val text = File(assets, "lessons/unit-%02d.md".format(unit)).readText()
+            assertFalse(unit.toString(), text.contains("Someone called") || text.contains("Did anyone call"))
+        }
     }
 }

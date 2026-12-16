@@ -99,8 +99,8 @@ Many transitive imperfectives form this participle from a stem recognizable in t
 
 ## Remember from earlier
 
-?? Someone called. || Кто́-то звони́л.
-?? Did anyone call? || Кто́-нибудь звони́л?
+?? Someone came by. || Кто́-то заходи́л.
+?? Did anyone come by? || Кто́-нибудь заходи́л?
 ?? Dear friends! || Дороги́е друзья́!
 ?? I waited an hour and a half. || Я ждал полтора́ часа́.
 

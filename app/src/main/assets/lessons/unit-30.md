@@ -124,7 +124,7 @@ In a learner’s dictionary, look for the following information.
 ?? You are right. (вы) || Вы пра́вы.
 ?? having read the letter || прочита́в письмо́
 ?? The shop is closed. || Магази́н закры́т.
-?? Someone called. || Кто́-то звони́л.
+?? Someone came by. || Кто́-то заходи́л.
 ?? What is your name? (вы) || Как вас зову́т?
 
 ## Quick self-test

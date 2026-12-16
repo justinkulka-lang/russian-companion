@@ -45,10 +45,17 @@ internal val BINDER_WEEK_KINDS = setOf(StudyKind.BOOK, StudyKind.READER)
 
 internal fun binderWeekMinutes(minutes: Map<StudyKind, Int>): Int = BINDER_WEEK_KINDS.sumOf { minutes[it] ?: 0 }
 
+/**
+ * Audit 12/16/2026: the binder's 11.3 is plan-hours of finished sittings (the sheet's Plan min column), which the app
+ * can't see; logged clock time can't show readiness. So the line reports hours logged against 11.3 as a time check
+ * only, rounds down so it never shows 11.3 below target, and never says he is on pace.
+ */
 internal fun binderRateLine(binder: Int): String {
-    val rate = "%.1f".format(java.util.Locale.ROOT, binder / 60.0)
-    return if (binder >= BINDER_WEEK_TARGET_MINUTES) "Binder work: $rate plan-hours this week, at or above the binder's 11.3."
-    else "Binder work: $rate plan-hours this week; the binder needs 11.3 a week to keep 09/15/2027."
+    val rate = "%.1f".format(java.util.Locale.ROOT, Math.floorDiv(binder * 10, 60) / 10.0)
+    return if (binder >= BINDER_WEEK_TARGET_MINUTES) "Book and Reader time: $rate hours logged in the last 7 days. That covers the " +
+        "binder's 11.3 a week only if those sittings are finished; total the Plan min of finished sittings on your lesson sheets to check."
+    else "Book and Reader time: $rate hours logged in the last 7 days, under the 11.3 plan-hours a week the binder needs " +
+        "to keep 09/15/2027."
 }
 
 /** The Reader chapters each binder lesson sheet lists (Study Guide rev 17); Lessons 21-30 are the audio-only second pass. */

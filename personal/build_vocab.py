@@ -116,9 +116,15 @@ def main(dict_dir):
     for u in range(1, 31):
         for p in (ROOT / f"personal/src/unit-{u:02d}.md", ROOT / f"personal/src/story/unit-{u:02d}.md"):
             if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
+    # A FAST lesson split across binder lessons has "## Unit N starts here" pages; text after one belongs to unit N.
+    # FAST 1's second part (Unit 2) is letter-reading practice, not vocabulary, so it places no words.
     for lesson, u in FAST_FIRST_UNIT.items():
         p = ROOT / f"personal/src/fast/fast-{lesson:02d}.md"
-        if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
+        if not p.exists(): continue
+        parts = re.split(r"^## Unit (\d+) starts here\s*$", p.read_text(encoding="utf-8"), flags=re.M)
+        add_text(u, parts[0])
+        for i in range(1, len(parts), 2):
+            if lesson != 1: add_text(int(parts[i]), parts[i + 1])
     def first_unit(form):
         form = strip(form)
         uses = phrases if " " in form else unit_tokens

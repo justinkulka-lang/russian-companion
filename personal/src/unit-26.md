@@ -25,8 +25,8 @@ In speech, the stressed word can also be highlighted by intonation wherever it s
 | когда'-то — once, at some time | когда'-нибудь — ever, some day |
 | како'й-то — some (sort of) | како'й-нибудь — any (sort of) |
 
-- Кто'-то звони'л. Someone called. (a real person; I don't know who)
-- Кто'-нибудь звони'л? Did anyone call? (I don't know if anyone did)
+- Кто'-то заходи'л. Someone came by. (a real person; I don't know who)
+- Кто'-нибудь заходи'л? Did anyone come by? (I don't know if anyone did)
 - Купи' что'-нибудь. Buy something (anything).
 - Он что'-то купи'л. He bought something (a specific thing).
 
@@ -72,8 +72,8 @@ An exclamation mark after the greeting is common. Begin the next sentence with a
 
 | Question | Answer |
 | --- | --- |
-| "Someone called." | Кто'-то звони'л. |
-| "Did anyone call?" | Кто'-нибудь звони'л? |
+| "Someone came by." | Кто'-то заходи'л. |
+| "Did anyone come by?" | Кто'-нибудь заходи'л? |
 | "Buy something." | Купи' что'-нибудь. |
 | Who bought the car? (Ivan, as new information) | Маши'ну купи'л Ива'н. |
 | Abbreviation for "street" | ул. |
