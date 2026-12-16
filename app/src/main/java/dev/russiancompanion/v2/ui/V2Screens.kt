@@ -349,7 +349,7 @@ internal fun V2TodayScreen(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-today-unit" },
         )
-        V2LearnerText(objective?.shownTitle ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
+        V2LearnerText(objective?.id?.let(OBJECTIVE_LABELS::get) ?: objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
         if (target.unavailable) {
             V2LearnerText(target.title, style = MaterialTheme.typography.titleMedium)
