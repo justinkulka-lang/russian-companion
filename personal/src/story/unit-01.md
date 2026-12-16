@@ -1,6 +1,6 @@
 ## Story: Max reads his first signs
 
-Max has just arrived in Russia. Before you learn the letters, read what he sees. Every sign uses letters from this lesson. Sound each one out, then check the English.
+Max has just arrived in Russia. Here is what he sees. You aren't expected to read these yet: listen once, point to any letters you already know, and come back to these signs after the letter pages.
 
 > МЕТРО' || metro
 > КА'ССА || ticket office

@@ -1,5 +1,5 @@
 # FAST 10 · В гости'нице (At the hotel)
-Selected and adapted from FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 In a hotel". In your binder this FAST lesson is split: Unit 16 (tracks 01–03), Unit 18 from "Variant: a couple checks in" and Unit 19 from "Variant 3: Something's broken".
+Selected and adapted from FSI FAST Russian, Lesson 10 (U.S. Government work). Album "FAST 10 In a hotel". In your binder this FAST lesson is split: Unit 16 (tracks 01–03), Unit 18 from "Variant: a couple checks in" and Unit 19 from "Variant 3: Something's broken". The prices and ticket procedures are from the 1990s recordings: keep them when you listen, but when you speak, use today's prices and ways of buying tickets.
 
 ## Hotel services
 по'чта || post office

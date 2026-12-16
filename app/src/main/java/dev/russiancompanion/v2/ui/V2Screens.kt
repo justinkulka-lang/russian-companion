@@ -50,6 +50,7 @@ import dev.russiancompanion.v2.curriculum.unitAssignmentChecklist
 import dev.russiancompanion.v2.curriculum.unitTargetLabel
 import dev.russiancompanion.v2.curriculum.dueSpacedReviews
 import dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers
+import dev.russiancompanion.v2.curriculum.V2Objective
 import dev.russiancompanion.v2.curriculum.V2UnitState
 import dev.russiancompanion.v2.curriculum.advancementDecision
 import dev.russiancompanion.v2.curriculum.advancementRuleSummary
@@ -348,7 +349,7 @@ internal fun V2TodayScreen(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-today-unit" },
         )
-        V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
+        V2LearnerText(objective?.shownTitle ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
         if (target.unavailable) {
             V2LearnerText(target.title, style = MaterialTheme.typography.titleMedium)
@@ -1027,7 +1028,7 @@ internal fun V2ProgressScreen(
     val unit = pack.unit(learner.currentUnitNumber)
     val objectiveLines = rememberGoverned(pack, learner, label = "progress") {
         unit?.objectives.orEmpty().map { objective ->
-            "${objective.title}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
+            "${objective.shownTitle}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
         }
     }
     V2Scaffold(title = "Progress", tab = V2Tab.PROGRESS, onTab = onTab) {
@@ -1255,3 +1256,8 @@ private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetC
         V2PrimaryButton("Make Unit $pick my current unit", { onSetCurrentUnit(pick) }, tag = "v2-current-unit-set")
     }
 }
+
+/** Audit L5: learner-facing names for objectives whose pack title describes an internal control (pack unchanged). */
+private val OBJECTIVE_LABELS = mapOf("obj-u29-reading" to "Read the formal passage")
+
+internal val V2Objective.shownTitle: String get() = OBJECTIVE_LABELS[id] ?: title

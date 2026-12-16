@@ -95,7 +95,7 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
                     if (!last.passed) {
                         Text("Review these objectives, then retake the test.")
                         unitTestRemediation(pack, last).forEach { (objective, step) ->
-                            V2SecondaryButton("Review: ${objective.title}", { onRemediate(step) }, tag = "v2-unit-test-remediate-${objective.id}")
+                            V2SecondaryButton("Review: ${objective.shownTitle}", { onRemediate(step) }, tag = "v2-unit-test-remediate-${objective.id}")
                         }
                     }
                 }

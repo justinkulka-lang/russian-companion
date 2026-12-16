@@ -122,6 +122,14 @@ class BinderAuditTest {
             MistakeLogEntry("b", 4, "Type present forms", 1, false, 2), MistakeLogEntry("c", 4, "Recognize personal pronouns", 1, true, 3))
         assertEquals('V', topBinderCode(entries, 4))
         assertNull(topBinderCode(entries, 5))
+        val codes = File(assets, ERROR_CODES_PATH).readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+            .associate { it.substringBefore('\t') to it.substringAfter('\t') }
+        assertEquals(159, codes.size)
+        assertTrue(codes.values.all { it.length == 1 && it[0] in "CAGVSWOPL" })
+        assertEquals('S', binderErrorCode(MistakeLogEntry("obj-u1-letter-identity", 1, "Identify staged printed letters", 1, false, 1), codes))
+        val weighted = listOf(MistakeLogEntry("x", 6, "Accusative of nouns", 9, false, 1),
+            MistakeLogEntry("y", 6, "Word one", 1, false, 2), MistakeLogEntry("z", 6, "Word two", 1, false, 3))
+        assertEquals('C', topBinderCode(weighted, 6, mapOf("x" to "C", "y" to "W", "z" to "W")))
     }
 
     @Test fun theHeldTelephoneLessonIsNotPractisedBeforeTheMock() {

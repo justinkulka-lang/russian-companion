@@ -284,7 +284,7 @@ Model: У меня́ нет стака́на. Принеси́те стака́�
 !! Принеси́те ви́лку, ло́жку и нож. || Bring a fork, spoon and knife.
 !! Где меню́? || Where's the menu?
 !! На второ́е мя́со, рис и о́вощи. || Meat, rice and vegetables for the main course.
-!! У вас есть сли́вочное моро́женое? || Do you have vanilla ice cream?
+!! У вас есть сли́вочное моро́женое? || Do you have cream ice cream?
 !! На заку́ску принеси́те зелёный сала́т. || A green salad for a starter.
 !! Ско́лько с меня́? || How much do I owe?
 !! Скажи́те, пожа́луйста, где здесь рестора́н «Пра́га»? || Excuse me, where is the Praga restaurant?

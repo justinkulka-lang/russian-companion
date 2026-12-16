@@ -116,8 +116,19 @@ def main():
             body = line[2:] if line.startswith("> ") else line[3:] if line[:3] in ("!! ", "?? ") else line
             if body is None or "||" not in body: continue
             left, right = (x.strip() for x in body.split("||", 1))
-            english.setdefault((fast, left), right if not cyr.search(right) else "")
-            english.setdefault((fast, right), left if not cyr.search(left) else "")
+            # Audit H8: a drill's "?? Russian || cue" answer side is a task cue, not a translation, so it is never used.
+            drill = line.startswith("?? ")
+            if not drill or cyr.search(left) is None: english.setdefault((fast, right), left if not cyr.search(left) else "")
+            if not drill: english.setdefault((fast, left), right if not cyr.search(right) else "")
+            else:
+                english.setdefault((fast, left), "")
+                if cyr.search(right): english.setdefault((fast, right), "")
+    # Drill cues that name a situation ("You're traveling alone.") get a real translation here.
+    fixes = {}
+    for line in (ROOT / "personal/src/fast-follow-english.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        fast, ru, en = line.split("\t")
+        fixes[(int(fast), ru)] = en
     tracks = {l.split("\t")[2] for l in (ASSETS / "fast-audio/tracks.tsv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
     out = ["# track\tstart ms\tend ms\tRussian\tEnglish. Approximate timing. Built by personal/build_listening.py from personal/src/fast-follow.tsv."]
     for line in (ROOT / "personal/src/fast-follow.tsv").read_text(encoding="utf-8").splitlines():
@@ -129,7 +140,7 @@ def main():
         if (fast, text) not in english: raise SystemExit(f"fast-follow.tsv: {track}: line not in fast-{fast:02d}.md: {text}")
         a, b = round(float(start) * 1000), round(float(end) * 1000)
         if b <= a: raise SystemExit(f"fast-follow.tsv: {track}: end before start at {start}")
-        out.append("\t".join([track, str(a), str(b), stressed(text), english[(fast, text)]]))
+        out.append("\t".join([track, str(a), str(b), stressed(text), fixes.get((fast, text), english[(fast, text)])]))
     (ASSETS / "fast-audio/follow.tsv").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(len(out) - 1, "follow-along lines")
 

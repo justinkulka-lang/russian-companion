@@ -62,9 +62,9 @@ internal fun binderRateLine(binder: Int): String {
 internal fun binderReaderChapters(lesson: Int): String? = when (lesson) {
     2 -> "the front pages (pp. 7–10)"
     3 -> "Chapter 1"; 4 -> "Chapter 2"; 5 -> "Chapters 3–4"; 6 -> "Chapters 5–6"; 7 -> "Chapter 7"; 8 -> "Chapters 8–9"
-    9 -> "Chapter 10"; 10 -> "Chapters 11–12"; 11 -> "Chapters 13–14"; 12 -> "Chapter 15"; 13 -> "Chapter 16"
+    9 -> "Chapter 10"; 10 -> "Chapters 11–12"; 11 -> "p. 69 (the Elementary Course page), then Chapters 13–14"; 12 -> "Chapter 15"; 13 -> "Chapter 16"
     14 -> "Chapters 17–18"; 15 -> "Chapters 19–20"; 16 -> "Chapters 21–22"; 17 -> "Chapters 23–24"; 18 -> "Chapters 25–26"
-    19 -> "Chapter 27"; 20 -> "Chapters 28–29"
+    19 -> "Chapter 27, plus the Appendixes pp. 191–201 for recognition only"; 20 -> "Chapters 28–29"
     in 21..29 -> "Chapters ${(lesson - 21) * 3 + 1}–${(lesson - 21) * 3 + 3}, audio only"
     30 -> "Chapters 28–29, audio only"
     else -> null
@@ -86,6 +86,8 @@ internal fun readWeekSummary(context: Context, today: Long): WeekSummary {
         examsDone = ExamHistoryStore(context).all().count { it.day in week },
     )
 }
+
+internal const val READER_CHAPTERS = 29
 
 /** The reader chapter the learner is on (First Russian Reader for Beginners), kept by hand. */
 internal class ReaderStore(context: Context) {
@@ -145,10 +147,12 @@ internal fun V2WeekScreen(
         Text(if (chapter == 0) "First Russian Reader: no chapter marked yet." else stringResource(R.string.reader_finished, chapter),
             modifier = Modifier.semantics { testTag = "v2-week-reader-status" })
         binderReaderChapters(unitNumber)?.let { V2Status("Your binder's Lesson $unitNumber sheet lists $it.") }
-        V2SecondaryButton("I finished a chapter", {
-            chapter += 1
+        // Audit L1: the first pass has 29 chapters, so the counter stops there.
+        if (chapter < READER_CHAPTERS) V2SecondaryButton("I finished a chapter", {
+            chapter = (chapter + 1).coerceAtMost(READER_CHAPTERS)
             reader.chapter = chapter
         }, tag = "v2-week-reader-next")
+        else V2Status("All 29 chapters of the first pass are marked. Lessons 21–30 replay them as audio only.")
         if (chapter > 0) V2SecondaryButton("Undo the last chapter", {
             chapter -= 1
             reader.chapter = chapter

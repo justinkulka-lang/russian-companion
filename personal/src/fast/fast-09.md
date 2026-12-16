@@ -1,5 +1,5 @@
 # FAST 9 · Тра'нспорт (Getting around)
-Selected and adapted from FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
+Selected and adapted from FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation". The prices and ticket procedures are from the 1990s recordings: keep them when you listen, but when you speak, use today's prices and ways of buying tickets.
 
 ## Road signs
 Предупрежда'ющие зна'ки || warning signs

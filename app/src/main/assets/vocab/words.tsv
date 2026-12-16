@@ -889,7 +889,6 @@ p-ex-u9-thousands-0	9	ты́сяча	1,000	rus-f95b9330
 p-ex-u9-thousands-2	9	сто оди́н	101	
 p-ex-u9-thousands-3	9	две́сти пятна́дцать	215	
 p-ex-u9-thousands-4	9	три́ста три́дцать три	333	
-p-ex-u9-thousands-6	9	две/три/четы́ре ты́сячи	2,000/3,000/4,000	
 p-ex-u9-odindva-0	9	один мальчик	one boy	
 p-ex-u9-odindva-1	9	одна девушка	one girl	
 p-ex-u9-odindva-2	9	одно животное	one animal	
@@ -995,6 +994,9 @@ x-полтора	9	полтора́	one and a half
 x-полчаса	9	по́лчаса	half an hour	
 x-дата	9	да́та	calendar date	
 x-кило	9	кило́	kilo	
+x-две тысячи	9	две ты́сячи	2,000	
+x-три тысячи	9	три ты́сячи	3,000	
+x-четыре тысячи	9	четы́ре ты́сячи	4,000	
 f-rus-a41084d4	9	мно́го	a lot of, many	rus-a41084d4
 f-rus-979b3191	9	купи́ть	buy, purchase	rus-979b3191
 f-rus-595ed41a	9	не́сколько	some, a few	rus-595ed41a
@@ -1066,7 +1068,7 @@ p-ex-u11-past-read-4	11	Он чита́л	He was reading
 p-ex-u11-past-read-5	11	Она чита́ла	She was reading	
 p-ex-u11-past-be-5	11	Она была́ краси́вая	She was beautiful	
 p-ex-u11-past-aspect-0	11	я читал	I was reading	
-p-ex-u11-past-aspect-1	11	я прочитал	I read	
+p-ex-u11-past-aspect-1	11	я прочитал	I finished reading it (male speaker)	
 p-ex-u11-reflexive-4	11	Он улыба́лся	He was smiling	
 p-ex-u11-reflexive-5	11	Она улыба́лась	She was smiling	
 p-ex-u17-years-1	11	два года	two years	

@@ -56,7 +56,7 @@ In compound ordinals only the last word is ordinal: два'дцать пе'рв�
 | 3:50 | без десяти' четы'ре | four less ten |
 | 3:10 | де'сять мину'т четвёртого | ten minutes of the fourth |
 
-For times such as 3:10 and 3:15, use the genitive ordinal of the coming hour. With **без**, name the minutes remaining and then the coming hour: без десяти' четы'ре.
+For times such as 3:10 and 3:15, use the genitive ordinal of the coming hour. For a departure, say the vehicle and use отправля'ться or, for a plane, вылета'ть: Наш авто'бус отправля'ется в полови'не пя'того. Наш самолёт вылета'ет в полови'не пя'того. (The course example рейс уезжа'ет is understandable, but these are the natural ways to say it.) With **без**, name the minutes remaining and then the coming hour: без десяти' четы'ре.
 
 ## 3. Days of the week
 

@@ -91,11 +91,11 @@ Directly before the stress, or at the start of a word, both sound like a short "
 In every other unstressed syllable both sound like the short, indistinct "a" in tuna.
 !! па́спорт, тра́ктор, до́ктор || passport, tractor, doctor
 !! самова́р, стадио́н, молоко́ || samovar, stadium, milk
-?? How do you say the о́s in молоко́? || The last is a full "o"; the first two are short, indistinct "a" sounds.
+?? How do you say the о́s in молоко́? || The last, stressed о is a full "o". The one just before the stress is a clear, short "a"; the first is weaker still, a quick, indistinct "uh".
 
 ## Rule 2: the vowels е and я (track 10)
 Stressed, е and я get their full sound.
-!! коме́та, ди́ректор, буфе́т || comet, director, buffet
+!! коме́та, дире́ктор, буфе́т || comet, director, buffet
 !! пять, я́блоко, семья́ || five, apple, family
 Unstressed, both sound like a short "i".
 !! телефо́н, рестора́н, но́мер || telephone, restaurant, number

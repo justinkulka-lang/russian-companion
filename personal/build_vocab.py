@@ -146,6 +146,7 @@ def main(dict_dir):
         lookup = strip(disp)
         if not u or key in seen: continue
         u = min(u, first_unit(lookup) or u)
+        if fixes.get(key) == "-": continue  # a gloss of "-" drops a pack card (audit M4: grouped answers)
         if key in fixes:
             note = fixes[key]
         if len(disp.split()) == 1:

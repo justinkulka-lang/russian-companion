@@ -1,5 +1,5 @@
 # FAST 7 · Поку́пки (Shopping)
-Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping". In your binder this FAST lesson is split over four units: Unit 9 (tracks 01–07), Unit 10 from "At the market", Unit 11 from "Drill: prices" and Unit 12 for the dative case. Each part starts with its own page.
+Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping". In your binder this FAST lesson is split over four units: Unit 9 (tracks 01–07), Unit 10 from "At the market", Unit 11 from "Drill: prices" and Unit 12 for the dative case. Each part starts with its own page. The prices and ticket procedures are from the 1990s recordings: keep them when you listen, but when you speak, use today's prices and ways of buying tickets.
 
 ## Prices
 A comma separates decimals. Thousands are usually grouped with a space (12 000 руб.). The older course uses a period for grouping. Here 12.000 руб. means 12,000 rubles and 7,5 руб. means 7 rubles 50 kopecks.
