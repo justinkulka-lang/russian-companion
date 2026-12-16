@@ -58,3 +58,4 @@ dev.russiancompanion.v2.V2RebuildTest
 
 # Codex audit routing (12/16/2026).
 dev.russiancompanion.v2.ui.YearOneScreensTest
+dev.russiancompanion.v2.ui.BinderPaceTest

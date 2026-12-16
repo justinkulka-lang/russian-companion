@@ -26,8 +26,8 @@ class TestPlanTest {
     }
 
     @Test fun safeFinishesLeaveEightWeeksAndDatesRoundTrip() {
-        assertEquals(LocalDate.of(2027, 6, 20).toEpochDay(), latestSafeFinish(BEST_CASE_TEST_DAY))
-        assertEquals(LocalDate.of(2027, 7, 21).toEpochDay(), latestSafeFinish(MAIN_TEST_DAY))
+        assertEquals(LocalDate.of(2027, 7, 4).toEpochDay(), latestSafeFinish(BEST_CASE_TEST_DAY))
+        assertEquals(LocalDate.of(2027, 8, 7).toEpochDay(), latestSafeFinish(MAIN_TEST_DAY))
         assertEquals("08/15/2027", planDay(BEST_CASE_TEST_DAY.toEpochDay()))
         assertEquals(BEST_CASE_TEST_DAY.toEpochDay(), parsePlanDay("08/15/2027"))
         assertNull(parsePlanDay("15/08/2027"))

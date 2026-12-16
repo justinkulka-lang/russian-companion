@@ -24,6 +24,9 @@ class BinderAuditTest {
         assertEquals(1, lookaheadUnit(many, 1, emptyMap()))
         val met = many.filter { it.unit == 1 }.take(20).associate { it.id to WordState(1, 0) }
         assertEquals(2, lookaheadUnit(many, 1, met))
+        val late = (18..30).flatMap { u -> (1..3).map { VocabWord("w$u-$it", u, "w", "x", "") } }
+        assertEquals(20, lookaheadUnit(late, 18, emptyMap()))
+        assertEquals(30, lookaheadUnit(late, 22, emptyMap()))
         val pool = trainerPool(many, WordScope.UP_TO_CURRENT, 1, 1, emptyList(), met)
         assertTrue(pool.any { it.unit == 2 })
         assertTrue(trainerPool(many, WordScope.UNIT, 1, 1, emptyList(), met).all { it.unit == 1 })

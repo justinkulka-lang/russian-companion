@@ -602,3 +602,9 @@ v2/ui/V2MistakeCoach.kt	CAGVSWOPL	The nine binder error code letters, used to va
 v2/ui/V2MistakeCoach.kt	feedback/error-codes.tsv	Asset path for per-objective binder error codes; not shown
 v2/ui/V2Listening.kt	v2-listening-browse-all	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-none	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-custom-add	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-custom-minutes	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-sitting	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-sitting-save	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	v2-plan-undo-minutes	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2TestPlan.kt	$key,$minutes	Stored undo record (preference key and minutes); not shown

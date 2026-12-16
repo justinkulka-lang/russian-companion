@@ -37,7 +37,8 @@ internal val MAIN_TEST_DAY: LocalDate = LocalDate.of(2027, 9, 15)
 /** Study Guide rev 17: the Block 4 test must be passed by Saturday 08/07/2027 (end of week 36) for the main date. */
 internal val BINDER_BLOCK4_DAY: LocalDate = LocalDate.of(2027, 8, 7)
 internal const val PLAN_LAST_LESSON = 20
-internal const val PLAN_BUFFER_WEEKS = 8L
+/** Study Guide rev 17, Phase 5: six weeks of test prep after the Block 4 test. */
+internal const val PLAN_BUFFER_WEEKS = 6L
 internal const val STATED_DAYS_PER_LESSON = 8.4
 internal const val FOCUS_DAYS = 14L
 
@@ -78,8 +79,40 @@ internal fun projectedFinishDay(finished: Map<Int, Long>, today: Long): Long {
     return from + Math.round((PLAN_LAST_LESSON - lastLesson) * daysPerLesson(finished))
 }
 
-/** Latest Lesson 20 finish that still leaves [PLAN_BUFFER_WEEKS] weeks of test practice before the date. */
-internal fun latestSafeFinish(testDay: LocalDate): Long = testDay.minusWeeks(PLAN_BUFFER_WEEKS).toEpochDay()
+/**
+ * Latest Lesson 20 (Block 4) finish for a test date. Codex audit H1: for 09/15/2027 that is the binder's own 08/07/2027;
+ * for the conditional best case it is [PLAN_BUFFER_WEEKS] weeks of prep before the date.
+ */
+internal fun latestSafeFinish(testDay: LocalDate): Long =
+    if (testDay == MAIN_TEST_DAY) BINDER_BLOCK4_DAY.toEpochDay() else testDay.minusWeeks(PLAN_BUFFER_WEEKS).toEpochDay()
+
+/** Study Guide rev 17: week 1 began 11/29/2026; Phases 1-4 end at sittings 80, 180, 291 and 400 after weeks 7, 17, 26, 36. */
+internal val BINDER_WEEK1_DAY: LocalDate = LocalDate.of(2026, 11, 29)
+internal const val BINDER_PACE_SITTING = 180
+private val BINDER_PHASE_ENDS = listOf(0.0 to 0, 7.0 to 80, 17.0 to 180, 26.0 to 291, 36.0 to 400)
+
+/** The sitting the binder schedule expects to be finished by [day], interpolated within each phase. */
+internal fun expectedBinderSitting(day: Long): Int {
+    val weeks = (day - BINDER_WEEK1_DAY.toEpochDay() + 1) / 7.0
+    if (weeks <= 0) return 0
+    val (endWeek, endSitting) = BINDER_PHASE_ENDS.last()
+    if (weeks >= endWeek) return endSitting
+    val i = BINDER_PHASE_ENDS.indexOfFirst { it.first >= weeks }
+    val (w0, s0) = BINDER_PHASE_ENDS[i - 1]
+    val (w1, s1) = BINDER_PHASE_ENDS[i]
+    return (s0 + (s1 - s0) * (weeks - w0) / (w1 - w0)).toInt()
+}
+
+/** One line comparing the last finished binder sitting with the schedule; the paper sheet is the source. */
+internal fun binderSittingLine(sitting: Int, onDay: Long): String {
+    val expected = expectedBinderSitting(onDay)
+    val gap = sitting - expected
+    val where = when {
+        gap >= 0 -> "at or ahead of the binder schedule (about sitting $expected)"
+        else -> "${-gap} sittings behind the binder schedule (about sitting $expected)"
+    }
+    return "Last finished binder sitting: $sitting on ${planDay(onDay)}, $where."
+}
 
 internal fun weeksBetween(from: Long, to: Long): Long = (to - from) / 7
 
@@ -95,7 +128,7 @@ internal class TestPlanStore(context: Context) {
     fun undoLesson(lesson: Int) { prefs.edit().remove(LESSON_PREFIX + lesson).apply() }
     fun addMinutes(day: Long, kind: StudyKind, minutes: Int) {
         val key = MINUTES_PREFIX + day + '.' + kind.ordinal
-        prefs.edit().putInt(key, prefs.getInt(key, 0) + minutes).apply()
+        prefs.edit().putInt(key, prefs.getInt(key, 0) + minutes).putString(KEY_LAST_MINUTES, "$key,$minutes").apply()
     }
     /** Minutes by kind over the seven days ending [today]. */
     fun weekMinutes(today: Long): Map<StudyKind, Int> {
@@ -123,6 +156,30 @@ internal class TestPlanStore(context: Context) {
             append(result.day); append('\n'); append(result.skill.ordinal); append('\n'); append(result.score)
         }).apply()
     }
+    /** The last finished binder sitting from the paper sheet, the day it was entered, and the day 180 was first reached. */
+    var binderSitting: Pair<Int, Long>?
+        get() = prefs.getInt(KEY_SITTING, -1).takeIf { it > 0 }?.let { it to prefs.getLong(KEY_SITTING_DAY, 0L) }
+        set(value) {
+            prefs.edit().apply {
+                if (value == null) remove(KEY_SITTING).remove(KEY_SITTING_DAY)
+                else {
+                    putInt(KEY_SITTING, value.first).putLong(KEY_SITTING_DAY, value.second)
+                    if (value.first >= BINDER_PACE_SITTING && !prefs.contains(KEY_PACE_DAY)) putLong(KEY_PACE_DAY, value.second)
+                    if (value.first < BINDER_PACE_SITTING) remove(KEY_PACE_DAY)
+                }
+            }.apply()
+        }
+    val paceCheckpointDay: Long? get() = prefs.getLong(KEY_PACE_DAY, -1L).takeIf { it >= 0 }
+    /** Codex audit H1: the last minutes entry, so a mistaken tap can be undone. */
+    fun undoLastMinutes(): Boolean {
+        val last = prefs.getString(KEY_LAST_MINUTES, null)?.split(',') ?: return false
+        val key = last.getOrNull(0) ?: return false
+        val minutes = last.getOrNull(1)?.toIntOrNull() ?: return false
+        val left = prefs.getInt(key, 0) - minutes
+        prefs.edit().apply { if (left > 0) putInt(key, left) else remove(key) }.remove(KEY_LAST_MINUTES).apply()
+        return true
+    }
+    val canUndoMinutes: Boolean get() = prefs.contains(KEY_LAST_MINUTES)
     var focus: Pair<TestSkill, Long>?
         get() {
             val skill = prefs.getInt(KEY_FOCUS_SKILL, -1).let { TestSkill.entries.getOrNull(it) } ?: return null
@@ -139,6 +196,10 @@ internal class TestPlanStore(context: Context) {
         const val KEY_INTERIM = "interim"
         const val KEY_FOCUS_SKILL = "focus"
         const val KEY_FOCUS_DAY = "focus.day"
+        const val KEY_SITTING = "binder.sitting"
+        const val KEY_SITTING_DAY = "binder.sitting.day"
+        const val KEY_PACE_DAY = "binder.pace.day"
+        const val KEY_LAST_MINUTES = "minutes.last"
         const val LESSON_PREFIX = "lesson."
         const val MINUTES_PREFIX = "minutes."
         const val RESULT_PREFIX = "result."
@@ -149,8 +210,11 @@ internal class TestPlanStore(context: Context) {
 internal fun testPlanSummary(store: TestPlanStore, today: Long): String {
     val week = store.weekMinutes(today).values.sum()
     val focus = store.focus?.takeIf { today - it.second in 0 until FOCUS_DAYS }
-    val target = if (today <= BEST_CASE_TEST_DAY.toEpochDay()) BEST_CASE_TEST_DAY else MAIN_TEST_DAY
-    return "${weeksBetween(today, target.toEpochDay()).coerceAtLeast(0)} weeks to ${planDay(target.toEpochDay())}. " +
+    // Codex audit H1: count down to the main date; the binder's Block 4 deadline is the date that matters before it.
+    val block4 = BINDER_BLOCK4_DAY.toEpochDay()
+    val lead = if (today <= block4) "${weeksBetween(today, block4)} weeks to Block 4 (${planDay(block4)}). "
+        else "${weeksBetween(today, MAIN_TEST_DAY.toEpochDay()).coerceAtLeast(0)} weeks to ${planDay(MAIN_TEST_DAY.toEpochDay())}. "
+    return lead +
         "This week: ${week / 60} h ${week % 60} min." +
         (focus?.let { " Focus: ${it.first.label} through ${planDay(it.second + FOCUS_DAYS - 1)}." } ?: "")
 }
@@ -170,6 +234,8 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
     var interimText by rememberSaveable { mutableStateOf(store.interimDay?.let(::planDay).orEmpty()) }
     var skill by rememberSaveable { mutableStateOf(TestSkill.LISTENING) }
     var score by rememberSaveable { mutableStateOf("") }
+    var customMinutes by rememberSaveable { mutableStateOf("") }
+    var sittingText by rememberSaveable { mutableStateOf("") }
     V2Scaffold(title = "Test plan", tab = null, onTab = {}, onBack = onBack) {
         Text(
             "Plan B: Penguin Lessons 1 to $PLAN_LAST_LESSON before the rating test. Best case the week of " +
@@ -177,11 +243,32 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
             modifier = Modifier.semantics { testTag = "v2-plan-heading" },
         )
         Text(
-            "Your binder's dates: the Block 4 test passed by ${planDay(BINDER_BLOCK4_DAY.toEpochDay())}. At binder sitting 180, " +
-                "check your pace (11.3 plan-hours a week or more keeps ${planDay(MAIN_TEST_DAY.toEpochDay())}), then book the " +
-                "OPIc as the A1 checkpoint and enter its rating here.",
+            "Your binder's dates: Block 4 passed by ${planDay(BINDER_BLOCK4_DAY.toEpochDay())} keeps " +
+                "${planDay(MAIN_TEST_DAY.toEpochDay())}. Take the OPIc, the A1 checkpoint, within two weeks of binder sitting 180, " +
+                "and enter its rating here. ${planDay(BEST_CASE_TEST_DAY.toEpochDay())} is a best case only if you are ahead.",
             modifier = Modifier.semantics { testTag = "v2-plan-binder-dates" },
         )
+
+        Text("Binder sittings", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        val sitting = remember(version) { store.binderSitting }
+        V2Status(sitting?.let { binderSittingLine(it.first, it.second) }
+            ?: "Enter the number of the last sitting you finished on your paper sheets. This is the app's only pace check.",
+            )
+        store.paceCheckpointDay?.let { day ->
+            V2Status("You reached sitting $BINDER_PACE_SITTING on ${planDay(day)}: take the OPIc by ${planDay(day + 14)}.")
+        }
+        OutlinedTextField(
+            value = sittingText,
+            onValueChange = { sittingText = it.filter(Char::isDigit).take(3) },
+            label = { Text("Last finished sitting") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-plan-sitting" },
+        )
+        V2SecondaryButton("Save the sitting", {
+            sittingText.toIntOrNull()?.takeIf { it in 1..722 }?.let { store.binderSitting = it to today }
+            sittingText = ""
+            changed()
+        }, enabled = sittingText.toIntOrNull()?.let { it in 1..722 } == true, tag = "v2-plan-sitting-save")
 
         Text("Minutes this week", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         val total = week.values.sum()
@@ -201,6 +288,22 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
                 }, modifier = Modifier.semantics { testTag = "v2-plan-add-$m" }) { Text("+$m min") }
             }
         }
+        OutlinedTextField(
+            value = customMinutes,
+            onValueChange = { customMinutes = it.filter(Char::isDigit).take(3) },
+            label = { Text("Other amount (minutes)") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-plan-custom-minutes" },
+        )
+        V2SecondaryButton("Add these minutes", {
+            customMinutes.toIntOrNull()?.takeIf { it in 1..600 }?.let { store.addMinutes(today, kind, it) }
+            customMinutes = ""
+            changed()
+        }, enabled = customMinutes.toIntOrNull()?.let { it in 1..600 } == true, tag = "v2-plan-custom-add")
+        if (remember(version) { store.canUndoMinutes }) V2SecondaryButton("Undo the last minutes", {
+            store.undoLastMinutes()
+            changed()
+        }, tag = "v2-plan-undo-minutes")
 
         Text("Penguin lessons and the forecast", style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 12.dp).semantics { heading() })
@@ -227,9 +330,14 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
         val septemberSafe = latestSafeFinish(MAIN_TEST_DAY)
         Text(
             when {
-                projected <= augustSafe -> "On track for August, with at least $PLAN_BUFFER_WEEKS weeks of test practice."
-                projected <= septemberSafe -> "On track for September. For August, Lesson $PLAN_LAST_LESSON must be done by ${planDay(augustSafe)}."
-                else -> "Behind both dates. Cut double reviews and extra rereading first; keep listening, speaking and words."
+                projected <= augustSafe -> "At this pace Lesson $PLAN_LAST_LESSON is done before ${planDay(augustSafe)}, which leaves " +
+                    "$PLAN_BUFFER_WEEKS weeks of prep for the ${planDay(BEST_CASE_TEST_DAY.toEpochDay())} best case. Your paper " +
+                    "Block 4 result decides."
+                projected <= septemberSafe -> "At this pace Lesson $PLAN_LAST_LESSON is done by the binder's " +
+                    "${planDay(BINDER_BLOCK4_DAY.toEpochDay())}, which keeps ${planDay(MAIN_TEST_DAY.toEpochDay())}. Your paper " +
+                    "Block 4 result decides."
+                else -> "At this pace Lesson $PLAN_LAST_LESSON is done after ${planDay(BINDER_BLOCK4_DAY.toEpochDay())}. Cut double " +
+                    "reviews and extra rereading first; keep listening, speaking and words."
             },
         )
 
@@ -273,7 +381,7 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
             Text("${s.label}: " + (latest?.let { it.score + " (" + planDay(it.day) + ")" } ?: "untested"))
         }
         if (results.isNotEmpty()) {
-            Text("Which skill was weakest? The plan moves about an hour a week to it for two weeks, then you check it again on new material.")
+            Text("Which skill was weakest? For two weeks Today suggests that skill first. Set aside three 20-minute sessions a week for it yourself, then retry it on material you have not seen.")
             TestSkill.entries.filter { s -> results.any { it.skill == s } }.forEach { s ->
                 V2SecondaryButton("Focus on ${s.label}", {
                     store.focus = s to today

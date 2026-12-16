@@ -121,6 +121,7 @@ internal const val WORD_LOOKAHEAD_FRESH = 24
 internal const val WORD_PACE_LAST_UNIT = 20
 internal const val WORD_SECONDS_PER_CARD = 8
 internal const val WORD_SESSION_LIMIT = 30
+internal const val WORD_NEW_PER_SITTING = 10
 
 internal val WORD_INTERVAL_DAYS = intArrayOf(0, 1, 3, 7, 16, 35, 90)
 internal const val WORD_TOP_BOX = 6
@@ -224,7 +225,7 @@ internal fun remainingWordSlots(today: Long, metToday: Int, limit: Int): Long {
 }
 
 internal fun newWordsThisSitting(counts: WordCounts, remaining: Int): Int =
-    minOf(remaining, 10, counts.fresh, (WORD_SESSION_LIMIT - counts.due).coerceAtLeast(0))
+    minOf(remaining, WORD_NEW_PER_SITTING, counts.fresh, (WORD_SESSION_LIMIT - counts.due).coerceAtLeast(0))
 
 internal enum class WordCardKind { MEET, MEANING, LISTEN, SPELL }
 
@@ -288,7 +289,8 @@ internal fun trainerPool(
 
 /** The last unit the default pool reads to: the current unit, or later ones until enough new words are ready. */
 internal fun lookaheadUnit(words: List<VocabWord>, current: Int, states: Map<String, WordState>): Int {
-    val lastUnit = words.maxOfOrNull { it.unit } ?: current
+    // Codex audit H2: automatic preview stops at Unit 20 before the test; later units stay open by choice (All 30 units).
+    val lastUnit = minOf(words.maxOfOrNull { it.unit } ?: current, maxOf(current, WORD_PACE_LAST_UNIT))
     var reach = current
     while (reach < lastUnit && words.count { it.unit <= reach && it.id !in states } < WORD_LOOKAHEAD_FRESH) reach++
     return reach
@@ -456,13 +458,14 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             modifier = Modifier.semantics { testTag = "v2-words-heading" },
         )
         Spacer(Modifier.height(8.dp))
+        val reach = remember(words, states, currentUnit) { lookaheadUnit(words, currentUnit, states) }
         WordScope.entries.forEach { option ->
             val label = when (option) {
                 WordScope.UNIT -> "Unit $focusUnit words only"
-                WordScope.UP_TO_CURRENT -> "Units 1 to $currentUnit"
+                WordScope.UP_TO_CURRENT -> if (reach > currentUnit) "Units 1 to $currentUnit, previewing to $reach" else "Units 1 to $currentUnit"
                 WordScope.ALL -> "All 30 units"
             }
-            val count = wordsInScope(words, option, focusUnit, currentUnit).size
+            val count = wordsInScope(words, option, focusUnit, if (option == WordScope.UP_TO_CURRENT) reach else currentUnit).size
             if (option == scope) V2PrimaryButton("$label ($count words)", {}, tag = "v2-words-scope-selected")
             else V2SecondaryButton("$label ($count words)", { scope = option })
         }
@@ -479,6 +482,16 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             "New words today: $metToday of $dailyLimit." + if (counts.due > 0) " Due words take about $dueMinutes min." else "",
             modifier = Modifier.semantics { testTag = "v2-words-daily" },
         )
+        if (dailyLimit > WORD_NEW_PER_SITTING) {
+            Text("One sitting brings at most $WORD_NEW_PER_SITTING new words, so a limit of $dailyLimit needs a second, short " +
+                "sitting later in the day. Clear due words first each time.")
+        }
+        val nextGate = (currentUnit + 1).coerceAtMost(WORD_PACE_LAST_UNIT)
+        val gateLeft = remember(words, states, nextGate) { words.count { it.unit <= nextGate && it.id !in states } }
+        if (currentUnit < WORD_PACE_LAST_UNIT && gateLeft > 0) {
+            V2Status("Before your Unit $nextGate gate: $gateLeft words through Unit $nextGate are still new.",
+                )
+        }
         val notYetMet = remember(words, states) { wordsNotYetMet(words, states) }
         if (notYetMet > 0) {
             val target = WORD_PACE_DAY.toEpochDay()
