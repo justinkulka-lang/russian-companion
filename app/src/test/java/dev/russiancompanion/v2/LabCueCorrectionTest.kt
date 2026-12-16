@@ -29,8 +29,8 @@ class LabCueCorrectionTest {
     @get:Rule val compose=createComposeRule()
     private val stores=mutableListOf<LocalStore>()
     @After fun close() { stores.forEach { it.close() } }
-    @Test fun readingShowsTheGovernedStressCue() = checkCue(4,"reading","Reading Lab")
-    @Test fun vocabularyShowsTheGovernedWordCue() = checkCue(3,"vocabulary","Vocabulary and forms")
+    @Test fun readingShowsTheGovernedStressCue() = checkCue(4,"reading","Stress and decoding")
+    @Test fun vocabularyShowsTheGovernedWordCue() = checkCue(3,"vocabulary","Course questions: words and forms")
     @Test fun grammarShowsTheCompleteSentenceCue() = checkCue(28,"grammar","Grammar Lab")
     @Test fun unsupportedCompletionIsVisibleAsHistoryWithoutCurrentCredit() {
         val p=V2PackLoader.parse(File(if(File("app").isDirectory) "." else "..","app/src/main/assets/content/v2-curriculum.json").readText())

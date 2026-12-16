@@ -37,5 +37,5 @@ Particles add feeling more than meaning: ну (well, come on), же (after all, 
 ?? You are right. (вы) || Вы пра'вы.
 ?? having read the letter || прочита'в письмо'
 ?? The shop is closed. || Магази'н закры'т.
-?? Someone called. || Кто'-то звони'л.
+?? Someone came by. || Кто'-то заходи'л.
 ?? What is your name? (вы) || Как вас зову'т?

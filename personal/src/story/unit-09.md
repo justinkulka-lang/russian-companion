@@ -6,7 +6,7 @@ At the cheese stall Max has to deal with numbers. After a number, the noun chang
 > — Пятьсо'т рубле'й килогра'мм. || Five hundred roubles a kilo.
 > — Да'йте, пожа'луйста, полкило'. И три я'блока. || Half a kilo, please. And three apples.
 > — Вот, пожа'луйста. Две'сти се'мьдесят рубле'й. || Here you are. Two hundred and seventy roubles.
-> — У меня' то'лько ты'сяча. || I only have a thousand.
+> — У меня' то'лько ты'сяча. || I only have a thousand. (у меня' is a set phrase for now; Unit 10 teaches у + genitive.)
 > — Ничего'. Вот сда'ча: семьсо'т три'дцать. || That's fine. Here's your change: seven hundred and thirty.
 
 ## What to notice

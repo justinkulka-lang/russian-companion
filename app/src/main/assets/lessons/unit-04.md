@@ -6,7 +6,7 @@ This lesson covers the personal pronouns, the two ways Russian verbs change in t
 
 The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: they change their ending for я, вы, он, она.
 
-> — Макс, вы рабо́таете в Яросла́вле? || Max, do you work in Yaroslavl?
+> — Макс, вы рабо́таете в Яросла́вле? || Max, do you work in Yaroslavl? (в Яросла́вле is a set phrase for now; Unit 5 teaches this ending.)
 > — Да, я рабо́таю здесь. Я инжене́р. || Yes, I work here. I'm an engineer.
 > — Вы говори́те по-ру́сски! || You speak Russian!
 > — Я понима́ю, но говорю́ ещё пло́хо. || I understand, but I still speak badly.
@@ -130,7 +130,7 @@ It is also the form after "this is": Э́то **кни́га**. In later lessons
 
 ## Build it
 
-?? I work in Yaroslavl. || Я рабо́таю в Яросла́вле.
+?? I work in Yaroslavl (в Яросла́вле, as in the story). || Я рабо́таю в Яросла́вле.
 ?? Do you (вы) speak Russian? || Вы говори́те по-ру́сски?
 ?? He understands. || Он понима́ет.
 ?? They speak English. || Они́ говоря́т по-англи́йски.

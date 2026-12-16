@@ -4,7 +4,7 @@ The Russian alphabet has 33 letters. These groups help you learn which shapes ha
 
 ## Story: Max reads his first signs
 
-Max has just arrived in Russia. Before you learn the letters, read what he sees. Every sign uses letters from this lesson. Sound each one out, then check the English.
+Max has just arrived in Russia. Here is what he sees. You aren't expected to read these yet: listen once, point to any letters you already know, and come back to these signs after the letter pages.
 
 > МЕТРО́ || metro
 > КА́ССА || ticket office
@@ -99,6 +99,24 @@ Neither sign normally starts a word. Their uppercase forms are used in all-capit
 Most words have one main stress. Short function words often join a neighboring word without a stress of their own. Learning materials mark stress with an accent: кни́га. Ordinary Russian text usually leaves it out.
 
 Unstressed **о** sounds different from stressed **о**. In молоко́ (milk) the first vowel is weaker and the second is closer to "a": roughly [məlakó].
+
+## The binder's decoding code
+Your binder gives every letter one Latin code. Every alphabet drill and the Alphabet check use it. It is a code, not a spelling or a sound: жена is written zhyena. Watch е (ye), э (e), и (i), й (j) and ы (y).
+
+| Letters | Code |
+| --- | --- |
+| а б в г д | a b v g d |
+| е ё ж з и | ye yo zh z i |
+| й к л м н | j k l m n |
+| о п р с т | o p r s t |
+| у ф х ц ч | u f kh ts ch |
+| ш щ ъ ы ь | sh shch " y ' |
+| э ю я | e yu ya |
+
+?? дом || dom
+?? жена || zhyena
+?? чай || chaj
+?? мы || my
 
 ## 8. Reading practice
 

@@ -252,6 +252,79 @@ class AndroidPracticeAudioTest {
         assertNull(sha256File(empty))
     }
 
+    @Test
+    fun anInterruptionCannotEraseAnActualTrackedStartWhileMainThreadIsBusy() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        writeModelCache(context, MODEL_REF)
+        val factory = RecordingPlayerFactory()
+        val main = ArrayDeque<() -> Unit>()
+        val audio = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() },
+            dispatchResult = { main.addLast(it) })
+        val events = mutableListOf<String>()
+        audio.playModelTracked(MODEL_REF, { events += "started" }) { events += "finished $it" }
+        assertTrue(factory.created.single().started)
+        audio.stopPlayback()
+        while (main.isNotEmpty()) main.removeFirst()()
+        assertEquals(listOf("started", "finished false"), events)
+    }
+
+    @Test
+    fun aSlowRangeAwaitsSeekAndStoppingInvalidatesThePendingStart() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        writeModelCache(context, MODEL_REF)
+        val factory = RecordingPlayerFactory().apply { deferPreparation = true }
+        val audio = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() },
+            schedulePlaybackTick = {})
+        audio.playModelRange(MODEL_REF, 0.75f, 2_000, 5_000) {}
+        val player = factory.created.single()
+        player.delaySeek = true
+        player.preparedCallback!!.invoke()
+        assertFalse(player.started)
+        assertEquals(1.0f, player.appliedSpeed)
+        val stale = player.pendingSeek!!
+        audio.stopPlayback()
+        stale()
+        assertFalse(player.started)
+        audio.playModelRange(MODEL_REF, 0.75f, 2_000, 5_000) {}
+        factory.created.last().apply {
+            delaySeek = true
+            preparedCallback!!.invoke()
+            assertFalse(started)
+            pendingSeek!!.invoke()
+            assertTrue(started)
+            assertEquals(0.75f, appliedSpeed)
+        }
+        audio.stopPlayback()
+    }
+
+    @Test
+    fun aRangeStartsAtItsStartReportsItsPositionAndEndsAtItsEnd() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        writeModelCache(context, MODEL_REF)
+        val factory = RecordingPlayerFactory()
+        val ticks = ArrayDeque<() -> Unit>()
+        val audio = AndroidPracticeAudio(context, playerFactory = factory, dispatchPlayback = { it() }, dispatchResult = { it() },
+            schedulePlaybackTick = { ticks.addLast(it) })
+        var finished: Boolean? = null
+        audio.playModelRange(MODEL_REF, 1.0f, 2_000, 5_000) { finished = it }
+        val player = factory.created.single()
+        assertTrue(player.started)
+        assertEquals(2_000, player.seekedTo)
+        player.positionMs = 3_000
+        ticks.removeFirst()()
+        assertEquals(3_000, audio.playbackPositionMs())
+        assertNull(finished)
+        player.positionMs = 5_050
+        ticks.removeFirst()()
+        assertEquals(true, finished)
+        assertFalse(player.started)
+        assertTrue(ticks.isEmpty())
+        // A plain play neither seeks nor watches the position.
+        audio.playModel(MODEL_REF) {}
+        assertEquals(-1, factory.created.last().seekedTo)
+        assertTrue(ticks.isEmpty())
+    }
+
     private fun preparedAudio(context: Context, factory: RecordingPlayerFactory): AndroidPracticeAudio {
         writeModelCache(context, MODEL_REF)
         writeRecording(context, RECORDING_REF)
@@ -313,6 +386,7 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
         check(!released)
         path = null
         started = false
+        seekedTo = -1
         appliedSpeed = 1.0f
         completionCallback = null
         errorCallback = null
@@ -339,6 +413,19 @@ internal class FakePlaybackPlayer : PlaybackPlayer {
     override fun setSpeed(speed: Float) {
         appliedSpeed = speed
     }
+
+    var seekedTo: Int = -1
+    var positionMs: Int = 0
+
+    var pendingSeek: (() -> Unit)? = null
+    var delaySeek = false
+    override fun seekTo(positionMs: Int, onSeeked: () -> Unit) {
+        seekedTo = positionMs
+        this.positionMs = positionMs
+        if (delaySeek) pendingSeek = onSeeked else onSeeked()
+    }
+
+    override fun currentPositionMs(): Int = positionMs
 
     override fun start() {
         starts++

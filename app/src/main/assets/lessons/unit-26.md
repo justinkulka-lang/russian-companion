@@ -8,14 +8,14 @@ Max writes to his parents in America, then asks Anna to check it. Listen to word
 
 > — А́нна, ты мо́жешь прове́рить моё письмо́? Мо́жет быть, там есть каки́е-нибудь оши́бки? || Anna, can you check my letter? Could there be any mistakes in it?
 > — Дава́й. «Дороги́е ма́ма и па́па!» Хорошо́. || Go ahead. "Dear Mom and Dad!" Good.
-> — Тут кто́-то звони́л тебе́, пока́ тебя́ не́ было. || By the way, someone called you while you were out.
+> — Тут кто́-то заходи́л к тебе́, пока́ тебя́ не́ было. || By the way, someone came by to see you while you were out.
 > — Кто? || Who?
-> — Не зна́ю. Како́й-то мужчи́на. Он сказа́л, что позвони́т ещё. || I don't know. Some man. He said he would call again.
-> — Наве́рное, э́то с рабо́ты. Е́сли кто́-нибудь позвони́т, скажи́, что я ско́ро бу́ду. || It's probably someone from work. If anyone calls, say I'll be back soon.
+> — Не зна́ю. Како́й-то мужчи́на. Он сказа́л, что зайдёт ещё. || I don't know. Some man. He said he would come by again.
+> — Наве́рное, э́то с рабо́ты. Е́сли кто́-нибудь придёт, скажи́, что я ско́ро бу́ду. || It's probably someone from work. If anyone comes, say I'll be back soon.
 
 ## What to notice
 
--то means a specific "some" that the speaker can't name: кто́-то звони́л (someone did call), како́й-то мужчи́на. -нибудь means "any at all", for questions, requests and the future: каки́е-нибудь оши́бки, е́сли кто́-нибудь позвони́т. In a neutral sentence new information goes last: Звони́л кто́-то shifts the focus onto who.
+-то means a specific "some" that the speaker can't name: кто́-то заходи́л (someone did come by), како́й-то мужчи́на. -нибудь means "any at all", for questions, requests and the future: каки́е-нибудь оши́бки, е́сли кто́-нибудь придёт. In a neutral sentence new information goes last: Заходи́л кто́-то shifts the focus onto who.
 
 ## 1. Word order: new information goes last
 
@@ -40,8 +40,8 @@ In speech, the stressed word can also be highlighted by intonation wherever it s
 | когда́-то — once, at some time | когда́-нибудь — ever, some day |
 | како́й-то — some (sort of) | како́й-нибудь — any (sort of) |
 
-- Кто́-то звони́л. Someone called. (a real person; I don't know who)
-- Кто́-нибудь звони́л? Did anyone call? (I don't know if anyone did)
+- Кто́-то заходи́л. Someone came by. (a real person; I don't know who)
+- Кто́-нибудь заходи́л? Did anyone come by? (I don't know if anyone did)
 - Купи́ что́-нибудь. Buy something (anything).
 - Он что́-то купи́л. He bought something (a specific thing).
 
@@ -92,8 +92,8 @@ An exclamation mark after the greeting is common. Begin the next sentence with a
 
 ## Build it
 
-?? Someone called. || Кто́-то звони́л.
-?? Did anyone call? || Кто́-нибудь звони́л?
+?? Someone came by. || Кто́-то заходи́л.
+?? Did anyone come by? || Кто́-нибудь заходи́л?
 ?? Buy something! (ты) || Купи́ что́-нибудь!
 ?? He said something. || Он что́-то сказа́л.
 ?? somewhere (specific) || где́-то
@@ -110,8 +110,8 @@ An exclamation mark after the greeting is common. Begin the next sentence with a
 
 | Question | Answer |
 | --- | --- |
-| "Someone called." | Кто́-то звони́л. |
-| "Did anyone call?" | Кто́-нибудь звони́л? |
+| "Someone came by." | Кто́-то заходи́л. |
+| "Did anyone come by?" | Кто́-нибудь заходи́л? |
 | "Buy something." | Купи́ что́-нибудь. |
 | Who bought the car? (Ivan, as new information) | Маши́ну купи́л Ива́н. |
 | Abbreviation for "street" | ул. |

@@ -50,6 +50,7 @@ import dev.russiancompanion.v2.curriculum.unitAssignmentChecklist
 import dev.russiancompanion.v2.curriculum.unitTargetLabel
 import dev.russiancompanion.v2.curriculum.dueSpacedReviews
 import dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers
+import dev.russiancompanion.v2.curriculum.V2Objective
 import dev.russiancompanion.v2.curriculum.V2UnitState
 import dev.russiancompanion.v2.curriculum.advancementDecision
 import dev.russiancompanion.v2.curriculum.advancementRuleSummary
@@ -158,8 +159,8 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
     val title = when (page) {
         0 -> "Welcome"
         1 -> "Study system"
-        2 -> "Starting point"
-        3 -> "Daily commitment"
+        2 -> "Your background"
+        3 -> "Daily goal"
         else -> "Ready"
     }
     V2Scaffold(
@@ -197,7 +198,7 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
                 CompanionToggle("I have a tutor now", tutor) { tutor = it }
             }
             2 -> {
-                Text("New to Cyrillic is the recommended start. These choices adjust guidance; you will still begin at Unit 1.")
+                Text("Your background adjusts the guidance only. It does not choose your unit: that comes after setup.")
                 StartingChoice(V2StartingPoint.NEW_TO_CYRILLIC, start) { start = it }
                 StartingChoice(V2StartingPoint.CAN_READ_CYRILLIC, start) { start = it }
                 StartingChoice(V2StartingPoint.RESUME_FROM_BOOK, start) { start = it }
@@ -214,6 +215,11 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
             else -> {
                 Text("Unit 1 — Learning to read Russian", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 Text("You will learn printed letter identities, avoid Latin look-alike traps, and do Lesson 1 in your book.")
+                Text(
+                    "Already past Unit 1? Set your unit afterwards in Settings, or take the placement test in Practice. " +
+                        "Units never lock.",
+                    modifier = Modifier.semantics { testTag = "v2-onboarding-unit-later" },
+                )
             }
         }
         if (saveFailed) V2Status("The setup was not saved. Stay here and try again.")
@@ -263,26 +269,39 @@ internal fun V2TodayScreen(
     onContinue: (V2ContinueTarget) -> Unit,
     onSavedWork: () -> Unit,
     onSetUnitTarget: (Int, Long?) -> Unit = { _, _ -> },
-    onStudy: (StudyStepKind) -> Unit = { if (it == StudyStepKind.UNIT_WORK) onContinue(target) },
+    onStudy: (StudyStep) -> Unit = { if (it.kind == StudyStepKind.UNIT_WORK) onContinue(target) },
+    onTestPlan: () -> Unit = {},
+    onWeek: () -> Unit = {},
+    onListening: () -> Unit = {},
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val minute = rememberReviewMinute()
     val context = androidx.compose.ui.platform.LocalContext.current
     val inputs = rememberGoverned(pack, learner, label = "today-study", refreshKey = minute to target) {
         val reached = dev.russiancompanion.v2.curriculum.practiceUnitNumbers(pack, learner).toSet()
-        val words = wordsInScope(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber, learner.currentUnitNumber)
-        val counts = wordCounts(words, WordProgressStore(context).all(), java.time.LocalDate.now().toEpochDay())
+        val day = java.time.LocalDate.now().toEpochDay()
+        val wordPlan = WordPlanStore(context)
+        val states = WordProgressStore(context).all()
+        val words = trainerPool(VocabBank.get(context), WordScope.UP_TO_CURRENT, learner.currentUnitNumber,
+            learner.currentUnitNumber, wordPlan.priority(), states)
+        val counts = wordCounts(words, states, day)
+        val remaining = newWordsLeftToday(wordPlan.dailyNewLimit, wordPlan.newMetToday(day))
         StudyInputs(
             unitNumber = learner.currentUnitNumber,
             lessonRead = learner.currentUnitNumber in LessonReadStore(context).read(),
             hasLesson = learner.currentUnitNumber in 1..30,
             dueReviews = dueSpacedReviews(pack, learner.spacedReviews, reached, minute * 60_000).size,
             wordsDue = counts.due,
-            wordsNew = counts.fresh,
+            wordsNew = newWordsThisSitting(counts, remaining),
             unitWorkTitle = target.title.takeUnless { target.unavailable },
             unitWorkReason = target.reason,
             openMistakeTopics = mistakeLog(pack, learner).count { !it.fixedSince },
-        )
+        ).let { base ->
+            val skillInputs = readSkillInputs(context, learner.currentUnitNumber, java.time.LocalDate.now().toEpochDay())
+            val steps = skillSteps(skillInputs)
+            base.copy(skills = steps, skillFocus = skillInputs.focus != null && steps.isNotEmpty() &&
+                (steps.first().skill == skillInputs.focus || (skillInputs.focus == TestSkill.WRITING && steps.first().skill == TestSkill.READING)))
+        }
     }
     val plan = remember(inputs) { inputs?.let(::studyPlan) }
     val checklist = rememberGoverned(pack, learner, label = "today-checklist", refreshKey = minute) {
@@ -295,7 +314,7 @@ internal fun V2TodayScreen(
     val governed = rememberGoverned(pack, learner, label = "today") {
         val current = unit
         Triple(
-            current?.let { currentObjective(pack, it, learner) },
+            current?.let { currentObjective(pack, it, learner) }?.let { it.copy(title = OBJECTIVE_LABELS[it.id] ?: it.title) },
             current?.let { todaysSession(pack, it, learner) },
             current?.let { recordedSessionCount(pack, it, learner) } ?: 0,
         )
@@ -320,13 +339,25 @@ internal fun V2TodayScreen(
         tab = V2Tab.TODAY,
         onTab = onTab,
         footer = {
-            androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
-                V2PrimaryButton(
-                    text = if (target.unavailable) "Unavailable" else "Continue unit work",
-                    onClick = { onContinue(target) },
-                    enabled = !target.unavailable,
-                    tag = "v2-continue",
-                )
+            // Screens sheet: the first plan step stays pinned beside unit work while the rest of Today scrolls.
+            androidx.compose.foundation.layout.Row(
+                Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+            ) {
+                val pinned = plan?.firstOrNull()?.takeIf { it.kind != StudyStepKind.UNIT_WORK }
+                if (pinned != null) {
+                    androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+                        V2PrimaryButton("Next: ${pinned.title}", { onStudy(pinned) }, tag = "v2-today-pinned")
+                    }
+                }
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+                    V2SecondaryButton(
+                        text = if (target.unavailable) "Unavailable" else "Browse unit work",
+                        onClick = { onContinue(target) },
+                        enabled = !target.unavailable,
+                        tag = "v2-continue",
+                    )
+                }
             }
         },
     ) {
@@ -342,7 +373,9 @@ internal fun V2TodayScreen(
             Text(target.reason)
             Spacer(Modifier.height(12.dp))
         }
-        if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan, onStudy)
+        // Skill practice that is not the current focus sits below today's session, so the session stays on the first screen.
+        val laterSkills = inputs?.laterSkillSteps(plan.orEmpty()).orEmpty()
+        if (plan == null) Text("Preparing your study plan") else V2StudyPlanList(plan.filterNot { it in laterSkills }, onStudy)
         Spacer(Modifier.height(12.dp))
         if (today != null) {
             Text("Today’s session", style = MaterialTheme.typography.titleMedium)
@@ -365,6 +398,14 @@ internal fun V2TodayScreen(
                 }
             }
         }
+        // Skill practice, the test plan, the week view and the listening shortcut sit below today's session.
+        Spacer(Modifier.height(12.dp))
+        V2SkillStepList(laterSkills, onStudy)
+        val testPlan = remember(minute) { testPlanSummary(TestPlanStore(context), java.time.LocalDate.now().toEpochDay()) }
+        V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
+        V2Card("This week", "Your hours, the binder lesson, the reader, your tutor and app practice in one place.", null, onWeek,
+            tag = "v2-open-week")
+        if (learner.currentUnitNumber > ALPHABET_LAST_UNIT) V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-today-listening")
         // The count tiles sit below the plan so the plan and today's session stay at the top of a phone screen.
         if (inputs != null) {
             Spacer(Modifier.height(12.dp))
@@ -418,6 +459,16 @@ internal fun V2CourseScreen(
             )
         }
         items(pack.units, key = { it.id }) { unit ->
+            if (unit.number == 1 || unit.number == WORD_PACE_LAST_UNIT + 1) {
+                Text(
+                    if (unit.number == 1) "Before the rating test: Units 1 to $WORD_PACE_LAST_UNIT"
+                    else "After the rating test: Units ${WORD_PACE_LAST_UNIT + 1} to 30",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(vertical = 8.dp).semantics {
+                        heading(); testTag = if (unit.number == 1) "v2-course-target" else "v2-course-post-test"
+                    },
+                )
+            }
             val state = unitState(pack, unit, learner)
             val status = when (state) {
                 V2UnitState.CURRENT -> "Current"
@@ -470,6 +521,17 @@ internal fun V2UnitScreen(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-unit-heading" },
         )
+        // Screens sheet: the unit page leads with where it sits in the binder.
+        Text(
+            if (unit.number <= WORD_PACE_LAST_UNIT) {
+                "Binder Lesson ${unit.penguinLesson}: planned from ${planDay(binderUnitDay(unit.number - 1))} to " +
+                    "${planDay(binderUnitDay(unit.number))}, before the rating test."
+            } else {
+                "Binder Lesson ${unit.penguinLesson}: after the rating test. Lessons 21 to 30 are post-test study."
+            },
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { testTag = "v2-unit-binder-position" },
+        )
         Text(
             when (state) {
                 V2UnitState.NOT_YET_INSTALLED -> "Not yet installed"
@@ -511,6 +573,9 @@ internal fun V2UnitScreen(
             )
         }
         V2SecondaryButton("I completed the book work for this unit", { onAttestBook(unit.number) })
+        Text("App progress", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading(); testTag = "v2-unit-app-progress" })
+        V2Status("App credit only. Your binder sheet's gate is recorded on paper.")
         unit.advancement?.let { rule ->
             Text(
                 advancementRuleSummary(rule),
@@ -526,7 +591,7 @@ internal fun V2UnitScreen(
         } else {
             V2Status(
                 if (decision.allowed) {
-                    "Everything for this unit is done."
+                    "App unit complete. Your paper sheet's gate (80% first try, clean copy, mistakes logged) is separate."
                 } else {
                     "Remaining: ${decision.remaining.joinToString("; ")}"
                 },
@@ -693,8 +758,9 @@ internal fun V2SessionScreen(
                     "Answer each required item before this step is recorded."
                 })
             }
-        step.exampleIds.forEach { exampleId ->
-            val example = pack.example(exampleId) ?: return@forEach
+        // Screens sheet: one example, then the attempt; the step's other examples follow the questions.
+        val showExample: @Composable (String) -> Unit = showExample@{ exampleId ->
+            val example = pack.example(exampleId) ?: return@showExample
             V2LearnerText(
                 example.display,
                 style = MaterialTheme.typography.bodyLarge,
@@ -712,6 +778,8 @@ internal fun V2SessionScreen(
                 V2WordListen(reference, step.id, example.id, example.display, activeListenWord) { activeListenWord = it }
             }
         }
+        val laterExamples = if (visibleItemIds.isEmpty()) emptyList() else step.exampleIds.drop(1)
+        (step.exampleIds - laterExamples.toSet()).forEach { showExample(it) }
         step.unavailableReason?.let { V2Status("Unavailable: $it") }
         step.bookDirection?.let { Text("Book work: $it") }
         step.companionDirection?.let { Text("Companion: $it") }
@@ -780,6 +848,12 @@ internal fun V2SessionScreen(
                 }
             }
         }
+        if (laterExamples.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Text("More examples", style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { heading(); testTag = "v2-more-examples" })
+            laterExamples.forEach { showExample(it) }
+        }
         Spacer(Modifier.height(12.dp))
         val note = noteDrafts[step.id].orEmpty()
         // Owner feedback 12/12/2026 ("too much crammed into every page"): bookmark, note and tutor tools sit behind one
@@ -838,6 +912,11 @@ internal fun V2PracticeScreen(
     onWords: () -> Unit = {},
     onPlacement: () -> Unit = {},
     onMockTest: () -> Unit = {},
+    onListening: () -> Unit = {},
+    onSpeaking: () -> Unit = {},
+    onReading: () -> Unit = {},
+    onExam: () -> Unit = {},
+    onAlphabetCheck: () -> Unit = {},
 ) {
     val minute = rememberReviewMinute()
     val audio = LocalLessonAudio.current?.clips
@@ -851,6 +930,7 @@ internal fun V2PracticeScreen(
     val recommended = choices?.second
     val alphabetDetail = "Letter board, print pairs, and confusable forms."
     V2Scaffold(title = "Practice", tab = V2Tab.PRACTICE, onTab = onTab) {
+        PracticeGroupHeading("Today", "v2-practice-group-today")
         Text(
             recommended?.detail ?: alphabetDetail,
             modifier = Modifier.semantics { testTag = "v2-practice-heading" },
@@ -858,18 +938,31 @@ internal fun V2PracticeScreen(
         V2PrimaryButton(recommended?.title ?: "Alphabet Lab", {
             if (recommended == null) onAlphabet() else onLab(recommended.id)
         }, tag = "v2-practice-recommended")
+        PracticeGroupHeading("By skill", "v2-practice-group-skill")
+        if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
         V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
             null, onWords, tag = "v2-open-words")
-        V2Card("Practice test: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
+        V2Card("Listening: FAST conversations", "Hear a short conversation once at normal speed, answer, fill a gap, then read along.",
+            null, onListening, tag = "v2-open-listening")
+        V2Card("Speaking turns", "Answer aloud in $SPEAKING_SECONDS seconds, change a detail, ask a question back. Build a tutor brief.",
+            null, onSpeaking, tag = "v2-open-speaking")
+        V2Card("Reading and writing", "A short text for each of Units 1 to 20, three questions, then a few sentences of your own.",
+            null, onReading, tag = "v2-open-reading")
+        PracticeGroupHeading("Tests", "v2-practice-group-tests")
+        V2Card("Alphabet check: no chart", "The 33 letters and 20 words in the binder's decoding code, without the chart. Forms A to C or mixed practice.",
+            null, onAlphabetCheck, tag = "v2-open-alphabet-check")
+        V2Card("Short skills check: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
             null, onMockTest, tag = "v2-open-mock-test")
         V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
-        if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
+        V2Card("55-minute rehearsal: timed", "Five timed parts like a rating test: listening, reading, grammar and words, writing, speaking.",
+            null, onExam, tag = "v2-open-exam")
         V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
         val offers = choices?.first
         if (offers == null) {
             V2Status("Preparing practice")
             return@V2Scaffold
         }
+        PracticeGroupHeading("Course labs", "v2-practice-group-labs")
         offers.filterNot { it.id == recommended?.id }.forEach { offer ->
             if (offer.runnable) {
                 V2Card(offer.title, offer.detail, "Optional", { onLab(offer.id) })
@@ -881,11 +974,21 @@ internal fun V2PracticeScreen(
 }
 
 @Composable
+private fun PracticeGroupHeading(text: String, tag: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading(); testTag = tag },
+    )
+}
+
+@Composable
 internal fun V2AlphabetLabScreen(
     pack: V2CurriculumPack,
     learner: V2LearnerView,
     onBack: () -> Unit,
     onRecognition: () -> Unit = {},
+    onAlphabetCheck: () -> Unit = {},
 ) {
     var selectedId by rememberSaveable(pack.packId, pack.packVersion) { mutableStateOf<String?>(null) }
     val selected = pack.letters.firstOrNull { it.id == selectedId }
@@ -914,6 +1017,7 @@ internal fun V2AlphabetLabScreen(
         V2PrintPairGrid(pack.letters)
         Spacer(Modifier.height(12.dp))
         V2SecondaryButton("Letter recognition checks", onRecognition, tag = "v2-alphabet-recognition")
+        V2SecondaryButton("Alphabet check (binder Forms A and B)", onAlphabetCheck, tag = "v2-alphabet-check")
         V2Status("Letter recordings are unavailable.")
     }
 }
@@ -945,8 +1049,15 @@ internal fun V2ReferenceScreen(
                 modifier = Modifier.semantics { testTag = "v2-reference-heading" },
             )
         }
-        items(entries, key = { it.id }) { entry ->
-            V2Card(entry.title, entry.summary, "Unit ${entry.introducedInUnit}", onClick = { onOpen(entry.id) })
+        // Screens sheet: reference entries grouped by the unit that first teaches them.
+        entries.sortedBy { it.introducedInUnit }.groupBy { it.introducedInUnit }.forEach { (unitNumber, group) ->
+            item(key = "reference-unit-$unitNumber") {
+                Text("First taught in Unit $unitNumber", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+            }
+            items(group, key = { it.id }) { entry ->
+                V2Card(entry.title, entry.summary, "Unit ${entry.introducedInUnit}", onClick = { onOpen(entry.id) })
+            }
         }
         items(curriculum.orEmpty(), key = { it.id }) { result ->
             V2Card(result.title, result.description, onClick = { onOpenCurriculum(result) },
@@ -989,7 +1100,8 @@ internal fun V2ProgressScreen(
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val objectiveLines = rememberGoverned(pack, learner, label = "progress") {
-        unit?.objectives.orEmpty().map { objective ->
+        val shown = unit?.objectives.orEmpty().map { it.copy(title = OBJECTIVE_LABELS[it.id] ?: it.title) }
+        shown.map { objective ->
             "${objective.title}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
         }
     }
@@ -999,6 +1111,25 @@ internal fun V2ProgressScreen(
             modifier = Modifier.semantics { testTag = "v2-progress-heading" },
         )
         V2PrimaryButton("My mistakes", onMistakes, tag = "v2-open-mistakes")
+        // Screens sheet: binder and exam readiness sit apart from the app's course record.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val readiness = remember(context) {
+            val plan = TestPlanStore(context)
+            val lastLesson = plan.finishedLessons().keys.maxOrNull()
+            val exam = ExamHistoryStore(context).all().lastOrNull()
+            listOfNotNull(
+                plan.binderSitting?.let { "Binder: last sitting finished ${it.first}, on ${planDay(it.second)}." }
+                    ?: "Binder: no sitting entered yet (Test plan, Log).",
+                lastLesson?.let { "Penguin lessons marked finished: up to Lesson $it." },
+                exam?.let { "Last timed rehearsal: ${planDay(it.day)}." } ?: "No timed rehearsal yet.",
+                "Your paper sheets and block tests are the gates; this app only records practice.",
+            )
+        }
+        Text("Binder and exam readiness", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 8.dp).semantics { heading(); testTag = "v2-progress-readiness" })
+        readiness.forEach { V2Status(it) }
+        Text("Course progress in this app", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 8.dp).semantics { heading(); testTag = "v2-progress-course" })
         V2Status("Current unit: ${unit?.title ?: "Unavailable"}")
         val currentCompletions = dev.russiancompanion.v2.curriculum.currentCompletedUnitNumbers(pack, learner)
         V2Status("Completed units: ${currentCompletions.sorted().joinToString().ifBlank { "none" }}")
@@ -1075,12 +1206,18 @@ internal fun V2SettingsScreen(
         if (appearanceSaveFailed) V2Status("Appearance was not saved.")
         Text("Transliteration", style = MaterialTheme.typography.titleMedium)
         CompanionToggle("Show transliteration support notes", transliterationEnabled, onTransliteration)
-        if (pack != null) V2CurrentUnitPicker(pack, currentUnit, onSetCurrentUnit)
         Text("Limits", style = MaterialTheme.typography.titleMedium)
         V2Status("Unrelated catalog audio is not assigned to Units 1–2.")
         V2Status("The app does not score handwriting or pronunciation.")
         V2Status("Handwriting study uses your book until verified images exist.")
         V2Status("Unit 2 reviews Unit 1 letters and does not teach Lesson 3 grammar.")
+        // Screens sheet: actions that change your course record sit apart from routine display settings.
+        if (pack != null) {
+            Text("Your course position", style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-settings-data" })
+            V2Status("Changing the unit moves Today and practice to it. Back up or restore from Progress.")
+            V2CurrentUnitPicker(pack, currentUnit, onSetCurrentUnit)
+        }
         Text("Secondary tools", style = MaterialTheme.typography.titleMedium)
         V2SecondaryButton("Attributions and licenses", onAttributions)
         V2Status("Version ${dev.russiancompanion.BuildConfig.VERSION_NAME}")
@@ -1218,3 +1355,8 @@ private fun V2CurrentUnitPicker(pack: V2CurriculumPack, currentUnit: Int, onSetC
         V2PrimaryButton("Make Unit $pick my current unit", { onSetCurrentUnit(pick) }, tag = "v2-current-unit-set")
     }
 }
+
+/** Audit L5: learner-facing names for objectives whose pack title describes an internal control (pack unchanged). */
+private val OBJECTIVE_LABELS = mapOf("obj-u29-reading" to "Read the formal passage")
+
+internal val V2Objective.shownTitle: String get() = OBJECTIVE_LABELS[id] ?: title

@@ -32,7 +32,7 @@ class LabExplanationCorrectionTest {
 
     @get:Rule val compose = createComposeRule()
     @Test fun wrongGrammarAnswerCanReviewDeclaredTeachingWithoutWritingProgress() = check(8, "grammar", "Grammar Lab", false)
-    @Test fun correctVocabularyAnswerCanReviewTeachingAndKeepItsSavedSelection() = check(3, "vocabulary", "Vocabulary and forms", true)
+    @Test fun correctVocabularyAnswerCanReviewTeachingAndKeepItsSavedSelection() = check(3, "vocabulary", "Course questions: words and forms", true)
     @Test fun crossUnitDeclarationsCannotRevealFutureTeaching() {
         val p = V2PackLoader.parse(File(if(File("app").isDirectory) "." else "..", "app/src/main/assets/content/v2-curriculum.json").readText())
         val item = p.item("u8-g-availability-0")!!

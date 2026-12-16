@@ -290,4 +290,15 @@
     <string name="fast_audio_help">Play the tracks in order. Repeat each line aloud in the pause. Stop a track to change speed.</string>
     <string name="fast_audio_play">Play %1$s</string>
     <string name="fast_audio_stop">Stop %1$s</string>
+    <string name="exam_cleanup_failed">Previous exam recordings could not be cleared. Try again.</string>
+    <string name="speaking_interrupted">Recording interrupted. Record this turn again.</string>
+    <string name="reader_finished">First Russian Reader chapters finished so far — %1$d</string>
+    <string name="trainer_due_and_new">Start with %1$d due and up to %2$d new</string>
+    <string name="trainer_due">Start with %1$d due</string>
+    <string name="trainer_goal_remaining">You have %1$d left to meet through Unit %2$d. %3$s</string>
+    <string name="trainer_goal_rate">To finish by %1$s, your binder\'s Block 4 test deadline, average %2$d new per day, including today. Clear reviews in extra sittings if needed.</string>
+    <string name="trainer_goal_limit">You need an average of %3$d new per day through %1$s. Raise your limit above %2$d to have enough slots left.</string>
+    <string name="trainer_goal_out_of_reach">Even the highest daily limit leaves too few slots through %1$s. Continue at a manageable pace.</string>
+    <string name="trainer_goal_passed">The %1$s goal date has passed. Keep introducing words and reviewing them.</string>
+    <string name="exam_preparing_audio">Starting audio…</string>
 </resources>

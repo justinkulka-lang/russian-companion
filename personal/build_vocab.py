@@ -5,8 +5,10 @@ Sources (no Penguin text is used):
   1. Single words and short phrases already in the curriculum pack (LEXICAL examples with an English note).
   2. The 1,000 bundled Shtooka recordings (frequency list), glossed from OpenRussian data
      (Badestrand/russian-dictionary CSVs, CC BY-SA) and hand fixes in personal/src/vocab-glosses.tsv.
-Each word goes to the earliest unit whose pack content or lesson notes use it; frequency words no unit uses
-are spread across the 30 units by frequency rank, so every unit has a word list.
+  3. personal/src/vocab-extra.tsv: words the stories and FAST lessons need that 1 and 2 lack (gap analysis 12/13/2026).
+Each word goes to the earliest unit whose pack content, lesson notes, story or paired FAST lesson uses it, in any
+inflected form (OpenRussian forms); frequency words no unit uses are spread across the 30 units by frequency rank,
+so every unit has a word list.
 
 Usage: python3 personal/build_vocab.py DICT_DIR
 """
@@ -27,6 +29,9 @@ VOWELS = "аеёиоуыэюя"
 STRESS_HOMOGRAPHS = {"дома"}
 # The corrected gloss also admits this word's earlier pack example. Keep its existing progress key.
 PACK_ID_OVERRIDES = {"ex-u27-passive-1": "ex-u27-stress-2"}
+# FAST companion lesson -> the first unit it is paired with (binder rev 17). FAST 1 (alphabet) is read with Units 1-2.
+FAST_FIRST_UNIT = {1: 2, 2: 3, 3: 4, 4: 5, 5: 7, 6: 8, 7: 9, 8: 13, 9: 20, 10: 16}
+FORM_COLUMNS = ("sg_", "pl_", "presfut_", "past_", "imperative_", "short_", "decl_")
 
 
 def spelling(text):
@@ -65,10 +70,16 @@ def main(dict_dir):
             clip_by_form.setdefault(key, cid)
 
     dic = {}
+    lemmas = collections.defaultdict(set)
     for name in ["nouns", "verbs", "adjectives", "others"]:
         for r in csv.DictReader(open(pathlib.Path(dict_dir) / f"{name}.csv", encoding="utf-8"), delimiter="\t"):
             if r["translations_en"].strip():
-                dic.setdefault(strip(r["bare"]), r["translations_en"])
+                bare = strip(r["bare"])
+                dic.setdefault(bare, r["translations_en"])
+                for col, val in r.items():
+                    if isinstance(val, str) and col.startswith(FORM_COLUMNS):
+                        for form in val.split(","):
+                            if strip(form): lemmas[strip(form)].add(bare)
     fixes = {}
     fix_path = ROOT / "personal/src/vocab-glosses.tsv"
     if fix_path.exists():
@@ -83,19 +94,42 @@ def main(dict_dir):
     def unit_of(ident, objective=""):
         m = re.match(r"(?:ex-|)u(\d+)-", ident) or re.match(r"obj-u(\d+)-", objective or "")
         return int(m.group(1)) if m else None
+    # Phrases must be contiguous within one example, option, or line. Matching
+    # unrelated words anywhere in a unit surfaced future paradigms four units early.
+    phrases = collections.defaultdict(set)
+    def add_text(u, text):
+        for line in text.splitlines():
+            tokens = [strip(t).strip("-") for t in tok.findall(line)]
+            for i, form in enumerate(tokens):
+                if not form: continue
+                unit_tokens[u].add(form)
+                if form not in dic: unit_tokens[u].update(lemmas.get(form, ()))
+                for size in (2, 3):
+                    phrases[u].add(" ".join(tokens[i:i + size]))
     for e in pack["examples"]:
         u = unit_of(e["id"], e.get("objectiveId"))
-        if u: unit_tokens[u].update(strip(t) for t in tok.findall(e["display"]))
+        if u: add_text(u, e["display"])
     for it in pack["items"]:
         u = unit_of(it["id"], it.get("objectiveId"))
-        if u: unit_tokens[u].update(strip(t) for t in tok.findall(it["prompt"] + " " + it["answer"] + " " + " ".join(it["options"])))
+        if u:
+            for text in (it["prompt"], it["answer"], *it["options"]): add_text(u, text)
     for u in range(1, 31):
-        p = ROOT / f"personal/src/unit-{u:02d}.md"
-        if p.exists(): unit_tokens[u].update(strip(t) for t in tok.findall(p.read_text(encoding="utf-8")))
+        for p in (ROOT / f"personal/src/unit-{u:02d}.md", ROOT / f"personal/src/story/unit-{u:02d}.md"):
+            if p.exists(): add_text(u, p.read_text(encoding="utf-8"))
+    # A FAST lesson split across binder lessons has "## Unit N starts here" pages; text after one belongs to unit N.
+    # FAST 1's second part (Unit 2) is letter-reading practice, not vocabulary, so it places no words.
+    for lesson, u in FAST_FIRST_UNIT.items():
+        p = ROOT / f"personal/src/fast/fast-{lesson:02d}.md"
+        if not p.exists(): continue
+        parts = re.split(r"^## Unit (\d+) starts here\s*$", p.read_text(encoding="utf-8"), flags=re.M)
+        add_text(u, parts[0])
+        for i in range(1, len(parts), 2):
+            if lesson != 1: add_text(int(parts[i]), parts[i + 1])
     def first_unit(form):
-        parts = form.split()
+        form = strip(form)
+        uses = phrases if " " in form else unit_tokens
         for u in range(1, 31):
-            if all(p in unit_tokens[u] for p in parts): return u
+            if form in uses[u]: return u
         return None
 
     rows, seen = [], set()
@@ -111,6 +145,8 @@ def main(dict_dir):
         key = word_key(disp)
         lookup = strip(disp)
         if not u or key in seen: continue
+        u = min(u, first_unit(lookup) or u)
+        if fixes.get(key) == "-": continue  # a gloss of "-" drops a pack card (audit M4: grouped answers)
         if key in fixes:
             note = fixes[key]
         if len(disp.split()) == 1:
@@ -128,8 +164,7 @@ def main(dict_dir):
             disp = recorded[:1].upper() + recorded[1:] if disp[:1].isupper() else recorded
         rows.append([f"p-{row_id}", u, unicodedata.normalize("NFC", disp), note.rstrip("."), clip])
 
-    leftover = []
-    for rank, (cid, text) in enumerate(freq):
+    for cid, text in freq:
         key = word_key(text)
         if key in seen: continue
         lookup = strip(text)
@@ -139,12 +174,45 @@ def main(dict_dir):
         seen.add(key)
         u = first_unit(key)
         row = [f"f-{cid}", u, stressed(text), en, cid]
-        if u is None: leftover.append((rank, row))
         rows.append(row)
+    extra_path = ROOT / "personal/src/vocab-extra.tsv"
+    for line in extra_path.read_text(encoding="utf-8").splitlines() if extra_path.exists() else []:
+        if not line.strip() or line.startswith("#"): continue
+        unit, ru, en = line.split("\t")
+        text = stressed(ru)
+        key = word_key(text)
+        if key in seen: continue
+        seen.add(key)
+        u = min(int(unit), first_unit(strip(text)) or int(unit))
+        rows.append([f"x-{strip(text)}", u, text, en.strip(), clip_by_form.get(clip_key(text), "")])
+    # Reviewed ambiguous inflections and homographs, keyed by the existing
+    # progress ID. A dash means no attested usage, so retain frequency scheduling.
+    by_id = {row[0]: row for row in rows}
+    ranks = {f"f-{cid}": rank for rank, (cid, _) in enumerate(freq)}
+    overrides = set()
+    latest = {}
+    for line in (ROOT / "personal/src/vocab-placement.tsv").read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"): continue
+        key, unit, evidence = line.split("\t")
+        limit = unit.startswith("<=")
+        if limit:
+            unit = unit[2:]
+        if key in overrides or not evidence or ((limit or unit != "-") and not 1 <= int(unit) <= 30):
+            raise ValueError(line)
+        overrides.add(key)
+        if limit:
+            latest[key] = int(unit)
+        else:
+            by_id[key][1] = None if unit == "-" else int(unit)
+    leftover = [(ranks[row[0]], row) for row in rows if row[1] is None]
     leftover.sort()
-    per = -(-len(leftover) // 30)
     for i, (_, row) in enumerate(leftover):
-        row[1] = 1 + i // per
+        row[1] = 1 + (30 * i // len(leftover))
+
+    # Moving a filler forward for a task or a deadline should leave every
+    # other frequency slot intact, including the last one in Unit 20.
+    for key, unit in latest.items():
+        by_id[key][1] = min(by_id[key][1], unit)
 
     rows.sort(key=lambda r: (r[1], r[0].startswith("f-")))
     out = ASSETS / "vocab/words.tsv"
@@ -152,6 +220,15 @@ def main(dict_dir):
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write("# id\tunit\trussian\tenglish\tclip. Built by personal/build_vocab.py; edit sources, not this file.\n")
         for r in rows: f.write("\t".join(str(c) for c in r) + "\n")
+    # Recognize-first cards (audit H2): written from a later unit only; each id must exist and sit before that unit.
+    units = {r[0]: r[1] for r in rows}
+    rec = ["# id\twrite from unit\tnote. Built by personal/build_vocab.py from personal/src/vocab-recognize.tsv."]
+    for line in (ROOT / "personal/src/vocab-recognize.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        key, unit, note = line.split("\t")
+        if key not in units or not units[key] <= int(unit) <= 30 or not note.strip(): raise ValueError("vocab-recognize: " + line)
+        rec.append("\t".join([key, unit, note.strip()]))
+    (ASSETS / "vocab/recognize.tsv").write_text("\n".join(rec) + "\n", encoding="utf-8", newline="\n")
     c = collections.Counter(r[1] for r in rows)
     print(len(rows), "words;", sum(1 for r in rows if r[4]), "with recordings;", "per unit:", [c[u] for u in range(1, 31)])
 

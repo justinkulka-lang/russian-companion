@@ -1,0 +1,96 @@
+# Existing word ID	unit (- for frequency, <=N for a latest unit after scheduling)	evidence for the exception
+f-rus-be63f73e	27	уби́ть — ex-u27-passive-2 убитый
+p-ex-or-u8-plural-11	3	дома́ — fast-02.md:151 plural, unlike the adverb in the U2 story
+f-rus-8dd7cbaf	18	все — unit-18.md:66 всех, distinct from всё in U2
+p-ex-u18-comparison-0	18	бо́льший — ex-u18-comparison-0, not большая in FAST 2
+f-rus-87999cc6	28	свет — story/unit-28.md:20, Све́та in FAST 3 is a name
+f-rus-6e241962	10	стоя́ть — ex-u10-preposition-4 стою́, distinct from сто́ит in U5
+f-rus-968072cc	28	вы́пить — story/unit-28.md:7 выпив
+f-rus-d581a32e	-	еда́ — unit-06.md:122 е́ду is a verb of motion
+f-rus-b2caab8e	29	принима́ть — story/unit-29.md:7 принимавшие
+f-rus-fa1d892f	3	быть — unit-03.md:38 есть of existence, not eating
+f-rus-a06f2748	5	вино́ — fast/fast-04.md:117 вина
+f-rus-1cfef8a9	11	весь — story/unit-11.md, весь день, separate card for всё
+f-rus-88d91acc	15	боле́ть — story/unit-15.md:5 болит
+f-rus-6bf25c56	14	сходи́ть — story/unit-14.md:6 схожу
+f-rus-28d25054	28	научи́ться — ex-u28-perfective-adverb-1 научившись
+f-rus-23e45c82	3	звать — unit-03.md:56 зовут
+f-rus-ae188afa	18	ста́рший — unit-18.md:28 старше
+f-rus-496c3587	28	просну́ться — story/unit-28.md:5 проснувшись
+f-rus-40d574da	4	прости́ть — fast/fast-03.md:231 простите
+f-rus-c91a2b94	3	извини́ть — unit-03.md:71 извините
+f-rus-cbfc8504	11	откры́тый — unit-11.md:27 открыто
+f-rus-e024209d	16	включи́ть — fast/fast-10.md:27 включён
+# Round 2 (12/14/2026): everyday words from the A1/A2 comparison that the frequency schedule put after Unit 20. Moved to the unit whose topic uses them.
+f-rus-33072f52	5	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-448e4865	11	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-ed5d9c99	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-79264b2f	11	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-47452451	11	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-b4101376	5	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-7e5b0ce9	11	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-ed26bb74	6	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-82859393	8	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-b42d3d90	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-1b10d900	5	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-e03de880	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-3d3fc461	17	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-06bd77eb	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-c85f5c7e	3	speaking languages (U3) uses изучаю
+f-rus-2c47c75b	14	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-f2ddbbde	19	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-ca826c60	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-1a085659	12	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-ad4e879b	6	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-cdba2cae	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-ac95bba1	5	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-29d559c5	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-5f5ef182	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-68b4d7be	9	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-d0f1dd05	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-13cdf1ed	3	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-e6c577a4	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-dd5f3fcb	12	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-2b465ef4	18	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-22cff260	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-8c844509	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-c9101eba	6	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-688cfdb4	14	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-29c37ba8	3	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-3b2924f8	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-b9c846e7	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-f630531e	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-723833d6	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-0bb7d6d0	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-ac63f21d	14	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-17c9feb1	6	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-def9cccb	8	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-683d5a19	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-b567fda2	11	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-66697c19	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-9fae96df	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-75b4bd22	12	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-7f48e103	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-fe777a97	12	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-91efff2f	15	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-68486fda	14	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-62d9e0db	12	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-9d94ca51	20	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-43fe839d	13	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-227efd52	15	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-fb98bdee	11	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-551cda3e	6	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-a5d0e650	7	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+f-rus-eb3aaa3e	16	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); needed before the test
+p-ex-u24-concord-0	10	A1/A2 comparison (audit/pr86/coverage-gaps.tsv); никто is taught with negation and the genitive
+f-rus-34ba3d15	3	reading r03 (U3) uses кровать
+x-этаж	8	speaking "home" (U8) uses этаж
+f-rus-3f17e80f	8	reading r08 (U8) uses цветы
+f-rus-4e16732d	15	speaking "ticket" (U15) uses обратно
+f-rus-002a8d95	7	adjectives are taught in U7; speaking "describe" (U16) uses высокий
+x-горький	7	FAST 2:56 names Gorky, not a bitter taste. Introduce with adjectives.
+f-rus-5aa91b45	<=12	speaking time (U12) asks when you get up, встаёте
+f-rus-c22df6dc	<=19	домашний, retained from U19 in the pre-test vocabulary
+f-rus-e91231ae	<=19	честный, retained from U19 in the pre-test vocabulary
+f-rus-63ce027e	<=20	очки, retained from U20 in the pre-test vocabulary
+f-rus-83fd8231	<=20	подарить, retained from U20 in the pre-test vocabulary

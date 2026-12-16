@@ -2,6 +2,9 @@ package dev.russiancompanion.v2.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,11 +34,11 @@ private val IE = 0x0435.toChar()
 private val SOFT_SIGN = 0x044C.toChar()
 private val HARD_SIGN = 0x044A.toChar()
 
-private object ObjectiveRules {
+private open class TabbedAsset(private val path: String) {
     @Volatile private var cache: Map<String, String>? = null
     fun get(context: android.content.Context): Map<String, String> = cache ?: synchronized(this) {
         cache ?: try {
-            context.assets.open(RULES_PATH).bufferedReader(Charsets.UTF_8).useLines { lines ->
+            context.assets.open(path).bufferedReader(Charsets.UTF_8).useLines { lines ->
                 lines.mapNotNull { line ->
                     val tab = line.indexOf('\t')
                     if (tab <= 0) null else line.substring(0, tab) to line.substring(tab + 1).trim()
@@ -47,8 +50,15 @@ private object ObjectiveRules {
     }
 }
 
+private object ObjectiveRules : TabbedAsset(RULES_PATH)
+
+/** Audit M2: each checked topic's default binder code, by objective ID (assets/feedback/error-codes.tsv). */
+private object ErrorCodes : TabbedAsset(ERROR_CODES_PATH)
+
+internal const val ERROR_CODES_PATH = "feedback/error-codes.tsv"
+
 private fun plain(text: String): String =
-    Normalizer.normalize(text, Normalizer.Form.NFD).filterNot { it == '́' }
+    Normalizer.normalize(text, Normalizer.Form.NFD).filterNot { it == '\u0301' }
         .let { Normalizer.normalize(it, Normalizer.Form.NFC) }
         .trim().lowercase().replace(Regex("\\s+"), " ").trimEnd('.', '!', '?')
 
@@ -99,11 +109,16 @@ internal fun V2MistakeHelp(item: V2CheckItem, response: String, answerShown: Boo
         } else null
     }
     if (rule == null && diagnosis == null) return
+    // Screens sheet: one corrective distinction first; the full rule waits behind a button so the retry stays in view.
+    var ruleOpen by androidx.compose.runtime.saveable.rememberSaveable(item.id) { androidx.compose.runtime.mutableStateOf(false) }
     Column(Modifier.padding(vertical = 6.dp).semantics { testTag = tag }) {
         diagnosis?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         rule?.let {
-            Text("The rule", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-            V2LearnerText(it)
+            androidx.compose.material3.TextButton(
+                onClick = { ruleOpen = !ruleOpen },
+                modifier = Modifier.heightIn(min = 48.dp).semantics { testTag = "$tag-rule-toggle" },
+            ) { Text(if (ruleOpen) "Hide the rule" else "Show the rule") }
+            if (ruleOpen) V2LearnerText(it)
         }
     }
 }
@@ -116,6 +131,39 @@ internal data class MistakeLogEntry(
     val fixedSince: Boolean,
     val lastOrder: Long,
 )
+
+/**
+ * Binder self-audit 12/15/2026: the binder's error codes (Study Guide rev 17, p. 8), first in the mistake log's Rule
+ * column: C case, A aspect, G agreement, V verb form, S spelling, W word choice, O word order, P pronunciation or stress,
+ * L listening. The app suggests one from the topic's title; the learner can overrule it in the paper log.
+ */
+internal fun binderErrorCode(title: String): Char {
+    val t = title.lowercase()
+    fun has(vararg words: String) = words.any { it in t }
+    return when {
+        has("aspect", "perfective", "aspect pair", "genuine aspect") -> 'A'
+        has("agree", "agreement") -> 'G'
+        has("genitive", "dative", "accusative", "instrumental", "prepositional", "nominative", "case", "object",
+            "possession", "absence", "his, her") -> 'C'
+        has("tense", "present form", "past", "future", "conjugat", "verb", "request", "infinitive", "motion", "conditional",
+            "obligation", "imperative") -> 'V'
+        has("word order") -> 'O'
+        has("stress", "pronunciation", "intonation", "sound") -> 'P'
+        has("listen", "heard") -> 'L'
+        has("letter", "print", "alphabet", "spelling", "cyrillic", "vowel", "plural spelling") -> 'S'
+        else -> 'W'
+    }
+}
+
+/** A topic's code: its objective's default where one is set, otherwise a guess from the title. */
+internal fun binderErrorCode(entry: MistakeLogEntry, codes: Map<String, String>): Char =
+    codes[entry.objectiveId]?.firstOrNull()?.takeIf { it in "CAGVSWOPL" } ?: binderErrorCode(entry.title)
+
+/** Audit M2: the code with the most wrong answers in one unit, fixed or not; null when there are none. */
+internal fun topBinderCode(entries: List<MistakeLogEntry>, unitNumber: Int, codes: Map<String, String> = emptyMap()): Char? =
+    entries.filter { it.unitNumber == unitNumber }
+        .groupBy { binderErrorCode(it, codes) }.mapValues { (_, list) -> list.sumOf { it.misses } }
+        .maxByOrNull { it.value }?.key
 
 /** Wrong answers grouped by objective, most recent first. "Fixed" means the last answer to each missed question was right. */
 internal fun mistakeLog(pack: dev.russiancompanion.v2.curriculum.V2CurriculumPack,
@@ -153,6 +201,7 @@ internal fun V2MistakeLogScreen(
 ) {
     val context = LocalContext.current
     val rules = remember { ObjectiveRules.get(context) }
+    val codes = remember { ErrorCodes.get(context) }
     val entries = rememberGoverned(pack, learner, label = "mistake-log") { mistakeLog(pack, learner) }
     V2Scaffold(title = "My mistakes", tab = null, onTab = {}, onBack = onBack) {
         if (entries == null) {
@@ -163,13 +212,34 @@ internal fun V2MistakeLogScreen(
             Text("No wrong answers yet. Mistakes you make in lessons and the practice labs are collected here by topic.")
             return@V2Scaffold
         }
-        Text("Topics you have missed, newest first. Topics where your latest answers are all right move to the bottom.")
-        entries.forEach { entry ->
+        // Screens sheet: this unit first, with counts; every unit stays one tap away.
+        var allUnits by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+        val unitNow = learner.currentUnitNumber
+        val shown = if (allUnits) entries else entries.filter { it.unitNumber == unitNow }
+        val openHere = entries.count { it.unitNumber == unitNow && !it.fixedSince }
+        val openAll = entries.count { !it.fixedSince }
+        V2Status("Unit $unitNow: ${entries.count { it.unitNumber == unitNow }} topics missed, $openHere still open. " +
+            "All units: ${entries.size} topics, $openAll still open.")
+        V2SecondaryButton(if (allUnits) "Show Unit $unitNow only" else "Show every unit", { allUnits = !allUnits },
+            tag = "v2-mistake-log-scope")
+        Text("Newest first; topics you now answer right move to the bottom. Each shows your binder's error code (C case, " +
+            "A aspect, G agreement, V verb form, S spelling, W word choice, O word order, P pronunciation or stress, " +
+            "L listening) for your paper mistake log.")
+        if (shown.isEmpty()) V2Status("No missed topics in Unit $unitNow. Show every unit to see earlier ones.")
+        shown.map { it.unitNumber }.distinct().sorted().forEach { unit ->
+            topBinderCode(entries, unit, codes)?.let { code ->
+                val open = entries.count { it.unitNumber == unit && !it.fixedSince }
+                V2Status("Unit $unit: most app wrong answers carry code $code ($open topics still open). Use your paper " +
+                    "log to pick the exercise.")
+            }
+        }
+        shown.forEach { entry ->
             Column(Modifier.padding(vertical = 8.dp).semantics { testTag = "v2-mistake-log-${entry.objectiveId}" }) {
-                V2LearnerText("Unit ${entry.unitNumber} · ${entry.title}", style = MaterialTheme.typography.titleSmall)
+                V2LearnerText("Unit ${entry.unitNumber} · ${binderErrorCode(entry, codes)} · ${entry.title}", style = MaterialTheme.typography.titleSmall)
                 V2Status(if (entry.fixedSince) "Missed ${entry.misses} times, now answered right" else "Missed ${entry.misses} times, still to fix")
                 rules[entry.objectiveId]?.let { V2LearnerText(it) }
-                V2SecondaryButton("Read the Unit ${entry.unitNumber} lesson", { onOpenLesson(entry.unitNumber) })
+                if (!entry.fixedSince) V2SecondaryButton("Retry: read the Unit ${entry.unitNumber} lesson, then answer again",
+                    { onOpenLesson(entry.unitNumber) })
             }
         }
     }

@@ -18,3 +18,101 @@ dev.russiancompanion.v2.Unit6FeedbackCorrectionTest
 dev.russiancompanion.v2.audio.V2ClipPlaybackTest
 dev.russiancompanion.v2.audio.V2ListenPanelTest
 dev.russiancompanion.v2.FullAuditCorrectionTest.f10_repeatedTapsDuringADelayedWriteLockTheItem
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+dev.russiancompanion.v2.ui.TestPlanTest
+
+# Year-one plan, Phase B: reading and writing, weak spots on Today, the timed exam, follow-along and range playback (33 clips).
+dev.russiancompanion.v2.ui.YearOnePlanTest
+dev.russiancompanion.v2.ui.StudyPlanTest
+dev.russiancompanion.data.audio.AndroidPracticeAudioTest
+dev.russiancompanion.v2.ScreenStateRestorationTest
+dev.russiancompanion.v2.RemainingReauditCorrectionTest
+dev.russiancompanion.v2.ui.CompanionAuditTest
+
+# Full-suite failures on 4c91dda9 and 27f19c76: screen layout on Today and Practice, and the dataflow scan of composable parameters.
+dev.russiancompanion.v2.V2RebuildTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.ui.PhaseBRegressionTest
+dev.russiancompanion.v2.ui.YearOneScreensTest
+
+# Round 2 (12/14/2026): vocabulary round, the remaining Medium and Low audit items and restored captions.
+dev.russiancompanion.v2.ui.Round2Test
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.ui.YearOneScreensTest
+dev.russiancompanion.v2.ui.PhaseBRegressionTest
+dev.russiancompanion.v2.UiStringLintTest
+dev.russiancompanion.v2.ui.YearOnePlanTest
+
+# Binder self-audit (12/15/2026): the app against Study Guide rev 17.
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.ui.Round2Test
+dev.russiancompanion.acceptance.ReviewedCurriculumSourceGuardTest
+dev.russiancompanion.acceptance.AcceptanceBoundaryTest
+
+# Codex curriculum audit fixes (12/16/2026).
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.V2RebuildTest
+
+# Codex audit routing (12/16/2026).
+dev.russiancompanion.v2.ui.YearOneScreensTest
+dev.russiancompanion.v2.ui.BinderPaceTest
+dev.russiancompanion.v2.ui.CompanionAuditTest
+dev.russiancompanion.v2.FastLessonsTest
+
+# Targeted failures on cd33a616: counts after the FAST split, lookahead stop, prep clips in the exam, objective label.
+dev.russiancompanion.v2.ui.PhaseBRegressionTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.ui.YearOneScreensTest
+
+# Lesson 1 (12/16/2026): no conversation buttons on FAST 1 or Units 1-2.
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.UiStringLintTest
+
+# Audit completion (12/16/2026): H2 back-plan, recognize-first cards and later rounds.
+dev.russiancompanion.v2.ui.AuditCompletionTest
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.UiStringLintTest
+dev.russiancompanion.v2.ui.CompanionAuditTest
+dev.russiancompanion.v2.FastLessonsTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.ui.YearOneScreensTest
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+
+# Screens sheet (12/16/2026): lesson finish menu, scoped FAST audio, lab names, Practice groups.
+dev.russiancompanion.v2.LabCueCorrectionTest
+dev.russiancompanion.v2.PracticeRetrievalDigestTest
+dev.russiancompanion.v2.LabExplanationCorrectionTest
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.UiStringLintTest
+dev.russiancompanion.v2.UxBAccessibilityTest
+dev.russiancompanion.v2.RemainingReauditCorrectionTest
+dev.russiancompanion.v2.V2RebuildTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.FastLessonsTest
+
+# Screens sheet, part 2 (12/16/2026): Today, Course, unit page, session, review, unit test, mistakes, listening, speaking, plan, reading, exam, week, words.
+dev.russiancompanion.v2.UnitScreenGuidanceTest
+dev.russiancompanion.v2.RuntimeCorrectionTest
+dev.russiancompanion.v2.Unit16CumulativeReviewTest
+dev.russiancompanion.v2.OptionPresentationUiTest
+dev.russiancompanion.v2.LiteracyFeedbackUiTest
+dev.russiancompanion.v2.SelectedOptionRationaleUiTest
+dev.russiancompanion.v2.ui.YearOneScreensTest
+dev.russiancompanion.v2.ui.YearOnePlanTest
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+dev.russiancompanion.v2.ui.TestPlanTest
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.ui.AuditCompletionTest
+
+# Screens sheet, part 3 and M10 coverage (12/16/2026): placement, skills check, alphabet check, saved work, reference, progress, settings.
+dev.russiancompanion.v2.ui.AuditCompletionTest
+dev.russiancompanion.v2.ui.Round2Test
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.ui.A2PracticeTestTest
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.BackupLicenseTest
+dev.russiancompanion.v2.UiStringLintTest

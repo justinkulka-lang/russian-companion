@@ -1,5 +1,5 @@
 # FAST 8 · В рестора'не (At the restaurant)
-Selected and adapted from FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant".
+Selected and adapted from FSI FAST Russian, Lesson 8 (U.S. Government work). Album "FAST 08 In a restaurant". In your binder this FAST lesson is split: Unit 13 (tracks 01–03), Unit 14 from "Dialogue 2: Ordering lunch" and Unit 17 from Упражне'ние 23.
 
 ## Going out to eat
 For many Russians a night out in a restaurant is an event, and there's no reason to rush. If you are in a hurry, tell the официа'нт (waiter) or официа'нтка (waitress) ahead of time. Reservations are a good idea.
@@ -54,7 +54,7 @@ For many Russians a night out in a restaurant is an event, and there's no reason
 Сала'т means salad. Ask what is in it, as ingredients vary.
 зелёный сала'т || green salad
 сала'т из огурцо'в || cucumber salad
-сала'т из лу'ка || spring onion salad
+сала'т из лу'ка || onion salad
 сала'т из помидо'ров || tomato salad
 сала'т из реди'ски || radish salad
 
@@ -74,6 +74,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 харчо' || thick, spicy Georgian lamb soup
 
 ## The main course (второ'е)
+**Recognition only until Unit 16** (с + the instrumental case). Learn dishes with с as whole menu phrases; Unit 16 teaches the ending.
 ### Fish (ры'ба)
 осетри'на, форе'ль, ка'мбала, щу'ка, карп || sturgeon, trout, flounder, pike, carp
 па'лтус, сом, треска', о'кунь || halibut, catfish, cod, perch
@@ -110,6 +111,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 творо'г, смета'на || farmer's cheese, sour cream
 
 ## Dessert (сла'дкое)
+**Recognition only until Unit 16** (с + the instrumental case). Learn dishes with с as whole menu phrases; Unit 16 teaches the ending.
 пиро'жное, торт || pastry, layer cake
 моро'женое сли'вочное, шокола'дное || cream-based ice cream, chocolate ice cream
 бли'нчики с варе'ньем || crepes with jam
@@ -130,6 +132,7 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 шампа'нское, пи'во, конья'к, во'дка || champagne, beer, brandy, vodka
 
 ## Condiments
+**Recognition only until Unit 16** (с + the instrumental case). Learn dishes with с as whole menu phrases; Unit 16 teaches the ending.
 соль, пе'рец, у'ксус, горчи'ца, са'хар || salt, pepper, vinegar, mustard, sugar
 ?? tea with lemon || чай с лимо'ном
 ?? coffee with cream || ко'фе со сли'вками
@@ -149,6 +152,9 @@ Soup is an important part of the midday meal, often with sour cream, dill or spr
 ома'р || lobster
 котле'ты из кра'бов || crab cakes
 десе'рты || desserts
+
+## Unit 14 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 14 sheet (FAST 8 PDF pp. 107–124; album tracks 04–05). If you are on an earlier unit, stop here and come back with Unit 14.
 
 ## Dialogue 2: Ordering lunch
 > — Де'вушка, прими'те, пожа'луйста, зака'з. || Excuse me, miss, could you take my order?
@@ -281,10 +287,13 @@ Model: У меня' нет стака'на. Принеси'те стака'н.
 !! Принеси'те ви'лку, ло'жку и нож. || Bring a fork, spoon and knife.
 !! Где меню'? || Where's the menu?
 !! На второ'е мя'со, рис и о'вощи. || Meat, rice and vegetables for the main course.
-!! У вас есть сли'вочное моро'женое? || Do you have vanilla ice cream?
+!! У вас есть сли'вочное моро'женое? || Do you have cream ice cream?
 !! На заку'ску принеси'те зелёный сала'т. || A green salad for a starter.
 !! Ско'лько с меня'? || How much do I owe?
 !! Скажи'те, пожа'луйста, где здесь рестора'н «Пра'га»? || Excuse me, where is the Praga restaurant?
+
+## Unit 17 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 17 sheet (FAST 8 PDF pp. 125–139; album tracks 05–07). If you are on an earlier unit, stop here and come back with Unit 17.
 
 ## Drill: the best response (Упражне'ние 23)
 ?? Э'тот сто'лик за'нят? || Нет, сади'тесь, пожа'луйста.

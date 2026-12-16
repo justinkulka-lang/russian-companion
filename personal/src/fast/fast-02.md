@@ -59,6 +59,7 @@ Selected and adapted from FSI FAST Russian, Lesson 2 (U.S. Government work). Bin
 Се'ргиев Поса'д (was Заго'рск) || Sergiev Posad (was Zagorsk)
 
 ## Drill: is it the capital? (Упражне'ния 6-7)
+**Recognition only until Unit 9** (the genitive case). The country form after столи'ца is given in each question: repeat it as you hear it. Unit 9 explains the ending.
 Pattern: Москва' — столи'ца Росси'и? → Да, Москва' — столи'ца Росси'и.
 ?? Пари'ж — столи'ца Фра'нции? || Да, Пари'ж — столи'ца Фра'нции.
 ?? Варша'ва — столи'ца По'льши? || Да, Варша'ва — столи'ца По'льши.
@@ -114,6 +115,7 @@ Pattern: replace the noun with он, она', оно'.
 снег || snow
 
 ## Russia and its neighbours: who lives where
+**Recognition only until Unit 5** (the prepositional case). Read it for meaning now; Penguin teaches it in Lesson 5.
 Москва' — столи'ца Росси'и. В Росси'и живу'т ру'сские. || Moscow is the capital of Russia. Russians live in Russia.
 Ки'ев — столи'ца Украи'ны. В Украи'не живу'т украи'нцы. || Kyiv is the capital of Ukraine. Ukrainians live in Ukraine.
 Ри'га — столи'ца Ла'твии. В Ла'твии живу'т латыши'. || Riga is the capital of Latvia. Latvians live in Latvia.
@@ -126,6 +128,7 @@ Pattern: replace the noun with он, она', оно'.
 Ташке'нт — столи'ца Узбекиста'на. В Узбекиста'не живу'т узбе'ки. || Tashkent is the capital of Uzbekistan. Uzbeks live in Uzbekistan.
 
 ## Drill: match the nationality to the country (Упражне'ние 17)
+**Recognition only until Unit 5** (the prepositional case). Your binder holds drills that need untaught endings until test prep: listen and read now, and do this drill aloud once Penguin has taught it.
 Pattern: Таджи'ки живу'т в Таджикиста'не? → Да, они' живу'т в Таджикиста'не. / Где живу'т эсто'нцы? → В Эсто'нии.
 ?? Ру'сские живу'т в Росси'и? || Да, они' живу'т в Росси'и.
 ?? Грузи'ны живу'т в Гру'зии? || Да, они' живу'т в Гру'зии.

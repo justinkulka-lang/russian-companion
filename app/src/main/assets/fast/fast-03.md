@@ -87,15 +87,15 @@ E. Zero ending (Воло́дь, Тань): calling someone; a very informal way 
 ## Dialogue 1: Познако́мьтесь, пожа́луйста! (Let me introduce you...)
 A Russian (Р) introduces himself and his wife to an American (А) at a reception.
 > Р: Здра́вствуйте. Дава́йте познако́мимся. Меня́ зову́т Влади́мир Никола́евич. || Hello. Let me introduce myself. My name is Vladimir Nikolaevich.
-> А: О́чень прия́тно. Меня́ зову́т Джон Марти́нез. А как ва́ша фами́лия? || Pleased to meet you. My name is John Martinez. And what is your last name?
+> А: О́чень прия́тно. Меня́ зову́т Джоа́н Марти́нес. А как ва́ша фами́лия? || Pleased to meet you. My name is Joan Martinez. And what is your last name?
 > Р: Моя́ фами́лия Петро́в. Рад познако́миться. А э́то моя́ жена́, Екатери́на Васи́льевна. Познако́мьтесь, пожа́луйста. || My last name is Petrov. Pleased to meet you. And this is my wife, Yekaterina Vasilyevna. Let me introduce you.
-> А: О́чень рад познако́миться, Екатери́на Васи́льевна. || Very pleased to meet you, Yekaterina Vasilyevna.
+> А: О́чень ра́да познако́миться, Екатери́на Васи́льевна. || Very pleased to meet you, Yekaterina Vasilyevna.
 
 ## Dialogue 1, variant (a woman speaks)
 > Р: Здра́вствуйте. Дава́йте познако́мимся. Меня́ зову́т А́нна Алекса́ндровна. || Hello. Let me introduce myself. My name is Anna Aleksandrovna.
-> А: О́чень прия́тно. Меня́ зову́т Си́нди Пе́терсон. А как ва́ша фами́лия? || Pleased to meet you. My name is Cindy Peterson. And your last name?
+> А: О́чень прия́тно. Меня́ зову́т Стив Пе́терсон. А как ва́ша фами́лия? || Pleased to meet you. My name is Steve Peterson. And your last name?
 > Р: Моя́ фами́лия Моро́зова. Ра́да познако́миться. А э́то мой муж, Макси́м Дми́триевич. Познако́мьтесь, пожа́луйста. || My last name is Morozova. Pleased to meet you. And this is my husband, Maxim Dmitrievich. Let me introduce you.
-> А: О́чень ра́да познако́миться, Макси́м Дми́триевич. || Very pleased to meet you, Maxim Dmitrievich.
+> А: О́чень рад познако́миться, Макси́м Дми́триевич. || Very pleased to meet you, Maxim Dmitrievich.
 Note: a man says рад, a woman says ра́да.
 
 ## Drill: respond (Упражне́ние 1)
@@ -146,6 +146,7 @@ Add -ович (-евич) to the father's name for a son, -овна (-евна) 
 ?? Здра́вствуйте! (you are Бори́с Семёнович) || Здра́вствуйте! Меня́ зову́т Бори́с Семёнович.
 
 ## Accusative case: who or what the action is done to
+**Recognition only until Unit 6** (the accusative case). Read it for meaning now; Penguin teaches it in Lesson 6.
 The accusative marks the direct object, and the destination after в or на with a verb of motion. Nouns in -а/-я usually take -у/-ю in the singular. Most other masculine singular nouns and all plurals use genitive forms for animate objects (including animals) and nominative forms for inanimate ones. Neuter singular nouns normally keep their nominative form.
 но́вый студе́нт → но́вого студе́нта || new student (m.)
 ста́рый дом → ста́рый дом || old house (no change)
@@ -156,6 +157,7 @@ The accusative marks the direct object, and the destination after в or на wit
 ста́рые костю́мы → ста́рые костю́мы || old suits (no change)
 
 ## Pronouns in the accusative
+**Recognition only until Unit 6** (the accusative case). Read it for meaning now; Penguin teaches it in Lesson 6.
 я → меня́ || me
 ты → тебя́ || you (familiar)
 он → его́ || him

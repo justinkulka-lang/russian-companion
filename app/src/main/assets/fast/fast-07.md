@@ -1,5 +1,5 @@
 # FAST 7 · Поку́пки (Shopping)
-Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping".
+Selected and adapted from FSI FAST Russian, Lesson 7 (U.S. Government work). Album "FAST 07 Shopping". In your binder this FAST lesson is split over four units: Unit 9 (tracks 01–07), Unit 10 from "At the market", Unit 11 from "Drill: prices" and Unit 12 for the dative case. Each part starts with its own page. The prices and ticket procedures are from the 1990s recordings: keep them when you listen, but when you speak, use today's prices and ways of buying tickets.
 
 ## Prices
 A comma separates decimals. Thousands are usually grouped with a space (12 000 руб.). The older course uses a period for grouping. Here 12.000 руб. means 12,000 rubles and 7,5 руб. means 7 rubles 50 kopecks.
@@ -20,6 +20,8 @@ A comma separates decimals. Thousands are usually grouped with a space (12 000 �
 > — Я хочу́ купи́ть плато́к. || I want to buy a shawl.
 > — Како́й плато́к вам показа́ть? Вот э́тот? || Which shawl shall I show you? This one?
 > — Да, пожа́луйста, э́тот. Ско́лько он сто́ит? || Yes, please, this one. How much is it?
+> — Се́мьдесят ты́сяч рубле́й. || Seventy thousand rubles.
+> — Ско́лько? || How much?
 > — Се́мьдесят ты́сяч рубле́й. Плати́те в ка́ссу. || Seventy thousand rubles. Pay at the register.
 Note: in the store described in this lesson you choose at the counter, pay at the ка́сса, then collect the item with the receipt.
 
@@ -101,6 +103,7 @@ For each item: say what you want, ask to see it, ask the price.
 ва́за || vase
 
 ## How much? (Упражне́ние 11)
+!! Ско́лько сто́ит? || How much does it cost?
 After numbers ending in 5-9 and 0 (and 11-19), рубль becomes рубле́й.
 !! девяно́сто рубле́й, се́мьдесят рубле́й, два́дцать рубле́й || 90, 70, 20 rubles
 !! две́сти пятьдеся́т рубле́й, пятьсо́т два́дцать рубле́й || 250, 520 rubles
@@ -206,6 +209,9 @@ Model: — У вас есть помидо́ры? — Коне́чно, есть
 ?? 990 р. || девятьсо́т девяно́сто рубле́й
 ?? 200 р. || две́сти рубле́й
 
+## Unit 10 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 10 sheet (FAST 7 PDF pp. 45–65; album tracks 06–11). If you are on an earlier unit, stop here and come back with Unit 10.
+
 ## At the market (Упражне́ние 18)
 Model: Ско́лько сто́ит капу́ста? || How much is the cabbage?
 карто́фель || potatoes
@@ -296,7 +302,7 @@ Model: Ско́лько сто́ит капу́ста? || How much is the cabbag
 О́ВОЩИ-ФРУ́КТЫ, овощно́й отде́л || vegetables and fruit
 ХЛЕБ, хле́бный отде́л || bread
 РЫ́БА, ры́бный отде́л || fish
-ВИНО́, ви́нный отде́л || wine and beer
+ВИНО́, ви́нный отде́л || wine, wine department
 СО́КИ-ВО́ДЫ || juices and mineral water
 
 ## Drill: which department? (Упражне́ние 25)
@@ -382,6 +388,9 @@ Model: — В како́м отде́ле мо́жно купи́ть мя́со
 ?? 888 || восемьсо́т во́семьдесят во́семь
 ?? 419 || четы́реста девятна́дцать
 
+## Unit 11 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 11 sheet (FAST 7 PDF pp. 66–80; album tracks 10–11, then track 12 up to "page sixty-two"). If you are on an earlier unit, stop here and come back with Unit 11.
+
 ## Drill: prices (Упражне́ние 36)
 ?? 910 р. || девятьсо́т де́сять рубле́й
 ?? 150 р. || сто пятьдеся́т рубле́й
@@ -428,7 +437,8 @@ A комиссио́нный магази́н is a second-hand store: a good pla
 Я хочу́ купи́ть ико́ну. || I want to buy an icon.
 Я хочу́ купи́ть часы́. || I want to buy a watch.
 Ско́лько сто́ит ико́на? || How much does the icon cost?
-Ско́лько сто́ят часы́? || How much does the watch cost? (часы́ is plural)
+Ско́лько сто́ят часы́? || How much does the watch cost?
+Ско́лько сто́ит самова́р? || How much does the samovar cost?
 Ико́ны мо́жно вывози́ть из страны́? || Can icons be taken out of the country?
 
 ## Drill: can it leave the country? (Упражне́ние 42)
@@ -460,6 +470,9 @@ Model: Ико́ны мо́жно вывози́ть из страны́?
 ?? где мы покупа́ем проду́кты || гастроно́м
 ?? сла́дкий десе́рт || торт
 ?? америка́нцы его́ пьют ка́ждое у́тро || ко́фе
+
+## Unit 12 starts here
+Your binder files the rest of this FAST lesson from here behind the Lesson 12 sheet (FAST 7 PDF pp. 81–87; album track 12 from "page sixty-two"). If you are on an earlier unit, stop here and come back with Unit 12.
 
 ## Dative case: "to" or "for" someone
 The dative marks the indirect object; Russian needs no preposition.

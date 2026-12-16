@@ -34,13 +34,39 @@ internal data class V2UnitTestRoute(val unitNumber: Int)
 internal data class V2LessonNotesRoute(val unitNumber: Int)
 
 @Serializable
-internal data class V2FastLessonRoute(val fastNumber: Int)
+internal data class V2FastLessonRoute(val fastNumber: Int, val unitNumber: Int = 0)
 
 @Serializable
-internal data class V2FastAudioRoute(val fastNumber: Int)
+internal data class V2FastAudioRoute(val fastNumber: Int, val unitNumber: Int = 0)
 
 @Serializable
 internal data object V2MistakeLogRoute
+
+@Serializable
+internal data object V2ListeningRoute
+
+@Serializable
+internal data object V2SpeakingRoute
+
+@Serializable
+internal data object V2TutorBriefRoute
+
+@Serializable
+internal data object V2TestPlanRoute
+
+/** unitNumber 0 opens the list; a unit number opens that unit's reading and writing task. */
+@Serializable
+internal data class V2ReadingRoute(val unitNumber: Int = 0)
+
+/** Listening clips for one FAST lesson, opened from a lesson page. */
+@Serializable
+internal data class V2ListeningFastRoute(val fastNumber: Int, val unitNumber: Int = 0)
+
+@Serializable
+internal data object V2MockExamRoute
+
+@Serializable
+internal data object V2WeekRoute
 
 /** unitNumber 0 opens the word trainer on the units up to the current one. */
 @Serializable
@@ -57,6 +83,9 @@ internal data object V2PracticeRoute
 
 @Serializable
 internal data object V2AlphabetLabRoute
+
+@Serializable
+internal data object V2AlphabetCheckRoute
 
 @Serializable
 internal data class V2LabRoute(val labId: String)

@@ -67,6 +67,7 @@ internal fun V2NavHost(
             launchSingleTop = true
         }
     }
+    val context = androidx.compose.ui.platform.LocalContext.current
     NavHost(navController = navController, startDestination = start) {
         composable<V2LocalDataRoute> {
             V2LocalDataScreen(message = state.packError ?: "Local data could not be opened.", onRetry = onRetryOpen)
@@ -90,8 +91,14 @@ internal fun V2NavHost(
                     onTab = ::goTab,
                     onSavedWork = { navController.navigate(V2SavedWorkRoute) },
                     onSetUnitTarget = onSetUnitTarget,
-                    onStudy = { kind ->
-                        when (kind) {
+                    onTestPlan = { navController.navigate(V2TestPlanRoute) },
+                    onWeek = { navController.navigate(V2WeekRoute) },
+                    onListening = { navController.navigate(V2ListeningFastRoute(0, learner.currentUnitNumber)) },
+                    onStudy = { step ->
+                        when (step.kind) {
+                            StudyStepKind.LISTENING -> navController.navigate(V2ListeningFastRoute(0, learner.currentUnitNumber))
+                            StudyStepKind.SPEAKING -> navController.navigate(V2SpeakingRoute)
+                            StudyStepKind.READING -> navController.navigate(V2ReadingRoute(step.unit ?: 0))
                             StudyStepKind.LESSON -> navController.navigate(V2LessonNotesRoute(learner.currentUnitNumber))
                             StudyStepKind.REVIEW -> navController.navigate(V2LabRoute("spaced"))
                             StudyStepKind.WORDS -> navController.navigate(V2WordsRoute())
@@ -152,7 +159,7 @@ internal fun V2NavHost(
                 onBinderSelfCheck = { onBinderSelfCheck(number) },
                 onSetCurrentUnit = onSetCurrentUnit,
                 onOpenLessonNotes = { navController.navigate(V2LessonNotesRoute(number)) },
-                onOpenFast = { navController.navigate(V2FastLessonRoute(it)) },
+                onOpenFast = { navController.navigate(V2FastLessonRoute(it, number)) },
                 onOpenWords = { navController.navigate(V2WordsRoute(number)) },
                 onOpenStep = { sessionId, stepIndex ->
                     onResumeAt(sessionId, stepIndex)
@@ -235,6 +242,10 @@ internal fun V2NavHost(
                 onWords = { navController.navigate(V2WordsRoute()) },
                 onPlacement = { navController.navigate(V2PlacementRoute) },
                 onMockTest = { navController.navigate(V2MockTestRoute) },
+                onListening = { navController.navigate(V2ListeningRoute) },
+                onSpeaking = { navController.navigate(V2SpeakingRoute) },
+                onReading = { navController.navigate(V2ReadingRoute()) },
+                onExam = { navController.navigate(V2MockExamRoute) },
             )
         }
         composable<V2PlacementRoute> {
@@ -268,15 +279,67 @@ internal fun V2NavHost(
         composable<V2LessonNotesRoute> { entry ->
             val number = entry.toRoute<V2LessonNotesRoute>().unitNumber
             val title = state.pack?.unit(number)?.topicLabel().orEmpty()
-            V2LessonNotesScreen(number, title, onBack = { navController.popBackStack() })
+            V2LessonNotesScreen(number, title, onBack = { navController.popBackStack() },
+                onListening = { navController.navigate(V2ListeningFastRoute(listeningFastFor(context, number), number)) },
+                onReading = { navController.navigate(V2ReadingRoute(number)) })
         }
         composable<V2FastLessonRoute> { entry ->
-            val fast = entry.toRoute<V2FastLessonRoute>().fastNumber
-            V2FastLessonScreen(fast, onBack = { navController.popBackStack() },
-                onOpenAudio = { navController.navigate(V2FastAudioRoute(fast)) })
+            val fastRoute = entry.toRoute<V2FastLessonRoute>()
+            val fast = fastRoute.fastNumber
+            // Audit H4: the unit that opened this FAST lesson; 0 means the learner's current unit.
+            val caller = fastRoute.unitNumber.takeIf { it > 0 } ?: state.learner?.currentUnitNumber ?: 0
+            val hasClips = androidx.compose.runtime.remember(fast) { readListeningClips(context).any { !it.held && it.fast == fast } }
+            V2FastLessonScreen(fast, currentUnit = state.learner?.currentUnitNumber, callerUnit = caller, onBack = { navController.popBackStack() },
+                onOpenAudio = { navController.navigate(V2FastAudioRoute(fast, caller)) },
+                onListening = {
+                    navController.navigate(V2ListeningFastRoute(if (hasClips) fast else 0, state.learner?.currentUnitNumber ?: 0))
+                })
+        }
+        composable<V2ListeningRoute> {
+            V2ListeningScreen(onBack = { navController.popBackStack() }, currentUnit = state.learner?.currentUnitNumber ?: 0,
+                onAlphabetTrack = { navController.navigate(V2FastAudioRoute(1, state.learner?.currentUnitNumber ?: 0)) })
+        }
+        composable<V2ListeningFastRoute> { entry ->
+            val route = entry.toRoute<V2ListeningFastRoute>()
+            V2ListeningScreen(onBack = { navController.popBackStack() }, onlyFast = route.fastNumber.takeIf { it != 0 },
+                unitNumber = route.unitNumber.takeIf { it > 0 })
+        }
+        composable<V2ReadingRoute> { entry ->
+            val unit = entry.toRoute<V2ReadingRoute>().unitNumber
+            V2ReadingScreen(onBack = { navController.popBackStack() }, startUnit = unit.takeIf { it > 0 })
+        }
+        composable<V2MockExamRoute> {
+            val pack = state.pack ?: return@composable
+            V2MockExamScreen(pack, onBack = { navController.popBackStack() })
+        }
+        composable<V2WeekRoute> {
+            val unit = state.learner?.currentUnitNumber ?: 1
+            V2WeekScreen(
+                unitNumber = unit,
+                onBack = { navController.popBackStack() },
+                onTestPlan = { navController.navigate(V2TestPlanRoute) },
+                onLesson = { navController.navigate(V2LessonNotesRoute(unit)) },
+                onFast = { navController.navigate(V2FastLessonRoute(it, unit)) },
+                onTutorBrief = { navController.navigate(V2TutorBriefRoute) },
+                onListening = { navController.navigate(V2ListeningRoute) },
+                onReading = { navController.navigate(V2ReadingRoute()) },
+                onSpeaking = { navController.navigate(V2SpeakingRoute) },
+                onExam = { navController.navigate(V2MockExamRoute) },
+            )
+        }
+        composable<V2SpeakingRoute> {
+            V2SpeakingScreen(onBack = { navController.popBackStack() }, onBrief = { navController.navigate(V2TutorBriefRoute) },
+                currentUnit = state.learner?.currentUnitNumber ?: 0)
+        }
+        composable<V2TestPlanRoute> {
+            V2TestPlanScreen(onBack = { navController.popBackStack() })
+        }
+        composable<V2TutorBriefRoute> {
+            V2TutorBriefScreen(onBack = { navController.popBackStack() })
         }
         composable<V2FastAudioRoute> { entry ->
-            V2FastAudioScreen(entry.toRoute<V2FastAudioRoute>().fastNumber, onBack = { navController.popBackStack() })
+            val audioRoute = entry.toRoute<V2FastAudioRoute>()
+            V2FastAudioScreen(audioRoute.fastNumber, unitNumber = audioRoute.unitNumber, onBack = { navController.popBackStack() })
         }
         composable<V2LabRoute> { entry ->
             val pack = state.pack
@@ -307,7 +370,11 @@ internal fun V2NavHost(
                 learner = learner,
                 onBack = { navController.popBackStack() },
                 onRecognition = { navController.navigate(V2LabRoute("alphabet")) },
+                onAlphabetCheck = { navController.navigate(V2AlphabetCheckRoute) },
             )
+        }
+        composable<V2AlphabetCheckRoute> {
+            V2AlphabetCheckScreen(onBack = { navController.popBackStack() })
         }
         composable<V2ReferenceRoute> {
             val pack = state.pack

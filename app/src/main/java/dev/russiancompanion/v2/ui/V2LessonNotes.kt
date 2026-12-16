@@ -163,6 +163,23 @@ private val BOLD_MARK = String(charArrayOf('*', '*'))
 /** One screen of a lesson: the heading it starts with (if any) and its blocks. */
 internal data class NotePage(val title: String, val blocks: List<NoteBlock>)
 
+private val RECOGNITION_MARK = Regex("""Recognition only until Unit (\d+)""")
+
+/** For each page, the unit its section's "Recognition only until Unit N" note names; continued pages share it. */
+internal fun recognitionUnits(pages: List<NotePage>): List<Int?> {
+    var title: String? = null
+    var unit: Int? = null
+    return pages.map { page ->
+        if (page.title != title) {
+            title = page.title
+            unit = null
+        }
+        page.blocks.firstNotNullOfOrNull { b -> (b as? NoteBlock.Paragraph)?.let { RECOGNITION_MARK.find(it.text) } }
+            ?.let { unit = it.groupValues[1].toInt() }
+        unit
+    }
+}
+
 internal fun NoteBlock.textLength(): Int = when (this) {
     is NoteBlock.Heading -> text.length
     is NoteBlock.Paragraph -> text.length
@@ -179,7 +196,8 @@ internal fun NoteBlock.textLength(): Int = when (this) {
  * screen. A new page starts at every level-2 heading; a long section is split again at its level-3 headings. The
  * level-1 title and its introduction are the first page.
  */
-internal fun paginateLessonNotes(blocks: List<NoteBlock>, maxChars: Int = 1400): List<NotePage> {
+/* Codex audit M6: 1,200 characters, so a dense rule page and its drill no longer share one screen. */
+internal fun paginateLessonNotes(blocks: List<NoteBlock>, maxChars: Int = 1200): List<NotePage> {
     val sections = mutableListOf<MutableList<NoteBlock>>()
     for (block in blocks) {
         if (sections.isEmpty() || (block is NoteBlock.Heading && block.level <= 2)) sections += mutableListOf<NoteBlock>()
@@ -286,7 +304,13 @@ internal fun readLessonNotes(context: android.content.Context, unitNumber: Int):
 }
 
 @Composable
-internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () -> Unit) {
+internal fun V2LessonNotesScreen(
+    unitNumber: Int,
+    unitTitle: String,
+    onBack: () -> Unit,
+    onListening: (() -> Unit)? = null,
+    onReading: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     val blocks = remember(unitNumber) { readLessonNotes(context, unitNumber) }
     val store = remember(context) { LessonReadStore(context) }
@@ -300,27 +324,65 @@ internal fun V2LessonNotesScreen(unitNumber: Int, unitTitle: String, onBack: () 
         onLastPage = { store.markRead(unitNumber) },
         audioOwner = unitNumber,
         onBack = onBack,
+        finishAction = if (onListening == null && onReading == null) null else {
+            {
+                // Units 1 and 2 are FAST 1, the alphabet: no conversation button there.
+                if (unitNumber > ALPHABET_LAST_UNIT) onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
+                if (unitNumber in 1..MOCK_LAST_UNIT) onReading?.let { V2SecondaryButton("Read and write: Unit $unitNumber", it, tag = "v2-notes-reading") }
+            }
+        },
     )
 }
 
+/**
+ * Audit H4: where a FAST lesson opens for the unit that called it: the page of its "Unit N starts here" marker (or
+ * "Test prep starts here" for test prep), else the first page.
+ */
+internal fun fastStartPage(pages: List<NotePage>, unit: Int): Int {
+    if (unit <= 0) return 0
+    val marker = if (unit == FAST_PREP) "Test prep starts here" else "Unit $unit starts here"
+    return pages.indexOfFirst { it.title == marker }.coerceAtLeast(0)
+}
+
+/** Units 1 and 2 are FAST 1 (the alphabet), which has no conversations. */
+internal const val ALPHABET_LAST_UNIT = 2
+
 /** FAST companion lesson (FSI FAST Russian, U.S. Government work), read in the same one-idea-per-page reader. */
 @Composable
-internal fun V2FastLessonScreen(fastNumber: Int, onBack: () -> Unit, onOpenAudio: () -> Unit = {}) {
+internal fun V2FastLessonScreen(
+    fastNumber: Int,
+    onBack: () -> Unit,
+    onOpenAudio: () -> Unit = {},
+    onListening: (() -> Unit)? = null,
+    currentUnit: Int? = null,
+    callerUnit: Int = 0,
+) {
     val context = LocalContext.current
     val blocks = remember(fastNumber) { readFastLesson(context, fastNumber) }
+    val firstPage = remember(blocks, callerUnit) { blocks?.let { fastStartPage(paginateLessonNotes(it), callerUnit) } ?: 0 }
     val store = remember(context) { LessonReadStore(context) }
     LessonReader(
         readerKey = "fast-$fastNumber",
         blocks = blocks,
         headingText = String(),
         screenTitle = "FAST $fastNumber",
-        savedPage = { store.fastPage(fastNumber) },
-        onPage = { store.setFastPage(fastNumber, it) },
+        savedPage = { if (callerUnit > 0) store.fastPageFor(fastNumber, callerUnit) ?: firstPage else store.fastPage(fastNumber) },
+        onPage = { if (callerUnit > 0) store.setFastPageFor(fastNumber, callerUnit, it) else store.setFastPage(fastNumber, it) },
         onLastPage = { store.markFastRead(fastNumber) },
         audioOwner = 100 + fastNumber,
         onBack = onBack,
-        firstPageAction = {
-            V2SecondaryButton("Listen to the FAST $fastNumber recordings", onOpenAudio, tag = "v2-open-fast-audio")
+        currentUnit = currentUnit,
+        // Screens sheet: one audio button, scoped to the unit that opened this lesson; other activities in the finish menu.
+        everyPageAction = {
+            V2SecondaryButton(when {
+                callerUnit == FAST_PREP -> "Play the test prep part"
+                callerUnit > 0 -> "Play the Unit $callerUnit part"
+                fastNumber == 1 -> "Play the FAST 1 album"
+                else -> "Recordings with the text"
+            }, onOpenAudio, tag = "v2-notes-fast-audio")
+        },
+        finishAction = if (fastNumber == 1 || onListening == null) null else {
+            { V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-notes-listening") }
         },
     )
 }
@@ -337,8 +399,12 @@ private fun LessonReader(
     audioOwner: Int,
     onBack: () -> Unit,
     firstPageAction: (@Composable () -> Unit)? = null,
+    everyPageAction: (@Composable () -> Unit)? = null,
+    currentUnit: Int? = null,
+    finishAction: (@Composable () -> Unit)? = null,
 ) {
     val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
+    val recognition = remember(pages) { recognitionUnits(pages) }
     var page by rememberSaveable(readerKey) {
         mutableIntStateOf(savedPage().coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
     }
@@ -352,7 +418,24 @@ private fun LessonReader(
         bank.orEmpty().mapNotNull { word -> word.audioPath?.let { lessonWordKey(word.russian) to it } }.toMap()
     }
     val play = rememberWordPlayback(audioOwner)
-    val playPath: (String) -> Unit = { path -> play(path) {} }
+    val context = LocalContext.current
+    // Gap analysis 12/13/2026: a word tapped in a lesson that the learner has not met yet goes to the front of the new
+    // words in the word trainer.
+    val wordsByClip = remember(bank) { bank.orEmpty().filter { it.audioPath != null }.groupBy { it.audioPath!! } }
+    var addedFromPage by remember { mutableIntStateOf(0) }
+    val playPath: (String) -> Unit = { path ->
+        play(path) {}
+        val fresh = wordsByClip[path].orEmpty().filter { WordProgressStore(context).all()[it.id] == null }
+        if (fresh.isNotEmpty()) {
+            val plan = WordPlanStore(context)
+            val before = plan.priority()
+            plan.addPriorities(fresh.map { it.id })
+            if (plan.priority().size > before.size) {
+                addedFromPage += 1
+                android.widget.Toast.makeText(context, "Added to your new words", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
     key(page) {
         V2Scaffold(
             title = screenTitle,
@@ -365,8 +448,9 @@ private fun LessonReader(
                         Modifier.fillMaxWidth().padding(vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        // Codex audit M9: a short label that fits at 200% text, with the full name for TalkBack.
                         Box(Modifier.weight(1f)) {
-                            V2SecondaryButton("Previous", { page -= 1 }, enabled = page > 0, tag = "v2-notes-previous")
+                            V2SecondaryButton("Prev", { page -= 1 }, enabled = page > 0, tag = "v2-notes-previous", description = "Previous page")
                         }
                         Box(Modifier.weight(1f)) {
                             if (page < pages.lastIndex) V2PrimaryButton("Next", { page += 1 }, tag = "v2-notes-next")
@@ -391,18 +475,70 @@ private fun LessonReader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             V2ProgressLine(page + 1, pages.size, Modifier.padding(top = 4.dp, bottom = 8.dp))
             val selfTest = current.title.contains("self-test", ignoreCase = true)
+            // Codex audit H5: before the unit that teaches it, a recognition-only drill shows its answers to read and hear.
+            val holdUntil = recognition.getOrNull(page)?.takeIf { currentUnit == null || currentUnit < it }
+            if (holdUntil != null) V2Status("Recognize this now. Unit $holdUntil teaches it; practise it aloud in test prep or once " +
+                "you reach Unit $holdUntil.")
             current.blocks.forEachIndexed { index, block ->
                 if (selfTest && block is NoteBlock.Table) {
                     block.rows.drop(1).forEach { row ->
                         NoteBlockView(NoteBlock.Recall(row.getOrElse(0) { String() }, row.getOrElse(1) { String() }),
                             first = false, clips = clips, play = playPath)
                     }
+                } else if (holdUntil != null && block is NoteBlock.Recall) {
+                    NoteBlockView(NoteBlock.Say(listOf(block.answer to block.prompt)), first = index == 0, clips = clips, play = playPath)
                 } else {
                     NoteBlockView(block, first = index == 0, clips = clips, play = playPath)
                 }
             }
+            // Audit M9: words on this page that are not met yet, recorded or not, can join the new words in one tap.
+            val pageWords = remember(current, bank, addedFromPage) { pageNewWords(current, bank.orEmpty(), WordProgressStore(context).all().keys, WordPlanStore(context).priority()) }
+            if (pageWords.isNotEmpty()) {
+                V2SecondaryButton("Add ${pageWords.size} new " + (if (pageWords.size == 1) "word" else "words") + " from this page to my words", {
+                    val plan = WordPlanStore(context)
+                    plan.addPriorities(pageWords.map { it.id })
+                    addedFromPage += 1
+                    android.widget.Toast.makeText(context, "Added to your new words", android.widget.Toast.LENGTH_SHORT).show()
+                }, tag = "v2-notes-add-words")
+            }
+            everyPageAction?.let {
+                Spacer(Modifier.height(12.dp))
+                it()
+            }
+            // Screens sheet: the lesson's activities sit in one finish menu on the last page.
+            if (page == pages.lastIndex) finishAction?.let {
+                Text("When you finish this lesson:", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-notes-finish-menu" })
+                it()
+            }
             Spacer(Modifier.height(16.dp))
         }
+    }
+}
+
+internal fun noteBlockText(block: NoteBlock): String = when (block) {
+    is NoteBlock.Heading -> block.text
+    is NoteBlock.Paragraph -> block.text
+    is NoteBlock.Bullets -> block.items.joinToString(" ")
+    is NoteBlock.Table -> block.rows.flatten().joinToString(" ")
+    is NoteBlock.Story -> block.lines.joinToString(" ") { it.first }
+    is NoteBlock.Say -> block.lines.joinToString(" ") { it.first }
+    is NoteBlock.Recall -> block.prompt + " " + block.answer
+    is NoteBlock.Phrases -> block.lines.joinToString(" ") { it.first }
+}
+
+/** One-word cards whose word appears on the page and that the learner has not met or already queued. */
+internal fun pageNewWords(page: NotePage, bank: List<VocabWord>, met: Set<String>, queued: List<String>): List<VocabWord> {
+    val tokens = page.blocks.flatMap { b -> wordPattern.findAll(noteBlockText(b)).map { lessonWordKey(it.value) }.toList() }
+    val exact = tokens.toSet()
+    val onPage = tokens.mapTo(hashSetOf(), ::plainWord)
+    val candidates = bank.filter { ' ' !in it.russian && plainWord(it.russian) in onPage }
+    // Compare against all senses before removing queued cards. Otherwise a second tap
+    // could queue the other meaning of a homograph such as houses and at home.
+    val counts = candidates.groupingBy { plainWord(it.russian) }.eachCount()
+    val excluded = met + queued
+    return candidates.filter { w ->
+        w.id !in excluded && (counts[plainWord(w.russian)] == 1 || lessonWordKey(w.russian) in exact)
     }
 }
 
@@ -538,7 +674,8 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
         is NoteBlock.Say -> StoryCard(block.lines, clips, play, say = true)
         is NoteBlock.Recall -> RecallCard(block.prompt, block.answer)
         is NoteBlock.Phrases -> PhraseList(block.lines, clips, play)
-        is NoteBlock.Paragraph -> Text(noteInline(block.text), style = MaterialTheme.typography.bodyLarge,
+        is NoteBlock.Paragraph -> Text(noteInline(block.text),
+            style = MaterialTheme.typography.bodyLarge.copy(hyphens = androidx.compose.ui.text.style.Hyphens.Auto),
             modifier = Modifier.padding(vertical = 4.dp))
         is NoteBlock.Bullets -> Column(Modifier.padding(start = if (block.nested) 18.dp else 0.dp).padding(vertical = 4.dp)) {
             block.items.forEach { item ->
@@ -551,7 +688,8 @@ private fun NoteBlockView(block: NoteBlock, first: Boolean, clips: Map<String, S
         }
         is NoteBlock.Table -> {
             val columns = block.rows.maxOf { it.size }
-            val cellWidth = if (columns <= 3) 172.dp else 126.dp
+            // Codex audit M6: two columns fit the 312 dp reading width of a 360 dp phone without sideways scrolling.
+            val cellWidth = when { columns <= 2 -> 150.dp; columns == 3 -> 120.dp; else -> 126.dp }
             Column(
                 Modifier
                     .padding(vertical = 8.dp)

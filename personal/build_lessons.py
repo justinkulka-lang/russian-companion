@@ -39,3 +39,8 @@ if rules.exists():
     text = re.sub("([аеёиоуыэюяАЕЁИОУЫЭЮЯ])'", "\\1\u0301", rules.read_text(encoding="utf-8"))
     (fb / "objective-rules.tsv").write_text(unicodedata.normalize("NFC", text), encoding="utf-8")
     print("built objective-rules.tsv")
+codes = src / "error-codes.tsv"
+if codes.exists():
+    fb = root / "app" / "src" / "main" / "assets" / "feedback"
+    (fb / "error-codes.tsv").write_text(codes.read_text(encoding="utf-8"), encoding="utf-8")
+    print("built error-codes.tsv")

@@ -11,7 +11,7 @@ On Saturday Max goes to the market with Nina Petrovna. Look for plurals and for 
 > — Каки́е краси́вые я́блоки! || What beautiful apples!
 > — Да, они́ здесь всегда́ хоро́шие. || Yes, they're always good here.
 > — А где сыр? || And where's the cheese?
-> — Сыр вон там. Пойдём! || The cheese is over there. Let's go!
+> — Сыр вон там. Пойдём! || The cheese is over there. Let's go! (Пойдём! is a set phrase; Units 12 and 20 explain it.)
 
 ## What to notice
 

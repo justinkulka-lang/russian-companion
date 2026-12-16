@@ -10,7 +10,7 @@ Max has caught a cold. Anna takes him to the doctor. Listen to the commands: the
 > — У меня́ боли́т го́рло и голова́. || My throat and head hurt.
 > — Откро́йте рот. Скажи́те «а». || Open your mouth. Say "ah".
 > — А-а-а. || Ah-h-h.
-> — Ничего́ стра́шного. Пе́йте чай с мёдом и не выходи́те на у́лицу три дня. || Nothing serious. Drink tea with honey and don't go outside for three days.
+> — Ничего́ стра́шного. Пе́йте чай с мёдом и не выходи́те на у́лицу три дня. || Nothing serious. Drink tea with honey and don't go outside for three days. (с мёдом is a set phrase for now; Unit 16 teaches this ending.)
 > — Макс, слу́шай врача́! Дай мне реце́пт, я схожу́ в апте́ку. || Max, listen to the doctor! Give me the prescription, I'll go to the pharmacy.
 
 ## What to notice

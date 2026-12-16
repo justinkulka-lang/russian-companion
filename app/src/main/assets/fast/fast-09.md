@@ -1,5 +1,5 @@
 # FAST 9 · Тра́нспорт (Getting around)
-Selected and adapted from FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation".
+Selected and adapted from FSI FAST Russian, Lesson 9 (U.S. Government work). Album "FAST 09 Transportation". In your binder Unit 20 covers this lesson up to "Test prep starts here"; the rest is test prep week 1. The prices and ticket procedures are from the 1990s recordings: keep them when you listen, but when you speak, use today's prices and ways of buying tickets.
 
 ## Road signs
 Предупрежда́ющие зна́ки || warning signs
@@ -188,6 +188,9 @@ Note: on a crowded train, Вы сейча́с выхо́дите? is how you ask
 > — Нет, нет! Пря́мо, а пото́м напра́во. || No, no! Straight, then right.
 > — По́нял, напра́во. Спаси́бо. || Got it, right. Thanks.
 > — Пожа́луйста. || You're welcome.
+
+## Test prep starts here
+Your binder keeps the rest of FAST 9 for test prep week 1, after Lesson 20. Sitting 401: FAST 9 PDF pp. 36–51 with tracks 05–06, dialogues twice (book closed, then open), then the drills aloud. Sitting 402: pp. 52–68 with tracks 05–07, the same way. Sitting 403: record a 2-minute talk on FAST 2–3 topics (where you are from; meeting someone), replay it and log every error, then redo your 20 most recent mistake-log entries with the answers covered. Sitting 404: Reader Chapters 1–5, audio only. If you are still on Unit 20, stop here.
 
 ## Drill: say it in Russian (Упражне́ние 25)
 ?? How do I get to the American Embassy? || Как дойти́ до америка́нского посо́льства?

@@ -47,10 +47,13 @@
 мгу миде мид бэ вэ гэ дэ жэ зэ пэ сэ тэ цэ ща шэ эф эм эн эр эс эль ха че ша напр см сша рф гум вуз вузе т е д
 дцать десят
 # Story names absent from the word lists, or found only as unrelated common words.
-макс макса нина коля коле колю коленька николай сергеевич сергеевна
+макс макса максу нина коля коле колю коленька николай сергеевич сергеевна
 # Motion verb, comparative and negative pronoun in Units 14, 15, 18, 24 and 25.
 схожу спокойнее никого
 # Short passive participles (Unit 27), verbal adverbs (28), place adjective and active participles (29).
 написаны построен построена сделана
 выпив идя проснувшись уходя
 ярославском принимавшие работающие сидящий читавшая
+Джон Вашингтоне Балтиморе
+# Adverb stem after по- (по-немецки, "in German").
+немецки

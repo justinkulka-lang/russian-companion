@@ -11,7 +11,7 @@ Max needs a pharmacy, a bank and the post office. He asks Nina Petrovna. Look fo
 > — А банк? || And a bank?
 > — Банк в це́нтре, в большо́м до́ме. || The bank is in the centre, in a big building.
 > — А куда́ вы идёте сейча́с? || And where are you going now?
-> — Я иду́ на по́чту. Там рабо́тает моя́ сестра́. || I'm going to the post office. My sister works there.
+> — Я иду́ на по́чту. Там рабо́тает моя́ сестра́. || I'm going to the post office. My sister works there. (на по́чту is a set phrase for now; Unit 6 teaches this ending.)
 > — Отку́да она́? || Where is she from?
 > — Из Москвы́. Но она́ давно́ живёт в Яросла́вле. || From Moscow. But she has lived in Yaroslavl for a long time.
 

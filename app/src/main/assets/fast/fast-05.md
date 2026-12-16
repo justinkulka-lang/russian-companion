@@ -198,6 +198,7 @@ Model: В суббо́ту — бассе́йн. || On Saturday: the pool.
 дека́брь (в декабре́) || December
 
 ## Drill: when was it built? (Упражне́ние 26)
+**Recognition only until Unit 11** (the past tense). Your binder holds drills that need untaught endings until test prep: listen and read now, and do this drill aloud once Penguin has taught it.
 Model: — Когда́ постро́или клуб? — В ма́рте. || When did they build the club? In March.
 ?? Когда́ постро́или институ́т? (January) || В январе́.
 ?? Когда́ постро́или министе́рство? (February) || В феврале́.

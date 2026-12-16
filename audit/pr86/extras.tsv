@@ -1,0 +1,297 @@
+vocab-extra.tsv line	hint	russian	english	retained id	words.tsv line	original unit	revised unit	result
+4	2	Москва'	Moscow	x-москва	25	1	1	new
+5	2	Росси'я	Russia	x-россия	26	1	1	new
+6	2	самова'р	samovar	x-самовар	98	2	2	new
+7	2	по'чта	post office	x-почта	27	1	1	new
+8	2	музе'й	museum	x-музей	28	1	1	new
+9	2	теа'тр	theatre	x-театр	29	1	1	new
+10	2	ка'сса	ticket office, till	x-касса	30	1	1	new
+11	2	рестора'н	restaurant	x-ресторан	31	1	1	new
+12	2	культу'ра	culture	x-культура	99	2	2	new
+13	2	апте'ка	pharmacy	x-аптека	32	1	1	new
+14	2	торт	cake	x-торт	100	2	2	new
+15	2	вокза'л	railway station	x-вокзал	33	1	1	new
+16	2	сок	juice	x-сок	34	1	1	new
+17	2	ва'нна	bath, bathtub	x-ванна	101	2	2	new
+18	2	вход	entrance	x-вход	35	1	1	new
+19	2	поли'тика	politics, policy	x-политика	102	2	2	new
+20	2	ла'мпа	lamp	x-лампа	36	1	1	new
+21	2	океа'н	ocean	x-океан	103	2	2	new
+22	2	подъе'зд	entrance (of a building)	x-подъезд	37	1	1	new
+23	2	эконо'мика	economy	x-экономика	104	2	2	new
+24	2	юг	south	x-юг	38	1	1	new
+25	2	спорт	sport	x-спорт	105	2	2	new
+26	2	суп	soup	x-суп	39	1	1	new
+27	2	ве'чер	evening	x-вечер	106	2	2	new
+28	2	сестра'	sister	x-сестра	107	2	2	new
+29	2	сего'дня	today	x-сегодня	108	2	2	new
+30	2	ло'жка	spoon	x-ложка	109	2	2	new
+31	2	каранда'ш	pencil	x-карандаш	110	2	2	new
+32	2	язы'к	language, tongue	x-язык	111	2	2	new
+33	3	упражне'ние	exercise	x-упражнение	182	3	3	new
+34	3	столи'ца	capital city	x-столица	183	3	3	new
+35	3	неде'ля	week	x-неделя	184	3	3	new
+36	3	вре'мя	time	x-время	185	3	3	new
+37	3	чёрный	black	x-черный	186	3	3	new
+38	3	ру'сский	Russian	x-русский	187	3	3	new
+39	3	Аме'рика	America	x-америка	188	3	3	new
+40	3	бе'лый	white	x-белый	189	3	3	new
+41	3	извини'те	excuse me, sorry	x-извините	190	3	3	new
+42	3	ру'чка	pen	x-ручка	191	3	3	new
+43	3	студе'нтка	student (woman)	x-студентка	192	3	3	new
+44	3	слова'рь	dictionary	x-словарь	193	3	3	new
+45	3	инжене'р	engineer	x-инженер	194	3	3	new
+46	3	па'спорт	passport	x-паспорт	195	3	3	new
+47	3	восто'к	east	x-восток	196	3	3	new
+48	3	портфе'ль	briefcase	x-портфель	197	3	3	new
+49	3	ти'хий	quiet	x-тихий	198	3	3	new
+50	3	непра'вильно	wrongly, incorrectly	x-неправильно	199	3	3	new
+51	3	пра'вильно	correctly, right	x-правильно	200	3	3	new
+52	3	прия'тный	pleasant	x-приятный	201	3	3	new
+53	3	кли'мат	climate	x-климат	202	3	3	new
+54	3	приве'т	hi	x-привет	203	3	3	new
+55	3	райо'н	district, area	x-район	204	3	3	new
+56	3	за'пад	west	x-запад	205	3	3	new
+57	3	се'вер	north	x-север	206	3	3	new
+58	3	центра'льный	central	x-центральный	207	3	3	new
+59	4	сейча'с	now	x-сейчас	272	4	4	new
+60	4	посо'льство	embassy	x-посольство	273	4	4	new
+61	4	ребёнок	child	x-ребенок	274	4	4	new
+62	4	люби'ть	love, like	x-любить	275	4	4	new
+63	4	ле'то	summer	x-лето	276	4	4	new
+64	4	прости'те	excuse me, sorry	x-простите	277	4	4	new
+65	4	остано'вка	stop (bus, tram)	x-остановка	278	4	4	new
+66	4	по-ру'сски	in Russian	x-по-русски	279	4	4	new
+67	4	ночь	night	x-ночь	280	4	4	new
+68	4	рад	glad	f-rus-77782bb8	309	4	4	already recorded
+69	4	жена'	wife	x-жена	281	4	4	new
+70	4	университе'т	university	x-университет	282	4	4	new
+71	4	спать	sleep	x-спать	283	4	4	new
+72	4	англи'йский	English	x-английский	284	4	4	new
+73	4	ле'том	in summer	x-летом	285	4	4	new
+74	4	прие'хать	arrive, come (by vehicle)	x-приехать	286	4	4	new
+75	4	весна'	spring	x-весна	287	4	4	new
+76	4	внук	grandson	x-внук	288	4	4	new
+77	4	гуля'ть	go for a walk	x-гулять	289	4	4	new
+78	4	перейти'	cross, go across	x-перейти	290	4	4	new
+79	4	по-англи'йски	in English	x-по-английски	291	4	4	new
+80	4	сиде'ть	sit, be sitting	x-сидеть	292	4	4	new
+81	5	авто'бус	bus	x-автобус	382	5	5	new
+82	5	семья'	family	x-семья	383	5	5	new
+83	5	оте'ц	father	x-отец	384	5	5	new
+84	5	пло'щадь	square (in a town)	x-площадь	385	5	5	new
+85	5	роди'тели	parents	x-родители	386	5	5	new
+86	5	стака'н	glass, tumbler	x-стакан	387	5	5	new
+87	5	де'душка	grandfather	x-дедушка	388	5	5	new
+88	5	кре'сло	armchair	x-кресло	389	5	5	new
+89	5	за'мужем	married (of a woman)	x-замужем	390	5	5	new
+90	5	заво'д	factory	x-завод	391	5	5	new
+91	6	кра'сный	red	x-красный	437	6	6	new
+92	6	газе'та	newspaper	x-газета	438	6	6	new
+93	6	му'зыка	music	x-музыка	439	6	6	new
+94	7	отде'л	department	x-отдел	498	7	7	new
+95	7	гости'ница	hotel	x-гостиница	499	7	7	new
+96	7	суббо'та	Saturday	x-суббота	500	7	7	new
+97	7	пя'тый	fifth	x-пятый	501	7	7	new
+98	7	библиоте'ка	library	x-библиотека	502	7	7	new
+99	7	май	May	x-май	503	7	7	new
+100	7	пя'тница	Friday	x-пятница	504	7	7	new
+101	7	специа'льность	profession, specialty	x-специальность	505	7	7	new
+102	7	тёплый	warm	x-теплый	506	7	7	new
+103	7	четвёртый	fourth	x-четвертый	507	7	7	new
+104	7	диплома'т	diplomat	x-дипломат	508	7	7	new
+105	7	секрета'рь	secretary	x-секретарь	509	7	7	new
+106	7	тепло'	warm (it is warm)	x-тепло	510	7	7	new
+107	7	бульва'р	boulevard	x-бульвар	511	7	7	new
+108	7	дека'брь	December	x-декабрь	512	7	7	new
+109	7	посо'л	ambassador	x-посол	513	7	7	new
+110	7	свой	one's own	x-свой	514	7	7	new
+111	7	сентя'брь	September	x-сентябрь	515	7	7	new
+112	7	а'вгуст	August	x-август	516	7	7	new
+113	7	министе'рство	ministry	x-министерство	517	7	7	new
+114	7	парикма'херская	hairdresser's	x-парикмахерская	518	7	7	new
+115	7	постро'ить	build	x-построить	519	7	7	new
+116	7	вое'нный	military	x-военный	520	7	7	new
+117	7	ме'дленный	slow	x-медленный	521	7	7	new
+118	7	ноя'брь	November	x-ноябрь	522	7	7	new
+119	7	октя'брь	October	x-октябрь	523	7	7	new
+120	7	ию'ль	July	x-июль	524	7	7	new
+121	7	ию'нь	June	x-июнь	525	7	7	new
+122	7	Кремль	Kremlin	x-кремль	526	7	7	new
+123	7	ме'дленно	slowly	x-медленно	527	7	7	new
+124	7	официа'нт	waiter	x-официант	528	7	7	new
+125	7	экономи'ст	economist	x-экономист	529	7	7	new
+126	7	администра'тор	administrator, manager	x-администратор	530	7	7	new
+127	7	библиоте'карь	librarian	x-библиотекарь	531	7	7	new
+128	7	иностра'нный	foreign	x-иностранный	532	7	7	new
+129	7	меха'ник	mechanic	x-механик	533	7	7	new
+130	7	полити'ческий	political	x-политический	534	7	7	new
+131	7	стул	chair	x-стул	440	6	6	new
+132	7	учи'тельница	teacher (woman)	x-учительница	535	7	7	new
+133	7	шкаф	cupboard, wardrobe	x-шкаф	536	7	7	new
+134	8	напра'во	to the right	x-направо	601	8	8	new
+135	8	проспе'кт	avenue	x-проспект	602	8	8	new
+136	8	сыр	cheese	x-сыр	603	8	8	new
+137	8	помидо'р	tomato	x-помидор	604	8	8	new
+138	8	кварта'л	block (of buildings)	x-квартал	605	8	8	new
+139	8	недалеко'	not far	x-недалеко	606	8	8	new
+140	8	далёкий	far, distant	x-далекий	607	8	8	new
+141	8	огуре'ц	cucumber	x-огурец	608	8	8	new
+142	8	ры'нок	market	x-рынок	609	8	8	new
+143	8	у'гол	corner	x-угол	610	8	8	new
+144	8	поздравля'ть	congratulate	x-поздравлять	611	8	8	new
+145	8	кинотеа'тр	cinema	x-кинотеатр	612	8	8	new
+146	8	переу'лок	side street, lane	x-переулок	613	8	8	new
+147	8	ры'бный	fish (adjective)	x-рыбный	614	8	8	new
+148	9	рубль	rouble	x-рубль	690	9	9	new
+149	9	са'хар	sugar	x-сахар	691	9	9	new
+150	9	ча'шка	cup	x-чашка	692	9	9	new
+151	9	зе'ркало	mirror	x-зеркало	693	9	9	new
+152	9	матрёшка	nesting doll	x-матрешка	694	9	9	new
+153	9	сла'дкий	sweet	x-сладкий	695	9	9	new
+154	9	икра'	caviar	x-икра	696	9	9	new
+155	9	игру'шка	toy	x-игрушка	697	9	9	new
+156	9	килогра'мм	kilogram	x-килограмм	698	9	9	new
+157	9	моро'женое	ice cream	x-мороженое	699	9	9	new
+158	9	творо'г	cottage cheese	x-творог	700	9	9	new
+159	9	котле'та	cutlet, meat patty	x-котлета	701	9	9	new
+160	9	плато'к	headscarf, shawl	x-платок	702	9	9	new
+161	9	апельси'н	orange	x-апельсин	703	9	9	new
+162	9	колбаса'	sausage	x-колбаса	704	9	9	new
+163	9	лимо'н	lemon	x-лимон	705	9	9	new
+164	9	моло'чный	dairy, milk (adjective)	x-молочный	706	9	9	new
+165	9	фрукт	fruit	x-фрукт	707	9	9	new
+166	9	ша'пка	hat, winter hat	x-шапка	708	9	9	new
+167	9	де'ньги	money	x-деньги	709	9	9	new
+168	9	ку'кла	doll	x-кукла	710	9	9	new
+169	9	шту'ка	piece, item	x-штука	711	9	9	new
+170	9	брасле'т	bracelet	x-браслет	712	9	9	new
+171	9	бу'сы	beads	x-бусы	713	9	9	new
+172	9	ико'на	icon	x-икона	714	9	9	new
+173	9	конфе'та	sweet, candy	x-конфета	715	9	9	new
+174	9	лимона'д	lemonade	x-лимонад	716	9	9	new
+175	9	мы'ло	soap	x-мыло	717	9	9	new
+176	9	пече'нье	biscuits, cookies	x-печенье	718	9	9	new
+177	9	пиро'жное	pastry, cake	x-пирожное	719	9	9	new
+178	9	проду'кты	groceries, food	x-продукты	720	9	9	new
+179	9	сда'ча	change (money)	x-сдача	721	9	9	new
+180	9	смета'на	sour cream	x-сметана	722	9	9	new
+181	9	чек	receipt	x-чек	723	9	9	new
+182	9	до'ллар	dollar	x-доллар	724	9	9	new
+183	9	жёлтый	yellow	x-желтый	725	9	9	new
+184	9	золото'й	gold, golden	x-золотой	726	9	9	new
+185	9	капу'ста	cabbage	x-капуста	727	9	9	new
+186	9	копе'йка	kopeck	x-копейка	728	9	9	new
+187	9	ма'сло	butter, oil	x-масло	729	9	9	new
+188	9	мясно'й	meat (adjective)	x-мясной	730	9	9	new
+189	9	полкило'	half a kilo	x-полкило	731	9	9	new
+190	9	ску'чный	boring	x-скучный	732	9	9	new
+191	9	янта'рь	amber	x-янтарь	733	9	9	new
+192	9	бато'н	long loaf	x-батон	734	9	9	new
+193	9	блу'зка	blouse	x-блузка	735	9	9	new
+194	9	ва'за	vase	x-ваза	392	5	5	new
+195	9	виногра'д	grapes	x-виноград	736	9	9	new
+196	9	голубо'й	light blue	x-голубой	737	9	9	new
+197	9	горчи'ца	mustard	x-горчица	738	9	9	new
+198	9	гру'ша	pear	x-груша	739	9	9	new
+199	9	десе'рт	dessert	x-десерт	740	9	9	new
+200	9	де'тский	children's	x-детский	741	9	9	new
+201	9	карто'фель	potatoes	x-картофель	742	9	9	new
+202	9	конья'к	brandy	x-коньяк	743	9	9	new
+203	9	макаро'ны	pasta	x-макароны	744	9	9	new
+204	9	минера'льный	mineral	x-минеральный	745	9	9	new
+205	9	морко'вь	carrots	x-морковь	746	9	9	new
+206	9	овощно'й	vegetable (adjective)	x-овощной	747	9	9	new
+207	9	пе'рец	pepper	x-перец	748	9	9	new
+208	9	све'жий	fresh	x-свежий	749	9	9	new
+209	9	свини'на	pork	x-свинина	750	9	9	new
+210	9	сли'вки	cream	x-сливки	751	9	9	new
+211	9	соль	salt	x-соль	752	9	9	new
+212	9	соси'ска	frankfurter	x-сосиска	753	9	9	new
+213	9	флаг	flag	x-флаг	754	9	9	new
+214	9	шампу'нь	shampoo	x-шампунь	755	9	9	new
+215	9	шокола'д	chocolate	x-шоколад	756	9	9	new
+216	9	яйцо'	egg	x-яйцо	757	9	9	new
+217	10	напро'тив	opposite	x-напротив	809	10	10	new
+218	11	нача'ться	begin	x-начаться	841	11	11	new
+219	11	ве'сить	weigh	x-весить	842	11	11	new
+220	11	до'лгий	long (in time)	x-долгий	843	11	11	new
+221	11	у'жин	supper	x-ужин	844	11	11	new
+222	12	помо'чь	help	x-помочь	873	12	12	new
+223	13	пе'рвое	first course	x-первое	902	13	13	new
+224	13	второ'е	main course	x-второе	903	13	13	new
+225	13	сто'лик	table (in a café)	x-столик	904	13	13	new
+226	13	заку'ска	starter, snack	x-закуска	905	13	13	new
+227	13	сла'дкое	dessert	x-сладкое	906	13	13	new
+228	13	ви'лка	fork	x-вилка	907	13	13	new
+229	13	сала'т	salad	x-салат	908	13	13	new
+230	13	зака'зывать	order	x-заказывать	909	13	13	new
+231	13	блю'дце	saucer	x-блюдце	910	13	13	new
+232	13	борщ	borscht	x-борщ	911	13	13	new
+233	13	девя'тый	ninth	x-девятый	912	13	13	new
+234	13	таре'лка	plate	x-тарелка	913	13	13	new
+235	13	блю'до	dish, course	x-блюдо	914	13	13	new
+236	13	восьмо'й	eighth	x-восьмой	915	13	13	new
+237	13	деся'тый	tenth	x-десятый	916	13	13	new
+238	13	салфе'тка	napkin	x-салфетка	917	13	13	new
+239	13	отде'льно	separately	x-отдельно	918	13	13	new
+240	13	седьмо'й	seventh	x-седьмой	919	13	13	new
+241	13	шесто'й	sixth	x-шестой	920	13	13	new
+242	13	гриб	mushroom	x-гриб	921	13	13	new
+243	13	зака'з	order	x-заказ	922	13	13	new
+244	13	ко'нчить	finish	x-кончить	923	13	13	new
+245	13	рекомендова'ть	recommend	x-рекомендовать	924	13	13	new
+246	13	гарни'р	side dish	x-гарнир	925	13	13	new
+247	13	зима'	winter	x-зима	926	13	13	new
+248	13	о'сень	autumn	x-осень	927	13	13	new
+249	13	пирожо'к	small pie	x-пирожок	928	13	13	new
+250	14	выходи'ть	go out, get off	x-выходить	990	14	14	new
+251	14	ско'ро	soon	x-скоро	991	14	14	new
+252	16	су'тки	day and night, 24 hours	x-сутки	1047	16	16	new
+253	16	эта'ж	floor, storey	x-этаж	1048	16	16	new
+254	16	до'лжен	must, have to	x-должен	1049	16	16	new
+255	16	са'мый	the most	x-самый	1050	16	16	new
+256	16	анке'та	form, questionnaire	x-анкета	1051	16	16	new
+257	16	запо'лнить	fill in	x-заполнить	1052	16	16	new
+258	16	одея'ло	blanket	x-одеяло	1053	16	16	new
+259	16	разбуди'ть	wake (someone) up	x-разбудить	1054	16	16	new
+260	16	интересова'ться	be interested in	x-интересоваться	1055	16	16	new
+261	16	полоте'нце	towel	x-полотенце	1056	16	16	new
+262	16	чемода'н	suitcase	x-чемодан	1057	16	16	new
+263	16	заброни'ровать	book, reserve	x-забронировать	1058	16	16	new
+264	16	обме'н	exchange	x-обмен	1059	16	16	new
+265	16	поду'шка	pillow	x-подушка	1060	16	16	new
+266	16	расписа'ться	sign (one's name)	x-расписаться	1061	16	16	new
+267	16	валю'та	foreign currency	x-валюта	1062	16	16	new
+268	16	ва'нная	bathroom	x-ванная	1063	16	16	new
+269	16	дежу'рный	person on duty	x-дежурный	1064	16	16	new
+270	16	командиро'вка	business trip	x-командировка	1065	16	16	new
+271	16	лифт	lift, elevator	x-лифт	1066	16	16	new
+272	16	ве'шалка	coat hanger, peg	x-вешалка	1067	16	16	new
+273	16	го'рничная	chambermaid	x-горничная	1068	16	16	new
+274	16	ме'сяц	month	x-месяц	1069	16	16	new
+275	16	переры'в	break	x-перерыв	1070	16	16	new
+276	16	туале'т	toilet	x-туалет	1071	16	16	new
+277	18	ху'же	worse	x-хуже	1155	18	18	new
+278	20	дое'хать	get to, reach (by vehicle)	x-доехать	1211	20	20	new
+279	20	дойти'	get to, reach (on foot)	x-дойти	1212	20	20	new
+280	20	перехо'д	crossing, underpass	x-переход	1213	20	20	new
+281	20	нале'во	to the left	x-налево	1214	20	20	new
+282	20	пря'мо	straight on	f-rus-c4c279b3	1244	20	20	already recorded
+283	20	пешко'м	on foot	x-пешком	1215	20	20	new
+284	20	трамва'й	tram	x-трамвай	1216	20	20	new
+285	20	ли'ния	line	x-линия	1217	20	20	new
+286	20	тало'н	ticket, coupon	x-талон	1218	20	20	new
+287	20	стоя'нка	taxi rank, stand	x-стоянка	1219	20	20	new
+288	20	вверх	up, upwards	x-вверх	1220	20	20	new
+289	20	переса'дка	change (of trains)	x-пересадка	1221	20	20	new
+290	20	вниз	down, downwards	x-вниз	1222	20	20	new
+291	20	вози'ть	take, carry (by vehicle)	x-возить	1223	20	20	new
+292	20	поверну'ть	turn	x-повернуть	1224	20	20	new
+293	20	прое'хать	go past, travel through	x-проехать	1225	20	20	new
+294	20	тролле'йбус	trolleybus	x-троллейбус	1226	20	20	new
+295	20	лете'ть	fly	x-лететь	1227	20	20	new
+296	20	отту'да	from there	x-оттуда	1228	20	20	new
+297	20	подзе'мный	underground	x-подземный	1229	20	20	new
+298	20	поня'тно	I see, understood	x-понятно	1230	20	20	new
+299	20	эскала'тор	escalator	x-эскалатор	1231	20	20	new

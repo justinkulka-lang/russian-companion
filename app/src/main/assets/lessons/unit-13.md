@@ -109,7 +109,7 @@ After когда́ (when) and е́сли (if) about the future, Russian uses the
 
 ?? I will be working. || Я бу́ду рабо́тать.
 ?? I'll help you (ты). || Я тебе́ помогу́.
-?? Give it to me. || Да́йте мне.
+?? Give it to me (Да́йте + me). || Да́йте мне.
 ?? I gave my brother a book. || Я дал бра́ту кни́гу.
 
 ## Quick self-test

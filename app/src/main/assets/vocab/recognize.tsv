@@ -1,0 +1,16 @@
+# id	write from unit	note. Built by personal/build_vocab.py from personal/src/vocab-recognize.tsv.
+p-ex-u25-name-question-1	6	A whole phrase: learn меня́ зову́т as one chunk. Unit 6 explains меня.
+p-ex-u29-adjective-context-student	7	A whole phrase for now. Unit 7 teaches adjective endings.
+p-ex-u10-pronoun-0	10	A whole phrase for now. Unit 10 teaches для + genitive.
+p-ex-u29-adjective-context-books	8	A whole phrase for now. Unit 8 teaches plural endings.
+p-ex-u9-thousands-1	9	A whole number phrase for now. Unit 9 teaches compound numbers.
+p-ex-u4-nom-poezd	7	A whole phrase for now. Unit 7 teaches adjective endings.
+p-ex-u6-object-0	10	A whole phrase for now. Unit 10 teaches the animate plural ending in собак.
+p-ex-u7-endings-6	8	A whole phrase for now. Unit 8 teaches plural endings.
+p-ex-u8-availability-2	10	A whole phrase for now. Unit 10 teaches нет + genitive plural.
+p-ex-u3-phrase-moy-stol	6	One naming phrase until Unit 6 teaches мой and моя.
+p-ex-u3-phrase-moya-sobaka	6	One naming phrase until Unit 6 teaches мой and моя. собака is feminine, so моя.
+p-ex-u10-preposition-3	20	Unit 10 asks only for от + genitive (от травы). отойти́ is a Unit 20 motion verb.
+p-ex-u11-past-aspect-0	13	Past tense: I was reading. Unit 13 contrasts it with я прочита́л.
+p-ex-u11-past-aspect-1	13	A completed result, male speaker. Unit 13 pairs it with я чита́л.
+f-rus-c54719ba	14	A fixed chunk: Мы зна́ем друг дру́га. We know each other (not: we know ourselves).

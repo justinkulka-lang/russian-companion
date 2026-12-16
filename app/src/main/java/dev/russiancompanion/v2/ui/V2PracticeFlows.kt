@@ -41,6 +41,7 @@ import dev.russiancompanion.v2.curriculum.labPresentedOptions
 import dev.russiancompanion.v2.curriculum.isTypedResponse
 import dev.russiancompanion.v2.curriculum.item
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun V2SavedWorkScreen(
     pack: V2CurriculumPack,
@@ -64,7 +65,27 @@ internal fun V2SavedWorkScreen(
         if (entries.isEmpty()) {
             V2Status("No saved work yet.")
         }
-        entries.forEach { entry ->
+        // Screens sheet: filter by unit first; the latest resumable step is one tap away.
+        val unitOf = remember(pack, entries) {
+            entries.associate { e -> e.id to e.sessionId?.let { sid -> pack.units.firstOrNull { u -> u.sessions.any { it.id == sid } }?.number } }
+        }
+        val units = unitOf.values.filterNotNull().distinct().sorted()
+        var unitFilter by rememberSaveable { mutableIntStateOf(0) }
+        if (units.size > 1) {
+            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth()) {
+                (listOf(0) + units).forEach { u ->
+                    androidx.compose.material3.TextButton(onClick = { unitFilter = u },
+                        modifier = Modifier.semantics { testTag = "v2-saved-filter-$u" }) {
+                        Text((if (u == 0) "All units" else "Unit $u") + if (u == unitFilter) " ✓" else "")
+                    }
+                }
+            }
+        }
+        val shown = if (unitFilter == 0) entries else entries.filter { unitOf[it.id] == unitFilter }
+        shown.firstOrNull { it.resumable && it.sessionId != null }?.let { e ->
+            V2PrimaryButton("Resume: ${e.title}", { onResume(e.sessionId!!, e.stepIndex) }, tag = "v2-saved-resume")
+        }
+        shown.forEach { entry ->
             V2Card(
                 title = entry.title,
                 body = entry.detail,

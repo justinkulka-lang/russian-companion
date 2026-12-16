@@ -2,7 +2,7 @@
 
 The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: they change their ending for я, вы, он, она.
 
-> — Макс, вы рабо'таете в Яросла'вле? || Max, do you work in Yaroslavl?
+> — Макс, вы рабо'таете в Яросла'вле? || Max, do you work in Yaroslavl? (в Яросла'вле is a set phrase for now; Unit 5 teaches this ending.)
 > — Да, я рабо'таю здесь. Я инжене'р. || Yes, I work here. I'm an engineer.
 > — Вы говори'те по-ру'сски! || You speak Russian!
 > — Я понима'ю, но говорю' ещё пло'хо. || I understand, but I still speak badly.
@@ -24,7 +24,7 @@ The next morning Max and Nina Petrovna talk over breakfast. Look out for verbs: 
 
 ## Build it
 
-?? I work in Yaroslavl. || Я рабо'таю в Яросла'вле.
+?? I work in Yaroslavl (в Яросла'вле, as in the story). || Я рабо'таю в Яросла'вле.
 ?? Do you (вы) speak Russian? || Вы говори'те по-ру'сски?
 ?? He understands. || Он понима'ет.
 ?? They speak English. || Они' говоря'т по-англи'йски.

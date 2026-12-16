@@ -1,6 +1,10 @@
 package dev.russiancompanion.domain.practice
 
+internal const val SPEAKING_DRAFT = "speaking/pending.m4a"
+
 internal interface PracticeAudio {
+    fun startSpeakingCapture(): String? = null
+
     fun modelPlayable(localAudioReference: String): Boolean
 
     fun playableReferences(references: Collection<String>): Set<String> {
@@ -14,6 +18,27 @@ internal interface PracticeAudio {
     fun playModel(localAudioReference: String, speed: Float, onFinished: (Boolean) -> Unit) {
         playModel(localAudioReference, onFinished)
     }
+
+    /**
+     * Plays part of a bundled recording, from [startMs] to [endMs] (0 or less = to the end). Engines without seeking
+     * play the whole file.
+     */
+    fun playModelRange(localAudioReference: String, speed: Float, startMs: Int, endMs: Int, onFinished: (Boolean) -> Unit) {
+        playModel(localAudioReference, speed, onFinished)
+    }
+
+    /**
+     * Plays a bundled recording and reports when sound actually starts, so a caller can tell a clip that never started
+     * from one that was cut off. The start callback may run on the playback thread. Only record state there.
+     * Engines that cannot tell report the start at once.
+     */
+    fun playModelTracked(localAudioReference: String, onStarted: () -> Unit, onFinished: (Boolean) -> Unit) {
+        onStarted()
+        playModel(localAudioReference, onFinished)
+    }
+
+    /** The position of the recording now playing, in milliseconds, or -1 when unknown. */
+    fun playbackPositionMs(): Int = -1
 
     fun playVerifiedModel(
         localAudioReference: String,
