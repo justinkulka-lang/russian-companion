@@ -61,3 +61,6 @@ dev.russiancompanion.v2.ui.YearOneScreensTest
 dev.russiancompanion.v2.ui.BinderPaceTest
 dev.russiancompanion.v2.ui.CompanionAuditTest
 dev.russiancompanion.v2.FastLessonsTest
+
+# Targeted failures on cd33a616: counts after the FAST split, lookahead stop, prep clips in the exam, objective label.
+dev.russiancompanion.v2.ui.PhaseBRegressionTest

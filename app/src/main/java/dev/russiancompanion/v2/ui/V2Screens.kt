@@ -1028,7 +1028,7 @@ internal fun V2ProgressScreen(
     val unit = pack.unit(learner.currentUnitNumber)
     val objectiveLines = rememberGoverned(pack, learner, label = "progress") {
         unit?.objectives.orEmpty().map { objective ->
-            "${objective.shownTitle}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
+            "${OBJECTIVE_LABELS[objective.id] ?: objective.title}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
         }
     }
     V2Scaffold(title = "Progress", tab = V2Tab.PROGRESS, onTab = onTab) {

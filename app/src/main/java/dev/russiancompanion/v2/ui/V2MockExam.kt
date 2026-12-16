@@ -94,7 +94,7 @@ internal fun buildExamPaper(
     val usable = clips.filter { it.fast in FastLessons.titles }
     val chosenClips = (usable.filter { it.held }.shuffled(random) + usable.filterNot { it.held }.shuffled(random)).take(EXAM_CLIPS)
     val clipQuestions = chosenClips.map { clip ->
-        ExamQuestion(ExamSection.LISTENING, clip.lesson.takeIf { it > 0 } ?: FastLessons.firstUnit(clip.fast) ?: 0, clip.question,
+        ExamQuestion(ExamSection.LISTENING, clip.lesson.takeIf { it > 0 }?.coerceAtMost(20) ?: FastLessons.firstUnit(clip.fast) ?: 0, clip.question,
             (clip.wrong + clip.answer).shuffled(random), clip.answer, audioPath = clip.path)
     }
     val base = buildMockTest(pack, words, random)

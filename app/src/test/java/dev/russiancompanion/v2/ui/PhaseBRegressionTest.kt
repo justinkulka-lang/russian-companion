@@ -32,7 +32,7 @@ class PhaseBRegressionTest {
         store.focus = TestSkill.LANGUAGE to 99L
         assertEquals(StudyStepKind.WORDS, skillSteps(readSkillInputs(context, 1, 99)).first().kind)
         assertEquals(0, readSkillInputs(context, 1, 99).listeningNew)
-        assertEquals(28, readSkillInputs(context, 20, 99).listeningNew)
+        assertEquals(27, readSkillInputs(context, 20, 99).listeningNew)
         val heard = ListeningStore(context)
         heard.save("f04-a", ListeningResult(98, false, false, completed = false))
         heard.save("f04-a", ListeningResult(99, true, true))

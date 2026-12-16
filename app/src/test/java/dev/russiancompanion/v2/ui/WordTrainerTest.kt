@@ -19,13 +19,13 @@ class WordTrainerTest {
         expected.forEach { (id, unit) -> assertEquals(id, unit, words.single { it.id == id }.unit) }
         assertEquals(12, words.single { it.russian == "Я бу́ду говори́ть" }.unit)
         assertEquals(9, words.single { it.russian == "зелёный" }.unit)
-        assertEquals(5, words.single { it.russian == "тётя" }.unit)
+        assertEquals(6, words.single { it.russian == "тётя" }.unit)
         assertEquals(words.size, words.distinctBy { it.english to spellingHint(it) }.size)
     }
 
     @Test fun everyUnitHasWordsAndEveryRecordingExists() {
-        assertEquals(1974, words.size)
-        assertEquals(1972, words.map { plainWord(it.russian) }.toSet().size)
+        assertEquals(1975, words.size)
+        assertEquals(1973, words.map { plainWord(it.russian) }.toSet().size)
         assertFalse(words.any { word -> word.english.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.CYRILLIC } })
         assertEquals((1..30).toSet(), words.map { it.unit }.toSet())
         (1..30).forEach { unit -> assertTrue("unit $unit", words.count { it.unit == unit } >= 15) }
