@@ -866,6 +866,7 @@ internal fun V2PracticeScreen(
     onSpeaking: () -> Unit = {},
     onReading: () -> Unit = {},
     onExam: () -> Unit = {},
+    onAlphabetCheck: () -> Unit = {},
 ) {
     val minute = rememberReviewMinute()
     val audio = LocalLessonAudio.current?.clips
@@ -879,6 +880,545 @@ internal fun V2PracticeScreen(
     val recommended = choices?.second
     val alphabetDetail = "Letter board, print pairs, and confusable forms."
     V2Scaffold(title = "Practice", tab = V2Tab.PRACTICE, onTab = onTab) {
+        PracticeGroupHeading("Today", "v2-practice-group-today")
+        Text(
+            recommended?.detail ?: alphabetDetail,
+            modifier = Modifier.semantics { testTag = "v2-practice-heading" },
+        )
+        V2PrimaryButton(recommended?.title ?: "Alphabet Lab", {
+            if (recommended == null) onAlphabet() else onLab(recommended.id)
+        }, tag = "v2-practice-recommended")
+        PracticeGroupHeading("By skill", "v2-practice-group-skill")
+        if (recommended != null) V2Card("Alphabet Lab", alphabetDetail, "Available", onAlphabet)
+        V2Card("Words", "Learn and review the words for your units, with recordings. New words and due words each day.",
+            null, onWords, tag = "v2-open-words")
+        V2Card("Listening: FAST conversations", "Hear a short conversation once at normal speed, answer, fill a gap, then read along.",
+            null, onListening, tag = "v2-open-listening")
+        V2Card("Speaking turns", "Answer aloud in $SPEAKING_SECONDS seconds, change a detail, ask a question back. Build a tutor brief.",
+            null, onSpeaking, tag = "v2-open-speaking")
+        V2Card("Reading and writing", "A short text for each of Units 1 to 20, three questions, then a few sentences of your own.",
+            null, onReading, tag = "v2-open-reading")
+        PracticeGroupHeading("Tests", "v2-practice-group-tests")
+        V2Card("Alphabet check: no chart", "The 33 letters and 20 words in the binder's decoding code, without the chart. Forms A to C or mixed practice.",
+            null, onAlphabetCheck, tag = "v2-open-alphabet-check")
+        V2Card("Short skills check: A1 or A2", "Words, listening, grammar and reading from Units 1 to 20, plus dialogues at A2, scored by part.",
+            null, onMockTest, tag = "v2-open-mock-test")
+        V2Card("Placement test", "Find the unit that matches what you already know.", null, onPlacement, tag = "v2-open-placement")
+        V2Card("55-minute rehearsal: timed", "Five timed parts like a rating test: listening, reading, grammar and words, writing, speaking.",
+            null, onExam, tag = "v2-open-exam")
+        V2SecondaryButton("Saved work", onSavedWork, tag = "v2-open-saved-work")
+        if (unit != null) {
+            V2SecondaryButton(
+                if (showPlan) "Hide full unit plan" else "Show full unit plan",
+                { showPlan = !showPlan },
+            )
+            if (showPlan) {
+                unit.sessions.forEach { session ->
+                    val done = doneSteps?.get(session.id) == true
+                    V2Status("${session.title} — ${if (done) "Recorded" else "Not finished"} · ${session.estimatedMinutes} min")
+                }
+            }
+        }
+        // Skill practice, the test plan, the week view and the listening shortcut sit below today's session.
+        Spacer(Modifier.height(12.dp))
+        V2SkillStepList(laterSkills, onStudy)
+        val testPlan = remember(minute) { testPlanSummary(TestPlanStore(context), java.time.LocalDate.now().toEpochDay()) }
+        V2Card("Test plan", testPlan, null, onTestPlan, tag = "v2-open-test-plan")
+        V2Card("This week", "Your hours, the binder lesson, the reader, your tutor and app practice in one place.", null, onWeek,
+            tag = "v2-open-week")
+        if (learner.currentUnitNumber > ALPHABET_LAST_UNIT) V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-today-listening")
+        // The count tiles sit below the plan so the plan and today's session stay at the top of a phone screen.
+        if (inputs != null) {
+            Spacer(Modifier.height(12.dp))
+            V2StatRow(
+                listOf(
+                    V2Stat("Words due", inputs.wordsDue),
+                    V2Stat("New words", inputs.wordsNew),
+                    V2Stat("Reviews due", inputs.dueReviews),
+                    V2Stat("Mistakes to fix", inputs.openMistakeTopics),
+                ),
+            )
+        }
+        if (unit != null) {
+            Spacer(Modifier.height(12.dp))
+            V2UnitTargetControl(unit.number, learner.unitTargets[unit.number], onSetUnitTarget)
+            Spacer(Modifier.height(12.dp))
+            Text("Unit assignments", style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading(); testTag = "v2-checklist" })
+            checklist.orEmpty().forEach { entry ->
+                val mark = when (entry.status) {
+                    V2AssignmentStatus.DONE -> "Done"
+                    V2AssignmentStatus.TODO -> "To do"
+                    V2AssignmentStatus.NOT_ASSIGNED -> "Not yet assigned"
+                }
+                Column(Modifier.padding(vertical = 4.dp).semantics(mergeDescendants = true) { testTag = "v2-checklist-${entry.id}" }) {
+                    Text("$mark · ${entry.label}")
+                    entry.detail?.let { V2Status(it) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun V2CourseScreen(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    onTab: (V2Tab) -> Unit,
+    onOpenUnit: (Int) -> Unit,
+) {
+    val recordedByUnit = rememberGoverned(pack, learner, label = "course") {
+        pack.units.associate { candidate ->
+            candidate.number to recordedSessionCount(pack, candidate, learner)
+        }
+    }
+    V2LazyScaffold(title = "Course", tab = V2Tab.COURSE, onTab = onTab) {
+        item {
+            Text(
+                "All thirty units are open. Study them in any order alongside your book.",
+                modifier = Modifier.padding(bottom = 12.dp).semantics { testTag = "v2-course-intro" },
+            )
+        }
+        items(pack.units, key = { it.id }) { unit ->
+            val state = unitState(pack, unit, learner)
+            val status = when (state) {
+                V2UnitState.CURRENT -> "Current"
+                V2UnitState.AVAILABLE -> "Available"
+                V2UnitState.COMPLETED -> "Completed"
+                V2UnitState.LOCKED -> "Locked"
+                V2UnitState.NOT_YET_INSTALLED -> "Not yet installed"
+            }
+            val progress = if (unit.sessions.isEmpty() || recordedByUnit == null) {
+                installLabel(unit)
+            } else {
+                "${recordedByUnit[unit.number] ?: 0}/${unit.sessions.size}"
+            }
+            V2UnitRow(
+                number = unit.number,
+                topic = unit.topicLabel(),
+                state = status,
+                progress = progress,
+                onClick = { onOpenUnit(unit.number) },
+            )
+        }
+    }
+}
+
+@Composable
+internal fun V2UnitScreen(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    unitNumber: Int,
+    onBack: () -> Unit,
+    onTab: (V2Tab) -> Unit,
+    onOpenSession: (String) -> Unit,
+    onAttestBook: (Int) -> Unit,
+    onAdvance: (Int) -> Unit,
+    onOpenCumulativeReview: () -> Unit = {},
+    onOpenUnitTest: () -> Unit = {},
+    onBinderSelfCheck: () -> Unit = {},
+    onSetCurrentUnit: (Int) -> Unit = {},
+    onOpenLessonNotes: () -> Unit = {},
+    onOpenFast: (Int) -> Unit = {},
+    onOpenWords: () -> Unit = {},
+    onOpenStep: (String, Int) -> Unit = { sessionId, _ -> onOpenSession(sessionId) },
+) {
+    val unit = pack.unit(unitNumber) ?: return
+    val state = unitState(pack, unit, learner)
+    val decision = rememberGoverned(pack, learner, label = "unit") { advancementDecision(pack, unit, learner) }
+    V2Scaffold(title = "Unit ${unit.number}", tab = V2Tab.COURSE, onTab = onTab, onBack = onBack) {
+        Text(
+            unit.topicLabel(),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading(); testTag = "v2-unit-heading" },
+        )
+        Text(
+            when (state) {
+                V2UnitState.NOT_YET_INSTALLED -> "Not yet installed"
+                V2UnitState.LOCKED -> "Locked by prerequisite"
+                V2UnitState.CURRENT -> "Current"
+                V2UnitState.AVAILABLE -> "Available"
+                V2UnitState.COMPLETED -> "Completed"
+            },
+            modifier = Modifier.semantics { testTag = "v2-unit-state" },
+        )
+        Text("Penguin Lesson ${unit.penguinLesson}", modifier = Modifier.semantics { testTag = "v2-unit-install" })
+        if (state == V2UnitState.NOT_YET_INSTALLED) {
+            Text("This unit is on the map so you can see the Penguin sequence. It has no lesson content, audio, or completion path.")
+            return@V2Scaffold
+        }
+        if (state == V2UnitState.LOCKED) {
+            Text("Finish the previous openable unit before this one opens as current work.")
+            return@V2Scaffold
+        }
+        if (unit.number == 1) {
+            Text("Letter board", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-section-letter-board" })
+            V2LetterBoard(pack.letters)
+            Spacer(Modifier.height(12.dp))
+        }
+        V2PrimaryButton("Read the lesson", onOpenLessonNotes, tag = "v2-open-lesson-notes")
+        FastLessons.forUnit(unit.number).forEach { fast ->
+            V2SecondaryButton(FastLessons.label(fast), { onOpenFast(fast) }, tag = "v2-open-fast-$fast")
+        }
+        V2SecondaryButton("Learn this unit's words", onOpenWords, tag = "v2-open-unit-words")
+        if (unit.number != learner.currentUnitNumber) {
+            V2SecondaryButton("Make this my current unit", { onSetCurrentUnit(unit.number) }, tag = "v2-set-current-unit")
+        }
+        Text("Sessions", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-section-sessions" })
+        unit.sessions.forEach { session ->
+            V2Card(
+                title = session.title,
+                body = "${session.estimatedMinutes} min · ${session.steps.size} steps",
+                onClick = { onOpenSession(session.id) },
+            )
+        }
+        V2SecondaryButton("I completed the book work for this unit", { onAttestBook(unit.number) })
+        unit.advancement?.let { rule ->
+            Text(
+                advancementRuleSummary(rule),
+                modifier = Modifier.semantics { testTag = "v2-advancement-rule" },
+            )
+        }
+        if (cumulativeReviewPolicy(unit.number) != null) {
+            Text(pack.reviewCopy.text("beforeAdvancing"))
+            V2SecondaryButton(cumulativeReviewTitle(pack, unit.number), onOpenCumulativeReview, tag = "v2-open-cumulative-review")
+        }
+        if (decision == null) {
+            V2Status("Preparing advancement")
+        } else {
+            V2Status(
+                if (decision.allowed) {
+                    "App unit complete. Your paper sheet's gate (80% first try, clean copy, mistakes logged) is separate."
+                } else {
+                    "Remaining: ${decision.remaining.joinToString("; ")}"
+                },
+            )
+            V2PrimaryButton("Mark unit done and go to the next", { onAdvance(unit.number) }, enabled = decision.allowed, tag = "v2-advance")
+            if (!decision.allowed) {
+                val missing = rememberGoverned(pack, learner, label = "unit-missing") { missingRecognitionChecks(pack, unit, learner) }
+                if (!missing.isNullOrEmpty()) {
+                    Text("Questions not yet answered correctly (${missing.size})", style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { testTag = "v2-missing-checks" })
+                    Text("Each of these must be answered right once in its lesson. Tap one to go straight to it.")
+                    missing.forEach { m ->
+                        val where = m.session?.let { "${it.title}, step ${m.stepIndex + 1}" } ?: "not in a lesson step"
+                        val cue = m.item.promptLetter?.takeIf { m.item.promptLetterRole == "CUE" }?.let { " ($it)" }.orEmpty()
+                        if (m.session != null) {
+                            V2SecondaryButton("${m.item.prompt}$cue · $where", { onOpenStep(m.session.id, m.stepIndex) },
+                                tag = "v2-missing-${m.item.id}")
+                        } else {
+                            V2LearnerText("${m.item.prompt}$cue · $where", modifier = Modifier.semantics { testTag = "v2-missing-${m.item.id}" })
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        V2UnitCourseworkSection(pack, learner, unit, onOpenUnitTest, onBinderSelfCheck)
+    }
+}
+
+@Composable
+internal fun V2SessionScreen(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    sessionId: String,
+    initialIndex: Int,
+    remedial: Boolean,
+    selections: Map<String, String>,
+    lockedItemIds: Set<String>,
+    pendingKeys: Set<String>,
+    noteDrafts: Map<String, String>,
+    onBack: () -> Unit,
+    onCompleteStep: (String, () -> Unit) -> Unit,
+    onAttempt: (String, String, String) -> Boolean,
+    onBookmark: (String, String) -> Unit,
+    onNoteDraft: (String, String) -> Unit,
+    onNote: (String, String) -> Unit,
+    onTutor: (String, String) -> Unit,
+    onOpenReference: (String) -> Unit,
+    onRemediate: (String) -> Unit,
+    onReturnToCheck: () -> Unit,
+    onPosition: (String, Int) -> Unit,
+    onFinished: () -> Unit,
+) {
+    val session = pack.session(sessionId) ?: return
+    var index by rememberSaveable(sessionId) {
+        mutableIntStateOf(initialIndex.coerceIn(0, session.steps.lastIndex))
+    }
+    val routeStep = session.steps[index]
+    var shownStepId by rememberSaveable(routeStep.id) { mutableStateOf(routeStep.id) }
+    val step = if (remedial) pack.step(shownStepId)?.second ?: routeStep else routeStep
+    val lessonAudio = LocalLessonAudio.current
+    val lessonClips = lessonAudio?.clips
+    LaunchedEffect(lessonAudio, pack, step.id) {
+        withContext(Dispatchers.IO) {
+            lessonAudio?.preloadStep(pack, step, includeWordClips = step.kind != "CHECK")
+        }
+    }
+    var activeListenWord by remember(step.id) { mutableStateOf<String?>(null) }
+    var answerDrafts by rememberSaveable(step.id) { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
+    // A new option order on each visit to a step, stable while the step stays open.
+    val optionVisit = rememberSaveable(step.id) { kotlin.random.Random.nextLong().toString(16) }
+    val lessonBack = V2LessonBackAction(step.id, answerDrafts.values.any { it }, onBack)
+    val requiredItemIds = remember(pack, step.id) { stepCompletionItemIds(pack, step.id).toSet() }
+    fun selectedAnswer(stepId: String, itemId: String): String? {
+        return selections[governedSelectionKey(stepId, itemId)]
+    }
+    val isolatedQuestions = remember(pack, step.id) {
+        step.kind == "CHECK" || pack.units.any { unit -> unit.objectives.any { objective ->
+            objective.gating && objective.checkItemIds.any { it in step.itemIds }
+        } }
+    }
+    var questionIndex by rememberSaveable(step.id) {
+        val unanswered = step.itemIds.indexOfFirst { selectedAnswer(step.id, it) == null }
+        mutableIntStateOf(if (unanswered >= 0) unanswered else step.itemIds.lastIndex.coerceAtLeast(0))
+    }
+    val visibleItemIds = if (isolatedQuestions) listOfNotNull(step.itemIds.getOrNull(questionIndex)) else step.itemIds
+    val nextQuestion = isolatedQuestions && questionIndex < step.itemIds.lastIndex
+    val questionState = rememberSaveableStateHolder()
+    val guidedPractice = if (remedial) reviewedGuidedPractice(pack, routeStep.id) else emptyList()
+    val guidedIndex = guidedPractice.indexOf(step.id)
+    val navigationOpen = remember { mutableStateOf(true) }
+    val consumedSteps = remember { mutableSetOf<String>() }
+    DisposableEffect(Unit) {
+        navigationOpen.value = true
+        onDispose { navigationOpen.value = false }
+    }
+    if (!remedial) {
+        LaunchedEffect(session.id, index) {
+            onPosition(session.id, index)
+        }
+    }
+    V2Scaffold(
+        title = session.title,
+        tab = null,
+        onTab = {},
+        onBack = lessonBack.back,
+        contentModifier = lessonStepMotion(step.id),
+        footer = {
+            androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
+                if (remedial && nextQuestion) {
+                    V2PrimaryButton(stringResource(R.string.assessment_next_question), { questionIndex += 1 },
+                        tag = "v2-next-practice")
+                } else if (remedial && guidedIndex < 0 && guidedPractice.isNotEmpty()) {
+                    V2PrimaryButton(
+                        text = "Review the guided practice",
+                        onClick = { shownStepId = guidedPractice.first() },
+                        tag = "v2-review-practice",
+                    )
+                } else if (remedial && guidedIndex >= 0 && guidedIndex < guidedPractice.lastIndex) {
+                    V2PrimaryButton(
+                        text = "Next guided practice",
+                        onClick = { shownStepId = guidedPractice[guidedIndex + 1] },
+                        tag = "v2-next-practice",
+                    )
+                } else if (remedial) {
+                    V2PrimaryButton(
+                        text = "Return to the check",
+                        onClick = onReturnToCheck,
+                        tag = "v2-return-to-check",
+                    )
+                } else {
+                    val requiredBeforeContinuing = if (nextQuestion) visibleItemIds.filter { it in requiredItemIds } else requiredItemIds
+                    val unanswered = requiredBeforeContinuing.any { selectedAnswer(step.id, it) == null }
+                    V2PrimaryButton(
+                        text = if (nextQuestion) stringResource(R.string.assessment_next_question)
+                            else if (index == session.steps.lastIndex) "Finish session" else step.dominantAction,
+                        onClick = {
+                            if (unanswered) return@V2PrimaryButton
+                            if (nextQuestion) {
+                                questionIndex += 1
+                                return@V2PrimaryButton
+                            }
+                            val stepId = step.id
+                            onCompleteStep(stepId) {
+                                if (!navigationOpen.value || !consumedSteps.add(stepId)) return@onCompleteStep
+                                if (index == session.steps.lastIndex) onFinished() else index += 1
+                            }
+                        },
+                        enabled = "step:${step.id}" !in pendingKeys && !unanswered,
+                        tag = "v2-session-continue",
+                    )
+                }
+            }
+        },
+    ) {
+        V2LearnerText(step.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-step-title" })
+        V2Status(stepStatus(index, session.steps.size, step.kind))
+        V2ProgressLine(index + 1, session.steps.size, Modifier.padding(bottom = 8.dp))
+            V2LearnerText(step.body)
+            if (requiredItemIds.any { selectedAnswer(step.id, it) == null }) {
+                V2Status(if (requiredItemIds.size == step.itemIds.size) {
+                    "Answer each item before this step is recorded."
+                } else {
+                    "Answer each required item before this step is recorded."
+                })
+            }
+        step.exampleIds.forEach { exampleId ->
+            val example = pack.example(exampleId) ?: return@forEach
+            V2LearnerText(
+                example.display,
+                style = MaterialTheme.typography.bodyLarge,
+                russianExample = true,
+                modifier = Modifier.semantics { testTag = "v2-example-$exampleId" },
+            )
+            if (example.note.isNotBlank()) {
+                V2LearnerText(
+                    example.note,
+                    modifier = Modifier.semantics { testTag = "v2-example-note-$exampleId" },
+                )
+            }
+            if (step.kind != "CHECK") {
+                val reference = lessonClips?.exampleReference(example.id, example.display)
+                V2WordListen(reference, step.id, example.id, example.display, activeListenWord) { activeListenWord = it }
+            }
+        }
+        step.unavailableReason?.let { V2Status("Unavailable: $it") }
+        step.bookDirection?.let { Text("Book work: $it") }
+        step.companionDirection?.let { Text("Companion: $it") }
+        step.referenceIds.forEach { id ->
+            V2SecondaryButton(pack.reference(id)?.title ?: id, { onOpenReference(id) })
+        }
+        if (isolatedQuestions && questionIndex > 0) {
+            V2SecondaryButton(stringResource(R.string.assessment_previous_question), { questionIndex -= 1 })
+        }
+        visibleItemIds.forEach { itemId ->
+            val item = pack.item(itemId) ?: return@forEach
+            questionState.SaveableStateProvider(governedSelectionKey(step.id, itemId)) {
+                if (itemId !in requiredItemIds) V2Status("Optional practice · not required to complete this step")
+                val selected = selectedAnswer(step.id, item.id)
+                val locked = item.id in lockedItemIds
+                V2QuestionCue(item, "v2-prompt-letter")
+                val displayedWord = if (step.kind == "CHECK") null
+                    else item.promptLetter?.takeIf { item.promptLetterRole == "CUE" } ?: selected
+                if (displayedWord != null) {
+                    val reference = lessonClips?.itemReference(item.id, displayedWord)
+                    V2WordListen(reference, step.id, item.id, displayedWord, activeListenWord) { activeListenWord = it }
+                }
+                V2LearnerText(item.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { testTag = "v2-item-prompt-${item.id}" })
+                if (item.isTypedResponse()) {
+                    V2TypedResponseInput(item, step.id, selected, !locked,
+                        onDraftChanged = { answerDrafts = answerDrafts + (item.id to it) }) { value -> onAttempt(item.id, value, step.id) }
+                } else lessonPresentedOptions(item, step.id, optionVisit).forEach { option ->
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = selected == option, enabled = !locked,
+                                role = Role.RadioButton,
+                                onClick = { if (selected != option) onAttempt(item.id, option, step.id) })
+                            .semantics { testTag = "v2-option-${item.id}-$option" },
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = selected == option,
+                            enabled = !locked,
+                            onClick = null,
+                        )
+                        V2LearnerText(option)
+                    }
+                }
+                if (selected != null) {
+                    val correct = scoreCheckedResponse(item, selected) == true
+                    V2AnswerOutcome(
+                        correct,
+                        if (correct) "Recorded as correct. ${item.feedback}" else "Not quite. Try again. ${item.feedback}",
+                        modifier = Modifier.semantics { testTag = "v2-item-feedback-${item.id}" },
+                    )
+                    selectedWrongOptionRationale(item, selected)?.let { rationale ->
+                        V2LearnerText(rationale, Modifier.semantics { testTag = "v2-item-rationale-${item.id}" })
+                    }
+                    if (!correct) {
+                        V2MistakeHelp(item, selected, tag = "v2-mistake-${item.id}")
+                        step.remediationStepId?.let { target ->
+                            V2SecondaryButton(
+                                "Open the explanation",
+                                { onRemediate(target) },
+                                tag = "v2-remediation-${item.id}",
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        val note = noteDrafts[step.id].orEmpty()
+        // Owner feedback 12/12/2026 ("too much crammed into every page"): bookmark, note and tutor tools sit behind one
+        // button, open by default only while a note draft exists.
+        var toolsOpen by rememberSaveable(step.id) { mutableStateOf(note.isNotBlank()) }
+        TextButton(
+            onClick = { toolsOpen = !toolsOpen },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { testTag = "v2-step-tools" },
+        ) { Text(if (toolsOpen) "Hide notes and bookmarks" else "Notes, bookmark and tutor") }
+        if (toolsOpen) androidx.compose.foundation.layout.Column(Modifier.semantics { testTag = "v2-step-tools-panel" }) {
+        V2SecondaryButton("Bookmark this step", { onBookmark(step.id, "STEP") })
+        OutlinedTextField(
+            value = note,
+            onValueChange = { onNoteDraft(step.id, it) },
+            label = { Text("Local note") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { testTag = "v2-note-draft" },
+        )
+        V2SecondaryButton(
+            "Save note",
+            { if (note.isNotBlank()) onNote(step.id, note) },
+            enabled = note.isNotBlank() && "note:${step.id}" !in pendingKeys,
+            tag = "v2-save-note",
+        )
+        V2SecondaryButton(
+            "Mark a question for a tutor",
+            { onTutor(step.id, note.ifBlank { "Please review this step." }) },
+            enabled = "tutor:${step.id}" !in pendingKeys,
+            tag = "v2-tutor",
+        )
+        }
+        learner.notes.filter { it.targetId == step.id }.forEach { saved ->
+            Text(
+                "Saved note: ${saved.text}",
+                modifier = Modifier.semantics { testTag = "v2-saved-note-${saved.id}" },
+            )
+        }
+        learner.tutorItems.filter { it.targetId == step.id }.forEach { saved ->
+            Text(
+                "Tutor question: ${saved.note}",
+                modifier = Modifier.semantics { testTag = "v2-saved-tutor-${saved.id}" },
+            )
+        }
+    }
+}
+
+@Composable
+internal fun V2PracticeScreen(
+    pack: V2CurriculumPack,
+    learner: V2LearnerView,
+    onTab: (V2Tab) -> Unit,
+    onAlphabet: () -> Unit,
+    onLab: (String) -> Unit,
+    onSavedWork: () -> Unit,
+    onWords: () -> Unit = {},
+    onPlacement: () -> Unit = {},
+    onMockTest: () -> Unit = {},
+    onListening: () -> Unit = {},
+    onSpeaking: () -> Unit = {},
+    onReading: () -> Unit = {},
+    onExam: () -> Unit = {},
+    onAlphabetCheck: () -> Unit = {},
+) {
+    val minute = rememberReviewMinute()
+    val audio = LocalLessonAudio.current?.clips
+    val choices = rememberGoverned(pack, learner, label = "practice", refreshKey = minute to audio) {
+        val offers = practiceOffers(pack, learner, audio)
+        val recommended = offers.firstOrNull { offer ->
+            offer.runnable && (offer.id in setOf("listening", "pronunciation") || practiceQueue(pack, learner, offer.id).isNotEmpty())
+        }
+        offers to recommended
+    }
+    val recommended = choices?.second
+    val alphabetDetail = "Letter board, print pairs, and confusable forms."
+    V2Scaffold(title = "Practice", tab = V2Tab.PRACTICE, onTab = onTab) {
+        PracticeGroupHeading("Today", "v2-practice-group-today")
         Text(
             recommended?.detail ?: alphabetDetail,
             modifier = Modifier.semantics { testTag = "v2-practice-heading" },
@@ -906,6 +1446,7 @@ internal fun V2PracticeScreen(
             V2Status("Preparing practice")
             return@V2Scaffold
         }
+        PracticeGroupHeading("Course labs", "v2-practice-group-labs")
         offers.filterNot { it.id == recommended?.id }.forEach { offer ->
             if (offer.runnable) {
                 V2Card(offer.title, offer.detail, "Optional", { onLab(offer.id) })
@@ -914,6 +1455,15 @@ internal fun V2PracticeScreen(
             }
         }
     }
+}
+
+@Composable
+private fun PracticeGroupHeading(text: String, tag: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading(); testTag = tag },
+    )
 }
 
 @Composable

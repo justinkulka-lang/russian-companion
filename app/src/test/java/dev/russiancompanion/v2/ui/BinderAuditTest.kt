@@ -188,7 +188,7 @@ class BinderAuditTest {
         val ui = File(root, "app/src/main/java/dev/russiancompanion/v2/ui")
         val notes = File(ui, "V2LessonNotes.kt").readText()
         assertTrue("if (unitNumber > ALPHABET_LAST_UNIT) onListening" in notes)
-        assertTrue("if (fastNumber != 1) onListening" in notes)
+        assertTrue("finishAction = if (fastNumber == 1 || onListening == null) null" in notes)
         assertTrue("if (learner.currentUnitNumber > ALPHABET_LAST_UNIT) V2SecondaryButton(\"Listen: FAST conversations\"" in File(ui, "V2Screens.kt").readText())
     }
 }

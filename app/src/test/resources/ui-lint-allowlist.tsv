@@ -462,7 +462,6 @@ v2/ui/V2FastAudio.kt	v2-fast-audio-help	Compose test tag for fast_audio_help, "P
 v2/ui/V2FastAudio.kt	v2-fast-audio-speed	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2FastAudio.kt	v2-fast-audio-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown (fast_audio_stop resource, "Stop %1$s")
 v2/ui/V2FastAudio.kt	v2-fast-audio-play-${}	Compose test tag (Modifier.testTag / tag parameter); not shown (fast_audio_play resource, "Play %1$s")
-v2/ui/V2LessonNotes.kt	v2-open-fast-audio	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-daily	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-know	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-anki	Compose test tag (Modifier.testTag / tag parameter); not shown
@@ -628,3 +627,9 @@ v2/ui/V2Speaking.kt	v2-speaking-simpler	Compose test tag (Modifier.testTag / tag
 v2/ui/V2Speaking.kt	v2-speaking-suggested	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Reading.kt	v2-reading-notebook	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Listening.kt	v2-listening-ending	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2LessonNotes.kt	v2-notes-finish-menu	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-practice-group-today	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-practice-group-skill	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-practice-group-tests	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-practice-group-labs	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Screens.kt	v2-open-alphabet-check	Compose test tag (Modifier.testTag / tag parameter); not shown

@@ -498,7 +498,7 @@ internal fun practiceOffers(
         ),
         runnable(
             "reading",
-            "Reading Lab",
+            "Stress and decoding",
             "Stress-marked closed responses from the units you have reached.",
         ),
         runnable(
@@ -508,7 +508,7 @@ internal fun practiceOffers(
         ),
         runnable(
             "vocabulary",
-            "Vocabulary and forms",
+            "Course questions: words and forms",
             "Lesson-filtered meaning and form checks from the units you have reached.",
         ),
         runnable(
@@ -517,7 +517,7 @@ internal fun practiceOffers(
             "Closed responses from units you have already completed, with recent misses first.",
         ),
         audioOffer(
-            "listening", "Listening Lab",
+            "listening", "Dictation",
             "Listen and type what you hear.", listeningItems(pack, learner, audio).isNotEmpty(),
         ),
         audioOffer(
@@ -527,7 +527,7 @@ internal fun practiceOffers(
         PracticeOffer(
             "handwriting",
             "Handwriting",
-            "Handwriting assets are not installed. Handwriting is not scored.",
+            "Handwriting is practised on paper: Unit 2 and your binder's cursive chart. It is not scored.",
             false,
             "HANDWRITING_ABSENT",
         ),

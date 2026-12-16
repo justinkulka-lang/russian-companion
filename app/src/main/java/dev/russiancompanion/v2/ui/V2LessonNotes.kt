@@ -324,7 +324,7 @@ internal fun V2LessonNotesScreen(
         onLastPage = { store.markRead(unitNumber) },
         audioOwner = unitNumber,
         onBack = onBack,
-        everyPageAction = if (onListening == null && onReading == null) null else {
+        finishAction = if (onListening == null && onReading == null) null else {
             {
                 // Units 1 and 2 are FAST 1, the alphabet: no conversation button there.
                 if (unitNumber > ALPHABET_LAST_UNIT) onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
@@ -372,13 +372,17 @@ internal fun V2FastLessonScreen(
         audioOwner = 100 + fastNumber,
         onBack = onBack,
         currentUnit = currentUnit,
-        firstPageAction = {
-            V2SecondaryButton("Listen to the FAST $fastNumber recordings", onOpenAudio, tag = "v2-open-fast-audio")
-        },
+        // Screens sheet: one audio button, scoped to the unit that opened this lesson; other activities in the finish menu.
         everyPageAction = {
-            // Codex audit M1: FAST 1 has no timed text lines, so its button names the album.
-            V2SecondaryButton(if (fastNumber == 1) "Play the FAST 1 album" else "Recordings with the text", onOpenAudio, tag = "v2-notes-fast-audio")
-            if (fastNumber != 1) onListening?.let { V2SecondaryButton("Listen: FAST conversations", it, tag = "v2-notes-listening") }
+            V2SecondaryButton(when {
+                callerUnit == FAST_PREP -> "Play the test prep part"
+                callerUnit > 0 -> "Play the Unit $callerUnit part"
+                fastNumber == 1 -> "Play the FAST 1 album"
+                else -> "Recordings with the text"
+            }, onOpenAudio, tag = "v2-notes-fast-audio")
+        },
+        finishAction = if (fastNumber == 1 || onListening == null) null else {
+            { V2SecondaryButton("Listen: FAST conversations", onListening, tag = "v2-notes-listening") }
         },
     )
 }
@@ -397,6 +401,7 @@ private fun LessonReader(
     firstPageAction: (@Composable () -> Unit)? = null,
     everyPageAction: (@Composable () -> Unit)? = null,
     currentUnit: Int? = null,
+    finishAction: (@Composable () -> Unit)? = null,
 ) {
     val pages = remember(blocks) { blocks?.let { paginateLessonNotes(it) }.orEmpty() }
     val recognition = remember(pages) { recognitionUnits(pages) }
@@ -498,6 +503,12 @@ private fun LessonReader(
             }
             everyPageAction?.let {
                 Spacer(Modifier.height(12.dp))
+                it()
+            }
+            // Screens sheet: the lesson's activities sit in one finish menu on the last page.
+            if (page == pages.lastIndex) finishAction?.let {
+                Text("When you finish this lesson:", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 12.dp).semantics { heading(); testTag = "v2-notes-finish-menu" })
                 it()
             }
             Spacer(Modifier.height(16.dp))

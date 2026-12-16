@@ -80,3 +80,15 @@ dev.russiancompanion.v2.FastLessonsTest
 dev.russiancompanion.v2.V2LearnerFieldsTest
 dev.russiancompanion.v2.ui.YearOneScreensTest
 dev.russiancompanion.v2.ui.ListeningSpeakingTest
+
+# Screens sheet (12/16/2026): lesson finish menu, scoped FAST audio, lab names, Practice groups.
+dev.russiancompanion.v2.LabCueCorrectionTest
+dev.russiancompanion.v2.PracticeRetrievalDigestTest
+dev.russiancompanion.v2.LabExplanationCorrectionTest
+dev.russiancompanion.v2.ui.BinderAuditTest
+dev.russiancompanion.v2.UiStringLintTest
+dev.russiancompanion.v2.UxBAccessibilityTest
+dev.russiancompanion.v2.RemainingReauditCorrectionTest
+dev.russiancompanion.v2.V2RebuildTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.FastLessonsTest
