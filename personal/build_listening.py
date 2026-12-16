@@ -9,7 +9,7 @@ Ogg clip per row from app/src/main/assets/fast-audio with ffmpeg. FAST 11 is nev
 
 Usage: python3 -I personal/build_listening.py
 """
-import pathlib, re, subprocess, unicodedata
+import os, pathlib, re, subprocess, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "app/src/main/assets"
@@ -63,7 +63,8 @@ def main():
         gap = stressed(gap)
         if not any(gap in re.findall(r"[А-Яа-яЁё́-]+", ru) for ru, _ in lines): raise SystemExit(f"{cid}: gap word {gap} is not in the transcript")
         clip = f"{cid}.ogg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-to", end, "-i", str(ASSETS / "fast-audio" / track),
+        # RC_SKIP_AUDIO=1 (the generated-files check on GitHub) rebuilds the text outputs only; ffmpeg versions differ byte for byte.
+        if not os.environ.get("RC_SKIP_AUDIO"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-to", end, "-i", str(ASSETS / "fast-audio" / track),
                         "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
         transcript = " | ".join(ru for ru, _ in lines)
         english = " | ".join(en for _, en in lines)

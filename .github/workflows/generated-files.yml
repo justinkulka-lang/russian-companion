@@ -1,0 +1,53 @@
+name: Generated files
+
+# Codex curriculum audit H7: every generated asset must be reproducible from personal/ sources. This rebuilds the
+# lessons, word table, listening clips list, speaking turns, reading tasks and follow-along captions in dependency
+# order and fails if any checked-in output differs. Audio is not re-encoded (ffmpeg output differs by version).
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Open dictionaries (Badestrand/russian-dictionary, pinned commit)
+        run: |
+          mkdir -p "$RUNNER_TEMP/dict"
+          for f in adjectives nouns others verbs; do
+            curl -sSfL --retry 4 -o "$RUNNER_TEMP/dict/$f.csv" \
+              "https://raw.githubusercontent.com/Badestrand/russian-dictionary/50e210c4803237779cb562bc1abcea529066031c/$f.csv"
+          done
+          cd "$RUNNER_TEMP/dict"
+          sha256sum -c - <<'SUMS'
+          89ab5d10dcd2f21f6b485de704aef372f32251468e3aa96f18b21e259f26b80a  adjectives.csv
+          c388f9e6dde51932832be8d7e9afdbe9f0acee72fcf70677f0fe25ea61293c84  nouns.csv
+          9f22a16b17fc9a564298112168b667fced11aafb254ccebf5b7544fc37cdaa92  others.csv
+          8659de6799b949fb35f080b08088fb7d347ed300490954ebb380a31642646e1d  verbs.csv
+          SUMS
+      - name: Rebuild in dependency order
+        env:
+          RC_SKIP_AUDIO: "1"
+        run: |
+          python3 personal/build_lessons.py
+          python3 -I personal/build_vocab.py "$RUNNER_TEMP/dict"
+          python3 personal/build_listening.py
+          python3 personal/check_russian.py "$RUNNER_TEMP/dict"
+      - name: Compare with the checked-in outputs
+        run: |
+          if ! git diff --exit-code --stat -- app/src/main/assets; then
+            git diff -- app/src/main/assets | head -200
+            echo "::error::Generated assets differ from their personal/ sources. Rebuild and commit them."
+            exit 1
+          fi
+          untracked="$(git ls-files --others --exclude-standard -- app/src/main/assets)"
+          if [ -n "$untracked" ]; then echo "::error::Untracked generated files: $untracked"; exit 1; fi
