@@ -159,8 +159,8 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
     val title = when (page) {
         0 -> "Welcome"
         1 -> "Study system"
-        2 -> "Starting point"
-        3 -> "Daily commitment"
+        2 -> "Your background"
+        3 -> "Daily goal"
         else -> "Ready"
     }
     V2Scaffold(
@@ -198,7 +198,7 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
                 CompanionToggle("I have a tutor now", tutor) { tutor = it }
             }
             2 -> {
-                Text("New to Cyrillic is the recommended start. These choices adjust guidance; you will still begin at Unit 1.")
+                Text("Your background adjusts the guidance only. It does not choose your unit: that comes after setup.")
                 StartingChoice(V2StartingPoint.NEW_TO_CYRILLIC, start) { start = it }
                 StartingChoice(V2StartingPoint.CAN_READ_CYRILLIC, start) { start = it }
                 StartingChoice(V2StartingPoint.RESUME_FROM_BOOK, start) { start = it }
@@ -215,6 +215,11 @@ internal fun V2OnboardingScreen(saveFailed: Boolean, onFinished: (V2OnboardingDr
             else -> {
                 Text("Unit 1 — Learning to read Russian", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 Text("You will learn printed letter identities, avoid Latin look-alike traps, and do Lesson 1 in your book.")
+                Text(
+                    "Already past Unit 1? Set your unit afterwards in Settings, or take the placement test in Practice. " +
+                        "Units never lock.",
+                    modifier = Modifier.semantics { testTag = "v2-onboarding-unit-later" },
+                )
             }
         }
         if (saveFailed) V2Status("The setup was not saved. Stay here and try again.")
@@ -334,13 +339,25 @@ internal fun V2TodayScreen(
         tab = V2Tab.TODAY,
         onTab = onTab,
         footer = {
-            androidx.compose.foundation.layout.Box(Modifier.padding(16.dp)) {
-                V2SecondaryButton(
-                    text = if (target.unavailable) "Unavailable" else "Browse unit work",
-                    onClick = { onContinue(target) },
-                    enabled = !target.unavailable,
-                    tag = "v2-continue",
-                )
+            // Screens sheet: the first plan step stays pinned beside unit work while the rest of Today scrolls.
+            androidx.compose.foundation.layout.Row(
+                Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+            ) {
+                val pinned = plan?.firstOrNull()?.takeIf { it.kind != StudyStepKind.UNIT_WORK }
+                if (pinned != null) {
+                    androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+                        V2PrimaryButton("Next: ${pinned.title}", { onStudy(pinned) }, tag = "v2-today-pinned")
+                    }
+                }
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+                    V2SecondaryButton(
+                        text = if (target.unavailable) "Unavailable" else "Browse unit work",
+                        onClick = { onContinue(target) },
+                        enabled = !target.unavailable,
+                        tag = "v2-continue",
+                    )
+                }
             }
         },
     ) {
@@ -442,6 +459,16 @@ internal fun V2CourseScreen(
             )
         }
         items(pack.units, key = { it.id }) { unit ->
+            if (unit.number == 1 || unit.number == WORD_PACE_LAST_UNIT + 1) {
+                Text(
+                    if (unit.number == 1) "Before the rating test: Units 1 to $WORD_PACE_LAST_UNIT"
+                    else "After the rating test: Units ${WORD_PACE_LAST_UNIT + 1} to 30",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(vertical = 8.dp).semantics {
+                        heading(); testTag = if (unit.number == 1) "v2-course-target" else "v2-course-post-test"
+                    },
+                )
+            }
             val state = unitState(pack, unit, learner)
             val status = when (state) {
                 V2UnitState.CURRENT -> "Current"
@@ -494,6 +521,17 @@ internal fun V2UnitScreen(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-unit-heading" },
         )
+        // Screens sheet: the unit page leads with where it sits in the binder.
+        Text(
+            if (unit.number <= WORD_PACE_LAST_UNIT) {
+                "Binder Lesson ${unit.penguinLesson}: planned from ${planDay(binderUnitDay(unit.number - 1))} to " +
+                    "${planDay(binderUnitDay(unit.number))}, before the rating test."
+            } else {
+                "Binder Lesson ${unit.penguinLesson}: after the rating test. Lessons 21 to 30 are post-test study."
+            },
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { testTag = "v2-unit-binder-position" },
+        )
         Text(
             when (state) {
                 V2UnitState.NOT_YET_INSTALLED -> "Not yet installed"
@@ -535,6 +573,9 @@ internal fun V2UnitScreen(
             )
         }
         V2SecondaryButton("I completed the book work for this unit", { onAttestBook(unit.number) })
+        Text("App progress", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading(); testTag = "v2-unit-app-progress" })
+        V2Status("App credit only. Your binder sheet's gate is recorded on paper.")
         unit.advancement?.let { rule ->
             Text(
                 advancementRuleSummary(rule),
@@ -717,8 +758,9 @@ internal fun V2SessionScreen(
                     "Answer each required item before this step is recorded."
                 })
             }
-        step.exampleIds.forEach { exampleId ->
-            val example = pack.example(exampleId) ?: return@forEach
+        // Screens sheet: one example, then the attempt; the step's other examples follow the questions.
+        val showExample: @Composable (String) -> Unit = showExample@{ exampleId ->
+            val example = pack.example(exampleId) ?: return@showExample
             V2LearnerText(
                 example.display,
                 style = MaterialTheme.typography.bodyLarge,
@@ -736,6 +778,8 @@ internal fun V2SessionScreen(
                 V2WordListen(reference, step.id, example.id, example.display, activeListenWord) { activeListenWord = it }
             }
         }
+        val laterExamples = if (visibleItemIds.isEmpty()) emptyList() else step.exampleIds.drop(1)
+        (step.exampleIds - laterExamples.toSet()).forEach { showExample(it) }
         step.unavailableReason?.let { V2Status("Unavailable: $it") }
         step.bookDirection?.let { Text("Book work: $it") }
         step.companionDirection?.let { Text("Companion: $it") }
@@ -803,6 +847,12 @@ internal fun V2SessionScreen(
                     }
                 }
             }
+        }
+        if (laterExamples.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Text("More examples", style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { heading(); testTag = "v2-more-examples" })
+            laterExamples.forEach { showExample(it) }
         }
         Spacer(Modifier.height(12.dp))
         val note = noteDrafts[step.id].orEmpty()

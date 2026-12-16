@@ -126,7 +126,16 @@ internal fun V2ReadingScreen(onBack: () -> Unit, startUnit: Int? = null) {
             return@V2Scaffold
         }
         V2Status("${tasks.count { it.id in results }} of ${tasks.size} done.")
+        // Screens sheet: resume the next text not yet done, then the list by unit block.
+        tasks.firstOrNull { it.id !in results }?.let { next ->
+            V2PrimaryButton("Resume: Unit ${next.unit}, ${next.title}", { openId = next.id }, tag = "v2-reading-resume")
+        }
         tasks.forEach { task ->
+            if (task === tasks.first() || (task.unit - 1) / 5 != (tasks[tasks.indexOf(task) - 1].unit - 1) / 5) {
+                val from = (task.unit - 1) / 5 * 5 + 1
+                Text("Units $from to ${from + 4}", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+            }
             val result = results[task.id]
             val status = when {
                 result == null -> "New"
@@ -179,7 +188,11 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
                 Text("2. Questions", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 V2Status("Question ${question + 1} of ${task.questions.size}")
                 V2ProgressLine(question + 1, task.questions.size, Modifier.padding(bottom = 8.dp))
-                task.text.forEach { line -> V2LearnerText(line, style = MaterialTheme.typography.bodyLarge, russianExample = true) }
+                // Screens sheet: the passage stays above the one question and can fold away at large font sizes.
+                var passageOpen by rememberSaveable(task.id) { mutableStateOf(true) }
+                V2SecondaryButton(if (passageOpen) "Hide the text" else "Show the text again", { passageOpen = !passageOpen },
+                    tag = "v2-reading-passage-toggle")
+                if (passageOpen) task.text.forEach { line -> V2LearnerText(line, style = MaterialTheme.typography.bodyLarge, russianExample = true) }
                 Text(q.question, style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(top = 8.dp).semantics { testTag = "v2-reading-question" })
                 // Audit L2: the order changes with each visit, so a repeat cannot be answered by position.

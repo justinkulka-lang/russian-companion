@@ -296,7 +296,8 @@ internal fun V2NavHost(
                 })
         }
         composable<V2ListeningRoute> {
-            V2ListeningScreen(onBack = { navController.popBackStack() })
+            V2ListeningScreen(onBack = { navController.popBackStack() }, currentUnit = state.learner?.currentUnitNumber ?: 0,
+                onAlphabetTrack = { navController.navigate(V2FastAudioRoute(1, state.learner?.currentUnitNumber ?: 0)) })
         }
         composable<V2ListeningFastRoute> { entry ->
             val route = entry.toRoute<V2ListeningFastRoute>()

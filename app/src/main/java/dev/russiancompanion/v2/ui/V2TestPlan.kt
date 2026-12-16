@@ -236,7 +236,19 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
     var score by rememberSaveable { mutableStateOf("") }
     var customMinutes by rememberSaveable { mutableStateOf("") }
     var sittingText by rememberSaveable { mutableStateOf("") }
+    var section by rememberSaveable { mutableStateOf(PlanSection.LOG) }
     V2Scaffold(title = "Test plan", tab = null, onTab = {}, onBack = onBack) {
+        // Screens sheet: one next deadline leads; log, pace and checkpoint are separate views.
+        Text(nextPlanDeadline(store, finished, today), style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { testTag = "v2-plan-next-deadline" })
+        FlowRow(Modifier.fillMaxWidth()) {
+            PlanSection.entries.forEach { sec ->
+                TextButton(onClick = { section = sec }, modifier = Modifier.semantics { testTag = "v2-plan-section-${sec.name.lowercase()}" }) {
+                    Text(if (sec == section) sec.label + " ✓" else sec.label)
+                }
+            }
+        }
+        if (section == PlanSection.PACE) {
         Text(
             "Plan B: Penguin Lessons 1 to $PLAN_LAST_LESSON before the rating test. Best case the week of " +
                 "${planDay(BEST_CASE_TEST_DAY.toEpochDay())}; main date ${planDay(MAIN_TEST_DAY.toEpochDay())}.",
@@ -248,6 +260,8 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
                 "and enter its rating here. ${planDay(BEST_CASE_TEST_DAY.toEpochDay())} is a best case only if you are ahead.",
             modifier = Modifier.semantics { testTag = "v2-plan-binder-dates" },
         )
+        }
+        if (section == PlanSection.LOG) {
 
         Text("Binder sittings", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         val sitting = remember(version) { store.binderSitting }
@@ -305,7 +319,7 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
             changed()
         }, tag = "v2-plan-undo-minutes")
 
-        Text("Penguin lessons and the forecast", style = MaterialTheme.typography.titleMedium,
+        Text("Penguin lessons finished", style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         val last = finished.keys.maxOrNull() ?: 0
         V2Status(if (last == 0) "No lesson marked finished yet." else "Last lesson finished: $last, on ${planDay(finished.getValue(last))}.")
@@ -319,6 +333,12 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
             store.undoLesson(last)
             changed()
         }) { Text("Undo Lesson $last") }
+        }
+        if (section == PlanSection.PACE) {
+        val last = finished.keys.maxOrNull() ?: 0
+        Text("Forecast", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+        V2Status(if (last == 0) "No lesson marked finished yet." else "Last lesson finished: $last, on ${planDay(finished.getValue(last))}.")
         val projected = projectedFinishDay(finished, today)
         val pace = daysPerLesson(finished)
         Text(
@@ -341,6 +361,8 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
             },
         )
 
+        }
+        if (section == PlanSection.CHECKPOINT) {
         Text("Interim test", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         OutlinedTextField(
             value = interimText,
@@ -392,7 +414,24 @@ internal fun V2TestPlanScreen(onBack: () -> Unit) {
         store.focus?.takeIf { version >= 0 && today - it.second in 0 until FOCUS_DAYS }?.let { (s, start) ->
             V2Status("Focus: ${s.label} through ${planDay(start + FOCUS_DAYS - 1)}. ${focusAdvice(s)}")
         }
+        }
     }
+}
+
+internal enum class PlanSection(val label: String) { LOG("Log"), PACE("Pace"), CHECKPOINT("Checkpoint") }
+
+/** Screens sheet: the one next date that matters, earliest first. */
+internal fun nextPlanDeadline(store: TestPlanStore, finished: Map<Int, Long>, today: Long): String {
+    val next = (finished.keys.maxOrNull() ?: 0) + 1
+    val candidates = buildList {
+        store.interimDay?.takeIf { it >= today }?.let { add(it to "Interim test") }
+        store.paceCheckpointDay?.let { it + 14 }?.takeIf { it >= today }?.let { add(it to "Take the OPIc (A1 checkpoint)") }
+        if (next <= PLAN_LAST_LESSON) binderUnitDay(next).takeIf { it >= today }?.let { add(it to "Binder plan: Lesson $next done") }
+        BINDER_BLOCK4_DAY.toEpochDay().takeIf { it >= today }?.let { add(it to "Block 4 passed") }
+        MAIN_TEST_DAY.toEpochDay().takeIf { it >= today }?.let { add(it to "Rating test") }
+    }
+    val first = candidates.minByOrNull { it.first } ?: return "No deadline ahead in the plan."
+    return "Next: ${first.second} by ${planDay(first.first)} (${first.first - today} days)."
 }
 
 internal fun focusAdvice(skill: TestSkill): String = when (skill) {

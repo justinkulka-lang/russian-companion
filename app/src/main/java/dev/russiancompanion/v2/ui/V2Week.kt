@@ -9,6 +9,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -124,14 +126,21 @@ internal fun V2WeekScreen(
     V2Scaffold(title = "This week", tab = null, onTab = {}, onBack = onBack) {
         Text("The last seven days, across the binder, the reader, your tutor and this app.",
             modifier = Modifier.semantics { testTag = "v2-week-heading" })
-        Text("Time", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+        // Screens sheet: the next sitting and the plan rate lead; time by activity opens separately.
+        val sitting = plan.binderSitting
+        Text(if (sitting == null) "Next sitting: enter your last finished sitting in the test plan."
+            else "Next sitting: ${sitting.first + 1} (last finished ${sitting.first}, on ${planDay(sitting.second)}).",
+            style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp).semantics { testTag = "v2-week-next-sitting" })
+        Text(binderRateLine(binderWeekMinutes(summary.minutes)) + " Tutor and Anki time don't count toward it.",
+            modifier = Modifier.semantics { testTag = "v2-week-binder-rate" })
         V2Status("${total / 60} h ${total % 60} min logged. ${weekTargetLine(total)}")
-        StudyKind.entries.forEach { kind ->
+        var showTime by rememberSaveable { mutableStateOf(false) }
+        V2SecondaryButton(if (showTime) "Hide time by activity" else "Time by activity", { showTime = !showTime },
+            tag = "v2-week-time-toggle")
+        if (showTime) StudyKind.entries.forEach { kind ->
             val m = summary.minutes[kind] ?: 0
             V2Status("${kind.label}: ${m / 60} h ${m % 60} min")
         }
-        Text(binderRateLine(binderWeekMinutes(summary.minutes)) + " Tutor and Anki time don't count toward it.",
-            modifier = Modifier.semantics { testTag = "v2-week-binder-rate" })
         V2SecondaryButton("Log minutes", onTestPlan, tag = "v2-week-log")
 
         Text("Binder", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })

@@ -2,6 +2,9 @@ package dev.russiancompanion.v2.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -106,11 +109,16 @@ internal fun V2MistakeHelp(item: V2CheckItem, response: String, answerShown: Boo
         } else null
     }
     if (rule == null && diagnosis == null) return
+    // Screens sheet: one corrective distinction first; the full rule waits behind a button so the retry stays in view.
+    var ruleOpen by androidx.compose.runtime.saveable.rememberSaveable(item.id) { androidx.compose.runtime.mutableStateOf(false) }
     Column(Modifier.padding(vertical = 6.dp).semantics { testTag = tag }) {
         diagnosis?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         rule?.let {
-            Text("The rule", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-            V2LearnerText(it)
+            androidx.compose.material3.TextButton(
+                onClick = { ruleOpen = !ruleOpen },
+                modifier = Modifier.heightIn(min = 48.dp).semantics { testTag = "$tag-rule-toggle" },
+            ) { Text(if (ruleOpen) "Hide the rule" else "Show the rule") }
+            if (ruleOpen) V2LearnerText(it)
         }
     }
 }
@@ -204,22 +212,34 @@ internal fun V2MistakeLogScreen(
             Text("No wrong answers yet. Mistakes you make in lessons and the practice labs are collected here by topic.")
             return@V2Scaffold
         }
-        Text("Topics you have missed, newest first. Topics where your latest answers are all right move to the bottom. " +
-            "Each topic shows your binder's error code (C case, A aspect, G agreement, V verb form, S spelling, W word choice, " +
-            "O word order, P pronunciation or stress, L listening) for your paper mistake log.")
-        entries.map { it.unitNumber }.distinct().sorted().forEach { unit ->
+        // Screens sheet: this unit first, with counts; every unit stays one tap away.
+        var allUnits by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+        val unitNow = learner.currentUnitNumber
+        val shown = if (allUnits) entries else entries.filter { it.unitNumber == unitNow }
+        val openHere = entries.count { it.unitNumber == unitNow && !it.fixedSince }
+        val openAll = entries.count { !it.fixedSince }
+        V2Status("Unit $unitNow: ${entries.count { it.unitNumber == unitNow }} topics missed, $openHere still open. " +
+            "All units: ${entries.size} topics, $openAll still open.")
+        V2SecondaryButton(if (allUnits) "Show Unit $unitNow only" else "Show every unit", { allUnits = !allUnits },
+            tag = "v2-mistake-log-scope")
+        Text("Newest first; topics you now answer right move to the bottom. Each shows your binder's error code (C case, " +
+            "A aspect, G agreement, V verb form, S spelling, W word choice, O word order, P pronunciation or stress, " +
+            "L listening) for your paper mistake log.")
+        if (shown.isEmpty()) V2Status("No missed topics in Unit $unitNow. Show every unit to see earlier ones.")
+        shown.map { it.unitNumber }.distinct().sorted().forEach { unit ->
             topBinderCode(entries, unit, codes)?.let { code ->
                 val open = entries.count { it.unitNumber == unit && !it.fixedSince }
-                V2Status("Unit $unit: most of your app wrong answers carry code $code ($open topics still open). Use your paper " +
-                    "log to pick the Basic Russian weak-spot exercise.")
+                V2Status("Unit $unit: code $code is the most common open app topic ($open topics still open). Use your paper " +
+                    "log to pick the exercise.")
             }
         }
-        entries.forEach { entry ->
+        shown.forEach { entry ->
             Column(Modifier.padding(vertical = 8.dp).semantics { testTag = "v2-mistake-log-${entry.objectiveId}" }) {
                 V2LearnerText("Unit ${entry.unitNumber} · ${binderErrorCode(entry, codes)} · ${entry.title}", style = MaterialTheme.typography.titleSmall)
                 V2Status(if (entry.fixedSince) "Missed ${entry.misses} times, now answered right" else "Missed ${entry.misses} times, still to fix")
                 rules[entry.objectiveId]?.let { V2LearnerText(it) }
-                V2SecondaryButton("Read the Unit ${entry.unitNumber} lesson", { onOpenLesson(entry.unitNumber) })
+                if (!entry.fixedSince) V2SecondaryButton("Retry: read the Unit ${entry.unitNumber} lesson, then answer again",
+                    { onOpenLesson(entry.unitNumber) })
             }
         }
     }

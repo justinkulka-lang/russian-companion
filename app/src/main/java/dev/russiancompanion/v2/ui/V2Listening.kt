@@ -123,6 +123,9 @@ internal fun gappedTranscript(clip: ListeningClip): List<String> {
 internal fun gapAnswerRight(response: String, clip: ListeningClip): Boolean = plainWord(response) == plainWord(clip.gap)
 
 /** One result per clip: the day, whether the first answer was right and whether the gap was right. */
+/** Screens sheet: a missed clip comes back after this many days. */
+internal const val LISTENING_RETRY_DAYS = 2L
+
 internal data class ListeningResult(val day: Long, val firstRight: Boolean, val gapRight: Boolean,
     val firstEverRight: Boolean = firstRight, val completed: Boolean = true)
 
@@ -150,7 +153,13 @@ internal class ListeningStore(context: Context) {
 }
 
 @Composable
-internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null, unitNumber: Int? = null) {
+internal fun V2ListeningScreen(
+    onBack: () -> Unit,
+    onlyFast: Int? = null,
+    unitNumber: Int? = null,
+    currentUnit: Int = 0,
+    onAlphabetTrack: () -> Unit = {},
+) {
     val context = LocalContext.current
     val all = remember { readListeningClips(context) }
     var browseAll by rememberSaveable { mutableStateOf(false) }
@@ -164,7 +173,9 @@ internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null, unitNu
     val open = clips.firstOrNull { it.id == openId }
     if (open != null) {
         BackHandler { openId = null }
-        V2ListeningTask(open, onFirst = { right ->
+        val siblings = clips.filter { it.fast == open.fast }
+        V2ListeningTask(open, "${FastLessons.label(open.fast)}" + (if (open.lesson > 0) " · Lesson ${open.lesson}" else "") +
+            " · conversation ${siblings.indexOf(open) + 1} of ${siblings.size}", onFirst = { right ->
             if (open.id !in results) {
                 store.save(open.id, ListeningResult(LocalDate.now().toEpochDay(), right, false, completed = false))
                 results = store.all()
@@ -199,8 +210,23 @@ internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null, unitNu
                 else "No conversation is assigned up to this unit yet. Use this unit's FAST album, or come back after the next unit.",
                 modifier = Modifier.semantics { testTag = "v2-listening-none" })
         }
+        // Screens sheet: at Units 1 and 2 the assigned listening is FAST 1's alphabet tracks, even from the unfiltered list.
+        if (!scoped && !browseAll && currentUnit in 1..ALPHABET_LAST_UNIT) {
+            V2Card("Your listening now: FAST 1, the alphabet", "Units 1 and 2 have no conversations. Play FAST 1's alphabet " +
+                "tracks; the conversations below are for later units.", null, onAlphabetTrack, tag = "v2-listening-alphabet")
+        }
         if (scoped && !browseAll) V2SecondaryButton("Browse all conversations", { browseAll = true }, tag = "v2-listening-browse-all")
         if (clips.isEmpty()) return@V2Scaffold
+        // Earlier misses come first, then the next new clip.
+        val recommended = clips.firstOrNull { results[it.id]?.let { r -> !r.completed || !r.firstRight } == true &&
+            (results[it.id]?.day ?: 0L) + LISTENING_RETRY_DAYS <= LocalDate.now().toEpochDay() }
+            ?: clips.firstOrNull { it.id !in results }
+        if (recommended != null) {
+            val miss = recommended.id in results
+            V2PrimaryButton((if (miss) "Retry an earlier miss: " else "Next: ") + "${FastLessons.label(recommended.fast)}, " +
+                "conversation ${clips.filter { it.fast == recommended.fast }.indexOf(recommended) + 1}",
+                { openId = recommended.id }, tag = "v2-listening-recommended")
+        }
         val firstTry = clips.count { results[it.id]?.let { r -> r.completed && r.firstEverRight } == true }
         val tried = clips.count { results[it.id]?.completed == true }
         V2Status("$tried of ${clips.size} clips done. Right on the first listen: $firstTry.")
@@ -211,11 +237,11 @@ internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null, unitNu
                 val result = results[clip.id]
                 val status = when {
                     result == null -> "New"
-                    !result.completed || !result.firstRight -> "Try again"
+                    !result.completed || !result.firstRight -> "Try again from ${planDay(result.day + LISTENING_RETRY_DAYS)}"
                     result.firstEverRight -> "Right first time"
                     else -> "Done"
                 }
-                V2Card("Conversation ${i + 1}", clip.question, status, { openId = clip.id }, tag = "v2-listening-open-${clip.id}")
+                V2Card("Conversation ${i + 1}" + (if (clip.lesson > 0) " · Lesson ${clip.lesson}" else ""), clip.question, status, { openId = clip.id }, tag = "v2-listening-open-${clip.id}")
             }
         }
     }
@@ -224,7 +250,7 @@ internal fun V2ListeningScreen(onBack: () -> Unit, onlyFast: Int? = null, unitNu
 private enum class ListeningStage { HIDDEN, GAP, READ }
 
 @Composable
-private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onDone: (ListeningResult) -> Unit, onBack: () -> Unit) {
+private fun V2ListeningTask(clip: ListeningClip, where: String, onFirst: (Boolean) -> Unit, onDone: (ListeningResult) -> Unit, onBack: () -> Unit) {
     val engine = LocalLessonAudio.current?.engine
     rememberWordPlayback("listening-${clip.id}")
     val playback = remember(clip.id) { FastPlayback() }
@@ -255,7 +281,7 @@ private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onD
     }
 
     V2Scaffold(title = "Listening", tab = null, onTab = {}, onBack = onBack) {
-        Text(FastLessons.label(clip.fast), style = MaterialTheme.typography.labelLarge)
+        Text(where, style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { testTag = "v2-listening-where" })
         when (stage) {
             ListeningStage.HIDDEN -> {
                 Text("1. Listen with the text hidden", style = MaterialTheme.typography.titleMedium,
@@ -332,6 +358,11 @@ private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onD
                     }
                 }
                 Text("Say each line along with the recording, then finish.")
+                if (picked != clip.answer || !gapAnswerRight(typed, clip)) {
+                    Text("Come back to this one from ${planDay(LocalDate.now().toEpochDay() + LISTENING_RETRY_DAYS)}: " +
+                        "it moves to the top of the list then.", style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.semantics { testTag = "v2-listening-retry-date" })
+                }
                 V2PrimaryButton("Finish", {
                     playback.stop()
                     engine?.stopPlayback()

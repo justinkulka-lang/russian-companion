@@ -46,6 +46,17 @@ internal fun V2CumulativeReviewScreen(pack: V2CurriculumPack, learner: V2Learner
         Text(pack.reviewCopy.text("count", "completed" to state.completed.size, "total" to a.slots.size), Modifier.semantics { testTag = "v2-review-count" })
         a.slots.forEachIndexed { index, slot ->
             val item = pack.item(slot.itemId) ?: return@forEachIndexed
+            // Screens sheet: each slot carries its number and state, and the next open slot is marked as the one to do.
+            val nextOpen = (a.slots.indices).firstOrNull { it !in state.completed }
+            Text(
+                "Question ${index + 1} of ${a.slots.size}" + when {
+                    index in state.completed -> " · done"
+                    index == nextOpen -> " · answer this one next"
+                    else -> ""
+                },
+                style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { testTag = "v2-review-slot-$index" },
+            )
             V2LearnerText(item.prompt)
             if (item.promptLetterRole == "CUE") item.promptLetter?.let { V2LearnerText(it) }
             val latest = learner.reviewAnswers.filter { it.assignmentId == a.id && it.slotIndex == index }
@@ -73,6 +84,8 @@ internal fun V2CumulativeReviewScreen(pack: V2CurriculumPack, learner: V2Learner
         }
         if (state.completed.size == a.slots.size) {
             Text(pack.reviewCopy.text("complete"))
+            Text("All ${a.slots.size} questions are right. The list above stays for a last read-through.",
+                Modifier.semantics { testTag = "v2-review-list-end" })
             V2PrimaryButton(pack.reviewCopy.text("returnToGate", "unit" to targetUnit), onGate, tag = "v2-review-gate")
         }
     }

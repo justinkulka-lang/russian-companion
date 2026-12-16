@@ -431,10 +431,6 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                         else situation.followUps.forEachIndexed { i, q -> if (i != surprise) FollowUpLine(q) }
                     }
                 }
-                V2SecondaryButton(if (brief) "In the tutor brief ✓" else "Add to the tutor brief", {
-                    brief = !brief
-                    store.setBrief(situation.id, brief)
-                }, tag = "v2-speaking-add-brief")
                 // Codex audit M3: finishing records how it went, so a viewed task is not counted as spoken.
                 Text("Did you answer each turn aloud, change one detail and ask back, without looking at the model?",
                     modifier = Modifier.padding(top = 12.dp))
@@ -445,6 +441,11 @@ private fun V2SpeakingTask(situation: SpeakingSituation, store: SpeakingStore, o
                         store.setSelfCheck(situation.id, option)
                     }, tag = option.tag)
                 }
+                // Screens sheet: the tutor choice sits in the summary, after the self-check.
+                V2SecondaryButton(if (brief) "In the tutor brief ✓" else "Add to the tutor brief", {
+                    brief = !brief
+                    store.setBrief(situation.id, brief)
+                }, tag = "v2-speaking-add-brief")
                 V2PrimaryButton("Finish", onDone, tag = "v2-speaking-finish")
             }
         }
@@ -477,11 +478,16 @@ internal fun V2TutorBriefScreen(onBack: () -> Unit) {
             modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-brief-goal" },
         )
         val chosen = situations.filter { refresh >= 0 && store.inBrief(it.id) }
-        Text("Situations to practise", style = MaterialTheme.typography.titleMedium,
+        var showRest by rememberSaveable { mutableStateOf(false) }
+        Text("Situation to practise", style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         if (chosen.isEmpty()) Text("None yet. Finish a speaking turn and add it to the brief.")
-        chosen.forEach { s ->
-            Column(Modifier.padding(vertical = 6.dp)) {
+        // Screens sheet: one situation and one question lead; the rest of the brief opens on request.
+        chosen.forEachIndexed { index, s ->
+            if (index > 0 && !showRest) return@forEachIndexed
+            if (index == 1) Text("Also in the brief", style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+            Column(Modifier.padding(vertical = 6.dp).semantics { testTag = "v2-brief-situation-$index" }) {
                 Text(s.situation, style = MaterialTheme.typography.titleSmall)
                 s.turns.forEachIndexed { i, t ->
                     Text("${i + 1}. ${t.task}")
@@ -490,8 +496,8 @@ internal fun V2TutorBriefScreen(onBack: () -> Unit) {
                     }
                 }
                 if (s.followUps.isNotEmpty()) {
-                    Text("Ask me:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
-                    s.followUps.forEach { q -> FollowUpLine(q) }
+                    Text("Ask me this:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
+                    FollowUpLine(s.followUps[surpriseFollowUp(s, java.time.LocalDate.now().toEpochDay())])
                 }
                 V2SecondaryButton("Take out of the brief", {
                     store.setBrief(s.id, false)
@@ -500,7 +506,12 @@ internal fun V2TutorBriefScreen(onBack: () -> Unit) {
             }
         }
         val missed = clips.filter { listening[it.id]?.firstRight == false }
-        if (missed.isNotEmpty()) {
+        val more = (chosen.size - 1).coerceAtLeast(0) + missed.size
+        if (more > 0) {
+            V2SecondaryButton(if (showRest) "Hide the rest of the brief" else "The rest of the brief ($more more)",
+                { showRest = !showRest }, tag = "v2-brief-show-rest")
+        }
+        if (showRest && missed.isNotEmpty()) {
             Text("Listening you missed the first time", style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = 12.dp).semantics { heading() })
             Text("Ask your tutor to say something similar at normal speed and check that you catch it.")

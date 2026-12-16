@@ -13,6 +13,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -68,6 +70,8 @@ internal data class ExamQuestion(
     val audioPath: String? = null,
     val text: List<String>? = null,
     val item: V2CheckItem? = null,
+    /** Codex audit M3: this clip was heard before, in an earlier rehearsal or in practice. */
+    val repeat: Boolean = false,
 )
 
 internal data class ExamPaper(val questions: List<ExamQuestion>, val writing: ReadingTask?, val speaking: List<SpeakingSituation>)
@@ -89,13 +93,17 @@ internal fun buildExamPaper(
     tasks: List<ReadingTask>,
     situations: List<SpeakingSituation>,
     random: Random,
+    heardBefore: Set<String> = emptySet(),
 ): ExamPaper {
-    // Held clips have never been heard in practice, so they go first; practice clips fill the rest.
+    // Codex audit M3: fresh clips first (held, then practice clips not yet heard); clips heard before fill the rest
+    // and are labelled as repeats.
     val usable = clips.filter { it.fast in FastLessons.titles }
-    val chosenClips = (usable.filter { it.held }.shuffled(random) + usable.filterNot { it.held }.shuffled(random)).take(EXAM_CLIPS)
+    val (fresh, heard) = usable.partition { it.id !in heardBefore }
+    val chosenClips = (fresh.filter { it.held }.shuffled(random) + fresh.filterNot { it.held }.shuffled(random) +
+        heard.filter { it.held }.shuffled(random) + heard.filterNot { it.held }.shuffled(random)).take(EXAM_CLIPS)
     val clipQuestions = chosenClips.map { clip ->
         ExamQuestion(ExamSection.LISTENING, clip.lesson.takeIf { it > 0 }?.coerceAtMost(20) ?: FastLessons.firstUnit(clip.fast) ?: 0, clip.question,
-            (clip.wrong + clip.answer).shuffled(random), clip.answer, audioPath = clip.path)
+            (clip.wrong + clip.answer).shuffled(random), clip.answer, audioPath = clip.path, repeat = clip.id in heardBefore)
     }
     val base = buildMockTest(pack, words, random)
     val byEar = base.filter { it.part == QuizPart.LISTENING }.take(EXAM_WORDS_BY_EAR).map { q ->
@@ -175,9 +183,15 @@ internal class ExamHistoryStore(context: Context) {
     fun add(score: ExamScore) {
         prefs.edit().putString(KEY, (all() + score).takeLast(20).joinToString(";") { encodeExamScore(it) }).apply()
     }
+    /** Listening clip IDs already used in a rehearsal. */
+    fun usedClips(): Set<String> = prefs.getString(USED, null).orEmpty().split(',').filter { it.isNotBlank() }.toSet()
+    fun addUsedClips(ids: Collection<String>) {
+        prefs.edit().putString(USED, (usedClips() + ids).sorted().joinToString(",")).apply()
+    }
     private companion object {
         const val PREFS_NAME = "practice_exam"
         const val KEY = "history"
+        const val USED = "used_clips"
     }
 }
 
@@ -218,8 +232,10 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
     var written by rememberSaveable { mutableStateOf(String()) }
     var speakingTurn by rememberSaveable { mutableIntStateOf(0) }
     var finishedDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    // The clips heard before are fixed when the exam starts, so the paper stays the same through rotation.
+    var heardBefore by rememberSaveable { mutableStateOf(listOf<String>()) }
     val paper = remember(seed, words) {
-        seed?.let { s -> words?.let { buildExamPaper(pack, it, clips, tasks, situations, Random(s)) } }
+        seed?.let { s -> words?.let { buildExamPaper(pack, it, clips, tasks, situations, Random(s), heardBefore.toSet()) } }
     }
     val speakingStore = remember { SpeakingStore(context) }
     var secondsLeft by remember { mutableIntStateOf(0) }
@@ -291,8 +307,8 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
             Text("Listening, reading and grammar are scored against this app's practice target of 2 in 3 per part. " +
                 "That target is the app's, not an official standard. Writing and speaking are not scored: you compare with models.")
             // Codex audit M3: the five held conversations recur, so only the first exam is a first hearing.
-            if (history.isNotEmpty()) Text("You have taken this rehearsal before. Its listening part reuses the same held " +
-                "conversations, so this time it checks how well you remember them, not how you understand new speech.")
+            if (history.isNotEmpty()) Text("Each rehearsal uses conversations you have not heard first. Once those run out, a " +
+                "conversation heard before is marked as a repeat: it checks memory, not new speech.")
             Text("Find a quiet place with headphones and the microphone free before you start.")
             if (cleanupFailed) V2Status(stringResource(R.string.exam_cleanup_failed))
             V2PrimaryButton("Start the exam", start@{
@@ -300,7 +316,14 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 cleanupFailed = situations.any { !speakingStore.removeTake(examTakeId(it), 0) }
                 if (cleanupFailed) return@start
                 startedBoot = boot
-                seed = Random.nextLong()
+                val practised = ListeningStore(context).all().keys
+                heardBefore = (store.usedClips() + practised).sorted()
+                val nextSeed = Random.nextLong()
+                words?.let { w ->
+                    store.addUsedClips(buildExamPaper(pack, w, clips, tasks, situations, Random(nextSeed), heardBefore.toSet())
+                        .questions.mapNotNull { q -> clips.firstOrNull { it.path == q.audioPath }?.id })
+                }
+                seed = nextSeed
                 answers = emptyList()
                 written = String()
                 speakingTurn = 0
@@ -311,9 +334,10 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                 tasks.size >= MOCK_LAST_UNIT && situations.size >= EXAM_SPEAKING, tag = "v2-exam-start")
             if (words == null) Text("Loading words and recordings")
             if (history.isNotEmpty()) {
-                Text("Earlier results", style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(top = 12.dp).semantics { heading() })
-                history.asReversed().forEach { V2Status(examLine(it)) }
+                var showHistory by rememberSaveable { mutableStateOf(false) }
+                V2SecondaryButton(if (showHistory) "Hide earlier results" else "Earlier results (${history.size})",
+                    { showHistory = !showHistory }, tag = "v2-exam-history")
+                if (showHistory) history.asReversed().forEach { V2Status(examLine(it)) }
             }
             return@V2Scaffold
         }
@@ -374,11 +398,13 @@ internal fun V2MockExamScreen(pack: V2CurriculumPack, onBack: () -> Unit) {
                         onValueChange = { if (inTime()) written = it },
                         label = { Text("Your answer") },
                         keyboardOptions = RussianAnswerKeyboardOptions,
-                        minLines = 4,
+                        minLines = 3,
                         modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-exam-writing" },
                     )
+                    V2Status(if (written.isBlank()) "Nothing written yet." else "${written.trim().split(Regex("\\s+")).size} words so far.")
                 }
-                V2PrimaryButton("Finish writing", { if (inTime()) endSection() }, tag = "v2-exam-next-part")
+                Spacer(Modifier.height(16.dp))
+                V2PrimaryButton("Hand in my writing and go to speaking", { if (inTime()) endSection() }, tag = "v2-exam-next-part")
             }
             ExamSection.SPEAKING -> {
                 val situation = p.speaking.getOrNull(speakingTurn)
@@ -407,8 +433,13 @@ private fun V2ExamQuestionView(
     onAnswer: (String) -> Unit,
 ) {
     var chosen by rememberSaveable(index) { mutableStateOf<String?>(null) }
+    if (question.repeat) V2Status("Heard before: this one checks memory, not new speech.")
     question.text?.let { lines ->
-        lines.forEach { V2LearnerText(it, style = MaterialTheme.typography.bodyLarge, russianExample = true) }
+        // Screens sheet: the passage folds away at large font sizes, so the question and options fit.
+        var passageOpen by rememberSaveable(lines) { mutableStateOf(true) }
+        V2SecondaryButton(if (passageOpen) "Hide the text" else "Show the text again", { passageOpen = !passageOpen },
+            tag = "v2-exam-passage-toggle")
+        if (passageOpen) lines.forEach { V2LearnerText(it, style = MaterialTheme.typography.bodyLarge, russianExample = true) }
     }
     question.item?.let { V2QuestionCue(it, "v2-exam-cue") }
     V2LearnerText(question.prompt, style = MaterialTheme.typography.titleMedium,
@@ -492,6 +523,11 @@ private fun V2ExamSpeakingTurn(situation: SpeakingSituation, turn: Int, count: I
     Text(situation.turns.first().task, style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier.semantics { heading(); testTag = "v2-exam-speaking-task" })
     message?.let { V2Status(it) }
+    Text(when {
+        recording -> "Microphone on"
+        saved -> "Saved on this phone"
+        else -> "Not recorded yet"
+    }, style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { testTag = "v2-exam-capture-state" })
     when {
         recording -> {
             Text("Recording: $secondsLeft s left", style = MaterialTheme.typography.titleMedium)
@@ -521,21 +557,29 @@ private fun V2ExamResult(
     val engine = LocalLessonAudio.current?.engine
     var focusSet by rememberSaveable { mutableStateOf(false) }
     Text("Your result", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); testTag = "v2-exam-result" })
+    // Screens sheet: one recommended action first, then the scores, then written and oral replay separately.
+    score?.weakest()?.let { weak ->
+        Text("Next: ${weak.label}. ${focusAdvice(weak.skill)}", style = MaterialTheme.typography.titleMedium)
+        V2PrimaryButton(if (focusSet) "Focus set for two weeks ✓" else "Make ${weak.label.lowercase()} my focus for two weeks", {
+            onFocus(weak.skill)
+            focusSet = true
+        }, enabled = !focusSet, tag = "v2-exam-focus")
+    }
     if (clipsCutOff > 0) V2Status("The sound stopped early on $clipsCutOff listening " + (if (clipsCutOff == 1) "clip" else "clips") + ". Count the listening score with that in mind.")
     score?.let { s ->
         SCORED_SECTIONS.forEach { section ->
             V2Status("${section.label}: ${s.right[section] ?: 0} of ${s.total[section] ?: 0}" +
                 if (s.onTarget(section)) ", on the 2-in-3 target" else ", below 2 in 3")
         }
-        s.weakest()?.let { weak ->
-            Text("Weakest part: ${weak.label}. ${focusAdvice(weak.skill)}")
-            V2SecondaryButton(if (focusSet) "Focus set for two weeks ✓" else "Make ${weak.label.lowercase()} my focus for two weeks", {
-                onFocus(weak.skill)
-                focusSet = true
-            }, enabled = !focusSet, tag = "v2-exam-focus")
-        }
+        V2Status("The 2-in-3 target is this app's, not an official standard.")
     }
-    paper.writing?.let { task ->
+    var showWriting by rememberSaveable { mutableStateOf(false) }
+    var showSpeaking by rememberSaveable { mutableStateOf(false) }
+    if (paper.writing != null) V2SecondaryButton(if (showWriting) "Hide your writing" else "Review your writing",
+        { showWriting = !showWriting }, tag = "v2-exam-review-writing")
+    if (paper.speaking.isNotEmpty()) V2SecondaryButton(if (showSpeaking) "Hide your speaking" else "Replay and rate your speaking",
+        { showSpeaking = !showSpeaking }, tag = "v2-exam-review-speaking")
+    paper.writing?.takeIf { showWriting }?.let { task ->
         Text("Writing", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         Text(task.writingTask)
         V2LearnerText(if (written.isBlank()) "You wrote nothing." else written, style = MaterialTheme.typography.bodyLarge)
@@ -543,15 +587,27 @@ private fun V2ExamResult(
         V2LearnerText(task.model, style = MaterialTheme.typography.bodyLarge, russianExample = true)
         task.selfCheck.forEach { V2LearnerText("• $it") }
     }
-    if (paper.speaking.isNotEmpty()) {
+    if (paper.speaking.isNotEmpty() && showSpeaking) {
         Text("Speaking", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
         paper.speaking.forEachIndexed { i, s ->
             Column(Modifier.padding(vertical = 4.dp)) {
                 Text("${i + 1}. ${s.turns.first().task}")
-                speakingStore.take(examTakeId(s), 0)?.let { ref ->
-                    V2SecondaryButton("Play my answer ${i + 1}", { engine?.playRecording(ref) {} }, tag = "v2-exam-replay-$i")
+                val take = speakingStore.take(examTakeId(s), 0)
+                if (take != null) {
+                    V2SecondaryButton("Play my answer ${i + 1}", { engine?.playRecording(take) {} }, tag = "v2-exam-replay-$i")
+                } else {
+                    V2Status("Not recorded.")
                 }
                 V2LearnerText(s.turns.first().model, style = MaterialTheme.typography.bodyLarge, russianExample = true)
+                // Your own rating, after hearing yourself; the app does not score speech.
+                var self by rememberSaveable(s.id) { mutableStateOf(speakingStore.selfCheck(examTakeId(s))) }
+                Text("How did it go?", style = MaterialTheme.typography.labelLarge)
+                SpeakingSelf.entries.forEach { option ->
+                    V2SecondaryButton(if (self == option) option.label + " ✓" else option.label, {
+                        self = option
+                        speakingStore.setSelfCheck(examTakeId(s), option)
+                    }, tag = "v2-exam-self-$i-${option.name.lowercase()}")
+                }
             }
         }
     }

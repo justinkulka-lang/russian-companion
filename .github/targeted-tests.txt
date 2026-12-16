@@ -92,3 +92,18 @@ dev.russiancompanion.v2.RemainingReauditCorrectionTest
 dev.russiancompanion.v2.V2RebuildTest
 dev.russiancompanion.v2.V2LearnerFieldsTest
 dev.russiancompanion.v2.FastLessonsTest
+
+# Screens sheet, part 2 (12/16/2026): Today, Course, unit page, session, review, unit test, mistakes, listening, speaking, plan, reading, exam, week, words.
+dev.russiancompanion.v2.UnitScreenGuidanceTest
+dev.russiancompanion.v2.RuntimeCorrectionTest
+dev.russiancompanion.v2.Unit16CumulativeReviewTest
+dev.russiancompanion.v2.OptionPresentationUiTest
+dev.russiancompanion.v2.LiteracyFeedbackUiTest
+dev.russiancompanion.v2.SelectedOptionRationaleUiTest
+dev.russiancompanion.v2.ui.YearOneScreensTest
+dev.russiancompanion.v2.ui.YearOnePlanTest
+dev.russiancompanion.v2.ui.ListeningSpeakingTest
+dev.russiancompanion.v2.ui.TestPlanTest
+dev.russiancompanion.v2.ui.AssessmentsTest
+dev.russiancompanion.v2.ui.WordTrainerTest
+dev.russiancompanion.v2.ui.AuditCompletionTest

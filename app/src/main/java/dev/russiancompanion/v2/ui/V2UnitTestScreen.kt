@@ -88,19 +88,30 @@ internal fun V2UnitTestScreen(pack: V2CurriculumPack, learner: V2LearnerView, un
             }
             Text(unitTestSummary(plan), modifier = Modifier.semantics { testTag = "v2-unit-test-passmark" })
             if (open == null) {
-                val last = attempts.filter { it.submittedOrder > 0 }.maxByOrNull { it.submittedOrder }
+                val submitted = attempts.filter { it.submittedOrder > 0 }
+                val last = submitted.maxByOrNull { it.submittedOrder }
+                // Screens sheet: this score is app credit; the binder sheet's checklist (80% first try) is the paper gate.
+                V2Status("App credit only. The gate is your binder sheet's checklist: 80% on the first try, a clean copy, " +
+                    "mistakes logged.")
                 if (last != null) {
                     Text(unitTestResult(last), modifier = Modifier.semantics { testTag = "v2-unit-test-result" })
-                    V2UnitTestReview(pack, last)
+                    Text(
+                        if (submitted.size == 1) "This was your first try. If your paper sheet asks for a first-try score, it is this one."
+                        else "Try ${submitted.size}. Your first-try score was: ${unitTestResult(submitted.minBy { it.submittedOrder })}",
+                        modifier = Modifier.semantics { testTag = "v2-unit-test-first-try" },
+                    )
+                    // One retry leads; the review and the topics to repair follow it.
+                    V2PrimaryButton("Retake unit test", onStart, enabled = !busy, tag = "v2-unit-test-retake")
                     if (!last.passed) {
-                        Text("Review these objectives, then retake the test.")
+                        Text("Before retaking, review these objectives.")
                         unitTestRemediation(pack, last).forEach { (objective, step) ->
                             V2SecondaryButton("Review: ${objective.shownTitle}", { onRemediate(step) }, tag = "v2-unit-test-remediate-${objective.id}")
                         }
                     }
+                    V2UnitTestReview(pack, last)
+                } else {
+                    V2PrimaryButton("Start unit test", onStart, enabled = !busy, tag = "v2-unit-test-start")
                 }
-                V2PrimaryButton(if (last == null) "Start unit test" else "Retake unit test", onStart, enabled = !busy,
-                    tag = if (last == null) "v2-unit-test-start" else "v2-unit-test-retake")
                 return@V2Scaffold
             }
             Text("${open.answers.size} of ${open.itemIds.size} answered", modifier = Modifier.semantics { testTag = "v2-unit-test-count" })

@@ -534,6 +534,36 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             modifier = Modifier.semantics { testTag = "v2-words-heading" },
         )
         Spacer(Modifier.height(8.dp))
+        // Screens sheet: due and new lead, with the start button; the word set, limits and pace sit behind one button.
+        val counts = wordCounts(pool, states, today)
+        val newLeft = newWordsLeftToday(dailyLimit, metToday)
+        val newThisSitting = newWordsThisSitting(counts, newLeft)
+        val dueThisSitting = counts.due.coerceAtMost(WORD_SESSION_LIMIT)
+        val dueMinutes = (counts.due * WORD_SECONDS_PER_CARD + 59) / 60
+        Text("Due now: ${counts.due} · New left today: $newLeft", style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { testTag = "v2-words-due-new" })
+        Spacer(Modifier.height(8.dp))
+        val canStart = counts.due > 0 || newThisSitting > 0
+        V2PrimaryButton(
+            when {
+                counts.due > 0 && newThisSitting > 0 -> stringResource(R.string.trainer_due_and_new, dueThisSitting, newThisSitting)
+                counts.due > 0 -> stringResource(R.string.trainer_due, dueThisSitting)
+                else -> "Start: up to $newThisSitting new words"
+            },
+            { startSession(buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority,
+                canWrite = { writtenNow(it, currentUnit, recognize) })) },
+            enabled = canStart,
+            tag = "v2-words-start",
+        )
+        if (!canStart && counts.fresh > 0 && newLeft == 0) V2Status("You have met today's new words. Come back tomorrow, or raise the daily number.")
+        else if (!canStart) V2Status("Nothing due in this set today. Pick a bigger set or come back tomorrow.")
+        // Audit H2: targets back-planned from the next two paper gates on the binder plan.
+        val gateLines = remember(words, states, currentUnit, today) { gatePlanLines(words, states, currentUnit, today) }
+        gateLines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { testTag = "v2-words-gate" }) }
+        var showSettings by rememberSaveable { mutableStateOf(false) }
+        V2SecondaryButton(if (showSettings) "Hide word set, limit and pace" else "Word set, daily limit and pace",
+            { showSettings = !showSettings }, tag = "v2-words-settings")
+        if (showSettings) {
         val reach = remember(words, states, currentUnit) { lookaheadUnit(words, currentUnit, states) }
         WordScope.entries.forEach { option ->
             val label = when (option) {
@@ -545,15 +575,10 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             if (option == scope) V2PrimaryButton("$label ($count words)", {}, tag = "v2-words-scope-selected")
             else V2SecondaryButton("$label ($count words)", { scope = option })
         }
-        val counts = wordCounts(pool, states, today)
         V2Status(
             "Due now: ${counts.due}. New: ${counts.fresh}. Learning: ${counts.learning}. Known: ${counts.known}." +
                 if (counts.inAnki > 0) " In Anki: ${counts.inAnki}." else "",
         )
-        val newLeft = newWordsLeftToday(dailyLimit, metToday)
-        val newThisSitting = newWordsThisSitting(counts, newLeft)
-        val dueThisSitting = counts.due.coerceAtMost(WORD_SESSION_LIMIT)
-        val dueMinutes = (counts.due * WORD_SECONDS_PER_CARD + 59) / 60
         Text(
             "New words today: $metToday of $dailyLimit." + if (counts.due > 0) " Due words take about $dueMinutes min." else "",
             modifier = Modifier.semantics { testTag = "v2-words-daily" },
@@ -562,9 +587,6 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
             Text("One sitting brings at most $WORD_NEW_PER_SITTING new words, so a limit of $dailyLimit needs a second, short " +
                 "sitting later in the day. Clear due words first each time.")
         }
-        // Audit H2: targets back-planned from the next two paper gates on the binder plan.
-        val gateLines = remember(words, states, currentUnit, today) { gatePlanLines(words, states, currentUnit, today) }
-        gateLines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { testTag = "v2-words-gate" }) }
         val notYetMet = remember(words, states) { wordsNotYetMet(words, states) }
         if (notYetMet > 0) {
             val target = WORD_PACE_DAY.toEpochDay()
@@ -593,20 +615,7 @@ internal fun V2WordTrainerScreen(unitNumber: Int, currentUnit: Int, onBack: () -
                 }
             }
         }
-        val canStart = counts.due > 0 || newThisSitting > 0
-        V2PrimaryButton(
-            when {
-                counts.due > 0 && newThisSitting > 0 -> stringResource(R.string.trainer_due_and_new, dueThisSitting, newThisSitting)
-                counts.due > 0 -> stringResource(R.string.trainer_due, dueThisSitting)
-                else -> "Start: up to $newThisSitting new words"
-            },
-            { startSession(buildWordSession(pool, states, today, Random.Default, newLimit = newThisSitting, priority = priority,
-                canWrite = { writtenNow(it, currentUnit, recognize) })) },
-            enabled = canStart,
-            tag = "v2-words-start",
-        )
-        if (!canStart && counts.fresh > 0 && newLeft == 0) V2Status("You have met today's new words. Come back tomorrow, or raise the daily number.")
-        else if (!canStart) V2Status("Nothing due in this set today. Pick a bigger set or come back tomorrow.")
+        }
         if (priority.isNotEmpty()) Text("Words you tapped in a lesson come first: ${priority.size} waiting.")
         V2SecondaryButton(if (showList) "Hide the word list" else "Show the word list", { showList = !showList }, tag = "v2-words-list")
         if (showList) {
@@ -666,6 +675,9 @@ private fun V2WordSession(
     var picked by rememberSaveable(cards, index) { mutableStateOf<String?>(null) }
     var typed by rememberSaveable(cards, index) { mutableStateOf("") }
     var retried by rememberSaveable(cards) { mutableStateOf(setOf<String>()) }
+    var firstRight by rememberSaveable(cards) { mutableIntStateOf(0) }
+    var toAnki by rememberSaveable(cards) { mutableIntStateOf(0) }
+    var known by rememberSaveable(cards) { mutableIntStateOf(0) }
     val card = queue.getOrNull(index)
     val playClip = rememberWordPlayback(index)
     var heard by remember(index) { mutableStateOf(false) }
@@ -682,6 +694,10 @@ private fun V2WordSession(
     V2Scaffold(title = "Words", tab = null, onTab = {}, onBack = onBack) {
         if (card == null) {
             Text("Done. $right of $asked right.", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { testTag = "v2-words-done" })
+            // Screens sheet: met, recalled, still due and sent to Anki are counted separately.
+            val met = cards.count { it.kind == WordCardKind.MEET } - toAnki - known
+            V2Status("New words met: $met · Answers right first time: $firstRight · Still due today: ${retried.size}" +
+                (if (known > 0) " · Marked already known: $known" else "") + (if (toAnki > 0) " · Moved to Anki: $toAnki" else ""))
             Text("Missed words are due again today. Words you got right come back at longer intervals.")
             V2PrimaryButton("Back to Words", onDone, tag = "v2-words-finish")
             return@V2Scaffold
@@ -697,6 +713,7 @@ private fun V2WordSession(
         fun answer(correct: Boolean) {
             asked += 1
             if (correct) right += 1
+            if (correct && card.word.id !in retried) firstRight += 1
             // The second try at a missed word does not move it: it stays due today.
             if (card.word.id !in retried) onAnswer(card.word, correct, card.kind == WordCardKind.SPELL)
             // A missed word is asked once more at the end of the sitting.
@@ -723,6 +740,7 @@ private fun V2WordSession(
                     if (queue.getOrNull(index) !== card) return
                     onMet(card.word)
                     onMark(card.word, inAnki)
+                    if (inAnki) toAnki += 1 else known += 1
                     val id = card.word.id
                     queue = queue.filterIndexed { i, c -> i <= index || c.word.id != id }
                     advance()
