@@ -309,7 +309,7 @@ internal fun V2TodayScreen(
     val governed = rememberGoverned(pack, learner, label = "today") {
         val current = unit
         Triple(
-            current?.let { currentObjective(pack, it, learner) },
+            current?.let { currentObjective(pack, it, learner) }?.let { it.copy(title = OBJECTIVE_LABELS[it.id] ?: it.title) },
             current?.let { todaysSession(pack, it, learner) },
             current?.let { recordedSessionCount(pack, it, learner) } ?: 0,
         )
@@ -349,7 +349,7 @@ internal fun V2TodayScreen(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading(); testTag = "v2-today-unit" },
         )
-        V2LearnerText(objective?.id?.let(OBJECTIVE_LABELS::get) ?: objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
+        V2LearnerText(objective?.title ?: "No current objective", modifier = Modifier.semantics { testTag = "v2-today-objective" })
         Spacer(Modifier.height(12.dp))
         if (target.unavailable) {
             V2LearnerText(target.title, style = MaterialTheme.typography.titleMedium)
@@ -1027,8 +1027,9 @@ internal fun V2ProgressScreen(
 ) {
     val unit = pack.unit(learner.currentUnitNumber)
     val objectiveLines = rememberGoverned(pack, learner, label = "progress") {
-        unit?.objectives.orEmpty().map { objective ->
-            "${OBJECTIVE_LABELS[objective.id] ?: objective.title}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
+        val shown = unit?.objectives.orEmpty().map { it.copy(title = OBJECTIVE_LABELS[it.id] ?: it.title) }
+        shown.map { objective ->
+            "${objective.title}: ${objectiveState(objective, learner, pack).name.replace('_', ' ').lowercase()}"
         }
     }
     V2Scaffold(title = "Progress", tab = V2Tab.PROGRESS, onTab = onTab) {
