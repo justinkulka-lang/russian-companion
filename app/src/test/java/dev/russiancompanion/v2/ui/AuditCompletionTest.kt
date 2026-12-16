@@ -60,4 +60,34 @@ class AuditCompletionTest {
         assertTrue(session.filter { it.word.unit == 9 }.none { it.kind == WordCardKind.SPELL })
         assertTrue(session.any { it.word.unit == 8 && it.kind == WordCardKind.SPELL })
     }
+
+    @Test fun sharedTracksSplitAtTheNarratorsCuesAndEachUnitGetsItsOwnPart() {
+        val tracks = parseFastTracks(File(assets, FAST_TRACKS_PATH).readText())
+        val slices = parseFastSlices(File(assets, FAST_SLICES_PATH).readText())
+        val t12 = slices.filter { it.fast == 7 && it.track == "12" }
+        assertEquals(listOf(11 to 0, 12 to 54_000), t12.map { it.unit to it.startMs })
+        assertEquals(54_000, t12.first().endMs)
+        assertEquals(listOf("12"), slicesForUnit(7, 12, tracks, slices).map { it.track })
+        assertEquals(listOf("10", "11", "12"), slicesForUnit(7, 11, tracks, slices).map { it.track })
+        assertEquals(listOf("05", "06", "07"), slicesForUnit(9, FAST_PREP, tracks, slices).map { it.track })
+        assertEquals(listOf("01", "02", "03", "04"), slicesForUnit(9, 20, tracks, slices).map { it.track })
+        assertTrue(slicesForUnit(8, 17, tracks, slices).first().let { it.track == "05" && it.startMs == 143_000 })
+        // Every track the binder shares between two lessons has a listed part for each lesson that has audio in it.
+        listOf(Triple(7, "06", 9), Triple(7, "06", 10), Triple(7, "10", 10), Triple(7, "10", 11), Triple(8, "05", 14),
+            Triple(8, "05", 17), Triple(10, "03", 16), Triple(10, "03", 18)).forEach { (fast, track, unit) ->
+            assertTrue("$fast $track $unit", slices.any { it.fast == fast && it.track == track && it.unit == unit })
+        }
+        val part = t12.last()
+        assertEquals(54_000, sliceResumeMs(part, 10_000, 268_000))
+        assertEquals(120_000, sliceResumeMs(part, 120_000, 268_000))
+        assertEquals(54_000, sliceResumeMs(part, 267_000, 268_000))
+    }
+
+    @Test fun aFastLessonOpensAtTheCallingUnitsMarker() {
+        val fast7 = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(7)).readText()))
+        assertEquals(0, fastStartPage(fast7, 9))
+        assertEquals("Unit 12 starts here", fast7[fastStartPage(fast7, 12)].title)
+        val fast9 = paginateLessonNotes(parseLessonNotes(File(assets, fastLessonPath(9)).readText()))
+        assertEquals("Test prep starts here", fast9[fastStartPage(fast9, FAST_PREP)].title)
+    }
 }

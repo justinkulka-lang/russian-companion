@@ -334,6 +334,16 @@ internal fun V2LessonNotesScreen(
     )
 }
 
+/**
+ * Audit H4: where a FAST lesson opens for the unit that called it: the page of its "Unit N starts here" marker (or
+ * "Test prep starts here" for test prep), else the first page.
+ */
+internal fun fastStartPage(pages: List<NotePage>, unit: Int): Int {
+    if (unit <= 0) return 0
+    val marker = if (unit == FAST_PREP) "Test prep starts here" else "Unit $unit starts here"
+    return pages.indexOfFirst { it.title == marker }.coerceAtLeast(0)
+}
+
 /** Units 1 and 2 are FAST 1 (the alphabet), which has no conversations. */
 internal const val ALPHABET_LAST_UNIT = 2
 
@@ -345,17 +355,19 @@ internal fun V2FastLessonScreen(
     onOpenAudio: () -> Unit = {},
     onListening: (() -> Unit)? = null,
     currentUnit: Int? = null,
+    callerUnit: Int = 0,
 ) {
     val context = LocalContext.current
     val blocks = remember(fastNumber) { readFastLesson(context, fastNumber) }
+    val firstPage = remember(blocks, callerUnit) { blocks?.let { fastStartPage(paginateLessonNotes(it), callerUnit) } ?: 0 }
     val store = remember(context) { LessonReadStore(context) }
     LessonReader(
         readerKey = "fast-$fastNumber",
         blocks = blocks,
         headingText = String(),
         screenTitle = "FAST $fastNumber",
-        savedPage = { store.fastPage(fastNumber) },
-        onPage = { store.setFastPage(fastNumber, it) },
+        savedPage = { if (callerUnit > 0) store.fastPageFor(fastNumber, callerUnit) ?: firstPage else store.fastPage(fastNumber) },
+        onPage = { if (callerUnit > 0) store.setFastPageFor(fastNumber, callerUnit, it) else store.setFastPage(fastNumber, it) },
         onLastPage = { store.markFastRead(fastNumber) },
         audioOwner = 100 + fastNumber,
         onBack = onBack,

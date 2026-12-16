@@ -89,6 +89,12 @@ internal class LessonReadStore(context: Context) {
     fun setFastPage(fastNumber: Int, page: Int) {
         prefs.edit().putInt(FAST_PAGE_KEY_PREFIX + fastNumber, page).apply()
     }
+    /** Audit H4: a bookmark per FAST lesson and calling unit; null until that unit has opened it. */
+    fun fastPageFor(fastNumber: Int, unit: Int): Int? =
+        prefs.getInt(FAST_PAGE_KEY_PREFIX + fastNumber + ".u" + unit, -1).takeIf { it >= 0 }
+    fun setFastPageFor(fastNumber: Int, unit: Int, page: Int) {
+        prefs.edit().putInt(FAST_PAGE_KEY_PREFIX + fastNumber + ".u" + unit, page).apply()
+    }
     fun fastRead(): Set<Int> = prefs.getStringSet(FAST_READ_KEY, emptySet()).orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
     fun markFastRead(fastNumber: Int) {
         prefs.edit().putStringSet(FAST_READ_KEY, (fastRead() + fastNumber).map { it.toString() }.toSet()).apply()

@@ -75,6 +75,20 @@ def main():
     extras = {p.name for p in OUT.iterdir()} - {"clips.tsv"} - {cid + ".ogg" for cid in ids}
     if extras: raise SystemExit(f"Unlisted files in {OUT}: {sorted(extras)}")
     print(len(rows), "clips")
+    # Track parts (audit H4): copied to assets/fast-audio/slices.tsv after checking each track and time.
+    lengths = {(int(c[0]), c[1]): int(c[3]) for line in (ASSETS / "fast-audio/tracks.tsv").read_text(encoding="utf-8").splitlines()
+               if line and not line.startswith("#") for c in [line.split("\t")]}
+    sl = ["# fast\ttrack\tunit\tstart s\tend s (- = end)\tlabel. Built by personal/build_listening.py from personal/src/fast-slices.tsv."]
+    for line in (ROOT / "personal/src/fast-slices.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        fast, track, unit, start, end, label = line.split("\t")
+        length = lengths.get((int(fast), track))
+        stop = length if end == "-" else int(end)
+        if length is None or not 1 <= int(unit) <= 21 or not 0 <= int(start) < stop <= length or not label.strip():
+            raise SystemExit("fast-slices: " + line)
+        sl.append("\t".join([fast, track, unit, start, end, label.strip()]))
+    (ASSETS / "fast-audio/slices.tsv").write_text("\n".join(sl) + "\n", encoding="utf-8", newline="\n")
+    print(len(sl) - 1, "track parts")
     # Speaking turns: copied with stress marks into assets/speaking/turns.tsv.
     speak = ASSETS / "speaking"
     speak.mkdir(exist_ok=True)

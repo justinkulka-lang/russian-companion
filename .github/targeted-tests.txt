@@ -75,3 +75,7 @@ dev.russiancompanion.v2.UiStringLintTest
 dev.russiancompanion.v2.ui.AuditCompletionTest
 dev.russiancompanion.v2.ui.WordTrainerTest
 dev.russiancompanion.v2.UiStringLintTest
+dev.russiancompanion.v2.ui.CompanionAuditTest
+dev.russiancompanion.v2.FastLessonsTest
+dev.russiancompanion.v2.V2LearnerFieldsTest
+dev.russiancompanion.v2.ui.YearOneScreensTest

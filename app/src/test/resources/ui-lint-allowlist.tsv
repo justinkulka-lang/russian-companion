@@ -613,3 +613,11 @@ v2/ui/V2Speaking.kt	v2-speaking-self-prompted	Compose test tag (Modifier.testTag
 v2/ui/V2Speaking.kt	v2-speaking-self-unaided	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-gate	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2WordTrainer.kt	v2-words-recognize	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	$fast-$track-$unit-$startMs	storage, identity or route key; not shown
+v2/ui/V2FastAudio.kt	fast-audio/slices.tsv	storage, identity or route key; not shown
+v2/ui/V2FastAudio.kt	fast_slice_bookmarks	storage, identity or route key; not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-part-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-part-restart-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-part-stop-${}	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-parts	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2FastAudio.kt	v2-fast-audio-show-all	Compose test tag (Modifier.testTag / tag parameter); not shown
