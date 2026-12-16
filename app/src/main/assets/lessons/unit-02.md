@@ -8,7 +8,7 @@ Before meeting his landlady, Nina Petrovna, Max practises writing a note to her 
 
 > Ни́на Петро́вна! || Nina Petrovna!
 > Я до́ма ве́чером. || I'm home in the evening.
-> Хлеб и молоко́ на столе́. || The bread and the milk are on the table.
+> Хлеб и молоко́ на столе́. || The bread and the milk are on the table. (на столе́ is a set phrase for now; Unit 5 teaches this ending.)
 > Спаси́бо! Макс || Thank you! Max
 
 ## What to notice

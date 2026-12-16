@@ -35,5 +35,5 @@ Max borrowed a book from Anna. In the first line, кото'рую я тебе' �
 
 ?? I will be working. || Я бу'ду рабо'тать.
 ?? I'll help you (ты). || Я тебе' помогу'.
-?? Give it to me. || Да'йте мне.
+?? Give it to me (Да'йте + me). || Да'йте мне.
 ?? I gave my brother a book. || Я дал бра'ту кни'гу.

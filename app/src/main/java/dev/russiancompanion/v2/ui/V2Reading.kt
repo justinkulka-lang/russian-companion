@@ -149,6 +149,8 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
     var picked by rememberSaveable(task.id, question) { mutableStateOf<String?>(null) }
     var written by rememberSaveable(task.id) { mutableStateOf(store.writing(task.id)) }
     var showModel by rememberSaveable(task.id) { mutableStateOf(false) }
+    // Sequence and Screens sheets: write first; the model opens after a draft here or in the notebook, or by a separate skip.
+    var inNotebook by rememberSaveable(task.id) { mutableStateOf(false) }
     var ticked by rememberSaveable(task.id) { mutableStateOf(String()) }
     V2Scaffold(title = "Reading and writing", tab = null, onTab = {}, onBack = onBack) {
         Text("Unit ${task.unit}: ${task.title}", style = MaterialTheme.typography.labelLarge)
@@ -222,7 +224,10 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
                     modifier = Modifier.fillMaxWidth().semantics { testTag = "v2-reading-writing" },
                 )
                 if (!showModel) {
-                    V2SecondaryButton("Show a model answer", { showModel = true }, tag = "v2-reading-model")
+                    val drafted = written.isNotBlank() || inNotebook
+                    if (!drafted) V2SecondaryButton("I wrote it in my notebook", { inNotebook = true }, tag = "v2-reading-notebook")
+                    V2SecondaryButton(if (drafted) "Show a model answer" else "Skip: show the model before writing", { showModel = true },
+                        tag = "v2-reading-model")
                 } else {
                     Text("One good answer:", style = MaterialTheme.typography.labelLarge)
                     V2LearnerText(task.model, style = MaterialTheme.typography.titleLarge, russianExample = true)
@@ -247,7 +252,7 @@ private fun V2ReadingTask(task: ReadingTask, store: ReadingStore, onDone: (Readi
                     }
                 }
                 V2PrimaryButton("Finish", {
-                    onDone(ReadingResult(LocalDate.now().toEpochDay(), right, task.questions.size, written.isNotBlank()))
+                    onDone(ReadingResult(LocalDate.now().toEpochDay(), right, task.questions.size, written.isNotBlank() || inNotebook))
                 }, tag = "v2-reading-finish")
             }
         }

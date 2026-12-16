@@ -9,7 +9,7 @@ Max arrives at the flat. Nina Petrovna names things as they walk through. Read t
 > — Здра́вствуйте! Я Макс. || Hello! I'm Max.
 > — Здра́вствуйте, Макс! Я Ни́на Петро́вна. Вот кварти́ра. || Hello, Max! I'm Nina Petrovna. Here's the flat.
 > — Что э́то? || What's this?
-> — Э́то ку́хня. А э́то ва́ша ко́мната. || This is the kitchen. And this is your room.
+> — Э́то ку́хня. А э́то ва́ша ко́мната. || This is the kitchen. And this is your room. (ва́ша ко́мната is a set phrase for now; Unit 6 teaches ваш and ва́ша.)
 > — А э́то? || And this?
 > — Э́то окно́. Там парк. || That's the window. There's a park there.
 > — Спаси́бо! О́чень хорошо́. || Thank you! Very good.

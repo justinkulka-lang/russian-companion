@@ -37,6 +37,9 @@ TRACK_LESSONS = {1: [(1, 6, 1), (7, 11, 2)], 2: [(1, 3, 3)], 3: [(1, 5, 4)], 4: 
 
 # Codex audit H3/H4 (12/16/2026): where an album track spans two binder lessons, the clip goes with the lesson whose
 # printed pages hold its dialogue. 21 stands for test prep (after Lesson 20).
+# Codex audit, Sequence sheet: clips heard before the unit that teaches their gap word's ending. The app gives the ending.
+SUPPLY_ENDING = {"f04-a", "f04-b", "f04-c", "f04-d", "f05-a", "f06-a", "f06-b", "f06-c", "f06-d", "f07-a", "f07-b", "f07-c",
+                 "f07-d", "f07-e", "f07-f", "f07-g", "f07-h", "f08-a", "f08-b", "f08-c", "f10-a"}
 CLIP_LESSONS = {"f07-e": 10, "f07-f": 10, "f07-g": 10, "f07-h": 11, "f08-c": 14, "f09-e": 21, "f09-f": 21}
 
 def binder_lesson(fast, track):
@@ -68,10 +71,12 @@ def main():
                         "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", str(OUT / clip)], check=True)
         transcript = " | ".join(ru for ru, _ in lines)
         english = " | ".join(en for _, en in lines)
-        rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held, str(CLIP_LESSONS.get(cid) or binder_lesson(fast, track))])
+        rows.append([cid, str(fast), clip, question, answer, wrong, gap, transcript, english, held, str(CLIP_LESSONS.get(cid) or binder_lesson(fast, track)),
+                     "1" if cid in SUPPLY_ENDING else "0"])
     with open(OUT / "clips.tsv", "w", encoding="utf-8", newline="\n") as f:
-        f.write("# id\tfast\tclip\tquestion\tanswer\twrong (|)\tgap\ttranscript (|)\tenglish (|)\theld\tbinder lesson. Built by personal/build_listening.py; edit sources, not this file.\n")
+        f.write("# id\tfast\tclip\tquestion\tanswer\twrong (|)\tgap\ttranscript (|)\tenglish (|)\theld\tbinder lesson\tending given. Built by personal/build_listening.py; edit sources, not this file.\n")
         for r in rows: f.write("\t".join(r) + "\n")
+    if SUPPLY_ENDING - ids: raise SystemExit(f"SUPPLY_ENDING names unknown clips: {sorted(SUPPLY_ENDING - ids)}")
     extras = {p.name for p in OUT.iterdir()} - {"clips.tsv"} - {cid + ".ogg" for cid in ids}
     if extras: raise SystemExit(f"Unlisted files in {OUT}: {sorted(extras)}")
     print(len(rows), "clips")

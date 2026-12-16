@@ -147,9 +147,9 @@ Adjectives in the plural: **-ых / -их**: в но́вых дома́х, в н
 
 ?? I will be writing. || Я бу́ду писа́ть.
 ?? I will write (and finish) the letter. || Я напишу́ письмо́.
-?? Tell me. || Скажи́те мне.
+?? Tell me (Скажи́те + me; Unit 15 teaches the command form). || Скажи́те мне.
 ?? I'm writing to my mother. || Я пишу́ ма́ме.
-?? Give it to Kolya. || Да́йте Ко́ле.
+?? Give it to Kolya (Да́йте + Kolya in the dative). || Да́йте Ко́ле.
 ?? to him || ему́
 ?? to us || нам
 ?? in the shops || в магази́нах

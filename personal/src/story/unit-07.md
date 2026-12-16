@@ -4,10 +4,10 @@ Max writes to a friend in English, but his teacher asks him to try it in Russian
 
 > Моя' ко'мната ма'ленькая, но све'тлая. || My room is small but bright.
 > Там но'вый стол и ста'рое кре'сло. || There's a new table and an old armchair.
-> Окно' большо'е. Из окна' ви'ден краси'вый парк. || The window is big. You can see a beautiful park from the window.
+> Окно' большо'е. Из окна' ви'ден краси'вый парк. || The window is big. You can see a beautiful park from the window. (из окна' is a set phrase for now; Unit 10 teaches из with the genitive.)
 > Ни'на Петро'вна — до'брая и у'мная. || Nina Petrovna is kind and clever.
 > Она' хорошо' гото'вит. || She cooks well.
-> Э'тот го'род мне о'чень нра'вится. || I like this city very much.
+> Э'тот го'род мне о'чень нра'вится. || I like this city very much. (мне нра'вится is a set phrase for now; Unit 12 explains мне.)
 
 ## What to notice
 

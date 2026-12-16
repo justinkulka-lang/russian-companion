@@ -105,4 +105,24 @@ class AuditCompletionTest {
         val intro = situations.first { it.id == "intro" }
         (0L..40L).forEach { assertTrue(surpriseFollowUp(intro, it) in intro.followUps.indices) }
     }
+
+    @Test fun earlyListeningGapsGiveTheEndingAndHearingIsToldApartFromSpelling() {
+        val clips = parseListeningClips(File(assets, LISTENING_PATH).readText())
+        assertEquals(21, clips.count { it.endingGiven })
+        assertTrue(clips.filter { it.fast == 9 }.none { it.endingGiven })
+        val clip = clips.first { it.id == "f06-d" }
+        assertTrue(plainWord(clip.gap).endsWith(gapEnding(clip)))
+        assertFalse(gapHeardRight(clip.gap, clip))
+        assertTrue(gapHeardRight("хлеп", clip.copy(gap = "хлеб")))
+    }
+
+    @Test fun storyLinesUsingLaterFormsAreMarkedAndReadingModelsAvoidThem() {
+        val lessons = File(assets, "lessons")
+        listOf(2, 3, 4, 5, 7, 8, 9, 15).forEach { u ->
+            assertTrue("unit $u", File(lessons, "unit-%02d.md".format(u)).readText().contains("is a set phrase"))
+        }
+        val reading = File(assets, "reading/tasks.tsv").readText()
+        assertFalse(reading.contains("Кафе́ на у́лице Свобо́ды"))
+        assertFalse(reading.contains("Моя́ жена́ не рабо́тает"))
+    }
 }

@@ -44,7 +44,19 @@ internal data class ListeningClip(
     val held: Boolean,
     /** The binder lesson whose FAST tracks the clip comes from; 0 when not given. */
     val lesson: Int = 0,
+    /** Codex audit (Sequence sheet): the gap word's ending is taught later, so the app gives it. */
+    val endingGiven: Boolean = false,
 )
+
+/** The ending shown for a gap whose form is taught later: its last two letters (one for a short word), without stress. */
+internal fun gapEnding(clip: ListeningClip): String {
+    val bare = plainWord(clip.gap)
+    return bare.takeLast(if (bare.length > 3) 2 else 1)
+}
+
+/** Screens sheet: a gap heard right but spelled differently (same sound after final devoicing) is told apart. */
+internal fun gapHeardRight(response: String, clip: ListeningClip): Boolean =
+    !gapAnswerRight(response, clip) && listeningKey(response) == listeningKey(clip.gap)
 
 internal const val LISTENING_PATH = "fast-listen/clips.tsv"
 private const val GAP_MARK = "_____"
@@ -58,7 +70,7 @@ internal fun parseListeningClips(text: String): List<ListeningClip> = text.lineS
         if (fast !in FastLessons.titles) return@mapNotNull null
         ListeningClip(c[0], fast, "fast-listen/" + c[2], c[3], c[4], c[5].split('|').map { it.trim() }, c[6],
             c[7].split('|').map { it.trim() }, c[8].split('|').map { it.trim() }, c[9].trim().firstOrNull() == '1',
-            c.getOrNull(10)?.trim()?.toIntOrNull() ?: 0)
+            c.getOrNull(10)?.trim()?.toIntOrNull() ?: 0, c.getOrNull(11)?.trim() == "1")
     }.toList()
 
 internal fun readListeningClips(context: Context): List<ListeningClip> = try {
@@ -275,6 +287,10 @@ private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onD
             ListeningStage.GAP -> {
                 Text("2. Fill the gap", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text("Play it again, slower if you like, and write the missing word.")
+                if (clip.endingGiven) {
+                    Text("Some words here use endings from a later unit: take them as heard chunks. The missing word ends in -${gapEnding(clip)}.",
+                        modifier = Modifier.semantics { testTag = "v2-listening-ending" })
+                }
                 PlayButtons(allowSlow = true)
                 gappedTranscript(clip).forEach { line ->
                     V2LearnerText(line, style = MaterialTheme.typography.bodyLarge, russianExample = true,
@@ -291,7 +307,11 @@ private fun V2ListeningTask(clip: ListeningClip, onFirst: (Boolean) -> Unit, onD
                 if (!gapChecked) {
                     V2PrimaryButton("Check", { gapChecked = true }, enabled = typed.isNotBlank(), tag = "v2-listening-check")
                 } else {
-                    Text(if (gapAnswerRight(typed, clip)) "Right." else "The word is:", style = MaterialTheme.typography.titleMedium)
+                    Text(when {
+                        gapAnswerRight(typed, clip) -> "Right."
+                        gapHeardRight(typed, clip) -> "You heard it. Only the spelling differs:"
+                        else -> "The word is:"
+                    }, style = MaterialTheme.typography.titleMedium)
                     V2LearnerText(clip.gap, style = MaterialTheme.typography.headlineSmall, russianExample = true)
                     V2PrimaryButton("Next: read along", {
                         playback.stop()

@@ -626,3 +626,5 @@ v2/ui/V2Speaking.kt	v2-speaking-open-retell	Compose test tag (Modifier.testTag /
 v2/ui/V2Speaking.kt	v2-speaking-set-phrases	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-simpler	Compose test tag (Modifier.testTag / tag parameter); not shown
 v2/ui/V2Speaking.kt	v2-speaking-suggested	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Reading.kt	v2-reading-notebook	Compose test tag (Modifier.testTag / tag parameter); not shown
+v2/ui/V2Listening.kt	v2-listening-ending	Compose test tag (Modifier.testTag / tag parameter); not shown
