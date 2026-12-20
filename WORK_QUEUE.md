@@ -1,5 +1,36 @@
 # WORK_QUEUE — Russian Companion (year one)
 
+<!-- WINDOWS:BEGIN -->
+## Windows pilot | current work
+
+Only this section supplies Windows tasks. Read [Windows Master Authority](WINDOWS_MASTER_AUTHORITY.md) before selecting one.
+The Android Continue protocol, historical log and Android tasks below the end marker do not dispatch Windows work.
+
+```json
+{
+  "task": "WIN-01",
+  "state": "TODO",
+  "writer": null,
+  "paths": [
+    "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
+    "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
+    "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt"
+  ]
+}
+```
+
+**Outcome.** Teach the Unit 7 nominative pattern before the existing twelve-question round. A beginner should understand why the ending changes.
+
+**Scope.** Provide a keyboard-accessible explanation and one guided comparison using the existing Unit 7 agreement table. Allow a return to the explanation and a direct path to practice. Identify when help was used. Use only the packaged forms. No new lesson data, database, other grammar topics or changes to Android. The three paths above are a maximum, not a quota.
+
+**Checks.** Demonstrate the four columns and the distinction between hard, stressed and soft patterns. Guided work must leave round counts untouched. Test keyboard navigation, returning to practice, optional stress, mixed alphabets, first-attempt scoring and retry behavior. Check the minimum window size and a larger layout. Run the Windows build and packaged check in the Windows README. Keep failures visible.
+
+**Handoff.** No writer yet. The development baseline is `a6ac5ec55cd050b67b2339d86dfedc036959244e`. [Windows checks passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50680290064) for the existing round only. This task has not started. On a Windows build request, claim WIN-01 before editing. Review-only requests never claim work.
+
+<!-- WINDOWS:END -->
+
+## Android year one
+
 Authority: MASTER_AUTHORITY_v2.0, Amendment 1, Amendment 2. Amendment 2 controls for the matters it names.
 This file is the only source of what to do next (A2-41).
 

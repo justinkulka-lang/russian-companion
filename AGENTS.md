@@ -2,6 +2,12 @@
 
 Read this first in every session.
 
+## Windows pilot
+
+For Windows work in this checkout, including an unqualified “continue” on `codex/windows-pilot`, read [WINDOWS_MASTER_AUTHORITY.md](WINDOWS_MASTER_AUTHORITY.md) and only the section between `<!-- WINDOWS:BEGIN -->` and `<!-- WINDOWS:END -->` at the top of [WORK_QUEUE.md](WORK_QUEUE.md). Read the source and tests for the assigned task. Apply the hard rules below.
+
+Use that section's one-task protocol and writer assignment. A request to review, plan or explain is read-only. Never fall through to Android work, change your own scope, or treat the existing Windows demo as approval for a full port. If the section is absent, do not start Windows changes.
+
 ## Personal edition (owner decision 12/11/2026)
 
 The owner chose a personal edition. It supersedes "Generate no Russian" and the frozen-source rule for this app:
@@ -16,7 +22,7 @@ Penguin prose, dialogues, exercises, answers or tables. Units never lock. The pl
 2. docs/governance/MASTER_AUTHORITY_v2.0_AMENDMENT_1.md
 3. docs/governance/MASTER_AUTHORITY_v2.0_AMENDMENT_2.md (controls for the matters it names)
 
-## What to do
+## What to do for Android
 
 WORK_QUEUE.md at the repo root is the only task list. When the owner says "continue," follow the Continue protocol in WORK_QUEUE.md exactly: one task, tests, commit, update the queue, short report, stop.
 
@@ -34,7 +40,7 @@ NEXT_TASK.md and the old checkpoint notes are retired and archived (A2-41). Do n
 - No user-testing tasks before the final audit and independent verification are DONE.
 - Audio needs are tracked only in docs/audio/. After any content change, re-run python3 -I catalog/build_audio_manifest.py app/src/main/assets/content/v2-curriculum.json app/src/main/assets/content/bundled-content.json docs/audio/audio-manifest.csv and commit the updated manifest.
 
-## Roles
+## Android and formal review roles
 
 - Codex implements and independently verifies.
 - Claude performs the final audit and delta audits.

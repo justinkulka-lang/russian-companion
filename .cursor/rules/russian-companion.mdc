@@ -1,0 +1,6 @@
+---
+description: Russian Companion project boundaries and task selection
+alwaysApply: true
+---
+
+Read AGENTS.md first. For Windows work, read WINDOWS_MASTER_AUTHORITY.md and only the Windows section at the top of WORK_QUEUE.md. Use the writer name Cursor. Confirm the active task, assignment and affected paths before editing. Stop if the Windows section is missing or assigned elsewhere. Do not start Android tasks from a Windows handoff.
