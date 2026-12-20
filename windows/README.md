@@ -26,6 +26,8 @@ if ($check.ExitCode -ne 0) { throw "Content check failed" }
 
 The check loads the bundled lesson and verifies all twelve model forms without opening a window. The app image includes its own Java runtime. Keep the entire folder together. The image is for engineering checks only. No installer or release is published.
 
+The [Windows workflow](../.github/workflows/windows-pilot.yml) runs the tests, creates the app image and starts it with `--check`. Its separate Linux job checks the Android source fingerprint because Android counts every workflow file among its release inputs. On a clean checkout with committed line endings, `python3 -I windows/check_binding.py` reports any mismatch without editing files. The Android release tests and approval gates still apply.
+
 ## Boundaries
 
 - `core` holds plain Kotlin/JVM parsing, answer checks and round state. It has no Android or UI dependencies. Only the desktop build consumes it today.
