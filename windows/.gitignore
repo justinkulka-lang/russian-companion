@@ -1,0 +1,13 @@
+# Local JVM and desktop packaging output
+**/out/
+**/build/
+*.msi
+*.exe
+*.dmp
+*.jfr
+*.db
+*.db-*
+*.sqlite*
+*.m4a
+*.wav
+*.zip

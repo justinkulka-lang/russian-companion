@@ -1,5 +1,7 @@
 # russian-companion
 
+The [Windows pilot](windows/README.md) builds separately from the Android application. It reuses the Unit 7 adjective table for a keyboard exercise. This branch contains development work only.
+
 Offline Android course companion for an adult beginning Russian from zero
 while using a legally owned copy of *The New Penguin Russian Course*.
 

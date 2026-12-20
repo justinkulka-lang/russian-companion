@@ -1,0 +1,41 @@
+name: Windows pilot
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/windows-*', 'main']
+    paths:
+      - 'windows/**'
+      - 'app/src/main/assets/lessons/unit-07.md'
+      - 'gradle/**'
+      - 'gradlew.bat'
+      - '.github/workflows/windows-pilot.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test the lesson and build the desktop image
+        shell: pwsh
+        run: ./gradlew.bat -p windows --no-daemon :core:test :desktop:createDistributable
+      - name: Check the installed layout without starting a study session
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path -LiteralPath 'windows/desktop/build/compose/binaries/main/app/RussianCompanionPilot/RussianCompanionPilot.exe'
+          $process = Start-Process -FilePath $exe.Path -ArgumentList '--check' -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Packaged content check failed with exit code $($process.ExitCode)" }
