@@ -19,6 +19,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-inputs:
+    # Android's ReleaseSourceDigest includes this workflow. Check the pin early
+    # on an LF checkout, without an SDK or the full Android test suite.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare workflow inputs to the Android candidate
+        run: python3 -I windows/check_binding.py
+
   verify:
     runs-on: windows-latest
     timeout-minutes: 20
