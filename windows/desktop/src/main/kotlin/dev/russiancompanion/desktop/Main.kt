@@ -564,7 +564,9 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         type(wrong.answer)
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("${wrong.answer} is ${wrong.category.lowercase()}") &&
-            visible("use -${next.ending}") && visible(next.phrase) && visible("Continue"))
+            visible("use -${next.ending}") && visible(next.phrase) && visible("Continue") &&
+            visible(next.category.lowercase()) &&
+            nodes().any { it.config.getOrNull(SemanticsProperties.EditableText)?.text == wrong.answer })
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("2 of 12 attempted") && visible("First try right    1"))
         step = 8

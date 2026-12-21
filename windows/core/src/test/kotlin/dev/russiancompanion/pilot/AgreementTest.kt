@@ -184,6 +184,9 @@ class AgreementTest {
                         val expected = "${other.answer} is ${other.category.lowercase()}.  " +
                             "${target.noun} is ${target.category.lowercase()}, so use -${target.ending}.  ${target.phrase}"
                         assertEquals(expected, feedback)
+                        assertTrue(feedback!!.contains(target.category.lowercase()))
+                        assertTrue(feedback.contains("-${target.ending}"))
+                        assertTrue(feedback.endsWith(target.phrase))
                         assertEquals(expected, target.correction(" " + other.answer.uppercase().replace("\u0301", "") + " ", cards))
                     }
                 }
@@ -198,9 +201,17 @@ class AgreementTest {
         assertEquals(null, target.correction("нoвая", cards))
         assertEquals(null, target.correction("новая", cards))
         assertTrue(target.correction("нова́я", cards)!!.contains("stress"))
+        assertTrue(target.correction("нова́я", cards)!!.contains(target.category.lowercase()))
+        assertTrue(target.correction("нова́я", cards)!!.endsWith(target.phrase))
         val unknown = target.correction(target.answer.repeat(2), cards)!!
         assertTrue(unknown.startsWith("Check the spelling"))
+        assertTrue(unknown.contains(target.noun))
+        assertTrue(unknown.contains("-${target.ending}"))
         assertTrue(unknown.endsWith(target.phrase))
+        val otherRow = cards.first { it.dictionaryForm != target.dictionaryForm }
+        val otherUnknown = target.correction(otherRow.answer, cards)!!
+        assertTrue(otherUnknown.startsWith("Check the spelling"))
+        assertTrue(!otherUnknown.contains("is ${otherRow.category.lowercase()}"))
     }
 
     @Test fun correctionStillExplainsTheRequeuedItemWithoutChangingFirstTryCredit() {

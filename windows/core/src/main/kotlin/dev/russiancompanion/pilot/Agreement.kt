@@ -31,7 +31,8 @@ data class Prompt(
     /** Diagnose only forms we can identify in this adjective's own table row. */
     fun correction(input: String, table: List<Prompt>): String? {
         return when (check(input)) {
-            Check.STRESS -> "The letters are right. Put the stress where the accent appears in $answer.  $phrase"
+            Check.STRESS -> "The letters are right. Put the stress where the accent appears in $answer. " +
+                "$noun is ${category.lowercase()}, so use -$ending.  $phrase"
             Check.FORM -> {
                 val other = table.singleOrNull { it.dictionaryForm == dictionaryForm && it.check(input) == Check.RIGHT }
                 val clue = if (other == null) "Check the spelling of the whole adjective."
