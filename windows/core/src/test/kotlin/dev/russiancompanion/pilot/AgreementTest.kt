@@ -451,4 +451,23 @@ class AgreementTest {
     }
 
     private fun Round.queueDistinct() = pendingRepair
+
+    @Test fun sessionTimesAreDeterministicAndClearOnRestart() {
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE, 1_000_000_000L)
+        assertEquals(1_000_000_000L, lesson.practiceStartedAt)
+        repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(6_000_000_000L) }
+        assertEquals(5L, lesson.elapsedSeconds(lesson.practiceStartedAt, lesson.finishedAt))
+        assertEquals(null, lesson.elapsedSeconds(lesson.practiceStartedAt, null))
+        lesson = lesson.beginRecall(306_000_000_000L)
+        assertEquals(300L, lesson.elapsedSeconds(lesson.finishedAt, lesson.recallStartedAt))
+        repeat(5) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(310_000_000_000L) }
+        assertEquals(4L, lesson.elapsedSeconds(lesson.recallStartedAt, lesson.recallFinishedAt))
+        assertEquals(0, lesson.round.helped)
+        assertEquals(5, lesson.round.firstRight)
+        assertEquals(3 + 2, Agreement.recall().size)
+        val restarted = lesson.restart(cards)
+        assertEquals(null, restarted.recallStartedAt)
+        assertEquals(null, restarted.finishedAt)
+        assertEquals(null, restarted.recallFinishedAt)
+    }
 }

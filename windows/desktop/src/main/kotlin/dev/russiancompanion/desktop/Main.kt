@@ -90,7 +90,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val round = lesson.round
     val page = lesson.page
     val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
-    fun open(next: Page) { lesson = lesson.open(next) }
+    fun open(next: Page) { lesson = lesson.open(next, clock()) }
     fun choose(index: Int) { lesson = lesson.choose(comparison, index) }
     val keys = remember { FocusRequester() }
     LaunchedEffect(lesson) {
@@ -212,6 +212,26 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 if (lesson.practice != null) Text(
                                     if (lesson.openedAfterPractice) "Opened Learn or Compare between practice and recall."
                                     else "Did not open Learn or Compare between practice and recall.",
+                                    color = muted,
+                                )
+                                Text(
+                                    when (val practiceElapsed = lesson.elapsedSeconds(lesson.practiceStartedAt, lesson.finishedAt)) {
+                                        null -> if (lesson.practiceStartedAt == null) "Practice elapsed time including pauses: not started."
+                                        else "Practice elapsed time including pauses: still in progress."
+                                        else -> "Practice elapsed time including pauses: $practiceElapsed s."
+                                    },
+                                    color = muted,
+                                )
+                                Text(
+                                    if (!lesson.recallUsed) "Recall not started."
+                                    else "Time between practice and recall start: ${lesson.elapsedSeconds(lesson.finishedAt, lesson.recallStartedAt) ?: 0} s.",
+                                    color = muted,
+                                )
+                                if (lesson.practice != null) Text(
+                                    when (val recallElapsed = lesson.elapsedSeconds(lesson.recallStartedAt, lesson.recallFinishedAt)) {
+                                        null -> "Recall elapsed time including pauses: still in progress."
+                                        else -> "Recall elapsed time including pauses: $recallElapsed s."
+                                    },
                                     color = muted,
                                 )
                                 var now by remember(lesson.finishedAt) { mutableStateOf(clock()) }

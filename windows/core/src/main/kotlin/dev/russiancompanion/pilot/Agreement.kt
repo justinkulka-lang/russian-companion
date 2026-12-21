@@ -219,6 +219,9 @@ data class Lesson(
     val guidedIndex: Int = 0,
     val columnChoice: String? = null,
     val hintShown: Boolean = false,
+    val practiceStartedAt: Long? = null,
+    val recallStartedAt: Long? = null,
+    val recallFinishedAt: Long? = null,
 ) {
     fun guideSolved(comparison: Comparison): Boolean {
         val item = comparison.items.getOrNull(guidedIndex) ?: return false
@@ -226,7 +229,7 @@ data class Lesson(
     }
     val checked get() = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
 
-    fun open(next: Page): Lesson {
+    fun open(next: Page, now: Long = System.nanoTime()): Lesson {
         val afterPractice = !recallUsed && round.current == null
         return copy(
             page = next,
@@ -234,7 +237,13 @@ data class Lesson(
             withHelp = withHelp || (page == Page.PRACTICE && next != page && round.current != null && !checked),
             openedAfterPractice = openedAfterPractice ||
                 (afterPractice && next != page && (next == Page.LEARN || next == Page.COMPARE)),
+            practiceStartedAt = practiceStartedAt ?: if (next == Page.PRACTICE) now else null,
         )
+    }
+
+    fun elapsedSeconds(start: Long?, end: Long?): Long? {
+        if (start == null || end == null) return null
+        return ((end - start).coerceAtLeast(0) + 999_999_999L) / 1_000_000_000L
     }
 
     fun select(card: Prompt): Lesson =
@@ -275,7 +284,7 @@ data class Lesson(
     fun beginRecall(now: Long): Lesson {
         if (page != Page.PRACTICE || secondsLeft(now) != 0L) return this
         return copy(round = Round.start(Agreement.recall()), practice = round, recallUsed = true,
-            finishedAt = null, hintShown = false, withHelp = false)
+            hintShown = false, withHelp = false, recallStartedAt = now)
     }
 
     fun restart(prompts: List<Prompt>) =
@@ -287,6 +296,7 @@ data class Lesson(
         if (!checked) return copy(result = card.check(draft))
         val next = round.advance(draft, withHelp)
         return copy(round = next, draft = "", result = null, withHelp = false, hintShown = false,
-            finishedAt = if (next.current == null && !recallUsed) now else null)
+            finishedAt = if (next.current == null && !recallUsed) now else finishedAt,
+            recallFinishedAt = if (next.current == null && recallUsed) now else recallFinishedAt)
     }
 }
