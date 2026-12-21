@@ -352,4 +352,29 @@ class AgreementTest {
         assertSame(practice, practice.select(cards[1]))
         assertEquals(original.current!!.answer, practice.draft)
     }
+
+    @Test fun optionalHintMarksHelpOnceWithoutChangingFirstAttempts() {
+        val round = Round.start(cards, Random(5))
+        val start = Lesson(round).open(Page.PRACTICE)
+        assertEquals(false, start.hintShown)
+        val hinted = start.revealHint()
+        assertEquals(true, hinted.hintShown)
+        assertEquals(true, hinted.withHelp)
+        assertEquals(0, hinted.round.attempted)
+        assertSame(hinted, hinted.revealHint())
+        val back = hinted.open(Page.LEARN).open(Page.PRACTICE)
+        assertEquals(true, back.hintShown)
+        assertEquals(true, back.withHelp)
+        val checked = back.edit(round.current!!.answer).submit()
+        assertSame(checked, checked.revealHint())
+        val next = checked.submit()
+        assertEquals(1, next.round.attempted)
+        assertEquals(1, next.round.helped)
+        assertEquals(1, next.round.firstRight)
+        assertEquals(false, next.hintShown)
+        val clean = next.edit(next.round.current!!.answer).submit().submit()
+        assertEquals(2, clean.round.attempted)
+        assertEquals(1, clean.round.helped)
+        assertEquals(2, clean.round.firstRight)
+    }
 }

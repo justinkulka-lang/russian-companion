@@ -113,6 +113,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             event.key == Key.F2 -> if (down) open(Page.COMPARE)
             event.key == Key.F4 -> if (down) lesson = lesson.beginRecall(clock())
             event.key == Key.F3 -> if (down) open(Page.PRACTICE)
+            event.key == Key.F5 -> if (down) lesson = lesson.revealHint()
             event.key == Key.Escape && page != Page.PRACTICE ->
                 if (down) open(if (lesson.started) Page.PRACTICE else Page.LEARN)
             page == Page.COMPARE && event.key in choiceKeys -> if (down) choose(choiceKeys.indexOf(event.key))
@@ -230,7 +231,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     lesson = lesson.restart(prompts)
                                 }
                             } else {
-                                Exercise(lesson, prompts, small, focus, { lesson = lesson.edit(it) }, { lesson = lesson.submit(clock()) })
+                                Exercise(lesson, prompts, small, focus, { lesson = lesson.edit(it) },
+                                    { lesson = lesson.submit(clock()) }, { lesson = lesson.revealHint() })
                             }
                         }
                     }
@@ -363,7 +365,7 @@ private fun Guided(
 @Composable
 private fun Exercise(
     lesson: Lesson, prompts: List<Prompt>, small: Boolean, focus: FocusRequester,
-    edit: (String) -> Unit, submit: () -> Unit,
+    edit: (String) -> Unit, submit: () -> Unit, hint: () -> Unit,
 ) {
     val card = checkNotNull(lesson.round.current)
     val checked = lesson.checked
@@ -383,8 +385,8 @@ private fun Exercise(
         Column(Modifier.padding(if (small) 12.dp else 22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Dictionary form     ${card.dictionaryForm}", color = muted, fontSize = 18.sp)
             Text("_____  ${card.noun}", fontSize = if (small) 28.sp else 35.sp, color = ink, fontFamily = FontFamily.Serif)
-            if (lesson.practice == null) Text("${card.category}  ·  ${card.pattern}", color = teal)
-            else {
+            if (lesson.hintShown) Text("${card.category}  ·  ${card.pattern}", color = teal)
+            if (lesson.practice != null) {
                 Text("Same session  ·  F1 for help", color = teal)
                 Text(
                     if (lesson.openedAfterPractice) "Opened Learn or Compare between practice and recall."
@@ -394,6 +396,7 @@ private fun Exercise(
             }
         }
     }
+    if (!lesson.checked) Action("Reveal hint   F5", secondary = true, onClick = hint)
     Text("Your adjective", fontSize = 14.sp, fontWeight = FontWeight.Bold)
     BasicTextField(
         value = draft, onValueChange = edit,
@@ -534,6 +537,12 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
             val labels = nodes().map(::label)
             return prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
         }
+        val first = currentCard()
+        check(!visible("${first.category}  ·  ${first.pattern}") && visible("Reveal hint"))
+        if (first.answer != first.dictionaryForm) check(!visible(first.answer))
+        press(Key.F5, AwtKey.VK_F5)
+        check(visible("${first.category}  ·  ${first.pattern}") && visible("HELP USED"))
+        if (first.answer != first.dictionaryForm) check(!visible(first.answer))
         val card = currentCard()
         type("x" + card.answer)
         press(Key.Enter, AwtKey.VK_ENTER, '\n')

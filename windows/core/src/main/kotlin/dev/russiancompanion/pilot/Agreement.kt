@@ -184,6 +184,7 @@ data class Lesson(
     val selected: Prompt? = null,
     val guidedIndex: Int = 0,
     val columnChoice: String? = null,
+    val hintShown: Boolean = false,
 ) {
     fun guideSolved(comparison: Comparison): Boolean {
         val item = comparison.items.getOrNull(guidedIndex) ?: return false
@@ -232,9 +233,15 @@ data class Lesson(
         return (remaining + 999_999_999L) / 1_000_000_000L
     }
 
+    fun revealHint(): Lesson {
+        if (page != Page.PRACTICE || checked || round.current == null || hintShown) return this
+        return copy(hintShown = true, withHelp = true)
+    }
+
     fun beginRecall(now: Long): Lesson {
         if (page != Page.PRACTICE || secondsLeft(now) != 0L) return this
-        return copy(round = Round.start(Agreement.recall()), practice = round, recallUsed = true, finishedAt = null)
+        return copy(round = Round.start(Agreement.recall()), practice = round, recallUsed = true,
+            finishedAt = null, hintShown = false, withHelp = false)
     }
 
     fun restart(prompts: List<Prompt>) =
@@ -245,7 +252,7 @@ data class Lesson(
         val card = round.current ?: return this
         if (!checked) return copy(result = card.check(draft))
         val next = round.advance(draft, withHelp)
-        return copy(round = next, draft = "", result = null, withHelp = false,
+        return copy(round = next, draft = "", result = null, withHelp = false, hintShown = false,
             finishedAt = if (next.current == null && !recallUsed) now else null)
     }
 }
