@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-07",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Every prompt before hint lacks category/row text in the exercise, hint shows exact metadata without revealing target answer (masculine dictionary equality is unavoidable), repeated and after-check hint actions cannot inflate first attempts; mixed keyboard invalids, stress, draft/feedback return and unassisted vs assisted results. Both sizes.
 
-**Handoff.** WIN-06 is DONE. Promote WIN-07 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-06 is DONE. Cursor claimed WIN-07 at `3ed6ade19182e77b7cad9c9aab17064d1aaa185c`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
