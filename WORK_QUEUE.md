@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-13",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt"
@@ -24,7 +24,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Render all pages and states at 750 × 490 and 1440 × 900 including errors, long phrases, guided/recall results, focus and mouse/keyboard scroll. Add bounding/semantics checks for main actions and content reachable at both sizes. Check text remains Cyrillic and stress intact. Identify actual DPI/physical-window limitations without fabricated screenshot evidence.
 
-**Handoff.** WIN-12 is DONE. Promote WIN-13 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-12 is DONE. Cursor claimed WIN-13 at `ec630ccd2bcab19ccc729e12237dfb85f732c5f3`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
