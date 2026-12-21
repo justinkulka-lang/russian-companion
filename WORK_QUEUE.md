@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-12",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt",
@@ -24,7 +24,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Real packaged Compose events at both sizes covering Tab, Shift+Tab, Enter and page shortcuts, hints, guided wrong/right, return to draft/locked response, recall and results. Verify semantics labels and selected/disabled state. Report any physical keyboard, scaling or screen-reader uncertainty.
 
-**Handoff.** WIN-11 is DONE. Cursor claimed WIN-12 at `fb3b84ca49886f846a26f9c4324c8c019620040b`. Implement and verify this task.
+**Handoff.** Cursor completed WIN-12 at work `d14455aeefd6583c9147478fcf1946f8a421123b` on 2026-12-21. Paths: `Main.kt`, `AgreementTest.kt`. Study controls now have content descriptions, selected/disabled semantics, and a packaged Tab check. Local: 22 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50854394431). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50854394471). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50854394370) was still running at handoff. Physical keyboard, scaling and screen-reader use remain unverified. No independent audit or owner acceptance. Next: promote WIN-13.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
