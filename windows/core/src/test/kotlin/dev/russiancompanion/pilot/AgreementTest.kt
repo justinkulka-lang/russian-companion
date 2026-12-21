@@ -253,4 +253,54 @@ class AgreementTest {
         repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(0L) }
         assertSame(lesson, lesson.beginRecall(300_000_000_000L))
     }
+
+    @Test fun recallRecordsOpeningLearnOrCompareOnlyAfterPracticeUntilRecallBegins() {
+        fun finish(start: Long = 0L): Lesson {
+            var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+            repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(start) }
+            return lesson
+        }
+        val due = 300_000_000_000L
+        val untouched = finish()
+        assertEquals(false, untouched.openedAfterPractice)
+        assertEquals(300L, untouched.secondsLeft(0L))
+        assertEquals(12, untouched.round.firstRight)
+        assertEquals(false, untouched.open(Page.PRACTICE).openedAfterPractice)
+        val during = Lesson(Round.start(cards)).open(Page.PRACTICE).open(Page.LEARN).open(Page.COMPARE)
+            .open(Page.PRACTICE)
+        assertEquals(false, during.openedAfterPractice)
+        var beforeDone = during
+        repeat(12) { beforeDone = beforeDone.edit(beforeDone.round.current!!.answer).submit().submit(0L) }
+        assertEquals(false, beforeDone.openedAfterPractice)
+        val learn = untouched.open(Page.LEARN)
+        assertEquals(true, learn.openedAfterPractice)
+        assertEquals(true, learn.open(Page.LEARN).open(Page.COMPARE).open(Page.LEARN).openedAfterPractice)
+        val compare = untouched.open(Page.COMPARE)
+        assertEquals(true, compare.openedAfterPractice)
+        val expired = untouched.open(Page.PRACTICE)
+        assertEquals(0L, expired.secondsLeft(due))
+        val late = expired.open(Page.LEARN).open(Page.PRACTICE)
+        assertEquals(true, late.openedAfterPractice)
+        assertEquals(0L, late.secondsLeft(due))
+        val recall = late.beginRecall(due)
+        assertEquals(true, recall.openedAfterPractice)
+        assertEquals(3, recall.round.total)
+        assertEquals(12, recall.practice!!.firstRight)
+        assertEquals(false, recall.withHelp)
+        val helped = recall.open(Page.COMPARE).open(Page.PRACTICE)
+        assertEquals(true, helped.openedAfterPractice)
+        assertEquals(true, helped.withHelp)
+        val cleanRecall = untouched.beginRecall(due).open(Page.LEARN).open(Page.PRACTICE)
+        assertEquals(false, cleanRecall.openedAfterPractice)
+        assertEquals(true, cleanRecall.withHelp)
+        val restarted = late.restart(cards)
+        assertEquals(false, restarted.openedAfterPractice)
+        assertEquals(null, restarted.secondsLeft(due))
+        var again = restarted
+        repeat(12) { again = again.edit(again.round.current!!.answer).submit().submit(0L) }
+        assertEquals(false, again.openedAfterPractice)
+        assertEquals(300L, again.secondsLeft(0L))
+        assertEquals(12, again.round.firstRight)
+        assertEquals(0, again.round.helped)
+    }
 }

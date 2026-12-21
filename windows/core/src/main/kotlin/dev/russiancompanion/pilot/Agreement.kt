@@ -170,14 +170,20 @@ data class Lesson(
     val finishedAt: Long? = null,
     val practice: Round? = null,
     val recallUsed: Boolean = false,
+    val openedAfterPractice: Boolean = false,
 ) {
     val checked get() = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
 
-    fun open(next: Page): Lesson = copy(
-        page = next,
-        started = started || next == Page.PRACTICE,
-        withHelp = withHelp || (page == Page.PRACTICE && next != page && round.current != null && !checked),
-    )
+    fun open(next: Page): Lesson {
+        val afterPractice = !recallUsed && round.current == null
+        return copy(
+            page = next,
+            started = started || next == Page.PRACTICE,
+            withHelp = withHelp || (page == Page.PRACTICE && next != page && round.current != null && !checked),
+            openedAfterPractice = openedAfterPractice ||
+                (afterPractice && next != page && (next == Page.LEARN || next == Page.COMPARE)),
+        )
+    }
 
     fun choose(comparison: Comparison, index: Int): Lesson {
         if (page != Page.COMPARE || choice == comparison.target) return this
