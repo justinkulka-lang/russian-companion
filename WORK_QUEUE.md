@@ -3,7 +3,7 @@
 <!-- WINDOWS:BEGIN -->
 ## Windows pilot | current work
 
-Only this section supplies Windows tasks. Read [Windows Master Authority](WINDOWS_MASTER_AUTHORITY.md) before selecting one.
+Only this section grants the active Windows claim. Read [Windows Master Authority](WINDOWS_MASTER_AUTHORITY.md) before selecting one. The owner has approved sequential continuation of [WIN-04 through WIN-14](WINDOWS_BACKLOG.md) for W-M2. Cursor may promote and claim the next entry after each DONE handoff when directed to execute the milestone. See [roadmap](WINDOWS_ROADMAP.md) and [learning specification](WINDOWS_LEARNING_SPEC.md).
 The Android Continue protocol, historical log and Android tasks below the end marker do not dispatch Windows work.
 
 ```json
@@ -19,15 +19,20 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Make the Unit 7 recall result clear about reviewing the rule before starting. Cursor is the owner’s selected builder. Claim this TODO as Cursor in a queue-only commit before editing code.
+**Outcome.** Make the Unit 7 recall result clear about reviewing the rule before starting. Cursor is the owner’s selected builder and already holds the claim. Resume from the latest branch head; do not re-claim.
 
 **Finding.** WIN-03 lets a learner open Learn or Compare after practice, even immediately before F4. Lesson.open only records help on a live question. The results can therefore say “Without help” even after a refresher. Evidence for durable retention and comparisons with the phone remains missing.
 
-**Scope.** Track in memory whether Learn or Compare was opened from completion of practice and repairs until recall begins, including after the countdown reaches zero. Disclose that fact at recall start and in results, distinguishing it from help on individual questions. Describe only observed in-app activity. Preserve the five-minute timer, navigation, three reserved items, separate first tries, corrections and one recall per window. Clear the flag for a fresh practice round. No additional features, data, dependencies, Android, CI or release changes.
+**Scope.** Track in memory whether Learn or Compare was opened from completion of practice and repairs until recall begins, including after the countdown reaches zero. Disclose that fact at recall start and in results, distinguishing it from help on individual questions. Describe only observed in-app activity. Preserve the five-minute timer, navigation, three reserved items, separate first tries, corrections and one recall per window. Clear the flag for a fresh practice round. Manager clarification before closing: phrase the disclosure as “Opened Learn or Compare between practice and recall.” or “Did not open Learn or Compare between practice and recall.” at recall start and results. Preserve per-question help labels. No additional features, data, dependencies, Android, CI or release changes.
 
-**Checks.** Test both pages, repeated visits, no visit, visits before completion and after the timer expires, restart and help during recall. Verify scoring and timer invariants. Extend the packaged keyboard check at both sizes, including the existing F1/F3 before F4. Keep existing checks. Follow windows/README.md and run python -I tools/windows_scope.py WIN-04 Cursor after claiming and before committing and pushing work. Record actual test results and any pending checks.
+**Checks.** Test both pages, repeated visits, no visit, visits before completion and after the timer expires, restart and help during recall. Verify scoring and timer invariants. Extend the packaged keyboard check at both sizes, including the existing F1/F3 before F4. Keep existing checks. Follow windows/README.md and run python -I tools/windows_scope.py WIN-04 Cursor after claiming and before committing and pushing work. Update the packaged disclosure assertions for the clarified wording. Record actual test results and any pending checks.
 
-**Handoff.** Codex prepared WIN-04 for Cursor after reviewing [WIN-03](https://github.com/justinkulka-lang/russian-companion/commit/d2f01d636bca1109eecdb7387b74a301f9d68c06). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) for that baseline, with 16 core tests. [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was pending at review. Cursor claimed WIN-04 at `024f3fd44ef36ca1e474d0d9e2e69324bddbcd5a`. Implement and verify this task.
+**Handoff.** Codex prepared WIN-04 for Cursor after reviewing [WIN-03](https://github.com/justinkulka-lang/russian-companion/commit/d2f01d636bca1109eecdb7387b74a301f9d68c06). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) for that baseline, with 16 core tests. [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was pending at review. Cursor claimed WIN-04 at `024f3fd44ef36ca1e474d0d9e2e69324bddbcd5a`. Work commit `e88f8e71d962e7509d4672a37f8713eccba52c7c` passed [Windows CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50841956094) and [Generated files](https://github.com/justinkulka-lang/russian-companion/actions/runs/50841956040); Cursor reported 17 core tests and packaged checks passing locally. Android CI may still be pending. Cursor remains the writer. Complete the wording clarification, verify, publish DONE, then promote WIN-05 from the approved backlog if directed to execute the milestone.
+
+**Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
+- WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
+- WIN-02 / Codex / work `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349) / 13 core tests.
+- WIN-03 / Codex / work `d2f01d636bca1109eecdb7387b74a301f9d68c06` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) / 16 core tests. Three reserved items, same-session delay only.
 
 <!-- WINDOWS:END -->
 

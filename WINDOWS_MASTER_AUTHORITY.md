@@ -1,14 +1,14 @@
 # Russian Companion • Windows Master Authority
 
-Version 1.0 · 2026-12-20 · Applies to the Windows pilot in `justinkulka-lang/russian-companion`
+Version 2.0 · 2026-12-21 · Applies to the Windows pilot in `justinkulka-lang/russian-companion`
 
-**Start with the Windows section of [WORK_QUEUE.md](WORK_QUEUE.md).** It is the only work list. This document defines boundaries. A feature mentioned here, in a review, in an issue or in an earlier conversation is never a work order by itself.
+**Start with the Windows section of [WORK_QUEUE.md](WORK_QUEUE.md).** It is the only active assignment and handoff record. [WINDOWS_BACKLOG.md](WINDOWS_BACKLOG.md) defines the owner-approved next tasks for the current milestone. [WINDOWS_ROADMAP.md](WINDOWS_ROADMAP.md) defines milestone boundaries and [WINDOWS_LEARNING_SPEC.md](WINDOWS_LEARNING_SPEC.md) defines learning requirements. Only a task claimed in the Windows queue authorizes code edits. Roadmap proposals, reviews, issues and conversations do not authorize additional work.
 
 ## 1. Decisions and responsibilities
 
-The Product Owner decides the product scope, acceptance, spending, release and any change to these boundaries. Codex is the project designer and manager. It maintains this authority, selects the smallest useful next task inside the agreed milestone, sets checks and reconciles handoffs. It cannot approve its own expansion of the project.
+The Product Owner decides the product scope, acceptance, spending, release and any change to these boundaries. Codex is the project designer and manager. It maintains this authority, defines the ordered backlog, sets checks and reconciles handoffs. On 2026-12-21 the owner authorized sequential implementation of the Unit 7 milestone from WIN-04 through WIN-14 and this governance revision. Cursor is the first builder. This authority supplies the complete work orders without further manager prompts. It cannot approve its own expansion of the project.
 
-The owner may direct Cursor, Codex or Claude Code to implement one Windows task. The selected platform is interchangeable when credits run low. One tool writes at a time. Others can review the same commit read-only. An implementer reports its checks as self-tests. An independent reviewer must be separate from the work under review.
+The owner may direct Cursor, Codex or Claude Code to implement the current approved milestone sequentially, one claimed task at a time. The selected platform is interchangeable when credits run low. One tool writes at a time. Others can review the same commit read-only. An implementer reports its checks as self-tests. An independent reviewer must be separate from the work under review.
 
 This is a Windows operating instruction. Retain [AGENTS.md](AGENTS.md), the personal edition decision, [v2.0](docs/governance/MASTER_AUTHORITY_v2.0.md), [Amendment 1](docs/governance/MASTER_AUTHORITY_v2.0_AMENDMENT_1.md) and [Amendment 2](docs/governance/MASTER_AUTHORITY_v2.0_AMENDMENT_2.md). Their content, rights, evidence and release controls still apply. The Windows assignment process covers pilot implementation only. Formal audits remain with Claude, independent verification with Codex and acceptance with the owner. If independence cannot be met, report it. No Android task, approval or role is changed.
 
@@ -18,7 +18,7 @@ A beginner working alone should be able to learn a rule, produce a Russian answe
 
 - Reuse the checked-in lesson and existing feedback rules where applicable. Keep learning logic in Kotlin under `windows/core` and presentation in Compose under `windows/desktop`. Use the separate build in [windows/README.md](windows/README.md).
 - Keep the next action clear. Preserve Cyrillic, ё, stress marks and legible text. Count guided responses, first attempts and corrections separately. Do not claim proficiency or a learning gain from rehearsed answers.
-- A completed pilot should include explanation, worked examples, guided practice, independent responses, corrective explanations and delayed practice on different examples. These outcomes require individual tasks. The present round covers nominative agreement only and forgets results on close.
+- A completed pilot should include explanation, worked examples, guided practice, independent responses, corrective explanations and delayed practice on different examples. These outcomes have individual preauthorized tasks. The milestone is nominative adjective agreement only and forgets results on close.
 - Before recommending expansion, compare equivalent unseen items after a delay, assistance needed and time spent against the phone experience. Label missing evidence. Only the owner can decide to expand.
 
 ## 3. Hard limits
@@ -35,7 +35,7 @@ The remaining 29 units, extra languages, multi-year courses, new media collectio
 
 ## 4. Before any edit
 
-1. Identify the request. Advice, review and audit stay read-only. An explicit Windows build request or “continue” on the pilot selects only the active Windows task. Never select a historical Android row for Windows. Do not start if the assignment, branch, scope or prerequisite is unclear.
+1. Identify the request. Advice, review and audit stay read-only. An explicit Windows build request or “continue” on the pilot authorizes the active Windows task and, when the owner requests milestone continuation, the remaining ordered backlog entries in this milestone under sections 4–6. Never select a historical Android row for Windows. Do not start if the assignment, branch, scope or prerequisite is unclear.
 2. Use the `codex/windows-pilot` branch and refresh `origin/codex/windows-pilot`. Verify the current commit and read the short Windows section at the top of the queue, including the handoff. State the task ID, writer, allowed paths, expected result and checks. Leave other people's work untouched.
 3. For a requested build with a TODO task, publish a queue-only claim using the current branch head as the expected parent. Set `state` to `IN_PROGRESS` and `writer` to exactly `Cursor`, `Codex` or `Claude Code`. Confirm the remote claim before editing code. A competing update requires a fresh read. Never overwrite another claim or take an idle task based on elapsed time.
 4. On an existing claim, resume only the matching assignment. When the owner switches tools, confirm the former session has stopped, preserve its work and transfer the claim in a queue-only update. If another copy has unpublished work, reconcile it first. No platform may enlarge its own allowed paths or change the checks to pass.
@@ -51,10 +51,26 @@ python -I tools/windows_scope.py WIN-01 "Claude Code"
 
 The helper reads the remote-tracking queue and checks local commits, staged, unstaged and untracked paths. A queue-only claim or handoff is separate from a code change. When working through GitHub without a checkout, verify the same remote claim, ancestry and exact file list through GitHub before moving a branch. Stop on any unexpected difference. This is a local check, not a server permission or a semantic review.
 
-## 5. Finish or transfer one task
+## 5. Finish or transfer each task
 
 - Test the affected behavior and regressions. Run the Windows checks in the README for code changes. Preserve existing branch ancestry and verification rules. Check the exact diff against the claim and the current remote head. Commit with the task ID first. Push only a fast-forward with the expected parent.
-- For each handoff, update only the Windows section of the queue, in a separate commit. Include the task, writer, exact work commit, changed paths, tests and results, unresolved issues and the single next action. Never include a secret, private work sample or a full transcript.
+- For each handoff, update only the Windows section of the queue, in a separate commit. Include the task, writer, exact work commit, changed paths, tests and results, unresolved issues and the single next action. Keep the compact completed-task ledger in the Windows section intact. On promotion, move the previous DONE handoff into that ledger verbatim (one bullet, including its commit and check links). Never include a secret, private work sample or a full transcript.
 - If credits are low, checkpoint partial work and identify untested changes. Use `IN_PROGRESS` for work awaiting checks and `BLOCKED` for an impediment. A handoff can be resumed without repeating completed work. Run a new check if its inputs changed.
-- Use `DONE` only after the task checks pass on the recorded work. This does not grant owner acceptance. Stop after the task or handoff. If no task is eligible, report why. On the next “continue” after a completed task, Codex may prepare the next bounded task within Unit 7. Do not open another milestone.
+- Use `DONE` only after task checks pass on the recorded work, including the Windows workflow and Generated files for code changes. This does not grant independent approval or owner acceptance. Record the exact Android regression status if running or superseded by a later code push. Investigate failures relevant to the claimed work; stop for any unresolved failing check or release-input mismatch. If the owner asked to complete the milestone, continue according to section 6. Do not open another milestone.
 - Keep reports short. Reuse exact-commit evidence. Read the relevant files and tests instead of the full historical queue. Never send work to another platform, buy credits or start parallel jobs on the owner's behalf without permission.
+
+
+## 6. Sequential milestone execution and credit conservation
+
+**Owner-authorized mode:** If the owner directs a builder to complete the approved Windows milestone, that builder may proceed from WIN-04 through WIN-14 without another prompt. This supersedes the version 1.0 one-task-per-session limit. One active claim and one writer remain mandatory. The builder must not modify the authority, backlog, learning specification, roadmap, agent rules or scope helper.
+
+1. If the queue has an IN_PROGRESS claim for this builder, resume it using the recorded evidence and actual remote head. If the previous tool is different, require the owner to confirm it has stopped and reconcile unpublished changes before a queue-only transfer. No timeout transfers. If the queue is BLOCKED, resolve only within the exact task scope or notify the owner.
+2. Finish the current task and publish its DONE handoff before promoting another. A DONE task has no code-writing authority.
+3. Select exactly the next ID from the ordered backlog. Check dependencies and the milestone boundary. Copy that entry's outcome, scope, checks and exact permitted paths into the Windows queue. Retain the completed handoff in the ledger. Use state TODO and writer null. Push a queue-only promotion and verify its remote head. Then use the ordinary queue-only claim protocol in section 4. Do not combine promotions, claims or handoffs with code.
+4. Before coding, confirm the new queue matches the backlog entry, including allowed paths. Run the existing scope helper for the actual ID and writer. Finish tests and push the exact allowed diff. Wait for Windows and generated checks for the actual work commit. Record separate Android regression status; do not change Android or CI to speed it up. Reuse successful exact-input checks on queue-only changes.
+5. Resume steps 2–4 while preauthorized tasks remain, the owner has requested milestone execution, and no blocker exists. Stop on owner cancellation, unavailable credits, a genuine dependency outside scope, unresolved verification failure, or completion of WIN-14. For low credits checkpoint the exact work and pending checks in the queue, without marking unverified work DONE.
+6. At milestone end record a concise readiness handoff for Claude Code's independent audit. Keep formal audit, independent verification and Product Owner device/learning evaluation separate; the implementer may not award these approvals. Do not expand scope, create a release, or run owner user testing. A new milestone requires owner authorization and a new manager-approved backlog.
+
+**Save credits.** Read the named entry and directly affected files/tests, not the entire Android archive or all historical documents repeatedly. Reuse exact-commit checks and repository handoffs. Use existing code, deterministic tests and packaged material. Keep reports to task ID, commit, check results, blockers and next action. Do not ask the owner for routine implementation decisions. Do not launch extra AI agents or repeated independent audits for each small passing task. Never weaken a check to save credits. Preserve visible build failures and stop if a fix requires additional permissions or paths.
+
+**Cross-tool continuation.** All implementation context must live in the branch, including decisions, source bindings, tests, exact work commits and outstanding work. No chat transcript or manually attached document is needed. Cursor, Codex and Claude Code use the same queue and writer rules. A builder's own review is a self-test. If a tool implemented a change, it cannot act as its independent reviewer for that change.

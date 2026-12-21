@@ -4,3 +4,4 @@ alwaysApply: true
 ---
 
 Read AGENTS.md first. For Windows work, read WINDOWS_MASTER_AUTHORITY.md and only the Windows section at the top of WORK_QUEUE.md. Use the writer name Cursor. Confirm the active task, assignment and affected paths before editing. Stop if the Windows section is missing or assigned elsewhere. Do not start Android tasks from a Windows handoff.
+For owner-directed milestone execution, use the ordered WINDOWS_BACKLOG.md and advance only through the authorized entries using the Windows Master Authority. Record each exact-commit handoff before claiming the next. Stop at WIN-14 or a blocker. Never change governance or your own scope.

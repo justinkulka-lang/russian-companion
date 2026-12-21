@@ -6,7 +6,7 @@ Read this first in every session.
 
 For Windows work in this checkout, including an unqualified “continue” on `codex/windows-pilot`, read [WINDOWS_MASTER_AUTHORITY.md](WINDOWS_MASTER_AUTHORITY.md) and only the section between `<!-- WINDOWS:BEGIN -->` and `<!-- WINDOWS:END -->` at the top of [WORK_QUEUE.md](WORK_QUEUE.md). Read the source and tests for the assigned task. Apply the hard rules below.
 
-Use that section's one-task protocol and writer assignment. A request to review, plan or explain is read-only. Never fall through to Android work, change your own scope, or treat the existing Windows demo as approval for a full port. If the section is absent, do not start Windows changes.
+Use that section's one-active-task protocol, writer assignment and the preauthorized [Windows backlog](WINDOWS_BACKLOG.md). For owner-directed milestone execution, complete entries sequentially using sections 4–6 of the Windows Master Authority. Stop at the milestone boundary or a genuine blocker. A request to review, plan or explain is read-only. Never fall through to Android work, change your own scope, or treat the existing Windows demo as approval for a full port. If the section is absent, do not start Windows changes.
 
 ## Personal edition (owner decision 12/11/2026)
 
