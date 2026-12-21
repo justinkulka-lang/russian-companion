@@ -1,6 +1,6 @@
 # Russian Companion • Windows Master Authority
 
-Version 2.0 · 2026-12-21 · Applies to the Windows pilot in `justinkulka-lang/russian-companion`
+Version 2.1 · 2026-12-21 · Applies to the Windows pilot in `justinkulka-lang/russian-companion`
 
 **Start with the Windows section of [WORK_QUEUE.md](WORK_QUEUE.md).** It is the only active assignment and handoff record. [WINDOWS_BACKLOG.md](WINDOWS_BACKLOG.md) defines the owner-approved next tasks for the current milestone. [WINDOWS_ROADMAP.md](WINDOWS_ROADMAP.md) defines milestone boundaries and [WINDOWS_LEARNING_SPEC.md](WINDOWS_LEARNING_SPEC.md) defines learning requirements. Only a task claimed in the Windows queue authorizes code edits. Roadmap proposals, reviews, issues and conversations do not authorize additional work.
 
@@ -74,3 +74,11 @@ The helper reads the remote-tracking queue and checks local commits, staged, uns
 **Save credits.** Read the named entry and directly affected files/tests, not the entire Android archive or all historical documents repeatedly. Reuse exact-commit checks and repository handoffs. Use existing code, deterministic tests and packaged material. Keep reports to task ID, commit, check results, blockers and next action. Do not ask the owner for routine implementation decisions. Do not launch extra AI agents or repeated independent audits for each small passing task. Never weaken a check to save credits. Preserve visible build failures and stop if a fix requires additional permissions or paths.
 
 **Cross-tool continuation.** All implementation context must live in the branch, including decisions, source bindings, tests, exact work commits and outstanding work. No chat transcript or manually attached document is needed. Cursor, Codex and Claude Code use the same queue and writer rules. A builder's own review is a self-test. If a tool implemented a change, it cannot act as its independent reviewer for that change.
+
+## 7. W-M2 audit return — authorized corrective work
+
+The owner directed H1–H4 corrective tasks before independent verification or acceptance. The WIN-14 DONE handoff is preserved as engineering self-tests only. It did not close these four findings. The added [WINDOWS_CORRECTIVE_BACKLOG.md](WINDOWS_CORRECTIVE_BACKLOG.md) defines WM2-F01–F04, in order, for the existing W-M2 pilot. This section supersedes the WIN-14 stop only for these corrective tasks. No WIN-15 or expansion. The owner may direct one builder to complete the four tasks sequentially using sections 4–6 and the corrective backlog; replace the WIN-14 endpoint in that procedure with WM2-F04. Keep existing claim/transfer requirements and exact allowed paths. Do not touch the original backlog, spec, authority, audit records, roadmap, agent rules or scope helper during implementation.
+
+M6 decision: a counted category/row hint during recall is permitted, including F5 and its visible button; the first response is assisted, not independent. See F02 for test criteria. Other mediums (including M2/M4) and lows are deferred, not closed. No unlisted corrections.
+
+W-M3 verification and acceptance remain blocked until all four corrective self-tests pass, an independent delta auditor who did not implement the fixes verifies H1–H4 and the M6 policy at the final cumulative SHA, and remaining findings are recorded with disposition. If the auditor finds issues, return them to the manager. Record the exact Android CI outcome, including if superseded or pending; do not bypass Android gates. Do not start further feature work, user testing or release activity. A new task after WM2-F04 requires manager authorization.

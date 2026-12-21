@@ -27,3 +27,7 @@ Scope: only the existing nominative adjective patterns in Unit 7. The following 
 ## Verification
 
 Each task preserves all existing requirements, tests and scope checks. Test the task-specific edge cases in the backlog. Run the documented Windows build and packaged check at both sizes; check the Android release fingerprint and generated assets. Check code paths for absence of network or persistence. Do not replace a behavioral assertion with a weaker one. Preserve evidence and actual limitations in queue handoffs. The completed app is a developer pilot, awaiting independent review and owner acceptance.
+
+## Audit-return clarification (2026-12-21)
+
+The optional recall F5 hint and visible hint button may reveal only the category/row, mark that first response assisted and appear in its actual group counts. Pre-recall activity stays separately disclosed. See WINDOWS_CORRECTIVE_BACKLOG.md for exact H1–H4 and M6 acceptance checks; these clarify existing W-M2 requirements and do not authorize new learning scope.

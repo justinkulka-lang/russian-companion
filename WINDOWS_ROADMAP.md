@@ -4,9 +4,9 @@ Approved 2026-12-21 by the Product Owner for the existing Unit 7 pilot. Project 
 
 | Milestone | Deliverable | Authorization |
 | --- | --- | --- |
-| W-M1 foundation | Separate Windows image, packaged Unit 7 table, initial practice and corrections, five-minute recall, recall disclosure | WIN-01–03 complete as engineering tests; WIN-04 still claimed by Cursor |
-| W-M2 premium pilot | Finish WIN-04, then WIN-05–14 from the immutable [backlog](WINDOWS_BACKLOG.md) | Approved for sequential development on codex/windows-pilot. One active claim at a time |
-| W-M3 verification | Independent audit of W-M2, separate verification, then owner acceptance and comparative learning evaluation | Review gate. No builder may start new implementation or user testing automatically |
+| W-M1 foundation | Separate Windows image, packaged Unit 7 table, initial practice and corrections, five-minute recall, recall disclosure | WIN-01–04 completed engineering self-tests |
+| W-M2 premium pilot | Finish WIN-04, then WIN-05–14 from the immutable [backlog](WINDOWS_BACKLOG.md) | WIN-04–14 self-tested; H1–H4 open. [Corrective backlog](WINDOWS_CORRECTIVE_BACKLOG.md) authorized, only WM2-F01–F04 sequentially. |
+| W-M3 verification | Independent audit of W-M2, separate verification, then owner acceptance and comparative learning evaluation | Blocked pending all corrective self-tests and independent delta audit. No builder may start new implementation or user testing automatically |
 | W-M4 content expansion | Decide whether to extend to full Unit 7 and other units | Proposal only. Requires owner decision after W-M3 |
 | W-M5 lasting study | Decide on persistent progress and review scheduling, Windows/Android interoperability and packaging | Proposal only. Requires new authorization, data design, security and migration review |
 
