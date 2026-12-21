@@ -188,8 +188,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 Text(if (round.repairs == 0) "No repeats needed."
                                     else "You corrected ${round.repairs} in review.", color = muted)
                                 if (lesson.practice != null) Text(
-                                    if (lesson.openedAfterPractice) "Opened Learn or Compare after practice."
-                                    else "Did not open Learn or Compare after practice.",
+                                    if (lesson.openedAfterPractice) "Opened Learn or Compare between practice and recall."
+                                    else "Did not open Learn or Compare between practice and recall.",
                                     color = muted,
                                 )
                                 var now by remember(lesson.finishedAt) { mutableStateOf(clock()) }
@@ -341,8 +341,8 @@ private fun Exercise(
             else {
                 Text("Same session  ·  F1 for help", color = teal)
                 Text(
-                    if (lesson.openedAfterPractice) "Opened Learn or Compare after practice."
-                    else "Did not open Learn or Compare after practice.",
+                    if (lesson.openedAfterPractice) "Opened Learn or Compare between practice and recall."
+                    else "Did not open Learn or Compare between practice and recall.",
                     color = muted, fontSize = 14.sp,
                 )
             }
@@ -506,7 +506,7 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         press(Key.F4, AwtKey.VK_F4)
         step = 9
         check(visible("DELAYED RECALL") && visible("0 of 3 attempted") &&
-            visible("Opened Learn or Compare after practice."))
+            visible("Opened Learn or Compare between practice and recall."))
         val seen = mutableSetOf<Prompt>()
         repeat(3) {
             val item = reserved.single { visible("Dictionary form     ${it.dictionaryForm}") }
@@ -517,7 +517,7 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
             press(Key.Enter, AwtKey.VK_ENTER, '\n')
         }
         check(visible("Recall complete") && visible("Earlier practice    11 of 12") && visible("3 of 3 correct") &&
-            visible("Opened Learn or Compare after practice.") && visible("Without help"))
+            visible("Opened Learn or Compare between practice and recall.") && visible("Without help"))
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess((if (width == 750) 10 else 20) + step)
