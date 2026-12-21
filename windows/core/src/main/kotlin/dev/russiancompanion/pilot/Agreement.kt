@@ -141,6 +141,8 @@ data class Round private constructor(
     val helpedRight: Int = 0,
     val missed: List<Prompt> = emptyList(),
     val retried: List<Prompt> = emptyList(),
+    val firstMarks: Map<Prompt, Pair<Boolean, Boolean>> = emptyMap(),
+    val repairedItems: Set<Prompt> = emptySet(),
 ) {
     val current get() = queue.firstOrNull()
     val remaining get() = queue.size
@@ -170,6 +172,21 @@ data class Round private constructor(
             repairs = if (reviewing && correct) repairs + 1 else repairs,
             missed = nextMissed,
             retried = nextRetried,
+            firstMarks = if (!reviewing && prompt !in firstMarks) firstMarks + (prompt to (correct to withHelp)) else firstMarks,
+            repairedItems = if (reviewing && correct) repairedItems + prompt else repairedItems,
+        )
+    }
+
+    fun groupScore(group: String, items: List<Prompt> = Agreement.recall()): GroupScore {
+        val members = items.filter { Agreement.recallGroup(it) == group }
+        val marks = members.mapNotNull { firstMarks[it] }
+        return GroupScore(
+            total = members.size,
+            attempted = marks.size,
+            firstRight = marks.count { it.first },
+            helped = marks.count { it.second },
+            helpedRight = marks.count { it.first && it.second },
+            repairs = members.count { it in repairedItems },
         )
     }
 
@@ -181,6 +198,18 @@ data class Round private constructor(
     }
 }
 
+
+data class GroupScore(
+    val total: Int,
+    val attempted: Int,
+    val firstRight: Int,
+    val helped: Int,
+    val helpedRight: Int,
+    val repairs: Int,
+) {
+    val unassistedAttempted get() = attempted - helped
+    val unassistedRight get() = firstRight - helpedRight
+}
 
 enum class Page { LEARN, COMPARE, PRACTICE }
 

@@ -480,6 +480,86 @@ class AgreementTest {
         repeat(5) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
         assertEquals(5, lesson.round.total)
         assertEquals(3 + 2, Agreement.recall().groupingBy(Agreement::recallGroup).eachCount().values.sum())
+        val reserved = lesson.round.groupScore("Reserved adjective forms")
+        val familiar = lesson.round.groupScore("Familiar form, new noun")
+        assertEquals(3, reserved.total)
+        assertEquals(2, familiar.total)
+        assertEquals(3, reserved.attempted)
+        assertEquals(2, familiar.attempted)
+        assertEquals(5, reserved.firstRight + familiar.firstRight)
+        assertEquals(lesson.round.firstRight, reserved.firstRight + familiar.firstRight)
+    }
+
+    @Test fun recallGroupsReportMixedFirstTriesHelpAndRepairs() {
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(0L) }
+        lesson = lesson.beginRecall(300_000_000_000L)
+        val reserved = Agreement.recall().filter { Agreement.recallGroup(it) == "Reserved adjective forms" }
+        val familiar = Agreement.recall().filter { Agreement.recallGroup(it) == "Familiar form, new noun" }
+        val seen = mutableSetOf<Prompt>()
+        var reservedAssistedCorrect = false
+        var reservedWrongRepaired = false
+        var familiarUnassisted = false
+        var familiarAssistedWrong = false
+        while (lesson.round.current != null) {
+            val item = lesson.round.current!!
+            val group = Agreement.recallGroup(item)
+            if (!lesson.round.reviewing) seen += item
+            when {
+                !lesson.round.reviewing && group == "Reserved adjective forms" && !reservedAssistedCorrect -> {
+                    lesson = lesson.revealHint().edit(item.answer).submit().submit()
+                    reservedAssistedCorrect = true
+                }
+                !lesson.round.reviewing && group == "Reserved adjective forms" && !reservedWrongRepaired -> {
+                    lesson = lesson.edit(item.answer.repeat(2)).submit().submit()
+                    reservedWrongRepaired = true
+                }
+                !lesson.round.reviewing && group == "Familiar form, new noun" && !familiarUnassisted -> {
+                    lesson = lesson.edit(item.answer.replace("\u0301", "")).submit().submit()
+                    familiarUnassisted = true
+                }
+                !lesson.round.reviewing && group == "Familiar form, new noun" && !familiarAssistedWrong -> {
+                    lesson = lesson.open(Page.LEARN).open(Page.PRACTICE).edit(item.answer.repeat(2)).submit().submit()
+                    familiarAssistedWrong = true
+                }
+                else -> lesson = lesson.edit(item.answer).submit().submit()
+            }
+        }
+        assertEquals(5, seen.size)
+        val reservedScore = lesson.round.groupScore("Reserved adjective forms")
+        val familiarScore = lesson.round.groupScore("Familiar form, new noun")
+        assertEquals(3, reservedScore.attempted)
+        assertEquals(2, familiarScore.attempted)
+        assertEquals(1, reservedScore.helped)
+        assertEquals(1, reservedScore.helpedRight)
+        assertEquals(1, reservedScore.repairs)
+        assertEquals(1, familiarScore.helped)
+        assertEquals(0, familiarScore.helpedRight)
+        assertEquals(1, familiarScore.repairs)
+        assertEquals(lesson.round.attempted, reservedScore.attempted + familiarScore.attempted)
+        assertEquals(lesson.round.firstRight, reservedScore.firstRight + familiarScore.firstRight)
+        assertEquals(lesson.round.helped, reservedScore.helped + familiarScore.helped)
+        assertEquals(lesson.round.helpedRight, reservedScore.helpedRight + familiarScore.helpedRight)
+        assertEquals(lesson.round.repairs, reservedScore.repairs + familiarScore.repairs)
+        assertEquals(reservedScore.unassistedAttempted, reservedScore.attempted - reservedScore.helped)
+        val empty = Round.start(Agreement.recall()).groupScore("Reserved adjective forms")
+        assertEquals(0, empty.attempted)
+        assertEquals(3, empty.total)
+        val hinted = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        var recall = hinted
+        repeat(12) { recall = recall.edit(recall.round.current!!.answer).submit().submit(0L) }
+        recall = recall.beginRecall(300_000_000_000L).revealHint().revealHint()
+        assertEquals(true, recall.withHelp)
+        val locked = recall.edit(recall.round.current!!.answer).submit()
+        assertSame(locked, locked.revealHint())
+        val blank = recall.edit("").submit()
+        assertSame(recall.round, blank.round)
+        assertEquals(0, blank.round.attempted)
+        val mixed = recall.edit("x" + recall.round.current!!.answer).submit()
+        assertEquals(Check.LAYOUT, mixed.result)
+        assertSame(recall.round, mixed.round)
+        assertEquals(0, recall.round.attempted)
+        assertTrue(reserved.size == 3 && familiar.size == 2)
     }
 
     @Test fun packagedPhrasesKeepCyrillicAndStressMarks() {

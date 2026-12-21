@@ -65,6 +65,8 @@ fun main(args: Array<String>) {
             checkWindow(prompts, 1440, 900)
             checkRecallGate(prompts, 750, 490)
             checkRecallGate(prompts, 1440, 900)
+            checkMixedRecall(prompts, 750, 490)
+            checkMixedRecall(prompts, 1440, 900)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -221,7 +223,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 }
                                 Text("${round.firstRight} of ${round.total} correct on the first try.")
                                 if (lesson.practice != null) {
-                                    Text("Reserved adjective forms    3      ·      Familiar form, new noun    2", color = muted)
+                                    GroupResult("Reserved adjective forms", round.groupScore("Reserved adjective forms"))
+                                    GroupResult("Familiar form, new noun", round.groupScore("Familiar form, new noun"))
                                     Text("Masculine and soft transfer examples are still missing.", color = muted, fontSize = 14.sp)
                                 }
                                 Text("Without help    ${round.firstRight - round.helpedRight} of ${round.total - round.helped}" +
@@ -306,6 +309,17 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             }
         }
     }
+}
+
+@Composable
+private fun GroupResult(name: String, score: dev.russiancompanion.pilot.GroupScore) {
+    if (score.attempted == 0) Text("$name    ${score.total} items    no answers", color = muted, fontSize = 14.sp)
+    else Text(
+        "$name    ${score.total} items    attempted ${score.attempted}    first try ${score.firstRight}    " +
+            "assisted ${score.helped}/${score.helpedRight}    unassisted ${score.unassistedRight} of ${score.unassistedAttempted}    " +
+            "corrections ${score.repairs}",
+        color = muted, fontSize = 14.sp,
+    )
 }
 
 @Composable
@@ -475,6 +489,10 @@ private fun Exercise(
         }
     }
     if (!lesson.checked) Action("Reveal hint   F5", secondary = true, onClick = hint)
+    if (lesson.practice != null && !lesson.checked) Text(
+        "Recall hint is assistance. A hinted answer is not independent.",
+        color = muted, fontSize = 14.sp,
+    )
     Text("Your adjective", fontSize = 14.sp, fontWeight = FontWeight.Bold)
     BasicTextField(
         value = draft, onValueChange = edit,
@@ -901,6 +919,97 @@ private fun checkRecallGate(prompts: List<Prompt>, width: Int, height: Int) {
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess(if (width == 750) 40 else 50)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkMixedRecall(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun visible(text: String) = nodes().any { text in label(it) }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    try {
+        render()
+        press(Key.F3, AwtKey.VK_F3)
+        repeat(12) {
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("DELAYED RECALL") && visible("Recall hint is assistance"))
+        var reservedAssistedCorrect = false
+        var reservedWrong = false
+        var familiarUnassisted = false
+        var familiarAssistedWrong = false
+        var guard = 0
+        while (!visible("Recall complete") && guard++ < 20) {
+            val item = current()
+            val group = Agreement.recallGroup(item)
+            val reviewing = visible("TRY AGAIN")
+            when {
+                !reviewing && group == "Reserved adjective forms" && !reservedAssistedCorrect -> {
+                    press(Key.F5, AwtKey.VK_F5)
+                    check(visible("HELP USED") && visible("Recall hint is assistance"))
+                    type(item.answer)
+                    reservedAssistedCorrect = true
+                }
+                !reviewing && group == "Reserved adjective forms" && !reservedWrong -> {
+                    type(item.answer.repeat(2))
+                    reservedWrong = true
+                }
+                !reviewing && group == "Familiar form, new noun" && !familiarUnassisted -> {
+                    type(item.answer)
+                    familiarUnassisted = true
+                }
+                !reviewing && group == "Familiar form, new noun" && !familiarAssistedWrong -> {
+                    press(Key.F1, AwtKey.VK_F1)
+                    press(Key.F3, AwtKey.VK_F3)
+                    check(visible("HELP USED"))
+                    type(item.answer.repeat(2))
+                    familiarAssistedWrong = true
+                }
+                else -> type(item.answer)
+            }
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(visible("Recall complete"))
+        check(visible("Reserved adjective forms    3 items    attempted 3") &&
+            visible("assisted 1/1") && visible("corrections 1"))
+        check(visible("Familiar form, new noun    2 items    attempted 2") &&
+            visible("assisted 1/0") && visible("corrections 1"))
+        check(reservedAssistedCorrect && reservedWrong && familiarUnassisted && familiarAssistedWrong)
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 60 else 70)
     } finally {
         scene.close()
     }
