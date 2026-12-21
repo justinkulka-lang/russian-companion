@@ -171,6 +171,7 @@ data class Lesson(
     val practice: Round? = null,
     val recallUsed: Boolean = false,
     val openedAfterPractice: Boolean = false,
+    val selected: Prompt? = null,
 ) {
     val checked get() = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
 
@@ -184,6 +185,9 @@ data class Lesson(
                 (afterPractice && next != page && (next == Page.LEARN || next == Page.COMPARE)),
         )
     }
+
+    fun select(card: Prompt): Lesson =
+        if (page != Page.LEARN) this else copy(selected = card)
 
     fun choose(comparison: Comparison, index: Int): Lesson {
         if (page != Page.COMPARE || choice == comparison.target) return this

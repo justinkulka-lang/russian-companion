@@ -303,4 +303,29 @@ class AgreementTest {
         assertEquals(12, again.round.firstRight)
         assertEquals(0, again.round.helped)
     }
+
+    @Test fun learnSelectionShowsEachPackagedCellWithoutChangingPractice() {
+        val original = Round.start(cards, Random(3))
+        var lesson = Lesson(original)
+        assertEquals(null, lesson.selected)
+        val opened = lesson.open(Page.PRACTICE)
+        assertSame(opened, opened.select(cards[0]))
+        for (card in cards) {
+            lesson = Lesson(original).select(card)
+            assertEquals(card, lesson.selected)
+            assertEquals(card.dictionaryForm, lesson.selected!!.dictionaryForm)
+            assertEquals(card.category, lesson.selected!!.category)
+            assertEquals(card.pattern, lesson.selected!!.pattern)
+            assertEquals(card.ending, lesson.selected!!.ending)
+            assertEquals(card.phrase, lesson.selected!!.phrase)
+            assertSame(original, lesson.round)
+            assertEquals(0, lesson.round.attempted)
+            assertEquals(0, lesson.guidedTries)
+        }
+        val reserved = Agreement.recall()
+        assertTrue(cards.none { card -> reserved.any { it.phrase == card.phrase } })
+        val practice = Lesson(original).open(Page.PRACTICE).edit(original.current!!.answer)
+        assertSame(practice, practice.select(cards[1]))
+        assertEquals(original.current!!.answer, practice.draft)
+    }
 }

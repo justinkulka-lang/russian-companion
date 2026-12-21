@@ -91,6 +91,14 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
     fun open(next: Page) { lesson = lesson.open(next) }
     fun choose(index: Int) { lesson = lesson.choose(comparison, index) }
+    fun select(card: Prompt) { lesson = lesson.select(card) }
+    fun move(dx: Int, dy: Int) {
+        val current = lesson.selected ?: prompts.first()
+        val index = prompts.indexOf(current).coerceAtLeast(0)
+        val row = (index / 4 + dy).coerceIn(0, 2)
+        val column = (index % 4 + dx).coerceIn(0, 3)
+        select(prompts[row * 4 + column])
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(paper).onPreviewKeyEvent { event ->
         if (event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
@@ -103,6 +111,10 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             event.key == Key.Escape && page != Page.PRACTICE ->
                 if (down) open(if (lesson.started) Page.PRACTICE else Page.LEARN)
             page == Page.COMPARE && event.key in choiceKeys -> if (down) choose(choiceKeys.indexOf(event.key))
+            page == Page.LEARN && event.key == Key.DirectionRight -> if (down) move(1, 0)
+            page == Page.LEARN && event.key == Key.DirectionLeft -> if (down) move(-1, 0)
+            page == Page.LEARN && event.key == Key.DirectionDown -> if (down) move(0, 1)
+            page == Page.LEARN && event.key == Key.DirectionUp -> if (down) move(0, -1)
             else -> return@onPreviewKeyEvent false
         }
         true
@@ -158,10 +170,10 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                     val padding = if (small) 16.dp else 32.dp
                     Column(Modifier.widthIn(max = if (page == Page.LEARN) 980.dp else 740.dp)
                         .fillMaxWidth().verticalScroll(rememberScrollState()).padding(padding),
-                        verticalArrangement = Arrangement.spacedBy(if (small) 10.dp else 18.dp)) {
+                        verticalArrangement = Arrangement.spacedBy(if (small) 8.dp else 18.dp)) {
                         when (page) {
                             Page.LEARN -> {
-                                Explanation(prompts, small)
+                                Explanation(prompts, lesson.selected ?: prompts.first(), small, ::select)
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Action("Compare two forms", Modifier.focusRequester(focus)) { open(Page.COMPARE) }
                                     Action(practiceLabel, secondary = true) { open(Page.PRACTICE) }
@@ -238,14 +250,17 @@ private fun Form(card: Prompt, small: Boolean) {
 }
 
 @Composable
-private fun Explanation(prompts: List<Prompt>, small: Boolean) {
+private fun Explanation(prompts: List<Prompt>, selected: Prompt, small: Boolean, select: (Prompt) -> Unit) {
     Title("Match the ending to the noun", small)
-    Text("An adjective describes a noun. In the nominative, use the noun’s gender for one thing. " +
-        "For more than one, use the plural column for every gender.", color = muted)
+    Text("Find the column from the noun first, then the row from the dictionary form.", color = muted)
+    Text("Selected dictionary form     ${selected.dictionaryForm}      Selected category     ${selected.category}",
+        color = muted, fontSize = if (small) 13.sp else 16.sp)
+    Text("Selected row     ${selected.pattern}      Selected ending     -${selected.ending}      " +
+        "Selected model     ${selected.phrase}", fontSize = if (small) 13.sp else 16.sp)
     val rows = prompts.chunked(4)
     val labelSize = if (small) 13.sp else 15.sp
     Column(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp))
-        .padding(if (small) 9.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (small) 6.dp else 12.dp)) {
+        .padding(if (small) 6.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 12.dp)) {
         Row {
             for (label in listOf("Pattern") + rows.first().map { it.category }) {
                 Box(Modifier.weight(1f)) { Text(label, color = muted, fontSize = labelSize, fontWeight = FontWeight.Bold) }
@@ -259,17 +274,20 @@ private fun Explanation(prompts: List<Prompt>, small: Boolean) {
                         fontSize = labelSize, fontWeight = FontWeight.Bold)
                 }
                 for (card in row) {
-                    Column(Modifier.weight(1f)) {
+                    val active = card == selected
+                    Column(Modifier.weight(1f).background(if (active) Color(0xFFD9EBE6) else Color.White,
+                        RoundedCornerShape(6.dp)).semantics { this.selected = active }
+                        .button { select(card) }.padding(if (small) 2.dp else 4.dp)) {
                         Form(card, small)
-                        Text(card.noun, color = muted, fontSize = if (small) 15.sp else 17.sp)
+                        Text(card.noun, color = muted, fontSize = if (small) 14.sp else 17.sp)
                     }
                 }
             }
         }
     }
-    Text("Read across one row. Most adjectives follow the hard pattern. The stressed row puts the accent " +
-        "on the ending and otherwise follows the hard pattern. Soft adjectives use different endings. " +
-        "The bold letters in green are the endings.", color = muted, fontSize = if (small) 14.sp else 16.sp)
+    Text("Arrow keys or click a cell. Hard follows the first row. Stressed endings keep the accent on the ending. " +
+        "Soft uses different endings. Spelling rules can still change some vowels; this table shows only the three packaged rows.",
+        color = muted, fontSize = if (small) 13.sp else 16.sp)
 }
 
 @Composable
@@ -450,6 +468,25 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(reserved.none { visible(it.answer) })
         check(prompts.all { visible(it.answer) && visible(it.noun) && visible(it.category) })
         check(listOf("Hard", "Stressed ending", "Soft").all(::visible))
+        check(visible("Find the column from the noun first"))
+        check(visible("0 of 12 attempted"))
+        for (row in 0..2) {
+            for (column in 0..3) {
+                if (row + column > 0) {
+                    if (column == 0) {
+                        press(Key.DirectionDown, AwtKey.VK_DOWN)
+                        repeat(3) { press(Key.DirectionLeft, AwtKey.VK_LEFT) }
+                    } else press(Key.DirectionRight, AwtKey.VK_RIGHT)
+                }
+                val card = prompts[row * 4 + column]
+                check(visible("Selected dictionary form     ${card.dictionaryForm}") &&
+                    visible("Selected category     ${card.category}") &&
+                    visible("Selected row     ${card.pattern}") &&
+                    visible("Selected ending     -${card.ending}") &&
+                    visible("Selected model     ${card.phrase}") &&
+                    visible("0 of 12 attempted") && reserved.none { visible(it.answer) })
+            }
+        }
         step = 2
         press(Key.F2, AwtKey.VK_F2)
         check(visible("GUIDED COMPARISON"))
