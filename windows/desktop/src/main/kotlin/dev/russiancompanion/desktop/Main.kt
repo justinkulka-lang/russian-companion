@@ -63,6 +63,8 @@ fun main(args: Array<String>) {
             check(prompts.size == 12 && prompts.all { it.check(it.answer) == Check.RIGHT })
             checkWindow(prompts, 750, 490)
             checkWindow(prompts, 1440, 900)
+            checkRecallGate(prompts, 750, 490)
+            checkRecallGate(prompts, 1440, 900)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -91,6 +93,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val page = lesson.page
     val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
     var confirmRestart by remember { mutableStateOf(false) }
+    var holdResultsFocus by remember { mutableStateOf(true) }
     fun open(next: Page) {
         confirmRestart = false
         lesson = lesson.open(next, clock())
@@ -158,6 +161,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         Row(Modifier.fillMaxWidth().background(if (active) Color(0xFF2D4960) else ink,
                             RoundedCornerShape(6.dp)).semantics { selected = active }
                             .semantics { contentDescription = "F${index + 1} $title" }
+                            .onFocusChanged { if (it.isFocused) holdResultsFocus = false }
                             .button { open(target) }.padding(9.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("F${index + 1}", color = mint, fontSize = 14.sp)
                             Spacer(Modifier.width(12.dp))
@@ -258,7 +262,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     }
                                 }
                                 LaunchedEffect(left, confirmRestart) {
-                                    if (!confirmRestart && left == 0L) focus.requestFocus()
+                                    if (!confirmRestart && left == 0L && holdResultsFocus) focus.requestFocus()
                                 }
                                 if (left != null) {
                                     Text("Five recall examples after a five-minute break. Keep this window open. " +
@@ -286,9 +290,11 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     LaunchedEffect(confirmRestart) { resultsFocus.requestFocus() }
                                 } else {
                                     if (left != 0L) {
-                                        Action("Keep results", Modifier.focusRequester(focus), secondary = true) {}
+                                        Action("Keep results", Modifier.focusRequester(focus), secondary = true,
+                                            onFocus = { if (it) holdResultsFocus = true }) {}
                                     }
-                                    Action("Shuffle and try again", secondary = true) { confirmRestart = true }
+                                    Action("Shuffle and try again", secondary = true,
+                                        onFocus = { if (it) holdResultsFocus = false }) { confirmRestart = true }
                                 }
                             } else {
                                 Exercise(lesson, prompts, small, focus, { lesson = lesson.edit(it) },
@@ -525,6 +531,7 @@ private fun Action(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     secondary: Boolean = false,
+    onFocus: ((Boolean) -> Unit)? = null,
     onClick: () -> Unit,
 ) {
     val fill = if (secondary) Color(0xFFD9EBE6) else if (enabled) teal else muted
@@ -533,6 +540,7 @@ private fun Action(
             contentDescription = label
             if (!enabled) disabled()
         }
+        .onFocusChanged { onFocus?.invoke(it.isFocused) }
         .button(enabled, onClick)
         .padding(horizontal = 18.dp, vertical = 12.dp)) {
         Text(label, color = if (secondary) teal else Color.White, fontWeight = FontWeight.Bold)
@@ -671,6 +679,22 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
             }
             check(visible("Round complete") || visible("Recall in"))
         }
+        fun finishPracticeMiss() {
+            val miss = currentCard()
+            val wrong = prompts.first { it.pattern == miss.pattern && it != miss }
+            type(wrong.answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            repeat(11) {
+                type(currentCard().answer)
+                press(Key.Enter, AwtKey.VK_ENTER, '\n')
+                press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            }
+            type(miss.answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            check(visible("Round complete") && visible("First try right    11"))
+        }
         val first = currentCard()
         check(!visible("${first.category}  ·  ${first.pattern}") && visible("Reveal hint"))
         if (first.answer != first.dictionaryForm) check(!visible(first.answer))
@@ -717,6 +741,11 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(visible("Round complete") && visible("12 of 12 attempted") && visible("First try right    11") &&
             visible("Used help    1") && visible("Corrected    1") && visible("Recall in 5:00") &&
             "Keep results" in focusedLabel())
+        time = 299_999_999_999L
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("Round complete") && visible("12 of 12 attempted") && visible("First try right    11") &&
+            !visible("DELAYED RECALL"))
+        time = 0L
         tabTo("Shuffle and try again")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
@@ -733,6 +762,15 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(visible("Choose the matching form") || visible("wrong column") || visible("Correct."))
         press(Key.F3, AwtKey.VK_F3)
         check(visible("Round complete") && visible("12 of 12 attempted") && visible("Recall in 5:00"))
+        tabTo("Shuffle and try again")
+        time = 300_000_000_000L
+        waitUntil { visible("Start recall") }
+        check("Shuffle and try again" in focusedLabel() && "Start recall" !in focusedLabel())
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("Restart clears the scores and the recall wait") && !visible("DELAYED RECALL"))
+        press(Key.Escape, AwtKey.VK_ESCAPE)
+        check(visible("Round complete") && visible("First try right    11") && !visible("DELAYED RECALL"))
+        time = 0L
         confirmRestartNow()
         finishPractice()
         check(visible("Round complete") && visible("12 of 12 attempted") && visible("Recall in 5:00"))
@@ -750,6 +788,17 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         confirmRestartNow()
         finishPractice()
         check(visible("Round complete") && visible("12 of 12 attempted") && visible("Recall in 5:00"))
+        tabTo("F1 Learn")
+        time += 300_000_000_000L
+        waitUntil { visible("Start recall") }
+        check("F1 Learn" in focusedLabel() && "Start recall" !in focusedLabel())
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("Match the ending") && !visible("DELAYED RECALL"))
+        press(Key.F3, AwtKey.VK_F3)
+        check(visible("Round complete") && visible("Start recall"))
+        confirmRestartNow()
+        finishPracticeMiss()
+        check(visible("Round complete") && visible("First try right    11") && visible("Recall in 5:00"))
         press(Key.F1, AwtKey.VK_F1)
         press(Key.F3, AwtKey.VK_F3)
         time += 300_000_000_000L
@@ -778,13 +827,13 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
             check(visible("Correct."))
             press(Key.Enter, AwtKey.VK_ENTER, '\n')
         }
-        check(visible("Recall complete") && visible("Earlier practice    12 of 12") && visible("5 of 5 correct") &&
+        check(visible("Recall complete") && visible("Earlier practice    11 of 12") && visible("5 of 5 correct") &&
             visible("Opened Learn or Compare between practice and recall.") && visible("Without help") &&
             !visible("Restart clears the scores"))
         check("Keep results" in focusedLabel() && "Shuffle and try again" !in focusedLabel())
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
-        check(visible("Recall complete") && visible("5 of 5 correct") && visible("Earlier practice    12 of 12"))
+        check(visible("Recall complete") && visible("5 of 5 correct") && visible("Earlier practice    11 of 12"))
         tabTo("Shuffle and try again")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
@@ -803,6 +852,55 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess((if (width == 750) 10 else 20) + step)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkRecallGate(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun visible(text: String) = nodes().any { text in label(it) }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    try {
+        render()
+        press(Key.F3, AwtKey.VK_F3)
+        repeat(12) {
+            val labels = nodes().map(::label)
+            val card = prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
+            type(card.answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(visible("Round complete"))
+        time = 299_999_999_999L
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("Round complete") && !visible("DELAYED RECALL"))
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("DELAYED RECALL") && visible("0 of 5 attempted"))
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 40 else 50)
     } finally {
         scene.close()
     }
