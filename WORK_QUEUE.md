@@ -8,9 +8,9 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-01",
-  "state": "DONE",
-  "writer": "Codex",
+  "task": "WIN-02",
+  "state": "TODO",
+  "writer": null,
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -19,13 +19,13 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Teach the Unit 7 nominative pattern before the existing twelve-question round. A beginner should understand why the ending changes.
+**Outcome.** Explain a wrong typed adjective in Unit 7 practice and review. Show how to choose the correct nominative ending.
 
-**Scope.** Provide a keyboard-accessible explanation and one guided comparison using the existing Unit 7 agreement table. Allow a return to the explanation and a direct path to practice. Identify when help was used. Use only the packaged forms. No new lesson data, database, other grammar topics or changes to Android. The three paths above are a maximum, not a quota.
+**Scope.** Use only the packaged table. For another form from the same row, contrast the submitted column with the noun’s required column and ending. For other spelling or vocabulary, avoid guessing intent. Show the model phrase. Keep stress feedback distinct, preserve the keyboard warning, scoring, help tracking, review and offline behavior. No new lesson data, settings, Android changes or dependencies.
 
-**Checks.** Demonstrate the four columns and the distinction between hard, stressed and soft patterns. Guided work must leave round counts untouched. Test keyboard navigation, returning to practice, optional stress, mixed alphabets, first-attempt scoring and retry behavior. Check the minimum window size and a larger layout. Run the Windows build and packaged check in the Windows README. Keep failures visible.
+**Checks.** Test all 36 same-row mismatches, all 12 models, unknown and other-row inputs, optional and misplaced stress, mixed alphabets, scoring and retry. Exercise wrong-answer feedback and keyboard continuation at 750 × 490 and 1440 × 900 in the packaged check. Run the Windows README build and checks.
 
-**Handoff.** Codex completed WIN-01 at `ba2589e6986e0220f28c226c1187d113d46c4a39` on 2026-12-21. Only the three listed paths changed in the work commit (`Agreement.kt`, `AgreementTest.kt`, `Main.kt`). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) including ten core tests, the Android source fingerprint, the distributable build and the packaged keyboard check at 750 × 490 and 1440 × 900. The checks cover all three patterns and four columns, guided retry, return with draft, help tracking, stress, mixed alphabets and first-pass scoring. [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303422). [Android engineering verification](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303467) was running at handoff. These were automated checks without independent review or owner acceptance. On the next “continue”, Codex should prepare one bounded Unit 7 task to explain why a typed ending was wrong using the existing table.
+**Handoff.** WIN-01 finished at `ba2589e6986e0220f28c226c1187d113d46c4a39` with [passing Windows self-tests](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485). Claim WIN-02 before editing.
 
 <!-- WINDOWS:END -->
 
