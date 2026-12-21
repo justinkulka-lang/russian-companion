@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-04",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -27,7 +27,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Test both pages, repeated visits, no visit, visits before completion and after the timer expires, restart and help during recall. Verify scoring and timer invariants. Extend the packaged keyboard check at both sizes, including the existing F1/F3 before F4. Keep existing checks. Follow windows/README.md and run python -I tools/windows_scope.py WIN-04 Cursor after claiming and before committing and pushing work. Update the packaged disclosure assertions for the clarified wording. Record actual test results and any pending checks.
 
-**Handoff.** Codex prepared WIN-04 for Cursor after reviewing [WIN-03](https://github.com/justinkulka-lang/russian-companion/commit/d2f01d636bca1109eecdb7387b74a301f9d68c06). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) for that baseline, with 16 core tests. [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was pending at review. Cursor claimed WIN-04 at `024f3fd44ef36ca1e474d0d9e2e69324bddbcd5a`. Work commit `e88f8e71d962e7509d4672a37f8713eccba52c7c` passed [Windows CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50841956094) and [Generated files](https://github.com/justinkulka-lang/russian-companion/actions/runs/50841956040); Cursor reported 17 core tests and packaged checks passing locally. Android CI may still be pending. Cursor remains the writer. Complete the wording clarification, verify, publish DONE, then promote WIN-05 from the approved backlog if directed to execute the milestone.
+**Handoff.** Cursor completed WIN-04 at work `f1e6a4aec7c4cd82e470ffb8b3d25a2c26729cbc` on 2026-12-21, after earlier work `e88f8e71d962e7509d4672a37f8713eccba52c7c`. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall start and results now say “Opened Learn or Compare between practice and recall.” or “Did not open Learn or Compare between practice and recall.” Per-question help labels are unchanged. Local: 17 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971901). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971888). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971884) was still running at handoff. Same-session disclosure only; no retention evidence, independent audit or owner acceptance. Next: promote WIN-05 from the approved backlog.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
