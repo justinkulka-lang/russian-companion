@@ -488,4 +488,28 @@ class AgreementTest {
         })
         assertTrue(Agreement.recall().all { "\u0301" in it.answer && it.phrase.any { ch -> ch in '\u0400'..'\u04FF' } })
     }
+
+    @Test fun milestoneFlowKeepsHintRepairRecallAndDisclosureTogether() {
+        var lesson = Lesson(Round.start(cards, Random(4))).open(Page.COMPARE).open(Page.PRACTICE, 0L)
+        lesson = lesson.revealHint()
+        assertTrue(lesson.hintShown && lesson.withHelp)
+        val first = lesson.round.current!!
+        lesson = lesson.edit(first.answer).submit().submit(1_000_000_000L)
+        val miss = lesson.round.current!!
+        lesson = lesson.edit(miss.answer.repeat(2)).submit().submit()
+        repeat(10) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        assertTrue(lesson.round.reviewing)
+        assertEquals(1, lesson.round.pendingRepair)
+        lesson = lesson.edit(miss.answer).submit().submit(2_000_000_000L)
+        assertEquals(0, lesson.round.remaining)
+        lesson = lesson.open(Page.LEARN).open(Page.PRACTICE)
+        assertTrue(lesson.openedAfterPractice)
+        lesson = lesson.beginRecall(302_000_000_000L)
+        assertEquals(5, lesson.round.total)
+        repeat(5) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(303_000_000_000L) }
+        assertEquals(5, lesson.round.firstRight)
+        assertEquals(0, lesson.round.remaining)
+        assertTrue(lesson.openedAfterPractice)
+        assertEquals(5, Agreement.recall().size)
+    }
 }
