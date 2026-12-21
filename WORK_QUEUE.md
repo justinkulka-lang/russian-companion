@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-12",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt"
@@ -24,7 +24,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Real packaged Compose events at both sizes covering Tab, Shift+Tab, Enter and page shortcuts, hints, guided wrong/right, return to draft/locked response, recall and results. Verify semantics labels and selected/disabled state. Report any physical keyboard, scaling or screen-reader uncertainty.
 
-**Handoff.** WIN-11 is DONE. Promote WIN-12 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-11 is DONE. Cursor claimed WIN-12 at `fb3b84ca49886f846a26f9c4324c8c019620040b`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
