@@ -1,12 +1,12 @@
 # Russian Companion • Windows Master Authority
 
-Version 2.1 · 2026-12-21 · Applies to the Windows pilot in `justinkulka-lang/russian-companion`
+Version 2.2 · 2026-12-21 · Applies to the Windows pilot in `justinkulka-lang/russian-companion`
 
 **Start with the Windows section of [WORK_QUEUE.md](WORK_QUEUE.md).** It is the only active assignment and handoff record. [WINDOWS_BACKLOG.md](WINDOWS_BACKLOG.md) defines the owner-approved next tasks for the current milestone. [WINDOWS_ROADMAP.md](WINDOWS_ROADMAP.md) defines milestone boundaries and [WINDOWS_LEARNING_SPEC.md](WINDOWS_LEARNING_SPEC.md) defines learning requirements. Only a task claimed in the Windows queue authorizes code edits. Roadmap proposals, reviews, issues and conversations do not authorize additional work.
 
 ## 1. Decisions and responsibilities
 
-The Product Owner decides the product scope, acceptance, spending, release and any change to these boundaries. Codex is the project designer and manager. It maintains this authority, defines the ordered backlog, sets checks and reconciles handoffs. On 2026-12-21 the owner authorized sequential implementation of the Unit 7 milestone from WIN-04 through WIN-14 and this governance revision. Cursor is the first builder. This authority supplies the complete work orders without further manager prompts. It cannot approve its own expansion of the project.
+The Product Owner decides the product scope, acceptance, spending, release and any change to these boundaries. Codex is the project designer and standing manager. The owner has temporarily delegated Windows project management to Claude Code under section 8. It maintains this authority, defines the ordered backlog, sets checks and reconciles handoffs. On 2026-12-21 the owner authorized sequential implementation of the Unit 7 milestone from WIN-04 through WIN-14 and this governance revision. Cursor is the first builder. This authority supplies the complete work orders without further manager prompts. It cannot approve its own expansion of the project.
 
 The owner may direct Cursor, Codex or Claude Code to implement the current approved milestone sequentially, one claimed task at a time. The selected platform is interchangeable when credits run low. One tool writes at a time. Others can review the same commit read-only. An implementer reports its checks as self-tests. An independent reviewer must be separate from the work under review.
 
@@ -82,3 +82,14 @@ The owner directed H1–H4 corrective tasks before independent verification or a
 M6 decision: a counted category/row hint during recall is permitted, including F5 and its visible button; the first response is assisted, not independent. See F02 for test criteria. Other mediums (including M2/M4) and lows are deferred, not closed. No unlisted corrections.
 
 W-M3 verification and acceptance remain blocked until all four corrective self-tests pass, an independent delta auditor who did not implement the fixes verifies H1–H4 and the M6 policy at the final cumulative SHA, and remaining findings are recorded with disposition. If the auditor finds issues, return them to the manager. Record the exact Android CI outcome, including if superseded or pending; do not bypass Android gates. Do not start further feature work, user testing or release activity. A new task after WM2-F04 requires manager authorization.
+
+
+## 8. Temporary manager delegation (owner-directed 2026-12-21)
+
+The owner has directed Claude Code to act as temporary Windows project manager until the owner returns the role to Codex. [WINDOWS_MANAGER_HANDOFF.md](WINDOWS_MANAGER_HANDOFF.md) is the active transfer record. This is a delegation of management within the existing owner-approved Unit 7 pilot, not a transfer of the Product Owner role or an expansion of the milestone. All earlier scope, release, evidence, independence and one-writer controls remain in force. Where earlier sections name Codex as the manager, Claude Code temporarily performs those management duties. Earlier references to Codex as independent verifier remain in force.
+
+Claude Code may inspect GitHub, prioritize and dispatch authorized tasks, review work and check evidence, write bounded corrective work orders for demonstrated defects against the already-approved requirements, reconcile handoffs and maintain concise Windows management records. It may authorize those corrective work orders only within the same three Windows code paths and existing W-M2 requirements, using explicit task IDs, checks and the queue/claim protocol. It may not weaken requirements or tests, authorize new features/milestones/dependencies/persistence/content, change Android or CI, spend funds, merge, release or accept on the owner's behalf. Any scope expansion or new owner decision remains with the owner.
+
+Cursor remains the builder unless the owner explicitly switches tools. Do not take over, edit or reassign its active claim while it is working. Management-only documentation updates must preserve the active claim, all unpublished work and Android sections. Refresh the remote and use a non-forced fast-forward; coordinate any update with an active builder. Claude Code should remain out of implementation so it can perform an independent code delta audit where eligible. It may not audit code it wrote or revised, or count its management review as independent verification. Formal independent verification follows a passing delta audit and remains with Codex (or an owner-designated genuinely separate verifier). Do not bypass the remaining gates because of credit limits.
+
+When the owner tells Claude Code to return management to Codex, record the exact current branch SHA, active claim, completed and pending checks, open defects, decisions and next action in the transfer record; update the active manager designation without transferring the code claim. The delegation remains active until the owner directs its return.

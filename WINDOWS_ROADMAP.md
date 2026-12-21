@@ -1,6 +1,6 @@
 # Russian Companion Windows roadmap
 
-Approved 2026-12-21 by the Product Owner for the existing Unit 7 pilot. Project manager: Codex. Primary builder: Cursor. See [Windows Master Authority](WINDOWS_MASTER_AUTHORITY.md) for controlling rules.
+Approved 2026-12-21 by the Product Owner for the existing Unit 7 pilot. Standing manager: Codex. Temporary manager: Claude Code (see WINDOWS_MANAGER_HANDOFF.md). Primary builder: Cursor. See [Windows Master Authority](WINDOWS_MASTER_AUTHORITY.md) for controlling rules.
 
 | Milestone | Deliverable | Authorization |
 | --- | --- | --- |
