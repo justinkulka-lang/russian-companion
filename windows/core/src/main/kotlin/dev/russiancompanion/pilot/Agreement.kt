@@ -150,11 +150,21 @@ data class Round private constructor(
 
 enum class Page { LEARN, COMPARE, PRACTICE }
 
-/** A single, unscored change of noun within the first row of the packaged table. */
-class Comparison(prompts: List<Prompt>) {
+data class GuideItem(val model: Prompt, val target: Prompt)
+
+/** Nine unscored comparisons: each row's masculine model to feminine, neuter and plural. */
+class Comparison(private val prompts: List<Prompt>) {
+    val columns = listOf("Masculine", "Feminine", "Neuter", "Plural")
     val choices = prompts.filter { it.pattern == prompts.first().pattern }
-    val model = choices.first()
-    val target = choices.single { it.category == "Feminine" }
+    val items = prompts.chunked(4).flatMap { row ->
+        val model = row.single { it.category == "Masculine" }
+        listOf("Feminine", "Neuter", "Plural").map { category ->
+            GuideItem(model, row.single { it.category == category })
+        }
+    }
+    val model get() = items.first().model
+    val target get() = items.first().target
+    fun row(item: GuideItem) = prompts.filter { it.pattern == item.model.pattern }
 }
 
 /** Keep the active response intact across page changes, even after checking it. */
@@ -172,7 +182,13 @@ data class Lesson(
     val recallUsed: Boolean = false,
     val openedAfterPractice: Boolean = false,
     val selected: Prompt? = null,
+    val guidedIndex: Int = 0,
+    val columnChoice: String? = null,
 ) {
+    fun guideSolved(comparison: Comparison): Boolean {
+        val item = comparison.items.getOrNull(guidedIndex) ?: return false
+        return columnChoice == item.target.category && choice == item.target
+    }
     val checked get() = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
 
     fun open(next: Page): Lesson {
@@ -190,9 +206,19 @@ data class Lesson(
         if (page != Page.LEARN) this else copy(selected = card)
 
     fun choose(comparison: Comparison, index: Int): Lesson {
-        if (page != Page.COMPARE || choice == comparison.target) return this
-        val selected = comparison.choices.getOrNull(index) ?: return this
+        if (page != Page.COMPARE || guideSolved(comparison)) return this
+        val item = comparison.items.getOrNull(guidedIndex) ?: return this
+        if (columnChoice != item.target.category) {
+            val category = comparison.columns.getOrNull(index) ?: return this
+            return copy(columnChoice = category, guidedTries = guidedTries + 1)
+        }
+        val selected = comparison.row(item).getOrNull(index) ?: return this
         return copy(choice = selected, guidedTries = guidedTries + 1)
+    }
+
+    fun nextGuide(comparison: Comparison): Lesson {
+        if (page != Page.COMPARE || !guideSolved(comparison) || guidedIndex >= comparison.items.lastIndex) return this
+        return copy(guidedIndex = guidedIndex + 1, columnChoice = null, choice = null)
     }
 
     fun edit(value: String): Lesson =

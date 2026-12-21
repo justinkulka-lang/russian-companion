@@ -3,6 +3,7 @@ package dev.russiancompanion.desktop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.*
@@ -91,6 +92,10 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
     fun open(next: Page) { lesson = lesson.open(next) }
     fun choose(index: Int) { lesson = lesson.choose(comparison, index) }
+    val keys = remember { FocusRequester() }
+    LaunchedEffect(lesson) {
+        if (lesson.page != Page.PRACTICE || lesson.round.current == null) keys.requestFocus()
+    }
     fun select(card: Prompt) { lesson = lesson.select(card) }
     fun move(dx: Int, dy: Int) {
         val current = lesson.selected ?: prompts.first()
@@ -100,7 +105,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
         select(prompts[row * 4 + column])
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(paper).onPreviewKeyEvent { event ->
+    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).focusable().onPreviewKeyEvent { event ->
         if (event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
         val down = event.type == KeyEventType.KeyDown
         when {
@@ -161,7 +166,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
                 key(page) {
                     val focus = remember { FocusRequester() }
-                    LaunchedEffect(round.current, lesson.checked, lesson.choice == comparison.target) { focus.requestFocus() }
+                    LaunchedEffect(round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex) { focus.requestFocus() }
                     val practiceLabel = when {
                         round.current == null -> "See results"
                         lesson.started -> "Resume practice"
@@ -180,9 +185,9 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 }
                             }
                             Page.COMPARE -> {
-                                Guided(comparison, lesson, small, focus, ::choose)
+                                Guided(comparison, lesson, small, focus, ::choose) { lesson = lesson.nextGuide(comparison) }
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    val solved = lesson.choice == comparison.target
+                                    val solved = lesson.guideSolved(comparison)
                                     Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
                                         open(Page.PRACTICE)
                                     }
@@ -291,43 +296,66 @@ private fun Explanation(prompts: List<Prompt>, selected: Prompt, small: Boolean,
 }
 
 @Composable
-private fun Guided(guide: Comparison, lesson: Lesson, small: Boolean, focus: FocusRequester, choose: (Int) -> Unit) {
-    val from = guide.model
-    val to = guide.target
+private fun Guided(
+    guide: Comparison, lesson: Lesson, small: Boolean, focus: FocusRequester,
+    choose: (Int) -> Unit, next: () -> Unit,
+) {
+    val item = guide.items[lesson.guidedIndex]
+    val from = item.model
+    val to = item.target
+    val columnReady = lesson.columnChoice == to.category
+    val selected = lesson.choice
+    val solved = lesson.guideSolved(guide)
     Text("GUIDED COMPARISON   /   UNSCORED", color = teal, letterSpacing = 1.sp, fontSize = 13.sp)
-    Title("One house, one book", small)
-    Text("Keep the adjective “new”. Change the noun from a house to a book. Which form belongs in the blank?",
+    Title(if (columnReady) "Choose the matching form" else "Choose the noun column", small)
+    Text("Comparison ${lesson.guidedIndex + 1} of ${guide.items.size}. Choose the column, then the same-row form.",
         color = muted)
-    Row(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp)).padding(16.dp)) {
+    Row(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp)).padding(if (small) 8.dp else 16.dp)) {
         listOf(from, to).forEach { card ->
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text("${card.category} singular", color = muted, fontSize = 14.sp)
+                Text("${card.category} ${if (card.category == "Plural") "plural" else "singular"}", color = muted, fontSize = 14.sp)
                 Text(if (card == from) card.phrase else "_____  ${card.noun}", fontFamily = FontFamily.Serif,
-                    fontSize = if (small) 24.sp else 30.sp)
-            }
-        }
-    }
-    val selected = lesson.choice
-    val solved = selected == to
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        guide.choices.forEachIndexed { index, card ->
-            val modifier = if (index == 0 && !solved) Modifier.focusRequester(focus) else Modifier
-            Column(modifier.weight(1f).background(if (selected == card) Color(0xFFD9EBE6) else Color.White,
-                RoundedCornerShape(8.dp)).semantics { this.selected = selected == card }
-                .button(enabled = !solved) { choose(index) }.padding(10.dp)) {
-                Text("${index + 1}", color = muted, fontSize = 13.sp)
-                Form(card, small)
+                    fontSize = if (small) 20.sp else 30.sp)
             }
         }
     }
     val hint = when {
-        selected == null -> "Press 1–4 or choose a form. Stay in the hard row and look for the feminine column."
-        solved -> "Correct. ${to.phrase} means “a new book”. The noun is feminine, so the ending changes " +
-            "from -${from.ending} to -${to.ending}. The meaning of the adjective stays the same."
-        else -> "${selected.answer} is ${selected.category.lowercase()}. ${to.noun} is feminine singular. " +
-            "Try the feminine form in the same row."
+        !columnReady && lesson.columnChoice == null ->
+            "Press 1–4 or choose a column. ${to.noun} is ${to.category.lowercase()}."
+        !columnReady ->
+            "${lesson.columnChoice} is the wrong column. ${to.noun} is ${to.category.lowercase()}. Try the ${to.category.lowercase()} column."
+        selected == null -> "Press 1–4 or choose a form. Stay in the same row and look for the ${to.category.lowercase()} column."
+        solved -> "Correct. ${to.phrase}. ${to.noun} is ${to.category.lowercase()}, so use -${to.ending}."
+        else -> "${selected.answer} is ${selected.category.lowercase()}. ${to.noun} is ${to.category.lowercase()}. " +
+            "Try the ${to.category.lowercase()} form in the same row."
     }
-    Text(hint, color = if (selected == null) muted else if (solved) teal else rust)
+    Text(hint, color = if (solved) teal else if (lesson.columnChoice == null && selected == null) muted else rust)
+    if (!columnReady) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            guide.columns.forEachIndexed { index, category ->
+                val modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier
+                Column(modifier.weight(1f).background(if (lesson.columnChoice == category) Color(0xFFD9EBE6) else Color.White,
+                    RoundedCornerShape(8.dp)).semantics { this.selected = lesson.columnChoice == category }
+                    .button { choose(index) }.padding(if (small) 6.dp else 10.dp)) {
+                    Text("${index + 1}", color = muted, fontSize = 13.sp)
+                    Text(category, fontWeight = FontWeight.Bold, fontSize = if (small) 13.sp else 16.sp)
+                }
+            }
+        }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            guide.row(item).forEachIndexed { index, card ->
+                val modifier = if (index == 0 && !solved) Modifier.focusRequester(focus) else Modifier
+                Column(modifier.weight(1f).background(if (selected == card) Color(0xFFD9EBE6) else Color.White,
+                    RoundedCornerShape(8.dp)).semantics { this.selected = selected == card }
+                    .button(enabled = !solved) { choose(index) }.padding(if (small) 6.dp else 10.dp)) {
+                    Text("${index + 1}", color = muted, fontSize = 13.sp)
+                    Form(card, small)
+                }
+            }
+        }
+    }
+    if (solved && lesson.guidedIndex < guide.items.lastIndex) Action("Next comparison", secondary = true, onClick = next)
     Text("Guided tries    ${lesson.guidedTries}     ·     Separate from the 12 practice questions", color = muted,
         fontSize = 14.sp)
 }
@@ -489,10 +517,14 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         }
         step = 2
         press(Key.F2, AwtKey.VK_F2)
-        check(visible("GUIDED COMPARISON"))
+        check(visible("GUIDED COMPARISON") && visible("Comparison 1 of 9"))
         press(Key.One, AwtKey.VK_1, '1')
-        check(visible("Try the feminine"))
+        check(visible("wrong column") && visible("feminine"))
         step = 3
+        press(Key.Two, AwtKey.VK_2, '2')
+        check(visible("Choose the matching form"))
+        press(Key.One, AwtKey.VK_1, '1')
+        check(visible("Try the feminine form"))
         press(Key.Two, AwtKey.VK_2, '2')
         check(visible("Correct.") && visible("0 of 12 attempted"))
         step = 4
