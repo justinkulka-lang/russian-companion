@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-02",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Codex",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Test all 36 same-row mismatches, all 12 models, unknown and other-row inputs, optional and misplaced stress, mixed alphabets, scoring and retry. Exercise wrong-answer feedback and keyboard continuation at 750 × 490 and 1440 × 900 in the packaged check. Run the Windows README build and checks.
 
-**Handoff.** WIN-01 finished at `ba2589e6986e0220f28c226c1187d113d46c4a39` with [passing Windows self-tests](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485). Codex claimed WIN-02 at `2af83f677311364dd9d17335ad3da6e838e71ad5`. Implement and verify only this task.
+**Handoff.** Codex completed WIN-02 at `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` on 2026-12-21. The work changed exactly the three paths above (`Agreement.kt`, `AgreementTest.kt`, `Main.kt`). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349) with 13 core tests including 36 wrong-column comparisons, review scoring and stress, the source fingerprint, the desktop build and packaged keyboard checks at both sizes. [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284511). [Android regression tests](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284429) were running at handoff. No independent audit or owner acceptance. On the next “continue”, Codex should assess which existing Unit 7 examples can support delayed recall without exposing their answers during instruction, and scope one bounded task.
 
 <!-- WINDOWS:END -->
 
