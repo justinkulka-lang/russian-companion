@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-04",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -27,7 +27,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Test both pages, repeated visits, no visit, visits before completion and after the timer expires, restart and help during recall. Verify scoring and timer invariants. Extend the packaged keyboard check at both sizes, including the existing F1/F3 before F4. Keep existing checks. Follow windows/README.md and run python -I tools/windows_scope.py WIN-04 Cursor after claiming and before committing and pushing work. Record actual test results and any pending checks.
 
-**Handoff.** Codex prepared WIN-04 for Cursor after reviewing [WIN-03](https://github.com/justinkulka-lang/russian-companion/commit/d2f01d636bca1109eecdb7387b74a301f9d68c06). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) for that baseline, with 16 core tests. [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was pending at review. Next, Cursor should claim and complete only WIN-04 under WINDOWS_MASTER_AUTHORITY.md. Finish with a separate queue-only handoff and stop.
+**Handoff.** Codex prepared WIN-04 for Cursor after reviewing [WIN-03](https://github.com/justinkulka-lang/russian-companion/commit/d2f01d636bca1109eecdb7387b74a301f9d68c06). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) for that baseline, with 16 core tests. [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was pending at review. Cursor claimed WIN-04 at `024f3fd44ef36ca1e474d0d9e2e69324bddbcd5a`. Implement and verify this task.
 
 <!-- WINDOWS:END -->
 
