@@ -8,9 +8,9 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-03",
-  "state": "DONE",
-  "writer": "Codex",
+  "task": "WIN-04",
+  "state": "TODO",
+  "writer": null,
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -19,13 +19,15 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Offer a short, separate same-session recall check on different Unit 7 examples five minutes after the completed practice round. Make no claims about lasting retention.
+**Outcome.** Make the Unit 7 recall result clear about reviewing the rule before starting. Cursor is the owner’s selected builder. Claim this TODO as Cursor in a queue-only commit before editing code.
 
-**Scope.** Use only the packaged old armchair, interesting book and big window examples with dictionary cues from the lesson. All twelve teaching forms are exposed in practice. Keep these three answers out of teaching and practice. Preserve the practice result, separate assistance and repairs, allow skipping, avoid counting repeats as fresh recall. No persistence, Android, new lesson data, services or dependencies.
+**Finding.** WIN-03 lets a learner open Learn or Compare after practice, even immediately before F4. Lesson.open only records help on a live question. The results can therefore say “Without help” even after a refresher. Evidence for durable retention and comparisons with the phone remains missing.
 
-**Checks.** Verify source binding, separation, timer boundary, reset, keyboard flow, scoring, retries and help. Preserve existing checks. Run Windows README build and packaged check at both window sizes.
+**Scope.** Track in memory whether Learn or Compare was opened from completion of practice and repairs until recall begins, including after the countdown reaches zero. Disclose that fact at recall start and in results, distinguishing it from help on individual questions. Describe only observed in-app activity. Preserve the five-minute timer, navigation, three reserved items, separate first tries, corrections and one recall per window. Clear the flag for a fresh practice round. No additional features, data, dependencies, Android, CI or release changes.
 
-**Handoff.** Codex completed WIN-03 at `d2f01d636bca1109eecdb7387b74a301f9d68c06` on 2026-12-21. Only the three paths above changed in the work commit (`Agreement.kt`, `AgreementTest.kt`, `Main.kt`). [Windows verification passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) including 16 core tests, the Android fingerprint, desktop build and packaged keyboard flow with simulated time at both sizes. [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945524). WIN-02 Android CI was canceled and [WIN-03 Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was running at handoff. Three same-session items cover feminine and neuter only. No persistent history, long-term retention evidence, independent audit or owner acceptance. Next, assess Unit 7 pilot gaps against the Windows authority before assigning more feature work.
+**Checks.** Test both pages, repeated visits, no visit, visits before completion and after the timer expires, restart and help during recall. Verify scoring and timer invariants. Extend the packaged keyboard check at both sizes, including the existing F1/F3 before F4. Keep existing checks. Follow windows/README.md and run python -I tools/windows_scope.py WIN-04 Cursor after claiming and before committing and pushing work. Record actual test results and any pending checks.
+
+**Handoff.** Codex prepared WIN-04 for Cursor after reviewing [WIN-03](https://github.com/justinkulka-lang/russian-companion/commit/d2f01d636bca1109eecdb7387b74a301f9d68c06). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) for that baseline, with 16 core tests. [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was pending at review. Next, Cursor should claim and complete only WIN-04 under WINDOWS_MASTER_AUTHORITY.md. Finish with a separate queue-only handoff and stop.
 
 <!-- WINDOWS:END -->
 
