@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-05",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Exercise each of 12 selectors, verify each displays the matching packaged model and exact category/ending; focus and keyboard operation at both sizes; confirm editing/selection has no practice scoring effect and reserved recall material never renders here.
 
-**Handoff.** WIN-04 is DONE. Promote WIN-05 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-04 is DONE. Cursor claimed WIN-05 at `a0d123fd1c228dcbd2594954b355a29838b42ea3`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
