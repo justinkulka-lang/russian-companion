@@ -481,4 +481,11 @@ class AgreementTest {
         assertEquals(5, lesson.round.total)
         assertEquals(3 + 2, Agreement.recall().groupingBy(Agreement::recallGroup).eachCount().values.sum())
     }
+
+    @Test fun packagedPhrasesKeepCyrillicAndStressMarks() {
+        assertTrue(cards.all { card ->
+            card.phrase.any { it in '\u0400'..'\u04FF' } && "\u0301" in card.answer && "\u0301" in card.phrase
+        })
+        assertTrue(Agreement.recall().all { "\u0301" in it.answer && it.phrase.any { ch -> ch in '\u0400'..'\u04FF' } })
+    }
 }

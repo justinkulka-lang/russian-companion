@@ -165,7 +165,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                 Spacer(Modifier.height(20.dp))
                 Text("Offline  ·  Scores clear on restart or close.", color = pale, fontSize = 13.sp)
             }
-            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
                 key(page) {
                     val focus = remember { FocusRequester() }
                     LaunchedEffect(round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex) { focus.requestFocus() }
@@ -542,7 +542,8 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(prompts.all { visible(it.answer) && visible(it.noun) && visible(it.category) })
         check(listOf("Hard", "Stressed ending", "Soft").all(::visible))
         check(visible("Find the column from the noun first"))
-        check(visible("0 of 12 attempted"))
+        check(visible("0 of 12 attempted") && visible("Compare two forms") && visible("Start practice"))
+        check(prompts.all { card -> card.phrase.any { it in '\u0400'..'\u04FF' } && "\u0301" in card.answer })
         for (row in 0..2) {
             for (column in 0..3) {
                 if (row + column > 0) {
