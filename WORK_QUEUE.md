@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-02",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Codex",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Test all 36 same-row mismatches, all 12 models, unknown and other-row inputs, optional and misplaced stress, mixed alphabets, scoring and retry. Exercise wrong-answer feedback and keyboard continuation at 750 × 490 and 1440 × 900 in the packaged check. Run the Windows README build and checks.
 
-**Handoff.** WIN-01 finished at `ba2589e6986e0220f28c226c1187d113d46c4a39` with [passing Windows self-tests](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485). Claim WIN-02 before editing.
+**Handoff.** WIN-01 finished at `ba2589e6986e0220f28c226c1187d113d46c4a39` with [passing Windows self-tests](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485). Codex claimed WIN-02 at `2af83f677311364dd9d17335ad3da6e838e71ad5`. Implement and verify only this task.
 
 <!-- WINDOWS:END -->
 
