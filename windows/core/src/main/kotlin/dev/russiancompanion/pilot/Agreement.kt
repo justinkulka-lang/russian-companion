@@ -72,18 +72,37 @@ object Agreement {
         val book = after("?? This book is interesting. || ").removeSuffix(".").split(' ')
         val big = lines.single { it.endsWith("| big |") }.split('|')[2].trim()
         val window = after("?? a big window || ").split(' ')
-        val items = listOf(
+        val reserved = listOf(
             Prompt("hard", "Neuter", old, chair.last(), chair.first()),
             Prompt("hard", "Feminine", interesting, book[1], book[2]),
             Prompt("stressed ending", "Neuter", big, window[1], window[0]),
         )
+        val aloud = lines.single { it.startsWith("!! ") && "но́вая кварти́ра" in it }
+            .removePrefix("!! ").substringBefore(" || ").split(", ")
+        val flat = aloud.single { it.endsWith("кварти́ра") }.split(' ')
+        val books = aloud.single { it.endsWith("кни́ги") }.split(' ')
+        val neu = teaching.single { it.pattern.startsWith("hard") && it.category == "Masculine" }
+        val familiar = listOf(
+            Prompt("hard", "Feminine", neu.dictionaryForm, flat[1], flat[0]),
+            Prompt("hard", "Plural", neu.dictionaryForm, books[1], books[0]),
+        )
+        val items = reserved + familiar
         // Only accept the reviewed examples. A source edit needs a new binding check.
-        require(items.map { it.dictionaryForm to it.phrase } == listOf(
+        require(reserved.map { it.dictionaryForm to it.phrase } == listOf(
             "ста́рый" to "ста́рое кре́сло", "интере́сный" to "интере́сная кни́га", "большо́й" to "большо́е окно́",
         ))
-        require(items.all { item -> teaching.none { item.check(it.answer) == Check.RIGHT } })
+        require(familiar.map { it.dictionaryForm to it.phrase } == listOf(
+            "но́вый" to "но́вая кварти́ра", "но́вый" to "но́вые кни́ги",
+        ))
+        require(reserved.all { item -> teaching.none { item.check(it.answer) == Check.RIGHT } })
+        require(familiar.all { item -> teaching.any { item.check(it.answer) == Check.RIGHT } })
+        require(items.map { it.phrase }.distinct().size == 5)
         return items
     }
+
+    fun recallGroup(item: Prompt) =
+        if (item.phrase in setOf("но́вая кварти́ра", "но́вые кни́ги")) "Familiar form, new noun"
+        else "Reserved adjective forms"
 
     fun parse(lesson: String): List<Prompt> {
         val section = lesson.lineSequence().map { it.trim() }

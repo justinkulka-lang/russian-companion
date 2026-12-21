@@ -201,6 +201,10 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     Text("Earlier practice    ${it.firstRight} of ${it.total} right on the first try", color = muted)
                                 }
                                 Text("${round.firstRight} of ${round.total} correct on the first try.")
+                                if (lesson.practice != null) {
+                                    Text("Reserved adjective forms    3      ·      Familiar form, new noun    2", color = muted)
+                                    Text("Masculine and soft transfer examples are still missing.", color = muted, fontSize = 14.sp)
+                                }
                                 Text("Without help    ${round.firstRight - round.helpedRight} of ${round.total - round.helped}" +
                                     "      ·      With help    ${round.helpedRight} of ${round.helped}", color = teal)
                                 Text(if (round.repairs == 0) "No repeats needed."
@@ -219,7 +223,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     }
                                 }
                                 if (left != null) {
-                                    Text("Three new examples after a five-minute break. Keep this window open. " +
+                                    Text("Five recall examples after a five-minute break. Keep this window open. " +
                                         "Restarting practice resets the wait.", color = muted)
                                     if (left > 0L) {
                                         Text("Recall in ${left / 60}:${(left % 60).toString().padStart(2, '0')}", color = teal)
@@ -392,6 +396,7 @@ private fun Exercise(
             Text("_____  ${card.noun}", fontSize = if (small) 28.sp else 35.sp, color = ink, fontFamily = FontFamily.Serif)
             if (lesson.hintShown) Text("${card.category}  ·  ${card.pattern}", color = teal)
             if (lesson.practice != null) {
+                Text(Agreement.recallGroup(card), color = teal)
                 Text("Same session  ·  F1 for help", color = teal)
                 Text(
                     if (lesson.openedAfterPractice) "Opened Learn or Compare between practice and recall."
@@ -501,7 +506,7 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
     try {
         render()
         val reserved = Agreement.recall()
-        check(reserved.none { visible(it.answer) })
+        check(reserved.none { visible(it.phrase) })
         check(prompts.all { visible(it.answer) && visible(it.noun) && visible(it.category) })
         check(listOf("Hard", "Stressed ending", "Soft").all(::visible))
         check(visible("Find the column from the noun first"))
@@ -520,7 +525,7 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
                     visible("Selected row     ${card.pattern}") &&
                     visible("Selected ending     -${card.ending}") &&
                     visible("Selected model     ${card.phrase}") &&
-                    visible("0 of 12 attempted") && reserved.none { visible(it.answer) })
+                    visible("0 of 12 attempted") && reserved.none { visible(it.phrase) })
             }
         }
         step = 2
@@ -590,18 +595,19 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(visible("Start recall"))
         press(Key.F4, AwtKey.VK_F4)
         step = 9
-        check(visible("DELAYED RECALL") && visible("0 of 3 attempted") &&
+        check(visible("DELAYED RECALL") && visible("0 of 5 attempted") &&
             visible("Opened Learn or Compare between practice and recall."))
         val seen = mutableSetOf<Prompt>()
-        repeat(3) {
-            val item = reserved.single { visible("Dictionary form     ${it.dictionaryForm}") }
-            check(seen.add(item) && !visible(item.answer))
+        repeat(5) {
+            val item = reserved.single { visible("_____  ${it.noun}") }
+            check(seen.add(item) && visible(Agreement.recallGroup(item)))
+            if (item.answer != item.dictionaryForm) check(!visible(item.answer))
             type(item.answer)
             press(Key.Enter, AwtKey.VK_ENTER, '\n')
             check(visible("Correct."))
             press(Key.Enter, AwtKey.VK_ENTER, '\n')
         }
-        check(visible("Recall complete") && visible("Earlier practice    11 of 12") && visible("3 of 3 correct") &&
+        check(visible("Recall complete") && visible("Earlier practice    11 of 12") && visible("5 of 5 correct") &&
             visible("Opened Learn or Compare between practice and recall.") && visible("Without help"))
     } catch (failure: Throwable) {
         failure.printStackTrace()

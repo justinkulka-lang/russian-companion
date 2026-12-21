@@ -236,14 +236,24 @@ class AgreementTest {
 
     @Test fun reservedExamplesAreSourceBoundAndAbsentFromTeaching() {
         val items = Agreement.recall()
-        assertEquals(listOf("ста́рое кре́сло", "интере́сная кни́га", "большо́е окно́"), items.map { it.phrase })
+        assertEquals(listOf("ста́рое кре́сло", "интере́сная кни́га", "большо́е окно́", "но́вая кварти́ра", "но́вые кни́ги"),
+            items.map { it.phrase })
+        assertEquals(listOf("Reserved adjective forms", "Reserved adjective forms", "Reserved adjective forms",
+            "Familiar form, new noun", "Familiar form, new noun"), items.map(Agreement::recallGroup))
+        assertEquals(listOf("Neuter", "Feminine", "Neuter", "Feminine", "Plural"), items.map { it.category })
         val source = javaClass.getResourceAsStream("/pilot/unit-07.md")!!.bufferedReader().use { it.readText() }
-        for (item in items) {
+        for (item in items.take(3)) {
             assertTrue(cards.none { item.check(it.answer) == Check.RIGHT })
             assertEquals(Check.FORM, item.check(item.dictionaryForm))
             assertTrue(runCatching { Agreement.recall(source.replace(item.answer, "")) }.isFailure)
             assertTrue(runCatching { Agreement.recall(source.replace(item.dictionaryForm, "")) }.isFailure)
         }
+        for (item in items.drop(3)) {
+            assertTrue(cards.any { item.check(it.answer) == Check.RIGHT })
+            assertTrue(cards.none { it.phrase == item.phrase })
+            assertTrue(runCatching { Agreement.recall(source.replace(item.phrase, "")) }.isFailure)
+        }
+        assertTrue(runCatching { Agreement.recall(source.replace("но́вая кварти́ра", "")) }.isFailure)
     }
 
     @Test fun delayStartsAfterRepairsAndSurvivesNavigationButResetsOnRestart() {
@@ -262,7 +272,7 @@ class AgreementTest {
         val back = lesson.open(Page.LEARN).open(Page.PRACTICE)
         val recall = back.beginRecall(due)
         assertSame(lesson.round, recall.practice)
-        assertEquals(3, recall.round.total)
+        assertEquals(5, recall.round.total)
         assertEquals(0, recall.round.attempted)
     }
 
@@ -276,10 +286,10 @@ class AgreementTest {
         assertEquals(Check.LAYOUT, lesson.result)
         lesson = lesson.edit(missed.dictionaryForm).submit().submit()
         lesson = lesson.open(Page.COMPARE).open(Page.PRACTICE)
-        repeat(3) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        repeat(5) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
         assertSame(original, lesson.practice)
         assertEquals(12, original.firstRight)
-        assertEquals(2, lesson.round.firstRight)
+        assertEquals(4, lesson.round.firstRight)
         assertEquals(1, lesson.round.helpedRight)
         assertEquals(1, lesson.round.repairs)
         assertEquals(0, lesson.round.remaining)
@@ -319,7 +329,7 @@ class AgreementTest {
         assertEquals(0L, late.secondsLeft(due))
         val recall = late.beginRecall(due)
         assertEquals(true, recall.openedAfterPractice)
-        assertEquals(3, recall.round.total)
+        assertEquals(5, recall.round.total)
         assertEquals(12, recall.practice!!.firstRight)
         assertEquals(false, recall.withHelp)
         val helped = recall.open(Page.COMPARE).open(Page.PRACTICE)
