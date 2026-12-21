@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-08",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** All 36 same-row wrong-column cases, other-row and wrong dictionary, optional/misplaced accents and mixed alphabet remain correctly handled. Check feedback and subsequent repair; show right and wrong feedback at both sizes and ensure keyboard continuation.
 
-**Handoff.** WIN-07 is DONE. Promote WIN-08 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-07 is DONE. Cursor claimed WIN-08 at `7a2f0cf622547f02fa4b09ededd3e1c98efd4505`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
