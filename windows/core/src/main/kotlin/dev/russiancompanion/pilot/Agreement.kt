@@ -33,7 +33,7 @@ data class Prompt(
         return when (check(input)) {
             Check.STRESS -> "The letters are right. Put the stress where the accent appears in $answer.  $phrase"
             Check.FORM -> {
-                val other = table.singleOrNull { it.pattern == pattern && it.check(input) == Check.RIGHT }
+                val other = table.singleOrNull { it.dictionaryForm == dictionaryForm && it.check(input) == Check.RIGHT }
                 val clue = if (other == null) "Check the spelling of the whole adjective."
                     else "${other.answer} is ${other.category.lowercase()}."
                 "$clue  $noun is ${category.lowercase()}, so use -$ending.  $phrase"
@@ -49,13 +49,39 @@ data class Prompt(
 
 enum class Check { EMPTY, LAYOUT, FORM, STRESS, RIGHT }
 
-/** Read only the nominative agreement table in the checked-in personal lesson. */
+/** Keep the teaching table separate from the reserved Unit 7 examples. */
 object Agreement {
-    fun load(): List<Prompt> {
+    fun load(): List<Prompt> = parse(source())
+
+    private fun source(): String {
         val stream = checkNotNull(javaClass.getResourceAsStream("/pilot/unit-07.md")) {
             "Unit 7 was not packaged."
         }
-        return stream.bufferedReader(Charsets.UTF_8).use { parse(it.readText()) }
+        return stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }
+
+    fun recall(lesson: String = source()): List<Prompt> {
+        val teaching = parse(lesson)
+        val lines = lesson.lines()
+        fun after(prefix: String) = lines.single { it.startsWith(prefix) }.removePrefix(prefix)
+        val old = after("?? an old house || ").substringBefore(' ')
+        val chair = lines.single { it.startsWith("> ") && "an old armchair" in it }
+            .substringBefore(". ||").split(' ').takeLast(2)
+        val interesting = lines.single { " — interesting |" in it }.split(' ')[1]
+        val book = after("?? This book is interesting. || ").removeSuffix(".").split(' ')
+        val big = lines.single { it.endsWith("| big |") }.split('|')[2].trim()
+        val window = after("?? a big window || ").split(' ')
+        val items = listOf(
+            Prompt("hard", "Neuter", old, chair.last(), chair.first()),
+            Prompt("hard", "Feminine", interesting, book[1], book[2]),
+            Prompt("stressed ending", "Neuter", big, window[1], window[0]),
+        )
+        // Only accept the reviewed examples. A source edit needs a new binding check.
+        require(items.map { it.dictionaryForm to it.phrase } == listOf(
+            "ста́рый" to "ста́рое кре́сло", "интере́сный" to "интере́сная кни́га", "большо́й" to "большо́е окно́",
+        ))
+        require(items.all { item -> teaching.none { item.check(it.answer) == Check.RIGHT } })
+        return items
     }
 
     fun parse(lesson: String): List<Prompt> {
@@ -141,6 +167,9 @@ data class Lesson(
     val draft: String = "",
     val result: Check? = null,
     val withHelp: Boolean = false,
+    val finishedAt: Long? = null,
+    val practice: Round? = null,
+    val recallUsed: Boolean = false,
 ) {
     val checked get() = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
 
@@ -159,10 +188,28 @@ data class Lesson(
     fun edit(value: String): Lesson =
         if (page != Page.PRACTICE || checked || round.current == null) this else copy(draft = value, result = null)
 
-    fun submit(): Lesson {
+    // Monotonic nanoseconds. Only the completed initial round can start a delay.
+    fun secondsLeft(now: Long): Long? {
+        val start = finishedAt ?: return null
+        if (recallUsed || round.current != null) return null
+        val remaining = (300_000_000_000L - (now - start)).coerceAtLeast(0)
+        return (remaining + 999_999_999L) / 1_000_000_000L
+    }
+
+    fun beginRecall(now: Long): Lesson {
+        if (page != Page.PRACTICE || secondsLeft(now) != 0L) return this
+        return copy(round = Round.start(Agreement.recall()), practice = round, recallUsed = true, finishedAt = null)
+    }
+
+    fun restart(prompts: List<Prompt>) =
+        Lesson(Round.start(prompts), recallUsed = recallUsed).open(Page.PRACTICE)
+
+    fun submit(now: Long = System.nanoTime()): Lesson {
         if (page != Page.PRACTICE || draft.isBlank()) return this
         val card = round.current ?: return this
         if (!checked) return copy(result = card.check(draft))
-        return copy(round = round.advance(draft, withHelp), draft = "", result = null, withHelp = false)
+        val next = round.advance(draft, withHelp)
+        return copy(round = next, draft = "", result = null, withHelp = false,
+            finishedAt = if (next.current == null && !recallUsed) now else null)
     }
 }

@@ -198,4 +198,59 @@ class AgreementTest {
         assertEquals(1, end.repairs)
         assertEquals(0, end.remaining)
     }
+
+    @Test fun reservedExamplesAreSourceBoundAndAbsentFromTeaching() {
+        val items = Agreement.recall()
+        assertEquals(listOf("ста́рое кре́сло", "интере́сная кни́га", "большо́е окно́"), items.map { it.phrase })
+        val source = javaClass.getResourceAsStream("/pilot/unit-07.md")!!.bufferedReader().use { it.readText() }
+        for (item in items) {
+            assertTrue(cards.none { item.check(it.answer) == Check.RIGHT })
+            assertEquals(Check.FORM, item.check(item.dictionaryForm))
+            assertTrue(runCatching { Agreement.recall(source.replace(item.answer, "")) }.isFailure)
+            assertTrue(runCatching { Agreement.recall(source.replace(item.dictionaryForm, "")) }.isFailure)
+        }
+    }
+
+    @Test fun delayStartsAfterRepairsAndSurvivesNavigationButResetsOnRestart() {
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        val start = 123L
+        val due = start + 300_000_000_000L
+        val miss = lesson.round.current!!
+        lesson = lesson.edit(miss.answer.repeat(2)).submit().submit()
+        repeat(11) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        assertSame(lesson, lesson.beginRecall(due))
+        lesson = lesson.edit(miss.answer).submit().submit(start)
+        assertEquals(300L, lesson.secondsLeft(start))
+        assertEquals(1L, lesson.secondsLeft(due - 1))
+        assertSame(lesson, lesson.beginRecall(due - 1))
+        assertEquals(null, lesson.restart(cards).secondsLeft(due))
+        val back = lesson.open(Page.LEARN).open(Page.PRACTICE)
+        val recall = back.beginRecall(due)
+        assertSame(lesson.round, recall.practice)
+        assertEquals(3, recall.round.total)
+        assertEquals(0, recall.round.attempted)
+    }
+
+    @Test fun recallScoresHelpAndRepairsSeparatelyAndCannotBeRepeatedAsFresh() {
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(0L) }
+        val original = lesson.round
+        lesson = lesson.beginRecall(300_000_000_000L)
+        val missed = lesson.round.current!!
+        lesson = lesson.edit("x").submit()
+        assertEquals(Check.LAYOUT, lesson.result)
+        lesson = lesson.edit(missed.dictionaryForm).submit().submit()
+        lesson = lesson.open(Page.COMPARE).open(Page.PRACTICE)
+        repeat(3) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        assertSame(original, lesson.practice)
+        assertEquals(12, original.firstRight)
+        assertEquals(2, lesson.round.firstRight)
+        assertEquals(1, lesson.round.helpedRight)
+        assertEquals(1, lesson.round.repairs)
+        assertEquals(0, lesson.round.remaining)
+        assertSame(lesson, lesson.beginRecall(Long.MAX_VALUE))
+        lesson = lesson.restart(cards)
+        repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(0L) }
+        assertSame(lesson, lesson.beginRecall(300_000_000_000L))
+    }
 }

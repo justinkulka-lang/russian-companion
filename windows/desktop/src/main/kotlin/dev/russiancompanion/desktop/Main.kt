@@ -83,7 +83,7 @@ fun main(args: Array<String>) {
 }
 
 @Composable
-internal fun Pilot(prompts: List<Prompt>) {
+internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) {
     var lesson by remember(prompts) { mutableStateOf(Lesson(Round.start(prompts))) }
     val comparison = remember(prompts) { Comparison(prompts) }
     val round = lesson.round
@@ -98,6 +98,7 @@ internal fun Pilot(prompts: List<Prompt>) {
         when {
             event.key == Key.F1 -> if (down) open(Page.LEARN)
             event.key == Key.F2 -> if (down) open(Page.COMPARE)
+            event.key == Key.F4 -> if (down) lesson = lesson.beginRecall(clock())
             event.key == Key.F3 -> if (down) open(Page.PRACTICE)
             event.key == Key.Escape && page != Page.PRACTICE ->
                 if (down) open(if (lesson.started) Page.PRACTICE else Page.LEARN)
@@ -177,17 +178,37 @@ internal fun Pilot(prompts: List<Prompt>) {
                                 }
                             }
                             Page.PRACTICE -> if (round.current == null) {
-                                Title("Round complete", small)
+                                Title(if (lesson.practice == null) "Round complete" else "Recall complete", small)
+                                lesson.practice?.let {
+                                    Text("Earlier practice    ${it.firstRight} of ${it.total} right on the first try", color = muted)
+                                }
                                 Text("${round.firstRight} of ${round.total} correct on the first try.")
                                 Text("Without help    ${round.firstRight - round.helpedRight} of ${round.total - round.helped}" +
                                     "      ·      With help    ${round.helpedRight} of ${round.helped}", color = teal)
                                 Text(if (round.repairs == 0) "No repeats needed."
                                     else "You corrected ${round.repairs} in review.", color = muted)
-                                Action("Shuffle and try again", Modifier.focusRequester(focus)) {
-                                    lesson = Lesson(Round.start(prompts)).open(Page.PRACTICE)
+                                var now by remember(lesson.finishedAt) { mutableStateOf(clock()) }
+                                val left = lesson.secondsLeft(now)
+                                LaunchedEffect(lesson.finishedAt) {
+                                    while ((lesson.secondsLeft(now) ?: 0L) > 0L) {
+                                        kotlinx.coroutines.delay(1000)
+                                        now = clock()
+                                    }
+                                }
+                                if (left != null) {
+                                    Text("Three new examples after a five-minute break. Keep this window open. " +
+                                        "Restarting practice resets the wait.", color = muted)
+                                    if (left > 0L) {
+                                        Text("Recall in ${left / 60}:${(left % 60).toString().padStart(2, '0')}", color = teal)
+                                    } else {
+                                        Action("Start recall   F4") { lesson = lesson.beginRecall(clock()) }
+                                    }
+                                }
+                                Action("Shuffle and try again", Modifier.focusRequester(focus), secondary = left != null) {
+                                    lesson = lesson.restart(prompts)
                                 }
                             } else {
-                                Exercise(lesson, prompts, small, focus, { lesson = lesson.edit(it) }, { lesson = lesson.submit() })
+                                Exercise(lesson, prompts, small, focus, { lesson = lesson.edit(it) }, { lesson = lesson.submit(clock()) })
                             }
                         }
                     }
@@ -297,7 +318,12 @@ private fun Exercise(
     val checked = lesson.checked
     val result = lesson.result
     val draft = lesson.draft
-    val stage = if (lesson.round.reviewing) "REVIEW   /   TRY AGAIN" else "PRACTICE   /   NOMINATIVE"
+    val stage = when {
+        lesson.practice != null && lesson.round.reviewing -> "RECALL   /   TRY AGAIN"
+        lesson.practice != null -> "DELAYED RECALL"
+        lesson.round.reviewing -> "REVIEW   /   TRY AGAIN"
+        else -> "PRACTICE   /   NOMINATIVE"
+    }
     Text(if (lesson.withHelp) "$stage   ·   HELP USED" else stage, color = teal,
         letterSpacing = 1.2.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold)
     Title("Complete the phrase", small)
@@ -306,7 +332,8 @@ private fun Exercise(
         Column(Modifier.padding(if (small) 12.dp else 22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Dictionary form     ${card.dictionaryForm}", color = muted, fontSize = 18.sp)
             Text("_____  ${card.noun}", fontSize = if (small) 28.sp else 35.sp, color = ink, fontFamily = FontFamily.Serif)
-            Text("${card.category}  ·  ${card.pattern}", color = teal)
+            if (lesson.practice == null) Text("${card.category}  ·  ${card.pattern}", color = teal)
+            else Text("Same session  ·  F1 for help", color = teal)
         }
     }
     Text("Your adjective", fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -378,7 +405,8 @@ private fun Action(
 // launcher hides stderr, so the exit code also identifies the size and failing step.
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
 private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
-    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) }
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
     fun render() { repeat(3) { scene.render().close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
@@ -406,6 +434,8 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
     var step = 1
     try {
         render()
+        val reserved = Agreement.recall()
+        check(reserved.none { visible(it.answer) })
         check(prompts.all { visible(it.answer) && visible(it.noun) && visible(it.category) })
         check(listOf("Hard", "Stressed ending", "Soft").all(::visible))
         step = 2
@@ -447,6 +477,33 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
             visible("use -${next.ending}") && visible(next.phrase) && visible("Continue"))
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("2 of 12 attempted") && visible("First try right    1"))
+        step = 8
+        repeat(11) {
+            type(currentCard().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(visible("Recall in 5:00"))
+        time = 299_999_999_999L
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("Round complete"))
+        time++
+        press(Key.F1, AwtKey.VK_F1)
+        press(Key.F3, AwtKey.VK_F3)
+        check(visible("Start recall"))
+        press(Key.F4, AwtKey.VK_F4)
+        step = 9
+        check(visible("DELAYED RECALL") && visible("0 of 3 attempted"))
+        val seen = mutableSetOf<Prompt>()
+        repeat(3) {
+            val item = reserved.single { visible("Dictionary form     ${it.dictionaryForm}") }
+            check(seen.add(item) && !visible(item.answer))
+            type(item.answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            check(visible("Correct."))
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(visible("Recall complete") && visible("Earlier practice    11 of 12") && visible("3 of 3 correct"))
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess((if (width == 750) 10 else 20) + step)
