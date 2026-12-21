@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-03",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Codex",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Verify source binding, separation, timer boundary, reset, keyboard flow, scoring, retries and help. Preserve existing checks. Run Windows README build and packaged check at both window sizes.
 
-**Handoff.** WIN-02 completed at `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` with [passing Windows checks](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349). Codex claimed WIN-03 at `4b890cfdb308c1d0f6cb2777022433e5fe3ba00e`. Implement and verify this task.
+**Handoff.** Codex completed WIN-03 at `d2f01d636bca1109eecdb7387b74a301f9d68c06` on 2026-12-21. Only the three paths above changed in the work commit (`Agreement.kt`, `AgreementTest.kt`, `Main.kt`). [Windows verification passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) including 16 core tests, the Android fingerprint, desktop build and packaged keyboard flow with simulated time at both sizes. [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945524). WIN-02 Android CI was canceled and [WIN-03 Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945471) was running at handoff. Three same-session items cover feminine and neuter only. No persistent history, long-term retention evidence, independent audit or owner acceptance. Next, assess Unit 7 pilot gaps against the Windows authority before assigning more feature work.
 
 <!-- WINDOWS:END -->
 
