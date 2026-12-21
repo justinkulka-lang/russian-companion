@@ -8,23 +8,24 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-13",
-  "state": "DONE",
-  "writer": "Cursor",
+  "task": "WIN-14",
+  "state": "TODO",
+  "writer": null,
   "paths": [
-    "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt",
-    "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt"
+    "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
+    "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
+    "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt"
   ]
 }
 ```
 
-**Outcome.** Use the larger screen to make the study flow readable and efficient.
+**Outcome.** Ready the complete W-M2 pilot for independent review.
 
-**Scope.** Refine the existing navy/paper/teal interface, responsive row/column spacing, legible Cyrillic/stress, visible progress and clear primary action using existing Compose components. Keep all instructional content, behavior and semantics. Retain a scrollable minimum layout and avoid oversized blank space at larger size. No external assets, design-system dependencies, new features or redesign of learning flow.
+**Scope.** Test all behaviors from WIN-04–13 together, including edge cases, source bindings, offline code inspection and state transitions. Fix only demonstrated defects against the already approved learning specification in these paths. Do not add features, change checks to pass, make approval claims or produce release evidence. Keep all remaining gaps visible. Review the final diff against the baseline e88f8e71d962e7509d4672a37f8713eccba52c7c; verify that only task paths and Windows queue changes occurred after the governance revision. Record tests and exact commit(s) for the milestone in the queue ledger.
 
-**Checks.** Render all pages and states at 750 × 490 and 1440 × 900 including errors, long phrases, guided/recall results, focus and mouse/keyboard scroll. Add bounding/semantics checks for main actions and content reachable at both sizes. Check text remains Cyrillic and stress intact. Identify actual DPI/physical-window limitations without fabricated screenshot evidence.
+**Checks.** Full core suite, packaged end-to-end keyboard flow and layout at both sizes, all original source/score/Unicode and new guidance/hint/repair/recall/time checks, Windows workflow release-input fingerprint and Generated files. Record Android regression status; report any failure or unverified evidence. Stop at DONE handoff to independent review. No WIN-15, no expansion and no user testing.
 
-**Handoff.** Cursor completed WIN-13 at work `4e6b9199e7547b60adbc8cc71094e84d1301905c` on 2026-12-21. Paths: `Main.kt`, `AgreementTest.kt`. The study pane is top-aligned and packaged checks confirm primary actions plus Cyrillic/stress. Local: 23 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256431). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256429). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256423) was still running at handoff. Physical DPI and window chrome remain unverified. No independent audit or owner acceptance. Next: promote WIN-14.
+**Handoff.** WIN-13 is DONE. Promote WIN-14 from WINDOWS_BACKLOG.md, then claim it before editing.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
@@ -39,6 +40,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 - WIN-10 / Cursor / work `50ef5a317fa492ec05568af6783d4618bb74ab72` / Cursor completed WIN-10 at work `50ef5a317fa492ec05568af6783d4618bb74ab72` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall now uses five source-bound items: three reserved adjective forms and two familiar-form new nouns. Local: 20 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50852279627). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50852279634). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50852279597) was still running at handoff. Masculine and soft transfer gaps remain. No independent audit or owner acceptance. Next: promote WIN-11.
 - WIN-11 / Cursor / work `1e2853367df6ba82f27d5990fecd0e5249276c93` / Cursor completed WIN-11 at work `1e2853367df6ba82f27d5990fecd0e5249276c93` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Results now show practice, wait and recall elapsed times including pauses, plus recall group denominators. Local: 21 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50853470963). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50853470971). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50853470921) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-12.
 - WIN-12 / Cursor / work `d14455aeefd6583c9147478fcf1946f8a421123b` / Cursor completed WIN-12 at work `d14455aeefd6583c9147478fcf1946f8a421123b` on 2026-12-21. Paths: `Main.kt`, `AgreementTest.kt`. Study controls now have content descriptions, selected/disabled semantics, and a packaged Tab check. Local: 22 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50854394431). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50854394471). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50854394370) was still running at handoff. Physical keyboard, scaling and screen-reader use remain unverified. No independent audit or owner acceptance. Next: promote WIN-13.
+- WIN-13 / Cursor / work `4e6b9199e7547b60adbc8cc71094e84d1301905c` / Cursor completed WIN-13 at work `4e6b9199e7547b60adbc8cc71094e84d1301905c` on 2026-12-21. Paths: `Main.kt`, `AgreementTest.kt`. The study pane is top-aligned and packaged checks confirm primary actions plus Cyrillic/stress. Local: 23 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256431). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256429). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256423) was still running at handoff. Physical DPI and window chrome remain unverified. No independent audit or owner acceptance. Next: promote WIN-14.
 
 <!-- WINDOWS:END -->
 
