@@ -8,9 +8,9 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-08",
-  "state": "DONE",
-  "writer": "Cursor",
+  "task": "WIN-09",
+  "state": "TODO",
+  "writer": null,
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -19,13 +19,13 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Make existing corrective feedback clearer and accurate when errors are ambiguous.
+**Outcome.** Make review useful beyond simply repeating a failed question.
 
-**Scope.** Distinguish empty/layout, known other-column same-adjective form, correct letters with explicit misplaced stress, and unrecognized spelling. Use only exact same-dictionary known forms for diagnosis; do not infer intended meaning or classify an unknown form as a specific rule error. Show required noun/column, exact ending, expected phrase and concise reason, with the learner's checked response intact. For unknown forms, neutral spelling cue. Do not add scoring categories to the grade or diagnose general Russian grammar.
+**Scope.** Track exact first-pass missed card identity and subsequent correction attempts in memory. After first pass, show number of distinct items needing repair and concise reason for targeted review. Prioritize never-retried misses ahead of repeats, keep each pending item once, move unsuccessful retries to the end, remove only a correct answer. Preserve first-attempt counts and assistance. No extra items in the scored first pass; no long-run scheduling or persistence.
 
-**Checks.** All 36 same-row wrong-column cases, other-row and wrong dictionary, optional/misplaced accents and mixed alphabet remain correctly handled. Check feedback and subsequent repair; show right and wrong feedback at both sizes and ensure keyboard continuation.
+**Checks.** Zero, one, multiple and all missed; repeated failures do not duplicate items; every pending item gets a turn; correct repair removes exactly one; invalid input does not move queue; first-pass score remains fixed and repairs equal distinct corrected misses; identical round completion and recall start conditions. Check keyboard review at both sizes.
 
-**Handoff.** Cursor completed WIN-08 at work `395b225ef955e29e2e4b16497932250434c119e6` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Corrections now name the required column, ending and phrase; unknown forms keep a neutral spelling cue. Local: 19 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50850537226). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50850536724). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50850536640) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-09.
+**Handoff.** WIN-08 is DONE. Promote WIN-09 from WINDOWS_BACKLOG.md, then claim it before editing.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
@@ -35,6 +35,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 - WIN-05 / Cursor / work `671a3c92a01833e058cd423b63a11cc04d212a8e` / Cursor completed WIN-05 at work `671a3c92a01833e058cd423b63a11cc04d212a8e` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Learn cells are selectable by click or arrow keys and show dictionary form, category, row, ending and model phrase. Local: 18 core tests, packaged `--check` at both sizes including all 12 selectors, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315540). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315465). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315566) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-06.
 - WIN-06 / Cursor / work `61701987c2992659a7e7af896ea4bfdd3e92febf` / Cursor completed WIN-06 at work `61701987c2992659a7e7af896ea4bfdd3e92febf` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Nine guided comparisons now require a column choice, then a same-row form, with retry and lock. Local: 18 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50848745006). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50848745225). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50848744944) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-07.
 - WIN-07 / Cursor / work `09250eb25b22dd4b24d8bbbdc693baeeca18b347` / Cursor completed WIN-07 at work `09250eb25b22dd4b24d8bbbdc693baeeca18b347` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. First-pass practice hides category and row until Reveal hint / F5, which marks help once and does not reveal the target answer. Local: 19 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50849609602). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50849609776). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50849609619) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-08.
+- WIN-08 / Cursor / work `395b225ef955e29e2e4b16497932250434c119e6` / Cursor completed WIN-08 at work `395b225ef955e29e2e4b16497932250434c119e6` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Corrections now name the required column, ending and phrase; unknown forms keep a neutral spelling cue. Local: 19 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50850537226). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50850536724). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50850536640) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-09.
 
 <!-- WINDOWS:END -->
 
