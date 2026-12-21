@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-11",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Zero/perfect/mixed/helped outcomes, correct repairs, no double counting, skipped recall, group totals sum to round totals, deterministic time and restart, no elapsed negative or duplicate tally. Both sizes visible or reachable by keyboard scrolling.
 
-**Handoff.** WIN-10 is DONE. Cursor claimed WIN-11 at `d30d466198d8ba2062c90a25184db5ce9c3bcafd`. Implement and verify this task.
+**Handoff.** Cursor completed WIN-11 at work `1e2853367df6ba82f27d5990fecd0e5249276c93` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Results now show practice, wait and recall elapsed times including pauses, plus recall group denominators. Local: 21 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50853470963). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50853470971). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50853470921) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-12.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
