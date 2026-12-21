@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-10",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -30,7 +30,7 @@ These are new phrase contexts with previously exposed adjective answers; label t
 
 **Checks.** Exact 5 source-bound prompts and exact dictionary/answer bindings, two unique categories and correct group allocation, original three answers absent from teaching, all five target phrase contexts absent before recall. Damage or removal of source must fail. Verify 4:59.999… gate, 5:00 gate, reset, all five first attempts and repeat repairs, grouping denominators, assistance/refresher. Update existing packaged full flow from three to five items; test both sizes.
 
-**Handoff.** WIN-09 is DONE. Cursor claimed WIN-10 at `c1d1b774f6e5d72a3bfbcd7de85cd37c14399ed0`. Implement and verify this task.
+**Handoff.** Cursor completed WIN-10 at work `50ef5a317fa492ec05568af6783d4618bb74ab72` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall now uses five source-bound items: three reserved adjective forms and two familiar-form new nouns. Local: 20 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50852279627). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50852279634). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50852279597) was still running at handoff. Masculine and soft transfer gaps remain. No independent audit or owner acceptance. Next: promote WIN-11.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
