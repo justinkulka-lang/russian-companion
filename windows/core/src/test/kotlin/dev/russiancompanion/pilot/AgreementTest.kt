@@ -470,4 +470,15 @@ class AgreementTest {
         assertEquals(null, restarted.finishedAt)
         assertEquals(null, restarted.recallFinishedAt)
     }
+
+    @Test fun sessionSummaryDenominatorsStaySeparateFromGuidedTries() {
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(0L) }
+        assertEquals(12, lesson.round.firstRight)
+        assertEquals(0, lesson.guidedTries)
+        lesson = lesson.beginRecall(300_000_000_000L)
+        repeat(5) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        assertEquals(5, lesson.round.total)
+        assertEquals(3 + 2, Agreement.recall().groupingBy(Agreement::recallGroup).eachCount().values.sum())
+    }
 }

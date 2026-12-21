@@ -146,6 +146,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         val active = target == page
                         Row(Modifier.fillMaxWidth().background(if (active) Color(0xFF2D4960) else ink,
                             RoundedCornerShape(6.dp)).semantics { selected = active }
+                            .semantics { contentDescription = "F${index + 1} $title" }
                             .button { open(target) }.padding(9.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("F${index + 1}", color = mint, fontSize = 14.sp)
                             Spacer(Modifier.width(12.dp))
@@ -308,6 +309,7 @@ private fun Explanation(prompts: List<Prompt>, selected: Prompt, small: Boolean,
                     val active = card == selected
                     Column(Modifier.weight(1f).background(if (active) Color(0xFFD9EBE6) else Color.White,
                         RoundedCornerShape(6.dp)).semantics { this.selected = active }
+                        .semantics { contentDescription = "Select ${card.phrase}" }
                         .button { select(card) }.padding(if (small) 2.dp else 4.dp)) {
                         Form(card, small)
                         Text(card.noun, color = muted, fontSize = if (small) 14.sp else 17.sp)
@@ -362,6 +364,7 @@ private fun Guided(
                 val modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier
                 Column(modifier.weight(1f).background(if (lesson.columnChoice == category) Color(0xFFD9EBE6) else Color.White,
                     RoundedCornerShape(8.dp)).semantics { this.selected = lesson.columnChoice == category }
+                    .semantics { contentDescription = "Column $category" }
                     .button { choose(index) }.padding(if (small) 6.dp else 10.dp)) {
                     Text("${index + 1}", color = muted, fontSize = 13.sp)
                     Text(category, fontWeight = FontWeight.Bold, fontSize = if (small) 13.sp else 16.sp)
@@ -374,6 +377,10 @@ private fun Guided(
                 val modifier = if (index == 0 && !solved) Modifier.focusRequester(focus) else Modifier
                 Column(modifier.weight(1f).background(if (selected == card) Color(0xFFD9EBE6) else Color.White,
                     RoundedCornerShape(8.dp)).semantics { this.selected = selected == card }
+                    .semantics {
+                        contentDescription = "Form ${card.answer}"
+                        if (solved) disabled()
+                    }
                     .button(enabled = !solved) { choose(index) }.padding(if (small) 6.dp else 10.dp)) {
                     Text("${index + 1}", color = muted, fontSize = 13.sp)
                     Form(card, small)
@@ -486,7 +493,12 @@ private fun Action(
     onClick: () -> Unit,
 ) {
     val fill = if (secondary) Color(0xFFD9EBE6) else if (enabled) teal else muted
-    Box(modifier.background(fill, RoundedCornerShape(8.dp)).button(enabled, onClick)
+    Box(modifier.background(fill, RoundedCornerShape(8.dp))
+        .semantics {
+            contentDescription = label
+            if (!enabled) disabled()
+        }
+        .button(enabled, onClick)
         .padding(horizontal = 18.dp, vertical = 12.dp)) {
         Text(label, color = if (secondary) teal else Color.White, fontWeight = FontWeight.Bold)
     }
@@ -560,6 +572,9 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(visible("Try the feminine form"))
         press(Key.Two, AwtKey.VK_2, '2')
         check(visible("Correct.") && visible("0 of 12 attempted"))
+        check(nodes().any { "Form " in (it.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("") ?: "") })
+        press(Key.Tab, AwtKey.VK_TAB)
+        check(visible("Correct."))
         step = 4
         press(Key.F3, AwtKey.VK_F3)
         check(visible("Complete the phrase") && !visible("HELP USED"))
