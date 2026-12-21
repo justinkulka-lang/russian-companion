@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-14",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Full core suite, packaged end-to-end keyboard flow and layout at both sizes, all original source/score/Unicode and new guidance/hint/repair/recall/time checks, Windows workflow release-input fingerprint and Generated files. Record Android regression status; report any failure or unverified evidence. Stop at DONE handoff to independent review. No WIN-15, no expansion and no user testing.
 
-**Handoff.** WIN-13 is DONE. Promote WIN-14 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-13 is DONE. Cursor claimed WIN-14 at `d8ca4ed163e19b4dcba0ff9b4d1084e2a892e286`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
