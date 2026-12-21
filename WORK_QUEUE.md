@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-05",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Exercise each of 12 selectors, verify each displays the matching packaged model and exact category/ending; focus and keyboard operation at both sizes; confirm editing/selection has no practice scoring effect and reserved recall material never renders here.
 
-**Handoff.** WIN-04 is DONE. Cursor claimed WIN-05 at `a0d123fd1c228dcbd2594954b355a29838b42ea3`. Implement and verify this task.
+**Handoff.** Cursor completed WIN-05 at work `671a3c92a01833e058cd423b63a11cc04d212a8e` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Learn cells are selectable by click or arrow keys and show dictionary form, category, row, ending and model phrase. Local: 18 core tests, packaged `--check` at both sizes including all 12 selectors, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315540). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315465). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315566) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-06.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
