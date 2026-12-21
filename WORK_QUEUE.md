@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-11",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Zero/perfect/mixed/helped outcomes, correct repairs, no double counting, skipped recall, group totals sum to round totals, deterministic time and restart, no elapsed negative or duplicate tally. Both sizes visible or reachable by keyboard scrolling.
 
-**Handoff.** WIN-10 is DONE. Promote WIN-11 from WINDOWS_BACKLOG.md, then claim it before editing.
+**Handoff.** WIN-10 is DONE. Cursor claimed WIN-11 at `d30d466198d8ba2062c90a25184db5ce9c3bcafd`. Implement and verify this task.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
