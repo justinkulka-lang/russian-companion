@@ -8,7 +8,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 ```json
 {
   "task": "WM2-F01",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -24,7 +24,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 
 **Checks:** Real packaged Compose key events at 750×490 and 1440×900: finish practice, press Enter before due and confirm 12 attempted, prior correct/assistance/repair counters and remaining timer are unchanged; navigate away/return before and after due; at due, Enter on default focused control starts recall or leaves results unchanged, and Start recall can be activated by keyboard without resetting the session. Explicitly focus and activate restart, verify confirmation and safe default, Cancel/Esc preserves results, then explicitly confirm restart and verify clear/reset. Cover recall-complete results and repeat Enter/key-up behavior. Check actual focus/visible state, not just existence of labels.
 
-**Handoff.** Codex prepared WM2-F01 from audit return at `e7d93121d176eb8673482c1aa73ce8ca4b9b2ec5`. H1–H4 remain open; M6 counted hint allowed under F02, other medium/low findings deferred. [Baseline Windows CI passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50856093460), [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50856093516), [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50856093452) was in progress at preparation and subsequently canceled on the branch; no passing Android result recorded. [Successor Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50881874087) was running at this update. Record final exact-code status at handoff. Writer unassigned. Claim as selected builder; finish four corrective tasks sequentially only. Next after F04: independent delta audit. No WIN-15.
+**Handoff.** Cursor completed WM2-F01 at work `f0b54de9f530f5f7c162ddbd86cad76d4b04e4cc` on 2026-12-21, after earlier work `a3ef491422f24ab9cd31f462ee767351a9ce3281` and `1d2fb58e407cd0fc81a950934d0dd709d7bb2161`. Paths: `Main.kt`. Results no longer focus Shuffle; restart needs confirmation with Cancel focused; R1–R5 keep due-time focus, clear stale confirmation, preserve deliberate focus, restore the F4 gate and the 11 of 12 recall score. Local: 24 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50899159879). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50899160066). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50899160069) passed. H1 remains pending independent delta audit. Next: promote WM2-F02. No WIN-15.
 
 **Manager record — Claude Code (temporary manager), 2026-12-21, reviewed head `9c358b19d7520024aeedd114ada083244ecf6b23`.** Management review only; not an audit or independent verification. The claim above is unchanged: WM2-F01, IN_PROGRESS, Cursor.
 
