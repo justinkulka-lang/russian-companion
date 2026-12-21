@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-07",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Every prompt before hint lacks category/row text in the exercise, hint shows exact metadata without revealing target answer (masculine dictionary equality is unavoidable), repeated and after-check hint actions cannot inflate first attempts; mixed keyboard invalids, stress, draft/feedback return and unassisted vs assisted results. Both sizes.
 
-**Handoff.** WIN-06 is DONE. Cursor claimed WIN-07 at `3ed6ade19182e77b7cad9c9aab17064d1aaa185c`. Implement and verify this task.
+**Handoff.** Cursor completed WIN-07 at work `09250eb25b22dd4b24d8bbbdc693baeeca18b347` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. First-pass practice hides category and row until Reveal hint / F5, which marks help once and does not reveal the target answer. Local: 19 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50849609602). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50849609776). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50849609619) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-08.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
