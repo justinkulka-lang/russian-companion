@@ -388,4 +388,57 @@ class AgreementTest {
         assertEquals(1, clean.round.helped)
         assertEquals(2, clean.round.firstRight)
     }
+
+    @Test fun repairQueueKeepsDistinctMissesAndPrioritizesNeverRetriedItems() {
+        fun play(misses: Int): Pair<Round, List<Prompt>> {
+            var round = Round.start(cards, Random(11))
+            val missed = mutableListOf<Prompt>()
+            repeat(12) {
+                val card = round.current!!
+                if (missed.size < misses) {
+                    missed += card
+                    round = round.advance(card.answer.repeat(2))
+                } else round = round.advance(card.answer)
+            }
+            return round to missed
+        }
+        val (perfect, _) = play(0)
+        assertEquals(0, perfect.pendingRepair)
+        assertEquals(0, perfect.remaining)
+        val (one, oneMiss) = play(1)
+        assertTrue(one.reviewing)
+        assertEquals(1, one.pendingRepair)
+        assertEquals(oneMiss.single(), one.current)
+        val (two, twoMiss) = play(2)
+        assertEquals(2, two.pendingRepair)
+        assertEquals(twoMiss.toSet(), setOf(two.current, two.advance(two.current!!.answer).current))
+        var retry = two.advance(two.current!!.answer.repeat(2))
+        assertEquals(2, retry.remaining)
+        assertEquals(2, retry.queueDistinct())
+        assertEquals(twoMiss[1], retry.current)
+        retry = retry.advance(retry.current!!.answer)
+        assertEquals(1, retry.repairs)
+        assertEquals(1, retry.remaining)
+        assertEquals(twoMiss[0], retry.current)
+        val done = retry.advance(retry.current!!.answer)
+        assertEquals(2, done.repairs)
+        assertEquals(0, done.remaining)
+        assertEquals(10, done.firstRight)
+        val (all, _) = play(12)
+        assertEquals(12, all.pendingRepair)
+        assertEquals(0, all.firstRight)
+        var seen = mutableSetOf<Prompt>()
+        var walk = all
+        repeat(12) {
+            assertTrue(seen.add(walk.current!!))
+            walk = walk.advance(walk.current!!.answer)
+        }
+        assertEquals(12, walk.repairs)
+        assertEquals(0, walk.remaining)
+        val invalid = one.advance("")
+        assertSame(one, invalid)
+        assertSame(one, one.advance("wrong keyboard"))
+    }
+
+    private fun Round.queueDistinct() = pendingRepair
 }

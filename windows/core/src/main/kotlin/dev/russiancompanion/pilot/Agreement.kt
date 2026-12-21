@@ -120,23 +120,37 @@ data class Round private constructor(
     val repairs: Int = 0,
     val helped: Int = 0,
     val helpedRight: Int = 0,
+    val missed: List<Prompt> = emptyList(),
+    val retried: List<Prompt> = emptyList(),
 ) {
     val current get() = queue.firstOrNull()
     val remaining get() = queue.size
     val reviewing get() = attempted == total
+    val pendingRepair get() = if (reviewing) queue.distinct().size else missed.size
 
     fun advance(input: String, withHelp: Boolean = false): Round {
         val prompt = current ?: return this
         val verdict = prompt.check(input)
         if (verdict == Check.EMPTY || verdict == Check.LAYOUT) return this
         val correct = verdict == Check.RIGHT
+        val nextMissed = if (!reviewing && !correct && prompt !in missed) missed + prompt else missed
+        val nextRetried = if (reviewing && prompt !in retried) retried + prompt else retried
+        var nextQueue = queue.drop(1) + if (correct) emptyList() else listOf(prompt)
+        val nextAttempted = if (reviewing) attempted else attempted + 1
+        if (nextAttempted == total) {
+            nextQueue = nextQueue.distinct().let { items ->
+                items.filter { it !in nextRetried } + items.filter { it in nextRetried }
+            }
+        }
         return copy(
-            queue = queue.drop(1) + if (correct) emptyList() else listOf(prompt),
-            attempted = if (reviewing) attempted else attempted + 1,
+            queue = nextQueue,
+            attempted = nextAttempted,
             firstRight = if (!reviewing && correct) firstRight + 1 else firstRight,
             helped = if (!reviewing && withHelp) helped + 1 else helped,
             helpedRight = if (!reviewing && withHelp && correct) helpedRight + 1 else helpedRight,
             repairs = if (reviewing && correct) repairs + 1 else repairs,
+            missed = nextMissed,
+            retried = nextRetried,
         )
     }
 

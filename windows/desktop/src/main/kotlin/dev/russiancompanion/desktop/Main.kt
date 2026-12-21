@@ -380,6 +380,11 @@ private fun Exercise(
     Text(if (lesson.withHelp) "$stage   ·   HELP USED" else stage, color = teal,
         letterSpacing = 1.2.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold)
     Title("Complete the phrase", small)
+    if (lesson.round.reviewing) Text(
+        "${lesson.round.pendingRepair} distinct item${if (lesson.round.pendingRepair == 1) "" else "s"} need repair. " +
+            "First-pass misses return until each is corrected.",
+        color = muted,
+    )
     Text("Type only the adjective. Match the noun’s gender and number. Stress marks are optional.", color = muted)
     Box(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp))) {
         Column(Modifier.padding(if (small) 12.dp else 22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
