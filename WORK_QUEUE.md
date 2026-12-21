@@ -8,9 +8,9 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-04",
-  "state": "DONE",
-  "writer": "Cursor",
+  "task": "WIN-05",
+  "state": "TODO",
+  "writer": null,
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -19,20 +19,19 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Make the Unit 7 recall result clear about reviewing the rule before starting. Cursor is the owner’s selected builder and already holds the claim. Resume from the latest branch head; do not re-claim.
+**Outcome.** Turn the existing explanation into a usable reference for a beginner.
 
-**Finding.** WIN-03 lets a learner open Learn or Compare after practice, even immediately before F4. Lesson.open only records help on a live question. The results can therefore say “Without help” even after a refresher. Evidence for durable retention and comparisons with the phone remains missing.
+**Scope.** Preserve all twelve original source phrases in the four-column table. Let the learner select one cell with keyboard or mouse; show its dictionary form, noun category, applicable row, exact ending and model phrase. Show how to identify the column first, then the row. Clearly distinguish hard, hard with stressed endings, and soft; keep spelling-exception boundary explicit. No new Russian. Retain direct practice and guided paths.
 
-**Scope.** Track in memory whether Learn or Compare was opened from completion of practice and repairs until recall begins, including after the countdown reaches zero. Disclose that fact at recall start and in results, distinguishing it from help on individual questions. Describe only observed in-app activity. Preserve the five-minute timer, navigation, three reserved items, separate first tries, corrections and one recall per window. Clear the flag for a fresh practice round. Manager clarification before closing: phrase the disclosure as “Opened Learn or Compare between practice and recall.” or “Did not open Learn or Compare between practice and recall.” at recall start and results. Preserve per-question help labels. No additional features, data, dependencies, Android, CI or release changes.
+**Checks.** Exercise each of 12 selectors, verify each displays the matching packaged model and exact category/ending; focus and keyboard operation at both sizes; confirm editing/selection has no practice scoring effect and reserved recall material never renders here.
 
-**Checks.** Test both pages, repeated visits, no visit, visits before completion and after the timer expires, restart and help during recall. Verify scoring and timer invariants. Extend the packaged keyboard check at both sizes, including the existing F1/F3 before F4. Keep existing checks. Follow windows/README.md and run python -I tools/windows_scope.py WIN-04 Cursor after claiming and before committing and pushing work. Update the packaged disclosure assertions for the clarified wording. Record actual test results and any pending checks.
-
-**Handoff.** Cursor completed WIN-04 at work `f1e6a4aec7c4cd82e470ffb8b3d25a2c26729cbc` on 2026-12-21, after earlier work `e88f8e71d962e7509d4672a37f8713eccba52c7c`. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall start and results now say “Opened Learn or Compare between practice and recall.” or “Did not open Learn or Compare between practice and recall.” Per-question help labels are unchanged. Local: 17 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971901). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971888). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971884) was still running at handoff. Same-session disclosure only; no retention evidence, independent audit or owner acceptance. Next: promote WIN-05 from the approved backlog.
+**Handoff.** WIN-04 is DONE. Promote WIN-05 from WINDOWS_BACKLOG.md, then claim it before editing.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
 - WIN-02 / Codex / work `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349) / 13 core tests.
 - WIN-03 / Codex / work `d2f01d636bca1109eecdb7387b74a301f9d68c06` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) / 16 core tests. Three reserved items, same-session delay only.
+- WIN-04 / Cursor / work `f1e6a4aec7c4cd82e470ffb8b3d25a2c26729cbc` / Cursor completed WIN-04 at work `f1e6a4aec7c4cd82e470ffb8b3d25a2c26729cbc` on 2026-12-21, after earlier work `e88f8e71d962e7509d4672a37f8713eccba52c7c`. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall start and results now say “Opened Learn or Compare between practice and recall.” or “Did not open Learn or Compare between practice and recall.” Per-question help labels are unchanged. Local: 17 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971901). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971888). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971884) was still running at handoff. Same-session disclosure only; no retention evidence, independent audit or owner acceptance. Next: promote WIN-05 from the approved backlog.
 
 <!-- WINDOWS:END -->
 
