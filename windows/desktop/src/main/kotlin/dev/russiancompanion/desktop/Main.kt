@@ -187,7 +187,7 @@ internal fun Pilot(prompts: List<Prompt>) {
                                     lesson = Lesson(Round.start(prompts)).open(Page.PRACTICE)
                                 }
                             } else {
-                                Exercise(lesson, small, focus, { lesson = lesson.edit(it) }, { lesson = lesson.submit() })
+                                Exercise(lesson, prompts, small, focus, { lesson = lesson.edit(it) }, { lesson = lesson.submit() })
                             }
                         }
                     }
@@ -289,7 +289,10 @@ private fun Guided(guide: Comparison, lesson: Lesson, small: Boolean, focus: Foc
 }
 
 @Composable
-private fun Exercise(lesson: Lesson, small: Boolean, focus: FocusRequester, edit: (String) -> Unit, submit: () -> Unit) {
+private fun Exercise(
+    lesson: Lesson, prompts: List<Prompt>, small: Boolean, focus: FocusRequester,
+    edit: (String) -> Unit, submit: () -> Unit,
+) {
     val card = checkNotNull(lesson.round.current)
     val checked = lesson.checked
     val result = lesson.result
@@ -323,8 +326,7 @@ private fun Exercise(lesson: Lesson, small: Boolean, focus: FocusRequester, edit
     )
     val message = when (result) {
         Check.LAYOUT -> "Switch to the Russian keyboard with Windows + Space and try again. No attempt counted."
-        Check.FORM -> "Compare the adjective ending with the model.    ${card.phrase}"
-        Check.STRESS -> "The spelling is right. Check the stressed vowel.    ${card.phrase}"
+        Check.FORM, Check.STRESS -> checkNotNull(card.correction(draft, prompts))
         Check.RIGHT -> "Correct.    ${card.phrase}"
         else -> "Windows + Space switches installed keyboard layouts."
     }
@@ -417,8 +419,11 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         step = 4
         press(Key.F3, AwtKey.VK_F3)
         check(visible("Complete the phrase") && !visible("HELP USED"))
-        val labels = nodes().map(::label)
-        val card = prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
+        fun currentCard(): Prompt {
+            val labels = nodes().map(::label)
+            return prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
+        }
+        val card = currentCard()
         type("x" + card.answer)
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("No attempt counted"))
@@ -433,6 +438,15 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(visible("Correct.") && visible("Continue"))
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("1 of 12 attempted") && visible("Used help    1") && !visible("HELP USED"))
+        step = 7
+        val next = currentCard()
+        val wrong = prompts.first { it.pattern == next.pattern && it != next }
+        type(wrong.answer)
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("${wrong.answer} is ${wrong.category.lowercase()}") &&
+            visible("use -${next.ending}") && visible(next.phrase) && visible("Continue"))
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("2 of 12 attempted") && visible("First try right    1"))
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess((if (width == 750) 10 else 20) + step)

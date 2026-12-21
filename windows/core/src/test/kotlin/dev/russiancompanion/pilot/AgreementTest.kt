@@ -146,4 +146,56 @@ class AgreementTest {
         assertEquals(0, next.round.firstRight)
         assertEquals(12, next.round.remaining)
     }
+
+    @Test fun correctionsContrastOnlyKnownFormsInTheSameRow() {
+        var comparisons = 0
+        for (target in cards) {
+            for (other in cards) {
+                val feedback = target.correction(other.answer, cards)
+                when {
+                    other == target -> assertEquals(null, feedback)
+                    other.pattern != target.pattern -> assertTrue(feedback!!.startsWith("Check the spelling"))
+                    else -> {
+                        comparisons++
+                        val expected = "${other.answer} is ${other.category.lowercase()}.  " +
+                            "${target.noun} is ${target.category.lowercase()}, so use -${target.ending}.  ${target.phrase}"
+                        assertEquals(expected, feedback)
+                        assertEquals(expected, target.correction(" " + other.answer.uppercase().replace("\u0301", "") + " ", cards))
+                    }
+                }
+            }
+        }
+        assertEquals(36, comparisons)
+    }
+
+    @Test fun stressAndKeyboardSlipsAreSeparateFromAnUnknownForm() {
+        val target = cards[1]
+        assertEquals(null, target.correction(" ", cards))
+        assertEquals(null, target.correction("нoвая", cards))
+        assertEquals(null, target.correction("новая", cards))
+        assertTrue(target.correction("нова́я", cards)!!.contains("stress"))
+        val unknown = target.correction(target.answer.repeat(2), cards)!!
+        assertTrue(unknown.startsWith("Check the spelling"))
+        assertTrue(unknown.endsWith(target.phrase))
+    }
+
+    @Test fun correctionStillExplainsTheRequeuedItemWithoutChangingFirstTryCredit() {
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        val card = lesson.round.current!!
+        val wrong = cards.first { it != card && it.pattern == card.pattern }
+        fun miss(): String {
+            lesson = lesson.edit(wrong.answer).submit()
+            assertEquals(Check.FORM, lesson.result)
+            return lesson.round.current!!.correction(lesson.draft, cards)!!
+        }
+        val first = miss()
+        lesson = lesson.submit()
+        repeat(11) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        assertTrue(lesson.round.reviewing)
+        assertEquals(first, miss())
+        val end = lesson.submit().edit(card.answer).submit().submit().round
+        assertEquals(11, end.firstRight)
+        assertEquals(1, end.repairs)
+        assertEquals(0, end.remaining)
+    }
 }
