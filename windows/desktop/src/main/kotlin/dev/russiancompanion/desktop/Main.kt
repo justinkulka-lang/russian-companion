@@ -16,9 +16,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.input.key.*
@@ -31,23 +36,40 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import dev.russiancompanion.pilot.Agreement
 import dev.russiancompanion.pilot.Check
+import dev.russiancompanion.pilot.Comparison
+import dev.russiancompanion.pilot.Lesson
+import dev.russiancompanion.pilot.Page
 import dev.russiancompanion.pilot.Prompt
 import dev.russiancompanion.pilot.Round
+import java.awt.Canvas
 import java.awt.Dimension
+import java.awt.event.KeyEvent as AwtKey
+import kotlin.system.exitProcess
 
 private val ink = Color(0xFF162B40)
 private val paper = Color(0xFFF6F6F2)
 private val teal = Color(0xFF08695D)
 private val muted = Color(0xFF546477)
+private val mint = Color(0xFF8BE1CB)
+private val pale = Color(0xFFCFDBE5)
 private val rust = Color(0xFFA04022)
 
 fun main(args: Array<String>) {
-    val prompts = Agreement.load()
     if (args.contentEquals(arrayOf("--check"))) {
-        check(prompts.size == 12 && prompts.all { it.check(it.answer) == Check.RIGHT })
-        println("Packaged Unit 7 check passed.")
-        return
+        System.setProperty("java.awt.headless", "true")
+        try {
+            val prompts = Agreement.load()
+            check(prompts.size == 12 && prompts.all { it.check(it.answer) == Check.RIGHT })
+            checkWindow(prompts, 750, 490)
+            checkWindow(prompts, 1440, 900)
+            println("Packaged Unit 7 and keyboard checks passed.")
+        } catch (failure: Throwable) {
+            failure.printStackTrace()
+            exitProcess(1)
+        }
+        exitProcess(0)
     }
+    val prompts = Agreement.load()
     application {
         Window(
             onCloseRequest = ::exitApplication,
@@ -62,104 +84,254 @@ fun main(args: Array<String>) {
 
 @Composable
 internal fun Pilot(prompts: List<Prompt>) {
-    var round by remember { mutableStateOf(Round.start(prompts)) }
-    Row(Modifier.fillMaxSize().background(paper)) {
-        Column(Modifier.width(230.dp).fillMaxHeight().background(ink).verticalScroll(rememberScrollState()).padding(24.dp)) {
-            Text("Russian\nCompanion", color = Color.White, fontFamily = FontFamily.Serif, fontSize = 29.sp, lineHeight = 32.sp)
-            Spacer(Modifier.height(44.dp))
-            Text("UNIT 07", color = Color(0xFF8BE1CB), fontSize = 13.sp, letterSpacing = 1.5.sp)
-            Spacer(Modifier.height(10.dp))
-            Text("Adjective agreement", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-            Spacer(Modifier.height(24.dp))
-            Box(Modifier.fillMaxWidth().height(5.dp).background(Color(0xFF39536A))) {
-                Box(Modifier.fillMaxWidth(round.attempted.toFloat() / round.total).height(5.dp).background(Color(0xFF8BE1CB)))
-            }
-            Spacer(Modifier.height(10.dp))
-            Text("${round.attempted} of ${round.total} attempted", color = Color.White)
-            Spacer(Modifier.height(24.dp))
-            Text("Right on first try", color = Color(0xFFBDCDDA))
-            Text("${round.firstRight} / ${round.attempted}", color = Color.White, fontSize = 24.sp)
-            if (round.reviewing) {
-                Spacer(Modifier.height(16.dp))
-                Text("Corrected in review", color = Color(0xFFBDCDDA))
-                Text(round.repairs.toString(), color = Color.White, fontSize = 24.sp)
-            }
-            Spacer(Modifier.height(42.dp))
-            Text("Offline pilot\nScores last until you close this window or start over.", color = Color(0xFFBDCDDA), fontSize = 14.sp)
+    var lesson by remember(prompts) { mutableStateOf(Lesson(Round.start(prompts))) }
+    val comparison = remember(prompts) { Comparison(prompts) }
+    val round = lesson.round
+    val page = lesson.page
+    val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
+    fun open(next: Page) { lesson = lesson.open(next) }
+    fun choose(index: Int) { lesson = lesson.choose(comparison, index) }
+
+    BoxWithConstraints(Modifier.fillMaxSize().background(paper).onPreviewKeyEvent { event ->
+        if (event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
+        val down = event.type == KeyEventType.KeyDown
+        when {
+            event.key == Key.F1 -> if (down) open(Page.LEARN)
+            event.key == Key.F2 -> if (down) open(Page.COMPARE)
+            event.key == Key.F3 -> if (down) open(Page.PRACTICE)
+            event.key == Key.Escape && page != Page.PRACTICE ->
+                if (down) open(if (lesson.started) Page.PRACTICE else Page.LEARN)
+            page == Page.COMPARE && event.key in choiceKeys -> if (down) choose(choiceKeys.indexOf(event.key))
+            else -> return@onPreviewKeyEvent false
         }
-        Box(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(36.dp), contentAlignment = Alignment.Center) {
-            val card = round.current
-            if (card == null) {
-                Column(Modifier.widthIn(max = 550.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Text("Round complete", fontFamily = FontFamily.Serif, fontSize = 34.sp, color = ink)
-                    Text("${round.firstRight} of ${round.total} correct on the first try. " +
-                        if (round.repairs == 0) "No repeats needed." else "You corrected ${round.repairs} in review.", color = muted)
-                    Action("Shuffle and try again") { round = Round.start(prompts) }
+        true
+    }) {
+        val small = maxWidth < 960.dp || maxHeight < 620.dp
+        Row(Modifier.fillMaxSize()) {
+            Column(Modifier.width(if (small) 170.dp else 228.dp).fillMaxHeight().background(ink)
+                .verticalScroll(rememberScrollState()).padding(if (small) 14.dp else 24.dp)) {
+                Text("Russian\nCompanion", color = Color.White, fontFamily = FontFamily.Serif,
+                    fontSize = if (small) 23.sp else 29.sp)
+                Spacer(Modifier.height(if (small) 18.dp else 34.dp))
+                Text("UNIT 07", color = mint, fontSize = 13.sp, letterSpacing = 1.5.sp)
+                Text("Adjective agreement", color = Color.White, fontWeight = FontWeight.Bold,
+                    fontSize = if (small) 14.sp else 17.sp)
+                Spacer(Modifier.height(14.dp))
+                val practice = when {
+                    round.current == null -> "Results"
+                    lesson.started -> "Resume"
+                    else -> "Practice"
                 }
-            } else {
-                Exercise(card, round.reviewing) { answer -> round = round.advance(answer) }
+                listOf(Page.LEARN to "Learn", Page.COMPARE to "Compare", Page.PRACTICE to practice)
+                    .forEachIndexed { index, (target, title) ->
+                        val active = target == page
+                        Row(Modifier.fillMaxWidth().background(if (active) Color(0xFF2D4960) else ink,
+                            RoundedCornerShape(6.dp)).semantics { selected = active }
+                            .button { open(target) }.padding(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("F${index + 1}", color = mint, fontSize = 14.sp)
+                            Spacer(Modifier.width(12.dp))
+                            Text(title, color = Color.White, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                Spacer(Modifier.height(if (small) 16.dp else 32.dp))
+                Box(Modifier.fillMaxWidth().height(4.dp).background(Color(0xFF39536A))) {
+                    Box(Modifier.fillMaxWidth(round.attempted.toFloat() / round.total).height(4.dp).background(mint))
+                }
+                Spacer(Modifier.height(10.dp))
+                Text("${round.attempted} of ${round.total} attempted", color = Color.White, fontSize = 14.sp)
+                Text("First try right    ${round.firstRight}", color = pale, fontSize = 14.sp)
+                Text("Used help    ${round.helped}", color = pale, fontSize = 14.sp)
+                if (round.reviewing) Text("Corrected    ${round.repairs}", color = mint, fontSize = 14.sp)
+                Spacer(Modifier.height(20.dp))
+                Text("Offline  ·  Scores clear on restart or close.", color = pale, fontSize = 13.sp)
+            }
+            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                key(page) {
+                    val focus = remember { FocusRequester() }
+                    LaunchedEffect(round.current, lesson.checked, lesson.choice == comparison.target) { focus.requestFocus() }
+                    val practiceLabel = when {
+                        round.current == null -> "See results"
+                        lesson.started -> "Resume practice"
+                        else -> "Start practice"
+                    }
+                    val padding = if (small) 16.dp else 32.dp
+                    Column(Modifier.widthIn(max = if (page == Page.LEARN) 980.dp else 740.dp)
+                        .fillMaxWidth().verticalScroll(rememberScrollState()).padding(padding),
+                        verticalArrangement = Arrangement.spacedBy(if (small) 10.dp else 18.dp)) {
+                        when (page) {
+                            Page.LEARN -> {
+                                Explanation(prompts, small)
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Action("Compare two forms", Modifier.focusRequester(focus)) { open(Page.COMPARE) }
+                                    Action(practiceLabel, secondary = true) { open(Page.PRACTICE) }
+                                }
+                            }
+                            Page.COMPARE -> {
+                                Guided(comparison, lesson, small, focus, ::choose)
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    val solved = lesson.choice == comparison.target
+                                    Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
+                                        open(Page.PRACTICE)
+                                    }
+                                    Action("Back to rule", secondary = true) { open(Page.LEARN) }
+                                }
+                            }
+                            Page.PRACTICE -> if (round.current == null) {
+                                Title("Round complete", small)
+                                Text("${round.firstRight} of ${round.total} correct on the first try.")
+                                Text("Without help    ${round.firstRight - round.helpedRight} of ${round.total - round.helped}" +
+                                    "      ·      With help    ${round.helpedRight} of ${round.helped}", color = teal)
+                                Text(if (round.repairs == 0) "No repeats needed."
+                                    else "You corrected ${round.repairs} in review.", color = muted)
+                                Action("Shuffle and try again", Modifier.focusRequester(focus)) {
+                                    lesson = Lesson(Round.start(prompts)).open(Page.PRACTICE)
+                                }
+                            } else {
+                                Exercise(lesson, small, focus, { lesson = lesson.edit(it) }, { lesson = lesson.submit() })
+                            }
+                        }
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun Exercise(card: Prompt, reviewing: Boolean, onNext: (String) -> Unit) {
-    var draft by remember(card) { mutableStateOf("") }
-    var result by remember(card) { mutableStateOf<Check?>(null) }
-    val focus = remember { FocusRequester() }
-    val checked = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
-    LaunchedEffect(card, checked) { focus.requestFocus() }
+private fun Title(value: String, small: Boolean) {
+    Text(value, color = ink, fontSize = if (small) 27.sp else 36.sp, fontFamily = FontFamily.Serif)
+}
 
-    fun submit() {
-        if (checked) {
-            onNext(draft)
-            draft = ""
-            result = null
-        } else if (draft.isNotBlank()) {
-            result = card.check(draft)
-        }
-    }
+@Composable
+private fun Form(card: Prompt, small: Boolean) {
+    val ending = card.ending
+    BasicText(buildAnnotatedString {
+        append(card.answer.dropLast(ending.length))
+        withStyle(SpanStyle(color = teal, fontWeight = FontWeight.Bold)) { append(ending) }
+    }, style = TextStyle(color = ink, fontFamily = FontFamily.Serif, fontSize = if (small) 19.sp else 24.sp))
+}
 
-    Column(Modifier.widthIn(max = 600.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(if (reviewing) "REVIEW   /   TRY AGAIN" else "PRACTICE   /   NOMINATIVE", color = teal,
-            letterSpacing = 1.2.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-        Text("Complete the phrase", color = ink, fontSize = 34.sp, fontFamily = FontFamily.Serif)
-        Text("Type only the adjective. Match the noun’s gender and number. Stress marks are optional.", color = muted)
-        Box(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp))) {
-            Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Dictionary form     ${card.dictionaryForm}", color = muted, fontSize = 18.sp)
-                Text("_____  ${card.noun}", fontSize = 35.sp, color = ink, fontFamily = FontFamily.Serif)
-                Text("${card.category}  ·  ${card.pattern}", color = teal)
+@Composable
+private fun Explanation(prompts: List<Prompt>, small: Boolean) {
+    Title("Match the ending to the noun", small)
+    Text("An adjective describes a noun. In the nominative, use the noun’s gender for one thing. " +
+        "For more than one, use the plural column for every gender.", color = muted)
+    val rows = prompts.chunked(4)
+    val labelSize = if (small) 13.sp else 15.sp
+    Column(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp))
+        .padding(if (small) 9.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (small) 6.dp else 12.dp)) {
+        Row {
+            for (label in listOf("Pattern") + rows.first().map { it.category }) {
+                Box(Modifier.weight(1f)) { Text(label, color = muted, fontSize = labelSize, fontWeight = FontWeight.Bold) }
             }
         }
-        Text("Your adjective", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-        BasicTextField(
-            value = draft, onValueChange = { if (!checked) { draft = it; result = null } },
-            singleLine = true, readOnly = checked, cursorBrush = SolidColor(teal),
-            textStyle = TextStyle(color = ink, fontSize = 22.sp),
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Your adjective" }
-                .background(Color.White, RoundedCornerShape(8.dp))
-                .border(1.dp, teal, RoundedCornerShape(8.dp)).padding(14.dp)
-                .focusRequester(focus).onPreviewKeyEvent { event ->
-                if (event.key == Key.Enter || event.key == Key.NumPadEnter) {
-                    if (event.type == KeyEventType.KeyUp) submit()
-                    true
-                } else false
-            },
-        )
-        val message = when (result) {
-            Check.LAYOUT -> "Switch to the Russian keyboard with Windows + Space and try again. No attempt counted."
-            Check.FORM -> "Compare the adjective ending with the model.    ${card.phrase}"
-            Check.STRESS -> "The spelling is right. Check the stressed vowel.    ${card.phrase}"
-            Check.RIGHT -> "Correct.    ${card.phrase}"
-            else -> "Windows + Space switches installed keyboard layouts."
+        for (row in rows) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFDFE7E5)))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    Text(row.first().pattern.substringBefore(" (").replaceFirstChar { it.uppercase() },
+                        fontSize = labelSize, fontWeight = FontWeight.Bold)
+                }
+                for (card in row) {
+                    Column(Modifier.weight(1f)) {
+                        Form(card, small)
+                        Text(card.noun, color = muted, fontSize = if (small) 15.sp else 17.sp)
+                    }
+                }
+            }
         }
-        Text(message, color = when (result) { null -> muted; Check.RIGHT -> teal; else -> rust }, fontSize = 16.sp)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Action(if (checked) "Continue" else "Check answer", enabled = draft.isNotBlank(), onClick = ::submit)
-            Text("Enter", color = muted)
+    }
+    Text("Read across one row. Most adjectives follow the hard pattern. The stressed row puts the accent " +
+        "on the ending and otherwise follows the hard pattern. Soft adjectives use different endings. " +
+        "The bold letters in green are the endings.", color = muted, fontSize = if (small) 14.sp else 16.sp)
+}
+
+@Composable
+private fun Guided(guide: Comparison, lesson: Lesson, small: Boolean, focus: FocusRequester, choose: (Int) -> Unit) {
+    val from = guide.model
+    val to = guide.target
+    Text("GUIDED COMPARISON   /   UNSCORED", color = teal, letterSpacing = 1.sp, fontSize = 13.sp)
+    Title("One house, one book", small)
+    Text("Keep the adjective “new”. Change the noun from a house to a book. Which form belongs in the blank?",
+        color = muted)
+    Row(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp)).padding(16.dp)) {
+        listOf(from, to).forEach { card ->
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text("${card.category} singular", color = muted, fontSize = 14.sp)
+                Text(if (card == from) card.phrase else "_____  ${card.noun}", fontFamily = FontFamily.Serif,
+                    fontSize = if (small) 24.sp else 30.sp)
+            }
         }
+    }
+    val selected = lesson.choice
+    val solved = selected == to
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        guide.choices.forEachIndexed { index, card ->
+            val modifier = if (index == 0 && !solved) Modifier.focusRequester(focus) else Modifier
+            Column(modifier.weight(1f).background(if (selected == card) Color(0xFFD9EBE6) else Color.White,
+                RoundedCornerShape(8.dp)).semantics { this.selected = selected == card }
+                .button(enabled = !solved) { choose(index) }.padding(10.dp)) {
+                Text("${index + 1}", color = muted, fontSize = 13.sp)
+                Form(card, small)
+            }
+        }
+    }
+    val hint = when {
+        selected == null -> "Press 1–4 or choose a form. Stay in the hard row and look for the feminine column."
+        solved -> "Correct. ${to.phrase} means “a new book”. The noun is feminine, so the ending changes " +
+            "from -${from.ending} to -${to.ending}. The meaning of the adjective stays the same."
+        else -> "${selected.answer} is ${selected.category.lowercase()}. ${to.noun} is feminine singular. " +
+            "Try the feminine form in the same row."
+    }
+    Text(hint, color = if (selected == null) muted else if (solved) teal else rust)
+    Text("Guided tries    ${lesson.guidedTries}     ·     Separate from the 12 practice questions", color = muted,
+        fontSize = 14.sp)
+}
+
+@Composable
+private fun Exercise(lesson: Lesson, small: Boolean, focus: FocusRequester, edit: (String) -> Unit, submit: () -> Unit) {
+    val card = checkNotNull(lesson.round.current)
+    val checked = lesson.checked
+    val result = lesson.result
+    val draft = lesson.draft
+    val stage = if (lesson.round.reviewing) "REVIEW   /   TRY AGAIN" else "PRACTICE   /   NOMINATIVE"
+    Text(if (lesson.withHelp) "$stage   ·   HELP USED" else stage, color = teal,
+        letterSpacing = 1.2.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+    Title("Complete the phrase", small)
+    Text("Type only the adjective. Match the noun’s gender and number. Stress marks are optional.", color = muted)
+    Box(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp))) {
+        Column(Modifier.padding(if (small) 12.dp else 22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Dictionary form     ${card.dictionaryForm}", color = muted, fontSize = 18.sp)
+            Text("_____  ${card.noun}", fontSize = if (small) 28.sp else 35.sp, color = ink, fontFamily = FontFamily.Serif)
+            Text("${card.category}  ·  ${card.pattern}", color = teal)
+        }
+    }
+    Text("Your adjective", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    BasicTextField(
+        value = draft, onValueChange = edit,
+        singleLine = true, readOnly = checked, cursorBrush = SolidColor(teal),
+        textStyle = TextStyle(color = ink, fontSize = 22.sp),
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Your adjective" }
+            .background(Color.White, RoundedCornerShape(8.dp))
+            .border(1.dp, teal, RoundedCornerShape(8.dp)).padding(if (small) 9.dp else 14.dp)
+            .focusRequester(focus).onPreviewKeyEvent { event ->
+            if (event.key == Key.Enter || event.key == Key.NumPadEnter) {
+                if (event.type == KeyEventType.KeyUp) submit()
+                true
+            } else false
+        },
+    )
+    val message = when (result) {
+        Check.LAYOUT -> "Switch to the Russian keyboard with Windows + Space and try again. No attempt counted."
+        Check.FORM -> "Compare the adjective ending with the model.    ${card.phrase}"
+        Check.STRESS -> "The spelling is right. Check the stressed vowel.    ${card.phrase}"
+        Check.RIGHT -> "Correct.    ${card.phrase}"
+        else -> "Windows + Space switches installed keyboard layouts."
+    }
+    Text(message, color = when (result) { null -> muted; Check.RIGHT -> teal; else -> rust }, fontSize = 16.sp)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Action(if (checked) "Continue" else "Check answer", enabled = draft.isNotBlank(), onClick = submit)
+        Text("Enter", color = muted)
     }
 }
 
@@ -178,10 +350,93 @@ private fun Text(
 }
 
 @Composable
-private fun Action(label: String, enabled: Boolean = true, onClick: () -> Unit) {
-    Box(Modifier.background(if (enabled) teal else muted, RoundedCornerShape(8.dp))
+private fun Modifier.button(enabled: Boolean = true, onClick: () -> Unit): Modifier {
+    var focused by remember { mutableStateOf(false) }
+    return onFocusChanged { focused = it.isFocused }
+        .border(2.dp, if (focused) Color(0xFFDC8829) else Color.Transparent, RoundedCornerShape(7.dp))
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-        .padding(horizontal = 24.dp, vertical = 14.dp)) {
-        Text(label, color = Color.White, fontWeight = FontWeight.Bold)
+}
+
+@Composable
+private fun Action(
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    secondary: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val fill = if (secondary) Color(0xFFD9EBE6) else if (enabled) teal else muted
+    Box(modifier.background(fill, RoundedCornerShape(8.dp)).button(enabled, onClick)
+        .padding(horizontal = 18.dp, vertical = 12.dp)) {
+        Text(label, color = if (secondary) teal else Color.White, fontWeight = FontWeight.Bold)
+    }
+}
+
+// Exercise the actual packaged Compose UI without opening a study window. The Windows
+// launcher hides stderr, so the exit code also identifies the size and failing step.
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun visible(text: String) = nodes().any { node ->
+        val bounds = node.boundsInRoot
+        text in label(node) && bounds.width > 0 && bounds.height > 0 &&
+            bounds.left >= 0 && bounds.right <= width && bounds.top >= 0 && bounds.bottom <= height
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    var step = 1
+    try {
+        render()
+        check(prompts.all { visible(it.answer) && visible(it.noun) && visible(it.category) })
+        check(listOf("Hard", "Stressed ending", "Soft").all(::visible))
+        step = 2
+        press(Key.F2, AwtKey.VK_F2)
+        check(visible("GUIDED COMPARISON"))
+        press(Key.One, AwtKey.VK_1, '1')
+        check(visible("Try the feminine"))
+        step = 3
+        press(Key.Two, AwtKey.VK_2, '2')
+        check(visible("Correct.") && visible("0 of 12 attempted"))
+        step = 4
+        press(Key.F3, AwtKey.VK_F3)
+        check(visible("Complete the phrase") && !visible("HELP USED"))
+        val labels = nodes().map(::label)
+        val card = prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
+        type("x" + card.answer)
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("No attempt counted"))
+        step = 5
+        type(card.answer)
+        press(Key.F1, AwtKey.VK_F1)
+        check(visible("Match the ending"))
+        press(Key.Escape, AwtKey.VK_ESCAPE)
+        check(visible("HELP USED") && field().config[SemanticsProperties.EditableText].text == card.answer)
+        step = 6
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("Correct.") && visible("Continue"))
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("1 of 12 attempted") && visible("Used help    1") && !visible("HELP USED"))
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess((if (width == 750) 10 else 20) + step)
+    } finally {
+        scene.close()
     }
 }

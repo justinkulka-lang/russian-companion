@@ -13,6 +13,9 @@ data class Prompt(
 ) {
     val phrase get() = "$answer $noun"
 
+    // Only the three nominative rows in this table. The accent is a combining mark.
+    val ending: String get() = answer.substring(answer.indices.filter { answer[it].isLetter() }.takeLast(2).first())
+
     fun check(input: String): Check {
         val value = Normalizer.normalize(input.trim().lowercase(), Normalizer.Form.NFC)
         val expected = Normalizer.normalize(answer.lowercase(), Normalizer.Form.NFC)
@@ -66,7 +69,7 @@ object Agreement {
     }
 }
 
-/** The first pass measures independent answers. Repairs cannot change that score. */
+/** Keep first tries, including their assisted subset, separate from repairs. */
 @ConsistentCopyVisibility
 data class Round private constructor(
     private val queue: List<Prompt>,
@@ -74,12 +77,14 @@ data class Round private constructor(
     val attempted: Int = 0,
     val firstRight: Int = 0,
     val repairs: Int = 0,
+    val helped: Int = 0,
+    val helpedRight: Int = 0,
 ) {
     val current get() = queue.firstOrNull()
     val remaining get() = queue.size
     val reviewing get() = attempted == total
 
-    fun advance(input: String): Round {
+    fun advance(input: String, withHelp: Boolean = false): Round {
         val prompt = current ?: return this
         val verdict = prompt.check(input)
         if (verdict == Check.EMPTY || verdict == Check.LAYOUT) return this
@@ -88,6 +93,8 @@ data class Round private constructor(
             queue = queue.drop(1) + if (correct) emptyList() else listOf(prompt),
             attempted = if (reviewing) attempted else attempted + 1,
             firstRight = if (!reviewing && correct) firstRight + 1 else firstRight,
+            helped = if (!reviewing && withHelp) helped + 1 else helped,
+            helpedRight = if (!reviewing && withHelp && correct) helpedRight + 1 else helpedRight,
             repairs = if (reviewing && correct) repairs + 1 else repairs,
         )
     }
@@ -97,5 +104,51 @@ data class Round private constructor(
             require(prompts.isNotEmpty())
             return Round(prompts.shuffled(random), prompts.size)
         }
+    }
+}
+
+
+enum class Page { LEARN, COMPARE, PRACTICE }
+
+/** A single, unscored change of noun within the first row of the packaged table. */
+class Comparison(prompts: List<Prompt>) {
+    val choices = prompts.filter { it.pattern == prompts.first().pattern }
+    val model = choices.first()
+    val target = choices.single { it.category == "Feminine" }
+}
+
+/** Keep the active response intact across page changes, even after checking it. */
+data class Lesson(
+    val round: Round,
+    val page: Page = Page.LEARN,
+    val started: Boolean = false,
+    val choice: Prompt? = null,
+    val guidedTries: Int = 0,
+    val draft: String = "",
+    val result: Check? = null,
+    val withHelp: Boolean = false,
+) {
+    val checked get() = result == Check.RIGHT || result == Check.FORM || result == Check.STRESS
+
+    fun open(next: Page): Lesson = copy(
+        page = next,
+        started = started || next == Page.PRACTICE,
+        withHelp = withHelp || (page == Page.PRACTICE && next != page && round.current != null && !checked),
+    )
+
+    fun choose(comparison: Comparison, index: Int): Lesson {
+        if (page != Page.COMPARE || choice == comparison.target) return this
+        val selected = comparison.choices.getOrNull(index) ?: return this
+        return copy(choice = selected, guidedTries = guidedTries + 1)
+    }
+
+    fun edit(value: String): Lesson =
+        if (page != Page.PRACTICE || checked || round.current == null) this else copy(draft = value, result = null)
+
+    fun submit(): Lesson {
+        if (page != Page.PRACTICE || draft.isBlank()) return this
+        val card = round.current ?: return this
+        if (!checked) return copy(result = card.check(draft))
+        return copy(round = round.advance(draft, withHelp), draft = "", result = null, withHelp = false)
     }
 }

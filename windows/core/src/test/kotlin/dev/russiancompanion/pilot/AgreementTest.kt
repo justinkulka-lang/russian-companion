@@ -64,4 +64,86 @@ class AgreementTest {
         assertEquals(12, round.firstRight)
         assertEquals(0, round.repairs)
     }
+
+    @Test fun markedEndingsKeepThePackagedStressOnTheRightLetter() {
+        assertEquals(listOf("ый", "ая", "ое", "ые", "о́й", "а́я", "о́е", "ы́е", "ий", "яя", "ее", "ие"),
+            cards.map { it.ending })
+        assertEquals(listOf("Masculine", "Feminine", "Neuter", "Plural"),
+            Comparison(cards).choices.map { it.category })
+    }
+
+    @Test fun comparisonIsUnscoredAndLocksOnceSolved() {
+        val guide = Comparison(cards)
+        assertEquals(cards[0], guide.model)
+        assertEquals(cards[1], guide.target)
+        val original = Round.start(cards)
+        val intro = Lesson(original)
+        assertSame(intro, intro.choose(guide, 1))
+        val wrong = intro.open(Page.COMPARE).choose(guide, 0)
+        assertEquals(guide.model, wrong.choice)
+        assertSame(wrong, wrong.submit())
+        val solved = wrong.open(Page.LEARN).open(Page.COMPARE).choose(guide, 1)
+        assertEquals(guide.target, solved.choice)
+        assertSame(solved, solved.choose(guide, 2))
+        assertEquals(2, solved.guidedTries)
+        val practice = solved.open(Page.PRACTICE)
+        assertSame(original, practice.round)
+        assertEquals(false, practice.withHelp)
+    }
+
+    @Test fun returningToPracticePreservesTheDraftAndCountsHelpOnce() {
+        val round = Round.start(cards)
+        val direct = Lesson(round).open(Page.PRACTICE).open(Page.PRACTICE)
+        assertSame(direct, direct.submit())
+        assertEquals(false, direct.withHelp)
+        val answer = round.current!!.answer
+        val draft = direct.edit(answer.take(2))
+        val back = draft.open(Page.LEARN).open(Page.COMPARE).choose(Comparison(cards), 0)
+            .open(Page.PRACTICE).open(Page.LEARN).open(Page.PRACTICE)
+        assertSame(round, back.round)
+        assertEquals(draft.draft, back.draft)
+        assertTrue(back.withHelp)
+        val slip = back.edit("x" + answer).submit().submit()
+        assertEquals(Check.LAYOUT, slip.result)
+        assertSame(round, slip.round)
+        val checked = slip.edit(answer.replace("\u0301", "")).submit()
+        assertTrue(checked.checked)
+        assertSame(checked, checked.edit(""))
+        val next = checked.submit()
+        assertEquals(1, next.round.attempted)
+        assertEquals(1, next.round.firstRight)
+        assertEquals(1, next.round.helped)
+        assertEquals(1, next.round.helpedRight)
+        assertEquals(false, next.withHelp)
+        assertEquals("", next.draft)
+    }
+
+    @Test fun helpAfterFeedbackCannotChangeAResultAndAssistedRetriesStaySeparate() {
+        val round = Round.start(cards)
+        val missed = round.current!!
+        val checked = Lesson(round).open(Page.PRACTICE).edit(missed.answer + missed.answer).submit()
+        val back = checked.open(Page.COMPARE).open(Page.PRACTICE)
+        assertEquals(checked, back)
+        assertEquals(Check.FORM, back.result)
+        var lesson = back.submit()
+        repeat(11) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit() }
+        assertEquals(missed, lesson.round.current)
+        lesson = lesson.open(Page.LEARN).open(Page.PRACTICE).edit(missed.answer).submit().submit()
+        assertEquals(0, lesson.round.helped)
+        assertEquals(11, lesson.round.firstRight)
+        assertEquals(1, lesson.round.repairs)
+        assertEquals(0, lesson.round.remaining)
+        assertSame(lesson, lesson.submit())
+    }
+
+    @Test fun evenAnIncorrectAssistedAnswerUsesOneFirstTry() {
+        val first = Lesson(Round.start(cards)).open(Page.PRACTICE)
+        val wrong = first.round.current!!.answer.repeat(2)
+        val next = first.open(Page.LEARN).open(Page.PRACTICE).edit(wrong).submit().submit()
+        assertEquals(1, next.round.helped)
+        assertEquals(0, next.round.helpedRight)
+        assertEquals(1, next.round.attempted)
+        assertEquals(0, next.round.firstRight)
+        assertEquals(12, next.round.remaining)
+    }
 }
