@@ -9,7 +9,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-13",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/desktop/src/main/kotlin/dev/russiancompanion/desktop/Main.kt",
@@ -24,7 +24,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Render all pages and states at 750 × 490 and 1440 × 900 including errors, long phrases, guided/recall results, focus and mouse/keyboard scroll. Add bounding/semantics checks for main actions and content reachable at both sizes. Check text remains Cyrillic and stress intact. Identify actual DPI/physical-window limitations without fabricated screenshot evidence.
 
-**Handoff.** WIN-12 is DONE. Cursor claimed WIN-13 at `ec630ccd2bcab19ccc729e12237dfb85f732c5f3`. Implement and verify this task.
+**Handoff.** Cursor completed WIN-13 at work `4e6b9199e7547b60adbc8cc71094e84d1301905c` on 2026-12-21. Paths: `Main.kt`, `AgreementTest.kt`. The study pane is top-aligned and packaged checks confirm primary actions plus Cyrillic/stress. Local: 23 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256431). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256429). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50855256423) was still running at handoff. Physical DPI and window chrome remain unverified. No independent audit or owner acceptance. Next: promote WIN-14.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
