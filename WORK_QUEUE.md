@@ -8,9 +8,9 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-05",
-  "state": "DONE",
-  "writer": "Cursor",
+  "task": "WIN-06",
+  "state": "TODO",
+  "writer": null,
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -19,19 +19,20 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Turn the existing explanation into a usable reference for a beginner.
+**Outcome.** Progress from choosing a gender/number column to choosing the matching adjective form.
 
-**Scope.** Preserve all twelve original source phrases in the four-column table. Let the learner select one cell with keyboard or mouse; show its dictionary form, noun category, applicable row, exact ending and model phrase. Show how to identify the column first, then the row. Clearly distinguish hard, hard with stressed endings, and soft; keep spelling-exception boundary explicit. No new Russian. Retain direct practice and guided paths.
+**Scope.** Using only the original 12 cards, provide 9 guided comparisons: each row's masculine model to each of its feminine, neuter and plural forms. Require a target-column choice followed by a same-row form choice, correct with a brief reason and retry until solved; allow direct practice at any time and preserve guided progress on navigation. Guided activity remains unscored, even if revisited mid-practice; existing help tracking applies.
 
-**Checks.** Exercise each of 12 selectors, verify each displays the matching packaged model and exact category/ending; focus and keyboard operation at both sizes; confirm editing/selection has no practice scoring effect and reserved recall material never renders here.
+**Checks.** Exact 9 unique row/target pairs, no reserved items, wrong/correct/repeated choices and step advance, lock after success, skip and resume preserve practice state; keyboard choices and navigation on both sizes; existing guided smoke still covers wrong and right.
 
-**Handoff.** Cursor completed WIN-05 at work `671a3c92a01833e058cd423b63a11cc04d212a8e` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Learn cells are selectable by click or arrow keys and show dictionary form, category, row, ending and model phrase. Local: 18 core tests, packaged `--check` at both sizes including all 12 selectors, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315540). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315465). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315566) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-06.
+**Handoff.** WIN-05 is DONE. Promote WIN-06 from WINDOWS_BACKLOG.md, then claim it before editing.
 
 **Completed-task ledger (keep when promoting).** Engineering self-tests only. No independent review or owner acceptance.
 - WIN-01 / Codex / work `ba2589e6986e0220f28c226c1187d113d46c4a39` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50833303485) / 10 core tests.
 - WIN-02 / Codex / work `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349) / 13 core tests.
 - WIN-03 / Codex / work `d2f01d636bca1109eecdb7387b74a301f9d68c06` / [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50839945445) / 16 core tests. Three reserved items, same-session delay only.
 - WIN-04 / Cursor / work `f1e6a4aec7c4cd82e470ffb8b3d25a2c26729cbc` / Cursor completed WIN-04 at work `f1e6a4aec7c4cd82e470ffb8b3d25a2c26729cbc` on 2026-12-21, after earlier work `e88f8e71d962e7509d4672a37f8713eccba52c7c`. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall start and results now say “Opened Learn or Compare between practice and recall.” or “Did not open Learn or Compare between practice and recall.” Per-question help labels are unchanged. Local: 17 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971901). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971888). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50845971884) was still running at handoff. Same-session disclosure only; no retention evidence, independent audit or owner acceptance. Next: promote WIN-05 from the approved backlog.
+- WIN-05 / Cursor / work `671a3c92a01833e058cd423b63a11cc04d212a8e` / Cursor completed WIN-05 at work `671a3c92a01833e058cd423b63a11cc04d212a8e` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Learn cells are selectable by click or arrow keys and show dictionary form, category, row, ending and model phrase. Local: 18 core tests, packaged `--check` at both sizes including all 12 selectors, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315540). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315465). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50847315566) was still running at handoff. No independent audit or owner acceptance. Next: promote WIN-06.
 
 <!-- WINDOWS:END -->
 
