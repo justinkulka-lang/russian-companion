@@ -9,8 +9,8 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 ```json
 {
   "task": "WIN-01",
-  "state": "TODO",
-  "writer": null,
+  "state": "IN_PROGRESS",
+  "writer": "Codex",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -25,7 +25,7 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 **Checks.** Demonstrate the four columns and the distinction between hard, stressed and soft patterns. Guided work must leave round counts untouched. Test keyboard navigation, returning to practice, optional stress, mixed alphabets, first-attempt scoring and retry behavior. Check the minimum window size and a larger layout. Run the Windows build and packaged check in the Windows README. Keep failures visible.
 
-**Handoff.** No writer yet. The development baseline is `a6ac5ec55cd050b67b2339d86dfedc036959244e`. [Windows checks passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50680290064) for the existing round only. This task has not started. On a Windows build request, claim WIN-01 before editing. Review-only requests never claim work.
+**Handoff.** Codex claimed WIN-01 on 2026-12-21 at `2d5bc113eba9a0cdc5e45ab858467a8b43d7d480`. The development baseline is `a6ac5ec55cd050b67b2339d86dfedc036959244e`. [Windows checks passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50680290064) for the existing round only. The next step is to implement and test the guided comparison within the three named files.
 
 <!-- WINDOWS:END -->
 
