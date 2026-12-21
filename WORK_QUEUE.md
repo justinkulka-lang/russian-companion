@@ -8,9 +8,9 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 
 ```json
 {
-  "task": "WIN-02",
-  "state": "DONE",
-  "writer": "Codex",
+  "task": "WIN-03",
+  "state": "TODO",
+  "writer": null,
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
     "windows/core/src/test/kotlin/dev/russiancompanion/pilot/AgreementTest.kt",
@@ -19,13 +19,13 @@ The Android Continue protocol, historical log and Android tasks below the end ma
 }
 ```
 
-**Outcome.** Explain a wrong typed adjective in Unit 7 practice and review. Show how to choose the correct nominative ending.
+**Outcome.** Offer a short, separate same-session recall check on different Unit 7 examples five minutes after the completed practice round. Make no claims about lasting retention.
 
-**Scope.** Use only the packaged table. For another form from the same row, contrast the submitted column with the noun’s required column and ending. For other spelling or vocabulary, avoid guessing intent. Show the model phrase. Keep stress feedback distinct, preserve the keyboard warning, scoring, help tracking, review and offline behavior. No new lesson data, settings, Android changes or dependencies.
+**Scope.** Use only the packaged old armchair, interesting book and big window examples with dictionary cues from the lesson. All twelve teaching forms are exposed in practice. Keep these three answers out of teaching and practice. Preserve the practice result, separate assistance and repairs, allow skipping, avoid counting repeats as fresh recall. No persistence, Android, new lesson data, services or dependencies.
 
-**Checks.** Test all 36 same-row mismatches, all 12 models, unknown and other-row inputs, optional and misplaced stress, mixed alphabets, scoring and retry. Exercise wrong-answer feedback and keyboard continuation at 750 × 490 and 1440 × 900 in the packaged check. Run the Windows README build and checks.
+**Checks.** Verify source binding, separation, timer boundary, reset, keyboard flow, scoring, retries and help. Preserve existing checks. Run Windows README build and packaged check at both window sizes.
 
-**Handoff.** Codex completed WIN-02 at `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` on 2026-12-21. The work changed exactly the three paths above (`Agreement.kt`, `AgreementTest.kt`, `Main.kt`). [Windows self-tests passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349) with 13 core tests including 36 wrong-column comparisons, review scoring and stress, the source fingerprint, the desktop build and packaged keyboard checks at both sizes. [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284511). [Android regression tests](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284429) were running at handoff. No independent audit or owner acceptance. On the next “continue”, Codex should assess which existing Unit 7 examples can support delayed recall without exposing their answers during instruction, and scope one bounded task.
+**Handoff.** WIN-02 completed at `8446fbf7d68e8299818523f6f2d0bd4b8e9f1fd9` with [passing Windows checks](https://github.com/justinkulka-lang/russian-companion/actions/runs/50836284349). Claim WIN-03 before editing.
 
 <!-- WINDOWS:END -->
 
