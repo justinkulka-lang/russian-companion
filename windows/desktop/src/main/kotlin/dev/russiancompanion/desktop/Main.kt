@@ -8,7 +8,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -76,6 +76,10 @@ fun main(args: Array<String>) {
             checkKeyboardCoverage(prompts, 750, 490)
             checkKeyboardCoverage(prompts, 1440, 900)
             checkScrollOverflow(prompts, 750, 490, 1.35f)
+            checkSpacing(prompts, 750, 490)
+            checkSpacing(prompts, 1440, 900)
+            checkOverflowFocus(prompts)
+            checkPageScrollReset(prompts)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -105,7 +109,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
     var confirmRestart by remember { mutableStateOf(false) }
     var holdResultsFocus by remember { mutableStateOf(true) }
-    val studyList = rememberLazyListState()
+    val studyList = remember(page, round.current) { LazyListState() }
     fun open(next: Page) {
         confirmRestart = false
         lesson = lesson.open(next, clock())
@@ -201,8 +205,14 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                     LaunchedEffect(page, round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex,
                         columnReady, confirmRestart) {
                         if (!confirmRestart || page != Page.PRACTICE || round.current != null) {
-                            withFrameNanos { }
-                            runCatching { focus.requestFocus() }
+                            var focused = false
+                            repeat(8) {
+                                if (!focused) {
+                                    withFrameNanos { }
+                                    focused = runCatching { focus.requestFocus(); true }.getOrDefault(false)
+                                }
+                            }
+                            if (!focused) keys.requestFocus()
                         }
                     }
                     val practiceLabel = when {
@@ -219,10 +229,28 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 18.dp),
                     ) {
                         item {
-                        Column(Modifier.fillMaxWidth().wrapContentHeight(unbounded = true)) {
+                        Column(
+                            Modifier.fillMaxWidth().wrapContentHeight(unbounded = true),
+                            verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 18.dp),
+                        ) {
                         when (page) {
-                            Page.LEARN -> Explanation(prompts, lesson.selected ?: prompts.first(), small, ::select)
-                            Page.COMPARE -> Guided(comparison, lesson, small, focus, ::choose) { lesson = lesson.nextGuide(comparison) }
+                            Page.LEARN -> {
+                                Explanation(prompts, lesson.selected ?: prompts.first(), small, ::select)
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Action("Compare two forms", Modifier.focusRequester(focus)) { open(Page.COMPARE) }
+                                    Action(practiceLabel, secondary = true) { open(Page.PRACTICE) }
+                                }
+                            }
+                            Page.COMPARE -> {
+                                Guided(comparison, lesson, small, focus, ::choose) { lesson = lesson.nextGuide(comparison) }
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    val solved = lesson.guideSolved(comparison)
+                                    Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
+                                        open(Page.PRACTICE)
+                                    }
+                                    Action("Back to rule", secondary = true) { open(Page.LEARN) }
+                                }
+                            }
                             Page.PRACTICE -> if (round.current == null) {
                                 val resultsFocus = remember { FocusRequester() }
                                 Title(if (lesson.practice == null) "Round complete" else "Recall complete", small)
@@ -322,21 +350,6 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                             }
                         }
                         }
-                        }
-                        if (page == Page.LEARN) item {
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Action("Compare two forms", Modifier.focusRequester(focus)) { open(Page.COMPARE) }
-                                Action(practiceLabel, secondary = true) { open(Page.PRACTICE) }
-                            }
-                        }
-                        if (page == Page.COMPARE) item {
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                val solved = lesson.guideSolved(comparison)
-                                Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
-                                    open(Page.PRACTICE)
-                                }
-                                Action("Back to rule", secondary = true) { open(Page.LEARN) }
-                            }
                         }
                     }
                 }
@@ -1517,3 +1530,155 @@ private fun checkScrollOverflow(prompts: List<Prompt>, width: Int, height: Int, 
         scene.close()
     }
 }
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkSpacing(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun bounds(text: String) = nodes().first { text in label(it) || text in (it.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("") ?: "") }.boundsInRoot
+    fun gap(above: String, below: String) = bounds(below).top - bounds(above).bottom
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    val expect = if (width < 960) 4f else 18f
+    try {
+        render()
+        check(gap("Match the ending to the noun", "Find the column from the noun first") >= expect - 0.5f) {
+            "learn gap ${gap("Match the ending to the noun", "Find the column from the noun first")}"
+        }
+        press(Key.F3, AwtKey.VK_F3)
+        val cardLabels = nodes().map(::label)
+        val card = prompts.single { "_____  ${it.noun}" in cardLabels && "Dictionary form     ${it.dictionaryForm}" in cardLabels }
+        val wrong = prompts.first { it.pattern == card.pattern && it != card }
+        type(wrong.answer)
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        val correction = nodes().map(::label).first { wrong.answer in it || card.phrase in it }
+        check(bounds("Continue").top - nodes().first { label(it) == correction }.boundsInRoot.bottom >= expect - 0.5f) {
+            "correction gap ${bounds("Continue").top - nodes().first { label(it) == correction }.boundsInRoot.bottom}"
+        }
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        repeat(11) {
+            val labels = nodes().map(::label)
+            val item = prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
+            type(item.answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        type(card.answer)
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { "Round complete" in label(it) })
+        check(gap("Keep results", "Shuffle and try again") >= expect - 0.5f) {
+            "results gap ${gap("Keep results", "Shuffle and try again")}"
+        }
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 130 else 140)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkOverflowFocus(prompts: List<Prompt>) {
+    val width = 750
+    val height = 490
+    val scene = ImageComposeScene(width, height, Density(1.35f)) { Pilot(prompts) }
+    val canvas = Canvas()
+    fun render() { repeat(4) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focusedLabel(): String {
+        val focused = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(focused).ifEmpty { label(focused) }
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    try {
+        render()
+        check(focusedLabel().isNotEmpty()) { "no labeled focus at overflow launch" }
+        press(Key.F2, AwtKey.VK_F2)
+        check(nodes().any { "GUIDED COMPARISON" in label(it) } && focusedLabel().isNotEmpty())
+        press(Key.Two, AwtKey.VK_2, '2')
+        check(nodes().any { "Choose the matching form" in label(it) || "wrong column" in label(it) })
+        press(Key.F1, AwtKey.VK_F1)
+        val before = nodes().first { (it.config.getOrNull(SemanticsProperties.Selected) == true) && "Select " in description(it) }
+        press(Key.DirectionRight, AwtKey.VK_RIGHT)
+        val after = nodes().first { (it.config.getOrNull(SemanticsProperties.Selected) == true) && "Select " in description(it) }
+        check(description(before) != description(after)) { "Right Arrow did nothing in the overflow scene" }
+        press(Key.F3, AwtKey.VK_F3)
+        check(nodes().any { "Complete the phrase" in label(it) } && focusedLabel().isNotEmpty())
+        press(Key.F5, AwtKey.VK_F5)
+        check(nodes().any { "HELP USED" in label(it) })
+        press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        press(Key.PageUp, AwtKey.VK_PAGE_UP)
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(150)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkPageScrollReset(prompts: List<Prompt>) {
+    val width = 750
+    val height = 490
+    val scene = ImageComposeScene(width, height, Density(1.35f)) { Pilot(prompts) }
+    val canvas = Canvas()
+    fun render() { repeat(4) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun press(key: Key, code: Int) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, AwtKey.CHAR_UNDEFINED)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, 0, nativeEvent = native))
+            render()
+        }
+    }
+    try {
+        render()
+        press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        press(Key.F2, AwtKey.VK_F2)
+        val heading = nodes().firstOrNull { "GUIDED COMPARISON" in label(it) }
+        check(heading != null && heading.boundsInRoot.top >= 0f && heading.boundsInRoot.bottom <= height) {
+            "Compare opened at the previous page scroll offset"
+        }
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(160)
+    } finally {
+        scene.close()
+    }
+}
+
