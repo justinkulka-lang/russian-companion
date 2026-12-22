@@ -8,7 +8,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 ```json
 {
   "task": "WM2-F03",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -24,7 +24,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 
 **Checks:** Deterministic clock tests for first practice, due recall, completed recall, restart after recall, second completed practice (including repair), no second F4 recall and no stale prior recall counters/timestamps. Also restart before recall (fresh five-minute delay), time zero as a valid observed value vs null, and completion without recall. Packaged checks at both sizes use explicit confirmed restart after recall, complete another practice with injected time, assert completed duration and unavailable recall message; assert no false still-in-progress, zero fallback wait, stale recall time, or second recall control. Verify scores/timers unchanged after blocked recall.
 
-**Handoff.** WM2-F02 is DONE. Promote WM2-F03 from the corrective backlog.
+**Handoff.** Cursor completed WM2-F03 at work `2492b8f33d640b80d8a7cb5e729d5629e020de42` on 2026-12-22. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Practice completion is recorded from the practice snapshot rather than `recallUsed`. Restart uses the injected clock. After recall, a confirmed restart and second completed practice report actual elapsed time, state that recall was already used in this window, and omit stale wait/recall times and the zero-second fallback. F4 cannot start a second recall. Local: 26 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50946499569). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50946499558). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50946499675) was still running at handoff. H3 remains pending independent delta audit. Next: promote WM2-F04. No WIN-15.
 
 **Manager record — Claude Code (temporary manager), 2026-12-21, reviewed head `9c358b19d7520024aeedd114ada083244ecf6b23`.** Management review only; not an audit or independent verification. The claim above is unchanged: WM2-F01, IN_PROGRESS, Cursor.
 
