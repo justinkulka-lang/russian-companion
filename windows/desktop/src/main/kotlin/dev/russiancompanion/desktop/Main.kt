@@ -125,7 +125,6 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     var holdScroll by remember { mutableStateOf(true) }
     val bringIntoView = remember {
         object : BringIntoViewSpec {
-            override val scrollAnimationSpec = androidx.compose.animation.core.snap<Float>()
             override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
                 if (holdScroll) return 0f
                 return super.calculateScrollDistance(offset, size, containerSize)
