@@ -8,7 +8,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 ```json
 {
   "task": "WM2-F06",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -28,7 +28,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 
 **Checks:** Show each new check failing on `eb141bb5` behavior and passing after; if F06-3 does not fail there, say so. Run the full core suite, the packaged check at both sizes plus the overflow scene, the release-input check, Windows pilot and Generated files on the exact work commit. Look at every page at both sizes before handoff and report any visible change from `bfe99816`.
 
-**Handoff.** Prepared by Claude Code (temporary manager) on 2026-12-22 from the F05 review below. Writer unassigned; Cursor remains the builder. After DONE, stop and make only queue commits so the Android run can finish. Next: independent delta audit of H1–H4 and M6 at the final cumulative SHA. No WIN-15.
+**Handoff.** Cursor completed WM2-F06 at work `d47da5d541679749b043ab1077e78214c0096f38` on 2026-12-22. Path: `Main.kt`. The study pane again spaces neighboring elements by 18 dp on large windows and 4 dp on small ones, including the correction text and Continue and the two results buttons. In the 750×490 density 1.35 overflow scene, a labeled control has focus at launch and after each page change, and F1–F5, arrows, 1–4, PageDown and PageUp work without a prior Tab or click. A failed study-control focus request is retried and then falls back to the root key target rather than being ignored. Scroll state is kept per page and per question, so opening a page or a new question starts at its heading. F05 focus, scroll, and group-result checks remain. Before the fix, the gap check failed with `learn gap 0.0`, the overflow focus check failed with `no labeled focus at overflow launch`, and the page-scroll check failed with `Compare opened at the previous page scroll offset`. Screenshots of Learn, Compare, Practice, correction, Results, Recall and Recall complete at 750×490 and 1440×900: Learn, Compare and Results match `bfe99816`; Practice and correction keep the restored spacing, with the shuffled phrase differing by run; Recall complete still shows the F05 wording `assisted attempts` and `assisted correct`. Local: 27 core tests, packaged `--check` at both sizes plus the density 1.35 overflow scene, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/51048989291). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/51048989283). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/51048989359) also passed on the work commit. H1–H4 and M6 remain pending independent delta audit. Next: independent delta audit at the final cumulative SHA. No WIN-15. Stop.
 
 **Manager record — Claude Code (temporary manager), 2026-12-21, reviewed head `9c358b19d7520024aeedd114ada083244ecf6b23`.** Management review only; not an audit or independent verification. The claim above is unchanged: WM2-F01, IN_PROGRESS, Cursor.
 
