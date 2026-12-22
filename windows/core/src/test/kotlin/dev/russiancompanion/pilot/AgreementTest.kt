@@ -465,10 +465,90 @@ class AgreementTest {
         assertEquals(0, lesson.round.helped)
         assertEquals(5, lesson.round.firstRight)
         assertEquals(3 + 2, Agreement.recall().size)
-        val restarted = lesson.restart(cards)
+        val restarted = lesson.restart(cards, 400_000_000_000L)
+        assertEquals(400_000_000_000L, restarted.practiceStartedAt)
         assertEquals(null, restarted.recallStartedAt)
         assertEquals(null, restarted.finishedAt)
         assertEquals(null, restarted.recallFinishedAt)
+    }
+
+    @Test fun postRestartPracticeReportsElapsedTimeAndUnavailableRecall() {
+        fun finish(lesson: Lesson, now: Long, miss: Boolean = false): Lesson {
+            var current = lesson
+            if (miss) {
+                val card = current.round.current!!
+                current = current.edit(card.answer.repeat(2)).submit().submit(now)
+            }
+            while (current.round.current != null) {
+                current = current.edit(current.round.current!!.answer).submit().submit(now)
+            }
+            return current
+        }
+        assertEquals(0L, Lesson(Round.start(cards)).elapsedSeconds(0L, 0L))
+        assertEquals(null, Lesson(Round.start(cards)).elapsedSeconds(0L, null))
+        assertEquals(null, Lesson(Round.start(cards)).elapsedSeconds(null, 0L))
+        var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE, 0L)
+        lesson = finish(lesson, 0L)
+        assertEquals(0L, lesson.finishedAt)
+        assertEquals(0L, lesson.elapsedSeconds(lesson.practiceStartedAt, lesson.finishedAt))
+        assertEquals(false, lesson.recallUsed)
+        assertEquals(null, lesson.practice)
+        assertEquals(300L, lesson.secondsLeft(0L))
+        assertEquals(null, lesson.recallStartedAt)
+        assertEquals(null, lesson.recallFinishedAt)
+        val due = 300_000_000_000L
+        assertEquals(0L, lesson.secondsLeft(due))
+        lesson = lesson.beginRecall(due)
+        assertEquals(due, lesson.recallStartedAt)
+        assertEquals(0L, lesson.finishedAt)
+        lesson = finish(lesson, due + 4_000_000_000L)
+        assertEquals(5, lesson.round.firstRight)
+        assertEquals(4L, lesson.elapsedSeconds(lesson.recallStartedAt, lesson.recallFinishedAt))
+        assertEquals(300L, lesson.elapsedSeconds(lesson.finishedAt, lesson.recallStartedAt))
+        val priorPractice = lesson.practice
+        val priorRecall = lesson.round
+        val blocked = lesson.beginRecall(Long.MAX_VALUE)
+        assertSame(lesson, blocked)
+        assertEquals(5, blocked.round.firstRight)
+        assertEquals(due + 4_000_000_000L, blocked.recallFinishedAt)
+        val restarted = lesson.restart(cards, 400_000_000_000L)
+        assertEquals(true, restarted.recallUsed)
+        assertEquals(null, restarted.practice)
+        assertEquals(400_000_000_000L, restarted.practiceStartedAt)
+        assertEquals(null, restarted.finishedAt)
+        assertEquals(null, restarted.recallStartedAt)
+        assertEquals(null, restarted.recallFinishedAt)
+        assertEquals(0, restarted.round.attempted)
+        assertEquals(0, restarted.round.firstRight)
+        assertEquals(12, restarted.round.total)
+        assertEquals(null, restarted.secondsLeft(due))
+        assertSame(priorPractice, lesson.practice)
+        assertSame(priorRecall, lesson.round)
+        var second = finish(restarted, 412_000_000_000L, miss = true)
+        assertEquals(11, second.round.firstRight)
+        assertEquals(1, second.round.repairs)
+        assertEquals(12, second.round.attempted)
+        assertEquals(412_000_000_000L, second.finishedAt)
+        assertEquals(12L, second.elapsedSeconds(second.practiceStartedAt, second.finishedAt))
+        assertEquals(null, second.recallStartedAt)
+        assertEquals(null, second.recallFinishedAt)
+        assertEquals(null, second.practice)
+        assertEquals(true, second.recallUsed)
+        assertEquals(null, second.secondsLeft(Long.MAX_VALUE))
+        assertSame(second, second.beginRecall(Long.MAX_VALUE))
+        assertEquals(11, second.round.firstRight)
+        assertEquals(412_000_000_000L, second.finishedAt)
+        val beforeRecall = finish(Lesson(Round.start(cards)).open(Page.PRACTICE, 1_000_000_000L), 6_000_000_000L)
+        val fresh = beforeRecall.restart(cards, 10_000_000_000L)
+        assertEquals(false, fresh.recallUsed)
+        assertEquals(10_000_000_000L, fresh.practiceStartedAt)
+        val again = finish(fresh, 16_000_000_000L)
+        assertEquals(6L, again.elapsedSeconds(again.practiceStartedAt, again.finishedAt))
+        assertEquals(300L, again.secondsLeft(16_000_000_000L))
+        assertEquals(0L, again.secondsLeft(316_000_000_000L))
+        val window = finish(Lesson(Round.start(cards)).open(Page.PRACTICE, 0L), 5_000_000_000L)
+        assertEquals(5L, window.elapsedSeconds(window.practiceStartedAt, window.finishedAt))
+        assertEquals(false, window.recallUsed)
     }
 
     @Test fun sessionSummaryDenominatorsStaySeparateFromGuidedTries() {

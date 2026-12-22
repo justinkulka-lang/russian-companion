@@ -316,16 +316,17 @@ data class Lesson(
             hintShown = false, withHelp = false, recallStartedAt = now)
     }
 
-    fun restart(prompts: List<Prompt>) =
-        Lesson(Round.start(prompts), recallUsed = recallUsed).open(Page.PRACTICE)
+    fun restart(prompts: List<Prompt>, now: Long = System.nanoTime()) =
+        Lesson(Round.start(prompts), recallUsed = recallUsed).open(Page.PRACTICE, now)
 
     fun submit(now: Long = System.nanoTime()): Lesson {
         if (page != Page.PRACTICE || draft.isBlank()) return this
         val card = round.current ?: return this
         if (!checked) return copy(result = card.check(draft))
         val next = round.advance(draft, withHelp)
+        val recalling = practice != null
         return copy(round = next, draft = "", result = null, withHelp = false, hintShown = false,
-            finishedAt = if (next.current == null && !recallUsed) now else finishedAt,
-            recallFinishedAt = if (next.current == null && recallUsed) now else recallFinishedAt)
+            finishedAt = if (next.current == null && !recalling) now else finishedAt,
+            recallFinishedAt = if (next.current == null && recalling) now else recallFinishedAt)
     }
 }

@@ -67,6 +67,8 @@ fun main(args: Array<String>) {
             checkRecallGate(prompts, 1440, 900)
             checkMixedRecall(prompts, 750, 490)
             checkMixedRecall(prompts, 1440, 900)
+            checkPostRestart(prompts, 750, 490)
+            checkPostRestart(prompts, 1440, 900)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -239,19 +241,28 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 Text(
                                     when (val practiceElapsed = lesson.elapsedSeconds(lesson.practiceStartedAt, lesson.finishedAt)) {
                                         null -> if (lesson.practiceStartedAt == null) "Practice elapsed time including pauses: not started."
-                                        else "Practice elapsed time including pauses: still in progress."
+                                        else if (lesson.round.current != null) "Practice elapsed time including pauses: still in progress."
+                                        else "Practice elapsed time including pauses: unavailable."
                                         else -> "Practice elapsed time including pauses: $practiceElapsed s."
                                     },
                                     color = muted,
                                 )
                                 Text(
-                                    if (!lesson.recallUsed) "Recall not started."
-                                    else "Time between practice and recall start: ${lesson.elapsedSeconds(lesson.finishedAt, lesson.recallStartedAt) ?: 0} s.",
+                                    when {
+                                        lesson.recallUsed && lesson.practice == null ->
+                                            "Recall already used in this window. Earlier wait and recall times are unavailable."
+                                        !lesson.recallUsed -> "Recall not started."
+                                        else -> when (val wait = lesson.elapsedSeconds(lesson.finishedAt, lesson.recallStartedAt)) {
+                                            null -> "Time between practice and recall start: unavailable."
+                                            else -> "Time between practice and recall start: $wait s."
+                                        }
+                                    },
                                     color = muted,
                                 )
                                 if (lesson.practice != null) Text(
                                     when (val recallElapsed = lesson.elapsedSeconds(lesson.recallStartedAt, lesson.recallFinishedAt)) {
-                                        null -> "Recall elapsed time including pauses: still in progress."
+                                        null -> if (lesson.round.current != null) "Recall elapsed time including pauses: still in progress."
+                                        else "Recall elapsed time including pauses: unavailable."
                                         else -> "Recall elapsed time including pauses: $recallElapsed s."
                                     },
                                     color = muted,
@@ -287,7 +298,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                         }
                                         Action("Confirm restart") {
                                             confirmRestart = false
-                                            lesson = lesson.restart(prompts)
+                                            lesson = lesson.restart(prompts, clock())
                                         }
                                     }
                                     LaunchedEffect(confirmRestart) { resultsFocus.requestFocus() }
@@ -1010,6 +1021,121 @@ private fun checkMixedRecall(prompts: List<Prompt>, width: Int, height: Int) {
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess(if (width == 750) 60 else 70)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkPostRestart(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun visible(text: String) = nodes().any { node ->
+        val bounds = node.boundsInRoot
+        text in label(node) && bounds.width > 0 && bounds.height > 0 &&
+            bounds.left >= 0 && bounds.right <= width && bounds.top >= 0 && bounds.bottom <= height
+    }
+    fun present(text: String) = nodes().any { text in label(it) }
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focusedLabel(): String {
+        val node = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(node).ifEmpty { label(node) }
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun tabTo(text: String) {
+        repeat(40) {
+            if (text in focusedLabel()) return
+            press(Key.Tab, AwtKey.VK_TAB)
+        }
+        check(text in focusedLabel())
+    }
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    fun finishPractice(miss: Boolean = false) {
+        if (miss) {
+            val card = current()
+            val wrong = prompts.first { it.pattern == card.pattern && it != card }
+            type(wrong.answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        repeat(24) {
+            if (visible("Round complete") || visible("Recall complete") || visible("Recall in")) return
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(visible("Round complete") || visible("Recall complete") || visible("Recall in"))
+    }
+    fun confirmRestartNow() {
+        tabTo("Shuffle and try again")
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(present("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
+        tabTo("Confirm restart")
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(visible("Complete the phrase") && visible("0 of 12 attempted"))
+    }
+    try {
+        render()
+        press(Key.F3, AwtKey.VK_F3)
+        finishPractice()
+        check(visible("Round complete") && visible("Practice elapsed time including pauses: 0 s.") &&
+            visible("Recall not started.") && !present("still in progress") &&
+            !present("Time between practice and recall start: 0 s."))
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("DELAYED RECALL"))
+        time = 304_000_000_000L
+        repeat(5) {
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(visible("Recall complete") && visible("Practice elapsed time including pauses: 0 s.") &&
+            visible("Time between practice and recall start: 300 s.") &&
+            visible("Recall elapsed time including pauses: 4 s.") && !present("still in progress"))
+        time = 400_000_000_000L
+        confirmRestartNow()
+        time = 412_000_000_000L
+        finishPractice(miss = true)
+        check(visible("Round complete") && visible("First try right    11") && visible("Corrected    1") &&
+            visible("Practice elapsed time including pauses: 12 s.") &&
+            visible("Recall already used in this window. Earlier wait and recall times are unavailable.") &&
+            !present("still in progress") && !present("Time between practice and recall start: 0 s.") &&
+            !present("Time between practice and recall start: 300 s.") &&
+            !present("Recall elapsed time including pauses: 4 s.") &&
+            !present("Start recall") && !present("DELAYED RECALL"))
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("Round complete") && visible("12 of 12 attempted") && visible("First try right    11") &&
+            visible("Corrected    1") && visible("Practice elapsed time including pauses: 12 s.") &&
+            visible("Recall already used in this window. Earlier wait and recall times are unavailable.") &&
+            !present("DELAYED RECALL") && !present("Start recall"))
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 80 else 90)
     } finally {
         scene.close()
     }
