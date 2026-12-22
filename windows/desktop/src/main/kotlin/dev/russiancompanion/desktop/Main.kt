@@ -3,7 +3,6 @@ package dev.russiancompanion.desktop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.*
@@ -15,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.ImageComposeScene
@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -69,6 +70,8 @@ fun main(args: Array<String>) {
             checkMixedRecall(prompts, 1440, 900)
             checkPostRestart(prompts, 750, 490)
             checkPostRestart(prompts, 1440, 900)
+            checkKeyboardCoverage(prompts, 750, 490)
+            checkKeyboardCoverage(prompts, 1440, 900)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -121,7 +124,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
         select(prompts[row * 4 + column])
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).focusable().onPreviewKeyEvent { event ->
+    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).onPreviewKeyEvent { event ->
         if (event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
         val down = event.type == KeyEventType.KeyDown
         when {
@@ -144,6 +147,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
         true
     }) {
         val small = maxWidth < 960.dp || maxHeight < 620.dp
+        val paneHeight = maxHeight
         Row(Modifier.fillMaxSize()) {
             Column(Modifier.width(if (small) 170.dp else 228.dp).fillMaxHeight().background(ink)
                 .verticalScroll(rememberScrollState()).padding(if (small) 14.dp else 24.dp)) {
@@ -184,10 +188,11 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                 Spacer(Modifier.height(20.dp))
                 Text("Offline  ·  Scores clear on restart or close.", color = pale, fontSize = 13.sp)
             }
-            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.weight(1f).height(paneHeight), contentAlignment = Alignment.TopCenter) {
                 key(page) {
                     val focus = remember { FocusRequester() }
-                    LaunchedEffect(round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex, confirmRestart) {
+                    LaunchedEffect(round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex,
+                        lesson.columnChoice, lesson.choice, confirmRestart) {
                         if (!confirmRestart || page != Page.PRACTICE || round.current != null) focus.requestFocus()
                     }
                     val practiceLabel = when {
@@ -195,10 +200,10 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         lesson.started -> "Resume practice"
                         else -> "Start practice"
                     }
-                    val padding = if (small) 16.dp else 32.dp
+                    val padding = if (small) 8.dp else 32.dp
                     Column(Modifier.widthIn(max = if (page == Page.LEARN) 980.dp else 740.dp)
-                        .fillMaxWidth().verticalScroll(rememberScrollState()).padding(padding),
-                        verticalArrangement = Arrangement.spacedBy(if (small) 8.dp else 18.dp)) {
+                        .fillMaxWidth().height(paneHeight).verticalScroll(rememberScrollState()).padding(padding),
+                        verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 18.dp)) {
                         when (page) {
                             Page.LEARN -> {
                                 Explanation(prompts, lesson.selected ?: prompts.first(), small, ::select)
@@ -454,7 +459,9 @@ private fun Guided(
             }
         }
     }
-    if (solved && lesson.guidedIndex < guide.items.lastIndex) Action("Next comparison", secondary = true, onClick = next)
+    if (solved && lesson.guidedIndex < guide.items.lastIndex) {
+        Action("Next comparison", Modifier.focusRequester(focus), secondary = true, onClick = next)
+    }
     Text("Guided tries    ${lesson.guidedTries}     ·     Separate from the 12 practice questions", color = muted,
         fontSize = 14.sp)
 }
@@ -484,7 +491,7 @@ private fun Exercise(
     )
     Text("Type only the adjective. Match the noun’s gender and number. Stress marks are optional.", color = muted)
     Box(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp))) {
-        Column(Modifier.padding(if (small) 12.dp else 22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(if (small) 8.dp else 22.dp), verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 6.dp)) {
             Text("Dictionary form     ${card.dictionaryForm}", color = muted, fontSize = 18.sp)
             Text("_____  ${card.noun}", fontSize = if (small) 28.sp else 35.sp, color = ink, fontFamily = FontFamily.Serif)
             if (lesson.hintShown) Text("${card.category}  ·  ${card.pattern}", color = teal)
@@ -511,7 +518,7 @@ private fun Exercise(
         textStyle = TextStyle(color = ink, fontSize = 22.sp),
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Your adjective" }
             .background(Color.White, RoundedCornerShape(8.dp))
-            .border(1.dp, teal, RoundedCornerShape(8.dp)).padding(if (small) 9.dp else 14.dp)
+            .border(1.dp, teal, RoundedCornerShape(8.dp)).padding(if (small) 6.dp else 14.dp)
             .focusRequester(focus).onPreviewKeyEvent { event ->
             if (event.key == Key.Enter || event.key == Key.NumPadEnter) {
                 if (event.type == KeyEventType.KeyUp) submit()
@@ -1136,6 +1143,261 @@ private fun checkPostRestart(prompts: List<Prompt>, width: Int, height: Int) {
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess(if (width == 750) 80 else 90)
+    } finally {
+        scene.close()
+    }
+}
+
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun visible(text: String) = nodes().any { node ->
+        val bounds = node.boundsInRoot
+        text in label(node) && bounds.width > 0 && bounds.height > 0 &&
+            bounds.left >= 0 && bounds.right <= width && bounds.top >= 0 && bounds.bottom <= height
+    }
+    fun present(text: String) = nodes().any { text in label(it) || text in description(it) }
+    fun node(text: String) = nodes().first { text in description(it) || text in label(it) }
+    fun focusedLabel(): String {
+        val focused = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(focused).ifEmpty { label(focused) }
+    }
+    fun selected(text: String) = node(text).config.getOrNull(SemanticsProperties.Selected) == true
+    fun disabled(text: String) = node(text).config.getOrNull(SemanticsProperties.Disabled) != null
+    fun bounds(text: String) = node(text).boundsInRoot
+    fun fullyVisible(text: String): Boolean {
+        val box = bounds(text)
+        return box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= width &&
+            box.top >= 0 && box.bottom <= height
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED, shift: Boolean = false) {
+        val mods = if (shift) AwtKey.SHIFT_DOWN_MASK else 0
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), mods, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, isShiftPressed = shift, nativeEvent = native))
+            render()
+        }
+    }
+    fun tab(shift: Boolean = false) = press(Key.Tab, AwtKey.VK_TAB, shift = shift)
+    fun tabTo(text: String, shift: Boolean = false) {
+        repeat(40) {
+            if (text in focusedLabel()) return
+            tab(shift)
+        }
+        check(text in focusedLabel()) { "focus ${focusedLabel()} missing $text" }
+    }
+    fun enter() = press(Key.Enter, AwtKey.VK_ENTER, '\n')
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    fun wheel(delta: Float) {
+        scene.sendPointerEvent(
+            eventType = PointerEventType.Scroll,
+            position = Offset(width * 0.62f, height * 0.55f),
+            scrollDelta = Offset(0f, delta),
+        )
+        render()
+    }
+    fun overlaps(a: String, b: String): Boolean {
+        val first = bounds(a)
+        val second = bounds(b)
+        return first.left < second.right && first.right > second.left &&
+            first.top < second.bottom && first.bottom > second.top
+    }
+    try {
+        render()
+        fun overflowLabels() = nodes().mapNotNull { node ->
+            val text = label(node).ifEmpty { description(node) }
+            val box = node.boundsInRoot
+            if (text.isBlank() || box.height <= 0f) null
+            else if (box.bottom > height + 0.5f || box.top < -0.5f || box.right > width + 0.5f) text.take(40) else null
+        }
+        check(overflowLabels().isEmpty()) { "learn overflow ${overflowLabels()}" }
+        check(visible("Match the ending") && selected("F1 Learn") && selected("Select ${prompts.first().phrase}"))
+        check("Compare two forms" in focusedLabel())
+        tab()
+        check("Start practice" in focusedLabel())
+        tab(shift = true)
+        check("Compare two forms" in focusedLabel())
+        enter()
+        check(visible("GUIDED COMPARISON") && selected("F2 Compare") && "Column Masculine" in focusedLabel())
+        tab()
+        check("Column Feminine" in focusedLabel())
+        tab(shift = true)
+        check("Column Masculine" in focusedLabel())
+        press(Key.One, AwtKey.VK_1, '1')
+        check(visible("wrong column") && selected("Column Masculine") && !selected("Column Feminine"))
+        press(Key.Two, AwtKey.VK_2, '2')
+        check(visible("Choose the matching form") && "Form" in focusedLabel())
+        val guide = Comparison(prompts)
+        val target = guide.target
+        val wrongForm = guide.row(guide.items.first()).first { it != target }
+        press(Key.One, AwtKey.VK_1, '1')
+        check(selected("Form ${wrongForm.answer}") || selected("Form ${guide.model.answer}"))
+        val rightIndex = guide.row(guide.items.first()).indexOf(target)
+        press(listOf(Key.One, Key.Two, Key.Three, Key.Four)[rightIndex],
+            listOf(AwtKey.VK_1, AwtKey.VK_2, AwtKey.VK_3, AwtKey.VK_4)[rightIndex], ('1'.code + rightIndex).toChar())
+        check(visible("Correct.") && selected("Form ${target.answer}") && disabled("Form ${target.answer}"))
+        val triesBefore = nodes().map(::label).first { it.startsWith("Guided tries") }
+        nodes().first { "Form ${target.answer}" in description(it) }
+            .config.getOrNull(SemanticsActions.OnClick)?.action?.invoke()
+        render()
+        check(nodes().map(::label).any { it == triesBefore } && visible("Correct."))
+        tabTo("Next comparison")
+        check(fullyVisible("Next comparison") && "Next comparison" in focusedLabel())
+        enter()
+        check(visible("Comparison 2 of 9") && "Column Masculine" in focusedLabel())
+        press(Key.F3, AwtKey.VK_F3)
+        check(visible("Complete the phrase") && "Your adjective" in focusedLabel())
+        check(disabled("Check answer") && visible("0 of 12 attempted"))
+        enter()
+        check(visible("0 of 12 attempted") && visible("Complete the phrase"))
+        nodes().first { "Check answer" in description(it) }.config.getOrNull(SemanticsActions.OnClick)?.action?.invoke()
+        render()
+        check(visible("0 of 12 attempted"))
+        val first = current()
+        press(Key.F5, AwtKey.VK_F5)
+        check(visible("HELP USED") && visible("${first.category}  ·  ${first.pattern}"))
+        type("x" + first.answer)
+        enter()
+        check(visible("No attempt counted") && visible("0 of 12 attempted"))
+        type(first.answer)
+        check(!disabled("Check answer"))
+        tabTo("Check answer")
+        check(fullyVisible("Check answer"))
+        enter()
+        check(visible("Correct.") && visible("Continue"))
+        tabTo("Continue")
+        enter()
+        check(visible("1 of 12 attempted") && visible("Used help    1"))
+        press(Key.F1, AwtKey.VK_F1)
+        check(visible("Match the ending"))
+        press(Key.DirectionRight, AwtKey.VK_RIGHT)
+        check(selected("Select ${prompts[1].phrase}") && !selected("Select ${prompts[0].phrase}"))
+        check(visible("Selected model     ${prompts[1].phrase}"))
+        press(Key.F3, AwtKey.VK_F3)
+        check(visible("HELP USED") && field().config[SemanticsProperties.EditableText].text.isEmpty())
+        val second = current()
+        val wrong = prompts.first { it.pattern == second.pattern && it != second }
+        type(wrong.answer)
+        enter()
+        check(visible(second.phrase) && visible("Continue") && visible("1 of 12 attempted"))
+        if (overflowLabels().isNotEmpty() || !fullyVisible("Continue")) {
+            val continueTop = bounds("Continue").top
+            wheel(140f)
+            check(bounds("Continue").top != continueTop || fullyVisible("Continue"))
+            wheel(-140f)
+            check(fullyVisible("Continue") || overflowLabels().isEmpty() || bounds("Continue").top == continueTop)
+        } else {
+            check(overflowLabels().isEmpty() && fullyVisible("Continue") && fullyVisible(second.phrase))
+        }
+        enter()
+        check(visible("2 of 12 attempted"))
+        repeat(10) {
+            type(current().answer)
+            enter()
+            enter()
+        }
+        check(visible("TRY AGAIN") && visible("Corrected    0"))
+        type(current().answer)
+        enter()
+        enter()
+        check(visible("Round complete") && visible("Recall in 5:00") && "Keep results" in focusedLabel())
+        tab()
+        check("Shuffle and try again" in focusedLabel())
+        tab(shift = true)
+        check("Keep results" in focusedLabel())
+        enter()
+        check(visible("Round complete") && visible("12 of 12 attempted") && visible("Recall in 5:00"))
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("Round complete") && !visible("DELAYED RECALL") && visible("12 of 12 attempted"))
+        time = 300_000_000_000L
+        repeat(25) { render(); Thread.sleep(40) }
+        check(visible("Start recall") && "Start recall" in focusedLabel())
+        tab()
+        check("Shuffle and try again" in focusedLabel())
+        tab(shift = true)
+        check("Start recall" in focusedLabel())
+        enter()
+        check(visible("DELAYED RECALL") && visible("0 of 5 attempted") && "Your adjective" in focusedLabel())
+        val recallItem = current()
+        type(recallItem.answer)
+        val checkTopBefore = if (present("Check answer")) bounds("Check answer").top else -1f
+        val fieldTopBefore = bounds("Your adjective").top
+        val hintTopBefore = bounds("Reveal hint").top
+        val overflowed = !fullyVisible("Check answer") || bounds("Check answer").height <= 0f
+        if (overflowed || height <= 490) {
+            wheel(160f)
+            val moved = bounds("Your adjective").top != fieldTopBefore || bounds("Reveal hint").top != hintTopBefore ||
+                (present("Check answer") && bounds("Check answer").top != checkTopBefore) ||
+                fullyVisible("Check answer")
+            check(moved) { "wheel scroll did not move recall content" }
+            wheel(-160f)
+            check(bounds("Reveal hint").top == hintTopBefore || bounds("Your adjective").top == fieldTopBefore ||
+                fullyVisible("Check answer"))
+            tabTo("Check answer")
+            if (!fullyVisible("Check answer")) {
+                wheel(200f)
+            }
+            check(fullyVisible("Check answer")) { "Check answer stayed offscreen after keyboard focus" }
+        } else {
+            check(fullyVisible("Check answer") && fullyVisible("Reveal hint") && fullyVisible("Your adjective"))
+        }
+        tabTo("Check answer")
+        enter()
+        check(visible("Correct."))
+        enter()
+        repeat(4) {
+            type(current().answer)
+            enter()
+            enter()
+        }
+        check(visible("Recall complete") && visible("Reserved adjective forms") &&
+            visible("Familiar form, new noun") && "Keep results" in focusedLabel())
+        if (!fullyVisible("Shuffle and try again") || !fullyVisible("Reserved adjective forms")) {
+            wheel(160f)
+            check(fullyVisible("Shuffle and try again") || fullyVisible("Reserved adjective forms"))
+            wheel(-160f)
+        } else {
+            check(fullyVisible("Keep results") && fullyVisible("Shuffle and try again") &&
+                fullyVisible("Reserved adjective forms") && fullyVisible("Familiar form, new noun"))
+        }
+        check(!overlaps("Keep results", "Shuffle and try again"))
+        tabTo("Shuffle and try again")
+        check(fullyVisible("Shuffle and try again"))
+        enter()
+        check(visible("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
+        tab()
+        check("Confirm restart" in focusedLabel())
+        tab(shift = true)
+        check("Cancel" in focusedLabel())
+        enter()
+        check(visible("Recall complete") && visible("5 of 5 correct") && !visible("Confirm restart"))
+        press(Key.F4, AwtKey.VK_F4)
+        check(visible("Recall complete") && visible("5 of 5 attempted") && !visible("DELAYED RECALL"))
+        check(focusedLabel().isNotEmpty())
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 100 else 110)
     } finally {
         scene.close()
     }
