@@ -8,7 +8,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 ```json
 {
   "task": "WM2-F02",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -26,7 +26,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 
 **Checks:** Deterministic mixed outcomes across both groups, including reserved assisted correct, reserved wrong then repaired, familiar unassisted correct and familiar assisted wrong then repaired; assert exact distinct per-group attempted/right/helped/helped-right/repairs, group totals vs aggregate and unassisted denominators. Include all-correct, all-wrong, partial, empty/no-denominator, wrong stress, mixed/blank, repeated failed retries, optional stress, F5 vs button and F1/F2, repeated hints and post-check help. Real packaged interaction at both sizes must answer the five items with a deliberately mixed pattern and repairs, then assert the displayed per-group values; a test of 3+2=5 alone is insufficient. Keep existing complete flow.
 
-**Handoff.** WM2-F01 is DONE. Promote WM2-F02 from the corrective backlog.
+**Handoff.** Cursor completed WM2-F02 at work `20c3eeda0f78d7be9e7e0ba8e32b3456e00c7759` on 2026-12-21. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`. Recall results now report reserved and familiar groups separately: item total, attempted, first-try correct, assisted first attempts and assisted correct, unassisted right/attempted, and distinct corrections. Empty groups show no answers. Mixed packaged recall at both sizes asserts the displayed per-group values. Recall hint remains optional F5/button assistance and is labeled as not independent. Local: 25 core tests, packaged `--check` at both sizes, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50926745313). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/50926745235). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/50926745289) passed. H2 and M6 remain pending independent delta audit. Next: promote WM2-F03. No WIN-15.
 
 **Manager record — Claude Code (temporary manager), 2026-12-21, reviewed head `9c358b19d7520024aeedd114ada083244ecf6b23`.** Management review only; not an audit or independent verification. The claim above is unchanged: WM2-F01, IN_PROGRESS, Cursor.
 
