@@ -3,10 +3,11 @@ package dev.russiancompanion.desktop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -80,6 +81,16 @@ fun main(args: Array<String>) {
             checkSpacing(prompts, 1440, 900)
             checkOverflowFocus(prompts)
             checkPageScrollReset(prompts)
+            checkSolvedFocus(prompts, 750, 490)
+            checkSolvedFocus(prompts, 1440, 900)
+            checkEmptyScores(prompts, 750, 490)
+            checkEmptyScores(prompts, 1440, 900)
+            checkTabLabels(prompts, 750, 490)
+            checkTabLabels(prompts, 1440, 900)
+            checkRestartWording(prompts, 750, 490)
+            checkRestartWording(prompts, 1440, 900)
+            checkHintFocus(prompts, 750, 490)
+            checkHintFocus(prompts, 1440, 900)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -100,6 +111,7 @@ fun main(args: Array<String>) {
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) {
     var lesson by remember(prompts) { mutableStateOf(Lesson(Round.start(prompts))) }
@@ -110,6 +122,16 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     var confirmRestart by remember { mutableStateOf(false) }
     var holdResultsFocus by remember { mutableStateOf(true) }
     val studyList = remember(page, round.current) { LazyListState() }
+    var holdScroll by remember { mutableStateOf(true) }
+    val bringIntoView = remember {
+        object : BringIntoViewSpec {
+            override val scrollAnimationSpec = androidx.compose.animation.core.snap<Float>()
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                if (holdScroll) return 0f
+                return super.calculateScrollDistance(offset, size, containerSize)
+            }
+        }
+    }
     fun open(next: Page) {
         confirmRestart = false
         lesson = lesson.open(next, clock())
@@ -132,9 +154,12 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
         select(prompts[row * 4 + column])
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).focusable().onPreviewKeyEvent { event ->
+    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).onPreviewKeyEvent { event ->
         if (event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
         val down = event.type == KeyEventType.KeyDown
+        if (event.key == Key.Tab || event.key == Key.DirectionDown || event.key == Key.DirectionUp ||
+            event.key == Key.DirectionLeft || event.key == Key.DirectionRight) holdScroll = false
+        if (down && (event.key == Key.PageDown || event.key == Key.PageUp)) holdScroll = true
         when {
             confirmRestart && event.key == Key.Escape -> if (down) confirmRestart = false
             confirmRestart -> return@onPreviewKeyEvent false
@@ -150,8 +175,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             page == Page.LEARN && event.key == Key.DirectionLeft -> if (down) move(-1, 0)
             page == Page.LEARN && event.key == Key.DirectionDown -> if (down) move(0, 1)
             page == Page.LEARN && event.key == Key.DirectionUp -> if (down) move(0, -1)
-            event.key == Key.PageDown -> if (down) studyList.dispatchRawDelta(160f)
-            event.key == Key.PageUp -> if (down) studyList.dispatchRawDelta(-160f)
+            event.key == Key.PageDown -> if (down) studyList.dispatchRawDelta(320f)
+            event.key == Key.PageUp -> if (down) studyList.dispatchRawDelta(-320f)
             else -> return@onPreviewKeyEvent false
         }
         true
@@ -221,6 +246,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         else -> "Start practice"
                     }
                     val padding = if (small) 8.dp else 32.dp
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides bringIntoView) {
                     LazyColumn(
                         Modifier.widthIn(max = if (page == Page.LEARN) 980.dp else 740.dp)
                             .fillMaxWidth().fillMaxHeight(),
@@ -245,7 +271,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 Guided(comparison, lesson, small, focus, ::choose) { lesson = lesson.nextGuide(comparison) }
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     val solved = lesson.guideSolved(comparison)
-                                    Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
+                                    Action(practiceLabel, if (solved && lesson.guidedIndex == comparison.items.lastIndex) Modifier.focusRequester(focus) else Modifier) {
                                         open(Page.PRACTICE)
                                     }
                                     Action("Back to rule", secondary = true) { open(Page.LEARN) }
@@ -263,8 +289,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     GroupResult("Familiar form, new noun", round.groupScore("Familiar form, new noun"))
                                     Text("Masculine and soft transfer examples are still missing.", color = muted, fontSize = 14.sp)
                                 }
-                                Text("Without help    ${round.firstRight - round.helpedRight} of ${round.total - round.helped}" +
-                                    "      ·      With help    ${round.helpedRight} of ${round.helped}", color = teal)
+                                Text("Without help    ${scoreText(round.firstRight - round.helpedRight, round.total - round.helped)}" +
+                                    "      ·      With help    ${scoreText(round.helpedRight, round.helped)}", color = teal)
                                 Text(if (round.repairs == 0) "No repeats needed."
                                     else "You corrected ${round.repairs} in review.", color = muted)
                                 if (lesson.practice != null) Text(
@@ -324,8 +350,14 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     }
                                 }
                                 if (confirmRestart) {
-                                    Text("Restart clears the scores and the recall wait. Cancel keeps this session.",
-                                        color = rust)
+                                    Text(
+                                        if (lesson.practice != null) {
+                                            "Restart clears the scores. Recall will not be available again in this window. Cancel keeps this session."
+                                        } else {
+                                            "Restart clears the scores and the recall wait. Cancel keeps this session."
+                                        },
+                                        color = rust,
+                                    )
                                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                         Action("Cancel", Modifier.focusRequester(resultsFocus), secondary = true) {
                                             confirmRestart = false
@@ -352,18 +384,21 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         }
                         }
                     }
+                    }
                 }
             }
         }
     }
 }
 
+private fun scoreText(right: Int, total: Int) = if (total == 0) "no answers" else "$right of $total"
+
 @Composable
 private fun GroupResult(name: String, score: dev.russiancompanion.pilot.GroupScore) {
     if (score.attempted == 0) Text("$name    ${score.total} items    no answers", color = muted, fontSize = 14.sp)
     else Text(
         "$name    ${score.total} items    attempted ${score.attempted}    first try ${score.firstRight}    " +
-            "assisted attempts ${score.helped}    assisted correct ${score.helpedRight}    unassisted ${score.unassistedRight} of ${score.unassistedAttempted}    " +
+            "assisted attempts ${score.helped}    assisted correct ${score.helpedRight}    unassisted ${scoreText(score.unassistedRight, score.unassistedAttempted)}    " +
             "corrections ${score.repairs}",
         color = muted, fontSize = 14.sp,
     )
@@ -537,7 +572,10 @@ private fun Exercise(
             }
         }
     }
-    if (!lesson.checked) Action("Reveal hint   F5", secondary = true, onClick = hint)
+    if (!lesson.checked) Action("Reveal hint   F5", secondary = true) {
+        hint()
+        focus.requestFocus()
+    }
     if (lesson.practice != null && !lesson.checked) Text(
         "Recall hint is assistance. A hinted answer is not independent.",
         color = muted, fontSize = 14.sp,
@@ -903,12 +941,12 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         check(visible("Recall complete") && visible("5 of 5 correct") && visible("Earlier practice    11 of 12"))
         tabTo("Shuffle and try again")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
-        check(visible("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
+        check(visible("Recall will not be available again in this window") && "Cancel" in focusedLabel())
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("Recall complete") && visible("5 of 5 correct") && !visible("Restart clears the scores"))
         tabTo("Shuffle and try again")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
-        check(visible("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
+        check(visible("Recall will not be available again in this window") && "Cancel" in focusedLabel())
         press(Key.Escape, AwtKey.VK_ESCAPE)
         check(visible("Recall complete") && visible("5 of 5 correct") && !visible("Confirm restart"))
         tabTo("Shuffle and try again")
@@ -1129,7 +1167,7 @@ private fun checkPostRestart(prompts: List<Prompt>, width: Int, height: Int) {
     fun confirmRestartNow() {
         tabTo("Shuffle and try again")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
-        check(present("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
+        check(present("Recall will not be available again in this window") && "Cancel" in focusedLabel())
         tabTo("Confirm restart")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("Complete the phrase") && visible("0 of 12 attempted"))
@@ -1435,7 +1473,7 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
         tabTo("Shuffle and try again")
         check(fullyVisible("Shuffle and try again"))
         enter()
-        check(visible("Restart clears the scores and the recall wait") && "Cancel" in focusedLabel())
+        check(visible("Recall will not be available again in this window") && "Cancel" in focusedLabel())
         tab()
         check("Confirm restart" in focusedLabel())
         tab(shift = true)
@@ -1457,7 +1495,8 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
 private fun checkScrollOverflow(prompts: List<Prompt>, width: Int, height: Int, density: Float) {
     val scene = ImageComposeScene(width, height, Density(density)) { Pilot(prompts) }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frame = 0L
+    fun render() { repeat(3) { frame += 16_000_000L; scene.render(frame).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1601,7 +1640,8 @@ private fun checkOverflowFocus(prompts: List<Prompt>) {
     val height = 490
     val scene = ImageComposeScene(width, height, Density(1.35f)) { Pilot(prompts) }
     val canvas = Canvas()
-    fun render() { repeat(4) { scene.render().close() } }
+    var frame = 0L
+    fun render() { repeat(4) { frame += 16_000_000L; scene.render(frame).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1650,19 +1690,32 @@ private fun checkOverflowFocus(prompts: List<Prompt>) {
 private fun checkPageScrollReset(prompts: List<Prompt>) {
     val width = 750
     val height = 490
-    val scene = ImageComposeScene(width, height, Density(1.35f)) { Pilot(prompts) }
+    val scene = ImageComposeScene(width, height, Density(2.0f)) { Pilot(prompts) }
     val canvas = Canvas()
-    fun render() { repeat(4) { scene.render().close() } }
+    var frame = 0L
+    fun render() { repeat(4) { frame += 16_000_000L; scene.render(frame).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
         node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
-    fun press(key: Key, code: Int) {
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
         for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
-            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, AwtKey.CHAR_UNDEFINED)
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
             val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
-            scene.sendKeyEvent(KeyEvent(key, type, 0, nativeEvent = native))
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
             render()
+        }
+    }
+    fun headingTop(text: String) {
+        val heading = nodes().firstOrNull { text in label(it) }
+        val box = heading?.boundsInRoot
+        check(box != null && box.height > 0f && box.top >= 0f && box.bottom <= height) {
+            "$text opened at the previous scroll offset"
         }
     }
     try {
@@ -1670,10 +1723,18 @@ private fun checkPageScrollReset(prompts: List<Prompt>) {
         press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
         press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
         press(Key.F2, AwtKey.VK_F2)
-        val heading = nodes().firstOrNull { "GUIDED COMPARISON" in label(it) }
-        check(heading != null && heading.boundsInRoot.top >= 0f && heading.boundsInRoot.bottom <= height) {
-            "Compare opened at the previous page scroll offset"
-        }
+        headingTop("GUIDED COMPARISON")
+        press(Key.F3, AwtKey.VK_F3)
+        headingTop("Complete the phrase")
+        press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        val labels = nodes().map(::label)
+        val card = prompts.single { "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels }
+        type(card.answer)
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        headingTop("Complete the phrase")
+        check(nodes().any { "1 of 12 attempted" in label(it) })
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess(160)
@@ -1682,3 +1743,383 @@ private fun checkPageScrollReset(prompts: List<Prompt>) {
     }
 }
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkSolvedFocus(prompts: List<Prompt>, width: Int, height: Int) {
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) }
+    val canvas = Canvas()
+    var frame = 0L
+    fun render() { repeat(3) { frame += 16_000_000L; scene.render(frame).close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focusedLabel(): String {
+        val focused = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(focused).ifEmpty { label(focused) }
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    val comparison = Comparison(prompts)
+    val keys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
+    val codes = listOf(AwtKey.VK_1, AwtKey.VK_2, AwtKey.VK_3, AwtKey.VK_4)
+    fun chooseNumber(index: Int) = press(keys[index], codes[index], ('1'.code + index).toChar())
+    try {
+        render()
+        press(Key.F2, AwtKey.VK_F2)
+        comparison.items.forEachIndexed { index, item ->
+            chooseNumber(comparison.columns.indexOf(item.target.category))
+            chooseNumber(comparison.row(item).indexOf(item.target))
+            check(nodes().any { "Correct." in label(it) })
+            if (index < comparison.items.lastIndex) {
+                check("Next comparison" in focusedLabel()) {
+                    "solved comparison ${index + 1} focused ${focusedLabel()}"
+                }
+                press(Key.Enter, AwtKey.VK_ENTER, '\n')
+                check(nodes().any { "Comparison ${index + 2} of 9" in label(it) })
+            } else {
+                check("Start practice" in focusedLabel() || "Resume practice" in focusedLabel()) {
+                    "solved comparison 9 focused ${focusedLabel()}"
+                }
+            }
+        }
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 170 else 180)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkEmptyScores(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    fun finish(assisted: Boolean) {
+        repeat(24) {
+            if (nodes().any { "Round complete" in label(it) || "Recall complete" in label(it) }) return
+            if (assisted) press(Key.F5, AwtKey.VK_F5)
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+    }
+    try {
+        render()
+        press(Key.F3, AwtKey.VK_F3)
+        finish(false)
+        check(nodes().any { "Round complete" in label(it) })
+        check(nodes().none { "0 of 0" in label(it) }) { "no-help results still show 0 of 0" }
+        check(nodes().any { "With help    no answers" in label(it) })
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        finish(false)
+        check(nodes().any { "Recall complete" in label(it) })
+        check(nodes().none { "0 of 0" in label(it) })
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 190 else 200)
+    } finally {
+        scene.close()
+    }
+    val assisted = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    fun renderAssisted() { repeat(3) { assisted.render().close() } }
+    fun treeA(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::treeA)
+    fun nodesA() = assisted.semanticsOwners.flatMap { treeA(it.rootSemanticsNode) }
+    fun labelA(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun fieldA() = nodesA().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun typeA(text: String) {
+        check(fieldA().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        renderAssisted()
+    }
+    fun pressA(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            assisted.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            renderAssisted()
+        }
+    }
+    fun currentA(): Prompt {
+        val labels = nodesA().map(::labelA)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    try {
+        time = 0L
+        renderAssisted()
+        pressA(Key.F3, AwtKey.VK_F3)
+        repeat(24) {
+            if (nodesA().any { "Round complete" in labelA(it) }) return@repeat
+            pressA(Key.F5, AwtKey.VK_F5)
+            typeA(currentA().answer)
+            pressA(Key.Enter, AwtKey.VK_ENTER, '\n')
+            pressA(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(nodesA().any { "Round complete" in labelA(it) })
+        check(nodesA().none { "0 of 0" in labelA(it) }) { "all-assisted results still show 0 of 0" }
+        check(nodesA().any { "Without help    no answers" in labelA(it) })
+        time = 300_000_000_000L
+        pressA(Key.F4, AwtKey.VK_F4)
+        repeat(16) {
+            if (nodesA().any { "Recall complete" in labelA(it) }) return@repeat
+            pressA(Key.F5, AwtKey.VK_F5)
+            typeA(currentA().answer)
+            pressA(Key.Enter, AwtKey.VK_ENTER, '\n')
+            pressA(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(nodesA().any { "Recall complete" in labelA(it) })
+        check(nodesA().none { "0 of 0" in labelA(it) }) { "all-assisted recall still shows 0 of 0" }
+        check(nodesA().any { "unassisted no answers" in labelA(it) })
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 190 else 200)
+    } finally {
+        assisted.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkTabLabels(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focused() = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true }
+    fun focusedLabel(): String {
+        val node = focused() ?: return ""
+        return description(node).ifEmpty { label(node) }
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun cycle(page: String) {
+        check(focusedLabel().isNotEmpty()) { "$page has no labeled focus" }
+        val startLabel = focusedLabel()
+        val startBox = focused()!!.boundsInRoot
+        repeat(60) {
+            press(Key.Tab, AwtKey.VK_TAB)
+            val node = focused()
+            check(node != null && focusedLabel().isNotEmpty()) { "$page has an unlabeled Tab stop" }
+            if (focusedLabel() == startLabel && node!!.boundsInRoot == startBox) return
+        }
+        check(false) { "$page Tab cycle did not return" }
+    }
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    try {
+        render()
+        check(focusedLabel().isNotEmpty())
+        press(Key.F2, AwtKey.VK_F2)
+        check(nodes().any { "GUIDED COMPARISON" in label(it) })
+        press(Key.F1, AwtKey.VK_F1)
+        cycle("Learn")
+        press(Key.F2, AwtKey.VK_F2)
+        cycle("Compare")
+        press(Key.F3, AwtKey.VK_F3)
+        cycle("Practice")
+        repeat(24) {
+            if (nodes().any { "Round complete" in label(it) }) return@repeat
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        cycle("Results")
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        cycle("Recall")
+        repeat(12) {
+            if (nodes().any { "Recall complete" in label(it) }) return@repeat
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        cycle("Recall complete")
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 210 else 220)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkRestartWording(prompts: List<Prompt>, width: Int, height: Int) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focusedLabel(): String {
+        val focused = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(focused).ifEmpty { label(focused) }
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    try {
+        render()
+        press(Key.F3, AwtKey.VK_F3)
+        repeat(24) {
+            if (nodes().any { "Round complete" in label(it) }) return@repeat
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        repeat(20) {
+            if ("Shuffle and try again" in focusedLabel()) return@repeat
+            press(Key.Tab, AwtKey.VK_TAB)
+        }
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { "recall wait" in label(it) }) { "restart warning omitted the recall wait" }
+        press(Key.Escape, AwtKey.VK_ESCAPE)
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        repeat(12) {
+            if (nodes().any { "Recall complete" in label(it) }) return@repeat
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        repeat(20) {
+            if ("Shuffle and try again" in focusedLabel()) return@repeat
+            press(Key.Tab, AwtKey.VK_TAB)
+        }
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { "will not be available again in this window" in label(it) }) {
+            "restart warning after recall did not say recall is unavailable"
+        }
+        check(nodes().none { "recall wait" in label(it) }) { "restart warning after recall still mentions the recall wait" }
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 230 else 240)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkHintFocus(prompts: List<Prompt>, width: Int, height: Int) {
+    val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focusedLabel(): String {
+        val focused = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(focused).ifEmpty { label(focused) }
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    try {
+        render()
+        press(Key.F3, AwtKey.VK_F3)
+        val hint = nodes().first { "Reveal hint" in description(it) || "Reveal hint" in label(it) }
+        check(hint.config[SemanticsActions.OnClick].action!!.invoke())
+        render()
+        check(nodes().any { "HELP USED" in label(it) })
+        check("Your adjective" in focusedLabel()) { "mouse hint left focus on ${focusedLabel()}" }
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString("а")))
+        render()
+        check(field().config[SemanticsProperties.EditableText].text == "а")
+        press(Key.F1, AwtKey.VK_F1)
+        press(Key.F3, AwtKey.VK_F3)
+        repeat(12) {
+            if ("Reveal hint" in focusedLabel()) return@repeat
+            press(Key.Tab, AwtKey.VK_TAB)
+        }
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check("Your adjective" in focusedLabel()) { "keyboard hint left focus on ${focusedLabel()}" }
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(if (width == 750) 250 else 260)
+    } finally {
+        scene.close()
+    }
+}
