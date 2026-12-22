@@ -642,6 +642,72 @@ class AgreementTest {
         assertTrue(reserved.size == 3 && familiar.size == 2)
     }
 
+    @Test fun recallGroupsCoverWrongPartialStressRetriesAndRepairHelp() {
+        fun startRecall(): Lesson {
+            var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE)
+            repeat(12) { lesson = lesson.edit(lesson.round.current!!.answer).submit().submit(0L) }
+            return lesson.beginRecall(300_000_000_000L)
+        }
+        fun answerAll(lesson: Lesson, input: (Prompt) -> String): Lesson {
+            var current = lesson
+            while (current.round.current != null && !current.round.reviewing) {
+                val item = current.round.current!!
+                current = current.edit(input(item)).submit().submit()
+            }
+            return current
+        }
+        val allWrong = answerAll(startRecall()) { it.answer.repeat(2) }
+        val reservedWrong = allWrong.round.groupScore("Reserved adjective forms")
+        val familiarWrong = allWrong.round.groupScore("Familiar form, new noun")
+        assertEquals(3, reservedWrong.attempted)
+        assertEquals(0, reservedWrong.firstRight)
+        assertEquals(2, familiarWrong.attempted)
+        assertEquals(0, familiarWrong.firstRight)
+        var partial = startRecall()
+        val first = partial.round.current!!
+        partial = partial.edit(first.answer).submit().submit()
+        val partialReserved = partial.round.groupScore("Reserved adjective forms")
+        val partialFamiliar = partial.round.groupScore("Familiar form, new noun")
+        assertEquals(1, partialReserved.attempted + partialFamiliar.attempted)
+        assertEquals(3, partialReserved.total)
+        assertEquals(2, partialFamiliar.total)
+        var stress = startRecall()
+        val stressed = stress.round.current!!
+        val letters = stressed.answer.replace("\u0301", "")
+        val wrongStress = "\u0301" + letters
+        assertEquals(Check.STRESS, stressed.check(wrongStress))
+        stress = stress.edit(wrongStress).submit().submit()
+        val stressGroup = stress.round.groupScore(Agreement.recallGroup(stressed))
+        assertEquals(1, stressGroup.attempted)
+        assertEquals(0, stressGroup.firstRight)
+        var retries = startRecall()
+        val miss = retries.round.current!!
+        retries = retries.edit(miss.answer.repeat(2)).submit().submit()
+        while (retries.round.current != null && !retries.round.reviewing) {
+            retries = retries.edit(retries.round.current!!.answer).submit().submit()
+        }
+        val beforeRetry = retries.round.groupScore(Agreement.recallGroup(miss))
+        retries = retries.edit(miss.answer.repeat(2)).submit().submit()
+        retries = retries.edit(miss.answer.repeat(2)).submit().submit()
+        val afterRetry = retries.round.groupScore(Agreement.recallGroup(miss))
+        assertEquals(beforeRetry.repairs, afterRetry.repairs)
+        assertEquals(beforeRetry.firstRight, afterRetry.firstRight)
+        retries = retries.edit(miss.answer).submit().submit()
+        assertEquals(beforeRetry.repairs + 1, retries.round.groupScore(Agreement.recallGroup(miss)).repairs)
+        var repairHelp = startRecall()
+        val helpedMiss = repairHelp.round.current!!
+        repairHelp = repairHelp.edit(helpedMiss.answer.repeat(2)).submit().submit()
+        while (repairHelp.round.current != null && !repairHelp.round.reviewing) {
+            repairHelp = repairHelp.edit(repairHelp.round.current!!.answer).submit().submit()
+        }
+        val beforeHelp = repairHelp.round.groupScore(Agreement.recallGroup(helpedMiss))
+        repairHelp = repairHelp.revealHint().edit(helpedMiss.answer).submit().submit()
+        val afterHelp = repairHelp.round.groupScore(Agreement.recallGroup(helpedMiss))
+        assertEquals(beforeHelp.helped, afterHelp.helped)
+        assertEquals(beforeHelp.firstRight, afterHelp.firstRight)
+        assertEquals(beforeHelp.repairs + 1, afterHelp.repairs)
+    }
+
     @Test fun packagedPhrasesKeepCyrillicAndStressMarks() {
         assertTrue(cards.all { card ->
             card.phrase.any { it in '\u0400'..'\u04FF' } && "\u0301" in card.answer && "\u0301" in card.phrase

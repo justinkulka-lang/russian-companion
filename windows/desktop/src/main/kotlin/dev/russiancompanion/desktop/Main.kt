@@ -3,9 +3,12 @@ package dev.russiancompanion.desktop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -72,6 +75,7 @@ fun main(args: Array<String>) {
             checkPostRestart(prompts, 1440, 900)
             checkKeyboardCoverage(prompts, 750, 490)
             checkKeyboardCoverage(prompts, 1440, 900)
+            checkScrollOverflow(prompts, 750, 490, 1.35f)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -101,6 +105,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val choiceKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four)
     var confirmRestart by remember { mutableStateOf(false) }
     var holdResultsFocus by remember { mutableStateOf(true) }
+    val studyList = rememberLazyListState()
     fun open(next: Page) {
         confirmRestart = false
         lesson = lesson.open(next, clock())
@@ -113,7 +118,6 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
     val keys = remember { FocusRequester() }
     LaunchedEffect(lesson, confirmRestart) {
         if (confirmRestart && (lesson.page != Page.PRACTICE || lesson.round.current != null)) confirmRestart = false
-        if (!confirmRestart && (lesson.page != Page.PRACTICE || lesson.round.current == null)) keys.requestFocus()
     }
     fun select(card: Prompt) { lesson = lesson.select(card) }
     fun move(dx: Int, dy: Int) {
@@ -124,7 +128,7 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
         select(prompts[row * 4 + column])
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).onPreviewKeyEvent { event ->
+    BoxWithConstraints(Modifier.fillMaxSize().background(paper).focusRequester(keys).focusable().onPreviewKeyEvent { event ->
         if (event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
         val down = event.type == KeyEventType.KeyDown
         when {
@@ -142,6 +146,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             page == Page.LEARN && event.key == Key.DirectionLeft -> if (down) move(-1, 0)
             page == Page.LEARN && event.key == Key.DirectionDown -> if (down) move(0, 1)
             page == Page.LEARN && event.key == Key.DirectionUp -> if (down) move(0, -1)
+            event.key == Key.PageDown -> if (down) studyList.dispatchRawDelta(160f)
+            event.key == Key.PageUp -> if (down) studyList.dispatchRawDelta(-160f)
             else -> return@onPreviewKeyEvent false
         }
         true
@@ -191,9 +197,13 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             Box(Modifier.weight(1f).height(paneHeight), contentAlignment = Alignment.TopCenter) {
                 key(page) {
                     val focus = remember { FocusRequester() }
-                    LaunchedEffect(round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex,
-                        lesson.columnChoice, lesson.choice, confirmRestart) {
-                        if (!confirmRestart || page != Page.PRACTICE || round.current != null) focus.requestFocus()
+                    val columnReady = lesson.columnChoice == comparison.items[lesson.guidedIndex].target.category
+                    LaunchedEffect(page, round.current, lesson.checked, lesson.guideSolved(comparison), lesson.guidedIndex,
+                        columnReady, confirmRestart) {
+                        if (!confirmRestart || page != Page.PRACTICE || round.current != null) {
+                            withFrameNanos { }
+                            runCatching { focus.requestFocus() }
+                        }
                     }
                     val practiceLabel = when {
                         round.current == null -> "See results"
@@ -201,27 +211,18 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                         else -> "Start practice"
                     }
                     val padding = if (small) 8.dp else 32.dp
-                    Column(Modifier.widthIn(max = if (page == Page.LEARN) 980.dp else 740.dp)
-                        .fillMaxWidth().height(paneHeight).verticalScroll(rememberScrollState()).padding(padding),
-                        verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 18.dp)) {
+                    LazyColumn(
+                        Modifier.widthIn(max = if (page == Page.LEARN) 980.dp else 740.dp)
+                            .fillMaxWidth().fillMaxHeight(),
+                        state = studyList,
+                        contentPadding = PaddingValues(padding),
+                        verticalArrangement = Arrangement.spacedBy(if (small) 4.dp else 18.dp),
+                    ) {
+                        item {
+                        Column(Modifier.fillMaxWidth().wrapContentHeight(unbounded = true)) {
                         when (page) {
-                            Page.LEARN -> {
-                                Explanation(prompts, lesson.selected ?: prompts.first(), small, ::select)
-                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    Action("Compare two forms", Modifier.focusRequester(focus)) { open(Page.COMPARE) }
-                                    Action(practiceLabel, secondary = true) { open(Page.PRACTICE) }
-                                }
-                            }
-                            Page.COMPARE -> {
-                                Guided(comparison, lesson, small, focus, ::choose) { lesson = lesson.nextGuide(comparison) }
-                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    val solved = lesson.guideSolved(comparison)
-                                    Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
-                                        open(Page.PRACTICE)
-                                    }
-                                    Action("Back to rule", secondary = true) { open(Page.LEARN) }
-                                }
-                            }
+                            Page.LEARN -> Explanation(prompts, lesson.selected ?: prompts.first(), small, ::select)
+                            Page.COMPARE -> Guided(comparison, lesson, small, focus, ::choose) { lesson = lesson.nextGuide(comparison) }
                             Page.PRACTICE -> if (round.current == null) {
                                 val resultsFocus = remember { FocusRequester() }
                                 Title(if (lesson.practice == null) "Round complete" else "Recall complete", small)
@@ -320,6 +321,23 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                     { lesson = lesson.submit(clock()) }, { lesson = lesson.revealHint() })
                             }
                         }
+                        }
+                        }
+                        if (page == Page.LEARN) item {
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Action("Compare two forms", Modifier.focusRequester(focus)) { open(Page.COMPARE) }
+                                Action(practiceLabel, secondary = true) { open(Page.PRACTICE) }
+                            }
+                        }
+                        if (page == Page.COMPARE) item {
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                val solved = lesson.guideSolved(comparison)
+                                Action(practiceLabel, if (solved) Modifier.focusRequester(focus) else Modifier) {
+                                    open(Page.PRACTICE)
+                                }
+                                Action("Back to rule", secondary = true) { open(Page.LEARN) }
+                            }
+                        }
                     }
                 }
             }
@@ -332,7 +350,7 @@ private fun GroupResult(name: String, score: dev.russiancompanion.pilot.GroupSco
     if (score.attempted == 0) Text("$name    ${score.total} items    no answers", color = muted, fontSize = 14.sp)
     else Text(
         "$name    ${score.total} items    attempted ${score.attempted}    first try ${score.firstRight}    " +
-            "assisted ${score.helped}/${score.helpedRight}    unassisted ${score.unassistedRight} of ${score.unassistedAttempted}    " +
+            "assisted attempts ${score.helped}    assisted correct ${score.helpedRight}    unassisted ${score.unassistedRight} of ${score.unassistedAttempted}    " +
             "corrections ${score.repairs}",
         color = muted, fontSize = 14.sp,
     )
@@ -1020,10 +1038,8 @@ private fun checkMixedRecall(prompts: List<Prompt>, width: Int, height: Int) {
             press(Key.Enter, AwtKey.VK_ENTER, '\n')
         }
         check(visible("Recall complete"))
-        check(visible("Reserved adjective forms    3 items    attempted 3") &&
-            visible("assisted 1/1") && visible("corrections 1"))
-        check(visible("Familiar form, new noun    2 items    attempted 2") &&
-            visible("assisted 1/0") && visible("corrections 1"))
+        check(visible("Reserved adjective forms    3 items    attempted 3    first try 2    assisted attempts 1    assisted correct 1    unassisted 1 of 2    corrections 1"))
+        check(visible("Familiar form, new noun    2 items    attempted 2    first try 1    assisted attempts 1    assisted correct 0    unassisted 1 of 1    corrections 1"))
         check(reservedAssistedCorrect && reservedWrong && familiarUnassisted && familiarAssistedWrong)
     } catch (failure: Throwable) {
         failure.printStackTrace()
@@ -1234,8 +1250,24 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
         check(overflowLabels().isEmpty()) { "learn overflow ${overflowLabels()}" }
         check(visible("Match the ending") && selected("F1 Learn") && selected("Select ${prompts.first().phrase}"))
         check("Compare two forms" in focusedLabel())
-        tab()
-        check("Start practice" in focusedLabel())
+        press(Key.F2, AwtKey.VK_F2)
+        check(visible("GUIDED COMPARISON"))
+        press(Key.F1, AwtKey.VK_F1)
+        check(visible("Match the ending"))
+        tabTo("Start practice")
+        press(Key.DirectionRight, AwtKey.VK_RIGHT)
+        check(selected("Select ${prompts[1].phrase}") && "Start practice" in focusedLabel()) {
+            "arrow selection moved focus to ${focusedLabel()}"
+        }
+        tabTo("Select ${prompts[2].phrase}")
+        enter()
+        check(selected("Select ${prompts[2].phrase}") && "Select ${prompts[2].phrase}" in focusedLabel()) {
+            "cell Enter moved focus to ${focusedLabel()}"
+        }
+        tabTo("Select ${prompts[0].phrase}")
+        enter()
+        check(selected("Select ${prompts[0].phrase}"))
+        tabTo("Start practice")
         tab(shift = true)
         check("Compare two forms" in focusedLabel())
         enter()
@@ -1244,6 +1276,11 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
         check("Column Feminine" in focusedLabel())
         tab(shift = true)
         check("Column Masculine" in focusedLabel())
+        tabTo("Column Neuter")
+        enter()
+        check(visible("wrong column") && selected("Column Neuter") && "Column Neuter" in focusedLabel()) {
+            "wrong column moved focus to ${focusedLabel()}"
+        }
         press(Key.One, AwtKey.VK_1, '1')
         check(visible("wrong column") && selected("Column Masculine") && !selected("Column Feminine"))
         press(Key.Two, AwtKey.VK_2, '2')
@@ -1398,6 +1435,84 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess(if (width == 750) 100 else 110)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkScrollOverflow(prompts: List<Prompt>, width: Int, height: Int, density: Float) {
+    val scene = ImageComposeScene(width, height, Density(density)) { Pilot(prompts) }
+    val canvas = Canvas()
+    fun render() { repeat(3) { scene.render().close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun node(text: String) = nodes().first { text in description(it) || text in label(it) }
+    fun bounds(text: String) = node(text).boundsInRoot
+    fun fullyVisible(text: String): Boolean {
+        val box = bounds(text)
+        return box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= width &&
+            box.top >= 0 && box.bottom <= height
+    }
+    fun focusedLabel(): String {
+        val focused = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true } ?: return ""
+        return description(focused).ifEmpty { label(focused) }
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun wheel(delta: Float) {
+        scene.sendPointerEvent(
+            eventType = PointerEventType.Scroll,
+            position = Offset(width * 0.62f, height * 0.55f),
+            scrollDelta = Offset(0f, delta),
+        )
+        render()
+    }
+    try {
+        render()
+        val landmark = "Match the ending"
+        val target = "Start practice"
+        fun targetVisible() = nodes().any { target in description(it) || target in label(it) } && fullyVisible(target)
+        check(bounds(landmark).height > 0f)
+        check(!targetVisible()) { "expected $target offscreen before scrolling at density $density" }
+        val startTop = bounds(landmark).top
+        wheel(240f)
+        check(bounds(landmark).top < startTop) { "mouse wheel did not change scroll offset" }
+        val wheeledTop = bounds(landmark).top
+        wheel(-240f)
+        check(bounds(landmark).top == startTop) { "mouse wheel did not reverse scroll offset" }
+        check(!targetVisible())
+        press(Key.Tab, AwtKey.VK_TAB)
+        press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        check(bounds(landmark).top < startTop) { "keyboard navigation did not change scroll offset" }
+        val keyedTop = bounds(landmark).top
+        press(Key.PageUp, AwtKey.VK_PAGE_UP)
+        check(bounds(landmark).top > keyedTop) { "keyboard navigation did not reverse scroll offset" }
+        repeat(20) {
+            if (targetVisible()) return@repeat
+            press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+        }
+        repeat(30) {
+            if (targetVisible() && target in focusedLabel()) return@repeat
+            press(Key.Tab, AwtKey.VK_TAB)
+        }
+        check(targetVisible() && target in focusedLabel()) { "keyboard navigation did not reach $target" }
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { "Complete the phrase" in label(it) })
+        check(wheeledTop < startTop)
+    } catch (failure: Throwable) {
+        failure.printStackTrace()
+        exitProcess(120)
     } finally {
         scene.close()
     }
