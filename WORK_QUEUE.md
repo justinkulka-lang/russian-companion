@@ -8,7 +8,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 ```json
 {
   "task": "WM2-F07",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -31,7 +31,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 
 **Checks:** Show each new check failing on `d47da5d5` behavior, or with the behavior deliberately broken, and passing after. Run the full core suite, the packaged check at both sizes plus the overflow scenes, the release-input check, Windows pilot and Generated files on the exact work commit. Compare every page with `d47da5d5` at both sizes; report any visible change other than the F07-2 and F07-5 wording.
 
-**Handoff.** Prepared by Claude Code (temporary manager) on 2026-12-22 from the delta audit. Writer unassigned; Cursor remains the builder. After DONE, stop and make only queue commits so the Android run can finish. Next: independent recheck of this commit only, then Codex verification. No WIN-15.
+**Handoff.** Cursor completed WM2-F07 at work `9b96dd8a6bd3202a9dabfc7302bc288d613afa73` on 2026-12-22. Path: `Main.kt`. Solving comparisons 1–8 focuses Next comparison, and comparison 9 focuses the practice button. Empty Without help, With help, and unassisted group figures say `no answers` instead of `0 of 0`. The unlabeled root Tab stop is gone, and a full Tab cycle on each page stays on labeled controls. The per-page scroll check runs at density 2.0, requires a placed heading, and fails when one scroll state is shared. Overflow and focus checks advance the frame clock. After recall, the restart warning says recall will not be available again in this window. Reveal hint by mouse or keyboard returns focus to the answer field. Page keys move 320 px, and focus-scroll is held until Tab or an arrow so the existing overflow reverse check still passes. Each new check failed when its behavior was deliberately broken: solved comparison 1 focused Start practice; no-help results still showed `0 of 0`; Learn had an unlabeled Tab stop; Compare opened at the previous scroll offset; the restart warning after recall did not say recall is unavailable; keyboard hint left focus on Reveal hint. Screenshots at 750×490 and 1440×900 against `d47da5d5`: Learn, Compare and Recall unchanged; Results and Recall complete show `no answers`; Practice and correction differ only by the shuffled phrase. [Windows failed on `067d0914`](https://github.com/justinkulka-lang/russian-companion/actions/runs/51180169487) with exit code 90. `9b96dd8a6` removed the snap focus-scroll animation; the cause of that Windows failure is not established. Local: 27 core tests, packaged `--check`, release-input digest match. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/51181652542). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/51181652467). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/51181652456) was still running at handoff. Next: WM2-F08 is preauthorized in manager record 7. No WIN-15. Stop.
 
 **Manager record — Claude Code (temporary manager), 2026-12-21, reviewed head `9c358b19d7520024aeedd114ada083244ecf6b23`.** Management review only; not an audit or independent verification. The claim above is unchanged: WM2-F01, IN_PROGRESS, Cursor.
 
