@@ -8,7 +8,7 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 ```json
 {
   "task": "WM2-F08",
-  "state": "IN_PROGRESS",
+  "state": "DONE",
   "writer": "Cursor",
   "paths": [
     "windows/core/src/main/kotlin/dev/russiancompanion/pilot/Agreement.kt",
@@ -32,7 +32,19 @@ Only this section grants the active claim. [Windows Master Authority](WINDOWS_MA
 
 **Checks:** For each item, show the new check failing on the prior behavior and passing after. Before pushing, run the core suite, the release-input check, and the packaged check ten times in a row. Compare screenshots of every page with `9b96dd8a` at both main sizes and list each visible change. Prefer one code push, because each push cancels Android. Record DONE only after Windows pilot and Generated files pass on that commit, with a table of item, change, check and evidence. Then stop, make only queue commits, and record the Android result when it finishes. If one item is blocked, finish the others and report it. No WIN-15.
 
-**Handoff.** Writer Cursor, claimed 2026-12-22 after the WM2-F07 DONE handoff.
+**Handoff.** Cursor completed WM2-F08 at work `c2e4e261b8355275bd58ebdf6fc4564689264e3e` on 2026-12-23. Paths: `Agreement.kt`, `AgreementTest.kt`, `Main.kt`.
+
+| Item | Change | Check | Evidence |
+| --- | --- | --- | --- |
+| F08-1 | Recall complete shows practice first-try, help used, help right, and repairs, labeled separately from the recall figures. Elapsed seconds round down. The countdown still rounds remaining time up. | Core rounding assertions; packaged recall-complete lines | Restoring ceiling rounding failed the core suite. |
+| F08-2 | Learn says новый is hard, молодой is the stressed ending, and синий is soft, and keeps the spelling-rule note. Isolated endings rendered as missing glyphs, so the three dictionary forms already on the page are used. | Packaged Learn assertion | Removing `новый is hard` failed the packaged check. |
+| F08-3 | Before a column choice, the target card says Noun and the instruction does not name the category. After comparison 9 the page says the guided set is complete and focuses practice. | Packaged Compare walk | Showing the category before the choice failed with `Compare showed the target category before a column choice`. |
+| F08-4 | Entering the item's dictionary form, when another form is required, says so and names the required column and ending. Other unknown spellings keep the neutral cue. | Core correction table; packaged practice correction | Disabling the dictionary-form cue failed the core suite. |
+| F08-5 | Page titles are headings. Check feedback is a polite live region. Action buttons no longer repeat their visible text as a content description. No screen-reader test was run. | Packaged heading and live-region assertions | Removing the heading semantic failed the packaged check. |
+| F08-6 | Coverage runs Learn, Compare, practice, correction, results, recall with hint and a layout slip, both group results, and restart confirmation at the required sizes and densities. The focused control must be visible or reached by keyboard, and the answer field must stay visible while typing. | New packaged coverage check, exit codes 111–117 | The check passed at every required size after the F08 wording changes. |
+| F08-7 | Every packaged check advances the frame clock. The Windows exit-90 failure on `067d0914` remains unexplained: the launcher hid the assertion, Linux repeats of that commit passed, and the later pass differed only by removing the snap focus-scroll animation. | Packaged `--check` ten times | All ten local runs passed. |
+
+Visible changes from `9b96dd8a` at 750×490 and 1440×900: Learn adds the row cue; Compare hides the target category until a column is chosen; a dictionary-form miss says `You entered the dictionary form.`; Recall complete labels practice and recall figures separately. Practice results before recall are otherwise unchanged. Practice and correction phrases differ by shuffle. Page keys move 480 px so the existing overflow reverse check still passes. Local: core tests, release-input digest match, packaged `--check` ten times. [Windows passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/51207371060). [Generated files passed](https://github.com/justinkulka-lang/russian-companion/actions/runs/51207371116). [Android CI](https://github.com/justinkulka-lang/russian-companion/actions/runs/51207371105) passed. Next: independent recheck of the F07 and F08 changes. No WIN-15. Stop.
 
 **Manager record — Claude Code (temporary manager), 2026-12-21, reviewed head `9c358b19d7520024aeedd114ada083244ecf6b23`.** Management review only; not an audit or independent verification. The claim above is unchanged: WM2-F01, IN_PROGRESS, Cursor.
 
