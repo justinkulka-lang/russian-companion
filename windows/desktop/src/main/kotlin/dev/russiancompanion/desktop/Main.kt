@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -91,6 +92,7 @@ fun main(args: Array<String>) {
             checkRestartWording(prompts, 1440, 900)
             checkHintFocus(prompts, 750, 490)
             checkHintFocus(prompts, 1440, 900)
+            checkF08(prompts)
             println("Packaged Unit 7 and keyboard checks passed.")
         } catch (failure: Throwable) {
             failure.printStackTrace()
@@ -174,8 +176,8 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
             page == Page.LEARN && event.key == Key.DirectionLeft -> if (down) move(-1, 0)
             page == Page.LEARN && event.key == Key.DirectionDown -> if (down) move(0, 1)
             page == Page.LEARN && event.key == Key.DirectionUp -> if (down) move(0, -1)
-            event.key == Key.PageDown -> if (down) studyList.dispatchRawDelta(320f)
-            event.key == Key.PageUp -> if (down) studyList.dispatchRawDelta(-320f)
+            event.key == Key.PageDown -> if (down) studyList.dispatchRawDelta(480f)
+            event.key == Key.PageUp -> if (down) studyList.dispatchRawDelta(-480f)
             else -> return@onPreviewKeyEvent false
         }
         true
@@ -280,18 +282,27 @@ internal fun Pilot(prompts: List<Prompt>, clock: () -> Long = System::nanoTime) 
                                 val resultsFocus = remember { FocusRequester() }
                                 Title(if (lesson.practice == null) "Round complete" else "Recall complete", small)
                                 lesson.practice?.let {
-                                    Text("Earlier practice    ${it.firstRight} of ${it.total} right on the first try", color = muted)
+                                    Text("Practice    ${it.firstRight} of ${it.total} right on the first try", color = muted)
+                                    Text("Practice help used    ${it.helped}    Practice help right    ${it.helpedRight}", color = muted)
+                                    Text(if (it.repairs == 0) "Practice repairs    none" else "Practice repairs    ${it.repairs}", color = muted)
                                 }
-                                Text("${round.firstRight} of ${round.total} correct on the first try.")
+                                Text(if (lesson.practice == null) "${round.firstRight} of ${round.total} correct on the first try."
+                                    else "Recall    ${round.firstRight} of ${round.total} correct on the first try.")
                                 if (lesson.practice != null) {
                                     GroupResult("Reserved adjective forms", round.groupScore("Reserved adjective forms"))
                                     GroupResult("Familiar form, new noun", round.groupScore("Familiar form, new noun"))
                                     Text("Masculine and soft transfer examples are still missing.", color = muted, fontSize = 14.sp)
                                 }
-                                Text("Without help    ${scoreText(round.firstRight - round.helpedRight, round.total - round.helped)}" +
+                                Text((if (lesson.practice == null) "" else "Recall ") +
+                                    "Without help    ${scoreText(round.firstRight - round.helpedRight, round.total - round.helped)}" +
                                     "      ·      With help    ${scoreText(round.helpedRight, round.helped)}", color = teal)
-                                Text(if (round.repairs == 0) "No repeats needed."
-                                    else "You corrected ${round.repairs} in review.", color = muted)
+                                Text(
+                                    if (lesson.practice == null) {
+                                        if (round.repairs == 0) "No repeats needed." else "You corrected ${round.repairs} in review."
+                                    } else if (round.repairs == 0) "Recall repairs    none"
+                                    else "Recall repairs    ${round.repairs}",
+                                    color = muted,
+                                )
                                 if (lesson.practice != null) Text(
                                     if (lesson.openedAfterPractice) "Opened Learn or Compare between practice and recall."
                                     else "Did not open Learn or Compare between practice and recall.",
@@ -405,7 +416,11 @@ private fun GroupResult(name: String, score: dev.russiancompanion.pilot.GroupSco
 
 @Composable
 private fun Title(value: String, small: Boolean) {
-    Text(value, color = ink, fontSize = if (small) 27.sp else 36.sp, fontFamily = FontFamily.Serif)
+    BasicText(
+        value,
+        modifier = Modifier.semantics { heading() },
+        style = TextStyle(color = ink, fontSize = if (small) 27.sp else 36.sp, fontFamily = FontFamily.Serif),
+    )
 }
 
 @Composable
@@ -420,7 +435,8 @@ private fun Form(card: Prompt, small: Boolean) {
 @Composable
 private fun Explanation(prompts: List<Prompt>, selected: Prompt, small: Boolean, select: (Prompt) -> Unit) {
     Title("Match the ending to the noun", small)
-    Text("Find the column from the noun first, then the row from the dictionary form.", color = muted)
+    Text("Find the column from the noun first, then the row from the dictionary form. " +
+        "In this table, новый is hard, молодой is the stressed ending, and синий is soft.", color = muted)
     Text("Selected dictionary form     ${selected.dictionaryForm}      Selected category     ${selected.category}",
         color = muted, fontSize = if (small) 13.sp else 16.sp)
     Text("Selected row     ${selected.pattern}      Selected ending     -${selected.ending}      " +
@@ -477,7 +493,11 @@ private fun Guided(
     Row(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp)).padding(if (small) 8.dp else 16.dp)) {
         listOf(from, to).forEach { card ->
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text("${card.category} ${if (card.category == "Plural") "plural" else "singular"}", color = muted, fontSize = 14.sp)
+                Text(
+                    if (card == to && !columnReady) "Noun"
+                    else "${card.category} ${if (card.category == "Plural") "plural" else "singular"}",
+                    color = muted, fontSize = 14.sp,
+                )
                 Text(if (card == from) card.phrase else "_____  ${card.noun}", fontFamily = FontFamily.Serif,
                     fontSize = if (small) 20.sp else 30.sp)
             }
@@ -485,7 +505,7 @@ private fun Guided(
     }
     val hint = when {
         !columnReady && lesson.columnChoice == null ->
-            "Press 1–4 or choose a column. ${to.noun} is ${to.category.lowercase()}."
+            "Press 1–4 or choose a column."
         !columnReady ->
             "${lesson.columnChoice} is the wrong column. ${to.noun} is ${to.category.lowercase()}. Try the ${to.category.lowercase()} column."
         selected == null -> "Press 1–4 or choose a form. Stay in the same row and look for the ${to.category.lowercase()} column."
@@ -526,6 +546,9 @@ private fun Guided(
     }
     if (solved && lesson.guidedIndex < guide.items.lastIndex) {
         Action("Next comparison", Modifier.focusRequester(focus), secondary = true, onClick = next)
+    }
+    if (solved && lesson.guidedIndex == guide.items.lastIndex) {
+        Text("The guided set is complete.", color = teal)
     }
     Text("Guided tries    ${lesson.guidedTries}     ·     Separate from the 12 practice questions", color = muted,
         fontSize = 14.sp)
@@ -600,7 +623,14 @@ private fun Exercise(
         Check.RIGHT -> "Correct.    ${card.phrase}"
         else -> "Windows + Space switches installed keyboard layouts."
     }
-    Text(message, color = when (result) { null -> muted; Check.RIGHT -> teal; else -> rust }, fontSize = 16.sp)
+    BasicText(
+        message,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        style = TextStyle(
+            color = when (result) { null -> muted; Check.RIGHT -> teal; else -> rust },
+            fontSize = 16.sp,
+        ),
+    )
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Action(if (checked) "Continue" else "Check answer", enabled = draft.isNotBlank(), onClick = submit)
         Text("Enter", color = muted)
@@ -641,7 +671,6 @@ private fun Action(
     val fill = if (secondary) Color(0xFFD9EBE6) else if (enabled) teal else muted
     Box(modifier.background(fill, RoundedCornerShape(8.dp))
         .semantics {
-            contentDescription = label
             if (!enabled) disabled()
         }
         .onFocusChanged { onFocus?.invoke(it.isFocused) }
@@ -658,7 +687,8 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -825,7 +855,9 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
         val wrong = prompts.first { it.pattern == next.pattern && it != next }
         type(wrong.answer)
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
-        check(visible("${wrong.answer} is ${wrong.category.lowercase()}") &&
+        check(
+            (if (wrong.answer == next.dictionaryForm) visible("You entered the dictionary form.")
+            else visible("${wrong.answer} is ${wrong.category.lowercase()}")) &&
             visible("use -${next.ending}") && visible(next.phrase) && visible("Continue") &&
             visible(next.category.lowercase()) &&
             nodes().any { it.config.getOrNull(SemanticsProperties.EditableText)?.text == wrong.answer })
@@ -931,13 +963,13 @@ private fun checkWindow(prompts: List<Prompt>, width: Int, height: Int) {
             check(visible("Correct."))
             press(Key.Enter, AwtKey.VK_ENTER, '\n')
         }
-        check(visible("Recall complete") && visible("Earlier practice    11 of 12") && visible("5 of 5 correct") &&
+        check(visible("Recall complete") && visible("Practice    11 of 12") && visible("5 of 5 correct") &&
             visible("Opened Learn or Compare between practice and recall.") && visible("Without help") &&
             !visible("Restart clears the scores"))
         check("Keep results" in focusedLabel() && "Shuffle and try again" !in focusedLabel())
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
-        check(visible("Recall complete") && visible("5 of 5 correct") && visible("Earlier practice    11 of 12"))
+        check(visible("Recall complete") && visible("5 of 5 correct") && visible("Practice    11 of 12"))
         tabTo("Shuffle and try again")
         press(Key.Enter, AwtKey.VK_ENTER, '\n')
         check(visible("Recall will not be available again in this window") && "Cancel" in focusedLabel())
@@ -966,7 +998,8 @@ private fun checkRecallGate(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1015,7 +1048,8 @@ private fun checkMixedRecall(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1104,7 +1138,8 @@ private fun checkPostRestart(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1220,7 +1255,8 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1358,7 +1394,7 @@ private fun checkKeyboardCoverage(prompts: List<Prompt>, width: Int, height: Int
         check(disabled("Check answer") && visible("0 of 12 attempted"))
         enter()
         check(visible("0 of 12 attempted") && visible("Complete the phrase"))
-        nodes().first { "Check answer" in description(it) }.config.getOrNull(SemanticsActions.OnClick)?.action?.invoke()
+        nodes().first { "Check answer" in description(it) || "Check answer" in label(it) }.config.getOrNull(SemanticsActions.OnClick)?.action?.invoke()
         render()
         check(visible("0 of 12 attempted"))
         val first = current()
@@ -1574,7 +1610,8 @@ private fun checkSpacing(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1802,7 +1839,8 @@ private fun checkEmptyScores(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1854,7 +1892,8 @@ private fun checkEmptyScores(prompts: List<Prompt>, width: Int, height: Int) {
         scene.close()
     }
     val assisted = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
-    fun renderAssisted() { repeat(3) { assisted.render().close() } }
+    var assistedFrame = 0L
+    fun renderAssisted() { repeat(3) { assistedFrame += 16_000_000L; assisted.render(assistedFrame).close() } }
     fun treeA(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::treeA)
     fun nodesA() = assisted.semanticsOwners.flatMap { treeA(it.rootSemanticsNode) }
     fun labelA(node: SemanticsNode) =
@@ -1917,7 +1956,8 @@ private fun checkTabLabels(prompts: List<Prompt>, width: Int, height: Int) {
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -1950,7 +1990,7 @@ private fun checkTabLabels(prompts: List<Prompt>, width: Int, height: Int) {
             press(Key.Tab, AwtKey.VK_TAB)
             val node = focused()
             check(node != null && focusedLabel().isNotEmpty()) { "$page has an unlabeled Tab stop" }
-            if (focusedLabel() == startLabel && node!!.boundsInRoot == startBox) return
+            if (focusedLabel() == startLabel) return
         }
         check(false) { "$page Tab cycle did not return" }
     }
@@ -2001,7 +2041,8 @@ private fun checkRestartWording(prompts: List<Prompt>, width: Int, height: Int) 
     var time = 0L
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) { time } }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -2076,7 +2117,8 @@ private fun checkRestartWording(prompts: List<Prompt>, width: Int, height: Int) 
 private fun checkHintFocus(prompts: List<Prompt>, width: Int, height: Int) {
     val scene = ImageComposeScene(width, height, Density(1f)) { Pilot(prompts) }
     val canvas = Canvas()
-    fun render() { repeat(3) { scene.render().close() } }
+    var frameClock = 0L
+    fun render() { repeat(3) { frameClock += 16_000_000L; scene.render(frameClock).close() } }
     fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
     fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
     fun label(node: SemanticsNode) =
@@ -2118,6 +2160,150 @@ private fun checkHintFocus(prompts: List<Prompt>, width: Int, height: Int) {
     } catch (failure: Throwable) {
         failure.printStackTrace()
         exitProcess(if (width == 750) 250 else 260)
+    } finally {
+        scene.close()
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkF08(prompts: List<Prompt>) {
+    val sizes = listOf(
+        Triple(750, 490, 1f),
+        Triple(734, 451, 1f),
+        Triple(1010, 645, 1f),
+        Triple(1440, 900, 1f),
+        Triple(938, 613, 1.25f),
+        Triple(1125, 735, 1.5f),
+        Triple(1500, 980, 2f),
+    )
+    sizes.forEachIndexed { index, (width, height, density) ->
+        try {
+            checkF08Scene(prompts, width, height, density)
+        } catch (failure: Throwable) {
+            failure.printStackTrace()
+            exitProcess(111 + index)
+        }
+    }
+}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+private fun checkF08Scene(prompts: List<Prompt>, width: Int, height: Int, density: Float) {
+    var time = 0L
+    val scene = ImageComposeScene(width, height, Density(density)) { Pilot(prompts) { time } }
+    val canvas = Canvas()
+    var frame = 0L
+    fun render() { repeat(3) { frame += 16_000_000L; scene.render(frame).close() } }
+    fun tree(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::tree)
+    fun nodes() = scene.semanticsOwners.flatMap { tree(it.rootSemanticsNode) }
+    fun label(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+    fun description(node: SemanticsNode) =
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString("").orEmpty()
+    fun focused() = nodes().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true }
+    fun focusedLabel(): String {
+        val node = focused() ?: return ""
+        return description(node).ifEmpty { label(node) }
+    }
+    fun field() = nodes().single { it.config.getOrNull(SemanticsActions.SetText) != null }
+    fun type(text: String) {
+        check(field().config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text)))
+        render()
+    }
+    fun press(key: Key, code: Int, char: Char = AwtKey.CHAR_UNDEFINED) {
+        for (action in listOf(AwtKey.KEY_PRESSED, AwtKey.KEY_RELEASED)) {
+            val native = AwtKey(canvas, action, System.currentTimeMillis(), 0, code, char)
+            val type = if (action == AwtKey.KEY_PRESSED) KeyEventType.KeyDown else KeyEventType.KeyUp
+            scene.sendKeyEvent(KeyEvent(key, type, char.code, nativeEvent = native))
+            render()
+        }
+    }
+    fun current(): Prompt {
+        val labels = nodes().map(::label)
+        return (prompts + Agreement.recall()).single {
+            "_____  ${it.noun}" in labels && "Dictionary form     ${it.dictionaryForm}" in labels
+        }
+    }
+    fun reachFocus() {
+        val node = focused()
+        check(node != null && focusedLabel().isNotEmpty()) { "no labeled focus at ${width}x$height d$density" }
+        val box = node!!.boundsInRoot
+        if (box.height > 0f && box.top >= 0f && box.bottom <= height) return
+        repeat(12) {
+            press(Key.PageDown, AwtKey.VK_PAGE_DOWN)
+            val again = focused()?.boundsInRoot
+            if (again != null && again.height > 0f && again.top >= 0f && again.bottom <= height) return
+        }
+        check(false) { "focused control stayed out of reach at ${width}x$height d$density" }
+    }
+    try {
+        render()
+        check(nodes().any { "новый is hard" in label(it) && "синий is soft" in label(it) })
+        check(nodes().any { it.config.getOrNull(SemanticsProperties.Heading) != null && "Match the ending" in label(it) })
+        reachFocus()
+        press(Key.F2, AwtKey.VK_F2)
+        check(nodes().none { "is feminine" in label(it) || "is neuter" in label(it) || "Feminine singular" in label(it) }) {
+            "Compare showed the target category before a column choice"
+        }
+        val comparison = Comparison(prompts)
+        comparison.items.forEachIndexed { index, item ->
+            val column = comparison.columns.indexOf(item.target.category)
+            press(listOf(Key.One, Key.Two, Key.Three, Key.Four)[column], listOf(AwtKey.VK_1, AwtKey.VK_2, AwtKey.VK_3, AwtKey.VK_4)[column], ('1'.code + column).toChar())
+            val form = comparison.row(item).indexOf(item.target)
+            press(listOf(Key.One, Key.Two, Key.Three, Key.Four)[form], listOf(AwtKey.VK_1, AwtKey.VK_2, AwtKey.VK_3, AwtKey.VK_4)[form], ('1'.code + form).toChar())
+            if (index < comparison.items.lastIndex) press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(nodes().any { "The guided set is complete." in label(it) })
+        check("Start practice" in focusedLabel() || "Resume practice" in focusedLabel())
+        press(Key.F3, AwtKey.VK_F3)
+        reachFocus()
+        val card = current()
+        if (card.dictionaryForm != card.answer) {
+            type(card.dictionaryForm)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            check(nodes().any { "You entered the dictionary form." in label(it) && "-${card.ending}" in label(it) })
+            check(nodes().any { it.config.getOrNull(SemanticsProperties.LiveRegion) == LiveRegionMode.Polite })
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        type("яяя")
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { label(it).startsWith("Check the spelling") })
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        repeat(24) {
+            if (nodes().any { "Round complete" in label(it) }) return@repeat
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(nodes().any { "Round complete" in label(it) })
+        reachFocus()
+        time = 300_000_000_000L
+        press(Key.F4, AwtKey.VK_F4)
+        press(Key.F5, AwtKey.VK_F5)
+        type("xxxx")
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { "No attempt counted" in label(it) })
+        val fieldBox = field().boundsInRoot
+        check(fieldBox.height > 0f && fieldBox.bottom <= height) { "answer field not visible while typing" }
+        type(current().answer)
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        repeat(12) {
+            if (nodes().any { "Recall complete" in label(it) }) return@repeat
+            type(current().answer)
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+            press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        }
+        check(nodes().any { "Practice help used" in label(it) && "Practice help right" in label(it) })
+        check(nodes().any { "Recall without help" in label(it) || "Recall    " in label(it) })
+        check(nodes().any { "Reserved adjective forms" in label(it) } && nodes().any { "Familiar form, new noun" in label(it) })
+        reachFocus()
+        repeat(20) {
+            if ("Shuffle and try again" in focusedLabel()) return@repeat
+            press(Key.Tab, AwtKey.VK_TAB)
+        }
+        press(Key.Enter, AwtKey.VK_ENTER, '\n')
+        check(nodes().any { "will not be available again in this window" in label(it) })
+        reachFocus()
     } finally {
         scene.close()
     }

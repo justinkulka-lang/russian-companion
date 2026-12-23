@@ -34,9 +34,14 @@ data class Prompt(
             Check.STRESS -> "The letters are right. Put the stress where the accent appears in $answer. " +
                 "$noun is ${category.lowercase()}, so use -$ending.  $phrase"
             Check.FORM -> {
+                val typed = Normalizer.normalize(input.trim().lowercase(), Normalizer.Form.NFC).replace(ACUTE, "")
+                val dictionary = Normalizer.normalize(dictionaryForm.lowercase(), Normalizer.Form.NFC).replace(ACUTE, "")
                 val other = table.singleOrNull { it.dictionaryForm == dictionaryForm && it.check(input) == Check.RIGHT }
-                val clue = if (other == null) "Check the spelling of the whole adjective."
-                    else "${other.answer} is ${other.category.lowercase()}."
+                val clue = when {
+                    typed == dictionary && dictionaryForm != answer -> "You entered the dictionary form."
+                    other == null -> "Check the spelling of the whole adjective."
+                    else -> "${other.answer} is ${other.category.lowercase()}."
+                }
                 "$clue  $noun is ${category.lowercase()}, so use -$ending.  $phrase"
             }
             else -> null
@@ -272,7 +277,7 @@ data class Lesson(
 
     fun elapsedSeconds(start: Long?, end: Long?): Long? {
         if (start == null || end == null) return null
-        return ((end - start).coerceAtLeast(0) + 999_999_999L) / 1_000_000_000L
+        return (end - start).coerceAtLeast(0) / 1_000_000_000L
     }
 
     fun select(card: Prompt): Lesson =

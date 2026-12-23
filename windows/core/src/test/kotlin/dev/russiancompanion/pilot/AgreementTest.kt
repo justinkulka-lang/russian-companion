@@ -181,8 +181,12 @@ class AgreementTest {
                     other.pattern != target.pattern -> assertTrue(feedback!!.startsWith("Check the spelling"))
                     else -> {
                         comparisons++
-                        val expected = "${other.answer} is ${other.category.lowercase()}.  " +
-                            "${target.noun} is ${target.category.lowercase()}, so use -${target.ending}.  ${target.phrase}"
+                        val expected = if (other.answer == target.dictionaryForm && target.dictionaryForm != target.answer) {
+                            "You entered the dictionary form.  ${target.noun} is ${target.category.lowercase()}, so use -${target.ending}.  ${target.phrase}"
+                        } else {
+                            "${other.answer} is ${other.category.lowercase()}.  " +
+                                "${target.noun} is ${target.category.lowercase()}, so use -${target.ending}.  ${target.phrase}"
+                        }
                         assertEquals(expected, feedback)
                         assertTrue(feedback!!.contains(target.category.lowercase()))
                         assertTrue(feedback.contains("-${target.ending}"))
@@ -485,6 +489,10 @@ class AgreementTest {
             return current
         }
         assertEquals(0L, Lesson(Round.start(cards)).elapsedSeconds(0L, 0L))
+        assertEquals(300L, Lesson(Round.start(cards)).elapsedSeconds(0L, 300_000_000_001L))
+        var almost = Lesson(Round.start(cards)).open(Page.PRACTICE, 0L)
+        repeat(12) { almost = almost.edit(almost.round.current!!.answer).submit().submit(1_000_000_000L) }
+        assertEquals(1L, almost.secondsLeft(300_999_999_999L))
         assertEquals(null, Lesson(Round.start(cards)).elapsedSeconds(0L, null))
         assertEquals(null, Lesson(Round.start(cards)).elapsedSeconds(null, 0L))
         var lesson = Lesson(Round.start(cards)).open(Page.PRACTICE, 0L)
